@@ -30,7 +30,7 @@ def subir(video, titulo, descripcion, etiquetas):
     y = cfg()["youtube"]
     tok = _token()
     meta = {"snippet": {"title": (titulo[:90] + " #Shorts")[:100], "description": descripcion[:4800],
-                        "tags": [t.lstrip("#") for t in etiquetas][:15], "categoryId": y.get("categoria", "25"), "defaultLanguage": "es"},
+                        "tags": [t.lstrip("#") for t in etiquetas][:15], "categoryId": y.get("categoria", "25"), "defaultLanguage": y.get("idioma", "es"), "defaultAudioLanguage": y.get("idioma", "es")},
             "status": {"privacyStatus": y.get("privacidad", "public"), "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
     ini = requests.post("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
                         headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json; charset=UTF-8",
