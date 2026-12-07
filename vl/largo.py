@@ -48,7 +48,9 @@ RETENTION IS EVERYTHING (YouTube pays per minute watched):
   'dato', 'comparacion' and 'lista' MUST carry "imagen" (from IMAGES AVAILABLE) or "buscar_imagen" with the REAL NAME of the person
   being talked about at that moment (or a famous US place). Change the photo as the conversation moves from one person to another.""",
  "pedido": """Write today's EPISODE. Pick the %d best stories below (the ones that will make people react the most) and order them as a countdown.
-Between %d and %d spoken words in total (all 'voz' together). Chapters: the first is the cold open + menu, then one per story.
+LENGTH (very important, YouTube only pays mid-roll ads from 8 minutes): between %d and %d spoken words in total (all 'voz' together).
+To get there: the cold open chapter has 6 to 8 blocks; EACH story chapter has %d to %d blocks; EVERY 'voz' has 18 to 32 words.
+That is at least %d blocks in total. Chapters: the first is the cold open + menu, then one per story.
 
 STORIES (with full text when available):
 %s
@@ -95,7 +97,9 @@ LA RETENCIÓN ES TODO (YouTube paga por minuto visto):
   menos 'dato', 'comparacion' y 'lista' TIENEN que llevar "imagen" (de IMÁGENES DISPONIBLES) o "buscar_imagen" con el NOMBRE REAL de la
   persona de la que se habla en ese momento (o un lugar conocido). Cambiá la foto cuando la charla pasa de una persona a otra.""",
  "pedido": """Escribí el EPISODIO de hoy. Elegí las %d mejores historias de abajo (las que más reacción van a generar) y ordenalas como cuenta regresiva.
-Entre %d y %d palabras habladas en total (todas las 'voz' juntas). Capítulos: el primero es la apertura + menú, después uno por historia.
+LARGO (muy importante, YouTube paga anuncios en el medio recién desde los 8 minutos): entre %d y %d palabras habladas en total (todas las 'voz' juntas).
+Para llegar: el capítulo de apertura tiene 6 a 8 bloques; CADA capítulo de historia tiene %d a %d bloques; CADA 'voz' tiene 18 a 32 palabras.
+O sea, al menos %d bloques en total. Capítulos: el primero es la apertura + menú, después uno por historia.
 
 HISTORIAS (con el texto completo cuando está):
 %s
@@ -211,7 +215,7 @@ def _ia(prompt, sistema, c, timeout=420):
         raise RuntimeError("sin GEMINI_API_KEY")
     errores = []
     for modelo in c["ia"]["modelos_gemini"]:
-        for vuelta in range(2):
+        for vuelta in range(3):
             body = {"systemInstruction": {"parts": [{"text": sistema}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}],
                     "generationConfig": {"temperature": c["ia"].get("temperatura", 0.9), "responseMimeType": "application/json",
                                          "maxOutputTokens": 32000}}
@@ -224,14 +228,27 @@ def _ia(prompt, sistema, c, timeout=420):
                     if vuelta == 0 and "PerDay" not in r.text:   # límite por minuto: se espera y se reintenta
                         time.sleep(65); continue
                     errores.append("%s: sin cupo" % modelo); break
-                if r.status_code in (500, 502, 503) and vuelta == 0:
-                    time.sleep(25); continue
+                if r.status_code in (500, 502, 503, 504) and vuelta < 2:   # saturado: se espera y se reintenta
+                    time.sleep(40 * (vuelta + 1)); continue
                 r.raise_for_status()
                 txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"] if not p.get("thought"))
-                return json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip()).strip()), modelo
+                return _json(txt), modelo
             except Exception as e:
-                errores.append("%s: %s" % (modelo, str(e)[:150])); break
+                errores.append("%s: %s" % (modelo, str(e)[:150]))
+                if isinstance(e, ValueError) and vuelta < 2:   # JSON mal cerrado: se pide de nuevo
+                    continue
+                break
     raise RuntimeError(" | ".join(errores) or "Gemini no respondió")
+
+
+def _json(txt):
+    t = re.sub(r"^```(?:json)?|```$", "", txt.strip()).strip()
+    try:
+        return json.loads(t)
+    except ValueError:
+        t = t[t.find("{"): t.rfind("}") + 1]
+        t = re.sub(r",\s*([\]}])", r"\1", t)          # comas sobrantes
+        return json.loads(t)
 
 
 def _aplanar(ep):
@@ -309,7 +326,9 @@ def escribir(c, est, items, dichos, L, idi):
     sistema = guion.SISTEMA + "\n" + t["sistema_extra"]
     problemas, ep, modelo = None, None, None
     for intento in range(3):
-        prompt = t["pedido"] % (L["historias"], lo, hi, "\n\n".join(bloques), ds, extra, imgs, _formas())
+        por_hist = max(10, int(round((lo / 24.0 - 7) / L["historias"])))
+        prompt = t["pedido"] % (L["historias"], lo, hi, por_hist, por_hist + 4, 7 + por_hist * L["historias"],
+                                "\n\n".join(bloques), ds, extra, imgs, _formas())
         if problemas:
             prompt += ("\n\nYOUR PREVIOUS SCRIPT WAS REJECTED. Keep what worked and fix ONLY this:\n- " if idi == "en"
                        else "\n\nTU GUION ANTERIOR FUE RECHAZADO. Mantené lo que estaba bien y corregí SOLO esto:\n- ") + "\n- ".join(problemas[:12])
@@ -328,8 +347,10 @@ def escribir(c, est, items, dichos, L, idi):
                     ep, beats, marcas, g, problemas = ep2, b2, m2, g2, []
         n_pal = sum(len(str(b.get("voz", "")).split()) for b in beats)
         if n_pal < lo * 0.85:
-            problemas.append(("Too short: %d spoken words; it must have between %d and %d. Add more substance from the FULL TEXT (details, quotes, numbers), not filler."
-                              if idi == "en" else "Muy corto: %d palabras; tienen que ser entre %d y %d. Sumá sustancia del TEXTO COMPLETO, no relleno.") % (n_pal, lo, hi))
+            problemas.append(("Too short: %d spoken words in %d blocks; it must have between %d and %d words. Write MORE BLOCKS (at least %d) "
+                              "with more substance from the FULL TEXT (details, quotes, numbers, context, background), not filler."
+                              if idi == "en" else "Muy corto: %d palabras en %d bloques; tienen que ser entre %d y %d. Escribí MÁS BLOQUES (al menos %d) "
+                              "con más sustancia del TEXTO COMPLETO, no relleno.") % (n_pal, len(beats), lo, hi, int(len(beats) * lo / max(1, n_pal)) + 4))
         if n_pal > hi * 1.2:
             problemas.append(("Too long: %d words, max %d." if idi == "en" else "Muy largo: %d palabras, máximo %d.") % (n_pal, hi))
         if len(marcas) < 3:
