@@ -23,7 +23,7 @@ from .comun import (RAIZ, SALIDA, DATOS, NOTICIAS, cfg, leer_estado, leer_json, 
 from . import guion, estudio
 
 LARGOS = os.path.join(DATOS, "largos.json")
-OBJ = {"activo": False, "dias": [0, 2, 4], "palabras": [1350, 1750], "historias": 5, "candidatas": 9, "fps": 25,
+OBJ = {"activo": False, "dias": [0, 2, 4], "hora_publicacion": "13:00", "palabras": [1250, 1750], "historias": 5, "candidatas": 9, "fps": 25,
        "facebook": True, "youtube": True}
 
 TXT = {
@@ -141,6 +141,12 @@ def guardar(d):
     guardar_json(LARGOS, d)
 
 
+def _limpio(t):
+    """Comillas y apóstrofos tipográficos a los simples: si no, una cita copiada bien ("don't") no coincide con la nota ("don’t")."""
+    return re.sub(r"\s+", " ", str(t or "").replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+                  .replace("–", "-").replace("—", "-").replace("\u00a0", " ")).strip()
+
+
 def _resolver_gn(url):
     """Los enlaces de Google News son una redirección por JavaScript: se pide la URL real del diario."""
     from urllib.parse import quote
@@ -196,14 +202,16 @@ def material(c, est, L):
     items = [g for g in datos.get("items", []) if (g.get("fecha") or "9") >= corte[:19]] or datos.get("items", [])
     items = sorted(items, key=lambda g: -(g.get("puntaje") or 0))[: L["candidatas"]]
     for g in items:
-        g["texto"] = _texto_nota(g.get("link"))
+        g["texto"] = _limpio(_texto_nota(g.get("link")))
+        g["titulo"], g["resumen"] = _limpio(g.get("titulo")), _limpio(g.get("resumen"))
+        g["otros_titulos"] = [_limpio(x) for x in g.get("otros_titulos", [])]
     dichos = []
     try:
         from . import clips
         corte72 = (ahora() - datetime.timedelta(hours=72)).isoformat()[:19]
         for k, v in clips.catalogo().items():
             if v.get("fecha", "") >= corte72 and len(str(v.get("texto", "")).split()) >= 8:
-                dichos.append({"quien": v.get("quien") or "", "canal": v.get("canal") or "", "texto": v["texto"][:900]})
+                dichos.append({"quien": v.get("quien") or "", "canal": v.get("canal") or "", "texto": _limpio(v["texto"])[:900]})
     except Exception as e:
         log("Clips no disponibles para citar:", str(e)[:100])
     return items, dichos[:12]
@@ -258,6 +266,7 @@ def _aplanar(ep):
         if not bs:
             continue
         marcas.append((len(beats), str(ch.get("titulo") or "")[:48], ch.get("historia", -1)))
+        bs = [b for b in bs if str(b.get("voz", "")).strip()]
         for b in bs:
             if b.get("visual") == "clip":
                 b["visual"] = "ironia"
@@ -276,9 +285,43 @@ def _formas():
     return formas + "\n" + resto
 
 
+def _citas_textuales(ep, fuente):
+    """La IA suele citar casi textual (cambia un signo, corta una palabra). Si la frase real está en la fuente,
+    se reemplaza por la frase exacta; si no aparece nada parecido, el bloque de cita se saca."""
+    import difflib
+    frases = [f.strip() for f in re.split(r"(?<=[.!?…])\s+|\n+", fuente) if len(f.split()) >= 4]
+    nf = norm(fuente)
+    arreglos = quitadas = 0
+    for ch in ep.get("capitulos") or []:
+        nuevos = []
+        for b in ch.get("beats") or []:
+            if b.get("visual") == "cita":
+                cita = _limpio(b.get("cita", "")).strip('"«»')
+                b["cita"] = cita
+                if len(cita.split()) >= 3 and norm(cita) in nf:
+                    nuevos.append(b); continue
+                nc = norm(cita)
+                mejor, r = None, 0.0
+                for f in frases:
+                    x = difflib.SequenceMatcher(None, nc, norm(f)).ratio()
+                    if x > r:
+                        mejor, r = f, x
+                if mejor and r >= 0.8:
+                    b["cita"] = mejor.strip().strip('"“”«»')[:240]; arreglos += 1
+                    nuevos.append(b)
+                else:
+                    quitadas += 1
+                continue
+            nuevos.append(b)
+        ch["beats"] = nuevos
+    if arreglos or quitadas:
+        log("Citas: %d corregidas a la frase exacta, %d sacadas por no estar en la fuente" % (arreglos, quitadas))
+    return ep
+
+
 def reparar(ep, problemas):
     """Saca los bloques (que no sean el primero ni el último) con números o citas que el verificador rechazó."""
-    malos = re.findall(r"number '([^']+)'|número '([^']+)'|quote \"([^\"]{8,60})|cita '?\"?([^\"]{8,60})", " ".join(problemas))
+    malos = re.findall(r"number '([^']+)'|número '([^']+)'|isn't there: \"([^\"]{8,60})|no está: \"([^\"]{8,60})", " ".join(problemas))
     claves = [norm(x) for t in malos for x in t if x]
     otros = [p for p in problemas if not re.search(r"number|número|quote|cita", p, re.I)]
     if not claves or otros:
@@ -324,7 +367,7 @@ def escribir(c, est, items, dichos, L, idi):
               "link": "", "tema": items[0].get("tema") or "politica", "otros_titulos": [x for g in items for x in g.get("otros_titulos", [])][:40],
               "resumen": " ".join([g.get("resumen", "") + " " + (g.get("texto") or "") for g in items] + [d["texto"] for d in dichos])}
     sistema = guion.SISTEMA + "\n" + t["sistema_extra"]
-    problemas, ep, modelo = None, None, None
+    problemas, ep, modelo, previo = None, None, None, None
     for intento in range(3):
         por_hist = max(10, int(round((lo / 24.0 - 7) / L["historias"])))
         prompt = t["pedido"] % (L["historias"], lo, hi, por_hist, por_hist + 4, 7 + por_hist * L["historias"],
@@ -332,7 +375,14 @@ def escribir(c, est, items, dichos, L, idi):
         if problemas:
             prompt += ("\n\nYOUR PREVIOUS SCRIPT WAS REJECTED. Keep what worked and fix ONLY this:\n- " if idi == "en"
                        else "\n\nTU GUION ANTERIOR FUE RECHAZADO. Mantené lo que estaba bien y corregí SOLO esto:\n- ") + "\n- ".join(problemas[:12])
+        if previo is not None:
+            prompt += ("\n\nYOUR PREVIOUS EPISODE (JSON) is below. Keep it and EXPAND it: same chapters and order, add new blocks inside each "
+                       "chapter with more details, context and quotes from the FULL TEXT, until the total is between %d and %d words. Return the WHOLE episode.\n"
+                       if idi == "en" else "\n\nTU EPISODIO ANTERIOR (JSON) está abajo. Mantenelo y AMPLIALO: mismos capítulos y orden, sumá bloques nuevos "
+                       "en cada capítulo con más detalles, contexto y citas del TEXTO COMPLETO, hasta llegar a entre %d y %d palabras. Devolvé el episodio ENTERO.\n") % (lo, hi) \
+                      + json.dumps(previo, ensure_ascii=False)[:30000]
         ep, modelo = _ia(prompt, sistema, c)
+        ep = _citas_textuales(ep, pseudo["resumen"] + " " + pseudo["titulo"])
         beats, marcas = _aplanar(ep)
         g = {"beats": beats, "gancho_pantalla": (ep.get("miniatura") or {}).get("texto", "")}
         problemas = [p for p in guion.verificar(g, pseudo, "largo", c) if not re.search(r"words and a|palabras y un|Clip ", p)]
@@ -355,10 +405,16 @@ def escribir(c, est, items, dichos, L, idi):
             problemas.append(("Too long: %d words, max %d." if idi == "en" else "Muy largo: %d palabras, máximo %d.") % (n_pal, hi))
         if len(marcas) < 3:
             problemas.append("At least 3 chapters (cold open + 2 stories or more)." if idi == "en" else "Al menos 3 capítulos.")
+        if problemas and intento == 2 and n_pal >= lo * 0.65 and all(re.search(r"Too short|Muy corto", p) for p in problemas):
+            log("Último intento: el episodio queda algo más corto (%d palabras) pero sin errores; sale igual" % n_pal)
+            problemas = []
         if not problemas:
             log("Episodio aprobado (%s, intento %d): %d palabras, %d capítulos, %d bloques" % (modelo, intento + 1, n_pal, len(marcas), len(beats)))
             return ep, g, marcas, pseudo, modelo
         log("Episodio rechazado (intento %d): %s" % (intento + 1, "; ".join(problemas[:5])))
+        # si lo único que falta es largo, el próximo intento amplía este mismo episodio en vez de empezar de cero
+        solo_largo = all(re.search(r"Too short|Muy corto", p) for p in problemas)
+        previo = {k: v for k, v in ep.items() if k != "_beats"} if solo_largo else None
     raise RuntimeError("el verificador rechazó los 3 episodios: " + "; ".join(problemas[:4]))
 
 
@@ -611,9 +667,19 @@ def publicar(rid, video, mini):
     from . import youtube, meta, github
     c = cfg(); L = conf(c)
     d = leer(); v = d["videos"][rid]
+    # se arma temprano (con el cupo de la IA recién renovado) y sale a la hora de más audiencia, programado en cada red
+    cuando = None
+    try:
+        hh, mm = [int(x) for x in str(L.get("hora_publicacion", "13:00")).split(":")]
+        objetivo = ahora().replace(hour=hh, minute=mm, second=0, microsecond=0)
+        if (objetivo - ahora()).total_seconds() > 20 * 60:
+            cuando = objetivo
+            v["programado"] = iso(objetivo)
+    except Exception as e:
+        log("Hora de publicación inválida:", e)
     if L["youtube"] and youtube.activo():
         try:
-            vid = youtube.subir(video, v["titulo"], v["descripcion"], v["tags"], corto=False)
+            vid = youtube.subir(video, v["titulo"], v["descripcion"], v["tags"], corto=False, publicar_a=cuando)
             v["youtube_id"] = vid
             try:
                 youtube.miniatura(vid, mini)
@@ -628,7 +694,7 @@ def publicar(rid, video, mini):
     if L["facebook"] and c.get("meta", {}).get("pagina_id"):
         try:
             tok = meta.token_pagina()
-            v["facebook_id"] = meta.publicar_video_largo(video, v["titulo"], v["descripcion"], tok, miniatura=mini)["id"]
+            v["facebook_id"] = meta.publicar_video_largo(video, v["titulo"], v["descripcion"], tok, miniatura=mini, publicar_a=cuando)["id"]
             log("Episodio publicado en Facebook:", v["facebook_id"])
         except Exception as e:
             log("Facebook falló:", str(e)[:300])
@@ -639,7 +705,7 @@ def publicar(rid, video, mini):
         try:
             a = github.subir_asset(video); github.subir_asset(mini)
             v["descarga"] = a["browser_download_url"]
-            enlaces = []
+            enlaces = (["🕑 Programado para salir: %s (hora Argentina)" % v["programado"][11:16]] if v.get("programado") else [])
             if v.get("youtube_id") and not v.get("youtube_privado"):
                 enlaces.append("▶️ YouTube: https://youtu.be/%s" % v["youtube_id"])
             if v.get("facebook_id"):

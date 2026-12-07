@@ -350,7 +350,7 @@ def interacciones_basicas(media_id, token):
 # ---------------------------------------------------------------------------
 # VIDEO LARGO (horizontal) en la página de Facebook: subida por partes, con título, descripción y miniatura
 # ---------------------------------------------------------------------------
-def publicar_video_largo(video, titulo, descripcion, token, miniatura=None):
+def publicar_video_largo(video, titulo, descripcion, token, miniatura=None, publicar_a=None):
     pid = cfg()["meta"]["pagina_id"]
     url = "https://graph-video.facebook.com/%s/%s/videos" % (_v(), pid)
     size = os.path.getsize(video)
@@ -380,7 +380,10 @@ def publicar_video_largo(video, titulo, descripcion, token, miniatura=None):
             j = post({"upload_phase": "transfer", "upload_session_id": ses, "start_offset": str(a)},
                      files={"video_file_chunk": ("parte.mp4", parte, "application/octet-stream")})
             a, z = int(j["start_offset"]), int(j["end_offset"])
-    post({"upload_phase": "finish", "upload_session_id": ses, "title": titulo[:250], "description": descripcion[:5000], "published": "true"})
+    fin = {"upload_phase": "finish", "upload_session_id": ses, "title": titulo[:250], "description": descripcion[:5000], "published": "true"}
+    if publicar_a is not None:   # programado (Facebook acepta entre 10 minutos y 75 días)
+        fin.update(published="false", scheduled_publish_time=str(int(publicar_a.timestamp())))
+    post(fin)
     if miniatura and os.path.exists(miniatura):
         try:
             with open(miniatura, "rb") as f:

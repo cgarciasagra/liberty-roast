@@ -33,12 +33,15 @@ def _token():
     return _TOK["v"]
 
 
-def subir(video, titulo, descripcion, etiquetas, corto=True):
+def subir(video, titulo, descripcion, etiquetas, corto=True, publicar_a=None):
     y = cfg()["youtube"]
     tok = _token()
     meta = {"snippet": {"title": ((titulo[:90] + " #Shorts") if corto else titulo)[:100], "description": descripcion[:4800],
                         "tags": [t.lstrip("#") for t in etiquetas][:15], "categoryId": y.get("categoria", "25"), "defaultLanguage": y.get("idioma", "es"), "defaultAudioLanguage": y.get("idioma", "es")},
             "status": {"privacyStatus": y.get("privacidad", "public"), "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
+    if publicar_a is not None:   # programado: YouTube lo pide privado con fecha de publicación y lo hace público solo
+        meta["status"]["privacyStatus"] = "private"
+        meta["status"]["publishAt"] = publicar_a.astimezone(__import__("datetime").timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     ini = requests.post("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
                         headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json; charset=UTF-8",
                                  "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(os.path.getsize(video))},
@@ -52,7 +55,7 @@ def subir(video, titulo, descripcion, etiquetas, corto=True):
     j = r.json()
     vid = j["id"]
     priv = (j.get("status") or {}).get("privacyStatus")
-    if y.get("privacidad", "public") == "public" and priv == "private":
+    if publicar_a is None and y.get("privacidad", "public") == "public" and priv == "private":
         raise BloqueoPrivado(vid)
     log("Subido a YouTube: " + ("https://youtube.com/shorts/" if corto else "https://youtu.be/") + vid)
     return vid
