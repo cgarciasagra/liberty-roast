@@ -297,9 +297,10 @@
     "_explicacion": "Página nueva: la mitad de los reels se muestran primero a gente que no te sigue; si funcionan, pasan solos a tu perfil."
   },
   "youtube": {
-    "activo": false,
+    "activo": true,
     "privacidad": "public",
-    "categoria": "25"
+    "categoria": "25",
+    "idioma": "en"
   },
   "hashtags": [
     "#Trump",
