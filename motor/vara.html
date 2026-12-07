@@ -126,6 +126,11 @@ html.h,html.h body{width:1920px;height:1080px}
 .h #capi i{flex:1;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden;position:relative}
 .h #capi i b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ac)}
 .h #prog{display:none}
+.h .cred{left:90px;bottom:14px}
+.h .beat.conimg .centro{right:900px}
+.h .stk{left:76%}
+.h #subs .s{margin:0 .24em}
+.h .gran .w{margin:0 .18em}
 </style></head>
 <body><div id="R">
 <div id="bg"></div><div id="fondos"></div><div id="rayas"></div><div id="parts"></div><div id="grano"></div><div id="vin"></div>
@@ -157,7 +162,7 @@ function palabras(txt,acentos){ // envuelve cada palabra; resalta las palabras e
   const ws=String(txt).split(/\s+/).filter(Boolean);let marc=ws.some(w=>/\*/.test(w));
   const lim=w=>w.replace(/[^\wÁÉÍÓÚÑáéíóúñ%$]/g,'');let lg=-1,ml=4;ws.forEach((w,i)=>{if(/\d/.test(w)){lg=i;ml=99}else if(lim(w).length>ml){ml=lim(w).length;lg=i}});
   return ws.map((w,i)=>{const ac=marc?/\*/.test(w):(acentos&&i===lg);return '<span class="w'+(ac?' ac':'')+'">'+esc(w.replace(/\*/g,''))+'</span>'}).join(' ')}
-function ajustar(el,maxW,maxH,ini,min){if(HZ){const ci=el.closest&&el.closest('.conimg');if(ci){maxW=Math.min(maxW,1000);maxH=Math.max(maxH,500)}else{maxW=Math.round(maxW*1.5);maxH=Math.min(maxH,600)}}let f=ini;el.style.fontSize=f+'px';
+function ajustar(el,maxW,maxH,ini,min){if(HZ){const ci=el.closest&&el.closest('.conimg');if(ci){maxW=Math.min(maxW,900);maxH=Math.max(maxH,500)}else{maxW=Math.round(maxW*1.5);maxH=Math.min(maxH,600)}}let f=ini;el.style.fontSize=f+'px';
   while(f>min&&(el.scrollHeight>maxH||el.scrollWidth>maxW)){f-=4;el.style.fontSize=f+'px'}}
 const AJ=[];function aj(...a){AJ.push(a)}
 // partículas
