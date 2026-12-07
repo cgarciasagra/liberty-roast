@@ -321,8 +321,11 @@ def noticia_prueba():
              "fecha": iso(), "tema": "economia", "otros_titulos": ["Inflación: 1,9% en noviembre según el INDEC"], "puntaje": 0.9}]
 
 
-def producir_uno(c, est, hora, programado, prueba=False, muestra=False):
-    if prueba:
+def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_cands=None, guion_dado=None, extra=None):
+    """forzar_cands: usar esas noticias (modo ola). guion_dado: (guion, noticia, info) ya escrito (resumen semanal)."""
+    if forzar_cands or guion_dado:
+        cands = list(forzar_cands or [guion_dado[1]])
+    elif prueba:
         cands = noticia_prueba()
     else:
         datos = leer_json(NOTICIAS, {"items": []})
@@ -344,13 +347,16 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False):
     elec = guion.elegir_estilo(est, c)
     elec["imagenes"] = "con"   # decisión del dueño: siempre con imágenes de apoyo (propias o de bancos libres)
     # día flojo de noticias: en vez de un reel tibio, humor (cuentito o chiste sobre un condenado K)
-    if not cands or max(n.get("puntaje", 0) for n in cands) < c["noticias"].get("puntaje_minimo_noticia", 0.35):
+    if not (forzar_cands or guion_dado) and (not cands or max(n.get("puntaje", 0) for n in cands) < c["noticias"].get("puntaje_minimo_noticia", 0.35)):
         elec["angulo"] = "cuento"
         log("Noticias flojas: este reel va de humor (cuento/chiste)")
         if not cands:
             cands = [{"id": "humor-" + ahora().strftime("%Y%m%d%H"), "titulo": "Political humor", "fuente": "Roasted by Liberty",
                       "fuentes": ["Roasted by Liberty"], "tema": "democratas", "resumen": "", "otros_titulos": [], "link": "", "puntaje": 0}]
-    if prueba and os.environ.get("VL_GUION_JSON"):      # guion de ejemplo para ver todas las animaciones
+    if guion_dado:
+        g, n, info = guion_dado
+        elec["angulo"] = (extra or {}).get("tipo", "semanal")
+    elif prueba and os.environ.get("VL_GUION_JSON"):      # guion de ejemplo para ver todas las animaciones
         g = json.load(open(os.environ["VL_GUION_JSON"], encoding="utf-8"))
         n, info = cands[0], {"motor": "ejemplo"}
         pr = guion.verificar(g, n, elec["duracion"], c)
@@ -420,6 +426,8 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False):
               ["angulo", elec.get("angulo", "noticia")]]
     if cat:
         brazos.append(["imagenes", "con" if rutas else "sin"])
+    if guion_dado:   # el resumen semanal no ensucia el aprendizaje de los reels comunes
+        brazos = [["angulo", elec["angulo"]]]
     for gr, k in brazos:
         aprender.marcar_uso(est, gr, k)
     trial = c["trial_reels"]["activo"] and random.random() < c["trial_reels"]["proporcion"]
@@ -431,6 +439,8 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False):
         "caption": caption(g, n, c), "titulo_youtube": (g.get("titulo_youtube") or n["titulo"])[:95], "trial": trial,
         "musica": musica, "brazos": brazos, "prueba": prueba,
     }
+    if extra:
+        est["reels"][rid].update(extra)
     if n.get("id") and not muestra:
         est["usadas"] = (est.get("usadas", []) + [n["id"]])[-300:]
     log("Reel %s listo (%.1f s, render %d s, guion: %s) para las %s · %s" % (rid, fin, time.time() - t0, info.get("motor"), hora, n["titulo"][:80]))
