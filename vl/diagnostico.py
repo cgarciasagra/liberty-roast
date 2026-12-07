@@ -1,11 +1,31 @@
 # -*- coding: utf-8 -*-
 """DIAGNÓSTICO · revisa que todo esté conectado: diarios, IA, voz, Meta y YouTube. GitHub → Actions → Run workflow → diagnostico."""
-import os, tempfile
-from .comun import cfg, log
+import os, json, tempfile
+from .comun import cfg, log, iso, DATOS
 from . import noticias, meta, youtube
 
 
+R = {}
+
+
+def marca(clave, estado, detalle=""):
+    """Guarda cada chequeo para el panel (estado: ok / mal / falta / off)."""
+    R[clave] = {"estado": estado, "detalle": str(detalle)[:200]}
+
+
+def _guardar():
+    os.makedirs(DATOS, exist_ok=True)
+    json.dump({"fecha": iso(), "chequeos": R}, open(os.path.join(DATOS, "diagnostico.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
 def main():
+    try:
+        _main()
+    finally:
+        _guardar()
+
+
+def _main():
     c = cfg()
     ok = True
     print("== Diarios ==")
@@ -18,6 +38,7 @@ def main():
         print("  ·", g["titulo"][:100], "(%d diarios)" % len(g["fuentes"]))
     if not grupos:
         ok = False; print("  ERROR: no llegó ninguna noticia")
+    marca("noticias", "ok" if grupos else "mal", "%d noticias agrupadas" % len(grupos))
 
     print("\n== Termómetro (YouTube y Google Tendencias) ==")
     from . import termometro
@@ -33,11 +54,11 @@ def main():
         from . import guion
         try:
             r, modelo = guion._gemini('Respondé solo {"ok": true}', c)
-            print("  ✓ responde el modelo", modelo)
+            print("  ✓ responde el modelo", modelo); marca("gemini", "ok", modelo)
         except Exception as e:
-            print("  ✗", e, "→ se van a usar plantillas")
+            print("  ✗", e, "→ se van a usar plantillas"); marca("gemini", "mal", e)
     else:
-        print("  — sin GEMINI_API_KEY: se usan plantillas (funciona, pero menos creativo)")
+        print("  — sin GEMINI_API_KEY: se usan plantillas (funciona, pero menos creativo)"); marca("gemini", "falta")
 
     print("\n== Voz ==")
     try:
@@ -46,29 +67,34 @@ def main():
         for v in c["voz"]["voces"]:
             d, _ = voz.frase("Hi, this is Roasted by Liberty.", v, p, c, intentos=2)
             print("  ✓ %s (%.1f s)" % (v, d))
+        marca("voz", "ok", ", ".join(c["voz"]["voces"]))
     except Exception as e:
-        ok = False; print("  ✗", e)
+        ok = False; print("  ✗", e); marca("voz", "mal", e)
 
     print("\n== Meta ==")
     for s in ("META_APP_SECRET", "META_USER_TOKEN"):
         print(" ", s, "OK" if os.environ.get(s) else "FALTA")
+        marca(s.lower(), "ok" if os.environ.get(s) else "falta")
     try:
         tok = meta.token_pagina()
         p = meta.llamar("GET", c["meta"]["pagina_id"], tok, {"fields": "name,instagram_business_account{username}"})
-        print("  ✓ Página:", p.get("name"), "· Instagram:", p.get("instagram_business_account", {}).get("username"))
+        ig = p.get("instagram_business_account", {}).get("username")
+        print("  ✓ Página:", p.get("name"), "· Instagram:", ig)
         print("  Límite de publicación:", meta.limite_publicacion(tok))
+        marca("meta", "ok" if ig else "mal", "%s · IG: %s" % (p.get("name"), ig or "no vinculado"))
     except Exception as e:
-        ok = False; print("  ✗", e)
+        ok = False; print("  ✗", e); marca("meta", "mal" if os.environ.get("META_USER_TOKEN") else "falta", e)
 
     print("\n== YouTube ==")
     if c.get("youtube", {}).get("activo"):
         try:
-            youtube._token(); print("  ✓ conectado")
+            youtube._token(); print("  ✓ conectado"); marca("youtube", "ok")
         except Exception as e:
-            ok = False; print("  ✗", e)
+            ok = False; print("  ✗", e); marca("youtube", "mal", e)
     else:
-        print("  — desactivado (config.json → youtube.activo)")
+        print("  — desactivado (config.json → youtube.activo)"); marca("youtube", "off")
 
+    marca("general", "ok" if ok else "mal")
     print("\nRESULTADO:", "✅ Todo en orden" if ok else "❌ Hay que revisar lo de arriba")
     if not ok:
         raise SystemExit(1)

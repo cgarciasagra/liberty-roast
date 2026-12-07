@@ -130,7 +130,7 @@ def escuchar(p, ep, c, t_limite):
 
 def revisar(c=None):
     c = c or cfg()
-    lista = [p for i, p in enumerate(c.get("podcasts") or []) if i % SHARDS == SHARD]
+    lista = [p for i, p in enumerate(c.get("podcasts") or []) if i % SHARDS == SHARD and p.get("activo", True) is not False]
     if not lista or not os.environ.get("GEMINI_API_KEY"):
         log("Podcasts: nada para escuchar en este proceso (o falta GEMINI_API_KEY)"); return 0
     t_limite = time.time() + int(os.environ.get("VL_MINUTOS", 100)) * 60
