@@ -70,15 +70,15 @@ TXT = {
 # Por defecto (si config.json no trae "estudio"). Se pueden cambiar desde config.json → estudio.
 DEFECTO = {
     "es": {"idioma": "es", "cada_horas": 20,
-           "youtube": {"afines": {"LN+ (Majul)": "@LNmas", "Radio Mitre": "@radiomitre"}, "opositores": {"Futurock": "@FuturockFM"}},
-           "instagram": {"afines": ["majulluis", "edufeinmann", "jonatanviale", "agarralapala"],
-                         "opositores": ["pedrorosemblat", "c5n", "futurock"]}},
+           "youtube": {"afines": {"LN+ (Majul)": "@lanacionmas", "Radio Mitre": "@radiomitre"}, "opositores": {"Futurock": "@FuturockFM"}},
+           "instagram": {"afines": ["luis_majul", "vialejonatan", "lanacionmas"],
+                         "opositores": ["pedrorosemblat", "c5n"]}},
     "en": {"idioma": "en", "cada_horas": 20,
            "youtube": {"afines": {"Megyn Kelly": "@MegynKelly", "Tucker Carlson": "@TuckerCarlson"},
                        "opositores": {"MeidasTouch": "@MeidasTouch", "Brian Tyler Cohen": "@briantylercohen",
                                       "The Young Turks": "@TheYoungTurks", "The Daily Show": "@TheDailyShow"}},
-           "instagram": {"afines": ["foxnews", "benshapiro", "megynkelly", "tuckercarlson", "whitehouse"],
-                         "opositores": ["cnn", "msnbc", "meidastouch", "briantylercohen", "gavinnewsom"]}},
+           "instagram": {"afines": ["foxnews", "megynkelly", "tuckercarlson", "whitehouse"],
+                         "opositores": ["cnn", "meidastouch", "briantylercohen", "gavinnewsom"]}},
 }
 
 
@@ -240,7 +240,7 @@ def estudiar(c=None, forzar=False):
     c = c or cfg()
     prev = leer()
     horas = _conf(c).get("cada_horas", 20)
-    if not forzar and prev.get("fecha") and (ahora() - desde_iso(prev["fecha"])).total_seconds() < horas * 3600:
+    if not forzar and prev.get("analisis") and prev.get("fecha") and (ahora() - desde_iso(prev["fecha"])).total_seconds() < horas * 3600:
         log("Estudio: todavía está fresco (se hace cada %d h)" % horas); return prev
     estado = {}
     yt = youtube(c, estado)
@@ -263,7 +263,8 @@ def estudiar(c=None, forzar=False):
             res["analisis"] = r
             res["modelo"] = modelo
         except Exception as e:
-            res["error_ia"] = str(e)[:200]
+            res["error_ia"] = str(e)[:600]
+            log("Estudio: la IA no respondió (se reintenta en el próximo radar):", str(e)[:300])
     guardar_json(ARCHIVO, res)
     log("Estudio listo: %d destacados (YouTube %d, Instagram %d)%s" % (len(items), len(yt), len(ig),
                                                                          " con comentarios" if con_comentarios else " (sin YOUTUBE_API_KEY: sin comentarios)"))
