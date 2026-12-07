@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-RESPUESTAS A COMENTARIOS · conversa con los que comentan (Instagram y Facebook)
+RESPUESTAS A COMENTARIOS · conversa con los que comentan (Instagram, Facebook y YouTube)
 ==============================================================================
 Cada respuesta es educada, con ironía suave, y termina con una pregunta concreta: así el que comentó
 (sobre todo el que no está de acuerdo) vuelve a escribir, y cada vuelta suma comentarios y alcance.
@@ -15,7 +15,7 @@ No se guarda el texto de nadie: solo los identificadores de los comentarios ya v
 """
 import os, re, json, time, random
 from .comun import cfg, leer_estado, guardar_estado, ahora, iso, desde_iso, norm, log
-from . import meta, guion, github
+from . import meta, guion, github, youtube
 
 SISTEMA_R = """You manage the comments for ROASTED BY LIBERTY, a pro-Trump political humor page for American audiences, run from outside the US.
 You reply in natural American English, polite, funny, with light irony. Never aggressive.
@@ -81,8 +81,9 @@ def _nombre(x):
 
 def _ia(r, lote, c, ultimas=()):
     """Pide las respuestas de un lote de comentarios de un mismo reel."""
-    beats = " / ".join(b["voz"] for b in r["guion"]["beats"])[:900]
-    lineas = ["STORY OF THE REEL: " + r["noticia"]["titulo"], "WHAT THE REEL SAID: " + beats, ""]
+    beats = " / ".join(b["voz"] for b in r["guion"]["beats"])[:(3500 if r.get("_largo") else 900)]
+    tema = r["noticia"]["titulo"] + ((" · Stories: " + " | ".join(r.get("historias", []))) if r.get("_largo") else "")
+    lineas = ["STORY OF THE " + ("EPISODE" if r.get("_largo") else "REEL") + ": " + tema, "WHAT IT SAID: " + beats, ""]
     if ultimas:
         lineas += ["LATEST PAGE REPLIES (don't repeat their openings or phrases):"] + ["- " + u for u in ultimas[-15:]] + [""]
     lineas.append("COMMENTS:")
@@ -115,10 +116,11 @@ def _recolectar(r, red, tok, c, est, propio):
     R = {**OBJ, **c.get("respuestas", {})}
     vistos = set(est.setdefault("comentarios_vistos", []))
     hilos = est.setdefault("hilos", {})
-    mid = r.get("media_id") if red == "ig" else r.get("facebook_id")
+    mid = {"ig": r.get("media_id"), "fb": r.get("facebook_id"), "yt": None if r.get("youtube_privado") else r.get("youtube_id")}[red]
     if not mid:
         return []
-    leer, respuestas = (meta.ig_comentarios, meta.ig_respuestas) if red == "ig" else (meta.fb_comentarios, meta.fb_respuestas)
+    leer, respuestas = {"ig": (meta.ig_comentarios, meta.ig_respuestas), "fb": (meta.fb_comentarios, meta.fb_respuestas),
+                        "yt": (youtube.comentarios, youtube.respuestas)}[red]
     out = []
     for cm in leer(mid, tok):
         k = red + ":" + cm["id"]
@@ -158,19 +160,36 @@ def main():
     tok = meta.token_pagina()
     yo_ig = c.get("usuario_instagram", "").lstrip("@").lower()
     yo_fb = c["meta"].get("pagina_id", "")
-    propio = lambda x: (x.get("autor", "").lower() == yo_ig) or (yo_fb and x.get("autor_id") == yo_fb)
+    yo_yt = ""
+    con_yt = youtube.activo()
+    if con_yt:
+        try:
+            yo_yt = youtube.mi_canal()
+        except Exception as e:
+            log("YouTube: no pude leer el canal propio:", str(e)[:120]); con_yt = False
+    propio = lambda x: (x.get("autor", "").lower() == yo_ig) or (yo_fb and x.get("autor_id") == yo_fb) or (yo_yt and x.get("autor_id") == yo_yt)
     reels = [r for r in est["reels"].values() if r["estado"] == "publicado" and r.get("publicado")
              and (ahora() - desde_iso(r["publicado"])).total_seconds() < R["horas"] * 3600]
+    # episodios largos: en YouTube la charla dura más (el video se sigue viendo por semanas)
+    try:
+        from . import largo
+        dl = largo.leer()
+        for v in dl["videos"].values():
+            if v.get("publicado") and (ahora() - desde_iso(v["publicado"])).total_seconds() < 14 * 86400:
+                v.setdefault("estado", "publicado"); v["_largo"] = True
+                reels.append(v)
+    except Exception as e:
+        log("Episodios largos no disponibles:", str(e)[:120]); dl = None
     ensayo, informe = R["ensayo"], []
     for r in sorted(reels, key=lambda x: x["publicado"], reverse=True):
         if cont["n"] >= R["max_por_dia"]:
             break
         cands = []
-        for red in ("ig", "fb"):
+        for red in ("ig", "fb") + (("yt",) if con_yt else ()):
             try:
                 cands += _recolectar(r, red, tok, c, est, propio)
-            except meta.ErrorMeta as e:
-                log("No pude leer comentarios %s de %s: %s" % (red, r["id"], e))
+            except Exception as e:
+                log("No pude leer comentarios %s de %s: %s" % (red, r["id"], str(e)[:200]))
         hechos = r.setdefault("respuestas", 0)
         lugar = max(0, min(R["max_por_reel"] - hechos, R["max_por_dia"] - cont["n"]))
         cands = sorted(cands, key=lambda x: -(x.get("likes") or 0))[:lugar]
@@ -190,9 +209,9 @@ def main():
                 informe.append("- **[%s · %s]** %s\n  → _%s_" % (cm["red"].upper(), x.get("tipo", "?"), cm["texto"][:200], resp))
                 continue
             try:
-                (meta.ig_responder if cm["red"] == "ig" else meta.fb_responder)(cm["id"], resp, tok)
-            except meta.ErrorMeta as e:
-                log("No pude responder:", e); continue
+                {"ig": meta.ig_responder, "fb": meta.fb_responder, "yt": youtube.responder}[cm["red"]](cm["id"], resp, tok)
+            except Exception as e:
+                log("No pude responder:", str(e)[:200]); continue
             h = est["hilos"].setdefault(cm["hilo"], {"n": 0, "reel": r["id"]})
             h.update({"n": h["n"] + 1, "ultima": resp, "t": iso()})
             r["respuestas"] = r.get("respuestas", 0) + 1
@@ -201,6 +220,11 @@ def main():
             guardar_estado(est)
             time.sleep(random.uniform(*R["pausa_segundos"]))
     est["comentarios_vistos"] = est.get("comentarios_vistos", [])[-6000:]
+    # lo que se respondió en los episodios largos se guarda en su propio archivo
+    if dl is not None:
+        for v in dl["videos"].values():
+            v.pop("_largo", None)
+        largo.guardar(dl)
     guardar_estado(est)
     if ensayo and informe:
         github.avisar_o_sumar("🧪 Ensayo de respuestas a comentarios",

@@ -255,7 +255,8 @@ def eventos_sonido(spec):
     return ev
 
 
-def render(rid, spec, audio, destino):
+def render(rid, spec, audio, destino, ancho=1080, alto=1920, fps=None):
+    fps = fps or FPS
     from playwright.sync_api import sync_playwright
     os.makedirs(os.path.join(MOTOR, "spec"), exist_ok=True)
     with open(os.path.join(MOTOR, "spec", rid + ".js"), "w", encoding="utf-8") as f:
@@ -263,14 +264,14 @@ def render(rid, spec, audio, destino):
     pagina = os.path.join(MOTOR, "_%s.html" % rid)
     open(pagina, "w", encoding="utf-8").write(open(os.path.join(MOTOR, "vara.html"), encoding="utf-8").read().replace("__ID__", rid))
     chrome = os.environ.get("CHROME", "/usr/bin/google-chrome")
-    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-"]
+    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(fps), "-i", "-"]
     cmd += (["-i", audio, "-map", "0:v", "-map", "1:a", "-c:a", "copy", "-shortest"] if audio else [])
     cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-maxrate", "6000k", "-bufsize", "12000k",
-            "-pix_fmt", "yuv420p", "-r", str(FPS), "-movflags", "+faststart", destino]
+            "-pix_fmt", "yuv420p", "-r", str(fps), "-movflags", "+faststart", destino]
     errores = []
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=chrome if os.path.exists(chrome) else None, args=["--allow-file-access-from-files"])
-        pg = b.new_page(viewport={"width": 1080, "height": 1920})
+        pg = b.new_page(viewport={"width": ancho, "height": alto})
         pg.on("pageerror", lambda e: errores.append(str(e)))
         pg.goto(__import__("pathlib").Path(pagina).resolve().as_uri())
         pg.wait_for_function("window.__ready === true", timeout=30000)
@@ -278,8 +279,8 @@ def render(rid, spec, audio, destino):
             b.close()
             raise RuntimeError("Error en el motor: %s" % errores[:3])
         ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-        for i in range(int(spec["dur"] * FPS) + 1):
-            pg.evaluate("render(%f)" % (i / FPS))
+        for i in range(int(spec["dur"] * fps) + 1):
+            pg.evaluate("render(%f)" % (i / fps))
             ff.stdin.write(pg.screenshot(type="jpeg", quality=90))
         pg.evaluate("render(0.4)")
         pg.screenshot(path=destino.replace(".mp4", ".jpg"), type="jpeg", quality=88)

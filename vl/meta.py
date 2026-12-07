@@ -345,3 +345,49 @@ def interacciones_basicas(media_id, token):
     """Comentarios y me gusta de una publicación de Instagram (sirve para fotos y reels)."""
     j = llamar("GET", media_id, token, {"fields": "comments_count,like_count"}, intentos=1)
     return {"comments": j.get("comments_count", 0), "likes": j.get("like_count", 0)}
+
+
+# ---------------------------------------------------------------------------
+# VIDEO LARGO (horizontal) en la página de Facebook: subida por partes, con título, descripción y miniatura
+# ---------------------------------------------------------------------------
+def publicar_video_largo(video, titulo, descripcion, token, miniatura=None):
+    pid = cfg()["meta"]["pagina_id"]
+    url = "https://graph-video.facebook.com/%s/%s/videos" % (_v(), pid)
+    size = os.path.getsize(video)
+
+    def post(data, files=None):
+        for i in range(4):
+            try:
+                r = requests.post(url, data=dict(data, access_token=token), files=files, timeout=900)
+                j = r.json() if r.content else {}
+                if r.status_code < 400 and "error" not in j:
+                    return j
+                ult = (j.get("error") or {}).get("message", r.text[:300])
+                if r.status_code in (400, 401, 403):
+                    break
+            except requests.RequestException as e:
+                ult = str(e)
+            time.sleep(5 * (i + 1))
+        raise ErrorMeta("Facebook (video largo): %s" % ult)
+
+    ini = post({"upload_phase": "start", "file_size": str(size)})
+    ses, vid = ini["upload_session_id"], ini["video_id"]
+    a, z = int(ini["start_offset"]), int(ini["end_offset"])
+    with open(video, "rb") as f:
+        while a < z:
+            f.seek(a)
+            parte = f.read(z - a)
+            j = post({"upload_phase": "transfer", "upload_session_id": ses, "start_offset": str(a)},
+                     files={"video_file_chunk": ("parte.mp4", parte, "application/octet-stream")})
+            a, z = int(j["start_offset"]), int(j["end_offset"])
+    post({"upload_phase": "finish", "upload_session_id": ses, "title": titulo[:250], "description": descripcion[:5000], "published": "true"})
+    if miniatura and os.path.exists(miniatura):
+        try:
+            with open(miniatura, "rb") as f:
+                r = requests.post("%s/%s/%s/thumbnails" % (GRAPH, _v(), vid), data={"access_token": token, "is_preferred": "true"},
+                                  files={"source": ("mini.jpg", f, "image/jpeg")}, timeout=120)
+            if r.status_code >= 400:
+                log("Facebook no aceptó la miniatura:", r.text[:200])
+        except Exception as e:
+            log("Miniatura de Facebook:", str(e)[:150])
+    return {"id": vid}

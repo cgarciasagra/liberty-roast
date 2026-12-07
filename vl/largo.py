@@ -1,0 +1,607 @@
+# -*- coding: utf-8 -*-
+"""
+VIDEO LARGO · episodio horizontal de 8 a 12 minutos para YouTube (y Facebook)
+===========================================================================
+Es el formato que más paga: el Short deja centavos por cada mil vistas y el video largo, dólares.
+Un episodio = las mejores noticias del día en cuenta regresiva (la mejor al final), armado para retener:
+  - apertura en frío: arranca con el momento más fuerte del episodio, sin resolverlo, y promete el desenlace;
+  - menú de lo que viene (crea preguntas abiertas que la gente quiere ver cerradas);
+  - cada historia es un capítulo: qué pasó (claro), contexto, cita textual, dato, remates, y un PUENTE al siguiente;
+  - cada 60 a 90 segundos una nueva promesa ("en un minuto te muestro el número que no quieren que veas");
+  - algo nuevo en pantalla cada pocos segundos (el motor mueve la cámara y resalta las palabras al hablar);
+  - capítulos con marcas de tiempo en la descripción, miniatura propia y título con nombre propio.
+Material: el texto completo de las notas (no solo el titular), lo que dijeron en radios y podcasts
+(como CITA textual, sin usar su audio: así no hay reclamos de derechos), y lo que indigna afuera (estudio).
+Todo pasa por el mismo verificador de los reels: sin datos inventados y citas textuales.
+Se guarda en datos/largos.json (no toca estado.json: corre en paralelo con el resto sin pisarlo).
+config.json → "largo": {"activo": true, "dias": [0, 2, 4], ...}   (0 = lunes)
+"""
+import os, re, sys, json, html, time, random, datetime, subprocess
+import requests
+from .comun import (RAIZ, SALIDA, DATOS, NOTICIAS, cfg, leer_estado, leer_json, guardar_json, ahora, iso, desde_iso,
+                    norm, slug, duracion, log)
+from . import guion, estudio
+
+LARGOS = os.path.join(DATOS, "largos.json")
+OBJ = {"activo": False, "dias": [0, 2, 4], "palabras": [1350, 1750], "historias": 5, "candidatas": 9, "fps": 25,
+       "facebook": True, "youtube": True}
+
+TXT = {
+"en": {
+ "sistema_extra": """
+THIS TIME YOU WRITE A LONG EPISODE (8 to 12 minutes, horizontal, for YouTube), not a reel.
+The voice is a sharp, funny podcast host roasting the day's news. Same rules above: real facts only, verbatim quotes only.
+RETENTION IS EVERYTHING (YouTube pays per minute watched):
+- COLD OPEN (first 4 to 6 beats, ~30 seconds): open with the single most outrageous moment of the WHOLE episode (it belongs to the
+  LAST story), name the person in the first sentence, but DON'T resolve it. Promise the payoff: "stick around, it gets worse".
+- Then a 'lista' beat with the menu of what's coming (3 to 5 teasers of 3 to 5 words, curiosity, no spoilers).
+- Then a countdown of the stories, from the weakest to the strongest (the best one LAST). Each story is a chapter:
+  'titular' (what happened, crystal clear) → context → 'cita' (verbatim) and/or 'dato'/'comparacion' if there are numbers →
+  2 or 3 roasts ('ironia' with a stamp) → a BRIDGE beat that teases the next story ("But that's nothing compared to what Newsom did…").
+- Every 60 to 90 seconds plant a new open loop ("In a minute I'll show you the number they buried").
+- Around the middle, ONE natural line inviting new viewers to subscribe ("If you're new here: we roast the news every day, subscribe").
+  Never ask for likes, shares or comments.
+- Never two consecutive beats with the same visual. Each beat 1 to 3 short sentences (12 to 40 words).
+- Never say "in conclusion", "to sum up", "that's all for today" (people leave). End with the #1 payoff and the final 'pregunta'.
+- Use the FULL TEXT of the stories: details, names, numbers and quotes make long videos interesting. Never pad or repeat.
+- REAL FACES HOLD VIEWERS: people stay to watch the faces of the politicians and pundits being roasted. EVERY block except
+  'dato', 'comparacion' and 'lista' MUST carry "imagen" (from IMAGES AVAILABLE) or "buscar_imagen" with the REAL NAME of the person
+  being talked about at that moment (or a famous US place). Change the photo as the conversation moves from one person to another.""",
+ "pedido": """Write today's EPISODE. Pick the %d best stories below (the ones that will make people react the most) and order them as a countdown.
+Between %d and %d spoken words in total (all 'voz' together). Chapters: the first is the cold open + menu, then one per story.
+
+STORIES (with full text when available):
+%s
+
+WHAT HOSTS SAID ON AIR (radio / podcasts). You may quote these lines VERBATIM in a 'cita' block, naming who said it and where:
+%s
+
+%s
+%s
+
+Return ONLY this JSON:
+{
+ "titulo": "<YouTube title, max 70 characters: a known name + curiosity, no clickbait lies. E.g. 'Newsom's $5 Gas Excuse Just Fell Apart'>",
+ "miniatura": {"texto": "<2 to 4 HUGE words for the thumbnail, e.g. 'HE SAID WHAT?'>", "imagen": "<a person's photo from IMAGES AVAILABLE or empty>", "quien": "<the main person>"},
+ "descripcion": "<2 or 3 lines for the YouTube description: what the episode covers, ending with a question>",
+ "tags": ["<8 to 12 YouTube tags: names and topics>"],
+ "hashtags": ["#...", "#...", "#..."],
+ "capitulos": [
+   {"titulo": "<chapter title, max 40 characters>", "historia": <number of the story, -1 for the cold open>, "beats": [ ...blocks with the shape below... ]}
+ ]
+}
+BLOCK SHAPES (same as reels; no 'clip' blocks):
+%s""",
+ "menu": "COMING UP", "aud": "Source", "suscribite": "", "fuente": "Roasted by Liberty",
+},
+"es": {
+ "sistema_extra": """
+ESTA VEZ ESCRIBÍS UN EPISODIO LARGO (8 a 12 minutos, horizontal, para YouTube), no un reel.
+La voz es la de un conductor filoso y gracioso que destroza las noticias del día. Mismas reglas de arriba: solo datos reales y citas textuales.
+LA RETENCIÓN ES TODO (YouTube paga por minuto visto):
+- APERTURA EN FRÍO (primeros 4 a 6 bloques, ~30 segundos): arrancá con el momento más fuerte de TODO el episodio (es de la ÚLTIMA
+  historia), nombrando a la persona en la primera frase, pero SIN resolverlo. Prometé el final: "quedate, que se pone peor".
+- Después un bloque 'lista' con el menú de lo que viene (3 a 5 adelantos de 3 a 5 palabras, que den intriga, sin spoilers).
+- Después la cuenta regresiva de las historias, de la más floja a la más fuerte (la mejor AL FINAL). Cada historia es un capítulo:
+  'titular' (qué pasó, clarísimo) → contexto → 'cita' (textual) y/o 'dato'/'comparacion' si hay números → 2 o 3 remates
+  ('ironia' con sello) → un bloque PUENTE que adelanta la siguiente ("Pero eso no es nada al lado de lo que hizo Kicillof…").
+- Cada 60 a 90 segundos sembrá una nueva intriga ("en un minuto te muestro el número que escondieron").
+- Por la mitad, UNA línea natural invitando a suscribirse ("si llegaste recién: acá destrozamos las noticias todos los días, suscribite").
+  Nunca pidas likes, compartir ni comentar.
+- Nunca dos bloques seguidos con el mismo visual. Cada bloque 1 a 3 frases cortas (12 a 40 palabras).
+- Nunca digas "en conclusión", "resumiendo", "eso es todo por hoy" (la gente se va). Cerrá con el desenlace del #1 y la 'pregunta' final.
+- Usá el TEXTO COMPLETO de las notas: detalles, nombres, números y citas hacen interesante un video largo. Nunca rellenes ni repitas.
+- LAS CARAS REALES RETIENEN: la gente se queda a ver la cara de los políticos y periodistas de los que se habla. TODOS los bloques
+  menos 'dato', 'comparacion' y 'lista' TIENEN que llevar "imagen" (de IMÁGENES DISPONIBLES) o "buscar_imagen" con el NOMBRE REAL de la
+  persona de la que se habla en ese momento (o un lugar conocido). Cambiá la foto cuando la charla pasa de una persona a otra.""",
+ "pedido": """Escribí el EPISODIO de hoy. Elegí las %d mejores historias de abajo (las que más reacción van a generar) y ordenalas como cuenta regresiva.
+Entre %d y %d palabras habladas en total (todas las 'voz' juntas). Capítulos: el primero es la apertura + menú, después uno por historia.
+
+HISTORIAS (con el texto completo cuando está):
+%s
+
+LO QUE DIJERON AL AIRE (radios / podcasts). Podés citar estas frases TEXTUALES en un bloque 'cita', diciendo quién y dónde:
+%s
+
+%s
+%s
+
+Devolvé SOLO este JSON:
+{
+ "titulo": "<título de YouTube, máx 70 caracteres: un nombre conocido + intriga, sin mentir>",
+ "miniatura": {"texto": "<2 a 4 palabras ENORMES para la miniatura, ej. '¿DIJO ESO?'>", "imagen": "<foto de una persona de IMÁGENES DISPONIBLES o vacío>", "quien": "<la persona principal>"},
+ "descripcion": "<2 o 3 líneas para la descripción de YouTube: qué cubre el episodio, terminando con una pregunta>",
+ "tags": ["<8 a 12 etiquetas de YouTube: nombres y temas>"],
+ "hashtags": ["#...", "#...", "#..."],
+ "capitulos": [
+   {"titulo": "<título del capítulo, máx 40 caracteres>", "historia": <número de la historia, -1 para la apertura>, "beats": [ ...bloques con la forma de abajo... ]}
+ ]
+}
+FORMA DE LOS BLOQUES (igual que en los reels; sin bloques 'clip'):
+%s""",
+ "menu": "LO QUE VIENE", "aud": "Fuente", "suscribite": "", "fuente": "Vara Libertaria",
+}}
+
+
+# ---------------------------------------------------------------------------
+def conf(c=None):
+    c = c or cfg()
+    return {**OBJ, **c.get("largo", {})}
+
+
+def leer():
+    return leer_json(LARGOS, {"videos": {}})
+
+
+def guardar(d):
+    guardar_json(LARGOS, d)
+
+
+def _texto_nota(url, maximo=4500):
+    """Texto completo de la nota (lo que se pueda leer sin muro de pago). Mejor esfuerzo."""
+    if not url or not url.startswith("http"):
+        return ""
+    try:
+        from .noticias import UA
+        r = requests.get(url, headers=UA, timeout=20, allow_redirects=True)
+        if r.status_code != 200 or "html" not in r.headers.get("content-type", ""):
+            return ""
+        h = re.sub(r"(?is)<(script|style|noscript|figure|aside|nav|footer|header)[^>]*>.*?</\1>", " ", r.text)
+        ps = [html.unescape(re.sub(r"<[^>]+>", " ", p)) for p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", h)]
+        ps = [re.sub(r"\s+", " ", p).strip() for p in ps]
+        ps = [p for p in ps if len(p) > 70 and not re.search(r"(?i)cookie|subscribe|sign up|newsletter|all rights reserved|suscrib", p)]
+        out, n = [], 0
+        for p in ps:
+            if n + len(p) > maximo:
+                break
+            out.append(p); n += len(p)
+        return " ".join(out)
+    except Exception as e:
+        log("No pude leer la nota %s: %s" % (url[:60], str(e)[:80]))
+        return ""
+
+
+def material(c, est, L):
+    datos = leer_json(NOTICIAS, {"items": []})
+    corte = (ahora() - datetime.timedelta(hours=36)).isoformat()
+    items = [g for g in datos.get("items", []) if (g.get("fecha") or "9") >= corte[:19]] or datos.get("items", [])
+    items = sorted(items, key=lambda g: -(g.get("puntaje") or 0))[: L["candidatas"]]
+    for g in items:
+        g["texto"] = _texto_nota(g.get("link"))
+    dichos = []
+    try:
+        from . import clips
+        corte72 = (ahora() - datetime.timedelta(hours=72)).isoformat()[:19]
+        for k, v in clips.catalogo().items():
+            if v.get("fecha", "") >= corte72 and len(str(v.get("texto", "")).split()) >= 8:
+                dichos.append({"quien": v.get("quien") or "", "canal": v.get("canal") or "", "texto": v["texto"][:900]})
+    except Exception as e:
+        log("Clips no disponibles para citar:", str(e)[:100])
+    return items, dichos[:12]
+
+
+def _ia(prompt, sistema, c, timeout=420):
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("sin GEMINI_API_KEY")
+    errores = []
+    for modelo in c["ia"]["modelos_gemini"]:
+        for vuelta in range(2):
+            body = {"systemInstruction": {"parts": [{"text": sistema}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                    "generationConfig": {"temperature": c["ia"].get("temperatura", 0.9), "responseMimeType": "application/json",
+                                         "maxOutputTokens": 32000}}
+            try:
+                r = requests.post("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo, json=body,
+                                  headers={"x-goog-api-key": key}, timeout=timeout)
+                if r.status_code in (400, 404) and "model" in r.text.lower():
+                    errores.append("%s no existe" % modelo); break
+                if r.status_code == 429:
+                    errores.append("%s: sin cupo" % modelo); break
+                if r.status_code in (500, 502, 503) and vuelta == 0:
+                    time.sleep(25); continue
+                r.raise_for_status()
+                txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"] if not p.get("thought"))
+                return json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip()).strip()), modelo
+            except Exception as e:
+                errores.append("%s: %s" % (modelo, str(e)[:150])); break
+    raise RuntimeError(" | ".join(errores) or "Gemini no respondió")
+
+
+def _aplanar(ep):
+    beats, marcas = [], []
+    for k, ch in enumerate(ep.get("capitulos") or []):
+        bs = [b for b in (ch.get("beats") or []) if isinstance(b, dict)]
+        if not bs:
+            continue
+        marcas.append((len(beats), str(ch.get("titulo") or "")[:48], ch.get("historia", -1)))
+        for b in bs:
+            if b.get("visual") == "clip":
+                b["visual"] = "ironia"
+            b["_cap"] = len(marcas) - 1
+        beats += bs
+    return beats, marcas
+
+
+def _formas():
+    """Solo la forma de los bloques y las reglas de imágenes del FORMATO de los reels (sin lo que es propio de un reel)."""
+    F = guion.FORMATO
+    m = re.search(r'"beats": \[\n(.*?)\n \],', F, re.S)
+    formas = m.group(1) if m else F
+    resto = F.split("\n}\n", 1)[1] if "\n}\n" in F else ""
+    resto = "\n".join(l for l in resto.splitlines() if not re.match(r"\s*(Use |Usá |The last line|La última)", l))
+    return formas + "\n" + resto
+
+
+def escribir(c, est, items, dichos, L, idi):
+    t = TXT[idi]
+    lo, hi = L["palabras"]
+    bloques = []
+    for i, g in enumerate(items):
+        bloques.append("[%d] %s · %s (%d outlets)\nSUMMARY: %s\nFULL TEXT: %s" % (
+            i, g["titulo"], g.get("fuente", ""), len(g.get("fuentes") or [1]), g.get("resumen", "")[:600], g.get("texto") or "(not available)"))
+    ds = "\n".join("- %s%s: %s" % (d["quien"] or "a host", (" on " + d["canal"]) if d["canal"] else "", d["texto"]) for d in dichos) or "(none today)"
+    try:
+        from . import imagenes
+        imgs = imagenes.para_el_guion(imagenes.catalogo())
+    except Exception:
+        imgs = ""
+    extra = ""
+    try:
+        extra = estudio.para_el_guion() or ""
+    except Exception:
+        pass
+    pseudo = {"id": "largo", "titulo": " · ".join(g["titulo"] for g in items), "fuente": t["fuente"], "fuentes": [t["fuente"]],
+              "link": "", "tema": items[0].get("tema") or "politica", "otros_titulos": [x for g in items for x in g.get("otros_titulos", [])][:40],
+              "resumen": " ".join([g.get("resumen", "") + " " + (g.get("texto") or "") for g in items] + [d["texto"] for d in dichos])}
+    sistema = guion.SISTEMA + "\n" + t["sistema_extra"]
+    problemas, ep, modelo = None, None, None
+    for intento in range(3):
+        prompt = t["pedido"] % (L["historias"], lo, hi, "\n\n".join(bloques), ds, extra, imgs, _formas())
+        if problemas:
+            prompt += ("\n\nYOUR PREVIOUS SCRIPT WAS REJECTED. Keep what worked and fix ONLY this:\n- " if idi == "en"
+                       else "\n\nTU GUION ANTERIOR FUE RECHAZADO. Mantené lo que estaba bien y corregí SOLO esto:\n- ") + "\n- ".join(problemas[:12])
+        ep, modelo = _ia(prompt, sistema, c)
+        beats, marcas = _aplanar(ep)
+        g = {"beats": beats, "gancho_pantalla": (ep.get("miniatura") or {}).get("texto", "")}
+        problemas = [p for p in guion.verificar(g, pseudo, "largo", c) if not re.search(r"words and a|palabras y un|Clip ", p)]
+        n_pal = sum(len(str(b.get("voz", "")).split()) for b in beats)
+        if n_pal < lo * 0.85:
+            problemas.append(("Too short: %d spoken words; it must have between %d and %d. Add more substance from the FULL TEXT (details, quotes, numbers), not filler."
+                              if idi == "en" else "Muy corto: %d palabras; tienen que ser entre %d y %d. Sumá sustancia del TEXTO COMPLETO, no relleno.") % (n_pal, lo, hi))
+        if n_pal > hi * 1.2:
+            problemas.append(("Too long: %d words, max %d." if idi == "en" else "Muy largo: %d palabras, máximo %d.") % (n_pal, hi))
+        if len(marcas) < 3:
+            problemas.append("At least 3 chapters (cold open + 2 stories or more)." if idi == "en" else "Al menos 3 capítulos.")
+        if not problemas:
+            log("Episodio aprobado (%s, intento %d): %d palabras, %d capítulos, %d bloques" % (modelo, intento + 1, n_pal, len(marcas), len(beats)))
+            return ep, g, marcas, pseudo, modelo
+        log("Episodio rechazado (intento %d): %s" % (intento + 1, "; ".join(problemas[:5])))
+    raise RuntimeError("el verificador rechazó los 3 episodios: " + "; ".join(problemas[:4]))
+
+
+# ---------------------------------------------------------------------------
+# VOZ: toda con la misma voz. Se graba por tomas (varios capítulos juntos) con la voz actuada de Google;
+# si alguna toma falla, se graba TODO con la voz de respaldo (nunca dos voces distintas en un episodio).
+def grabar(g, marcas, rid, c, sin_voz=False):
+    from . import producir, voz
+    beats = g["beats"]
+    tomas, actual, n = [], [], 0
+    for k, (ini, _, _) in enumerate(marcas):
+        fin = marcas[k + 1][0] if k + 1 < len(marcas) else len(beats)
+        cap = list(range(ini, fin))
+        pal = sum(len(str(beats[i].get("voz", "")).split()) for i in cap)
+        if actual and n + pal > 650:
+            tomas.append(actual); actual, n = [], 0
+        actual += cap; n += pal
+    if actual:
+        tomas.append(actual)
+    gap, t0 = c["video"]["pausa_entre_frases"], c["video"]["inicio"]
+    voces = c["voz"].get("gemini_tts", {}).get("voces", [])
+    if voz.gemini_disponible(c) and voces and not sin_voz:
+        voz_g = random.choice(voces)
+        try:
+            partes, palabras, tiempos, t = [], [], [], t0
+            for j, toma in enumerate(tomas):
+                habla = [beats[i] for i in toma]
+                wav = os.path.join(SALIDA, "%s-t%02d.wav" % (rid, j))
+                voz.guion_actuado(habla, voz_g, wav, c)
+                for i, (a, z) in zip(toma, voz.cortar_en_bloques(wav, habla)):
+                    mp3 = os.path.join(SALIDA, "%s-b%03d.mp3" % (rid, i))
+                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "%.3f" % max(0, a - 0.04), "-to", "%.3f" % (z + 0.06), "-i", wav,
+                                    "-ar", "48000", mp3], check=True)
+                    d = duracion(mp3)
+                    pal = voz.tiempos_palabras(beats[i]["voz"], [], d)
+                    partes.append((mp3, t)); tiempos.append((t, d))
+                    palabras += [{"w": w, "a": round(t + x, 3), "b": round(t + y, 3)} for w, x, y in pal]
+                    t += d + gap
+                os.remove(wav)
+            return partes, palabras, tiempos, round(t - gap + c["video"]["final"] + 1.5, 2), "gemini:" + voz_g
+        except Exception as e:
+            log("Voz actuada no disponible para el episodio (%s): grabo todo con la voz de respaldo" % str(e)[:200])
+            for f in os.listdir(SALIDA):
+                if f.startswith(rid + "-"):
+                    os.remove(os.path.join(SALIDA, f))
+    voz_id = c["voz"]["voces"][0]
+    partes, palabras, tiempos, fin = producir.grabar({"beats": beats}, voz_id, rid, c, sin_voz=sin_voz)
+    return partes, palabras, tiempos, fin + 1.5, voz_id
+
+
+# ---------------------------------------------------------------------------
+def miniatura(rid, ep, cat, tema, c, destino):
+    """Miniatura 1280x720: la cara del protagonista recortada + 2 a 4 palabras enormes. Es lo que decide el clic."""
+    from playwright.sync_api import sync_playwright
+    from .comun import MOTOR
+    from . import imagenes
+    m = ep.get("miniatura") or {}
+    im = m.get("imagen") if m.get("imagen") in cat else None
+    if not im:
+        from .fotos import PERSONAS
+        quien = norm(str(m.get("quien", "")))
+        for nom, (clave, pats) in PERSONAS.items():
+            if quien and any(re.search(norm(p), quien) for p in pats):
+                fs = [f for f in imagenes._fotos_de(clave, cat) if cat[f]["tipo"] == "recorte"]
+                if fs:
+                    im = fs[0]; break
+    if not im and m.get("quien"):
+        try:
+            from . import bancos
+            n_b = bancos.buscar(str(m["quien"]))
+            if n_b:
+                cat = imagenes.catalogo(); cat.setdefault(n_b, bancos.catalogo().get(n_b, {"tipo": "fondo"})); im = n_b
+        except Exception as e:
+            log("Foto para la miniatura no disponible:", str(e)[:120])
+    if not im:   # cualquier cara del episodio antes que una miniatura sin cara
+        im = next((b.get("imagen") for b in (ep.get("_beats") or []) if b.get("imagen") in cat), None)
+    src = ""
+    fondo = bool(im) and cat.get(im, {}).get("tipo") != "recorte"
+    if im:
+        src = imagenes.copiar_al_motor(rid, {"beats": [{"imagen": im}]}, cat).get(im, "")
+    texto = html.escape(str(m.get("texto") or ep.get("titulo", ""))[:40].upper())
+    pal = texto.split()
+    if len(pal) > 1:
+        pal[-1] = "<b>%s</b>" % pal[-1]
+    pag = os.path.join(MOTOR, "_mini_%s.html" % rid)
+    open(pag, "w", encoding="utf-8").write("""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(fuentes/anton.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1280px;height:720px;overflow:hidden}
+#R{position:absolute;inset:0;background:radial-gradient(900px 700px at 70%% 40%%,%s,#050505 75%%)}
+#rayas{position:absolute;inset:-200px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 30px,transparent 30px 90px)}
+#t{position:absolute;left:46px;top:70px;width:%dpx;font-family:Anton;font-size:150px;line-height:.98;color:#fff;text-transform:uppercase;
+ -webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:0 10px 0 rgba(0,0,0,.6)}
+#t b{color:%s;font-weight:normal}
+#p{position:absolute;right:-20px;bottom:-10px;height:700px;}
+#p.recorte{filter:drop-shadow(8px 0 0 #fff) drop-shadow(-8px 0 0 #fff) drop-shadow(0 -8px 0 #fff) drop-shadow(0 24px 30px rgba(0,0,0,.7))}
+#p.fondo{right:0;top:0;bottom:0;height:720px;width:720px;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%%)}
+#logo{position:absolute;left:46px;bottom:36px;width:110px;height:110px;border-radius:50%%}
+#barra{position:absolute;left:0;right:0;bottom:0;height:16px;background:%s}
+</style></head><body><div id="R"><div id="rayas"></div>%s<div id="t">%s</div><img id="logo" src="logo.png"><div id="barra"></div></div>
+<script>const t=document.getElementById('t');let f=150;while(f>60&&(t.scrollHeight>560||t.scrollWidth>t.clientWidth)){f-=6;t.style.fontSize=f+'px'}</script>
+</body></html>""" % ("#3a2a00" if tema == "leon" else "#1d1f4a", 700 if src else 1180, "#FFD400", "#FF3B30",
+                    ('<img id="p" class="%s" src="%s">' % ("fondo" if fondo else "recorte", src)) if src else "", " ".join(pal)))
+    with sync_playwright() as p:
+        chrome = os.environ.get("CHROME", "/usr/bin/google-chrome")
+        b = p.chromium.launch(executable_path=chrome if os.path.exists(chrome) else None, args=["--allow-file-access-from-files"])
+        pg = b.new_page(viewport={"width": 1280, "height": 720})
+        pg.goto(__import__("pathlib").Path(pag).resolve().as_uri())
+        pg.wait_for_timeout(1200)
+        pg.screenshot(path=destino, type="jpeg", quality=90)
+        b.close()
+    os.remove(pag)
+    return destino
+
+
+def caras(g, cat):
+    """Ningún bloque de charla sin una foto real: si le falta, usa las fotos del capítulo (las de las personas de esa historia),
+    alternándolas para que la imagen cambie. Los gráficos (dato, comparación, lista) quedan limpios."""
+    beats = g["beats"]
+    por_cap = {}
+    for b in beats:
+        if b.get("imagen") in cat:
+            por_cap.setdefault(b.get("_cap", 0), []).append(b["imagen"])
+    todas = [im for ims in por_cap.values() for im in ims]
+    k = 0
+    for i, b in enumerate(beats):
+        if b.get("imagen") in cat or b.get("visual") in ("dato", "comparacion", "lista"):
+            continue
+        fotos = por_cap.get(b.get("_cap", 0)) or todas
+        fotos = [f for f in dict.fromkeys(fotos)]
+        if not fotos:
+            continue
+        previa = beats[i - 1].get("imagen") if i else None
+        opciones = [f for f in fotos if f != previa] or fotos
+        b["imagen"] = opciones[k % len(opciones)]; k += 1
+        texto = " ".join(str(b.get(x, "")) for x in ("voz", "pantalla"))
+        if cat[b["imagen"]]["tipo"] == "recorte" and b.get("visual") != "cita" and re.search(r"[\"“«]", texto):
+            b.pop("imagen")
+    con = sum(1 for b in beats if b.get("imagen") in cat)
+    log("Fotos reales en %d de %d bloques" % (con, len(beats)))
+
+
+def _mmss(s):
+    s = int(s)
+    return "%d:%02d:%02d" % (s // 3600, s % 3600 // 60, s % 60) if s >= 3600 else "%d:%02d" % (s // 60, s % 60)
+
+
+def descripcion(ep, capitulos, items, marcas, c, idi):
+    lin = [str(ep.get("descripcion", "")).strip(), ""]
+    lin += [("⏱️ Chapters" if idi == "en" else "⏱️ Capítulos")]
+    lin += ["%s %s" % (_mmss(t), tit) for t, tit in capitulos]
+    usadas = sorted({m[2] for m in marcas if isinstance(m[2], int) and 0 <= m[2] < len(items)})
+    if usadas:
+        lin += ["", ("📰 Sources:" if idi == "en" else "📰 Fuentes:")]
+        lin += ["- %s (%s)%s" % (items[i]["titulo"][:90], items[i].get("fuente", ""), (" " + items[i]["link"]) if items[i].get("link") else "") for i in usadas]
+    lin += ["", ("Satire and political commentary. Voice generated with AI; facts and quotes come from the sources above."
+                 if idi == "en" else "Sátira y opinión política. Voz generada con IA; los datos y las citas salen de las fuentes de arriba.")]
+    if c.get("firma"):
+        lin.append(c["firma"])
+    tags = [("#" + str(h).lstrip("#").replace(" ", "")) for h in (ep.get("hashtags") or [])][:3]
+    if tags:
+        lin += ["", " ".join(tags)]
+    return "\n".join(lin)[:4900]
+
+
+# ---------------------------------------------------------------------------
+def producir(prueba=False):
+    from . import producir as P, imagenes, aprender
+    c, est = cfg(), leer_estado()
+    L, idi = conf(c), estudio._idioma(c)
+    t = TXT[idi]
+    if prueba and os.environ.get("VL_EPISODIO_JSON"):
+        ep = json.load(open(os.environ["VL_EPISODIO_JSON"], encoding="utf-8"))
+        items = ep.pop("_items", [{"titulo": "Test story", "fuente": "Test", "link": ""}])
+        beats, marcas = _aplanar(ep); g = {"beats": beats}; modelo = "ejemplo"
+        pseudo = {"titulo": "test", "fuente": t["fuente"], "fuentes": [t["fuente"]], "tema": "politica", "resumen": "", "otros_titulos": []}
+    else:
+        if not os.environ.get("GEMINI_API_KEY"):
+            raise RuntimeError("Sin GEMINI_API_KEY no se puede escribir el episodio")
+        items, dichos = material(c, est, L)
+        if len(items) < 3:
+            raise RuntimeError("Hay solo %d noticias: no alcanza para un episodio" % len(items))
+        log("Material: %d historias (%d con texto completo) y %d frases de radios/podcasts" % (
+            len(items), sum(1 for x in items if x.get("texto")), len(dichos)))
+        ep, g, marcas, pseudo, modelo = escribir(c, est, items, dichos, L, idi)
+    # imágenes de apoyo (mismo circuito que los reels)
+    try:
+        imagenes.preparar()
+    except Exception as e:
+        log("Imágenes no disponibles:", e)
+    cat = imagenes.catalogo()
+    imagenes.validar(g, cat)
+    try:
+        from . import bancos
+        cat = bancos.completar_guion(g, cat)
+    except Exception as e:
+        log("Bancos de imágenes no disponibles:", e)
+    imagenes.foto_en_gancho(g, cat)
+    try:
+        cat = imagenes.mejorar(g, cat)
+    except Exception as e:
+        log("Comparación de fotos no disponible:", e)
+    caras(g, cat)
+    rid = "largo-" + ahora().strftime("%Y%m%d-%H%M") + "-" + slug(ep.get("titulo", "episodio"), 24)
+    os.makedirs(SALIDA, exist_ok=True)
+    partes, palabras, tiempos, fin, voz_id = grabar(g, marcas, rid, c, sin_voz=prueba and not P._hay_tts())
+    tema = os.environ.get("VL_TEMA") or aprender.elegir(est, "tema_visual", c["video"]["temas_visuales"])
+    spec = P.armar_spec(rid, g, pseudo, tiempos, palabras, fin, tema, c)
+    spec["formato"] = "h"
+    capitulos = []
+    for i, tit, hist in marcas:
+        t_ini = 0.0 if not capitulos else round(tiempos[i][0], 2)
+        capitulos.append((t_ini, tit))
+    spec["capitulos"] = [{"t0": a, "titulo": b.upper()} for a, b in capitulos]
+    spec["fuente"] = capitulos[0][1].upper() if capitulos else ""
+    for b in spec["beats"]:
+        k = b.pop("_cap", 0)
+        if b.get("visual") == "titular":
+            hist = marcas[k][2] if k < len(marcas) else -1
+            b["medio"] = items[hist].get("fuente", "") if isinstance(hist, int) and 0 <= hist < len(items) else t["fuente"]
+    rutas = imagenes.copiar_al_motor(rid, g, cat) if cat else {}
+    for b in spec["beats"]:
+        if b.get("imagen") in rutas:
+            b["img"], b["img_tipo"] = rutas[b["imagen"]], cat[b["imagen"]]["tipo"]
+            if cat[b["imagen"]].get("credito"):
+                b["credito"] = cat[b["imagen"]]["credito"]
+    audio = os.path.join(SALIDA, rid + ".m4a")
+    P.armar_audio(partes, P.eventos_sonido(spec), fin, audio, c)
+    video = os.path.join(SALIDA, rid + ".mp4")
+    t0 = time.time()
+    P.render(rid, spec, audio, video, ancho=1920, alto=1080, fps=L["fps"])
+    for p, _ in partes:
+        if os.path.exists(p):
+            os.remove(p)
+    os.remove(audio)
+    ep["_beats"] = g["beats"]
+    mini = miniatura(rid, ep, cat, tema, c, os.path.join(SALIDA, rid + "-mini.jpg"))
+    log("Episodio %s listo: %s (render %d s)" % (rid, _mmss(fin), time.time() - t0))
+    d = leer()
+    d["videos"][rid] = {"id": rid, "creado": iso(), "titulo": str(ep.get("titulo", ""))[:95], "duracion": fin, "voz": voz_id,
+                        "motor_guion": modelo, "capitulos": capitulos, "descripcion": descripcion(ep, capitulos, items, marcas, c, idi),
+                        "tags": [str(x) for x in (ep.get("tags") or [])][:15], "estado": "listo", "prueba": prueba,
+                        "noticia": {"titulo": str(ep.get("titulo", "")), "fuente": t["fuente"]},
+                        "guion": {"beats": [{k: v for k, v in b.items() if k in ("visual", "voz")} for b in g["beats"]]},
+                        "historias": [items[m[2]]["titulo"] for m in marcas if isinstance(m[2], int) and 0 <= m[2] < len(items)]}
+    guardar(d)
+    return rid, video, mini
+
+
+def publicar(rid, video, mini):
+    from . import youtube, meta, github
+    c = cfg(); L = conf(c)
+    d = leer(); v = d["videos"][rid]
+    if L["youtube"] and youtube.activo():
+        try:
+            vid = youtube.subir(video, v["titulo"], v["descripcion"], v["tags"], corto=False)
+            v["youtube_id"] = vid
+            try:
+                youtube.miniatura(vid, mini)
+            except Exception as e:
+                log("No pude poner la miniatura (¿canal sin verificar por teléfono?):", str(e)[:200])
+                v["miniatura_pendiente"] = True
+        except youtube.BloqueoPrivado as e:
+            v["youtube_id"] = str(e); v["youtube_privado"] = True
+            log("YouTube dejó el episodio en privado (falta la auditoría de la API).")
+        except Exception as e:
+            log("YouTube falló:", str(e)[:300])
+    if L["facebook"] and c.get("meta", {}).get("pagina_id"):
+        try:
+            tok = meta.token_pagina()
+            v["facebook_id"] = meta.publicar_video_largo(video, v["titulo"], v["descripcion"], tok, miniatura=mini)["id"]
+            log("Episodio publicado en Facebook:", v["facebook_id"])
+        except Exception as e:
+            log("Facebook falló:", str(e)[:300])
+    v["estado"] = "publicado" if (v.get("youtube_id") and not v.get("youtube_privado")) or v.get("facebook_id") else "sin_publicar"
+    v["publicado"] = iso()
+    # el archivo queda en GitHub para bajarlo (y subirlo a mano si YouTube todavía no lo acepta por la API)
+    if github.activo():
+        try:
+            a = github.subir_asset(video); github.subir_asset(mini)
+            v["descarga"] = a["browser_download_url"]
+            enlaces = []
+            if v.get("youtube_id") and not v.get("youtube_privado"):
+                enlaces.append("▶️ YouTube: https://youtu.be/%s" % v["youtube_id"])
+            if v.get("facebook_id"):
+                enlaces.append("📘 Facebook: https://www.facebook.com/%s" % v["facebook_id"])
+            nota = ("" if not v.get("youtube_privado") else
+                    "\n\n⚠️ YouTube lo dejó en **privado** hasta que aprueben la auditoría de la API. Si querés, bajalo y subilo a mano "
+                    "desde YouTube Studio con este título, descripción y miniatura.")
+            github.avisar("🎬 Episodio largo · " + v["titulo"][:70],
+                          "**Duración:** %s\n\n%s\n\n[⬇️ Video](%s) · [🖼️ Miniatura](%s)\n\n**Título:** %s\n\n**Descripción:**\n```\n%s\n```%s" % (
+                              _mmss(v["duracion"]), "\n".join(enlaces) or "No se publicó en ninguna red (mirá el detalle en Actions).",
+                              a["browser_download_url"], a["browser_download_url"].replace(os.path.basename(video), os.path.basename(mini)),
+                              v["titulo"], v["descripcion"], nota))
+        except Exception as e:
+            log("No pude subir el episodio a GitHub:", str(e)[:200])
+    guardar(d)
+    for f in (video, mini, video.replace(".mp4", ".jpg")):
+        if os.path.exists(f):
+            os.remove(f)
+
+
+def toca_hoy(c, forzar=False):
+    L = conf(c)
+    if forzar:
+        return True
+    if not L["activo"] or c.get("pausado"):
+        log("Videos largos desactivados (config.json → largo.activo)."); return False
+    if ahora().weekday() not in L["dias"]:
+        log("Hoy no toca episodio largo."); return False
+    hoy = ahora().date().isoformat()
+    if any(v.get("creado", "")[:10] == hoy and not v.get("prueba") for v in leer()["videos"].values()):
+        log("El episodio de hoy ya se hizo."); return False
+    return True
+
+
+def main():
+    arg = sys.argv[1] if len(sys.argv) > 1 else ""
+    c = cfg()
+    if arg == "prueba":
+        rid, video, mini = producir(prueba=True)
+        log("Prueba lista:", video, mini); return
+    if not toca_hoy(c, forzar=(arg == "forzar")):
+        return
+    rid, video, mini = producir()
+    publicar(rid, video, mini)
+
+
+if __name__ == "__main__":
+    main()
