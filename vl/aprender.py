@@ -1,0 +1,117 @@
+# -*- coding: utf-8 -*-
+"""
+APRENDIZAJE · cómo decide el sistema qué hacer (y cómo mejora solo)
+==================================================================
+Cada decisión es un "brazo" con historial de aciertos (muestreo de Thompson): al principio explora,
+y a medida que hay datos elige más seguido lo que rinde, sin dejar de probar lo demás.
+
+LO QUE IMPORTA (aprende fuerte): tema de la noticia · tono · tipo de gancho · cierre · duración · horario · voz
+VARIEDAD (aprende suave):        tema visual
+
+PUNTAJE DE CADA REEL (comparado con los últimos 60 reels de la página, percentil 0 a 1):
+  comentarios por alcance (el debate es lo que te da visibilidad) ......... 25 %
+  compartidos por alcance (la señal que más pesa en Instagram) ............ 20 %
+  tiempo visto respecto de la duración (retención) ........................ 15 %
+  los que NO lo pasaron de largo al principio (1 - tasa de salteo) ........ 15 %
+  alcance ................................................................. 10 %
+  me gusta por alcance .................................................... 10 %
+  guardados por alcance ...................................................  5 %
+A las 24 h se acredita el 40 % con datos provisorios y a las 72 h el 60 % restante.
+Además, los mejores y peores ganchos (y los motivos de tus descartes) se le pasan a la IA en cada guion.
+"""
+import random, math
+
+FOCO = ("tema", "tono", "gancho_tipo", "cierre", "duracion", "hora", "voz", "imagenes", "angulo")
+PESOS = {"comments": 0.25, "shares": 0.20, "visto": 0.15, "no_salteo": 0.15, "reach": 0.10, "likes": 0.10, "saved": 0.05}
+
+
+def _brazo(estado, grupo, clave):
+    return estado["brazos"].setdefault(grupo, {}).setdefault(clave, {"ok": 0.0, "mal": 0.0, "usos": 0})
+
+
+def muestra(estado, grupo, clave):
+    b = _brazo(estado, grupo, clave)
+    return random.betavariate(1 + b["ok"], 1 + b["mal"])
+
+
+def elegir(estado, grupo, opciones, exploracion_minima=None):
+    opciones = list(opciones)
+    if not opciones:
+        return None
+    if exploracion_minima is None:
+        exploracion_minima = 0.12 if grupo in FOCO else 0.5
+    if random.random() < exploracion_minima:
+        return random.choice(opciones)
+    return max(opciones, key=lambda o: muestra(estado, grupo, o))
+
+
+def marcar_uso(estado, grupo, clave):
+    _brazo(estado, grupo, clave)["usos"] += 1
+
+
+def bucket_duracion(seg, c):
+    for k, (lo, hi) in c["video"]["duraciones"].items():
+        if seg <= hi + 4:
+            return k
+    return list(c["video"]["duraciones"])[-1]
+
+
+def senales(m, dur):
+    alc = max(1, m.get("reach") or 0)
+    s = {"reach": math.log10(alc),
+         "shares": (m.get("shares") or 0) / alc,
+         "saved": (m.get("saved") or 0) / alc,
+         "likes": (m.get("likes") or 0) / alc,
+         "comments": (m.get("comments") or 0) / alc,
+         "visto": min(1.5, (m.get("ig_reels_avg_watch_time") or 0) / 1000.0 / max(1, dur))}
+    if m.get("reels_skip_rate") is not None:
+        sk = m["reels_skip_rate"]
+        s["no_salteo"] = 1 - (sk / 100 if sk > 1 else sk)
+    return s
+
+
+def _percentil(v, h):
+    if not h:
+        return 0.5
+    return (sum(1 for x in h if x < v) + 0.5 * sum(1 for x in h if x == v)) / len(h)
+
+
+def puntaje(estado, reel, etapa):
+    m = reel.get("metricas_" + etapa) or {}
+    s = senales(m, reel.get("duracion", 30))
+    otros = sorted([r for r in estado["reels"].values() if r is not reel and r.get("metricas_" + etapa)],
+                   key=lambda r: r.get("publicado", ""))[-60:]
+    hist = [senales(r["metricas_" + etapa], r.get("duracion", 30)) for r in otros]
+    tot = peso = 0.0
+    for k, w in PESOS.items():
+        if k not in s:
+            continue
+        h = [x[k] for x in hist if k in x]
+        tot += w * (_percentil(s[k], h) if len(h) >= 3 else 0.5)
+        peso += w
+    return round(tot / peso, 4) if peso else 0.5
+
+
+def acreditar(estado, reel, etapa):
+    p = puntaje(estado, reel, etapa)
+    reel["puntaje_" + etapa] = p
+    reel["puntaje"] = p
+    w_total = {"24h": 0.4, "72h": 0.6}.get(etapa, 0)
+    if sum(1 for r in estado["reels"].values() if r.get("metricas_" + etapa)) < 4:
+        reel.setdefault("pendiente_acreditar", []).append(etapa)
+        return p
+    for grupo, clave in reel.get("brazos", []):
+        w = w_total * (1.0 if grupo in FOCO else 0.5)
+        b = _brazo(estado, grupo, clave)
+        b["ok"] += round(w * p, 4)
+        b["mal"] += round(w * (1 - p), 4)
+    reel.setdefault("acreditado", []).append(etapa)
+    return p
+
+
+def reacreditar_pendientes(estado):
+    for r in estado["reels"].values():
+        for etapa in list(r.get("pendiente_acreditar", [])):
+            if sum(1 for x in estado["reels"].values() if x.get("metricas_" + etapa)) >= 4:
+                r["pendiente_acreditar"].remove(etapa)
+                acreditar(estado, r, etapa)

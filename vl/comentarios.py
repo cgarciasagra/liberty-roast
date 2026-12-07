@@ -1,0 +1,213 @@
+# -*- coding: utf-8 -*-
+"""
+RESPUESTAS A COMENTARIOS · conversa con los que comentan (Instagram y Facebook)
+==============================================================================
+Cada respuesta es educada, con ironía suave, y termina con una pregunta concreta: así el que comentó
+(sobre todo el que no está de acuerdo) vuelve a escribir, y cada vuelta suma comentarios y alcance.
+- Prioriza los comentarios con más "me gusta" (son los que más gente ve).
+- NO responde insultos, amenazas, spam ni odio: discutir con eso no suma y puede traer reportes.
+- Sigue la charla como máximo 'max_por_hilo' veces por persona (después se corta, para no quedar en una pelea eterna).
+- Límites por reel y por día, y pausas entre respuestas, para que Meta no lo tome como spam.
+- Cada respuesta pasa por el verificador: sin insultos, sin datos inventados, corta y con pregunta.
+- Modo ENSAYO (config.json → respuestas.ensayo = true): no publica nada, te muestra en un aviso de GitHub lo que habría
+  respondido. Cuando te guste cómo responde, pasalo a false.
+No se guarda el texto de nadie: solo los identificadores de los comentarios ya vistos.
+"""
+import os, re, json, time, random
+from .comun import cfg, leer_estado, guardar_estado, ahora, iso, desde_iso, norm, log
+from . import meta, guion, github
+
+SISTEMA_R = """You manage the comments for LIBERTY ROAST, a pro-Trump political humor page for American audiences, run from outside the US.
+You reply in natural American English, polite, funny, with light irony. Never aggressive.
+Goal: the person replies again, and other readers see the page has arguments.
+RULES:
+1. Max 2 sentences and 220 characters.
+2. Irony about IDEAS and politicians, never about the person: no mocking spelling, age, looks, where they live or education. Zero insults.
+3. End with a concrete, open question about the topic that makes them want to answer (e.g. "What would you have done instead?").
+   Never ask people to comment, like or share.
+4. Only facts that are in the story I give you. If you don't have the fact, ask instead of claiming.
+5. DO NOT reply (responder=false) if the comment insults, threatens, is spam, is hate speech, or makes no sense.
+6. Supporters: thank them briefly, with good vibes, and add a question. Neutral people: invite their opinion.
+7. Every reply tailored: answer what THAT person said, with their words and argument. You may use their name sometimes.
+   Never repeat openings or phrases from the page's previous replies (I give you the latest ones).
+8. If someone asks whether replies are automated, say naturally that the page uses an AI assistant to help reply.
+9. Never claim to be American or a US voter.
+Return ONLY a JSON: [{"i": <comment number>, "tipo": "opositor|aliado|neutro|agresivo|spam", "responder": true|false, "respuesta": "..."}]"""
+
+AGRESIVOS = ["kill you", "kill yourself", "kys", "i hope you die", "hope you die", "f*** you", "fuck you", "piece of shit", "bitch", "retard", "shoot"]
+OBJ = {"activo": True, "ensayo": True, "max_por_reel": 6, "max_por_dia": 30, "max_por_hilo": 2, "horas": 72, "pausa_segundos": [8, 18]}
+
+
+def _apto(txt):
+    t = norm(txt)
+    if len(re.findall(r"[a-z]{2,}", t)) < 3:          # emojis sueltos, "jaja", una palabra: no hay de qué charlar
+        return False
+    if re.search(r"https?://|www\.|\bwhatsapp\b|\btelegram\b|\bcrypto\b|\bdm me\b", t):
+        return False
+    return not any(a in t for a in AGRESIVOS)
+
+
+def _parecida(a, b):
+    pa, pb = set(re.findall(r"[a-z]{3,}", norm(a))), set(re.findall(r"[a-z]{3,}", norm(b)))
+    arranque = norm(a).split()[:3] == norm(b).split()[:3]
+    return arranque or (pa and pb and len(pa & pb) / min(len(pa), len(pb)) >= 0.6)
+
+
+def _verificar(resp, noticia, c, ultimas=()):
+    if any(_parecida(resp, u) for u in ultimas):
+        return "se parece a una respuesta anterior"
+    t = " " + norm(resp) + " "
+    if not resp or len(resp) > 300:
+        return "largo"
+    if "?" not in resp:
+        return "sin pregunta"
+    for p in c["ia"]["palabras_prohibidas"]:
+        if re.search(r"\b%s(s|es)?\b" % re.escape(norm(p)), t):
+            return "palabra prohibida"
+    if any(p in t for p in ("comment below", "like and share", "share this", "follow us", "follow the page")):
+        return "pide interacción"
+    fuente = noticia.get("titulo", "") + " " + " ".join(noticia.get("fuentes", []))
+    nums = {re.sub(r"[.,]", "", n) for n in guion.NUM.findall(fuente)}
+    for n in guion.NUM.findall(resp):
+        if re.sub(r"[.,]", "", n) not in nums and len(n) > 1:
+            return "número que no está en la noticia"
+    return None
+
+
+def _nombre(x):
+    a = (x.get("autor") or "").strip()
+    return ("@" + a) if x.get("red") == "ig" else (a.split()[0] if a else "")
+
+
+def _ia(r, lote, c, ultimas=()):
+    """Pide las respuestas de un lote de comentarios de un mismo reel."""
+    beats = " / ".join(b["voz"] for b in r["guion"]["beats"])[:900]
+    lineas = ["STORY OF THE REEL: " + r["noticia"]["titulo"], "WHAT THE REEL SAID: " + beats, ""]
+    if ultimas:
+        lineas += ["LATEST PAGE REPLIES (don't repeat their openings or phrases):"] + ["- " + u for u in ultimas[-15:]] + [""]
+    lineas.append("COMMENTS:")
+    for i, x in enumerate(lote):
+        if x.get("previo"):
+            lineas.append("[%d] (follow-up, %s) The page had replied: \"%s\" → and they answered: \"%s\"" % (i, _nombre(x), x["previo"], x["texto"][:400]))
+        else:
+            lineas.append("[%d] (%s, %d likes) %s" % (i, _nombre(x), x.get("likes") or 0, x["texto"][:400]))
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    import requests
+    for modelo in c["ia"]["modelos_gemini"]:
+        url = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo
+        body = {"systemInstruction": {"parts": [{"text": SISTEMA_R}]}, "contents": [{"role": "user", "parts": [{"text": "\n".join(lineas)}]}],
+                "generationConfig": {"temperature": 0.9, "responseMimeType": "application/json"}}
+        try:
+            rr = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=120)
+            if rr.status_code in (400, 404, 429):
+                continue
+            rr.raise_for_status()
+            txt = "".join(p.get("text", "") for p in rr.json()["candidates"][0]["content"]["parts"] if not p.get("thought"))
+            out = json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip()).strip())
+            return out if isinstance(out, list) else out.get("respuestas", [])
+        except Exception as e:
+            log("IA respuestas (%s): %s" % (modelo, str(e)[:150]))
+    return []
+
+
+def _recolectar(r, red, tok, c, est, propio):
+    """Comentarios nuevos y seguimientos de un reel en una red."""
+    R = {**OBJ, **c.get("respuestas", {})}
+    vistos = set(est.setdefault("comentarios_vistos", []))
+    hilos = est.setdefault("hilos", {})
+    mid = r.get("media_id") if red == "ig" else r.get("facebook_id")
+    if not mid:
+        return []
+    leer, respuestas = (meta.ig_comentarios, meta.ig_respuestas) if red == "ig" else (meta.fb_comentarios, meta.fb_respuestas)
+    out = []
+    for cm in leer(mid, tok):
+        k = red + ":" + cm["id"]
+        if propio(cm):
+            continue
+        if k in hilos:                       # ya le respondimos: ¿contestó?
+            h = hilos[k]
+            if h["n"] >= R["max_por_hilo"]:
+                continue
+            for rp in respuestas(cm["id"], tok):
+                kr = red + ":" + rp["id"]
+                if kr in vistos or propio(rp) or rp["autor"] != cm["autor"]:
+                    continue
+                est["comentarios_vistos"].append(kr)
+                if _apto(rp["texto"]):
+                    out.append({"red": red, "id": cm["id"], "hilo": k, "texto": rp["texto"], "previo": h["ultima"], "likes": 99, "autor": cm["autor"]})
+            continue
+        if k in vistos:
+            continue
+        est["comentarios_vistos"].append(k)
+        if _apto(cm["texto"]):
+            out.append({"red": red, "id": cm["id"], "hilo": k, "texto": cm["texto"], "likes": cm.get("likes") or 0, "autor": cm["autor"]})
+    return out
+
+
+def main():
+    c, est = cfg(), leer_estado()
+    R = {**OBJ, **c.get("respuestas", {})}
+    if c.get("pausado") or not R["activo"]:
+        log("Respuestas desactivadas."); return
+    if not os.environ.get("GEMINI_API_KEY"):
+        log("Sin GEMINI_API_KEY no respondo comentarios (las respuestas fijas parecen spam)."); return
+    hoy = ahora().date().isoformat()
+    cont = est.setdefault("respuestas_dia", {})
+    if cont.get("fecha") != hoy:
+        cont.update({"fecha": hoy, "n": 0})
+    tok = meta.token_pagina()
+    yo_ig = c.get("usuario_instagram", "").lstrip("@").lower()
+    yo_fb = c["meta"].get("pagina_id", "")
+    propio = lambda x: (x.get("autor", "").lower() == yo_ig) or (yo_fb and x.get("autor_id") == yo_fb)
+    reels = [r for r in est["reels"].values() if r["estado"] == "publicado" and r.get("publicado")
+             and (ahora() - desde_iso(r["publicado"])).total_seconds() < R["horas"] * 3600]
+    ensayo, informe = R["ensayo"], []
+    for r in sorted(reels, key=lambda x: x["publicado"], reverse=True):
+        if cont["n"] >= R["max_por_dia"]:
+            break
+        cands = []
+        for red in ("ig", "fb"):
+            try:
+                cands += _recolectar(r, red, tok, c, est, propio)
+            except meta.ErrorMeta as e:
+                log("No pude leer comentarios %s de %s: %s" % (red, r["id"], e))
+        hechos = r.setdefault("respuestas", 0)
+        lugar = max(0, min(R["max_por_reel"] - hechos, R["max_por_dia"] - cont["n"]))
+        cands = sorted(cands, key=lambda x: -(x.get("likes") or 0))[:lugar]
+        if not cands:
+            continue
+        ultimas = est.setdefault("ultimas_respuestas", [])
+        for x in _ia(r, cands, c, ultimas):
+            i = x.get("i")
+            if not isinstance(i, int) or not (0 <= i < len(cands)) or not x.get("responder"):
+                continue
+            cm, resp = cands[i], str(x.get("respuesta", "")).strip()
+            err = _verificar(resp, r["noticia"], c, ultimas)
+            if err:
+                log("Respuesta descartada (%s): %s" % (err, resp[:80])); continue
+            ultimas.append(resp); del ultimas[:-60]
+            if ensayo:
+                informe.append("- **[%s · %s]** %s\n  → _%s_" % (cm["red"].upper(), x.get("tipo", "?"), cm["texto"][:200], resp))
+                continue
+            try:
+                (meta.ig_responder if cm["red"] == "ig" else meta.fb_responder)(cm["id"], resp, tok)
+            except meta.ErrorMeta as e:
+                log("No pude responder:", e); continue
+            h = est["hilos"].setdefault(cm["hilo"], {"n": 0, "reel": r["id"]})
+            h.update({"n": h["n"] + 1, "ultima": resp, "t": iso()})
+            r["respuestas"] = r.get("respuestas", 0) + 1
+            cont["n"] += 1
+            log("Respondí (%s, %s): %s" % (cm["red"], x.get("tipo"), resp))
+            guardar_estado(est)
+            time.sleep(random.uniform(*R["pausa_segundos"]))
+    est["comentarios_vistos"] = est.get("comentarios_vistos", [])[-6000:]
+    guardar_estado(est)
+    if ensayo and informe:
+        github.avisar_o_sumar("🧪 Ensayo de respuestas a comentarios",
+                              "Esto es lo que **habría respondido** (no se publicó nada). Si te gusta, poné `\"ensayo\": false` en config.json → respuestas.\n\n"
+                              + "\n".join(informe))
+        log("Ensayo: %d respuestas propuestas (no se publicó nada)" % len(informe))
+
+
+if __name__ == "__main__":
+    main()

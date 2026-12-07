@@ -1,0 +1,273 @@
+"""
+CLIPS DE AUDIO REALES · "¿Escuchaste lo que dijo…?"
+===================================================
+Busca, en los canales de YouTube configurados (config.json → clips.fuentes), el fragmento más jugoso de los
+videos recientes: lee los subtítulos automáticos, la IA elige 7 a 25 segundos que se entiendan solos y
+el sistema baja SOLO ese pedazo de audio. En el reel suena la voz real, con fotos de quien habla, subtítulos
+y una barra de audio animada; después la respuesta irónica de la página.
+
+También podés subir clips propios a la carpeta clips/ (mp3, mp4, m4a, wav; hasta 30 s) con el nombre de quién
+habla: "fantino-dice-que-....mp4". El sistema los transcribe solo.
+
+⚠️ Riesgo: los dueños de esos videos pueden reclamar derechos (sobre todo canales de TV como C5N o TN).
+Por eso: fragmentos cortos, siempre con comentario propio, crédito en pantalla y nunca atribuyendo la frase a una
+persona si no está claro que es ella la que habla (si no, se dice "lo que se dijo en <canal>").
+"""
+import os, re, sys, json, glob, base64, subprocess, datetime
+import requests
+from .comun import RAIZ, cfg, log, norm, slug, ahora, iso, leer_estado, guardar_estado, duracion
+
+CARPETA = os.path.join(RAIZ, "clips")
+AUTO = os.path.join(CARPETA, "_auto")
+INDICE = os.path.join(AUTO, "indice.json")
+EXT = (".mp3", ".mp4", ".m4a", ".wav", ".ogg", ".webm")
+
+
+def catalogo():
+    try:
+        return json.load(open(INDICE, encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _guardar(ind):
+    os.makedirs(AUTO, exist_ok=True)
+    json.dump(ind, open(INDICE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def disponibles(horas=72):
+    """Clips listos y recientes que todavía no se usaron."""
+    corte = (ahora() - datetime.timedelta(hours=horas)).isoformat()
+    return {k: v for k, v in catalogo().items()
+            if not v.get("usado") and v.get("fecha", "") >= corte[:19] and os.path.exists(os.path.join(RAIZ, v["archivo"]))}
+
+
+def marcar_usado(cid):
+    ind = catalogo()
+    if cid in ind:
+        ind[cid]["usado"] = iso()
+        _guardar(ind)
+
+
+class Bloqueado(RuntimeError):
+    pass
+
+
+def _ytdlp(args, timeout=240):
+    r = subprocess.run([sys.executable, "-m", "yt_dlp", "--no-warnings", "--quiet"] + args,
+                       capture_output=True, text=True, timeout=timeout)
+    if r.returncode == 0:
+        return r.stdout
+    err = (r.stderr or r.stdout)[-300:]
+    if re.search(r"not a bot|Sign in|cookies", err, re.I):
+        raise Bloqueado(err)   # YouTube pide verificación: no se intenta esquivar
+    raise RuntimeError(err)
+
+
+def _gemini_json(prompt, c):
+    for modelo in c["ia"]["modelos_gemini"]:
+        url = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo
+        body = {"contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4}}
+        r = requests.post(url, json=body, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=120)
+        if r.status_code != 200:
+            continue
+        txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"] if not p.get("thought"))
+        return json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip()).strip())
+    raise RuntimeError("la IA no respondió")
+
+
+def transcribir(ruta, c):
+    """Transcripción textual de un audio corto con Gemini."""
+    mp3 = ruta + ".tx.mp3"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ruta, "-t", "40", "-ac", "1", "-b:a", "64k", mp3], check=True)
+    datos = base64.b64encode(open(mp3, "rb").read()).decode()
+    os.remove(mp3)
+    for modelo in c["ia"]["modelos_gemini"]:
+        url = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo
+        body = {"contents": [{"parts": [{"inlineData": {"mimeType": "audio/mp3", "data": datos}},
+                                        {"text": "Transcribe verbatim, in English, what is said. Only the transcription, no quotation marks."}]}]}
+        r = requests.post(url, json=body, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=120)
+        if r.status_code == 200:
+            return "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"]).strip()
+    raise RuntimeError("no pude transcribir")
+
+
+def _subtitulos(meta):
+    """Subtítulos (automáticos o manuales) en español → [(segundo, texto)]."""
+    pistas = {}
+    for k in ("subtitles", "automatic_captions"):
+        for lang, lst in (meta.get(k) or {}).items():
+            if lang.startswith("es"):
+                pistas.setdefault(lang, lst)
+    for lang in sorted(pistas, key=lambda x: (x != "es-orig", x != "es", len(x))):
+        url = next((f["url"] for f in pistas[lang] if f.get("ext") == "json3"), None)
+        if not url:
+            continue
+        j = requests.get(url, timeout=60).json()
+        segs = []
+        for ev in j.get("events", []):
+            txt = "".join(s.get("utf8", "") for s in ev.get("segs", []) or []).replace("\n", " ").strip()
+            if txt:
+                segs.append((ev.get("tStartMs", 0) / 1000.0, txt))
+        if segs:
+            return segs
+    return []
+
+
+def _elegir_fragmento(meta, fuente, segs, c):
+    lineas, total = [], 0
+    for s, t in segs:
+        l = "[%d] %s" % (int(s), t)
+        total += len(l)
+        if total > 45000:
+            break
+        lineas.append(l)
+    prompt = """Sos editor de VARA LIBERTARIA (página argentina de humor político a favor de Milei).
+Video: "%s" · canal: %s (%s).
+Abajo está la transcripción con el segundo de inicio de cada línea. Elegí EL fragmento más jugoso para un reel:
+una frase política fuerte, polémica o reveladora (un dato, una contradicción, una chicana, un anuncio), que se entienda
+sola, de 7 a 25 segundos. Si el canal es opositor, buscá algo que se pueda rebatir; si es afín, algo que pegue.
+Si no hay nada político que valga la pena, devolvé {"nada": true}.
+Devolvé SOLO JSON: {"inicio": <segundo>, "fin": <segundo>, "texto": "<lo que se dice, textual>",
+"quien": "<nombre de quien habla SOLO si el título o la propia frase lo dejan clarísimo; si no, vacío>",
+"tema": "<de qué habla, 3 a 8 palabras>", "por_que": "<por qué sirve, 1 línea>"}
+
+TRANSCRIPCIÓN:
+%s""" % (meta.get("title", ""), fuente["nombre"], fuente.get("bando", "afin"), "\n".join(lineas))
+    return _gemini_json(prompt, c)
+
+
+def buscar_nuevos(c=None, maximo=1, presupuesto_seg=300):
+    """Revisa los canales y deja listos hasta 'maximo' clips nuevos. Nunca rompe la producción si falla."""
+    import time
+    c = c or cfg()
+    C = c.get("clips", {})
+    if not C.get("activo") or not C.get("youtube_auto") or not os.environ.get("GEMINI_API_KEY"):
+        return 0
+    est = leer_estado()
+    vistos = set(est.get("clips_revisados", []))
+    ind, nuevos, t0 = catalogo(), 0, time.time()
+    fuentes = list(C.get("fuentes", []))
+    import random
+    random.shuffle(fuentes)
+    for f in fuentes:
+        if nuevos >= maximo or time.time() - t0 > presupuesto_seg:
+            break
+        try:
+            lista = json.loads(_ytdlp(["--flat-playlist", "--playlist-end", "4", "-J", f["url"]], 90))
+        except Exception as e:
+            log("Clips: no pude leer %s (%s)" % (f["nombre"], str(e)[:120])); continue
+        for e in (lista.get("entries") or [])[:4]:
+            vid = e.get("id")
+            if not vid or vid in vistos:
+                continue
+            url = "https://www.youtube.com/watch?v=" + vid
+            try:
+                meta = json.loads(_ytdlp(["-J", "--skip-download", url], 90))
+                vistos.add(vid)
+                fecha = meta.get("timestamp") or 0
+                if fecha and (time.time() - fecha) > C.get("horas", 48) * 3600:
+                    continue
+                if (meta.get("duration") or 0) > 4 * 3600:
+                    continue
+                segs = _subtitulos(meta)
+                if len(segs) < 5:
+                    continue
+                elec = _elegir_fragmento(meta, f, segs, c)
+                if elec.get("nada"):
+                    continue
+                a, b = float(elec["inicio"]), float(elec["fin"])
+                if not (5 <= b - a <= 30):
+                    continue
+                cid = "clip-" + slug(f["nombre"], 14) + "-" + vid[:8]
+                os.makedirs(AUTO, exist_ok=True)
+                destino = os.path.join(AUTO, cid + ".%(ext)s")
+                _ytdlp(["-f", "bestaudio", "--download-sections", "*%.1f-%.1f" % (max(0, a - 0.3), b + 0.6), "-x",
+                        "--audio-format", "mp3", "-o", destino, url], 240)
+                mp3 = os.path.join(AUTO, cid + ".mp3")
+                if not os.path.exists(mp3):
+                    continue
+                try:
+                    texto = transcribir(mp3, c) or elec.get("texto", "")
+                except Exception:
+                    texto = elec.get("texto", "")
+                ind[cid] = {"archivo": os.path.relpath(mp3, RAIZ), "quien": (elec.get("quien") or "").strip(),
+                            "canal": f["nombre"], "bando": f.get("bando", "afin"), "titulo": meta.get("title", ""),
+                            "url": url + "&t=%d" % int(a), "texto": texto, "tema": elec.get("tema", ""),
+                            "dur": round(duracion(mp3), 1), "fecha": iso(), "licencia": f.get("licencia", "")}
+                _guardar(ind)
+                nuevos += 1
+                log("Clip nuevo: %s · %s: \"%s\"" % (f["nombre"], ind[cid]["quien"] or "—", texto[:90]))
+                break
+            except Bloqueado:
+                log("Clips: YouTube pide verificación 'no soy un robot' a este servidor; no se intenta esquivar. "
+                    "Usá la carpeta clips/ para subir audios.")
+                est["clips_bloqueado"] = iso()
+                guardar_estado(est)
+                return nuevos
+            except Exception as ex:
+                vistos.add(vid)
+                log("Clips: %s falló (%s)" % (vid, str(ex)[:150]))
+    est["clips_revisados"] = list(vistos)[-500:]
+    guardar_estado(est)
+    return nuevos
+
+
+def propios(c=None):
+    """Clips que el dueño subió a clips/: se convierten, se transcriben y quedan en el catálogo."""
+    c = c or cfg()
+    if not os.path.isdir(CARPETA) or not os.environ.get("GEMINI_API_KEY"):
+        return 0
+    ind, n = catalogo(), 0
+    for f in sorted(os.listdir(CARPETA)):
+        if not f.lower().endswith(EXT):
+            continue
+        base = slug(os.path.splitext(f)[0], 40)
+        cid = "clip-propio-" + base
+        if cid in ind:
+            continue
+        os.makedirs(AUTO, exist_ok=True)
+        mp3 = os.path.join(AUTO, cid + ".mp3")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(CARPETA, f), "-t", "30", "-vn", "-ac", "1", mp3], check=True)
+        try:
+            texto = transcribir(mp3, c)
+        except Exception as e:
+            log("No pude transcribir %s: %s" % (f, e)); continue
+        quien = " ".join(w.capitalize() for w in base.split("-")[:2])
+        ind[cid] = {"archivo": os.path.relpath(mp3, RAIZ), "quien": quien, "canal": "", "bando": "",
+                    "titulo": f, "url": "", "texto": texto, "tema": "", "dur": round(duracion(mp3), 1), "fecha": iso()}
+        n += 1
+        log("Clip propio listo: %s → \"%s\"" % (f, texto[:90]))
+    if n:
+        _guardar(ind)
+    return n
+
+
+def partes(cl):
+    """En cuántas partes se corta un clip para el formato 'pausa y rebate' (una pausa cada ~14 s)."""
+    d = float(cl.get("dur", 0) or 0)
+    return 1 if d < 14 else min(4, int(-(-d // 14)))
+
+
+def para_el_guion(disp):
+    if not disp:
+        return ""
+    lin = ["CLIPS DE AUDIO REALES DISPONIBLES (para el ángulo 'clip'; se escucha la voz real):"]
+    for k, v in disp.items():
+        lin.append('- %s · %s%s (%.0f s, %d parte%s): "%s"' % (k, (v["quien"] + " en ") if v.get("quien") else "lo que se dijo en ",
+                                                   v.get("canal") or "un audio", v.get("dur", 0), partes(v),
+                                                   "s" if partes(v) > 1 else "", v["texto"][:900]))
+    lin.append("Si el clip tiene 1 parte: un bloque {\"visual\": \"clip\", \"clip\": \"<id>\", \"voz\": \"\"}. Si tiene 2 o más partes, "
+               "usalas TODAS en orden ({\"visual\": \"clip\", \"clip\": \"<id>\", \"parte\": 1}, después \"parte\": 2, etc.) y entre cada una "
+               "un bloque tuyo corto que frena y rebate (sello 'ALTO AHÍ', 'PAUSA', 'ESPERÁ'): el audio no se recorta, se intercala. Antes, un bloque que lo "
+               "presente ('¿Escuchaste lo que dijo X en Y? Escuchá.'); después, la respuesta irónica con datos. Si 'quien' está vacío, "
+               "NO le atribuyas la frase a una persona: decí 'mirá lo que se dijo en <canal>'.")
+    return "\n".join(lin)
+
+
+if __name__ == "__main__":
+    a = sys.argv[1] if len(sys.argv) > 1 else "buscar"
+    c = cfg()
+    if a == "buscar":
+        print(propios(c), buscar_nuevos(c, maximo=2, presupuesto_seg=600))
