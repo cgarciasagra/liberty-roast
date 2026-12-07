@@ -185,6 +185,17 @@ def _fotos_de(clave, cat):
     return [k for k in cat if all(p in k.split("-") for p in partes) and not (clave == "javier-milei" and "karina" in k)]
 
 
+def _de_banco(q, cat):
+    try:
+        from . import bancos
+        n = bancos.buscar(q)
+        if n:
+            cat[n] = bancos.catalogo()[n]
+        return n
+    except Exception:
+        return None
+
+
 def foto_en_gancho(g, cat, solo_si_nombra=False):
     """Si el primer bloque no trae foto, le pone la del protagonista que nombra (con un gesto acorde)."""
     beats = g.get("beats") or []
@@ -213,6 +224,28 @@ def foto_en_gancho(g, cat, solo_si_nombra=False):
                     b0["imagen"] = n
                     return
                 break
+    if not elegida:
+        # el protagonista puede aparecer recién más adelante en el guion: la portada igual lleva su cara
+        todo = norm(" ".join(str(b.get(k, "")) for b in beats for k in ("voz", "titular", "autor", "quien")))
+        for nombre, (clave, pats) in PERSONAS.items():
+            if any(re.search(norm(p), todo) for p in pats):
+                if _fotos_de(clave, cat):
+                    elegida = clave
+                else:
+                    n = _de_banco(nombre.split(" (")[0], cat)
+                    if n:
+                        b0["imagen"] = n
+                        return
+                break
+    if not elegida:
+        # alguien que no está en la lista (ej. el autor de la cita): se busca su foto libre en Wikimedia Commons
+        nombres = [str(b.get(k, "")) for b in beats for k in ("autor", "quien") if b.get(k)]
+        nombres += re.findall(r"\b([A-ZÁÉÍÓÚ][a-záéíóúñ]+ [A-ZÁÉÍÓÚ][a-záéíóúñ]+)\b", " ".join(str(b.get("titular", "")) for b in beats[:3]))
+        for q in list(dict.fromkeys(x.strip() for x in nombres if len(x.strip()) > 5))[:3]:
+            n = _de_banco(q, cat)
+            if n:
+                b0["imagen"] = n
+                return
     if not elegida and not solo_si_nombra:
         if re.search(r"democrat|\bdems?\b|biden|left", texto) and _fotos_de("joe-biden", cat):
             elegida = "joe-biden"

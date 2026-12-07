@@ -174,32 +174,31 @@ def _cuerpo(inf):
 
 
 def publicar_informe(est):
-    from . import github
+    """Ya NO pide fotos por mail: las que faltan se bajan solas de Wikimedia Commons (fotos libres) y el panel muestra el estado."""
     inf = informe(est)
-    if not github.activo():
-        log(_cuerpo(inf)); return
-    cuerpo = _cuerpo(inf)
-    abiertos = github._req("GET", "/repos/%s/issues?state=open&labels=fotos&per_page=20" % github.repo())
-    num = next((i["number"] for i in abiertos if i["title"] == TITULO_ISSUE), None)
-    if num is None:
+    faltan = [f for f in inf["filas"] if f["persona"] and f["fotos"] == 0][:8]
+    bajadas = []
+    for f in faltan:
         try:
-            github._req("POST", "/repos/%s/labels" % github.repo(), json={"name": "fotos", "color": "1d76db"})
-        except Exception:
-            pass
-        duenio = github.repo().split("/")[0]
-        r = github._req("POST", "/repos/%s/issues" % github.repo(),
-                        json={"title": TITULO_ISSUE, "body": cuerpo + "\n\n---\n📩 @" + duenio, "labels": ["fotos"], "assignees": [duenio]})
-        num = r["number"]
-    else:
-        github.editar(num, body=cuerpo + "\n\n---\n📩 @" + github.repo().split("/")[0])
-    # mail solo cuando aparece alguien urgente nuevo (no todos los días)
-    urg = sorted(f["nombre"] for f in inf["filas"] if f["nivel"] == "urgente")
-    ya = set(est.get("fotos_avisados", []))
-    nuevos = [u for u in urg if u not in ya]
-    if nuevos:
-        github.comentar(num, "📸 Nuevas fotos urgentes: **%s**. Con 2 o 3 fotos de cada uno los reels de esas noticias quedan mucho mejor." % ", ".join(nuevos))
-    est["fotos_avisados"] = urg
-    log("Informe de fotos: %d urgentes, %d para sumar variedad" % (len(urg), sum(1 for f in inf["filas"] if f["nivel"] == "sumaria")))
+            from . import bancos
+            if bancos.buscar(f["nombre"].split(" (")[0]):
+                bajadas.append(f["nombre"])
+                f["libre"] = True
+        except Exception as e:
+            log("Foto libre de %s: %s" % (f["nombre"], str(e)[:120]))
+    if bajadas:
+        log("Fotos bajadas solas de Commons: " + ", ".join(bajadas))
+    # se cierra el aviso viejo de GitHub (era el que mandaba los mails pidiendo fotos)
+    try:
+        from . import github
+        if github.activo() and not est.get("fotos_issue_cerrado"):
+            for it in github._req("GET", "/repos/%s/issues?state=open&labels=fotos&per_page=20" % github.repo()):
+                if it["title"] == TITULO_ISSUE:
+                    github.cerrar(it["number"], ["fotos"])
+            est["fotos_issue_cerrado"] = True
+    except Exception as e:
+        log("No pude cerrar el aviso de fotos:", str(e)[:120])
+    log("Informe de fotos: %d sin foto propia (%d resueltas con fotos libres)" % (len(faltan), len(bajadas)))
 
 
 def main():
