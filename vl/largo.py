@@ -377,7 +377,8 @@ def escribir(c, est, items, dichos, L, idi):
                        else "\n\nTU GUION ANTERIOR FUE RECHAZADO. Mantené lo que estaba bien y corregí SOLO esto:\n- ") + "\n- ".join(problemas[:12])
         if previo is not None:
             prompt += ("\n\nYOUR PREVIOUS EPISODE (JSON) is below. Keep it and EXPAND it: same chapters and order, add new blocks inside each "
-                       "chapter with more details, context and quotes from the FULL TEXT, until the total is between %d and %d words. Return the WHOLE episode.\n"
+                       "chapter with more details, context and quotes from the FULL TEXT, until the total is between %d and %d words, and fix the problems listed above. "
+                       "Return the WHOLE episode.\n"
                        if idi == "en" else "\n\nTU EPISODIO ANTERIOR (JSON) está abajo. Mantenelo y AMPLIALO: mismos capítulos y orden, sumá bloques nuevos "
                        "en cada capítulo con más detalles, contexto y citas del TEXTO COMPLETO, hasta llegar a entre %d y %d palabras. Devolvé el episodio ENTERO.\n") % (lo, hi) \
                       + json.dumps(previo, ensure_ascii=False)[:30000]
@@ -413,7 +414,8 @@ def escribir(c, est, items, dichos, L, idi):
             return ep, g, marcas, pseudo, modelo
         log("Episodio rechazado (intento %d): %s" % (intento + 1, "; ".join(problemas[:5])))
         # si lo único que falta es largo, el próximo intento amplía este mismo episodio en vez de empezar de cero
-        solo_largo = all(re.search(r"Too short|Muy corto", p) for p in problemas)
+        solo_largo = any(re.search(r"Too short|Muy corto", p) for p in problemas) and \
+            all(re.search(r"Too short|Muy corto|first sentence|primera frase|VERBATIM|TEXTUAL|number|número", p) for p in problemas)
         previo = {k: v for k, v in ep.items() if k != "_beats"} if solo_largo else None
     raise RuntimeError("el verificador rechazó los 3 episodios: " + "; ".join(problemas[:4]))
 
