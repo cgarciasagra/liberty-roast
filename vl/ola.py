@@ -5,7 +5,7 @@ sobre ese tema, con nuestro estilo y con la noticia de los diarios que lo respal
 Corre cada 2 horas. Es liviano: solo mira los feeds públicos de YouTube; instala las herramientas de video
 únicamente si encontró una ola. Máximo config "ola.max_por_dia" (por defecto 2) para no saturar.
 """
-import os, shutil, subprocess, statistics
+import os, json, shutil, subprocess, statistics
 from .comun import RAIZ, DATOS, cfg, leer_json, guardar_json, leer_estado, guardar_estado, ahora, iso, desde_iso, log
 from . import estudio, termometro, noticias
 
@@ -99,6 +99,21 @@ def main():
         log("Ola: ningún diario respalda todavía esos temas; no invento. Se revisa en la próxima vuelta."); return
     v, n = elegido
     log("Ola: hago un reel YA sobre «%s» (disparado en %s, %s× lo normal) con la noticia «%s»" % (v["titulo"][:70], v["canal"], v["x"], n["titulo"][:70]))
+    try:   # la IA mira el video que se disparó para entender qué se dijo y por qué pega (solo ángulo, no fuente)
+        dur = 0
+        k = os.environ.get("YOUTUBE_API_KEY", "").strip()
+        if k:
+            import requests
+            it = requests.get(estudio.YT_API + "videos", params={"part": "contentDetails", "id": v["id"], "key": k}, timeout=25).json().get("items", [])
+            dur = estudio._iso_dur(it[0]["contentDetails"]["duration"]) if it else 0
+        if not dur or dur <= 40 * 60:
+            j = estudio.mirar_video(dict(v, titulo=v["titulo"]), c)
+            if j:
+                n = dict(n, pista_video=json.dumps({"canal": v["canal"], "resumen": j.get("resumen"), "momentos": j.get("momentos"),
+                                                    "tono": j.get("tono")}, ensure_ascii=False))
+                log("Ola: la IA miró el video → %s" % (j.get("resumen") or "")[:150])
+    except Exception as e:
+        log("Ola: no pude mirar el video (%s); sigo con la noticia" % str(e)[:120])
     _instalar()
     from . import producir, publicar
     info = {"ola": {"canal": v["canal"], "bando": v["bando"], "video": v.get("url") or "https://youtu.be/" + v["id"],

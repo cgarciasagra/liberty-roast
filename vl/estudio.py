@@ -31,7 +31,7 @@ TXT = {
                    "de los diarios, sin insultos a personas ni grupos y sin mentiras. Respondés solo JSON.",
         "pedido": "Estos son los videos y publicaciones que rindieron MUCHO MÁS que el promedio de su propio canal en los últimos días "
                   "(en vistas o en comentarios: 'x_debate' = cuántas veces más comentarios por vista que lo normal de ese canal), "
-                  "con sus comentarios más votados cuando los hay. 'bando' dice si el canal es afín a nuestra página (a favor del gobierno) "
+                  "con sus comentarios más votados y, en algunos, lo que realmente se dice en el video (lo miró la IA). 'bando' dice si el canal es afín a nuestra página (a favor del gobierno) "
                   "u opositor. 'x_promedio' = cuántas veces superó a su promedio. 'polemica' = comentarios por cada like (más alto = más debate).\n\n%s\n\n"
                   "Devolvé este JSON (en español rioplatense, frases cortas y concretas):\n"
                   '{"temas_que_funcionan":[{"tema":"...","bando":"afines|opositores|ambos","por_que":"..."}],'
@@ -52,7 +52,7 @@ TXT = {
                    "with no insults to people or groups and no lies. Reply with JSON only.",
         "pedido": "These are videos and posts that performed FAR above their own channel's average in recent days (in views or in comments: "
                   "'x_debate' = how many times more comments per view than that channel's normal), with their "
-                  "most-liked comments when available. 'bando' says whether the channel is friendly to our page (afines = right/pro-Trump) "
+                  "most-liked comments when available and, for some, what is actually said in the video (our AI watched it). 'bando' says whether the channel is friendly to our page (afines = right/pro-Trump) "
                   "or opposition (opositores = left/Democrat). 'x_promedio' = how many times it beat its own average. "
                   "'polemica' = comments per like (higher = more debate).\n\n%s\n\n"
                   "Return this JSON (in Spanish, so the page owner can read it; short, concrete sentences):\n"
@@ -168,7 +168,7 @@ def comentarios_yt(videos, todos=None, n_videos=16, por_video=30):
     ids = list(pool)
     try:
         for i in range(0, len(ids), 50):
-            r = requests.get(YT_API + "videos", params={"part": "statistics", "id": ",".join(ids[i:i + 50]), "key": key}, timeout=25).json()
+            r = requests.get(YT_API + "videos", params={"part": "statistics,contentDetails", "id": ",".join(ids[i:i + 50]), "key": key}, timeout=25).json()
             if r.get("error"):
                 log("Estudio: YouTube API:", str(r["error"].get("message"))[:150]); return False, []
             for it in r.get("items", []):
@@ -179,6 +179,7 @@ def comentarios_yt(videos, todos=None, n_videos=16, por_video=30):
                 v["vistas"] = int(s.get("viewCount", v.get("vistas") or 0))
                 v["polemica"] = round(v["comentarios"] / max(1, v["likes"]), 3)
                 v["coment_x_mil"] = round(1000 * v["comentarios"] / max(1, v["vistas"]), 2)
+                v["duracion_seg"] = _iso_dur(it.get("contentDetails", {}).get("duration", ""))
     except Exception as e:
         log("Estudio: YouTube API no respondió:", e); return False, []
     con = [v for v in pool.values() if v.get("comentarios")]
@@ -206,6 +207,75 @@ def comentarios_yt(videos, todos=None, n_videos=16, por_video=30):
         except Exception:
             v["top_comentarios"] = []
     return True, [v for v in debate[:n_videos // 2] if v not in videos]
+
+
+def _iso_dur(d):
+    m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", d or "")
+    if not m:
+        return 0
+    dd, h, mi, se = (int(x or 0) for x in m.groups())
+    return dd * 86400 + h * 3600 + mi * 60 + se
+
+
+MIRAR = {
+    "es": "Mirá y escuchá este video de %s (canal %s, del lado %s). Decime con precisión qué se dice y qué genera reacción. "
+          "Devolvé SOLO JSON: {\"resumen\": \"<2 frases>\", \"momentos\": [{\"minuto\": \"m:ss\", \"quien\": \"...\", "
+          "\"frase\": \"<lo que se dice, lo más textual posible>\", \"por_que_pega\": \"<por qué indigna, divierte o genera debate>\"}], "
+          "\"tono\": \"<cómo lo cuentan: indignado, burlón, alarmista…>\", \"gancho\": \"<cómo arranca el video en los primeros segundos>\"}. "
+          "Máximo 4 momentos, los más fuertes.",
+    "en": "Watch and listen to this video from %s (channel %s, %s side). Tell me precisely what is said and what triggers reactions. "
+          "Return ONLY JSON (write the values in Spanish, but keep 'frase' in the original English): {\"resumen\": \"<2 sentences>\", "
+          "\"momentos\": [{\"minuto\": \"m:ss\", \"quien\": \"...\", \"frase\": \"<what is said, as verbatim as possible>\", "
+          "\"por_que_pega\": \"<why it angers, amuses or sparks debate>\"}], \"tono\": \"<how they tell it: outraged, mocking, alarmist…>\", "
+          "\"gancho\": \"<how the video opens in the first seconds>\"}. At most 4 moments, the strongest ones.",
+}
+
+
+def mirar_video(v, c):
+    """La IA de Google mira el video público de YouTube (sin bajarlo: Google lo lee de YouTube). Gratis hasta 8 h de video por día."""
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key or not v.get("id"):
+        return None
+    url = "https://www.youtube.com/watch?v=" + v["id"]
+    texto = MIRAR[_idioma(c)] % (v.get("titulo", "")[:120], v.get("canal", ""), v.get("bando", ""))
+    for modelo in c["ia"]["modelos_gemini"]:
+        body = {"contents": [{"role": "user", "parts": [{"fileData": {"fileUri": url}}, {"text": texto}]}],
+                "generationConfig": {"temperature": 0.3, "responseMimeType": "application/json", "mediaResolution": "MEDIA_RESOLUTION_LOW"}}
+        try:
+            r = requests.post("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo, json=body,
+                              headers={"x-goog-api-key": key}, timeout=300)
+            if r.status_code in (404, 429, 500, 503) or (r.status_code == 400 and "model" in r.text.lower()):
+                continue
+            r.raise_for_status()
+            partes = r.json()["candidates"][0]["content"]["parts"]
+            txt = "".join(p.get("text", "") for p in partes if not p.get("thought"))
+            txt = re.sub(r"^```(?:json)?|```$", "", txt.strip()).strip()
+            j = json.loads(txt)
+            j["modelo"] = modelo
+            return j
+        except Exception as e:
+            log("Estudio: no pude mirar %s con %s (%s)" % (v["id"], modelo, str(e)[:150]))
+            return None
+    return None
+
+
+def mirar_varios(videos, c, max_videos=4, max_min_total=150):
+    """Mira los más jugosos (prioriza debate) sin pasarse del cupo: videos de hasta 25 min y ~2,5 h en total por día."""
+    usados, out = 0, []
+    for v in videos:
+        if len(out) >= max_videos:
+            break
+        d = v.get("duracion_seg") or 0
+        if not d or d > 25 * 60 or usados + d > max_min_total * 60:
+            continue
+        j = mirar_video(v, c)
+        if j:
+            v["visto"] = j
+            out.append(v)
+            usados += d
+    if out:
+        log("Estudio: la IA miró %d videos (%d min)" % (len(out), usados // 60))
+    return out
 
 
 # ---------------------------------------------------------------- Instagram (Business Discovery)
@@ -260,6 +330,8 @@ def _para_ia(items):
         for k in ("vistas", "likes", "comentarios", "polemica", "coment_x_mil", "x_debate"):
             if v.get(k) is not None:
                 x[k] = v[k]
+        if v.get("visto"):
+            x["lo_que_se_dice_en_el_video"] = v["visto"]
         if v.get("top_comentarios"):
             x["comentarios_mas_votados"] = [t for t, _ in sorted(v["top_comentarios"], key=lambda t: -t[1])[:15]]
         lin.append(json.dumps(x, ensure_ascii=False))
@@ -286,8 +358,13 @@ def estudiar(c=None, forzar=False):
         for b in ("afines", "opositores"):
             items += [v for v in red if v["bando"] == b][:8]
     items.sort(key=lambda v: -(v["x_promedio"] * (1 + min(2.0, 20 * (v.get("polemica") or 0))) + (v.get("x_debate") or 0)))
+    if con_comentarios and os.environ.get("GEMINI_API_KEY"):
+        try:
+            mirar_varios([v for v in items if v.get("red") == "youtube"], c)
+        except Exception as e:
+            log("Estudio: no se pudieron mirar los videos:", str(e)[:150])
     res = {"fecha": iso(), "fuentes": estado, "con_comentarios": con_comentarios,
-           "destacados": [{k: v.get(k) for k in ("red", "canal", "bando", "titulo", "x_promedio", "x_debate", "vistas", "likes", "comentarios", "polemica", "url")}
+           "destacados": [{k: v.get(k) for k in ("red", "canal", "bando", "titulo", "x_promedio", "x_debate", "vistas", "likes", "comentarios", "polemica", "url", "visto")}
                           for v in items[:30]]}
     if items and os.environ.get("GEMINI_API_KEY"):
         from . import guion
