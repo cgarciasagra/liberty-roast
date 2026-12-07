@@ -20,7 +20,7 @@ on:
       tarea:
         description: "¿Qué hacer?"
         type: choice
-        options: [diagnostico, muestra, radar, termometro, producir, producir-ahora, placa, publicar, medir, comentarios, fotos, borrar, clips]
+        options: [diagnostico, muestra, radar, estudio, termometro, producir, producir-ahora, placa, publicar, medir, comentarios, fotos, borrar, clips]
         default: diagnostico
       objetivo:
         description: "Solo para 'borrar': número de issue o id de la publicación"
@@ -36,6 +36,7 @@ jobs:
       issues: write
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
       META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
@@ -75,7 +76,8 @@ jobs:
       - name: Ejecutar
         run: |
           case "${{ steps.t.outputs.tarea }}" in
-            radar)          python -m vl.noticias && python -m vl.fotos informe ;;
+            radar)          (python -m vl.estudio || true) && python -m vl.noticias && python -m vl.fotos informe ;;
+            estudio)        python -m vl.estudio forzar ;;
             fotos)          VL_FOTOS_SEG=1800 python -m vl.fotos preparar ;;
             clips)          python -m vl.clips buscar ;;
             termometro)     python -m vl.termometro ;;
