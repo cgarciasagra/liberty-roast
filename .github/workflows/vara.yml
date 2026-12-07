@@ -75,7 +75,7 @@ jobs:
             producir*|placa|muestra|diagnostico|fotos|clips|semanal)
               sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
               pip install -q -r requirements.txt ;;
-            *) pip install -q requests cryptography ;;
+            *) pip install -q requests cryptography pillow ;;
           esac
       - name: Ejecutar
         run: |
