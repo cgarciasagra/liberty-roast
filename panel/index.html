@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel · Liberty Roast</title>
+<style>
+:root{--bg:#0b0b0c;--card:#16161a;--line:#26262c;--tx:#f3f3f5;--mut:#9a9aa6;--ac:#FFD400;--ok:#3ad07a;--bad:#ff5a52;--warn:#ffb020}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b0b0cee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:38px;height:38px;border-radius:50%;background:var(--ac);color:#000;font-weight:900;display:grid;place-items:center}
+h1{font-size:18px;margin:0;letter-spacing:.5px}
+.pill{padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#222;border:1px solid var(--line)}
+.pill.ok{color:var(--ok);border-color:#1d5e39}.pill.bad{color:var(--bad);border-color:#6b2522}.pill.warn{color:var(--warn);border-color:#6b4c12}
+main{max-width:1180px;margin:0 auto;padding:18px;display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
+section{grid-column:span 12;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+@media(min-width:900px){.s6{grid-column:span 6}.s4{grid-column:span 4}.s8{grid-column:span 8}}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--mut);margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpi{background:#101014;border:1px solid var(--line);border-radius:12px;padding:12px}.kpi b{display:block;font-size:26px}.kpi span{color:var(--mut);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600;font-size:12px}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+a{color:var(--ac)}button,select,input{font:inherit;color:var(--tx);background:#101014;border:1px solid var(--line);border-radius:9px;padding:7px 11px}
+button{cursor:pointer;font-weight:700}button:hover{border-color:var(--ac)}button.p{background:var(--ac);color:#000;border-color:var(--ac)}button.r{color:var(--bad)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center}.ctl label{color:var(--tx)}.ctl small{display:block;color:var(--mut);font-size:12px}
+.bar{height:8px;background:#222;border-radius:9px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--ac)}
+.grp{margin-bottom:14px}.grp h3{font-size:13px;margin:0 0 6px}
+.it{display:grid;grid-template-columns:150px 1fr 54px;gap:8px;align-items:center;font-size:13px;margin:4px 0}.it span:last-child{text-align:right;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#101014}
+.card .t{font-weight:700}.card .m{color:var(--mut);font-size:12.5px;margin:4px 0 10px}
+#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#222;border:1px solid var(--line);padding:10px 16px;border-radius:10px;display:none;z-index:9}
+.tag{font-size:11px;padding:2px 7px;border-radius:6px;background:#222;color:var(--mut);margin-left:6px}
+.warnbox{border:1px solid #6b4c12;background:#2a1f08;color:#ffd58a;border-radius:10px;padding:10px 12px;font-size:13px}
+</style></head><body>
+<header><div class="logo">LR</div><h1>Panel · Liberty Roast</h1><span id="est" class="pill">cargando…</span><span id="modo" class="pill"></span><span id="run" class="pill"></span>
+<span style="flex:1"></span><button onclick="cargar()">↻ Actualizar</button></header>
+<main>
+<section id="sTok" style="display:none"><h2>Conectar el panel (una sola vez)</h2>
+<p style="margin-top:0">Para <b>ver</b> no hace falta nada. Para <b>controlar</b> (aprobar, pausar, cambiar opciones, correr tareas) el panel necesita un token de GitHub que queda guardado <b>solo en este navegador</b>.</p>
+<div class="row"><input id="tok" type="password" placeholder="Pegá acá el token (github_pat_…)" style="flex:1;min-width:260px"><button class="p" onclick="guardarTok()">Guardar</button></div>
+<p style="color:var(--mut);font-size:13px">Cómo se crea: <a target="_blank" href="https://github.com/settings/personal-access-tokens/new">GitHub → Fine-grained token</a> → Repository access: <i>Only select repositories → liberty-roast</i> → Permissions: <b>Actions, Contents, Issues: Read and write</b> → Generate.</p></section>
+
+<section class="s8"><h2>Resumen</h2><div class="kpis" id="kpis"></div></section>
+<section class="s4"><h2>Correr ahora</h2><div class="row" id="tareas"></div><p style="color:var(--mut);font-size:12.5px;margin:10px 0 0">"Muestra" arma un reel real que nunca se publica.</p></section>
+
+<section class="s6"><h2>Esperando tu OK</h2><div id="pend"></div></section>
+<section class="s6"><h2>Controles</h2><div class="ctl" id="ctl"></div><div class="row" style="margin-top:12px"><button class="p" id="bSave" onclick="guardarCfg()">Guardar cambios</button><span id="dirty" style="color:var(--warn);font-size:13px"></span></div></section>
+
+<section><h2>Últimas publicaciones <span style="text-transform:none;letter-spacing:0;font-weight:400">· las vistas se actualizan 6 veces por día</span></h2><div style="overflow:auto"><table id="pub"></table></div></section>
+<section class="s6"><h2>Lo que aprendió</h2><div id="apr"></div></section>
+<section class="s6"><h2>Noticias calientes ahora (radar)</h2><div id="news"></div></section>
+<section><h2>📸 Fotos que necesito</h2><div id="fotos"></div></section>
+</main><div id="msg"></div>
+<script>
+const REPO='cgarciasagra/liberty-roast',API='https://api.github.com/repos/'+REPO,RAW='https://raw.githubusercontent.com/'+REPO+'/main/';
+let TOK=localStorage.getItem('lr_tok')||'',CFG=null,CFGSHA=null,EST=null,ORIG='';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function aviso(t){const m=$('msg');m.textContent=t;m.style.display='block';clearTimeout(m._t);m._t=setTimeout(()=>m.style.display='none',3500)}
+function H(extra){const h={'Accept':'application/vnd.github+json'};if(TOK)h.Authorization='Bearer '+TOK;return Object.assign(h,extra||{})}
+async function leer(path,json=true){
+  let r;
+  if(TOK){r=await fetch(API+'/contents/'+path+'?t='+Date.now(),{headers:H({'Accept':'application/vnd.github.raw+json'})})}
+  else{r=await fetch(RAW+path+'?t='+Date.now())}
+  if(!r.ok)return null;return json?r.json():r.text()}
+async function api(method,ruta,body){const r=await fetch(API+ruta,{method,headers:H({'Content-Type':'application/json'}),body:body?JSON.stringify(body):undefined});
+  if(!r.ok){const t=await r.text();throw new Error(r.status+' '+t.slice(0,160))}return r.status===204?{}:r.json()}
+function guardarTok(){TOK=$('tok').value.trim();localStorage.setItem('lr_tok',TOK);aviso('Token guardado en este navegador');cargar()}
+const fmt=n=>n==null?'–':(n>=1000?(n/1000).toFixed(1).replace('.',',')+' mil':n);
+const fecha=s=>s?new Date(s).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+
+async function cargar(){
+  $('sTok').style.display=TOK?'none':'block';
+  try{
+    const [cfg,est,news]=await Promise.all([leer('config.json'),leer('datos/estado.json'),leer('datos/noticias.json')]);
+    CFG=cfg;EST=est||{reels:{},placas:{},brazos:{},frecuencia:{}};ORIG=JSON.stringify(CFG);
+    if(TOK){try{const m=await api('GET','/contents/config.json');CFGSHA=m.sha}catch(e){aviso('El token no sirve: '+e.message)}}
+    pintarCabecera();pintarKpis();pintarPend();pintarCtl();pintarPub();pintarApr();pintarNews(news);pintarFotos();pintarTareas();runs();
+  }catch(e){aviso('No pude cargar: '+e.message)}
+}
+function pintarCabecera(){
+  const p=$('est');p.textContent=CFG.pausado?'⏸ En pausa':'● Funcionando';p.className='pill '+(CFG.pausado?'bad':'ok');
+  const m={aprobar:'Aprobás todo',silencio:'Sale solo a los '+CFG.aprobacion.minutos_silencio+' min',automatico:'Automático'}[CFG.aprobacion.modo];$('modo').textContent=m;}
+async function runs(){try{const r=await fetch(API+'/actions/runs?per_page=1',{headers:H()}).then(r=>r.json());const x=r.workflow_runs[0];if(!x)return;
+  const ok=x.conclusion==='success',run=x.status!=='completed';$('run').className='pill '+(run?'warn':ok?'ok':'bad');
+  $('run').innerHTML='<a style="color:inherit;text-decoration:none" target="_blank" href="'+x.html_url+'">Última tarea: '+(run?'corriendo…':ok?'✓ bien':'✗ falló')+' · '+fecha(x.created_at)+'</a>'}catch(e){}}
+function todos(){return [...Object.values(EST.reels||{}).map(r=>Object.assign({_k:'reel'},r)),...Object.values(EST.placas||{}).map(r=>Object.assign({_k:'placa'},r))]}
+function met(r){return r.metricas_7d||r.metricas_72h||r.metricas_24h||(r.vivo&&r.vivo.ig)||{}}
+function vIG(r){const a=(r.vivo&&r.vivo.ig&&r.vivo.ig.views)||0,b=met(r).views||0;return Math.max(a,b)}
+function vFB(r){const a=(r.vivo&&r.vivo.fb&&r.vivo.fb.views)||0,b=((r.fb_7d||r.fb_72h||r.fb_24h)||{}).views||0;return Math.max(a,b)}
+function pintarKpis(){
+  const all=todos(),pub=all.filter(r=>r.estado==='publicado'),h=Date.now()-7*864e5;
+  const sem=pub.filter(r=>new Date(r.publicado)>h),sum=k=>sem.reduce((a,r)=>a+(met(r)[k]||0),0);
+  const prox=all.filter(r=>['pendiente','aprobado'].includes(r.estado)).length;
+  const vi=sem.reduce((a,r)=>a+vIG(r),0),vf=sem.reduce((a,r)=>a+vFB(r),0);
+  $('kpis').innerHTML=[['Visualizaciones (7 días)',fmt(vi+vf)],['Vistas Instagram',fmt(vi)],['Vistas Facebook',fmt(vf)],['Publicados (7 días)',sem.length],['Alcance (7 días)',fmt(sum('reach'))],['Comentarios (7 días)',fmt(sum('comments'))],['Compartidos (7 días)',fmt(sum('shares'))],['En cola',prox],['Reels por día',EST.frecuencia?.por_dia||CFG.frecuencia.inicial]]
+   .map(([t,v])=>'<div class="kpi"><b>'+v+'</b><span>'+t+'</span></div>').join('')}
+function pintarPend(){
+  const p=todos().filter(r=>['pendiente','aprobado','muestra'].includes(r.estado)&&r.issue).sort((a,b)=>(a.programado||'').localeCompare(b.programado||''));
+  if(!p.length){$('pend').innerHTML='<p style="color:var(--mut);margin:0">Nada esperando. 👌</p>';return}
+  $('pend').innerHTML=p.map(r=>{const tit=(r.noticia||{}).titulo||'';const g=r.guion?r.guion.beats[0].voz:(r.placa&&(r.placa.pregunta||r.placa.frase))||'';
+    return '<div class="card"><div class="t">'+(r._k==='reel'?'🎬 Reel':'🖼️ Placa')+' · '+esc(fecha(r.programado))+'<span class="tag">'+r.estado+'</span></div>'+
+    '<div class="m">'+esc(tit)+'<br><i>“'+esc(g)+'”</i></div><div class="row">'+
+    '<a target="_blank" href="https://github.com/'+REPO+'/issues/'+r.issue+'"><button>Ver</button></a>'+
+    (r.estado==='muestra'?'':'<button class="p" '+(TOK?'':'disabled')+' onclick="resp('+r.issue+',\'publicar\')">Publicar</button><button '+(TOK?'':'disabled')+' onclick="resp('+r.issue+',\'ahora\')">Ahora</button><button class="r" '+(TOK?'':'disabled')+' onclick="desc('+r.issue+')">Descartar</button>')+
+    '</div></div>'}).join('')}
+async function resp(n,t){try{await api('POST','/issues/'+n+'/comments',{body:t});aviso('Listo: "'+t+'" (se aplica en la próxima pasada)')}catch(e){aviso('Error: '+e.message)}}
+function desc(n){const m=prompt('¿Por qué lo descartás? (la IA lo aprende)','');if(m===null)return;resp(n,'descartar: '+(m||'sin motivo'))}
+
+const CONTROLES=[
+ ['pausado','Pausar todo','Nada se produce ni se publica','bool'],
+ ['aprobacion.modo','Aprobación','Cómo salen los reels y placas',['aprobar','silencio','automatico']],
+ ['aprobacion.minutos_silencio','Minutos de espera (modo silencio)','','num'],
+ ['frecuencia.inicial','Reels por día (punto de partida)','El sistema ajusta entre mínimo y máximo','num'],
+ ['frecuencia.maximo','Máximo de reels por día','','num'],
+ ['placas.activo','Placas','Imágenes tipo encuesta','bool'],
+ ['respuestas.activo','Responder comentarios','','bool'],
+ ['respuestas.ensayo','Respuestas en ensayo','Muestra lo que respondería, sin publicar','bool'],
+ ['respuestas.max_por_dia','Máximo de respuestas por día','','num'],
+ ['video.musica','Música de fondo','','bool'],
+ ['meta.publicar_en_facebook','Publicar también en Facebook','','bool'],
+ ['trial_reels.activo','Trial reels (prueba con no seguidores)','','bool'],
+ ['youtube.activo','Subir a YouTube Shorts','Solo con la auditoría de YouTube aprobada','bool']];
+const get=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+function set(o,p,v){const k=p.split('.');let a=o;k.slice(0,-1).forEach(x=>a=a[x]=a[x]||{});a[k.at(-1)]=v}
+function pintarCtl(){
+  $('ctl').innerHTML=CONTROLES.map(([p,t,s,tipo],i)=>{const v=get(CFG,p);let inp;
+    if(tipo==='bool')inp='<select data-i="'+i+'"><option value="1"'+(v?' selected':'')+'>Sí</option><option value="0"'+(!v?' selected':'')+'>No</option></select>';
+    else if(tipo==='num')inp='<input data-i="'+i+'" type="number" min="0" value="'+(v??'')+'" style="width:90px">';
+    else inp='<select data-i="'+i+'">'+tipo.map(o=>'<option'+(o===v?' selected':'')+'>'+o+'</option>').join('')+'</select>';
+    return '<label>'+t+(s?'<small>'+s+'</small>':'')+'</label>'+inp}).join('')+
+    '<label>Horarios de reels<small>Por prioridad, separados por coma</small></label><input data-h="horarios" value="'+esc(CFG.horarios.join(', '))+'" style="width:220px">'+
+    '<label>Horarios de placas</label><input data-h="placas.horarios" value="'+esc((CFG.placas?.horarios||[]).join(', '))+'" style="width:220px">';
+  $('ctl').querySelectorAll('select,input').forEach(e=>e.onchange=()=>{
+    if(e.dataset.h){set(CFG,e.dataset.h,e.value.split(',').map(x=>x.trim()).filter(x=>/^\d\d:\d\d$/.test(x)))}
+    else{const [p,,,tipo]=CONTROLES[e.dataset.i];set(CFG,p,tipo==='bool'?e.value==='1':tipo==='num'?Number(e.value):e.value)}
+    $('dirty').textContent=JSON.stringify(CFG)!==ORIG?'Hay cambios sin guardar':''});
+  $('bSave').disabled=!TOK}
+async function guardarCfg(){
+  if(CFG.aprobacion.modo==='automatico'&&!confirm('En modo automático todo sale sin que lo veas. ¿Seguro?'))return;
+  try{const txt=JSON.stringify(CFG,null,2)+'\n';const b64=btoa(unescape(encodeURIComponent(txt)));
+    const r=await api('PUT','/contents/config.json',{message:'Panel: cambio de configuración',content:b64,sha:CFGSHA});CFGSHA=r.content.sha;ORIG=JSON.stringify(CFG);$('dirty').textContent='';aviso('Guardado ✓');pintarCabecera()}
+  catch(e){aviso('No se pudo guardar: '+e.message)}}
+function pintarPub(){
+  const p=todos().filter(r=>r.estado==='publicado').sort((a,b)=>b.publicado.localeCompare(a.publicado)).slice(0,25);
+  $('pub').innerHTML='<tr><th>Fecha</th><th>Tipo</th><th>Gancho / pregunta</th><th class="n">Vistas IG</th><th class="n">Vistas FB</th><th class="n">Alcance</th><th class="n">Coment.</th><th class="n">Compart.</th><th class="n">Puntaje</th><th></th></tr>'+
+   (p.length?p.map(r=>{const m=met(r);const g=r.guion?r.guion.beats[0].voz:(r.placa&&(r.placa.pregunta||r.placa.frase))||'';
+    return '<tr><td>'+fecha(r.publicado)+'</td><td>'+(r._k==='reel'?'Reel '+Math.round(r.duracion||0)+'s':'Placa '+(r.tipo||''))+'</td><td>'+esc(g)+'</td><td class="n">'+fmt(vIG(r))+'</td><td class="n">'+fmt(vFB(r))+'</td><td class="n">'+fmt(m.reach)+'</td><td class="n">'+fmt(m.comments)+'</td><td class="n">'+fmt(m.shares)+'</td><td class="n">'+(r.puntaje!=null?r.puntaje.toFixed(2):'–')+'</td><td>'+(r.permalink?'<a target="_blank" href="'+r.permalink+'">ver</a>':'')+'</td></tr>'}).join(''):'<tr><td colspan="10" style="color:var(--mut)">Todavía no hay publicaciones.</td></tr>')}
+const NOMBRES={angulo:'Ángulo (noticia, contradicción, humor)',imagenes:'Con o sin fotos',tema:'Temas',tono:'Tono',gancho_tipo:'Tipo de gancho',cierre:'Cierre',duracion:'Duración',hora:'Horarios',voz:'Voz',tema_visual:'Estilo visual',placa_tipo:'Tipo de placa',placa_fondo:'Placas: con o sin foto',placa_dia:'Placas: semana o finde'};
+function pintarApr(){
+  const b=EST.brazos||{},g=Object.keys(NOMBRES).filter(k=>b[k]);
+  if(!g.length){$('apr').innerHTML='<p style="color:var(--mut);margin:0">Aprende a partir de las primeras publicaciones medidas (24 h después de publicar).</p>';return}
+  $('apr').innerHTML=g.map(k=>{const it=Object.entries(b[k]).map(([o,v])=>[o,(v.ok+1)/(v.ok+v.mal+2),v.usos]).sort((a,c)=>c[1]-a[1]);
+    return '<div class="grp"><h3>'+NOMBRES[k]+'</h3>'+it.map(([o,t,u])=>'<div class="it"><span>'+esc(o)+'</span><div class="bar"><i style="width:'+Math.round(t*100)+'%"></i></div><span>'+Math.round(t*100)+'% · '+u+'</span></div>').join('')+'</div>'}).join('')}
+function pintarFotos(){
+  const f=EST.fotos_informe;if(!f){$('fotos').innerHTML='<p style="color:var(--mut);margin:0">Se calcula después del próximo radar.</p>';return}
+  const ic={urgente:'🔴',sumaria:'🟡',pronto:'⚪'};
+  $('fotos').innerHTML='<p style="color:var(--mut);font-size:13px;margin:0 0 8px">'+f.total_fotos+' fotos cargadas · subí más en la carpeta <a target="_blank" href="https://github.com/'+REPO+'/upload/main/fotos">fotos</a> (nombre = quién + gesto)</p>'+
+   (f.filas.length?'<table>'+f.filas.map(x=>'<tr><td>'+ic[x.nivel]+'</td><td><b>'+esc(x.nombre)+'</b><br><span style="color:var(--mut);font-size:12px">'+x.menciones+' noticias · '+x.fotos+' fotos'+(x.faltan.length&&x.fotos?' · faltan: '+esc(x.faltan.join(', ')):'')+'</span></td></tr>').join('')+'</table>':'<p>No falta nada por ahora 👌</p>')+
+   (f.pedidos&&f.pedidos.length?'<p style="margin:10px 0 4px"><b>🤖 La IA hubiera usado:</b> '+f.pedidos.map(p=>esc(p.texto)+' ('+p.n+')').join(' · ')+'</p>':'')}
+function pintarNews(n){
+  const it=(n&&n.items||[]).slice(0,10);$('news').innerHTML=it.length?'<table>'+it.map(x=>'<tr><td class="n">'+x.puntaje.toFixed(2)+'</td><td><a target="_blank" href="'+esc(x.link)+'">'+esc(x.titulo)+'</a><br><span style="color:var(--mut);font-size:12px">'+esc(x.tema)+' · '+x.fuentes.length+' diarios'+(x.calor?' · 🔥 '+x.calor.toFixed(2):'')+'</span></td></tr>').join('')+'</table>':'<p style="color:var(--mut)">El radar todavía no corrió.</p>'}
+function pintarTareas(){
+  const t=[['muestra','🧪 Muestra'],['producir-ahora','🎬 Reel ahora'],['placa','🖼️ Placa'],['radar','📰 Radar'],['comentarios','💬 Comentarios'],['medir','📊 Medir'],['fotos','📸 Procesar fotos'],['diagnostico','🩺 Diagnóstico']];
+  $('tareas').innerHTML=t.map(([k,n])=>'<button '+(TOK?'':'disabled')+' onclick="correr(\''+k+'\')">'+n+'</button>').join('')}
+async function correr(t){
+  if(t==='producir-ahora'&&!confirm('Esto arma un reel que se publica con el modo de aprobación actual. ¿Seguir?'))return;
+  try{await api('POST','/actions/workflows/vara.yml/dispatches',{ref:'main',inputs:{tarea:t}});aviso('Tarea "'+t+'" iniciada. Tarda unos minutos.');setTimeout(runs,4000)}catch(e){aviso('Error: '+e.message)}}
+cargar();setInterval(runs,60000);
+</script></body></html>
