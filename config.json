@@ -299,11 +299,12 @@
   "largo": {
     "activo": true,
     "dias": [0, 1, 2, 3, 4],
-    "palabras": [1350, 1750],
+    "hora_publicacion": "14:00",
+    "palabras": [1250, 1750],
     "historias": 5,
     "facebook": true,
     "youtube": true,
-    "_explicacion": "Episodio horizontal de 8 a 12 minutos (lunes a viernes, sale ~13:30 hora de Nueva York). Es el formato que más paga en YouTube. dias: 0 = lunes … 6 = domingo."
+    "_explicacion": "Episodio horizontal de 8 a 12 minutos (lunes a viernes). Se arma a las 7:30 (hora Argentina, con el cupo de la IA recién renovado) y queda programado para salir a hora_publicacion (hora Argentina; 14:00 = 12:00 en Nueva York). Es el formato que más paga en YouTube. dias: 0 = lunes … 6 = domingo."
   },
   "youtube": {
     "activo": true,
