@@ -1,0 +1,102 @@
+name: Liberty Roast
+on:
+  schedule:
+    # Hora UTC. Público de EE.UU.: horarios de publicación 13:00, 17:30, 23:00, 01:30 y 02:30 UTC
+    # (08:00, 12:30, 18:00, 20:30 y 21:30 en la costa Este).
+    - cron: "40 11,15,21 * * *"       # radar de noticias
+    - cron: "45 11,16,21 * * *"       # producir (para 13:00, 17:30 y 23:00 UTC)
+    - cron: "15 0,1 * * *"            # producir (para 01:30 y 02:30 UTC)
+    - cron: "2 13,23 * * *"           # publicar
+    - cron: "32 17,1,2 * * *"         # publicar
+    - cron: "32 13,23 * * *"          # repaso 30 min después
+    - cron: "2 18,2,3 * * *"          # repaso
+    - cron: "0 13,21 * * *"           # producir placa (sale 14:00 y 22:30 UTC)
+    - cron: "2 14 * * *"              # publicar placa
+    - cron: "32 22 * * *"             # publicar placa
+    - cron: "13 8 * * *"              # medir y aprender
+    - cron: "50 14,18,22,1,4 * * *"   # responder comentarios
+  workflow_dispatch:
+    inputs:
+      tarea:
+        description: "¿Qué hacer?"
+        type: choice
+        options: [diagnostico, muestra, radar, termometro, producir, producir-ahora, placa, publicar, medir, comentarios, fotos, borrar, clips]
+        default: diagnostico
+      objetivo:
+        description: "Solo para 'borrar': número de issue o id de la publicación"
+        required: false
+        default: ""
+concurrency: { group: liberty, cancel-in-progress: false }
+jobs:
+  tarea:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+      issues: write
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+      META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Elegir tarea
+        id: t
+        run: |
+          T="${{ github.event.inputs.tarea }}"
+          case "${{ github.event.schedule }}" in
+            "40 11,15,21 * * *") T=radar ;;
+            "45 11,16,21 * * *"|"15 0,1 * * *") T=producir ;;
+            "2 13,23 * * *"|"32 17,1,2 * * *"|"32 13,23 * * *"|"2 18,2,3 * * *") T=publicar ;;
+            "0 13,21 * * *") T=placa ;;
+            "2 14 * * *"|"32 22 * * *") T=publicar ;;
+            "13 8 * * *") T=medir ;;
+            "50 14,18,22,1,4 * * *") T=comentarios ;;
+          esac
+          echo "tarea=$T" >> $GITHUB_OUTPUT
+          echo "Tarea: $T"
+      - name: Instalar herramientas
+        run: |
+          case "${{ steps.t.outputs.tarea }}" in
+            producir*|placa|muestra|diagnostico|fotos|clips)
+              sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
+              pip install -q -r requirements.txt ;;
+            *) pip install -q requests cryptography ;;
+          esac
+      - name: Ejecutar
+        run: |
+          case "${{ steps.t.outputs.tarea }}" in
+            radar)          python -m vl.noticias && python -m vl.fotos informe ;;
+            fotos)          VL_FOTOS_SEG=1800 python -m vl.fotos preparar ;;
+            clips)          python -m vl.clips buscar ;;
+            termometro)     python -m vl.termometro ;;
+            producir)       python -m vl.producir && python -m vl.publicar subir ;;
+            producir-ahora) python -m vl.producir ahora && python -m vl.publicar subir ;;
+            muestra)        python -m vl.placas muestra; python -m vl.producir muestra && python -m vl.publicar subir ;;
+            borrar)         VL_OBJETIVO="${{ github.event.inputs.objetivo }}" python -m vl.borrar ;;
+            placa)          python -m vl.placas producir ;;
+            publicar)       python -m vl.publicar publicar; python -m vl.placas publicar ;;
+            medir)          python -m vl.medir; python -m vl.placas medir ;;
+            comentarios)    python -m vl.comentarios; python -m vl.medir; python -m vl.placas medir ;;
+            *)              python -m vl.diagnostico ;;
+          esac
+      - name: Avisar si algo falló
+        if: failure()
+        run: python -c "from vl import github; github.avisar_o_sumar('⚠️ Falló la tarea ${{ steps.t.outputs.tarea }}', 'Mirá el detalle en ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}')" || true
+      - name: Guardar memoria del sistema
+        if: always()
+        run: |
+          git config user.name "vara-libertaria"
+          git config user.email "vara-libertaria@users.noreply.github.com"
+          git add datos/ || true
+          git add fotos/_recortes/ fotos/_auto/ clips/_auto/ 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Memoria $(date -u '+%F %H:%M')" && (git pull --rebase -X theirs || git pull --rebase -X theirs) && git push)
