@@ -181,6 +181,11 @@ def agrupar(notas, c, aprendido=None, termo=None):
         tema_w = (aprendido or {}).get(g["tema"], 0.5)
         from . import termometro
         g["calor"] = termometro.calor(txt, termo if termo is not None else {})
+        try:   # temas que rinden / indignan en otros canales (estudio de mercado)
+            from . import estudio
+            g["calor"] = round(min(1.0, g["calor"] + 0.6 * estudio.calor(txt)), 3)
+        except Exception:
+            pass
         g["puntaje"] = round(0.28 * frescura + 0.24 * cobertura + 0.16 * polemica + 0.12 * tema_w + 0.20 * g["calor"], 4)
         # una nota que solo publicó un medio partidario es más riesgosa (puede no estar confirmada): baja un poco
         if len(g["fuentes"]) == 1 and g["fuentes"][0] in c["noticias"].get("medios_partidarios", []):

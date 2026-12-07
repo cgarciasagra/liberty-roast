@@ -350,6 +350,13 @@ def _prompt(cands, elec, est, problemas=None, previo=None):
     tm = termometro.para_el_guion()
     if tm:
         partes += [tm, ""]
+    try:
+        from . import estudio
+        es = estudio.para_el_guion(c=c)
+        if es:
+            partes += [es, ""]
+    except Exception:
+        pass
     ap = _aprendido_para_prompt(est)
     if ap:
         partes += [ap, ""]

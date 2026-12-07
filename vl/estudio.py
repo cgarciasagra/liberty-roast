@@ -1,0 +1,313 @@
+# -*- coding: utf-8 -*-
+"""
+ESTUDIO DE MERCADO · qué les funciona a los referentes (de los dos bandos) y qué INDIGNA en sus comentarios
+===========================================================================================================
+Corre solo una vez por día (dentro del radar) y deja datos/estudio.json. Fuentes, todas gratis y oficiales:
+- YouTube (feed público): vistas y likes de los últimos videos de cada canal de config.json → termometro y estudio.youtube.
+  Se marcan los videos que rindieron mucho más que el promedio de SU canal (así no gana el más famoso, gana el tema).
+- YouTube Data API (opcional, secret YOUTUBE_API_KEY): cantidad de comentarios y los comentarios más votados
+  de esos videos → índice de indignación y las palabras que usa la gente.
+- Instagram (Business Discovery, con el token de Meta que ya está): likes y comentarios de cuentas públicas
+  de config.json → estudio.instagram. Mucho comentario por cada like = polémica.
+La IA resume: temas que funcionan, ganchos, qué indigna a cada bando y cómo usarlo A FAVOR de nuestros temas.
+El guion lo recibe como PISTA (nunca como fuente de datos ni para copiar); los resultados propios mandan.
+"""
+import os, re, json, statistics
+import xml.etree.ElementTree as ET
+import requests
+from .comun import DATOS, cfg, leer_json, guardar_json, ahora, iso, desde_iso, log, norm
+from . import noticias, termometro
+
+ARCHIVO = DATOS + "/estudio.json"
+NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
+YT_API = "https://www.googleapis.com/youtube/v3/"
+
+TXT = {
+    "es": {
+        "sistema": "Sos analista de audiencias de redes sociales para una página de humor político argentina. "
+                   "Analizás qué contenido de otros canales (a favor y en contra del gobierno) rindió por encima de lo normal "
+                   "y qué indigna a la gente en los comentarios. No inventes nada que no esté en los datos. "
+                   "Tus conclusiones se usan para ELEGIR TEMAS Y GANCHOS; el contenido final siempre se basa en hechos verificados "
+                   "de los diarios, sin insultos a personas ni grupos y sin mentiras. Respondés solo JSON.",
+        "pedido": "Estos son los videos y publicaciones que rindieron MUCHO MÁS que el promedio de su propio canal en los últimos días, "
+                  "con sus comentarios más votados cuando los hay. 'bando' dice si el canal es afín a nuestra página (a favor del gobierno) "
+                  "u opositor. 'x_promedio' = cuántas veces superó a su promedio. 'polemica' = comentarios por cada like (más alto = más debate).\n\n%s\n\n"
+                  "Devolvé este JSON (en español rioplatense, frases cortas y concretas):\n"
+                  '{"temas_que_funcionan":[{"tema":"...","bando":"afines|opositores|ambos","por_que":"..."}],'
+                  '"ganchos_que_funcionan":["patrón de título o arranque que se repite en lo exitoso"],'
+                  '"indignacion":[{"tema":"...","nivel":1-10,"quien_se_enoja":"afines|opositores","que_los_enoja":"...","palabras_del_publico":["frases cortas que usa la gente"]}],'
+                  '"como_usarlo":["3 a 6 ideas concretas para que NUESTRA página genere más comentarios con estos temas, siempre con datos reales"],'
+                  '"evitar":["lo que no conviene (temas quemados, cosas que generan rechazo hasta en los afines)"]}',
+        "bloque": "LO QUE ESTÁ FUNCIONANDO EN OTROS CANALES (estudio del %s; es una PISTA para elegir ángulo y gancho, "
+                  "NO es fuente de datos; nunca copies títulos ni frases; si algo no se puede respaldar con la noticia, no lo uses):",
+        "temas": "- Temas que rinden", "ganchos": "- Ganchos que rinden", "indig": "- Lo que más indigna (genera comentarios)",
+        "usar": "- Cómo usarlo a nuestro favor", "evitar": "- Evitar",
+    },
+    "en": {
+        "sistema": "You are a social media audience analyst for an American politics humor page run from Argentina. "
+                   "You analyze which content from other channels (both pro-Trump and Democrat-leaning) performed far above normal "
+                   "and what makes people angry in the comments. Never invent anything not in the data. "
+                   "Your conclusions are used to PICK TOPICS AND HOOKS; the final content is always based on verified news facts, "
+                   "with no insults to people or groups and no lies. Reply with JSON only.",
+        "pedido": "These are videos and posts that performed FAR above their own channel's average in recent days, with their "
+                  "most-liked comments when available. 'bando' says whether the channel is friendly to our page (afines = right/pro-Trump) "
+                  "or opposition (opositores = left/Democrat). 'x_promedio' = how many times it beat its own average. "
+                  "'polemica' = comments per like (higher = more debate).\n\n%s\n\n"
+                  "Return this JSON (in Spanish, so the page owner can read it; short, concrete sentences):\n"
+                  '{"temas_que_funcionan":[{"tema":"...","bando":"afines|opositores|ambos","por_que":"..."}],'
+                  '"ganchos_que_funcionan":["title or opening pattern repeated among the winners"],'
+                  '"indignacion":[{"tema":"...","nivel":1-10,"quien_se_enoja":"afines|opositores","que_los_enoja":"...","palabras_del_publico":["short phrases people use, in English"]}],'
+                  '"como_usarlo":["3 to 6 concrete ideas for OUR page to get more comments with these topics, always with real facts"],'
+                  '"evitar":["what to avoid (burnt-out topics, things that turn off even friendly viewers)"]}',
+        "bloque": "WHAT IS WORKING ON OTHER CHANNELS (study from %s; a HINT for choosing the angle and hook, NOT a data source; "
+                  "never copy titles or phrases; if the news doesn't back something, don't use it):",
+        "temas": "- Topics that perform", "ganchos": "- Hooks that perform", "indig": "- What angers people most (drives comments)",
+        "usar": "- How to use it in our favor", "evitar": "- Avoid",
+    },
+}
+
+
+# Por defecto (si config.json no trae "estudio"). Se pueden cambiar desde config.json → estudio.
+DEFECTO = {
+    "es": {"idioma": "es", "cada_horas": 20,
+           "youtube": {"afines": {"LN+ (Majul)": "@LNmas", "Radio Mitre": "@radiomitre"}, "opositores": {"Futurock": "@FuturockFM"}},
+           "instagram": {"afines": ["majulluis", "edufeinmann", "jonatanviale", "agarralapala"],
+                         "opositores": ["pedrorosemblat", "c5n", "futurock"]}},
+    "en": {"idioma": "en", "cada_horas": 20,
+           "youtube": {"afines": {"Megyn Kelly": "@MegynKelly", "Tucker Carlson": "@TuckerCarlson"},
+                       "opositores": {"MeidasTouch": "@MeidasTouch", "Brian Tyler Cohen": "@briantylercohen",
+                                      "The Young Turks": "@TheYoungTurks", "The Daily Show": "@TheDailyShow"}},
+           "instagram": {"afines": ["foxnews", "benshapiro", "megynkelly", "tuckercarlson", "whitehouse"],
+                         "opositores": ["cnn", "msnbc", "meidastouch", "briantylercohen", "gavinnewsom"]}},
+}
+
+
+def _conf(c):
+    if c.get("estudio"):
+        return c["estudio"]
+    return DEFECTO["en" if "ROASTED" in str(c.get("marca", "")).upper() else "es"]
+
+
+def _idioma(c):
+    return _conf(c).get("idioma", "es")
+
+
+def leer():
+    return leer_json(ARCHIVO, {})
+
+
+# ---------------------------------------------------------------- YouTube
+def _feed(cid):
+    r = requests.get(termometro.YT_RSS % cid, headers=noticias.UA, timeout=25)
+    r.raise_for_status()
+    out = []
+    for e in ET.fromstring(r.content).findall("a:entry", NS):
+        g = e.find("media:group", NS)
+        st = g.find("media:community/media:statistics", NS) if g is not None else None
+        rt = g.find("media:community/media:starRating", NS) if g is not None else None
+        out.append({"id": e.findtext("yt:videoId", namespaces=NS), "titulo": (e.findtext("a:title", namespaces=NS) or "").strip(),
+                    "fecha": e.findtext("a:published", namespaces=NS) or "",
+                    "vistas": int(st.get("views", 0)) if st is not None else 0,
+                    "likes": int(rt.get("count", 0)) if rt is not None else 0})
+    return out
+
+
+def _canales(c):
+    """{nombre: (ref, bando)} de termometro + estudio.youtube."""
+    out = {}
+    for bando in ("afines", "opositores"):
+        for n, ref in (c.get("termometro", {}).get(bando) or {}).items():
+            out[n] = (ref, bando)
+        for n, ref in (_conf(c).get("youtube", {}).get(bando) or {}).items():
+            out[n] = (ref, bando)
+    return out
+
+
+def youtube(c, estado):
+    cache = leer_json(DATOS + "/estudio_canales.json", {})
+    destacados = []
+    for nombre, (ref, bando) in _canales(c).items():
+        try:
+            vids = _feed(termometro._id_canal(ref, cache))
+        except Exception as e:
+            estado[nombre] = "✗ " + str(e)[:80]
+            continue
+        h = ahora()
+        maduros = [v for v in vids if v["vistas"] and v["fecha"] and (h - desde_iso(v["fecha"].replace("Z", "+00:00"))).total_seconds() > 12 * 3600]
+        if len(maduros) < 4:
+            estado[nombre] = "pocos videos"
+            continue
+        med = statistics.median(v["vistas"] for v in maduros) or 1
+        recientes = [v for v in maduros if (h - desde_iso(v["fecha"].replace("Z", "+00:00"))).total_seconds() < 8 * 86400]
+        n = 0
+        for v in recientes:
+            x = v["vistas"] / med
+            if x >= 1.8:
+                destacados.append(dict(v, canal=nombre, bando=bando, red="youtube", x_promedio=round(x, 1),
+                                       url="https://youtu.be/" + v["id"]))
+                n += 1
+        estado[nombre] = "%d videos, %d destacados" % (len(maduros), n)
+    guardar_json(DATOS + "/estudio_canales.json", cache)
+    destacados.sort(key=lambda v: -v["x_promedio"])
+    return destacados
+
+
+def comentarios_yt(videos, n_videos=12, por_video=25):
+    """Con YOUTUBE_API_KEY: cantidad de comentarios + los más votados. Gasta ~2 unidades por video (el cupo gratis es 10.000/día)."""
+    key = os.environ.get("YOUTUBE_API_KEY", "").strip()
+    if not key or not videos:
+        return False
+    sel = videos[:n_videos]
+    try:
+        r = requests.get(YT_API + "videos", params={"part": "statistics", "id": ",".join(v["id"] for v in sel), "key": key}, timeout=25).json()
+        stats = {i["id"]: i.get("statistics", {}) for i in r.get("items", [])}
+    except Exception as e:
+        log("Estudio: YouTube API no respondió:", e); return False
+    for v in sel:
+        s = stats.get(v["id"], {})
+        v["comentarios"] = int(s.get("commentCount", 0))
+        v["likes"] = int(s.get("likeCount", v["likes"] or 0))
+        v["polemica"] = round(v["comentarios"] / max(1, v["likes"]), 3)
+        try:
+            j = requests.get(YT_API + "commentThreads", params={"part": "snippet", "videoId": v["id"], "order": "relevance",
+                                                                 "maxResults": por_video, "textFormat": "plainText", "key": key}, timeout=25).json()
+            v["top_comentarios"] = [(t["snippet"]["topLevelComment"]["snippet"]["textDisplay"][:220],
+                                     t["snippet"]["topLevelComment"]["snippet"].get("likeCount", 0)) for t in j.get("items", [])]
+        except Exception:
+            v["top_comentarios"] = []
+    return True
+
+
+# ---------------------------------------------------------------- Instagram (Business Discovery)
+def instagram(c, estado):
+    cuentas = _conf(c).get("instagram") or {}
+    if not cuentas:
+        return []
+    try:
+        from . import meta
+        tok = meta.token_pagina()
+    except Exception as e:
+        estado["instagram"] = "✗ sin token de Meta: " + str(e)[:80]
+        return []
+    ig = c["meta"]["instagram_id"]
+    out = []
+    for bando in ("afines", "opositores"):
+        for user in cuentas.get(bando, []):
+            campos = "business_discovery.username(%s){followers_count,media.limit(25){caption,like_count,comments_count,timestamp,media_type,permalink}}" % user
+            try:
+                from . import meta
+                bd = meta.llamar("GET", ig, tok, {"fields": campos}, intentos=1)["business_discovery"]
+            except Exception as e:
+                estado["@" + user] = "✗ " + str(e)[:80]
+                continue
+            media = [m for m in bd.get("media", {}).get("data", []) if m.get("like_count") is not None]
+            if len(media) < 5:
+                estado["@" + user] = "pocos posteos visibles"
+                continue
+            eng = [m["like_count"] + 3 * m.get("comments_count", 0) for m in media]
+            med = statistics.median(eng) or 1
+            n = 0
+            for m, e in zip(media, eng):
+                if (ahora() - desde_iso(m["timestamp"].replace("+0000", "+00:00"))).total_seconds() > 8 * 86400:
+                    continue
+                x = e / med
+                if x >= 1.8:
+                    out.append({"red": "instagram", "canal": "@" + user, "bando": bando, "titulo": (m.get("caption") or "")[:220],
+                                "likes": m["like_count"], "comentarios": m.get("comments_count", 0),
+                                "polemica": round(m.get("comments_count", 0) / max(1, m["like_count"]), 3),
+                                "x_promedio": round(x, 1), "url": m.get("permalink", ""), "tipo": m.get("media_type")})
+                    n += 1
+            estado["@" + user] = "%d seguidores, %d destacados" % (bd.get("followers_count", 0), n)
+    out.sort(key=lambda v: -v["x_promedio"])
+    return out
+
+
+# ---------------------------------------------------------------- análisis
+def _para_ia(items):
+    lin = []
+    for v in items:
+        x = {"red": v["red"], "canal": v["canal"], "bando": v["bando"], "titulo": v["titulo"][:200], "x_promedio": v["x_promedio"]}
+        for k in ("vistas", "likes", "comentarios", "polemica"):
+            if v.get(k) is not None:
+                x[k] = v[k]
+        if v.get("top_comentarios"):
+            x["comentarios_mas_votados"] = [t for t, _ in v["top_comentarios"][:15]]
+        lin.append(json.dumps(x, ensure_ascii=False))
+    return "\n".join(lin)
+
+
+def estudiar(c=None, forzar=False):
+    c = c or cfg()
+    prev = leer()
+    horas = _conf(c).get("cada_horas", 20)
+    if not forzar and prev.get("fecha") and (ahora() - desde_iso(prev["fecha"])).total_seconds() < horas * 3600:
+        log("Estudio: todavía está fresco (se hace cada %d h)" % horas); return prev
+    estado = {}
+    yt = youtube(c, estado)
+    con_comentarios = comentarios_yt(yt)
+    ig = instagram(c, estado)
+    # mezcla: los mejores de cada red y de cada bando, para que no se lo lleve uno solo
+    items = []
+    for red in (yt, ig):
+        for b in ("afines", "opositores"):
+            items += [v for v in red if v["bando"] == b][:8]
+    items.sort(key=lambda v: -(v["x_promedio"] * (1 + min(2.0, 20 * (v.get("polemica") or 0)))))
+    res = {"fecha": iso(), "fuentes": estado, "con_comentarios": con_comentarios,
+           "destacados": [{k: v.get(k) for k in ("red", "canal", "bando", "titulo", "x_promedio", "vistas", "likes", "comentarios", "polemica", "url")}
+                          for v in items[:30]]}
+    if items and os.environ.get("GEMINI_API_KEY"):
+        from . import guion
+        t = TXT[_idioma(c)]
+        try:
+            r, modelo = guion._gemini(t["pedido"] % _para_ia(items[:24]), c, sistema=t["sistema"])
+            res["analisis"] = r
+            res["modelo"] = modelo
+        except Exception as e:
+            res["error_ia"] = str(e)[:200]
+    guardar_json(ARCHIVO, res)
+    log("Estudio listo: %d destacados (YouTube %d, Instagram %d)%s" % (len(items), len(yt), len(ig),
+                                                                         " con comentarios" if con_comentarios else " (sin YOUTUBE_API_KEY: sin comentarios)"))
+    return res
+
+
+def para_el_guion(e=None, c=None):
+    """Bloque de texto para la IA del guion: pista de lo que funciona afuera (solo si tiene menos de 4 días)."""
+    e = e if e is not None else leer()
+    a = e.get("analisis") or {}
+    if not a or (ahora() - desde_iso(e["fecha"])).total_seconds() > 4 * 86400:
+        return ""
+    t = TXT[_idioma(c or cfg())]
+    lin = [t["bloque"] % e["fecha"][:10]]
+    if a.get("temas_que_funcionan"):
+        lin.append(t["temas"] + ": " + " | ".join("%s (%s)" % (x.get("tema", ""), x.get("por_que", "")) for x in a["temas_que_funcionan"][:6]))
+    if a.get("ganchos_que_funcionan"):
+        lin.append(t["ganchos"] + ": " + " | ".join(a["ganchos_que_funcionan"][:5]))
+    if a.get("indignacion"):
+        lin.append(t["indig"] + ": " + " | ".join("%s → %s (%s/10)" % (x.get("tema", ""), x.get("que_los_enoja", ""), x.get("nivel", "?"))
+                                                  for x in sorted(a["indignacion"], key=lambda x: -float(x.get("nivel") or 0))[:5]))
+    if a.get("como_usarlo"):
+        lin.append(t["usar"] + ": " + " | ".join(a["como_usarlo"][:5]))
+    if a.get("evitar"):
+        lin.append(t["evitar"] + ": " + " | ".join(a["evitar"][:4]))
+    return "\n".join(lin)
+
+
+def calor(texto, e=None):
+    """0 a 1: cuánto se parece una noticia a los temas que más rinden/indignan afuera (suma al puntaje del radar)."""
+    e = e if e is not None else leer()
+    a = e.get("analisis") or {}
+    if not a or not e.get("fecha") or (ahora() - desde_iso(e["fecha"])).total_seconds() > 4 * 86400:
+        return 0.0
+    pal = set(termometro.palabras(texto))
+    best = 0.0
+    temas = [(x.get("tema", ""), 0.7) for x in a.get("temas_que_funcionan", [])]
+    temas += [(x.get("tema", "") + " " + x.get("que_los_enoja", ""), min(1.0, float(x.get("nivel") or 5) / 10)) for x in a.get("indignacion", [])]
+    for tema, peso in temas:
+        tp = set(termometro.palabras(tema))
+        if tp:
+            best = max(best, peso * len(pal & tp) / min(len(tp), 4))
+    return round(min(1.0, best), 3)
+
+
+if __name__ == "__main__":
+    estudiar(forzar=os.environ.get("VL_FORZAR") == "1" or "forzar" in os.sys.argv)
