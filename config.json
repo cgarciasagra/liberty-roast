@@ -272,7 +272,7 @@
   },
   "respuestas": {
     "activo": true,
-    "ensayo": true,
+    "ensayo": false,
     "max_por_reel": 6,
     "max_por_dia": 30,
     "max_por_hilo": 2,
@@ -293,7 +293,8 @@
   },
   "trial_reels": {
     "activo": true,
-    "proporcion": 0.25
+    "proporcion": 0.5,
+    "_explicacion": "Página nueva: la mitad de los reels se muestran primero a gente que no te sigue; si funcionan, pasan solos a tu perfil."
   },
   "youtube": {
     "activo": false,
