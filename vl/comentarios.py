@@ -66,7 +66,7 @@ def _verificar(resp, noticia, c, ultimas=()):
             return "palabra prohibida"
     if any(p in t for p in ("comment below", "like and share", "share this", "follow us", "follow the page")):
         return "pide interacción"
-    fuente = noticia.get("titulo", "") + " " + " ".join(noticia.get("fuentes", []))
+    fuente = noticia.get("titulo", "") + " " + " ".join(noticia.get("fuentes", [])) + " " + (noticia.get("_contexto") or "")
     nums = {re.sub(r"[.,]", "", n) for n in guion.NUM.findall(fuente)}
     for n in guion.NUM.findall(resp):
         if re.sub(r"[.,]", "", n) not in nums and len(n) > 1:
@@ -134,15 +134,16 @@ def _recolectar(r, red, tok, c, est, propio):
                 kr = red + ":" + rp["id"]
                 if kr in vistos or propio(rp) or rp["autor"] != cm["autor"]:
                     continue
-                est["comentarios_vistos"].append(kr)
-                if _apto(rp["texto"]):
-                    out.append({"red": red, "id": cm["id"], "hilo": k, "texto": rp["texto"], "previo": h["ultima"], "likes": 99, "autor": cm["autor"]})
+                if not _apto(rp["texto"]):
+                    est["comentarios_vistos"].append(kr); continue
+                out.append({"red": red, "id": cm["id"], "hilo": k, "visto": kr, "texto": rp["texto"], "previo": h["ultima"], "likes": 99, "autor": cm["autor"]})
             continue
         if k in vistos:
             continue
-        est["comentarios_vistos"].append(k)
-        if _apto(cm["texto"]):
-            out.append({"red": red, "id": cm["id"], "hilo": k, "texto": cm["texto"], "likes": cm.get("likes") or 0, "autor": cm["autor"]})
+        if not _apto(cm["texto"]):
+            est["comentarios_vistos"].append(k); continue
+        # se marca como visto recién cuando se responde o la IA decide no responder; si la IA falla, se reintenta (hasta 3 veces)
+        out.append({"red": red, "id": cm["id"], "hilo": k, "visto": k, "texto": cm["texto"], "likes": cm.get("likes") or 0, "autor": cm["autor"]})
     return out
 
 
@@ -180,6 +181,32 @@ def main():
                 reels.append(v)
     except Exception as e:
         log("Episodios largos no disponibles:", str(e)[:120]); dl = None
+    # las placas también reciben comentarios: se responden igual (su "guion" es el texto de la placa)
+    for x in est.get("placas", {}).values():
+        if x.get("estado") == "publicado" and x.get("publicado") and (ahora() - desde_iso(x["publicado"])).total_seconds() < R["horas"] * 3600:
+            pl = x.get("placa") or {}
+            textos = [str(pl.get(k)) for k in ("titulo", "titular", "frase", "valor", "etiqueta", "opcion_a", "opcion_b", "pregunta") if pl.get(k)]
+            textos += [str(v.get("valor", v)) if isinstance(v, dict) else str(v) for v in (pl.get("izq"), pl.get("der")) if v]
+            x.setdefault("guion", {"beats": [{"voz": t.replace("*", "")} for t in textos] or [{"voz": x.get("caption", "")}]})
+            reels.append(x)
+    reint = est.setdefault("comentarios_reintentos", {})
+    if not est.get("vistos_v2"):   # una sola vez: antes se marcaban como vistos aunque la IA fallara; se reintentan
+        est["comentarios_vistos"] = [k for k in est.get("comentarios_vistos", []) if k in est.get("hilos", {})]
+        est["vistos_v2"] = True
+
+    def _cerrar(cm):   # ya se resolvió (respondido o descartado a propósito): no se vuelve a mirar
+        k = cm.get("visto")
+        if k and k not in est["comentarios_vistos"]:
+            est["comentarios_vistos"].append(k)
+        reint.pop(k, None)
+
+    def _fallo(cm):    # la IA falló o la respuesta no pasó el verificador: se reintenta en la próxima vuelta
+        k = cm.get("visto")
+        if not k:
+            return
+        reint[k] = reint.get(k, 0) + 1
+        if reint[k] >= 3:
+            _cerrar(cm)
     ensayo, informe = R["ensayo"], []
     for r in sorted(reels, key=lambda x: x["publicado"], reverse=True):
         if cont["n"] >= R["max_por_dia"]:
@@ -196,10 +223,17 @@ def main():
         if not cands:
             continue
         ultimas = est.setdefault("ultimas_respuestas", [])
-        for x in _ia(r, cands, c, ultimas):
+        if "_contexto" not in r["noticia"]:   # los números que dijo el propio reel también valen en la respuesta
+            r["noticia"]["_contexto"] = " ".join(str(b.get("voz", "")) + " " + json.dumps({k: v for k, v in b.items() if k != "voz"}, ensure_ascii=False)
+                                                 for b in (r.get("guion") or {}).get("beats", []))[:6000]
+        propuestas = _ia(r, cands, c, ultimas)
+        resueltos = set()
+        for x in propuestas:
             i = x.get("i")
-            if not isinstance(i, int) or not (0 <= i < len(cands)) or not x.get("responder"):
+            if not isinstance(i, int) or not (0 <= i < len(cands)):
                 continue
+            if not x.get("responder"):
+                _cerrar(cands[i]); resueltos.add(i); continue
             cm, resp = cands[i], str(x.get("respuesta", "")).strip()
             err = _verificar(resp, r["noticia"], c, ultimas)
             if err:
@@ -207,7 +241,7 @@ def main():
             ultimas.append(resp); del ultimas[:-60]
             if ensayo:
                 informe.append("- **[%s · %s]** %s\n  → _%s_" % (cm["red"].upper(), x.get("tipo", "?"), cm["texto"][:200], resp))
-                continue
+                _cerrar(cm); resueltos.add(i); continue
             try:
                 {"ig": meta.ig_responder, "fb": meta.fb_responder, "yt": youtube.responder}[cm["red"]](cm["id"], resp, tok)
             except Exception as e:
@@ -216,14 +250,26 @@ def main():
             h.update({"n": h["n"] + 1, "ultima": resp, "t": iso()})
             r["respuestas"] = r.get("respuestas", 0) + 1
             cont["n"] += 1
+            _cerrar(cm); resueltos.add(i)
             log("Respondí (%s, %s): %s" % (cm["red"], x.get("tipo"), resp))
             guardar_estado(est)
             time.sleep(random.uniform(*R["pausa_segundos"]))
+        for j, cm in enumerate(cands):
+            if j not in resueltos:
+                _fallo(cm)
     est["comentarios_vistos"] = est.get("comentarios_vistos", [])[-6000:]
+    for k in list(reint):
+        if k in est["comentarios_vistos"]:
+            reint.pop(k, None)
+    for x in est.get("placas", {}).values():
+        x.pop("guion", None)
+    for r in est["reels"].values():
+        (r.get("noticia") or {}).pop("_contexto", None)
     # lo que se respondió en los episodios largos se guarda en su propio archivo
     if dl is not None:
         for v in dl["videos"].values():
             v.pop("_largo", None)
+            (v.get("noticia") or {}).pop("_contexto", None)
         largo.guardar(dl)
     guardar_estado(est)
     if ensayo and informe:

@@ -78,6 +78,8 @@ def leer_respuestas(est):
             r["estado"] = "descartado"
             r["motivo_descarte"] = re.sub(r"^\s*\w+\s*:?\s*", "", decision[1])[:300] or "sin motivo"
             for g, k in r.get("brazos", []):
+                if g in ("hora", "voz", "tema_visual"):   # el descarte juzga el contenido, no el horario ni la voz
+                    continue
                 est["brazos"].setdefault(g, {}).setdefault(k, {"ok": 0, "mal": 0, "usos": 0})["mal"] += 0.5
             github.comentar(r["issue"], "🗑️ Descartado. La IA lo va a tener en cuenta en los próximos guiones.")
             github.cerrar(r["issue"], ["descartado"])

@@ -19,8 +19,13 @@ def horarios_activos(c, est):
     if por_dia >= len(hs):
         return hs
     b = est.get("brazos", {}).get("hora", {})
-    tasa = lambda h: (b.get(h, {}).get("ok", 0) + 1) / (b.get(h, {}).get("ok", 0) + b.get(h, {}).get("mal", 0) + 2)
-    return sorted(sorted(hs, key=tasa, reverse=True)[:por_dia])
+
+    def tasa(h):
+        # un horario recién se juzga con datos reales (al menos ~3 reels medidos); antes vale la prioridad de config.json
+        ok, mal = b.get(h, {}).get("ok", 0), b.get(h, {}).get("mal", 0)
+        return (ok + 1) / (ok + mal + 2) if ok + mal >= 1.5 else 0.5
+    orden = {h: i for i, h in enumerate(hs)}   # config.json → "horarios" va de mayor a menor prioridad
+    return sorted(sorted(hs, key=lambda h: (-tasa(h), orden[h]))[:por_dia])
 
 
 def _mejor_disponible(est):
@@ -75,7 +80,27 @@ def hace_falta(c=None, est=None):
     return False, "sin horarios libres"
 
 
+def placa_falta(c=None, est=None):
+    """Lo mismo para las placas: GitHub a veces saltea el horario fijo de producción y el día queda sin placa."""
+    c, est = c or cfg(), est or leer_estado()
+    P = c.get("placas", {})
+    if c.get("pausado") or not P.get("activo", True):
+        return False, "placas en pausa"
+    ocupados = {x.get("programado", "")[:16] for x in est.get("placas", {}).values()
+                if x.get("estado") not in ("descartado", "borrado", "error", "muestra")}
+    for h in P.get("horarios", []):
+        hh, mm = map(int, h.split(":"))
+        d = ahora().replace(hour=hh, minute=mm, second=0, microsecond=0)
+        if ahora() + datetime.timedelta(minutes=25) <= d <= ahora() + datetime.timedelta(hours=2, minutes=30) and iso(d)[:16] not in ocupados:
+            return True, "placa de las %s sin armar" % h
+    return False, "placas al día"
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "placa":
+        si, motivo = placa_falta()
+        log("Agenda (placas): %s → %s" % (motivo, "la armo ahora" if si else "nada que hacer"))
+        sys.exit(0 if si else 1)
     si, motivo = hace_falta()
     log("Agenda: %s → %s" % (motivo, "produzco ahora" if si else "no hace falta producir"))
     sys.exit(0 if si else 1)

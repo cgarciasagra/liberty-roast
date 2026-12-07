@@ -444,6 +444,12 @@ def elegir_estilo(est, c, forzar=None):
         b = aprender._brazo(est, "duracion", k)
         if not b.get("sembrado"):
             b["ok"] += v; b["sembrado"] = True
+    # el audio real (radio/podcast) arranca con ventaja: "¿escuchaste lo que dijo…?" retiene y genera debate.
+    # Si después rinde peor que los otros ángulos, el aprendizaje lo baja solo.
+    for k, v in c["video"].get("ventaja_angulo", {"clip": 2.0}).items():
+        b = aprender._brazo(est, "angulo", k)
+        if not b.get("sembrado"):
+            b["ok"] += v; b["sembrado"] = True
     e = {"tono": aprender.elegir(est, "tono", list(TONOS)),
          "gancho": aprender.elegir(est, "gancho_tipo", list(GANCHOS)),
          "cierre": aprender.elegir(est, "cierre", list(CIERRES)),
