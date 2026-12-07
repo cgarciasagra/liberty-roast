@@ -206,7 +206,9 @@
       "In 2021 Biden called the US withdrawal from Afghanistan an 'extraordinary success'; the Kabul airport bombing on August 26, 2021 killed 13 US service members.",
       "Argentina's annual inflation in 2023, the last year of a Peronist (left-wing) government, was 211.4% according to INDEC, Argentina's official statistics agency.",
       "Javier Milei, a libertarian, took office as president of Argentina on December 10, 2023, promising to cut government spending with a 'chainsaw'."
-    ]
+    ],
+    "prob_argentina": 0.1,
+    "_prob_argentina": "Probabilidad de que un reel pueda nombrar a Argentina (1 línea, solo si la noticia es de economía). El sello argentino va en la bio y en la firma del texto."
   },
   "voz": {
     "voces": [
@@ -219,9 +221,7 @@
       "activo": true,
       "voces": [
         "Fenrir",
-        "Puck",
-        "Charon",
-        "Orus"
+        "Puck"
       ],
       "modelos": [
         "gemini-3.8-flash-tts",
@@ -251,22 +251,15 @@
       ],
       "medio": [
         31,
-        48
+        45
       ],
       "largo": [
-        61,
-        80
-      ],
-      "extendido": [
-        90,
-        120
+        46,
+        60
       ]
     },
-    "ventaja_inicial": {
-      "largo": 3,
-      "extendido": 2
-    },
-    "_ventaja": "arranca dándole ventaja a los videos de más de 1 minuto (Facebook les puede poner anuncios en el medio). Si después rinden peor, el aprendizaje igual los baja.",
+    "ventaja_inicial": {},
+    "_ventaja": "Sin ventaja: la primera prueba de 1:47 se hizo larga para tan poco movimiento. El aprendizaje decide entre corto, medio y largo (máx. 1 minuto).",
     "_duraciones": "segundos aproximados de cada tipo. 'largo' (más de 1 minuto) es el que suma para la monetización de TikTok y de YouTube."
   },
   "meta": {
