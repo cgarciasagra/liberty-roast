@@ -96,12 +96,42 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 #brillo{position:absolute;top:-200px;bottom:-200px;width:260px;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:translateX(-600px) skewX(-18deg);pointer-events:none;mix-blend-mode:screen}
 .onda{position:absolute;left:540px;top:750px;width:400px;height:400px;margin:-200px 0 0 -200px;border-radius:50%;border:10px solid var(--ac);opacity:0;pointer-events:none}
 .fila.act{background:rgba(255,255,255,.18)}
+
+/* ===== FORMATO HORIZONTAL 16:9 (videos largos de YouTube) ===== */
+html.h,html.h body{width:1920px;height:1080px}
+.h #top{top:34px;left:70px;right:70px}
+.h #logo{width:92px;height:92px}
+.h #marca{font-size:30px}
+.h #fuente{font-size:26px;max-width:900px;background:var(--ac2);color:#fff;opacity:1}
+.h .beat{top:150px;height:640px}
+.h .centro{left:150px;right:150px}
+.h .beat.conimg .centro{top:0;bottom:0;height:auto;right:820px;left:90px;justify-content:center}
+.h .beat.conimg .centro.lista-c{top:0;height:auto;justify-content:center}
+.h .stk{left:74%;height:660px;max-width:820px;bottom:-40px}
+.h .beat.eslista .stk{height:620px}
+.h .beat.esclip .stk{height:600px}
+.h .papel{width:1150px}
+.h .beat.conimg .papel{width:960px}
+.h .citabox{width:1200px}
+.h .beat.conimg .citabox{width:960px}
+.h .num{font-size:260px}
+.h .vs{gap:200px;width:1400px}
+.h .fila{font-size:48px;padding:22px 36px;margin:12px 0}
+.h .caja{max-width:1400px}
+.h .sello{right:120px;top:10px}
+.h #subs{top:850px;height:170px;left:200px;right:200px}
+.h #subs .s{font-size:62px;-webkit-text-stroke:12px #000}
+.h .onda{left:960px;top:470px}
+.h #capi{position:absolute;left:70px;right:70px;bottom:26px;height:10px;display:flex;gap:10px}
+.h #capi i{flex:1;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden;position:relative}
+.h #capi i b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ac)}
+.h #prog{display:none}
 </style></head>
 <body><div id="R">
 <div id="bg"></div><div id="fondos"></div><div id="rayas"></div><div id="parts"></div><div id="grano"></div><div id="vin"></div>
 <div id="escena"></div>
 <div id="subs"></div>
-<div id="prog"></div>
+<div id="prog"></div><div id="capi"></div>
 <div id="top"><div id="marca"><img id="logo" src="logo.png" alt=""><span id="marcaT"></span></div><div id="fuente"></div></div>
 <div id="brillo"></div><div class="onda" id="onda"></div><div id="flash"></div>
 </div>
@@ -110,6 +140,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 (function(){
 const S = window.SPEC, R = document.getElementById('R'), E = document.getElementById('escena');
 R.className = 't-' + (S.tema || 'leon');
+const HZ = S.formato==='h'; if(HZ){document.documentElement.classList.add('h')}
+const ANCHO = HZ?1920:1080, ALTO = HZ?1080:1920;
+const CAPS = (S.capitulos||[]).map(x=>({t0:x.t0,titulo:x.titulo}));
+const capiEl=document.getElementById('capi'); const capiBars=CAPS.map(()=>{const i=document.createElement('i');i.appendChild(document.createElement('b'));capiEl.appendChild(i);return i.firstChild});
 document.getElementById('marcaT').textContent = S.usuario || 'Roasted by Liberty';
 document.getElementById('fuente').textContent = S.fuente ? 'Source: ' + S.fuente : '';
 const cl = (x,a,b)=>Math.max(a,Math.min(b,x));
@@ -123,12 +157,12 @@ function palabras(txt,acentos){ // envuelve cada palabra; resalta las palabras e
   const ws=String(txt).split(/\s+/).filter(Boolean);let marc=ws.some(w=>/\*/.test(w));
   const lim=w=>w.replace(/[^\wÁÉÍÓÚÑáéíóúñ%$]/g,'');let lg=-1,ml=4;ws.forEach((w,i)=>{if(/\d/.test(w)){lg=i;ml=99}else if(lim(w).length>ml){ml=lim(w).length;lg=i}});
   return ws.map((w,i)=>{const ac=marc?/\*/.test(w):(acentos&&i===lg);return '<span class="w'+(ac?' ac':'')+'">'+esc(w.replace(/\*/g,''))+'</span>'}).join(' ')}
-function ajustar(el,maxW,maxH,ini,min){let f=ini;el.style.fontSize=f+'px';
+function ajustar(el,maxW,maxH,ini,min){if(HZ){const ci=el.closest&&el.closest('.conimg');if(ci){maxW=Math.min(maxW,1000);maxH=Math.max(maxH,500)}else{maxW=Math.round(maxW*1.5);maxH=Math.min(maxH,600)}}let f=ini;el.style.fontSize=f+'px';
   while(f>min&&(el.scrollHeight>maxH||el.scrollWidth>maxW)){f-=4;el.style.fontSize=f+'px'}}
 const AJ=[];function aj(...a){AJ.push(a)}
 // partículas
 const P=document.getElementById('parts'),parts=[];
-for(let i=0;i<26;i++){const d=h('div','part');const s=6+rnd(i)*18;d.style.width=d.style.height=s+'px';P.appendChild(d);parts.push({d,x:rnd(i+1)*1080,y:rnd(i+2)*1920,v:20+rnd(i+3)*60,f:rnd(i+4)*6})}
+for(let i=0;i<26;i++){const d=h('div','part');const s=6+rnd(i)*18;d.style.width=d.style.height=s+'px';P.appendChild(d);parts.push({d,x:rnd(i+1)*ANCHO,y:rnd(i+2)*ALTO,v:20+rnd(i+3)*60,f:rnd(i+4)*6})}
 
 // ---------- construir cada beat ----------
 const B = S.beats.map((b,i)=>{
@@ -144,7 +178,7 @@ const B = S.beats.map((b,i)=>{
     aj(g,940,b.img&&b.img_tipo==='recorte'?290:640,190,70);
   } else if(v==='titular'){
     const p=h('div','papel');
-    p.appendChild(h('div','cab',esc(b.medio||S.fuente_corta||'Diario')+'<span>HOY</span>'));
+    p.appendChild(h('div','cab',esc(b.medio||S.fuente_corta||'Diario')+'<span>TODAY</span>'));
     const t=h('div','tit','<mark>'+esc(b.titular||b.voz)+'</mark>'); p.appendChild(t);
     if(b.pie) p.appendChild(h('div','pie',esc(b.pie)));
     c.appendChild(p); o.p=p; o.mark=t.querySelector('mark'); aj(t,800,520,68,40);
@@ -282,8 +316,10 @@ window.render=function(t){
   // fondo vivo
   document.getElementById('rayas').style.transform='translateX('+((t*40)%120)+'px)';
   document.getElementById('bg').style.transform='scale('+(1.05+0.03*Math.sin(t*.6))+') rotate('+Math.sin(t*.3)*1.5+'deg)';
-  parts.forEach(p=>{p.d.style.transform='translate('+(p.x+Math.sin(t+p.f)*30)+'px,'+(((p.y-t*p.v)%1920+1920)%1920)+'px)'});
+  parts.forEach(p=>{p.d.style.transform='translate('+(p.x+Math.sin(t+p.f)*30)+'px,'+(((p.y-t*p.v)%ALTO+ALTO)%ALTO)+'px)'});
   document.getElementById('prog').style.width=(cl(t/S.dur,0,1)*100)+'%';
+  if(CAPS.length){let ci=0;CAPS.forEach((x,k)=>{if(t>=x.t0)ci=k});const F=document.getElementById('fuente');if(F.dataset.c!=String(ci)){F.dataset.c=ci;F.textContent=CAPS[ci].titulo}
+    capiBars.forEach((bb,k)=>{const a=CAPS[k].t0,z=k+1<CAPS.length?CAPS[k+1].t0:S.dur;bb.style.width=(cl((t-a)/Math.max(1,z-a),0,1)*100)+'%'})}
   // beat actual
   let act=0;B.forEach((o,i)=>{if(t>=o.b.t0)act=i});
   let shake=0;
