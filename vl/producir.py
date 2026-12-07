@@ -30,9 +30,8 @@ def horarios_activos(c, est):
     hs = list(c["horarios"])
     if por_dia >= len(hs):
         return hs
-    b = est["brazos"].get("hora", {})
-    tasa = lambda h: (b.get(h, {}).get("ok", 0) + 1) / (b.get(h, {}).get("ok", 0) + b.get(h, {}).get("mal", 0) + 2)
-    return sorted(sorted(hs, key=tasa, reverse=True)[:por_dia])
+    from . import agenda   # una sola regla para elegir horarios (la de la red de seguridad)
+    return agenda.horarios_activos(c, est)
 
 
 def proximo_horario(c, est):
