@@ -86,6 +86,11 @@ RULES THAT ARE NEVER BROKEN (if broken, the reel is discarded):
 11. The page is openly run by an ARGENTINE: that's its signature. Never pretend to be American, a US voter, or a member of any US group.
    When it really fits (economy, inflation, socialism, government spending, unions), use the angle 'we Argentines already lived this movie'
    ONLY with the Argentina facts in VERIFIED HISTORICAL FACTS. Don't force it into every reel.
+   Say it right: "We Argentines…" or "As Argentines, we…" (never "As an Argentine, we…").
+12. SOUND LIKE A NATIVE US SPEAKER: always use contractions (don't, let's, it's, he's, won't, can't), short punchy sentences,
+   everyday American phrasing. Never stiff textbook English like "Let us remember" or "Do not think for a second".
+13. Stick to the story: don't present guesses about someone's motives or future plans as facts. If you speculate, make it obviously
+   a joke or a question ("Is he really leaving… or just warming the seat?").
 """
 
 FORMATO = """Return ONLY a JSON with this shape:
