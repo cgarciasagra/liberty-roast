@@ -22,7 +22,9 @@ Además, los mejores y peores ganchos (y los motivos de tus descartes) se le pas
 import random, math
 
 FOCO = ("tema", "tono", "gancho_tipo", "cierre", "duracion", "hora", "voz", "imagenes", "angulo")
-PESOS = {"comments": 0.25, "shares": 0.20, "visto": 0.15, "no_salteo": 0.15, "reach": 0.10, "likes": 0.10, "saved": 0.05}
+# "segundos" = segundos vistos por persona: es lo que paga Facebook (Content Monetization paga por vistas y tiempo de reproducción),
+# así el aprendizaje no castiga a un reel más largo si la gente lo mira.
+PESOS = {"comments": 0.20, "shares": 0.15, "segundos": 0.20, "visto": 0.12, "no_salteo": 0.13, "reach": 0.10, "likes": 0.07, "saved": 0.03}
 
 
 def _brazo(estado, grupo, clave):
@@ -63,7 +65,8 @@ def senales(m, dur):
          "saved": (m.get("saved") or 0) / alc,
          "likes": (m.get("likes") or 0) / alc,
          "comments": (m.get("comments") or 0) / alc,
-         "visto": min(1.5, (m.get("ig_reels_avg_watch_time") or 0) / 1000.0 / max(1, dur))}
+         "visto": min(1.5, (m.get("ig_reels_avg_watch_time") or 0) / 1000.0 / max(1, dur)),
+         "segundos": (m.get("ig_reels_avg_watch_time") or 0) / 1000.0}
     if m.get("reels_skip_rate") is not None:
         sk = m["reels_skip_rate"]
         s["no_salteo"] = 1 - (sk / 100 if sk > 1 else sk)
