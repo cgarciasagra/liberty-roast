@@ -362,6 +362,159 @@
      "_error": null
     }
    }
+  },
+  "20261207-190423-vance-says-tiktok-settlement-t": {
+   "id": "20261207-190423-vance-says-tiktok-settlement-t",
+   "estado": "pendiente",
+   "creado": "2026-12-07T19:07:05-03:00",
+   "programado": "2026-12-07T20:00:00-03:00",
+   "hora": "20:00",
+   "noticia": {
+    "id": "39e30a7676",
+    "titulo": "Vance says TikTok settlement to be leveraged for Trump's Washington construction projects",
+    "fuente": "CBC",
+    "fuentes": [
+     "CBC",
+     "The Batesville Daily Guard",
+     "WJTV",
+     "Times Union",
+     "The Independent",
+     "Al Jazeera",
+     "CNN",
+     "The Washington Post",
+     "Butler Eagle",
+     "Ottumwa Courier",
+     "Chicago Tribune",
+     "USA Today",
+     "Herald Bulletin",
+     "WFMZ.com",
+     "WSOC TV",
+     "Goshen News",
+     "AP News",
+     "Yahoo News Singapore",
+     "KEZI",
+     "WQOW",
+     "New York Post",
+     "ABC News - Breaking News, Latest News and Videos",
+     "ABC27"
+    ],
+    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPREZPSURJWE1jSEZHVWJnTFFoUHJxYW1kNVVDY2ZHZ3UzT1VSOUZPWXoyR1A1YlY3NWJIZ1g3SEJ2LW9tTncxWWhDZ3locUZKQU8zN0U5YWhlWVBrSnNZMG44MWdTeldIOER6SGFiTTZkd2NHUDJUSGlTWTF2TFliaXZrMA?oc=5",
+    "tema": "politica"
+   },
+   "guion": {
+    "elegida": 8,
+    "gancho_pantalla": "TICKETS TO RIDE",
+    "beats": [
+     {
+      "visual": "gancho",
+      "voz": "The White House just found a wild new way to fund its Washington construction projects!",
+      "imagen": "auto-white-house"
+     },
+     {
+      "visual": "titular",
+      "voz": "Reports reveal the administration tapped 300 million dollars from a Department of Justice settlement with TikTok to pay for the new White House ballroom and other builds.",
+      "titular": "White House taps 300M from TikTok settlement for construction",
+      "imagen": "auto-white-house"
+     },
+     {
+      "visual": "cita",
+      "voz": "Listen to what they insisted: that the president can spend the money anyway he wants.",
+      "cita": "Blanche and Vance insist Trump can spend US’s $300M TikTok settlement anyway he wants",
+      "autor": "JD Vance"
+     },
+     {
+      "visual": "dato",
+      "voz": "Let's look at the numbers. That is 300 million dollars pulled straight from a child privacy violation settlement.",
+      "valor": "$300 million",
+      "etiqueta": "TikTok settlement funds",
+      "direccion": "igual"
+     },
+     {
+      "visual": "ironia",
+      "voz": "Critics are losing their minds over how this cash is moving... coming from the exact same political crowd that signed off on a 1.9 trillion dollar spending package back in March 2021 without blinking an eye.",
+      "pantalla": "Outraged over spending? Really?",
+      "sello": "BUSTED"
+     },
+     {
+      "visual": "pregunta",
+      "voz": "Is this a brilliant funding hack, or just the wildest way to pay for a ballroom?",
+      "pantalla": "Brilliant hack or wild spending?"
+     }
+    ],
+    "caption": "The White House taps 300 million dollars from a TikTok settlement for new construction projects, and critics lose their minds.\n\nIs it a brilliant funding hack, or just the wildest way to pay for a ballroom?",
+    "hashtags": [
+     "#TikTok",
+     "#WhiteHouse",
+     "#JDVance",
+     "#Washington",
+     "#News"
+    ],
+    "titulo_youtube": "White House Taps 300M TikTok Settlement for Washington Construction",
+    "es_humor": false,
+    "foto_que_falta": "JD Vance speaking"
+   },
+   "estilo": {
+    "tono": "relato_suspenso",
+    "gancho": "te_acordas",
+    "cierre": "eleccion_binaria",
+    "duracion": "largo",
+    "angulo": "contradiccion",
+    "argentina": false,
+    "imagenes": "con"
+   },
+   "motor_guion": "gemini-3.5-flash-lite",
+   "voz": "gemini:Fenrir",
+   "tema_visual": "leon",
+   "duracion": 42.88,
+   "potencial": 0.7865,
+   "caption": "The White House taps 300 million dollars from a TikTok settlement for new construction projects, and critics lose their minds.\n\nIs it a brilliant funding hack, or just the wildest way to pay for a ballroom?\n\n📰 Source: CBC, The Batesville Daily Guard, WJTV\n🇦🇷 Roasted from Argentina · an outsider's take on American politics\n\n#TikTok #WhiteHouse #JDVance #Washington #News #Trump #Politics #Democrats #America",
+   "titulo_youtube": "White House Taps 300M TikTok Settlement for Washington Construction",
+   "trial": true,
+   "musica": "energy.mp3",
+   "brazos": [
+    [
+     "tema",
+     "politica"
+    ],
+    [
+     "tono",
+     "relato_suspenso"
+    ],
+    [
+     "gancho_tipo",
+     "te_acordas"
+    ],
+    [
+     "cierre",
+     "eleccion_binaria"
+    ],
+    [
+     "duracion",
+     "medio"
+    ],
+    [
+     "hora",
+     "20:00"
+    ],
+    [
+     "voz",
+     "gemini:Fenrir"
+    ],
+    [
+     "tema_visual",
+     "leon"
+    ],
+    [
+     "angulo",
+     "contradiccion"
+    ],
+    [
+     "imagenes",
+     "con"
+    ]
+   ],
+   "prueba": false,
+   "issue": 7
   }
  },
  "brazos": {
@@ -391,7 +544,7 @@
    "leon": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    },
    "diario": {
     "ok": 0.0,
@@ -428,9 +581,10 @@
     "usos": 1
    },
    "medio": {
-    "ok": 0.0,
+    "ok": 1.5,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1,
+    "sembrado": true
    }
   },
   "tono": {
@@ -452,7 +606,7 @@
    "relato_suspenso": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    },
    "cargada_futbolera": {
     "ok": 0.0,
@@ -479,7 +633,7 @@
    "te_acordas": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    },
    "spoiler": {
     "ok": 0.0,
@@ -496,7 +650,7 @@
    "eleccion_binaria": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    },
    "desafio_dato": {
     "ok": 0.0,
@@ -508,7 +662,7 @@
    "gemini:Fenrir": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    },
    "gemini:Puck": {
     "ok": 0.0,
@@ -531,6 +685,11 @@
     "ok": 0.0,
     "mal": 0.0,
     "usos": 2
+   },
+   "politica": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 1
    }
   },
   "hora": {
@@ -540,6 +699,11 @@
     "usos": 1
    },
    "14:30": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 1
+   },
+   "20:00": {
     "ok": 0.0,
     "mal": 0.0,
     "usos": 1
@@ -559,7 +723,7 @@
    "contradiccion": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    },
    "clip": {
     "ok": 0.0,
@@ -581,7 +745,7 @@
    "con": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 2
+    "usos": 3
    }
   }
  },
@@ -590,7 +754,8 @@
  },
  "avisos": [],
  "usadas": [
-  "544c8cd523"
+  "544c8cd523",
+  "39e30a7676"
  ],
  "placas": {
   "placa-20261207-022637-chuck-schumer-announces-": {
@@ -692,6 +857,11 @@
    "texto": "Chuck Schumer looking tired at a press conference",
    "n": 1,
    "ultima": "2026-12-07T02:27:19-03:00"
+  },
+  "jd vance speaking": {
+   "texto": "JD Vance speaking",
+   "n": 1,
+   "ultima": "2026-12-07T19:04:23-03:00"
   }
  },
  "fotos_demanda": {
