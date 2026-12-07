@@ -202,7 +202,7 @@
   },
   "20261207-123415-all-they-have-to-do-is-ask-tru": {
    "id": "20261207-123415-all-they-have-to-do-is-ask-tru",
-   "estado": "pendiente",
+   "estado": "aprobado",
    "creado": "2026-12-07T12:36:18-03:00",
    "programado": "2026-12-07T14:30:00-03:00",
    "hora": "14:30",
@@ -330,7 +330,8 @@
     ]
    ],
    "prueba": false,
-   "issue": 4
+   "issue": 4,
+   "aprobado_por_silencio": true
   }
  },
  "brazos": {
