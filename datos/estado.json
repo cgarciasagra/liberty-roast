@@ -496,5 +496,248 @@
    "n": 1,
    "ultima": "2026-12-07T02:27:19-03:00"
   }
- }
+ },
+ "fotos_demanda": {
+  "Chuck Schumer": {
+   "db5e6b5fe0": "2026-12-07",
+   "0315ee308b": "2026-12-07",
+   "b1f65ac35a": "2026-12-07",
+   "ded7037ccf": "2026-12-07",
+   "3c1be03733": "2026-12-07",
+   "139f78e529": "2026-12-07",
+   "d2fb4f2e5d": "2026-12-07",
+   "4fc58da70d": "2026-12-07",
+   "5da7510396": "2026-12-07",
+   "06b57c366a": "2026-12-07",
+   "ce75d7b798": "2026-12-07",
+   "4a67a4171b": "2026-12-07",
+   "0a1ad09e8f": "2026-12-07"
+  },
+  "US Capitol / Congress": {
+   "db5e6b5fe0": "2026-12-07",
+   "b1f65ac35a": "2026-12-07",
+   "ec1d5af3b5": "2026-12-07",
+   "ded7037ccf": "2026-12-07",
+   "3c1be03733": "2026-12-07",
+   "139f78e529": "2026-12-07",
+   "84b5d2e29f": "2026-12-07",
+   "d2fb4f2e5d": "2026-12-07",
+   "4fc58da70d": "2026-12-07",
+   "ce75d7b798": "2026-12-07",
+   "4a67a4171b": "2026-12-07"
+  },
+  "Money / dollars": {
+   "db5e6b5fe0": "2026-12-07",
+   "f94262c309": "2026-12-07"
+  },
+  "Donald Trump": {
+   "544c8cd523": "2026-12-07",
+   "698d6ac513": "2026-12-07",
+   "625c952760": "2026-12-07",
+   "572ca09a38": "2026-12-07",
+   "2d1b0c5703": "2026-12-07",
+   "3d70869096": "2026-12-07",
+   "ec1d5af3b5": "2026-12-07",
+   "62fd331dd6": "2026-12-07",
+   "4a2362ed0a": "2026-12-07",
+   "990f5b95ed": "2026-12-07",
+   "1325b3a4c5": "2026-12-07",
+   "e0d71eb36f": "2026-12-07",
+   "e9c8d5455b": "2026-12-07",
+   "3fbc5b8992": "2026-12-07",
+   "4fc58da70d": "2026-12-07",
+   "5da7510396": "2026-12-07",
+   "efe10af3ca": "2026-12-07",
+   "6c57e9f775": "2026-12-07",
+   "8d599ddd05": "2026-12-07",
+   "6366611da3": "2026-12-07",
+   "dd18f72261": "2026-12-07",
+   "0a1ad09e8f": "2026-12-07",
+   "f94262c309": "2026-12-07",
+   "1332cf5503": "2026-12-07"
+  },
+  "Zohran Mamdani": {
+   "544c8cd523": "2026-12-07",
+   "698d6ac513": "2026-12-07",
+   "3d70869096": "2026-12-07",
+   "62fd331dd6": "2026-12-07",
+   "4a2362ed0a": "2026-12-07",
+   "8d599ddd05": "2026-12-07",
+   "0a1ad09e8f": "2026-12-07"
+  },
+  "White House": {
+   "625c952760": "2026-12-07",
+   "2d1b0c5703": "2026-12-07",
+   "990f5b95ed": "2026-12-07"
+  },
+  "Barack Obama": {
+   "0315ee308b": "2026-12-07"
+  },
+  "Alexandria Ocasio-Cortez": {
+   "0315ee308b": "2026-12-07",
+   "ded7037ccf": "2026-12-07",
+   "d2fb4f2e5d": "2026-12-07",
+   "ce75d7b798": "2026-12-07"
+  },
+  "Supermarket / prices": {
+   "63158f8a00": "2026-12-07",
+   "e9c8d5455b": "2026-12-07",
+   "8f078a9c41": "2026-12-07",
+   "f94262c309": "2026-12-07"
+  },
+  "Nancy Pelosi": {
+   "3c1be03733": "2026-12-07"
+  },
+  "Pete Hegseth": {
+   "1325b3a4c5": "2026-12-07"
+  }
+ },
+ "fotos_informe": {
+  "actualizado": "2026-12-07T09:35:28-03:00",
+  "total_fotos": 0,
+  "filas": [
+   {
+    "nombre": "Donald Trump",
+    "clave": "donald-trump",
+    "menciones": 24,
+    "fotos": 0,
+    "faltan": [
+     "happy / celebrating",
+     "angry / serious",
+     "thoughtful / worried"
+    ],
+    "nivel": "urgente",
+    "persona": true,
+    "libre": true
+   },
+   {
+    "nombre": "Chuck Schumer",
+    "clave": "chuck-schumer",
+    "menciones": 13,
+    "fotos": 0,
+    "faltan": [
+     "happy / celebrating",
+     "angry / serious",
+     "thoughtful / worried"
+    ],
+    "nivel": "urgente",
+    "persona": true,
+    "libre": true
+   },
+   {
+    "nombre": "US Capitol / Congress",
+    "clave": "capitol",
+    "menciones": 11,
+    "fotos": 0,
+    "faltan": [],
+    "nivel": "urgente",
+    "persona": false
+   },
+   {
+    "nombre": "Zohran Mamdani",
+    "clave": "zohran-mamdani",
+    "menciones": 7,
+    "fotos": 0,
+    "faltan": [
+     "happy / celebrating",
+     "angry / serious",
+     "thoughtful / worried"
+    ],
+    "nivel": "urgente",
+    "persona": true,
+    "libre": true
+   },
+   {
+    "nombre": "Alexandria Ocasio-Cortez",
+    "clave": "alexandria-ocasio-cortez",
+    "menciones": 4,
+    "fotos": 0,
+    "faltan": [
+     "happy / celebrating",
+     "angry / serious",
+     "thoughtful / worried"
+    ],
+    "nivel": "urgente",
+    "persona": true,
+    "libre": true
+   },
+   {
+    "nombre": "Supermarket / prices",
+    "clave": "supermarket",
+    "menciones": 4,
+    "fotos": 0,
+    "faltan": [],
+    "nivel": "urgente",
+    "persona": false
+   },
+   {
+    "nombre": "White House",
+    "clave": "white-house",
+    "menciones": 3,
+    "fotos": 0,
+    "faltan": [],
+    "nivel": "urgente",
+    "persona": false
+   },
+   {
+    "nombre": "Money / dollars",
+    "clave": "money",
+    "menciones": 2,
+    "fotos": 0,
+    "faltan": [],
+    "nivel": "urgente",
+    "persona": false
+   },
+   {
+    "nombre": "Pete Hegseth",
+    "clave": "pete-hegseth",
+    "menciones": 1,
+    "fotos": 0,
+    "faltan": [
+     "happy / celebrating",
+     "angry / serious",
+     "thoughtful / worried"
+    ],
+    "nivel": "pronto",
+    "persona": true,
+    "libre": true
+   },
+   {
+    "nombre": "Barack Obama",
+    "clave": "barack-obama",
+    "menciones": 1,
+    "fotos": 0,
+    "faltan": [
+     "happy / celebrating",
+     "angry / serious",
+     "thoughtful / worried"
+    ],
+    "nivel": "pronto",
+    "persona": true,
+    "libre": true
+   },
+   {
+    "nombre": "Nancy Pelosi",
+    "clave": "nancy-pelosi",
+    "menciones": 1,
+    "fotos": 0,
+    "faltan": [
+     "happy / celebrating",
+     "angry / serious",
+     "thoughtful / worried"
+    ],
+    "nivel": "pronto",
+    "persona": true,
+    "libre": true
+   }
+  ],
+  "pedidos": [
+   {
+    "texto": "Chuck Schumer looking tired at a press conference",
+    "n": 1,
+    "ultima": "2026-12-07T02:27:19-03:00"
+   }
+  ]
+ },
+ "fotos_issue_cerrado": true
 }
