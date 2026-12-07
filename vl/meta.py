@@ -119,7 +119,7 @@ def token_pagina():
 # ---------------------------------------------------------------------------
 # PUBLICAR
 # ---------------------------------------------------------------------------
-def publicar_instagram(video, caption, token, trial=False, ia=False, thumb_ms=1500):
+def publicar_instagram(video, caption, token, trial=False, ia=False, thumb_ms=1500, url_publica=None):
     c = cfg()["meta"]
     ig = c["instagram_id"]
     size = os.path.getsize(video)
@@ -146,7 +146,13 @@ def publicar_instagram(video, caption, token, trial=False, ia=False, thumb_ms=15
     with open(video, "rb") as f:
         r = requests.post(uri, data=f, timeout=600, headers={"Authorization": "OAuth " + token, "offset": "0", "file_size": str(size)})
     if r.status_code >= 400:
-        raise ErrorMeta("Subida a Instagram falló: %s" % r.text[:300])
+        if not url_publica:
+            raise ErrorMeta("Subida a Instagram falló: %s" % r.text[:300])
+        # plan B: que Instagram baje el video él mismo desde la copia pública en GitHub
+        log("La subida directa a Instagram falló (%s); pruebo con el enlace público del video" % r.text[:150])
+        p2 = {k: v for k, v in params.items() if k != "upload_type"}
+        p2["video_url"] = url_publica
+        cid = llamar("POST", "%s/media" % ig, token, p2)["id"]
     # esperar a que Instagram procese el video
     for _ in range(60):
         st = llamar("GET", cid, token, {"fields": "status_code,status"})

@@ -73,6 +73,14 @@ def bajar_asset(nombre, destino):
     return None
 
 
+def url_asset(nombre):
+    """Enlace público de descarga del video (el repositorio es público)."""
+    for a in release_videos().get("assets", []):
+        if a["name"] == nombre:
+            return a.get("browser_download_url")
+    return None
+
+
 def borrar_asset(nombre):
     rel = release_videos()
     for a in rel.get("assets", []):

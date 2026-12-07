@@ -136,7 +136,12 @@ def publicar_listos():
         if not (github.activo() and github.bajar_asset(r["id"] + ".mp4", local)):
             log("No encuentro el video de", r["id"]); r["estado"] = "error"; guardar_estado(est); return
     try:
-        res = meta.publicar_instagram(local, r["caption"], tok, trial=r.get("trial", False), ia=c["meta"]["marcar_como_ia"], thumb_ms=300)
+        try:
+            url_pub = github.url_asset(r["id"] + ".mp4") if github.activo() else None
+        except Exception:
+            url_pub = None
+        res = meta.publicar_instagram(local, r["caption"], tok, trial=r.get("trial", False), ia=c["meta"]["marcar_como_ia"], thumb_ms=300,
+                                      url_publica=url_pub)
         r.update({"estado": "publicado", "publicado": iso(), "media_id": res["id"], "permalink": res.get("permalink"), "trial": res["trial"]})
         log("Publicado en Instagram:", res.get("permalink"))
         if c["meta"]["publicar_en_facebook"]:
