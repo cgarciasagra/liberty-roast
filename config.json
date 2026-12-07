@@ -203,7 +203,9 @@
       "On December 1, 2024, Joe Biden pardoned his son Hunter Biden, after having said repeatedly that he would not.",
       "Andrew Cuomo resigned as Governor of New York in August 2021 after a state attorney general report on sexual harassment allegations.",
       "In November 2020 California Governor Gavin Newsom attended a dinner at the French Laundry restaurant while urging Californians to stay home during COVID-19 restrictions.",
-      "In 2021 Biden called the US withdrawal from Afghanistan an 'extraordinary success'; the Kabul airport bombing on August 26, 2021 killed 13 US service members."
+      "In 2021 Biden called the US withdrawal from Afghanistan an 'extraordinary success'; the Kabul airport bombing on August 26, 2021 killed 13 US service members.",
+      "Argentina's annual inflation in 2023, the last year of a Peronist (left-wing) government, was 211.4% according to INDEC, Argentina's official statistics agency.",
+      "Javier Milei, a libertarian, took office as president of Argentina on December 10, 2023, promising to cut government spending with a 'chainsaw'."
     ]
   },
   "voz": {
@@ -316,9 +318,165 @@
     "#LibertyRoast"
   ],
   "clips": {
-    "activo": false,
-    "_explicacion": "Clips de audio reales: se activan cuando sumemos fuentes de EE.UU."
+    "activo": true,
+    "horas": 48,
+    "podcasts_por_vuelta": 4,
+    "nota_minima_radio": 7,
+    "_explicacion": "Clips reales: cada 6 horas el sistema escucha episodios nuevos de los podcasts de config.json → podcasts (a favor y en contra) y deja listas las mejores frases."
   },
   "_pausado": "Arranca pausado hasta que crees la página de Facebook e Instagram y cargues las claves. Después cambiá a false.",
-  "radios": []
+  "radios": [],
+  "podcasts": [
+    {
+      "nombre": "The Megyn Kelly Show",
+      "feed": "https://feeds.simplecast.com/RV1USAfC",
+      "bando": "afin",
+      "conductor": "Megyn Kelly"
+    },
+    {
+      "nombre": "Mark Levin Podcast",
+      "feed": "https://feeds.megaphone.fm/mark-levin-podcast",
+      "bando": "afin",
+      "conductor": "Mark Levin"
+    },
+    {
+      "nombre": "The Sean Hannity Show",
+      "feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/4a0aa31f-d7ec-4ee3-915f-ae300188d2da/554b2774-1072-4afc-88b3-ae300188d2e8/podcast.rss",
+      "bando": "afin",
+      "conductor": "Sean Hannity"
+    },
+    {
+      "nombre": "The Clay Travis and Buck Sexton Show",
+      "feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/57c236de-aec0-46c1-b141-ae3c00026d77/1776c4cc-50a1-410f-a2de-ae3c00026dfa/podcast.rss",
+      "bando": "afin",
+      "conductor": ""
+    },
+    {
+      "nombre": "The Dan Bongino Show",
+      "feed": "https://feeds.megaphone.fm/WWO3519750118",
+      "bando": "afin",
+      "conductor": ""
+    },
+    {
+      "nombre": "The Tucker Carlson Show",
+      "feed": "https://feeds.megaphone.fm/RSV1597324942",
+      "bando": "afin",
+      "conductor": "Tucker Carlson"
+    },
+    {
+      "nombre": "The Charlie Kirk Show",
+      "feed": "https://www.omnycontent.com/d/playlist/5e27a451-e6e6-4c51-aa03-a7370003783c/c865b590-c84f-4f7e-a43e-ac64014b61d9/8978e846-cacd-4d65-b085-ac64014cd49f/podcast.rss",
+      "bando": "afin",
+      "conductor": ""
+    },
+    {
+      "nombre": "The Glenn Beck Program",
+      "feed": "https://feeds.megaphone.fm/BMDC3567910388",
+      "bando": "afin",
+      "conductor": "Glenn Beck"
+    },
+    {
+      "nombre": "Jesse Watters",
+      "feed": "https://feeds.megaphone.fm/FOXM3195099430",
+      "bando": "afin",
+      "conductor": "Jesse Watters"
+    },
+    {
+      "nombre": "The Brian Kilmeade Show",
+      "feed": "https://feeds.megaphone.fm/FOXM7347044097",
+      "bando": "afin",
+      "conductor": "Brian Kilmeade"
+    },
+    {
+      "nombre": "The Hugh Hewitt Show",
+      "feed": "https://www.omnycontent.com/d/playlist/5e27a451-e6e6-4c51-aa03-a7370003783c/32413cd1-5c42-4309-8dd3-a8400005b231/f78a8a7c-86bf-4bdf-8b40-a8400005b231/podcast.rss",
+      "bando": "afin",
+      "conductor": "Hugh Hewitt"
+    },
+    {
+      "nombre": "The Michael Knowles Show",
+      "feed": "https://rss.pdrl.fm/34758b/feeds.megaphone.fm/BVDWV5810064903",
+      "bando": "afin",
+      "conductor": "Michael Knowles"
+    },
+    {
+      "nombre": "The Matt Walsh Show",
+      "feed": "https://rss.pdrl.fm/1fc256/feeds.megaphone.fm/BVDWV7762869899",
+      "bando": "afin",
+      "conductor": "Matt Walsh"
+    },
+    {
+      "nombre": "The Joe Rogan Experience",
+      "feed": "https://feeds.megaphone.fm/GLT1412515089",
+      "bando": "neutral",
+      "conductor": ""
+    },
+    {
+      "nombre": "Piers Morgan Uncensored",
+      "feed": "https://feeds.megaphone.fm/RSV2152356740",
+      "bando": "neutral",
+      "conductor": ""
+    },
+    {
+      "nombre": "Breaking Points",
+      "feed": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/e7fd5ae7-7621-4e41-9b85-b0ab0164b634/4c1a5135-4197-47c9-b19b-b0ab0164b667/podcast.rss",
+      "bando": "neutral",
+      "conductor": ""
+    },
+    {
+      "nombre": "Club Random with Bill Maher",
+      "feed": "https://rss.pdrl.fm/f10906/feeds.megaphone.fm/MCI6910680963",
+      "bando": "neutral",
+      "conductor": "Bill Maher"
+    },
+    {
+      "nombre": "Pod Save America",
+      "feed": "https://audioboom.com/channels/5166624.rss",
+      "bando": "opositor",
+      "conductor": ""
+    },
+    {
+      "nombre": "Rachel Maddow Presents",
+      "feed": "https://feeds.simplecast.com/1hlSHWc9",
+      "bando": "opositor",
+      "conductor": "Rachel Maddow"
+    },
+    {
+      "nombre": "The Bulwark Podcast",
+      "feed": "https://audioboom.com/channels/5114286.rss",
+      "bando": "opositor",
+      "conductor": ""
+    },
+    {
+      "nombre": "MeidasTouch",
+      "feed": "https://rss.amperwave.net/v2/feed/audacynetwork/16aa3c6bf526fae9db63070c73cad09f",
+      "bando": "opositor",
+      "conductor": ""
+    },
+    {
+      "nombre": "NPR Politics Podcast",
+      "feed": "https://feeds.npr.org/510310/podcast.xml",
+      "bando": "opositor",
+      "conductor": ""
+    },
+    {
+      "nombre": "The Daily (New York Times)",
+      "feed": "https://feeds.simplecast.com/Sl5CSM3S",
+      "bando": "opositor",
+      "conductor": ""
+    },
+    {
+      "nombre": "The Don Lemon Show",
+      "feed": "https://rss.libsyn.com/shows/625415/destinations/5506180.xml",
+      "bando": "opositor",
+      "conductor": "Don Lemon"
+    },
+    {
+      "nombre": "The Jim Acosta Show",
+      "feed": "https://api.substack.com/feed/podcast/3775894.rss",
+      "bando": "opositor",
+      "conductor": "Jim Acosta"
+    }
+  ],
+  "firma": "🇦🇷 Roasted from Argentina · an outsider's take on American politics"
 }
