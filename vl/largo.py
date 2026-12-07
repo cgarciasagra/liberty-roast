@@ -137,12 +137,37 @@ def guardar(d):
     guardar_json(LARGOS, d)
 
 
+def _resolver_gn(url):
+    """Los enlaces de Google News son una redirección por JavaScript: se pide la URL real del diario."""
+    from urllib.parse import quote
+    from .noticias import UA
+    m = re.search(r"/articles/([^?/]+)", url)
+    if not m:
+        return url
+    gid = m.group(1)
+    h = requests.get("https://news.google.com/rss/articles/" + gid, headers=UA, timeout=20).text
+    sg = re.search(r'data-n-a-sg="([^"]+)"', h)
+    ts = re.search(r'data-n-a-ts="([^"]+)"', h)
+    if not (sg and ts):
+        return url
+    pedido = ["garturlreq", [["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1, None, None, None, None, None, 0, 1],
+                             "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0], gid, int(ts.group(1)), sg.group(1)]
+    cuerpo = "f.req=" + quote(json.dumps([[["Fbv4je", json.dumps(pedido), None, "generic"]]]))
+    r = requests.post("https://news.google.com/_/DotsSplashUi/data/batchexecute", data=cuerpo, timeout=20,
+                      headers={**UA, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"})
+    datos = json.loads(r.text.split("\n\n")[1])[:-2]
+    real = json.loads(datos[0][2])[1]
+    return real if str(real).startswith("http") else url
+
+
 def _texto_nota(url, maximo=4500):
     """Texto completo de la nota (lo que se pueda leer sin muro de pago). Mejor esfuerzo."""
     if not url or not url.startswith("http"):
         return ""
     try:
         from .noticias import UA
+        if "news.google.com" in url:
+            url = _resolver_gn(url)
         r = requests.get(url, headers=UA, timeout=20, allow_redirects=True)
         if r.status_code != 200 or "html" not in r.headers.get("content-type", ""):
             return ""
@@ -196,6 +221,8 @@ def _ia(prompt, sistema, c, timeout=420):
                 if r.status_code in (400, 404) and "model" in r.text.lower():
                     errores.append("%s no existe" % modelo); break
                 if r.status_code == 429:
+                    if vuelta == 0 and "PerDay" not in r.text:   # límite por minuto: se espera y se reintenta
+                        time.sleep(65); continue
                     errores.append("%s: sin cupo" % modelo); break
                 if r.status_code in (500, 502, 503) and vuelta == 0:
                     time.sleep(25); continue
@@ -232,6 +259,32 @@ def _formas():
     return formas + "\n" + resto
 
 
+def reparar(ep, problemas):
+    """Saca los bloques (que no sean el primero ni el último) con números o citas que el verificador rechazó."""
+    malos = re.findall(r"number '([^']+)'|número '([^']+)'|quote \"([^\"]{8,60})|cita '?\"?([^\"]{8,60})", " ".join(problemas))
+    claves = [norm(x) for t in malos for x in t if x]
+    otros = [p for p in problemas if not re.search(r"number|número|quote|cita", p, re.I)]
+    if not claves or otros:
+        return None
+    ep = json.loads(json.dumps(ep))
+    caps = ep.get("capitulos") or []
+    total = sum(len(ch.get("beats") or []) for ch in caps)
+    n = 0
+    for ci, ch in enumerate(caps):
+        nuevos = []
+        for bi, b in enumerate(ch.get("beats") or []):
+            n += 1
+            primero, ultimo = (ci == 0 and bi == 0), (n == total)
+            txt = norm(" ".join(str(b.get(k, "")) for k in ("voz", "pantalla", "titular", "valor", "cita", "etiqueta")) + " " +
+                       json.dumps(b.get("izq", "")) + json.dumps(b.get("der", "")) + " ".join(map(str, b.get("items", []))))
+            if not primero and not ultimo and any(k and re.search(r"(?<![\d.,])" + re.escape(k) + r"(?!\d)", txt) for k in claves):
+                continue
+            nuevos.append(b)
+        ch["beats"] = nuevos
+    ep["capitulos"] = [ch for ch in caps if ch.get("beats")]
+    return ep
+
+
 def escribir(c, est, items, dichos, L, idi):
     t = TXT[idi]
     lo, hi = L["palabras"]
@@ -264,6 +317,15 @@ def escribir(c, est, items, dichos, L, idi):
         beats, marcas = _aplanar(ep)
         g = {"beats": beats, "gancho_pantalla": (ep.get("miniatura") or {}).get("texto", "")}
         problemas = [p for p in guion.verificar(g, pseudo, "largo", c) if not re.search(r"words and a|palabras y un|Clip ", p)]
+        if problemas:   # un episodio largo no se tira entero por 2 o 3 frases: se sacan los bloques con datos que no están en la fuente
+            ep2 = reparar(ep, problemas)
+            if ep2:
+                b2, m2 = _aplanar(ep2)
+                g2 = {"beats": b2, "gancho_pantalla": g["gancho_pantalla"]}
+                p2 = [p for p in guion.verificar(g2, pseudo, "largo", c) if not re.search(r"words and a|palabras y un|Clip ", p)]
+                if not p2:
+                    log("Episodio reparado: saqué %d bloques con datos que no estaban en la fuente" % (len(beats) - len(b2)))
+                    ep, beats, marcas, g, problemas = ep2, b2, m2, g2, []
         n_pal = sum(len(str(b.get("voz", "")).split()) for b in beats)
         if n_pal < lo * 0.85:
             problemas.append(("Too short: %d spoken words; it must have between %d and %d. Add more substance from the FULL TEXT (details, quotes, numbers), not filler."
