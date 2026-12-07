@@ -143,7 +143,7 @@ def _elegir(r, segs, cuando, c):
     lineas = ["[%d] %s" % (int(a), t) for a, _, t in segs]
     texto = "\n".join(lineas)[:60000]
     prog = ("%s (%s)" % (r["programa"], r["conductor"])) if r.get("conductor") else r["programa"]
-    prompt = """You are the editor of LIBERTY ROAST (pro-Trump political humor page for American audiences).
+    prompt = """You are the editor of ROASTED BY LIBERTY (pro-Trump political humor page for American audiences).
 This is about %s minutes of %s (%s), published/aired on %s. Editorial line of the show: %s.
 Below is the automatic transcript with the start second of each line (it may contain recognition errors).
 Find THE best clip for a "Did you hear what they said on...?" reel: a strong, controversial, funny or revealing political line

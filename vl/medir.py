@@ -81,7 +81,7 @@ TITULOS = (("tema", "Temas de noticia"), ("tono", "Tono"), ("gancho_tipo", "Tipo
 
 
 def resumen(est):
-    lin = ["# Lo que aprendió Liberty Roast", "", "_Actualizado: %s_" % ahora().strftime("%d/%m/%Y %H:%M"), ""]
+    lin = ["# Lo que aprendió Roasted by Liberty", "", "_Actualizado: %s_" % ahora().strftime("%d/%m/%Y %H:%M"), ""]
     pub = [r for r in est["reels"].values() if r["estado"] == "publicado"]
     lin += ["**Reels publicados:** %d · **Reels por día ahora:** %s" % (len(pub), est["frecuencia"].get("por_dia", "-")), ""]
     for grupo, titulo in TITULOS:

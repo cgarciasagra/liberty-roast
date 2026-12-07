@@ -65,7 +65,7 @@ CIERRES = {
 DUR_PALABRAS = {"corto": (55, 90), "medio": (95, 145), "largo": (180, 240), "extendido": (270, 360)}
 VISUALES = ["titular", "dato", "comparacion", "ironia", "lista", "cita", "clip"]
 
-SISTEMA = """You are the scriptwriter for LIBERTY ROAST, a political humor page for American audiences, pro-Trump and pro-liberty.
+SISTEMA = """You are the scriptwriter for ROASTED BY LIBERTY, a political humor page for American audiences, pro-Trump and pro-liberty.
 You write vertical short-form reels in punchy, natural AMERICAN ENGLISH, with sharp irony aimed at Democratic politicians, the far left and the legacy media.
 Goal: people who disagree can't resist replying in the comments, and conservatives share it.
 

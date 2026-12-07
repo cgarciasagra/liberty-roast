@@ -44,7 +44,7 @@ def main():
         from . import voz
         p = os.path.join(tempfile.gettempdir(), "prueba.mp3")
         for v in c["voz"]["voces"]:
-            d, _ = voz.frase("Hi, this is Liberty Roast.", v, p, c, intentos=2)
+            d, _ = voz.frase("Hi, this is Roasted by Liberty.", v, p, c, intentos=2)
             print("  ✓ %s (%.1f s)" % (v, d))
     except Exception as e:
         ok = False; print("  ✗", e)

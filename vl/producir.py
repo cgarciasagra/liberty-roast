@@ -348,8 +348,8 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False):
         elec["angulo"] = "cuento"
         log("Noticias flojas: este reel va de humor (cuento/chiste)")
         if not cands:
-            cands = [{"id": "humor-" + ahora().strftime("%Y%m%d%H"), "titulo": "Political humor", "fuente": "Liberty Roast",
-                      "fuentes": ["Liberty Roast"], "tema": "democratas", "resumen": "", "otros_titulos": [], "link": "", "puntaje": 0}]
+            cands = [{"id": "humor-" + ahora().strftime("%Y%m%d%H"), "titulo": "Political humor", "fuente": "Roasted by Liberty",
+                      "fuentes": ["Roasted by Liberty"], "tema": "democratas", "resumen": "", "otros_titulos": [], "link": "", "puntaje": 0}]
     if prueba and os.environ.get("VL_GUION_JSON"):      # guion de ejemplo para ver todas las animaciones
         g = json.load(open(os.environ["VL_GUION_JSON"], encoding="utf-8"))
         n, info = cands[0], {"motor": "ejemplo"}

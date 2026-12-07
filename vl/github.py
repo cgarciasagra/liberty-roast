@@ -45,7 +45,7 @@ def release_videos():
     try:
         return _req("GET", "/repos/%s/releases/tags/videos" % repo())
     except RuntimeError:
-        return _req("POST", "/repos/%s/releases" % repo(), json={"tag_name": "videos", "name": "Videos de Liberty Roast",
+        return _req("POST", "/repos/%s/releases" % repo(), json={"tag_name": "videos", "name": "Videos de Roasted by Liberty",
                     "body": "Videos generados por el sistema. Se borran solos después de publicarse.", "prerelease": True})
 
 
