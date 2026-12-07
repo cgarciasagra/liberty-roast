@@ -32,12 +32,14 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .warnbox{border:1px solid #6b4c12;background:#2a1f08;color:#ffd58a;border-radius:10px;padding:10px 12px;font-size:13px}
 </style></head><body>
 <header><div class="logo">LR</div><h1>Panel · Roasted by Liberty</h1><span id="est" class="pill">cargando…</span><span id="modo" class="pill"></span><span id="run" class="pill"></span>
-<span style="flex:1"></span><button onclick="cargar()">↻ Actualizar</button></header>
+<span style="flex:1"></span><a target="_blank" href="https://www.instagram.com/roastedbyliberty"><button>Instagram</button></a><a target="_blank" href="https://www.facebook.com/roasted.by.liberty"><button>Facebook</button></a><button onclick="cargar()">↻ Actualizar</button></header>
 <main>
 <section id="sTok" style="display:none"><h2>Conectar el panel (una sola vez)</h2>
 <p style="margin-top:0">Para <b>ver</b> no hace falta nada. Para <b>controlar</b> (aprobar, pausar, cambiar opciones, correr tareas) el panel necesita un token de GitHub que queda guardado <b>solo en este navegador</b>.</p>
 <div class="row"><input id="tok" type="password" placeholder="Pegá acá el token (github_pat_…)" style="flex:1;min-width:260px"><button class="p" onclick="guardarTok()">Guardar</button></div>
 <p style="color:var(--mut);font-size:13px">Cómo se crea: <a target="_blank" href="https://github.com/settings/personal-access-tokens/new">GitHub → Fine-grained token</a> → Repository access: <i>Only select repositories → liberty-roast</i> → Permissions: <b>Actions, Contents, Issues: Read and write</b> → Generate.</p></section>
+
+<section id="sSetup"><h2>🚀 Puesta en marcha <span id="setupRes" style="text-transform:none;letter-spacing:0;font-weight:400"></span></h2><div id="setup"></div></section>
 
 <section class="s8"><h2>Resumen</h2><div class="kpis" id="kpis"></div></section>
 <section class="s4"><h2>Correr ahora</h2><div class="row" id="tareas"></div><p style="color:var(--mut);font-size:12.5px;margin:10px 0 0">"Muestra" arma un reel real que nunca se publica.</p></section>
@@ -48,11 +50,14 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <section><h2>Últimas publicaciones <span style="text-transform:none;letter-spacing:0;font-weight:400">· las vistas se actualizan 6 veces por día</span></h2><div style="overflow:auto"><table id="pub"></table></div></section>
 <section class="s6"><h2>Lo que aprendió</h2><div id="apr"></div></section>
 <section class="s6"><h2>Noticias calientes ahora (radar)</h2><div id="news"></div></section>
-<section><h2>📸 Fotos que necesito</h2><div id="fotos"></div></section>
+<section class="s8"><h2>🎧 Clips de audio listos <span style="text-transform:none;letter-spacing:0;font-weight:400">· frases reales que la IA sacó de los podcasts</span></h2><div id="clips"></div></section>
+<section class="s4"><h2>📻 Fuentes de clips</h2><div id="fuentes"></div><p style="color:var(--mut);font-size:12.5px;margin:10px 0 0">Apagá las que no te sirvan y tocá <b>Guardar cambios</b> en Controles.</p></section>
+<section class="s6"><h2>📊 Datos verificados que usa la IA</h2><div id="datos"></div></section>
+<section class="s6"><h2>📸 Fotos que necesito</h2><div id="fotos"></div></section>
 </main><div id="msg"></div>
 <script>
 const REPO='cgarciasagra/liberty-roast',API='https://api.github.com/repos/'+REPO,RAW='https://raw.githubusercontent.com/'+REPO+'/main/';
-let TOK=localStorage.getItem('lr_tok')||'',CFG=null,CFGSHA=null,EST=null,ORIG='';
+let DIAG=null,CLIPS=[],TOK=localStorage.getItem('lr_tok')||'',CFG=null,CFGSHA=null,EST=null,ORIG='';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function aviso(t){const m=$('msg');m.textContent=t;m.style.display='block';clearTimeout(m._t);m._t=setTimeout(()=>m.style.display='none',3500)}
@@ -71,10 +76,10 @@ const fecha=s=>s?new Date(s).toLocaleString('es-AR',{day:'2-digit',month:'2-digi
 async function cargar(){
   $('sTok').style.display=TOK?'none':'block';
   try{
-    const [cfg,est,news]=await Promise.all([leer('config.json'),leer('datos/estado.json'),leer('datos/noticias.json')]);
+    const [cfg,est,news,diag,dh]=await Promise.all([leer('config.json'),leer('datos/estado.json'),leer('datos/noticias.json'),leer('datos/diagnostico.json'),leer('datos/datos_hoy.json')]);DIAG=diag;
     CFG=cfg;EST=est||{reels:{},placas:{},brazos:{},frecuencia:{}};ORIG=JSON.stringify(CFG);
     if(TOK){try{const m=await api('GET','/contents/config.json');CFGSHA=m.sha}catch(e){aviso('El token no sirve: '+e.message)}}
-    pintarCabecera();pintarKpis();pintarPend();pintarCtl();pintarPub();pintarApr();pintarNews(news);pintarFotos();pintarTareas();runs();
+    pintarCabecera();pintarKpis();pintarPend();pintarCtl();pintarPub();pintarApr();pintarNews(news);pintarFotos();pintarTareas();pintarSetup();pintarDatos(dh);pintarFuentes();runs();cargarClips();
   }catch(e){aviso('No pude cargar: '+e.message)}
 }
 function pintarCabecera(){
@@ -160,10 +165,52 @@ function pintarFotos(){
 function pintarNews(n){
   const it=(n&&n.items||[]).slice(0,10);$('news').innerHTML=it.length?'<table>'+it.map(x=>'<tr><td class="n">'+x.puntaje.toFixed(2)+'</td><td><a target="_blank" href="'+esc(x.link)+'">'+esc(x.titulo)+'</a><br><span style="color:var(--mut);font-size:12px">'+esc(x.tema)+' · '+x.fuentes.length+' diarios'+(x.calor?' · 🔥 '+x.calor.toFixed(2):'')+'</span></td></tr>').join('')+'</table>':'<p style="color:var(--mut)">El radar todavía no corrió.</p>'}
 function pintarTareas(){
-  const t=[['muestra','🧪 Muestra'],['producir-ahora','🎬 Reel ahora'],['placa','🖼️ Placa'],['radar','📰 Radar'],['comentarios','💬 Comentarios'],['medir','📊 Medir'],['fotos','📸 Procesar fotos'],['diagnostico','🩺 Diagnóstico']];
+  const t=[['muestra','🧪 Muestra'],['producir-ahora','🎬 Reel ahora'],['placa','🖼️ Placa'],['radar','📰 Radar'],['comentarios','💬 Comentarios'],['medir','📊 Medir'],['fotos','📸 Procesar fotos'],['diagnostico','🩺 Diagnóstico'],['podcasts','🎧 Buscar clips']];
   $('tareas').innerHTML=t.map(([k,n])=>'<button '+(TOK?'':'disabled')+' onclick="correr(\''+k+'\')">'+n+'</button>').join('')}
 async function correr(t){
   if(t==='producir-ahora'&&!confirm('Esto arma un reel que se publica con el modo de aprobación actual. ¿Seguir?'))return;
-  try{await api('POST','/actions/workflows/vara.yml/dispatches',{ref:'main',inputs:{tarea:t}});aviso('Tarea "'+t+'" iniciada. Tarda unos minutos.');setTimeout(runs,4000)}catch(e){aviso('Error: '+e.message)}}
+  try{if(t==='podcasts')await api('POST','/actions/workflows/podcasts.yml/dispatches',{ref:'main'});else await api('POST','/actions/workflows/vara.yml/dispatches',{ref:'main',inputs:{tarea:t}});aviso('Tarea "'+t+'" iniciada. Tarda unos minutos.');setTimeout(runs,4000)}catch(e){aviso('Error: '+e.message)}}
+
+const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const SEC='https://github.com/'+REPO+'/settings/secrets/actions/new';
+function pintarSetup(){
+  const d=(DIAG&&DIAG.chequeos)||{},st=k=>(d[k]||{}).estado,det=k=>(d[k]||{}).detalle||'';
+  const man=k=>LS('lr_ok_'+k)==='1';
+  const items=[
+   ['Página de Facebook creada y con portada','ok','',''],
+   ['Instagram conectado a la página',CFG.meta.instagram_id?'ok':'falta','@'+(CFG.usuario_instagram||'').replace('@',''),''],
+   ['Clave de Gemini (IA) en los secrets',st('gemini')||'?',det('gemini'),'<a target="_blank" href="https://aistudio.google.com/apikey">1. Crear clave</a> · <a target="_blank" href="'+SEC+'">2. Pegarla como GEMINI_API_KEY</a>'],
+   ['META_APP_SECRET en los secrets',st('meta_app_secret')||'?','','<a target="_blank" href="https://developers.facebook.com/apps/">Apps de Meta</a> · <a target="_blank" href="'+SEC+'">Pegarlo</a>'],
+   ['META_USER_TOKEN en los secrets',st('meta_user_token')||'?','','<a target="_blank" href="https://developers.facebook.com/tools/explorer/">Explorador de Meta</a> · <a target="_blank" href="'+SEC+'">Pegarlo</a>'],
+   ['Meta responde (página + Instagram)',st('meta')||'?',det('meta'),''],
+   ['Voces en inglés',st('voz')||'?',det('voz'),''],
+   ['Llegan noticias de EE.UU.',st('noticias')||'?',det('noticias'),''],
+   ['Verificación en dos pasos en Instagram',man('2fa')?'ok':'manual','Protege la cuenta de robos','<a target="_blank" href="https://accountscenter.instagram.com/password_and_security/two_factor/">Activarla</a> · <label><input type="checkbox" onchange="LSset(\'lr_ok_2fa\',this.checked?\'1\':\'0\');pintarSetup()"'+(man('2fa')?' checked':'')+'> ya la activé</label>'],
+   ['Sistema encendido (no en pausa)',CFG.pausado?'off':'ok',CFG.pausado?'Se enciende cuando todo lo de arriba esté ✓':'','']];
+  const ic={ok:'✅',mal:'❌',falta:'⬜',manual:'⬜',off:'⏸','?':'❔'};
+  const hechos=items.filter(x=>x[1]==='ok').length;
+  $('setupRes').textContent='· '+hechos+' de '+items.length+' listos'+(DIAG?' · último chequeo '+fecha(DIAG.fecha):' · todavía no se corrió el diagnóstico');
+  $('setup').innerHTML='<table>'+items.map(([t,e,dd,a])=>'<tr><td style="width:28px">'+ic[e]+'</td><td><b>'+t+'</b>'+(dd?'<br><span style="color:var(--mut);font-size:12px">'+esc(dd)+'</span>':'')+(e==='?'?'<br><span style="color:var(--mut);font-size:12px">Tocá "Revisar ahora" para comprobarlo</span>':'')+'</td><td style="text-align:right">'+(e==='ok'?'':a)+'</td></tr>').join('')+'</table>'+
+   '<div class="row" style="margin-top:10px"><button '+(TOK?'':'disabled')+' onclick="correr(\'diagnostico\')">🩺 Revisar ahora</button><span style="color:var(--mut);font-size:12.5px">Tarda ~3 min; después tocá ↻ Actualizar.</span></div>';
+  if(hechos===items.length)$('sSetup').style.display='none'}
+function pintarDatos(dh){
+  const l=(dh&&dh.lineas)||[];$('datos').innerHTML=l.length?'<ul style="margin:0;padding-left:18px;font-size:13.5px">'+l.map(x=>'<li style="margin:4px 0">'+esc(x)+'</li>').join('')+'</ul><p style="color:var(--mut);font-size:12px;margin:8px 0 0">Fuente oficial (BLS) · actualizado '+fecha(dh.fecha)+'</p>':'<p style="color:var(--mut);margin:0">Se cargan en el primer reel producido.</p>'}
+function pintarFuentes(){
+  const P=CFG.podcasts||[],n={};CLIPS.forEach(c=>{const k=(c.canal||'').toLowerCase();P.forEach(p=>{if(k.includes(p.nombre.toLowerCase()))n[p.nombre]=(n[p.nombre]||0)+1})});
+  const col={afin:'#3ad07a',neutral:'#9a9aa6',opositor:'#ff5a52'},nom={afin:'pro-Trump',neutral:'neutral',opositor:'demócrata'};
+  $('fuentes').innerHTML='<div style="max-height:420px;overflow:auto">'+P.map((p,i)=>'<label style="display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px"><input type="checkbox" '+(p.activo===false?'':'checked')+' '+(TOK?'':'disabled')+' onchange="CFG.podcasts['+i+'].activo=this.checked;$(\'dirty\').textContent=\'Hay cambios sin guardar\'"><span style="flex:1">'+esc(p.nombre)+'<br><span style="font-size:11px;color:'+col[p.bando]+'">● '+(nom[p.bando]||p.bando)+'</span></span><span style="color:var(--mut)">'+(n[p.nombre]||0)+' clips</span></label>').join('')+'</div>'}
+async function cargarClips(){
+  try{const r=await fetch(API+'/contents/clips/_auto/meta',{headers:H()});
+    if(!r.ok){$('clips').innerHTML='<p style="color:var(--mut);margin:0">Todavía no hay clips. La búsqueda corre sola 4 veces por día (necesita la clave de Gemini).</p>';return}
+    const f=(await r.json()).filter(x=>x.name.endsWith('.json')).sort((a,b)=>b.name.replace(/.*-(\d{8})-.*/,'$1').localeCompare(a.name.replace(/.*-(\d{8})-.*/,'$1'))).slice(0,24);
+    CLIPS=(await Promise.all(f.map(x=>fetch(RAW+x.path).then(r=>r.ok?r.json():null).catch(()=>null)))).filter(Boolean).sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||''));
+    pintarClips();pintarFuentes()}catch(e){$('clips').innerHTML='<p style="color:var(--mut)">No pude leer los clips: '+esc(e.message)+'</p>'}}
+function pintarClips(){
+  if(!CLIPS.length){$('clips').innerHTML='<p style="color:var(--mut);margin:0">Todavía no hay clips.</p>';return}
+  const col={afin:'var(--ok)',neutral:'var(--mut)',opositor:'var(--bad)'};
+  $('clips').innerHTML='<div style="max-height:620px;overflow:auto">'+CLIPS.map(c=>'<div class="card"><div class="t">'+esc(c.quien||'¿?')+' <span class="tag" style="color:'+(col[c.bando]||'')+'">'+esc(c.bando||'')+'</span><span class="tag">nota '+esc(c.nota)+'</span><span class="tag">'+Math.round(c.dur||0)+' s</span>'+(c.usado?'<span class="tag">✓ usado</span>':'')+'</div>'+
+    '<div class="m">'+esc(c.canal||'')+' · '+fecha(c.fecha)+(c.tema?' · '+esc(c.tema):'')+'</div>'+
+    '<audio controls preload="none" style="width:100%;height:34px" src="'+RAW+esc(c.archivo)+'"></audio>'+
+    '<p style="font-size:13px;margin:8px 0 0;color:#ddd"><i>“'+esc((c.texto||'').slice(0,320))+((c.texto||'').length>320?'…':'')+'”</i></p></div>').join('')+'</div>'}
 cargar();setInterval(runs,60000);
 </script></body></html>
