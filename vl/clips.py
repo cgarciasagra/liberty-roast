@@ -24,10 +24,23 @@ EXT = (".mp3", ".mp4", ".m4a", ".wav", ".ogg", ".webm")
 
 
 def catalogo():
+    """Índice general + una ficha por clip en clips/_auto/meta/ (así varios procesos pueden sumar clips a la vez sin pisarse)."""
+    out = {}
+    for f in sorted(glob.glob(os.path.join(AUTO, "meta", "*.json"))):
+        try:
+            out[os.path.splitext(os.path.basename(f))[0]] = json.load(open(f, encoding="utf-8"))
+        except Exception:
+            pass
     try:
-        return json.load(open(INDICE, encoding="utf-8"))
+        out.update(json.load(open(INDICE, encoding="utf-8")))
     except Exception:
-        return {}
+        pass
+    return out
+
+
+def guardar_ficha(cid, datos):
+    os.makedirs(os.path.join(AUTO, "meta"), exist_ok=True)
+    json.dump(datos, open(os.path.join(AUTO, "meta", cid + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 def _guardar(ind):

@@ -1,28 +1,31 @@
 """
-PODCASTS → CLIPS REALES, AUTOMÁTICO
-==================================
+PODCASTS → CLIPS REALES · EPISODIOS COMPLETOS, AUTOMÁTICO
+========================================================
 Los programas más escuchados de EE.UU. (a favor y en contra de Trump) publican cada episodio como podcast, con el audio
-abierto para descargar desde su feed RSS. Cada pocas horas el sistema:
-  1. mira los feeds de config.json → "podcasts" y toma los episodios nuevos (de las últimas 36 h) que todavía no vio,
-  2. escucha un tramo de 20 minutos de cada uno (saltea el arranque, que suele ser publicidad),
-  3. lo pasa a texto con marcas de tiempo en el servidor (sin gastar IA),
-  4. la IA elige la mejor frase política (nota 7 o más sobre 10), se recorta entera y queda en el catálogo de clips.
-Se acredita al programa ("what was said on The Megyn Kelly Show"); a una persona solo si en el audio queda clarísimo.
-No se esquiva ningún control: se usa el mismo feed público que usan Apple Podcasts o Spotify.
+abierto para descargar desde su feed RSS (el mismo que usan Apple Podcasts o Spotify). Cada 6 horas el sistema:
+  1. mira los feeds de config.json → "podcasts" y toma los episodios nuevos (últimas 36 h) que todavía no escuchó,
+  2. baja el episodio ENTERO y lo escucha de punta a punta, en tramos de 30 minutos,
+  3. pasa cada tramo a texto con marcas de tiempo en el servidor (sin gastar IA),
+  4. la IA elige la mejor frase de cada tramo y le pone nota; del episodio se quedan las 2 mejores (7 o más sobre 10),
+  5. se recortan enteras (sin cortar la idea) y quedan en el catálogo de clips.
+El trabajo se reparte entre varios procesos en paralelo (VL_SHARD / VL_SHARDS), así se escucha todo sin demoras.
+Se acredita al programa; a una persona solo si en el propio audio queda clarísimo quién habla.
 
 ⚠️ Derechos: los dueños de los programas pueden reclamar. Fragmentos cortos, comentario propio y crédito en pantalla.
 
-Uso:  python -m vl.podcasts            (revisa los feeds y deja clips listos)
+Uso:  python -m vl.podcasts
 """
-import os, re, sys, json, time, random, datetime, subprocess
+import os, sys, json, time, datetime, subprocess
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 import requests
-from .comun import DATOS, cfg, log, slug
-from . import radio
+from .comun import RAIZ, DATOS, cfg, log, slug, iso, duracion
+from . import radio, clips
 
-VISTOS = os.path.join(DATOS, "podcasts_vistos.json")
 UA = {"User-Agent": "LibertyRoast/1.0 (podcast reader)"}
+TRAMO = 1800
+SHARD, SHARDS = int(os.environ.get("VL_SHARD", 0)), max(1, int(os.environ.get("VL_SHARDS", 1)))
+VISTOS = os.path.join(DATOS, "podcasts_vistos_%d.json" % SHARD)
 
 
 def _vistos():
@@ -35,9 +38,8 @@ def _vistos():
 def episodios(p, horas=36):
     r = requests.get(p["feed"], headers=UA, timeout=40)
     r.raise_for_status()
-    raiz = ET.fromstring(r.content)
     out = []
-    for it in raiz.iter("item"):
+    for it in ET.fromstring(r.content).iter("item"):
         enc = it.find("enclosure")
         if enc is None or not enc.get("url"):
             continue
@@ -52,49 +54,104 @@ def episodios(p, horas=36):
     return out
 
 
-def _tramo(url, desde, seg, destino):
+def _bajar(url, destino):
+    """Baja el episodio entero (mono, calidad buena para el reel)."""
     try:
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-user_agent", "Mozilla/5.0", "-ss", str(desde), "-i", url, "-t", str(seg),
-                        "-vn", "-ac", "1", "-ar", "44100", "-b:a", "96k", destino],
-                       timeout=seg + 240, capture_output=True, stdin=subprocess.DEVNULL)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-user_agent", "Mozilla/5.0", "-i", url, "-vn", "-ac", "1",
+                        "-ar", "44100", "-b:a", "96k", destino], timeout=40 * 60, capture_output=True, stdin=subprocess.DEVNULL)
     except Exception:
-        return False
-    return os.path.exists(destino) and radio.duracion(destino) > 120
+        pass
+    return os.path.exists(destino) and duracion(destino) > 300
 
 
-def revisar(c=None, maximo=None, presupuesto_seg=1800):
-    c = c or cfg()
-    lista = list(c.get("podcasts") or [])
-    if not lista or not os.environ.get("GEMINI_API_KEY"):
-        log("Podcasts: no hay feeds configurados o falta GEMINI_API_KEY"); return 0
-    maximo = maximo or int(c.get("clips", {}).get("podcasts_por_vuelta", 4))
-    vistos, t0, hechos = _vistos(), time.time(), 0
-    random.shuffle(lista)
-    lista.sort(key=lambda p: p.get("bando") != "opositor")      # alterna: primero algún opositor, después afines
+def _cortar(origen, desde, hasta, destino, br="96k"):
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", origen, "-ss", "%.2f" % max(0, desde), "-to", "%.2f" % hasta,
+                    "-ac", "1", "-b:a", br, destino], check=True, stdin=subprocess.DEVNULL, timeout=600)
+
+
+def escuchar(p, ep, c, t_limite):
+    """Escucha el episodio completo y guarda sus mejores clips. Devuelve cuántos guardó (None si no se pudo escuchar)."""
+    base = os.path.join(radio.TMP, slug(p["nombre"], 20))
     os.makedirs(radio.TMP, exist_ok=True)
-    for p in lista:
-        if hechos >= maximo or time.time() - t0 > presupuesto_seg:
-            break
+    full = base + "-full.mp3"
+    if not _bajar(ep["url"], full):
+        log("Podcast %s: no pude bajar el episodio" % p["nombre"]); return None
+    total = duracion(full)
+    r = {"id": slug(p["nombre"], 20), "radio": p["nombre"], "programa": p["nombre"], "conductor": p.get("conductor", ""),
+         "bando": p.get("bando", "afin")}
+    cuando = ep["fecha"].strftime("%B %d, %Y")
+    minima = float(c.get("clips", {}).get("nota_minima_radio", 7))
+    candidatos, k = [], 0
+    log("Podcast %s: escucho entero \"%s\" (%d min)" % (p["nombre"], ep["titulo"][:70], total / 60))
+    while k * TRAMO < total and time.time() < t_limite:
+        tramo = "%s-t%02d.mp3" % (base, k)
         try:
-            eps = [e for e in episodios(p) if e["guid"] not in vistos]
+            _cortar(full, k * TRAMO, min(total, (k + 1) * TRAMO + 45), tramo, "64k")   # 45 s de solape: no se corta una frase en el borde
+            segs = radio._transcribir_largo(tramo)
+            if len(segs) >= 15:
+                elec, prog = radio._elegir(r, segs, cuando, c)
+                if not elec.get("nada") and float(elec.get("nota", 0)) >= minima:
+                    candidatos.append((float(elec["nota"]), k, elec, segs, prog))
+                    log("  tramo %d: candidato nota %s · %s" % (k + 1, elec.get("nota"), elec.get("tema", "")))
         except Exception as e:
-            log("Podcast %s: no pude leer el feed (%s)" % (p["nombre"], str(e)[:100])); continue
-        if not eps:
+            log("  tramo %d: falló (%s)" % (k + 1, str(e)[:150]))
+        finally:
+            if os.path.exists(tramo):
+                os.remove(tramo)
+        k += 1
+    guardados = 0
+    for nota, k, elec, segs, prog in sorted(candidatos, key=lambda x: -x[0])[:int(c.get("clips", {}).get("por_episodio", 2))]:
+        a, b = float(elec["inicio"]), float(elec["fin"])
+        fin_frase = [f for s, f, _ in segs if s <= b <= f + 0.5]
+        if fin_frase:
+            b = max(b, fin_frase[0])
+        if not (5 <= b - a <= 65):
             continue
-        ep = max(eps, key=lambda e: e["fecha"])
-        vistos.append(ep["guid"])
-        desde = random.choice([300, 900, 1500])            # se saltea el arranque (publicidad) y se varía el tramo
-        ruta = os.path.join(radio.TMP, "%s-pod.mp3" % slug(p["nombre"], 20))
-        if not _tramo(ep["url"], desde, 1200, ruta) and not _tramo(ep["url"], 0, 1200, ruta):
-            log("Podcast %s: no pude bajar el audio del episodio" % p["nombre"]); continue
-        r = {"id": slug(p["nombre"], 20), "radio": p["nombre"], "programa": p["nombre"], "conductor": p.get("conductor", ""),
-             "bando": p.get("bando", "afin")}
-        log("Podcast %s: escucho \"%s\"" % (p["nombre"], ep["titulo"][:80]))
-        if radio.procesar_tramo(r, ruta, 1, c):
-            hechos += 1
-    json.dump(vistos[-800:], open(VISTOS, "w", encoding="utf-8"), indent=0)
-    log("Podcasts: %d clips nuevos" % hechos)
-    return hechos
+        cid = "clip-%s-%s-%d" % (r["id"], ep["fecha"].strftime("%Y%m%d"), k)
+        mp3 = os.path.join(clips.AUTO, cid + ".mp3")
+        os.makedirs(clips.AUTO, exist_ok=True)
+        _cortar(full, k * TRAMO + a - 0.25, k * TRAMO + b + 0.5, mp3)
+        texto = " ".join(t for s, f, t in segs if f > a and s < b) or elec.get("texto", "")
+        try:
+            texto = clips.transcribir(mp3, c) or texto
+        except Exception:
+            pass
+        canal = prog if r["radio"] in prog else "%s, %s" % (prog, r["radio"])
+        clips.guardar_ficha(cid, {"archivo": os.path.relpath(mp3, RAIZ), "quien": (elec.get("quien") or "").strip(), "canal": canal,
+                                  "bando": r["bando"], "titulo": "%s · %s" % (canal, ep["titulo"][:90]), "url": "", "texto": texto,
+                                  "tema": elec.get("tema", ""), "nota": nota, "dur": round(duracion(mp3), 1), "fecha": iso(),
+                                  "licencia": "podcast · fragmento con comentario"})
+        radio._subir("Clip de podcast: " + canal)
+        guardados += 1
+        log("Clip listo (nota %s): %s → \"%s\"" % (nota, canal, texto[:100]))
+    os.remove(full)
+    return guardados
+
+
+def revisar(c=None):
+    c = c or cfg()
+    lista = [p for i, p in enumerate(c.get("podcasts") or []) if i % SHARDS == SHARD]
+    if not lista or not os.environ.get("GEMINI_API_KEY"):
+        log("Podcasts: nada para escuchar en este proceso (o falta GEMINI_API_KEY)"); return 0
+    t_limite = time.time() + int(os.environ.get("VL_MINUTOS", 100)) * 60
+    vistos, total = _vistos(), 0
+    pendientes = []
+    for p in lista:
+        try:
+            pendientes += [(p, e) for e in episodios(p) if e["guid"] not in vistos]
+        except Exception as e:
+            log("Podcast %s: no pude leer el feed (%s)" % (p["nombre"], str(e)[:100]))
+    pendientes.sort(key=lambda x: x[1]["fecha"])          # del más viejo al más nuevo: no se acumulan atrasos
+    for p, ep in pendientes:
+        if time.time() > t_limite - 15 * 60:
+            log("Podcasts: se acabó el tiempo de esta vuelta; el resto sigue en la próxima"); break
+        n = escuchar(p, ep, c, t_limite)
+        if n is not None:
+            vistos.append(ep["guid"])
+            total += n
+            json.dump(vistos[-800:], open(VISTOS, "w", encoding="utf-8"), indent=0)
+    log("Podcasts (proceso %d de %d): %d clips nuevos" % (SHARD + 1, SHARDS, total))
+    return total
 
 
 if __name__ == "__main__":
