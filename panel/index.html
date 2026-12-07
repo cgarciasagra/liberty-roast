@@ -53,6 +53,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <section class="s8"><h2>🎧 Clips de audio listos <span style="text-transform:none;letter-spacing:0;font-weight:400">· frases reales que la IA sacó de los podcasts</span></h2><div id="clips"></div></section>
 <section class="s4"><h2>📻 Fuentes de clips</h2><div id="fuentes"></div><p style="color:var(--mut);font-size:12.5px;margin:10px 0 0">Apagá las que no te sirvan y tocá <b>Guardar cambios</b> en Controles.</p></section>
 <section class="s6"><h2>📊 Datos verificados que usa la IA</h2><div id="datos"></div></section>
+<section><h2>🔎 Lo que funciona afuera <span style="text-transform:none;letter-spacing:0;font-weight:400">· estudio diario de los referentes (a favor y en contra) y de lo que indigna en sus comentarios</span></h2><div id="estudio"></div></section>
 <section class="s6"><h2>📸 Fotos que necesito</h2><div id="fotos"></div></section>
 </main><div id="msg"></div>
 <script>
@@ -79,7 +80,7 @@ async function cargar(){
     const [cfg,est,news,diag,dh]=await Promise.all([leer('config.json'),leer('datos/estado.json'),leer('datos/noticias.json'),leer('datos/diagnostico.json'),leer('datos/datos_hoy.json')]);DIAG=diag;
     CFG=cfg;EST=est||{reels:{},placas:{},brazos:{},frecuencia:{}};ORIG=JSON.stringify(CFG);
     if(TOK){try{const m=await api('GET','/contents/config.json');CFGSHA=m.sha}catch(e){aviso('El token no sirve: '+e.message)}}
-    pintarCabecera();pintarKpis();pintarPend();pintarCtl();pintarPub();pintarApr();pintarNews(news);pintarFotos();pintarTareas();pintarSetup();pintarDatos(dh);pintarFuentes();runs();cargarClips();
+    pintarCabecera();pintarKpis();pintarPend();pintarCtl();pintarPub();pintarApr();pintarNews(news);pintarFotos();leer('datos/estudio.json').then(pintarEstudio).catch(()=>pintarEstudio(null));pintarTareas();pintarSetup();pintarDatos(dh);pintarFuentes();runs();cargarClips();
   }catch(e){aviso('No pude cargar: '+e.message)}
 }
 function pintarCabecera(){
@@ -165,7 +166,7 @@ function pintarFotos(){
 function pintarNews(n){
   const it=(n&&n.items||[]).slice(0,10);$('news').innerHTML=it.length?'<table>'+it.map(x=>'<tr><td class="n">'+x.puntaje.toFixed(2)+'</td><td><a target="_blank" href="'+esc(x.link)+'">'+esc(x.titulo)+'</a><br><span style="color:var(--mut);font-size:12px">'+esc(x.tema)+' · '+x.fuentes.length+' diarios'+(x.calor?' · 🔥 '+x.calor.toFixed(2):'')+'</span></td></tr>').join('')+'</table>':'<p style="color:var(--mut)">El radar todavía no corrió.</p>'}
 function pintarTareas(){
-  const t=[['muestra','🧪 Muestra'],['producir-ahora','🎬 Reel ahora'],['placa','🖼️ Placa'],['radar','📰 Radar'],['comentarios','💬 Comentarios'],['medir','📊 Medir'],['fotos','📸 Procesar fotos'],['diagnostico','🩺 Diagnóstico'],['podcasts','🎧 Buscar clips']];
+  const t=[['muestra','🧪 Muestra'],['producir-ahora','🎬 Reel ahora'],['placa','🖼️ Placa'],['radar','📰 Radar'],['comentarios','💬 Comentarios'],['medir','📊 Medir'],['fotos','📸 Procesar fotos'],['estudio','🔎 Estudiar a otros'],['diagnostico','🩺 Diagnóstico'],['podcasts','🎧 Buscar clips']];
   $('tareas').innerHTML=t.map(([k,n])=>'<button '+(TOK?'':'disabled')+' onclick="correr(\''+k+'\')">'+n+'</button>').join('')}
 async function correr(t){
   if(t==='producir-ahora'&&!confirm('Esto arma un reel que se publica con el modo de aprobación actual. ¿Seguir?'))return;
@@ -212,5 +213,23 @@ function pintarClips(){
     '<div class="m">'+esc(c.canal||'')+' · '+fecha(c.fecha)+(c.tema?' · '+esc(c.tema):'')+'</div>'+
     '<audio controls preload="none" style="width:100%;height:34px" src="'+RAW+esc(c.archivo)+'"></audio>'+
     '<p style="font-size:13px;margin:8px 0 0;color:#ddd"><i>“'+esc((c.texto||'').slice(0,320))+((c.texto||'').length>320?'…':'')+'”</i></p></div>').join('')+'</div>'}
+
+function pintarEstudio(e){
+  const el=$('estudio');if(!el)return;
+  if(!e||!e.fecha){el.innerHTML='<p style="color:var(--mut);margin:0">Se arma solo en el próximo radar (una vez por día).</p>';return}
+  const a=e.analisis||{},li=(x)=>'<li style="margin:4px 0">'+x+'</li>';
+  const col={afines:'var(--ok)',opositores:'var(--bad)',ambos:'var(--mut)'};
+  let h='<p style="color:var(--mut);font-size:12.5px;margin:0 0 10px">Actualizado '+fecha(e.fecha)+(e.con_comentarios?' · con comentarios de YouTube':' · <b style="color:var(--warn)">sin comentarios</b> (falta la clave YOUTUBE_API_KEY)')+'</p>';
+  if(a.indignacion&&a.indignacion.length)h+='<h3 style="font-size:13px;margin:6px 0">🔥 Lo que más indigna</h3><ul style="margin:0;padding-left:18px;font-size:13.5px">'+a.indignacion.slice().sort((x,y)=>(y.nivel||0)-(x.nivel||0)).slice(0,6).map(x=>li('<b>'+esc(x.tema)+'</b> <span class="tag">'+esc(x.nivel)+'/10</span> <span style="color:'+(col[x.quien_se_enoja]||'')+'">● '+esc(x.quien_se_enoja||'')+'</span><br><span style="color:var(--mut)">'+esc(x.que_los_enoja||'')+((x.palabras_del_publico||[]).length?' · <i>“'+x.palabras_del_publico.slice(0,3).map(esc).join('”, “')+'”</i>':'')+'</span>')).join('')+'</ul>';
+  if(a.temas_que_funcionan&&a.temas_que_funcionan.length)h+='<h3 style="font-size:13px;margin:12px 0 6px">📈 Temas que rinden</h3><ul style="margin:0;padding-left:18px;font-size:13.5px">'+a.temas_que_funcionan.slice(0,6).map(x=>li('<b>'+esc(x.tema)+'</b> <span style="color:'+(col[x.bando]||'')+'">● '+esc(x.bando||'')+'</span> — '+esc(x.por_que||''))).join('')+'</ul>';
+  if(a.ganchos_que_funcionan&&a.ganchos_que_funcionan.length)h+='<h3 style="font-size:13px;margin:12px 0 6px">🎣 Ganchos que funcionan</h3><ul style="margin:0;padding-left:18px;font-size:13.5px">'+a.ganchos_que_funcionan.slice(0,5).map(x=>li(esc(x))).join('')+'</ul>';
+  if(a.como_usarlo&&a.como_usarlo.length)h+='<h3 style="font-size:13px;margin:12px 0 6px">💡 Cómo lo usa la IA a nuestro favor</h3><ul style="margin:0;padding-left:18px;font-size:13.5px">'+a.como_usarlo.slice(0,6).map(x=>li(esc(x))).join('')+'</ul>';
+  if(a.evitar&&a.evitar.length)h+='<h3 style="font-size:13px;margin:12px 0 6px">🚫 Evitar</h3><ul style="margin:0;padding-left:18px;font-size:13.5px">'+a.evitar.slice(0,4).map(x=>li(esc(x))).join('')+'</ul>';
+  const d=(e.destacados||[]).slice(0,12);
+  if(d.length)h+='<h3 style="font-size:13px;margin:14px 0 6px">Publicaciones que más superaron a su propio promedio</h3><div style="overflow:auto"><table><tr><th>Red</th><th>Canal</th><th>Título / texto</th><th class="n">× su promedio</th><th class="n">Coment./like</th></tr>'+d.map(x=>'<tr><td>'+(x.red==='youtube'?'▶️':'📸')+'</td><td><span style="color:'+(col[x.bando]||'')+'">●</span> '+esc(x.canal)+'</td><td>'+(x.url?'<a target="_blank" href="'+esc(x.url)+'">':'')+esc((x.titulo||'').slice(0,110))+(x.url?'</a>':'')+'</td><td class="n">'+x.x_promedio+'×</td><td class="n">'+(x.polemica!=null?x.polemica:'–')+'</td></tr>').join('')+'</table></div>';
+  const mal=Object.entries(e.fuentes||{}).filter(([k,v])=>String(v).startsWith('✗'));
+  if(mal.length)h+='<p style="color:var(--mut);font-size:12px;margin:10px 0 0">No se pudieron leer: '+mal.map(([k,v])=>esc(k)).join(', ')+' (revisá el usuario en config.json → estudio).</p>';
+  if(!a.temas_que_funcionan&&e.error_ia)h+='<p style="color:var(--warn);font-size:12.5px">La IA no pudo analizarlo esta vez: '+esc(e.error_ia)+'</p>';
+  el.innerHTML=h}
 cargar();setInterval(runs,60000);
 </script></body></html>
