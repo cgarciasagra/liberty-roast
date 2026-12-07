@@ -2,7 +2,7 @@ name: Liberty Roast · Episodio largo
 # Corre aparte del resto (tarda ~1 hora en armar un video de 8-12 minutos) para no frenar los reels.
 on:
   schedule:
-    - cron: "0 17 * * *"     # 12:00 ET: se arma y sale ~13:30 ET (los días que dice config.json → largo.dias)
+    - cron: "30 10 * * *"    # 7:30 Argentina: se arma con el cupo de la IA recién renovado y queda programado (config.json → largo.hora_publicacion)
   workflow_dispatch:
     inputs:
       tarea:
