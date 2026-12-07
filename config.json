@@ -1,0 +1,324 @@
+{
+  "pausado": true,
+  "marca": "LIBERTY ROAST",
+  "usuario_instagram": "",
+  "aprobacion": {
+    "modo": "aprobar",
+    "minutos_silencio": 50,
+    "_explicacion": "aprobar = nada sale sin tu OK (recomendado la primera semana) · silencio = si no respondés en 'minutos_silencio', sale solo · automatico"
+  },
+  "horarios": [
+    "22:30",
+    "14:30",
+    "20:00",
+    "10:00",
+    "23:30"
+  ],
+  "_horarios": "Hora ARGENTINA. Equivalen en EE.UU. (hora del Este) a 20:30, 12:30, 18:00, 08:00 y 21:30, los picos del público de allá.",
+  "frecuencia": {
+    "inicial": 3,
+    "minimo": 2,
+    "maximo": 5,
+    "dias_para_evaluar": 14
+  },
+  "noticias": {
+    "busquedas_google_news": [
+      "Trump",
+      "White House",
+      "Democrats",
+      "Kamala Harris",
+      "Gavin Newsom",
+      "AOC Ocasio-Cortez",
+      "Chuck Schumer",
+      "JD Vance",
+      "tariffs economy",
+      "inflation CPI",
+      "gas prices",
+      "border immigration ICE",
+      "Mamdani New York",
+      "Pritzker Illinois",
+      "government shutdown",
+      "Supreme Court ruling",
+      "site:cnn.com Trump",
+      "site:msnbc.com Trump",
+      "site:nytimes.com Trump",
+      "site:washingtonpost.com Trump"
+    ],
+    "feeds_directos": {
+      "Fox News": "https://moxie.foxnews.com/google-publisher/politics.xml",
+      "New York Post": "https://nypost.com/politics/feed/",
+      "Politico": "https://rss.politico.com/politics-news.xml",
+      "The Hill": "https://thehill.com/homenews/feed/",
+      "NPR": "https://feeds.npr.org/1014/rss.xml",
+      "The New York Times": "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml",
+      "Washington Examiner": "https://www.washingtonexaminer.com/feed",
+      "Breitbart": "https://feeds.feedburner.com/breitbart"
+    },
+    "medios_partidarios": [
+      "Breitbart",
+      "MSNBC"
+    ],
+    "horas_maximas": 20,
+    "candidatas_para_la_ia": 10,
+    "medios_opositores": [
+      "CNN",
+      "MSNBC",
+      "MS NOW",
+      "The New York Times",
+      "The Washington Post",
+      "NPR",
+      "HuffPost",
+      "The Atlantic",
+      "Mother Jones",
+      "Vox",
+      "The Guardian",
+      "Daily Beast"
+    ],
+    "puntaje_minimo_noticia": 0.35
+  },
+  "temas": {
+    "economia": [
+      "inflation",
+      "cpi",
+      "prices",
+      "gas",
+      "tariff",
+      "jobs",
+      "unemployment",
+      "economy",
+      "stock",
+      "fed ",
+      "interest rate",
+      "debt",
+      "deficit",
+      "taxes",
+      "groceries"
+    ],
+    "democratas": [
+      "democrat",
+      "biden",
+      "kamala",
+      "harris",
+      "newsom",
+      "aoc",
+      "ocasio",
+      "pelosi",
+      "schumer",
+      "jeffries",
+      "obama",
+      "walz",
+      "mamdani",
+      "pritzker",
+      "dnc"
+    ],
+    "inmigracion": [
+      "border",
+      "immigration",
+      "migrant",
+      "ice ",
+      "deport",
+      "asylum",
+      "sanctuary"
+    ],
+    "seguridad": [
+      "crime",
+      "police",
+      "shooting",
+      "riot",
+      "cartel",
+      "fentanyl",
+      "national guard"
+    ],
+    "cultura": [
+      "woke",
+      "dei",
+      "transgender",
+      "gender",
+      "harvard",
+      "university",
+      "free speech",
+      "censorship",
+      "media"
+    ],
+    "politica": [
+      "trump",
+      "white house",
+      "vance",
+      "rubio",
+      "congress",
+      "senate",
+      "house",
+      "election",
+      "poll",
+      "governor",
+      "supreme court",
+      "shutdown",
+      "veto",
+      "executive order"
+    ]
+  },
+  "termometro": {
+    "horas": 36,
+    "afines": {
+      "Fox News": "UCXIJgqnII2ZOINSWNOGFThA",
+      "Ben Shapiro": "UCnQC_G5Xsjhp9fEJKuIcrSw",
+      "The Daily Wire": "UCaeO5vkdj5xOQHp4UmIN6dw"
+    },
+    "opositores": {
+      "CNN": "UCupvZG-5ko_eiXAupbDfxWw",
+      "MSNBC": "UCaXkIU1QidjPwiAYu6GcHjg"
+    },
+    "_explicacion": "canales de YouTube que se leen para saber de qué se habla hoy (gratis, sin clave). Podés poner el @usuario o el ID que empieza con UC. Si un @ está mal, el diagnóstico lo marca con ✗: buscá el canal en YouTube y copiá su @."
+  },
+  "ia": {
+    "modelos_gemini": [
+      "gemini-3.7-flash",
+      "gemini-3.5-flash",
+      "gemini-flash-latest",
+      "gemini-3.5-flash-lite",
+      "gemini-flash-lite-latest",
+      "gemini-2.5-flash"
+    ],
+    "temperatura": 0.95,
+    "palabras_prohibidas": [
+      "retard",
+      "faggot",
+      "nigger",
+      "tranny",
+      "kill",
+      "lynch",
+      "hang them",
+      "shoot them",
+      "vermin",
+      "subhuman",
+      "bitch",
+      "whore"
+    ],
+    "_explicacion": "Si no cargás GEMINI_API_KEY, el sistema usa plantillas fijas (funciona igual, pero los guiones son menos creativos).",
+    "hechos_historicos": [
+      "Annual US CPI inflation peaked at 9.1% in June 2022, under President Biden (Bureau of Labor Statistics).",
+      "In March 2021 Biden signed the American Rescue Plan, a $1.9 trillion spending package.",
+      "Joe Biden dropped out of the 2024 presidential race on July 21, 2024, and endorsed Kamala Harris, who became the Democratic nominee without winning a single primary vote.",
+      "Donald Trump won the 2024 presidential election, including the popular vote, and was sworn in as the 47th president on January 20, 2025.",
+      "On December 1, 2024, Joe Biden pardoned his son Hunter Biden, after having said repeatedly that he would not.",
+      "Andrew Cuomo resigned as Governor of New York in August 2021 after a state attorney general report on sexual harassment allegations.",
+      "In November 2020 California Governor Gavin Newsom attended a dinner at the French Laundry restaurant while urging Californians to stay home during COVID-19 restrictions.",
+      "In 2021 Biden called the US withdrawal from Afghanistan an 'extraordinary success'; the Kabul airport bombing on August 26, 2021 killed 13 US service members."
+    ]
+  },
+  "voz": {
+    "voces": [
+      "en-US-AndrewNeural",
+      "en-US-GuyNeural"
+    ],
+    "velocidad": "+8%",
+    "tono": "+0Hz",
+    "gemini_tts": {
+      "activo": true,
+      "voces": [
+        "Fenrir",
+        "Puck",
+        "Charon",
+        "Orus"
+      ],
+      "modelos": [
+        "gemini-3.8-flash-tts",
+        "gemini-3.1-flash-tts-preview",
+        "gemini-2.5-flash-preview-tts"
+      ],
+      "_explicacion": "voz actuada de Google (gratis, ~10 grabaciones por día: alcanza porque cada reel se graba de una vez). Si se agota, usa la voz de Microsoft."
+    }
+  },
+  "video": {
+    "inicio": 0.15,
+    "pausa_entre_frases": 0.1,
+    "final": 0.8,
+    "musica": true,
+    "musica_lufs": -30,
+    "efectos": true,
+    "temas_visuales": [
+      "leon",
+      "diario",
+      "neon",
+      "pizarra"
+    ],
+    "duraciones": {
+      "corto": [
+        20,
+        30
+      ],
+      "medio": [
+        31,
+        48
+      ],
+      "largo": [
+        61,
+        80
+      ],
+      "extendido": [
+        90,
+        120
+      ]
+    },
+    "ventaja_inicial": {
+      "largo": 3,
+      "extendido": 2
+    },
+    "_ventaja": "arranca dándole ventaja a los videos de más de 1 minuto (Facebook les puede poner anuncios en el medio). Si después rinden peor, el aprendizaje igual los baja.",
+    "_duraciones": "segundos aproximados de cada tipo. 'largo' (más de 1 minuto) es el que suma para la monetización de TikTok y de YouTube."
+  },
+  "meta": {
+    "version": "v27.0",
+    "app_id": "",
+    "pagina_id": "",
+    "instagram_id": "",
+    "publicar_en_facebook": true,
+    "marcar_como_ia": true
+  },
+  "respuestas": {
+    "activo": true,
+    "ensayo": true,
+    "max_por_reel": 6,
+    "max_por_dia": 30,
+    "max_por_hilo": 2,
+    "horas": 72,
+    "pausa_segundos": [
+      8,
+      18
+    ],
+    "_explicacion": "ensayo=true: no publica, te muestra en GitHub lo que respondería. max_por_hilo: cuántas veces le seguimos la charla a una misma persona."
+  },
+  "placas": {
+    "activo": true,
+    "horarios": [
+      "11:00",
+      "19:30"
+    ],
+    "_explicacion": "Hora ARGENTINA (09:00 y 17:30 en la costa Este de EE.UU.)."
+  },
+  "trial_reels": {
+    "activo": true,
+    "proporcion": 0.25
+  },
+  "youtube": {
+    "activo": false,
+    "privacidad": "public",
+    "categoria": "25"
+  },
+  "hashtags": [
+    "#Trump",
+    "#Politics",
+    "#Democrats",
+    "#News",
+    "#America",
+    "#PoliticalHumor",
+    "#Conservative",
+    "#LibertyRoast"
+  ],
+  "clips": {
+    "activo": false,
+    "_explicacion": "Clips de audio reales: se activan cuando sumemos fuentes de EE.UU."
+  },
+  "_pausado": "Arranca pausado hasta que crees la página de Facebook e Instagram y cargues las claves. Después cambiá a false.",
+  "radios": []
+}
