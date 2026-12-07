@@ -142,7 +142,7 @@ def completar_guion(g, cat):
     """Para cada bloque que pidió 'buscar_imagen' y no tiene imagen propia, busca una libre. Devuelve el catálogo ampliado."""
     for b in g.get("beats", []):
         q = b.pop("buscar_imagen", None)
-        if b.get("imagen") or not q:
+        if b.get("imagen") or not q or b.get("visual") in ("dato", "comparacion", "lista"):
             continue
         n = buscar(str(q))
         if n:

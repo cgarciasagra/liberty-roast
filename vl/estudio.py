@@ -29,7 +29,8 @@ TXT = {
                    "y qué indigna a la gente en los comentarios. No inventes nada que no esté en los datos. "
                    "Tus conclusiones se usan para ELEGIR TEMAS Y GANCHOS; el contenido final siempre se basa en hechos verificados "
                    "de los diarios, sin insultos a personas ni grupos y sin mentiras. Respondés solo JSON.",
-        "pedido": "Estos son los videos y publicaciones que rindieron MUCHO MÁS que el promedio de su propio canal en los últimos días, "
+        "pedido": "Estos son los videos y publicaciones que rindieron MUCHO MÁS que el promedio de su propio canal en los últimos días "
+                  "(en vistas o en comentarios: 'x_debate' = cuántas veces más comentarios por vista que lo normal de ese canal), "
                   "con sus comentarios más votados cuando los hay. 'bando' dice si el canal es afín a nuestra página (a favor del gobierno) "
                   "u opositor. 'x_promedio' = cuántas veces superó a su promedio. 'polemica' = comentarios por cada like (más alto = más debate).\n\n%s\n\n"
                   "Devolvé este JSON (en español rioplatense, frases cortas y concretas):\n"
@@ -49,7 +50,8 @@ TXT = {
                    "and what makes people angry in the comments. Never invent anything not in the data. "
                    "Your conclusions are used to PICK TOPICS AND HOOKS; the final content is always based on verified news facts, "
                    "with no insults to people or groups and no lies. Reply with JSON only.",
-        "pedido": "These are videos and posts that performed FAR above their own channel's average in recent days, with their "
+        "pedido": "These are videos and posts that performed FAR above their own channel's average in recent days (in views or in comments: "
+                  "'x_debate' = how many times more comments per view than that channel's normal), with their "
                   "most-liked comments when available. 'bando' says whether the channel is friendly to our page (afines = right/pro-Trump) "
                   "or opposition (opositores = left/Democrat). 'x_promedio' = how many times it beat its own average. "
                   "'polemica' = comments per like (higher = more debate).\n\n%s\n\n"
@@ -123,7 +125,7 @@ def _canales(c):
     return out
 
 
-def youtube(c, estado):
+def youtube(c, estado, todos=None):
     cache = leer_json(DATOS + "/estudio_canales.json", {})
     destacados = []
     for nombre, (ref, bando) in _canales(c).items():
@@ -140,6 +142,9 @@ def youtube(c, estado):
         med = statistics.median(v["vistas"] for v in maduros) or 1
         recientes = [v for v in maduros if (h - desde_iso(v["fecha"].replace("Z", "+00:00"))).total_seconds() < 8 * 86400]
         n = 0
+        if todos is not None:
+            todos += [dict(v, canal=nombre, bando=bando, red="youtube", x_promedio=round(v["vistas"] / med, 1),
+                           url="https://youtu.be/" + v["id"]) for v in recientes]
         for v in recientes:
             x = v["vistas"] / med
             if x >= 1.8:
@@ -152,22 +157,47 @@ def youtube(c, estado):
     return destacados
 
 
-def comentarios_yt(videos, n_videos=12, por_video=25):
-    """Con YOUTUBE_API_KEY: cantidad de comentarios + los más votados. Gasta ~2 unidades por video (el cupo gratis es 10.000/día)."""
+def comentarios_yt(videos, todos=None, n_videos=16, por_video=30):
+    """Con YOUTUBE_API_KEY: cuenta comentarios de TODOS los videos recientes de los referentes y lee los comentarios
+    más votados de los que más debate generaron (comentarios cada mil vistas) y de los que más rindieron.
+    Gasta ~1 unidad cada 50 videos + 1 por video leído (el cupo gratis es 10.000 por día)."""
     key = os.environ.get("YOUTUBE_API_KEY", "").strip()
-    if not key or not videos:
-        return False
-    sel = videos[:n_videos]
+    pool = {v["id"]: v for v in (todos or []) + videos if v.get("id")}
+    if not key or not pool:
+        return False, []
+    ids = list(pool)
     try:
-        r = requests.get(YT_API + "videos", params={"part": "statistics", "id": ",".join(v["id"] for v in sel), "key": key}, timeout=25).json()
-        stats = {i["id"]: i.get("statistics", {}) for i in r.get("items", [])}
+        for i in range(0, len(ids), 50):
+            r = requests.get(YT_API + "videos", params={"part": "statistics", "id": ",".join(ids[i:i + 50]), "key": key}, timeout=25).json()
+            if r.get("error"):
+                log("Estudio: YouTube API:", str(r["error"].get("message"))[:150]); return False, []
+            for it in r.get("items", []):
+                s = it.get("statistics", {})
+                v = pool[it["id"]]
+                v["comentarios"] = int(s.get("commentCount", 0))
+                v["likes"] = int(s.get("likeCount", v.get("likes") or 0))
+                v["vistas"] = int(s.get("viewCount", v.get("vistas") or 0))
+                v["polemica"] = round(v["comentarios"] / max(1, v["likes"]), 3)
+                v["coment_x_mil"] = round(1000 * v["comentarios"] / max(1, v["vistas"]), 2)
     except Exception as e:
-        log("Estudio: YouTube API no respondió:", e); return False
-    for v in sel:
-        s = stats.get(v["id"], {})
-        v["comentarios"] = int(s.get("commentCount", 0))
-        v["likes"] = int(s.get("likeCount", v["likes"] or 0))
-        v["polemica"] = round(v["comentarios"] / max(1, v["likes"]), 3)
+        log("Estudio: YouTube API no respondió:", e); return False, []
+    con = [v for v in pool.values() if v.get("comentarios")]
+    # por canal, el que más debate generó comparado con su propio canal
+    por_canal = {}
+    for v in con:
+        por_canal.setdefault(v["canal"], []).append(v)
+    debate = []
+    for canal, vs in por_canal.items():
+        med = statistics.median([v["coment_x_mil"] for v in vs]) or 0.01
+        for v in vs:
+            v["x_debate"] = round(v["coment_x_mil"] / med, 1)
+        debate += sorted(vs, key=lambda v: -v["x_debate"])[:2]
+    debate.sort(key=lambda v: -(v["x_debate"] * min(3.0, v["comentarios"] / 200 + 0.3)))
+    elegidos, vistos = [], set()
+    for v in debate[:n_videos // 2] + sorted(videos, key=lambda v: -v["x_promedio"]):
+        if v["id"] not in vistos and len(elegidos) < n_videos:
+            elegidos.append(v); vistos.add(v["id"])
+    for v in elegidos:
         try:
             j = requests.get(YT_API + "commentThreads", params={"part": "snippet", "videoId": v["id"], "order": "relevance",
                                                                  "maxResults": por_video, "textFormat": "plainText", "key": key}, timeout=25).json()
@@ -175,7 +205,7 @@ def comentarios_yt(videos, n_videos=12, por_video=25):
                                      t["snippet"]["topLevelComment"]["snippet"].get("likeCount", 0)) for t in j.get("items", [])]
         except Exception:
             v["top_comentarios"] = []
-    return True
+    return True, [v for v in debate[:n_videos // 2] if v not in videos]
 
 
 # ---------------------------------------------------------------- Instagram (Business Discovery)
@@ -227,11 +257,11 @@ def _para_ia(items):
     lin = []
     for v in items:
         x = {"red": v["red"], "canal": v["canal"], "bando": v["bando"], "titulo": v["titulo"][:200], "x_promedio": v["x_promedio"]}
-        for k in ("vistas", "likes", "comentarios", "polemica"):
+        for k in ("vistas", "likes", "comentarios", "polemica", "coment_x_mil", "x_debate"):
             if v.get(k) is not None:
                 x[k] = v[k]
         if v.get("top_comentarios"):
-            x["comentarios_mas_votados"] = [t for t, _ in v["top_comentarios"][:15]]
+            x["comentarios_mas_votados"] = [t for t, _ in sorted(v["top_comentarios"], key=lambda t: -t[1])[:15]]
         lin.append(json.dumps(x, ensure_ascii=False))
     return "\n".join(lin)
 
@@ -243,23 +273,27 @@ def estudiar(c=None, forzar=False):
     if not forzar and prev.get("analisis") and prev.get("fecha") and (ahora() - desde_iso(prev["fecha"])).total_seconds() < horas * 3600:
         log("Estudio: todavía está fresco (se hace cada %d h)" % horas); return prev
     estado = {}
-    yt = youtube(c, estado)
-    con_comentarios = comentarios_yt(yt)
+    todos = []
+    yt = youtube(c, estado, todos)
+    con_comentarios, mas_debatidos = comentarios_yt(yt, todos)
+    for v in mas_debatidos:   # videos que no rindieron en vistas pero explotaron en comentarios: también enseñan
+        v["x_promedio"] = max(v.get("x_promedio") or 1.0, 1.0)
+        yt.append(v)
     ig = instagram(c, estado)
     # mezcla: los mejores de cada red y de cada bando, para que no se lo lleve uno solo
     items = []
     for red in (yt, ig):
         for b in ("afines", "opositores"):
             items += [v for v in red if v["bando"] == b][:8]
-    items.sort(key=lambda v: -(v["x_promedio"] * (1 + min(2.0, 20 * (v.get("polemica") or 0)))))
+    items.sort(key=lambda v: -(v["x_promedio"] * (1 + min(2.0, 20 * (v.get("polemica") or 0))) + (v.get("x_debate") or 0)))
     res = {"fecha": iso(), "fuentes": estado, "con_comentarios": con_comentarios,
-           "destacados": [{k: v.get(k) for k in ("red", "canal", "bando", "titulo", "x_promedio", "vistas", "likes", "comentarios", "polemica", "url")}
+           "destacados": [{k: v.get(k) for k in ("red", "canal", "bando", "titulo", "x_promedio", "x_debate", "vistas", "likes", "comentarios", "polemica", "url")}
                           for v in items[:30]]}
     if items and os.environ.get("GEMINI_API_KEY"):
         from . import guion
         t = TXT[_idioma(c)]
         try:
-            r, modelo = guion._gemini(t["pedido"] % _para_ia(items[:24]), c, sistema=t["sistema"])
+            r, modelo = guion._gemini(t["pedido"] % _para_ia(items[:26]), c, sistema=t["sistema"])
             res["analisis"] = r
             res["modelo"] = modelo
         except Exception as e:

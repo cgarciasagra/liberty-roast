@@ -62,7 +62,7 @@ CIERRES = {
     "eleccion_binaria": "two opposite options so people pick a side, like 'X or Y?'",
     "desafio_dato": "a challenge: 'If you've got a fact that says otherwise, I'm listening'",
 }
-DUR_PALABRAS = {"corto": (55, 90), "medio": (95, 145), "largo": (180, 240), "extendido": (270, 360)}
+DUR_PALABRAS = {"corto": (50, 80), "medio": (80, 120), "largo": (120, 160), "extendido": (270, 360)}
 VISUALES = ["titular", "dato", "comparacion", "ironia", "lista", "cita", "clip"]
 
 SISTEMA = """You are the scriptwriter for ROASTED BY LIBERTY, a political humor page for American audiences, pro-Trump and pro-liberty.
@@ -83,10 +83,10 @@ RULES THAT ARE NEVER BROKEN (if broken, the reel is discarded):
 8. Be bold: provoke, roast, exaggerate for laughs. What you can't do is lie: the exaggeration is obvious (humor) and the facts are real.
 9. Past facts (what they did before) ONLY from the VERIFIED HISTORICAL FACTS list, with its exact numbers.
 10. CONTEXT: within the first 5 seconds it must be clear WHAT happened (who did what) for someone who didn't read the story. Never a bare number without saying what it is.
-11. The page is openly run by an ARGENTINE: that's its signature. Never pretend to be American, a US voter, or a member of any US group.
-   When it really fits (economy, inflation, socialism, government spending, unions), use the angle 'we Argentines already lived this movie'
-   ONLY with the Argentina facts in VERIFIED HISTORICAL FACTS. Don't force it into every reel.
-   Say it right: "We Argentines…" or "As Argentines, we…" (never "As an Argentine, we…").
+11. The page is openly run by an ARGENTINE: that's in the page bio and the caption, NOT in the script. Never pretend to be American,
+   a US voter, or a member of any US group. Talk about US politics as US politics: don't drag Argentina or Milei into it.
+   Only when THIS REEL's instructions explicitly allow it (rarely), one short line 'We Argentines already lived this movie'
+   with the Argentina facts in VERIFIED HISTORICAL FACTS. Say it right: "We Argentines…" (never "As an Argentine, we…").
 12. SOUND LIKE A NATIVE US SPEAKER: always use contractions (don't, let's, it's, he's, won't, can't), short punchy sentences,
    everyday American phrasing. Never stiff textbook English like "Let us remember" or "Do not think for a second".
 13. Stick to the story: don't present guesses about someone's motives or future plans as facts. If you speculate, make it obviously
@@ -116,10 +116,11 @@ FORMATO = """Return ONLY a JSON with this shape:
 SUPPORT IMAGES (ideally every block has an image showing WHAT IS BEING SAID at that moment):
 - "imagen": "<name>" from IMAGES AVAILABLE (exactly as listed) ONLY if the photo is directly related to that block
   (the person being discussed, the place, the object). Better no image than an unrelated one.
-- If none fits, add "buscar_imagen": "<2 to 6 words to search a free support photo: the person, the place
-  or the concrete scene; e.g. 'Gavin Newsom', 'United States Capitol', 'White House', 'gas station prices',
-  'supermarket shelves', 'New York City Hall'>". The system finds it in free image banks.
-Use 4 to 8 beats (up to 12 if the duration calls for more than 240 words; then develop context, background and a second payoff, no filler). The first is always 'gancho' and the last always 'pregunta'. 'dato' and 'comparacion' only if the story has the numbers.
+- If none fits, add "buscar_imagen": "<2 to 6 words: ONLY a named person or a recognizable US place; e.g. 'Gavin Newsom',
+  'United States Capitol', 'White House', 'New York City Hall'>". The system finds it in free image banks.
+  NEVER ask for generic objects or scenes (gas pumps, flags, money, people in suits, supermarkets): stock photos of those are often
+  from other countries and viewers notice. 'dato', 'comparacion' and 'lista' blocks look better with NO photo (clean graphic).
+Use 4 to 8 beats; something new must happen on screen every 3 to 5 seconds (keep each beat short). The first is always 'gancho' and the last always 'pregunta'. 'dato' and 'comparacion' only if the story has the numbers.
 The last line should loop back to the first (so people watch it twice)."""
 
 # ---------------------------------------------------------------------------
@@ -325,6 +326,8 @@ def _prompt(cands, elec, est, problemas=None, previo=None):
     c = _cfg()
     opos = set(c["noticias"].get("medios_opositores", []))
     partes = ["ANGLE FOR THIS REEL: " + ANGULOS[elec.get("angulo", "noticia")], "",
+              ("ARGENTINA IN THIS REEL: allowed ONE short line only if the story is about economy/spending/inflation; otherwise leave it out."
+               if elec.get("argentina") else "ARGENTINA IN THIS REEL: do NOT mention Argentina, Milei or Argentines at all."), "",
               "TODAY'S NEWS (pick the one that will spark the most debate; TRENDING topics from the thermometer count double):"]
     for i, n in enumerate(cands):
         marca = " [OPPOSITION]" if any(f in opos for f in n["fuentes"]) else ""
@@ -443,6 +446,8 @@ def elegir_estilo(est, c, forzar=None):
          "cierre": aprender.elegir(est, "cierre", list(CIERRES)),
          "duracion": aprender.elegir(est, "duracion", durs),
          "angulo": aprender.elegir(est, "angulo", [a for a in ANGULOS if (a != "clip" or _hay_clips()) and (a != "antes_ahora" or _datos_hoy())])}
+    import random
+    e["argentina"] = random.random() < float(c.get("ia", {}).get("prob_argentina", 0.1))
     e.update(forzar or {})
     return e
 
@@ -469,6 +474,8 @@ def escribir(est, cands, elec, c=None, permitir_plantilla=True):
         idx = g.get("elegida", 0)
         n = cands[idx] if isinstance(idx, int) and 0 <= idx < len(cands) else cands[0]
         problemas = verificar(g, n, elec["duracion"], c)
+        if not elec.get("argentina") and re.search(r"argentin|milei", " ".join(b.get("voz", "") for b in g.get("beats", [])), re.I):
+            problemas.append("Don't mention Argentina, Milei or Argentines in this reel: stick to US politics.")
         from . import imagenes
         _cat = imagenes.catalogo()
         imagenes.validar(g, _cat if elec.get("imagenes") == "con" else {})

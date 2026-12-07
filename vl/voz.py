@@ -85,10 +85,11 @@ def frase(texto, voz, destino, c, intentos=4, visual=None):
 # ---------------------------------------------------------------------------
 # VOZ ACTUADA (Gemini TTS, gratis con límite diario): lee TODO el guion de una vez, con intención
 # ---------------------------------------------------------------------------
-DIRECCION = """You are the voice of an American political humor page. You read scripts in natural American English,
-like a sharp, charismatic political commentator with a lot of personality: the hook with energy and urgency, the facts with
-confidence, the irony with a smirk and a beat of silence before the punchline, and the final question with a challenge.
-Fast, lively pace, never monotone. Between one paragraph and the next, leave a clear one-second pause.
+DIRECCION = """You are the voice of an American political humor page: think a sharp, charismatic US podcast host roasting the news.
+Natural, conversational American English with real attitude, NOT a newsreader. Vary your pace and pitch all the time:
+punch the hook fast and urgent, slow down and stress the key words of each fact, drop to a dry, sarcastic tone for the irony
+with a tiny beat of silence right before the punchline, let a hint of a smirk or laugh come through, and end with a direct,
+provocative challenge to the viewer. Short, snappy pauses between paragraphs (half a second), never long gaps. Never monotone.
 Read ONLY the text you are given, without adding anything."""
 
 
