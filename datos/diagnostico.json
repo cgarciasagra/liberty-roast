@@ -1,0 +1,37 @@
+{
+ "fecha": "2026-12-07T01:51:04-03:00",
+ "chequeos": {
+  "noticias": {
+   "estado": "ok",
+   "detalle": "531 noticias agrupadas"
+  },
+  "gemini": {
+   "estado": "ok",
+   "detalle": "gemini-3.5-flash"
+  },
+  "voz": {
+   "estado": "ok",
+   "detalle": "en-US-AndrewNeural, en-US-GuyNeural"
+  },
+  "meta_app_secret": {
+   "estado": "falta",
+   "detalle": ""
+  },
+  "meta_user_token": {
+   "estado": "falta",
+   "detalle": ""
+  },
+  "meta": {
+   "estado": "falta",
+   "detalle": "Falta el secret META_USER_TOKEN y no hay token de página guardado"
+  },
+  "youtube": {
+   "estado": "off",
+   "detalle": ""
+  },
+  "general": {
+   "estado": "mal",
+   "detalle": ""
+  }
+ }
+}
