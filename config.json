@@ -296,6 +296,15 @@
     "proporcion": 0.5,
     "_explicacion": "Página nueva: la mitad de los reels se muestran primero a gente que no te sigue; si funcionan, pasan solos a tu perfil."
   },
+  "largo": {
+    "activo": true,
+    "dias": [0, 1, 2, 3, 4],
+    "palabras": [1350, 1750],
+    "historias": 5,
+    "facebook": true,
+    "youtube": true,
+    "_explicacion": "Episodio horizontal de 8 a 12 minutos (lunes a viernes, sale ~13:30 hora de Nueva York). Es el formato que más paga en YouTube. dias: 0 = lunes … 6 = domingo."
+  },
   "youtube": {
     "activo": true,
     "privacidad": "public",
