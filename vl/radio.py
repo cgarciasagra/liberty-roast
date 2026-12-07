@@ -160,6 +160,23 @@ Return ONLY JSON: {"inicio": <second>, "fin": <second>, "nota": <1-10>, "texto":
 
 TRANSCRIPT:
 %s""" % (int((segs[-1][1] if segs else 0) / 60) or 1, prog, r["radio"], cuando, r.get("bando", "afin"), texto)
+    try:   # lo que el estudio de mercado detectó que indigna y genera comentarios
+        from . import estudio
+        e = estudio.leer()
+        a = e.get("analisis") or {}
+        temas = ["%s (%s)" % (x.get("tema", ""), x.get("que_los_enoja", "")) for x in
+                 sorted(a.get("indignacion", []), key=lambda x: -float(x.get("nivel") or 0))[:6]]
+        temas += [x.get("tema", "") for x in a.get("temas_que_funcionan", [])[:4]]
+        temas = [t for t in temas if t.strip(" ()")]
+        if temas and e.get("fecha") and (estudio.ahora() - estudio.desde_iso(e["fecha"])).total_seconds() < 4 * 86400:
+            pista = ("\n\nHINT (daily study of the comments on the big commentators' channels, both sides): these are the topics that "
+                     "anger people the most and drive the most comments this week:\n- " + "\n- ".join(temas) +
+                     "\nIf the fragment squarely hits one of these topics, you may add 1 point to the score; otherwise judge it as usual "
+                     "(a weak fragment is still weak even if it touches the topic).")
+            k = prompt.rfind("\n\nTRANSCRIP")
+            prompt = prompt[:k] + pista + prompt[k:] if k > 0 else prompt + pista
+    except Exception:
+        pass
     return clips._gemini_json(prompt, c), prog
 
 
