@@ -1,9 +1,9 @@
 {
-  "pausado": true,
+  "pausado": false,
   "marca": "ROASTED BY LIBERTY",
   "usuario_instagram": "@roastedbyliberty",
   "aprobacion": {
-    "modo": "aprobar",
+    "modo": "silencio",
     "minutos_silencio": 50,
     "_explicacion": "aprobar = nada sale sin tu OK (recomendado la primera semana) · silencio = si no respondés en 'minutos_silencio', sale solo · automatico"
   },
@@ -478,5 +478,38 @@
       "conductor": "Jim Acosta"
     }
   ],
-  "firma": "🇦🇷 Roasted from Argentina · an outsider's take on American politics"
+  "firma": "🇦🇷 Roasted from Argentina · an outsider's take on American politics",
+  "estudio": {
+    "idioma": "en",
+    "cada_horas": 20,
+    "youtube": {
+      "afines": {
+        "Megyn Kelly": "@MegynKelly",
+        "Tucker Carlson": "@TuckerCarlson"
+      },
+      "opositores": {
+        "MeidasTouch": "@MeidasTouch",
+        "Brian Tyler Cohen": "@briantylercohen",
+        "The Young Turks": "@TheYoungTurks",
+        "The Daily Show": "@TheDailyShow"
+      }
+    },
+    "instagram": {
+      "afines": [
+        "foxnews",
+        "benshapiro",
+        "megynkelly",
+        "tuckercarlson",
+        "whitehouse"
+      ],
+      "opositores": [
+        "cnn",
+        "msnbc",
+        "meidastouch",
+        "briantylercohen",
+        "gavinnewsom"
+      ]
+    },
+    "_explicacion": "Estudio de mercado (1 vez por día): mira qué les rinde a estos canales y cuentas (a favor y en contra) y qué indigna en sus comentarios. Se suman a los canales del termometro. En Instagram van usuarios sin @ (cuentas profesionales públicas). Si alguno está mal, el panel lo marca con ✗."
+  }
 }
