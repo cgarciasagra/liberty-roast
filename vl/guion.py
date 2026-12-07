@@ -328,11 +328,11 @@ def _prompt(cands, elec, est, problemas=None, previo=None):
     partes = ["ANGLE FOR THIS REEL: " + ANGULOS[elec.get("angulo", "noticia")], "",
               ("ARGENTINA IN THIS REEL: allowed ONE short line only if the story is about economy/spending/inflation; otherwise leave it out."
                if elec.get("argentina") else "ARGENTINA IN THIS REEL: do NOT mention Argentina, Milei or Argentines at all."), "",
-              "TODAY'S NEWS (pick the one that will spark the most debate; TRENDING topics from the thermometer count double):"]
+              "TODAY'S NEWS. RULE: pick the story with the HIGHEST POTENTIAL score (it already combines freshness, coverage, controversy, what's trending and what angers people on the big channels). Pick a lower one ONLY if the top one can't make a good, factual reel:"]
     for i, n in enumerate(cands):
         marca = " [OPPOSITION]" if any(f in opos for f in n["fuentes"]) else ""
-        partes.append("[%d]%s %s · %s (%d outlets) · topic: %s\n    Summary: %s\n    Other headlines: %s" % (
-            i, marca, n["titulo"], ", ".join(n["fuentes"][:4]), len(n["fuentes"]), n["tema"], n.get("resumen") or "-", " | ".join(n.get("otros_titulos", [])) or "-"))
+        partes.append("[%d]%s POTENTIAL %.2f · %s · %s (%d outlets) · topic: %s\n    Summary: %s\n    Other headlines: %s" % (
+            i, marca, n.get("puntaje", 0), n["titulo"], ", ".join(n["fuentes"][:4]), len(n["fuentes"]), n["tema"], n.get("resumen") or "-", " | ".join(n.get("otros_titulos", [])) or "-"))
         if n.get("pista_video"):
             partes.append("    VIRAL VIDEO ON THIS TOPIC (watched by our AI; use it ONLY to pick the angle and the hook, NOT as a source: "
                           "facts and quotes must come from the story): " + n["pista_video"][:900])

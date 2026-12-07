@@ -436,7 +436,7 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
         "id": rid, "estado": "muestra" if muestra else ("aprobado" if modo == "automatico" else "pendiente"), "creado": iso(), "programado": iso(programado),
         "hora": hora, "noticia": {k: n.get(k) for k in ("id", "titulo", "fuente", "fuentes", "link", "tema")},
         "guion": g, "estilo": elec, "motor_guion": info.get("motor"), "voz": voz_id, "tema_visual": tema, "duracion": fin,
-        "caption": caption(g, n, c), "titulo_youtube": (g.get("titulo_youtube") or n["titulo"])[:95], "trial": trial,
+        "potencial": n.get("puntaje"), "caption": caption(g, n, c), "titulo_youtube": (g.get("titulo_youtube") or n["titulo"])[:95], "trial": trial,
         "musica": musica, "brazos": brazos, "prueba": prueba,
     }
     if extra:
@@ -466,7 +466,7 @@ def main():
         hora, dt = proximo_horario(c, est)
         if not hora:
             log("No hay horarios libres en las próximas horas."); return None
-        if (dt - ahora()).total_seconds() > 3 * 3600:
+        if (dt - ahora()).total_seconds() > 2 * 3600:
             log("El próximo horario (%s) está lejos: lo produzco más tarde, con noticias más frescas." % dt.strftime("%d/%m %H:%M")); return None
     try:
         rid = producir_uno(c, est, hora, dt, prueba=(arg == "prueba"), muestra=(arg == "muestra"))
