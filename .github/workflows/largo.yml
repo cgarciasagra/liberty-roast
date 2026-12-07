@@ -44,7 +44,7 @@ jobs:
       - name: Avisar si algo falló
         if: failure()
         run: python -c "from vl import github; github.avisar_o_sumar('⚠️ Falló el episodio largo', 'Mirá el detalle en ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}')" || true
-      - name: Guardar memoria (solo el archivo de los episodios: no pisa la del resto)
+      - name: "Guardar memoria (solo el archivo de los episodios, no pisa la del resto)"
         if: always()
         run: |
           git config user.name "vara-libertaria"
