@@ -202,6 +202,9 @@ def material(c, est, L):
     items = [g for g in datos.get("items", []) if (g.get("fecha") or "9") >= corte[:19]] or datos.get("items", [])
     items = sorted(items, key=lambda g: -(g.get("puntaje") or 0))[: L["candidatas"]]
     for g in items:
+        if "news.google.com" in (g.get("link") or ""):
+            try: g["link"] = _resolver_gn(g["link"])
+            except Exception: pass
         g["texto"] = _limpio(_texto_nota(g.get("link")))
         g["titulo"], g["resumen"] = _limpio(g.get("titulo")), _limpio(g.get("resumen"))
         g["otros_titulos"] = [_limpio(x) for x in g.get("otros_titulos", [])]
@@ -386,13 +389,13 @@ def escribir(c, est, items, dichos, L, idi):
         ep = _citas_textuales(ep, pseudo["resumen"] + " " + pseudo["titulo"])
         beats, marcas = _aplanar(ep)
         g = {"beats": beats, "gancho_pantalla": (ep.get("miniatura") or {}).get("texto", "")}
-        problemas = [p for p in guion.verificar(g, pseudo, "largo", c) if not re.search(r"words and a|palabras y un|Clip ", p)]
+        problemas = [p for p in guion.verificar(g, pseudo, "largo", c) if not re.search(r"words and a|palabras y un|para un reel|Clip ", p)]
         if problemas:   # un episodio largo no se tira entero por 2 o 3 frases: se sacan los bloques con datos que no están en la fuente
             ep2 = reparar(ep, problemas)
             if ep2:
                 b2, m2 = _aplanar(ep2)
                 g2 = {"beats": b2, "gancho_pantalla": g["gancho_pantalla"]}
-                p2 = [p for p in guion.verificar(g2, pseudo, "largo", c) if not re.search(r"words and a|palabras y un|Clip ", p)]
+                p2 = [p for p in guion.verificar(g2, pseudo, "largo", c) if not re.search(r"words and a|palabras y un|para un reel|Clip ", p)]
                 if not p2:
                     log("Episodio reparado: saqué %d bloques con datos que no estaban en la fuente" % (len(beats) - len(b2)))
                     ep, beats, marcas, g, problemas = ep2, b2, m2, g2, []
@@ -406,7 +409,7 @@ def escribir(c, est, items, dichos, L, idi):
             problemas.append(("Too long: %d words, max %d." if idi == "en" else "Muy largo: %d palabras, máximo %d.") % (n_pal, hi))
         if len(marcas) < 3:
             problemas.append("At least 3 chapters (cold open + 2 stories or more)." if idi == "en" else "Al menos 3 capítulos.")
-        if problemas and intento == 2 and n_pal >= lo * 0.65 and all(re.search(r"Too short|Muy corto", p) for p in problemas):
+        if problemas and intento == 2 and n_pal >= lo * 0.8 and all(re.search(r"Too short|Muy corto", p) for p in problemas):
             log("Último intento: el episodio queda algo más corto (%d palabras) pero sin errores; sale igual" % n_pal)
             problemas = []
         if not problemas:
