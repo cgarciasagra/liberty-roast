@@ -1,29 +1,29 @@
 {
- "fecha": "2026-12-07T07:00:58-03:00",
+ "fecha": "2026-12-07T07:24:36-03:00",
  "fuentes": {
   "Fox News": "pocos videos",
   "Ben Shapiro": "15 videos, 5 destacados",
   "The Daily Wire": "15 videos, 4 destacados",
   "Megyn Kelly": "15 videos, 4 destacados",
   "Tucker Carlson": "15 videos, 4 destacados",
-  "CNN": "5 videos, 2 destacados",
-  "MSNBC": "pocos videos",
+  "CNN": "7 videos, 2 destacados",
+  "MSNBC": "9 videos, 3 destacados",
   "MeidasTouch": "10 videos, 1 destacados",
   "Brian Tyler Cohen": "14 videos, 6 destacados",
   "The Young Turks": "12 videos, 4 destacados",
   "The Daily Show": "15 videos, 6 destacados",
-  "@foxnews": "12624813 seguidores, 4 destacados",
+  "@foxnews": "12624794 seguidores, 5 destacados",
   "@benshapiro": "✗ GET 17841462605721726: Invalid user id (code 110/2207013)",
-  "@megynkelly": "1980473 seguidores, 0 destacados",
-  "@tuckercarlson": "6468172 seguidores, 9 destacados",
-  "@whitehouse": "12734654 seguidores, 6 destacados",
-  "@cnn": "24303072 seguidores, 7 destacados",
+  "@megynkelly": "1980471 seguidores, 0 destacados",
+  "@tuckercarlson": "6468194 seguidores, 9 destacados",
+  "@whitehouse": "12734649 seguidores, 6 destacados",
+  "@cnn": "24303110 seguidores, 7 destacados",
   "@msnbc": "✗ GET 17841462605721726: Invalid user id (code 110/2207013)",
   "@meidastouch": "1864947 seguidores, 8 destacados",
   "@briantylercohen": "928075 seguidores, 7 destacados",
-  "@gavinnewsom": "4138215 seguidores, 1 destacados"
+  "@gavinnewsom": "4138208 seguidores, 1 destacados"
  },
- "con_comentarios": false,
+ "con_comentarios": true,
  "destacados": [
   {
    "red": "instagram",
@@ -32,10 +32,22 @@
    "titulo": "OMG.",
    "x_promedio": 16.1,
    "vistas": null,
-   "likes": 17113,
-   "comentarios": 7036,
+   "likes": 17114,
+   "comentarios": 7038,
    "polemica": 0.411,
    "url": "https://www.instagram.com/reel/DglWjc1kvrI/"
+  },
+  {
+   "red": "youtube",
+   "canal": "MSNBC",
+   "bando": "opositores",
+   "titulo": "‘He believes his own DELUSION’: Trump delivers head-scratching speech",
+   "x_promedio": 14.0,
+   "vistas": 793034,
+   "likes": 8397,
+   "comentarios": 1677,
+   "polemica": 0.2,
+   "url": "https://youtu.be/PXlneicrOm0"
   },
   {
    "red": "instagram",
@@ -44,7 +56,7 @@
    "titulo": "Trump: I’ll tell you what. We don’t win that election — November 3 — we don’t have a country any longer. And you people know it because I know the thought process. I know your policies almost better than you do. We would",
    "x_promedio": 13.4,
    "vistas": null,
-   "likes": 102059,
+   "likes": 102065,
    "comentarios": 12239,
    "polemica": 0.12,
    "url": "https://www.instagram.com/reel/Dgjkwf4hGsv/"
@@ -56,10 +68,46 @@
    "titulo": "Why are Israeli terrorists burning Christian churches? It’s a question worth thinking about.",
    "x_promedio": 15.2,
    "vistas": null,
-   "likes": 61787,
-   "comentarios": 3297,
+   "likes": 61807,
+   "comentarios": 3300,
    "polemica": 0.053,
    "url": "https://www.instagram.com/reel/Dgd8dMsqgK3/"
+  },
+  {
+   "red": "youtube",
+   "canal": "The Daily Show",
+   "bando": "opositores",
+   "titulo": "Jensen Huang Gets Roasted on Capitol Hill & Nvidia Needs an HR Department | The Daily Show",
+   "x_promedio": 17.2,
+   "vistas": 3452720,
+   "likes": 61606,
+   "comentarios": 2357,
+   "polemica": 0.038,
+   "url": "https://youtu.be/0hPeVoH_GKU"
+  },
+  {
+   "red": "youtube",
+   "canal": "CNN",
+   "bando": "opositores",
+   "titulo": "We’ve never seen a generation more angry: What it means for 2028",
+   "x_promedio": 10.0,
+   "vistas": 472890,
+   "likes": 4197,
+   "comentarios": 1309,
+   "polemica": 0.312,
+   "url": "https://youtu.be/aEMQes71wpk"
+  },
+  {
+   "red": "youtube",
+   "canal": "Tucker Carlson",
+   "bando": "afines",
+   "titulo": "BREAKING: Christian Churches Burned in Israeli Terror Attack as American Leaders Sit and Watch",
+   "x_promedio": 9.3,
+   "vistas": 893015,
+   "likes": 28553,
+   "comentarios": 5712,
+   "polemica": 0.2,
+   "url": "https://youtu.be/OIGTH63VPMg"
   },
   {
    "red": "instagram",
@@ -68,8 +116,8 @@
    "titulo": "This Hanukkah, architect Daniel Libeskind, former ambassador Mark Wallace, and the Counter Extremism Project (CEP) are transforming House 88, the former home of the Auschwitz commandant, into a “powerful symbol of hope” ",
    "x_promedio": 13.5,
    "vistas": null,
-   "likes": 61976,
-   "comentarios": 2409,
+   "likes": 62192,
+   "comentarios": 2438,
    "polemica": 0.039,
    "url": "https://www.instagram.com/reel/Dgm9p0YpPLY/"
   },
@@ -80,10 +128,34 @@
    "titulo": "“Will you be the same kind of performative politician as those who came before, the kind that finds it convenient to ignore us, or care more for the assailants’ rights than the victim’s?”\n\n“Lost” star Daniel Dae Kim is c",
    "x_promedio": 12.2,
    "vistas": null,
-   "likes": 79518,
-   "comentarios": 3498,
+   "likes": 79751,
+   "comentarios": 3509,
    "polemica": 0.044,
    "url": "https://www.instagram.com/p/Dgm3pAmN6lL/"
+  },
+  {
+   "red": "youtube",
+   "canal": "The Daily Show",
+   "bando": "opositores",
+   "titulo": "Jon Stewart questions why the very future of humanity seems to rest on Jensen Huang’s shoulders",
+   "x_promedio": 14.7,
+   "vistas": 2951214,
+   "likes": 124019,
+   "comentarios": 3395,
+   "polemica": 0.027,
+   "url": "https://youtu.be/qha6h62V4ww"
+  },
+  {
+   "red": "youtube",
+   "canal": "The Young Turks",
+   "bando": "opositores",
+   "titulo": "Military Families Are FUMING Over This",
+   "x_promedio": 6.4,
+   "vistas": 308726,
+   "likes": 5638,
+   "comentarios": 1295,
+   "polemica": 0.23,
+   "url": "https://youtu.be/a9BIZk7zSDk"
   },
   {
    "red": "instagram",
@@ -92,8 +164,8 @@
    "titulo": "WATCH: New Yorkers march across the Brooklyn Bridge to City Hall and chant “Where’s Mamdani?” just one day after a Brooklyn chef died from a vicious subway beating.\n\nJie Cai “Jacky” Liang, 42, passed away in the hospital",
    "x_promedio": 6.0,
    "vistas": null,
-   "likes": 34041,
-   "comentarios": 3372,
+   "likes": 34197,
+   "comentarios": 3382,
    "polemica": 0.099,
    "url": "https://www.instagram.com/reel/DgnNezYjn4a/"
   },
@@ -104,22 +176,10 @@
    "titulo": "Coming soon to a town near you. 🇺🇸 AMERICA'S NEXT BIG BUILD STARTS NOW. \n\nLower costs, more jobs, more energy, and an America that builds again, all thanks to the Bipartisan American Affordability and Jobs Act!",
    "x_promedio": 8.3,
    "vistas": null,
-   "likes": 79409,
-   "comentarios": 4282,
+   "likes": 79443,
+   "comentarios": 4283,
    "polemica": 0.054,
    "url": "https://www.instagram.com/reel/DgkgDI0AI89/"
-  },
-  {
-   "red": "youtube",
-   "canal": "The Daily Show",
-   "bando": "opositores",
-   "titulo": "Jensen Huang Gets Roasted on Capitol Hill & Nvidia Needs an HR Department | The Daily Show",
-   "x_promedio": 17.2,
-   "vistas": 3450091,
-   "likes": 61568,
-   "comentarios": null,
-   "polemica": null,
-   "url": "https://youtu.be/0hPeVoH_GKU"
   },
   {
    "red": "instagram",
@@ -128,20 +188,44 @@
    "titulo": "What’s a path to peace look like with Iran? Iran’s foreign minister explains. Watch the interview tomorrow at 8 AM ET on TuckerCarlson.com.",
    "x_promedio": 8.0,
    "vistas": null,
-   "likes": 32127,
-   "comentarios": 1821,
+   "likes": 32312,
+   "comentarios": 1828,
    "polemica": 0.057,
    "url": "https://www.instagram.com/p/DgniSdIKfbc/"
+  },
+  {
+   "red": "youtube",
+   "canal": "Megyn Kelly",
+   "bando": "afines",
+   "titulo": "Netflix's New RIDICULOUS Woke Version of \"Pride and Prejudice\"",
+   "x_promedio": 5.3,
+   "vistas": 565213,
+   "likes": 9259,
+   "comentarios": 2885,
+   "polemica": 0.312,
+   "url": "https://youtu.be/0kFfR6sUOZ0"
+  },
+  {
+   "red": "youtube",
+   "canal": "CNN",
+   "bando": "opositores",
+   "titulo": "Eisenkot unveils new Israeli govt, sets stage for Netanyahu’s exit",
+   "x_promedio": 5.3,
+   "vistas": 248712,
+   "likes": 1665,
+   "comentarios": 467,
+   "polemica": 0.28,
+   "url": "https://youtu.be/E99vEjAosWM"
   },
   {
    "red": "instagram",
    "canal": "@cnn",
    "bando": "opositores",
    "titulo": "“I’m still alive and I'm watching you play me.\" Sylvester Stallone speaks with Anthony Ippolito, who plays him in \"I Play Rocky,\" and says that watching the film about the making of \"Rocky\" felt like stepping into a time",
-   "x_promedio": 12.5,
+   "x_promedio": 12.4,
    "vistas": null,
-   "likes": 61317,
-   "comentarios": 858,
+   "likes": 61564,
+   "comentarios": 862,
    "polemica": 0.014,
    "url": "https://www.instagram.com/reel/DgnBNmJtJj2/"
   },
@@ -149,13 +233,13 @@
    "red": "youtube",
    "canal": "The Daily Show",
    "bando": "opositores",
-   "titulo": "Jon Stewart questions why the very future of humanity seems to rest on Jensen Huang’s shoulders",
-   "x_promedio": 14.7,
-   "vistas": 2947610,
-   "likes": 123912,
-   "comentarios": null,
-   "polemica": null,
-   "url": "https://youtu.be/qha6h62V4ww"
+   "titulo": "New MAGA Rep. Anthony Constantino Is on a Mission to Turn Gays Into Republicans | The Daily Show",
+   "x_promedio": 7.2,
+   "vistas": 1444895,
+   "likes": 23140,
+   "comentarios": 1148,
+   "polemica": 0.05,
+   "url": "https://youtu.be/nZN5rNs_W74"
   },
   {
    "red": "instagram",
@@ -164,7 +248,7 @@
    "titulo": "This footage is shocking.",
    "x_promedio": 5.0,
    "vistas": null,
-   "likes": 18613,
+   "likes": 18619,
    "comentarios": 1589,
    "polemica": 0.085,
    "url": "https://www.instagram.com/reel/DgdqH9EKv0W/"
@@ -176,10 +260,34 @@
    "titulo": "Marco Rubio refuses to criticize the burning of Christian churches.",
    "x_promedio": 5.8,
    "vistas": null,
-   "likes": 22935,
-   "comentarios": 1480,
+   "likes": 22947,
+   "comentarios": 1483,
    "polemica": 0.065,
    "url": "https://www.instagram.com/reel/Dgig4TXTr2Q/"
+  },
+  {
+   "red": "youtube",
+   "canal": "Ben Shapiro",
+   "bando": "afines",
+   "titulo": "The NVIDIA Hearing Was Insane. WATCH.",
+   "x_promedio": 4.2,
+   "vistas": 326001,
+   "likes": 4948,
+   "comentarios": 1261,
+   "polemica": 0.255,
+   "url": "https://youtu.be/V58bywJssJQ"
+  },
+  {
+   "red": "youtube",
+   "canal": "Tucker Carlson",
+   "bando": "afines",
+   "titulo": "Journalist’s Reporting on Zelensky’s Corruption Gets Him Censored and His Family Debanked",
+   "x_promedio": 4.2,
+   "vistas": 400946,
+   "likes": 13270,
+   "comentarios": 2662,
+   "polemica": 0.201,
+   "url": "https://youtu.be/3mEXNAklL8g"
   },
   {
    "red": "instagram",
@@ -188,22 +296,22 @@
    "titulo": "Sick.",
    "x_promedio": 5.7,
    "vistas": null,
-   "likes": 11453,
+   "likes": 11467,
    "comentarios": 683,
    "polemica": 0.06,
    "url": "https://www.instagram.com/p/DglduKbDiwm/"
   },
   {
    "red": "youtube",
-   "canal": "Tucker Carlson",
-   "bando": "afines",
-   "titulo": "BREAKING: Christian Churches Burned in Israeli Terror Attack as American Leaders Sit and Watch",
-   "x_promedio": 9.3,
-   "vistas": 892790,
-   "likes": 28550,
-   "comentarios": null,
-   "polemica": null,
-   "url": "https://youtu.be/OIGTH63VPMg"
+   "canal": "The Daily Show",
+   "bando": "opositores",
+   "titulo": "John Wayne endorsing white supremacy makes him a white supremacist? This is just cancel culture",
+   "x_promedio": 5.5,
+   "vistas": 1100778,
+   "likes": 56990,
+   "comentarios": 2569,
+   "polemica": 0.045,
+   "url": "https://youtu.be/wtAOjzayK2o"
   },
   {
    "red": "instagram",
@@ -212,8 +320,8 @@
    "titulo": "Sorry, Donald.",
    "x_promedio": 5.4,
    "vistas": null,
-   "likes": 72598,
-   "comentarios": 2406,
+   "likes": 72610,
+   "comentarios": 2407,
    "polemica": 0.033,
    "url": "https://www.instagram.com/p/DggnEc4MA8C/"
   },
@@ -224,58 +332,22 @@
    "titulo": "Do you agree?",
    "x_promedio": 5.0,
    "vistas": null,
-   "likes": 10610,
-   "comentarios": 390,
+   "likes": 10703,
+   "comentarios": 391,
    "polemica": 0.037,
    "url": "https://www.instagram.com/p/DgnIDr4ji0F/"
   },
   {
    "red": "instagram",
-   "canal": "@tuckercarlson",
+   "canal": "@whitehouse",
    "bando": "afines",
-   "titulo": "There is something to be learned from Charles de Gaulle’s warning.",
-   "x_promedio": 3.8,
+   "titulo": "At this holy time of year, Christians around the globe celebrate the greatest miracle of all.\n\nToday, 2 billion Christians still rejoice in the love and light of Christmas, proclaiming the glorious truth that our SAVIOR ",
+   "x_promedio": 3.9,
    "vistas": null,
-   "likes": 15664,
-   "comentarios": 831,
-   "polemica": 0.053,
-   "url": "https://www.instagram.com/reel/DgakwbWzxKr/"
-  },
-  {
-   "red": "youtube",
-   "canal": "The Daily Show",
-   "bando": "opositores",
-   "titulo": "New MAGA Rep. Anthony Constantino Is on a Mission to Turn Gays Into Republicans | The Daily Show",
-   "x_promedio": 7.2,
-   "vistas": 1443607,
-   "likes": 23123,
-   "comentarios": null,
-   "polemica": null,
-   "url": "https://youtu.be/nZN5rNs_W74"
-  },
-  {
-   "red": "youtube",
-   "canal": "The Young Turks",
-   "bando": "opositores",
-   "titulo": "Military Families Are FUMING Over This",
-   "x_promedio": 6.5,
-   "vistas": 308323,
-   "likes": 5626,
-   "comentarios": null,
-   "polemica": null,
-   "url": "https://youtu.be/a9BIZk7zSDk"
-  },
-  {
-   "red": "youtube",
-   "canal": "CNN",
-   "bando": "opositores",
-   "titulo": "We’ve never seen a generation more angry: What it means for 2028",
-   "x_promedio": 5.8,
-   "vistas": 469776,
-   "likes": 4167,
-   "comentarios": null,
-   "polemica": null,
-   "url": "https://youtu.be/aEMQes71wpk"
+   "likes": 37839,
+   "comentarios": 1777,
+   "polemica": 0.047,
+   "url": "https://www.instagram.com/reel/Dgn-4SnmbLn/"
   },
   {
    "red": "instagram",
@@ -284,70 +356,10 @@
    "titulo": "🤣🤣",
    "x_promedio": 4.8,
    "vistas": null,
-   "likes": 11122,
+   "likes": 11125,
    "comentarios": 109,
    "polemica": 0.01,
    "url": "https://www.instagram.com/reel/DgkznpMFIqp/"
-  },
-  {
-   "red": "youtube",
-   "canal": "The Daily Show",
-   "bando": "opositores",
-   "titulo": "John Wayne endorsing white supremacy makes him a white supremacist? This is just cancel culture",
-   "x_promedio": 5.5,
-   "vistas": 1099798,
-   "likes": 56928,
-   "comentarios": null,
-   "polemica": null,
-   "url": "https://youtu.be/wtAOjzayK2o"
-  },
-  {
-   "red": "youtube",
-   "canal": "Megyn Kelly",
-   "bando": "afines",
-   "titulo": "Netflix's New RIDICULOUS Woke Version of \"Pride and Prejudice\"",
-   "x_promedio": 5.3,
-   "vistas": 563085,
-   "likes": 9229,
-   "comentarios": null,
-   "polemica": null,
-   "url": "https://youtu.be/0kFfR6sUOZ0"
-  },
-  {
-   "red": "youtube",
-   "canal": "Ben Shapiro",
-   "bando": "afines",
-   "titulo": "The NVIDIA Hearing Was Insane. WATCH.",
-   "x_promedio": 4.2,
-   "vistas": 325931,
-   "likes": 4947,
-   "comentarios": null,
-   "polemica": null,
-   "url": "https://youtu.be/V58bywJssJQ"
-  },
-  {
-   "red": "youtube",
-   "canal": "Tucker Carlson",
-   "bando": "afines",
-   "titulo": "Journalist’s Reporting on Zelensky’s Corruption Gets Him Censored and His Family Debanked",
-   "x_promedio": 4.2,
-   "vistas": 400167,
-   "likes": 13240,
-   "comentarios": null,
-   "polemica": null,
-   "url": "https://youtu.be/3mEXNAklL8g"
-  },
-  {
-   "red": "youtube",
-   "canal": "The Young Turks",
-   "bando": "opositores",
-   "titulo": "Our Banking Systems Are On The BRINK Of Collapse",
-   "x_promedio": 4.1,
-   "vistas": 194255,
-   "likes": 2300,
-   "comentarios": null,
-   "polemica": null,
-   "url": "https://youtu.be/UPuZsGi9JT0"
   },
   {
    "red": "youtube",
@@ -367,85 +379,89 @@
    "bando": "afines",
    "titulo": "What a Government Report Just Found About Tucker Carlson Is Wild",
    "x_promedio": 3.7,
-   "vistas": 286915,
-   "likes": 8199,
+   "vistas": 287114,
+   "likes": 8202,
    "comentarios": null,
    "polemica": null,
    "url": "https://youtu.be/aHRCZewFiAA"
-  },
-  {
-   "red": "youtube",
-   "canal": "Brian Tyler Cohen",
-   "bando": "opositores",
-   "titulo": "BREAKING: TRUMP NAMES NEW PRESS SECRETARY",
-   "x_promedio": 3.5,
-   "vistas": 836528,
-   "likes": 17742,
-   "comentarios": null,
-   "polemica": null,
-   "url": "https://youtu.be/XIdRX4Rk_Y4"
   }
  ],
  "analisis": {
   "temas_que_funcionan": [
    {
-    "tema": "Controversias geopolíticas y religiosas (ej. ataques a iglesias y política exterior)",
+    "tema": "Ataques y tensiones con iglesias cristianas en Medio Oriente",
     "bando": "afines",
-    "por_que": "Tucker Carlson duplicó su promedio habitual abordando el rol de líderes de EE. UU. ante conflictos internacionales y ataques a iglesias cristianas, generando debate en sectores conservadores."
+    "por_que": "Los videos de Tucker Carlson sobre iglesias cristianas quemadas en Israel rompieron récords (hasta 15x su promedio), generando profunda indignación en su audiencia."
    },
    {
-    "tema": "Humor político y críticas satíricas a figuras tecnológicas y políticas",
+    "tema": "Censura financiera y 'debanking' a periodistas o ciudadanos",
+    "bando": "afines",
+    "por_que": "El caso del periodista censurado y desbancado por informar sobre Zelenski generó fuerte rechazo contra las élites europeas y la pérdida de libertades."
+   },
+   {
+    "tema": "El estado mental de Trump y sus discursos confusos",
     "bando": "opositores",
-    "por_que": "Los videos de The Daily Show con Jon Stewart sobre figuras como Jensen Huang o nuevos congresistas atrajeron millones de visualizaciones y alto engagement."
+    "por_que": "Los canales demócratas explotaron fuertemente sus confusiones verbales y fechas erróneas, movilizando masivamente a su base opositora."
    },
    {
-    "tema": "Inseguridad urbana y crímenes locales con impacto político",
-    "bando": "afines",
-    "por_que": "Fox News superó ampliamente su promedio al cubrir crímenes violentos en grandes ciudades y la respuesta de los líderes políticos locales."
+    "tema": "El poder de las tecnológicas (Nvidia, Jensen Huang) y la desconexión del Congreso",
+    "bando": "ambos",
+    "por_que": "Tanto The Daily Show como Ben Shapiro y MSNBC centraron audiencias masivas en la audiencia a Jensen Huang, mostrando el hastío general con la clase política."
    }
   ],
   "ganchos_que_funcionan": [
-   "Why are [group] doing [action]?",
-   "BREAKING: [Event] as American Leaders Sit and Watch",
-   "Trump: I’ll tell you what. We don’t win that election...",
-   "Netflix's New RIDICULOUS Woke Version of..."
+   "“Why are [X group] burning [X sacred place]? It’s a question worth thinking about.”",
+   "‘He believes his own DELUSION’: [Líder político] delivers head-scratching speech",
+   "The NVIDIA Hearing Was Insane. WATCH.",
+   "Journalist’s Reporting on [Name] Gets Him Censored and His Family Debanked"
   ],
   "indignacion": [
    {
-    "tema": "Inacción de los líderes políticos frente a la delincuencia y crímenes urbanos",
-    "nivel": 9,
+    "tema": "Destrucción de patrimonio cristiano y silencio político",
+    "nivel": 10,
     "quien_se_enoja": "afines",
-    "que_los_enoja": "La percepción de que las autoridades locales ignoran a las víctimas y protegen a los criminales en ciudades como Nueva York.",
+    "que_los_enoja": "Que los políticos estadounidenses ignoren o defiendan la quema de iglesias cristianas en el extranjero mientras gastan dinero de los contribuyentes.",
     "palabras_del_publico": [
-     "Where's Mamdani?",
-     "performative politician",
-     "victim's rights"
+     "Nothing will ever be done about it",
+     "Our politicians are their slaves",
+     "This is shocking, Christians need to stand up"
     ]
    },
    {
-    "tema": "Silencio o complicidad de políticos ante ataques a comunidades cristianas en el exterior",
-    "nivel": 8,
+    "tema": "Censura bancaria y tiranía institucional en Europa",
+    "nivel": 9,
     "quien_se_enoja": "afines",
-    "que_los_enoja": "Que los líderes estadounidenses ignoren la destrucción de iglesias cristianas y que funcionarios como Marco Rubio eviten criticarlo.",
+    "que_los_enoja": "Que un periodista o ciudadano pierda sus cuentas bancarias sin un proceso judicial por informar sobre corrupción.",
     "palabras_del_publico": [
-     "Sit and Watch",
-     "refuses to criticize",
-     "worth thinking about"
+     "Punishment with no accusation of a crime",
+     "Another reminder why a cashless society is evil",
+     "Stealing your assets without any judicial process"
+    ]
+   },
+   {
+    "tema": "Envejecimiento y salud mental de líderes políticos",
+    "nivel": 9,
+    "quien_se_enoja": "opositores",
+    "que_los_enoja": "Ver a un líder político repetir fechas pasadas o mostrar signos claros de pérdida de memoria en público.",
+    "palabras_del_publico": [
+     "He's in total dementia",
+     "Late-stage malignant narcissism is, pretty much, a psychosis",
+     "Donnie Demento can't remember anything anymore"
     ]
    }
   ],
   "como_usarlo": [
-   "Hacer sátira basada en hechos reales sobre la desconexión de los políticos de ambos bandos ante problemas cotidianos como la seguridad.",
-   "Utilizar los formatos de pregunta directa ('Why are...') para abrir debates en los comentarios sin insultar a las personas.",
-   "Apuntar con humor a la exageración cultural (como las versiones 'woke' en entretenimiento) enfocándose en lo absurdo de la situación.",
-   "Resaltar con ironía fina las contradicciones de los funcionarios públicos cuando esquivan temas difíciles.",
-   "Mantener siempre el foco en hechos verificados de la noticia, usando el humor político desde Argentina sin cruzar a la ofensa personal."
+   "Mostrar con hechos concretos el doble rasero de los políticos de Washington al ignorar temas delicados de política exterior.",
+   "Apuntar con humor ácido a la desconexión absoluta entre los congresistas y los magnates tecnológicos en las audiencias del Congreso.",
+   "Contrastar las promesas económicas de los políticos con el costo de vida real que sufre la clase trabajadora joven.",
+   "Utilizar recortes reales de discursos donde los políticos muestran lapsos mentales evidentes, sin insultar, dejando que el archivo hable solo.",
+   "Enfocar los posts en la pérdida de libertades económicas (como el control bancario a ciudadanos) que indigna tanto a derecha como a izquierda."
   ],
   "evitar": [
-   "Insultos directos a votantes o figuras públicas que cierren el debate en lugar de abrirlo.",
-   "Invocar teorías conspirativas sin respaldo fáctico.",
-   "Tópicos repetitivos sobre elecciones pasadas que ya no generan curiosidad."
+   "Insultar directamente a votantes o líderes (los datos muestran que la gente reacciona a los hechos y al absurdo, no a los agravios personales).",
+   "Inventar teorías que no estén respaldadas por los clips de noticias verificados.",
+   "Tocar temas de cultura pop antigua (como el caso de John Wayne) si no conectan directamente con un debate político actual de alto impacto."
   ]
  },
- "modelo": "gemini-3.5-flash-lite"
+ "modelo": "gemini-flash-lite-latest"
 }
