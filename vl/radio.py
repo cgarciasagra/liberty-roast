@@ -143,23 +143,23 @@ def _elegir(r, segs, cuando, c):
     lineas = ["[%d] %s" % (int(a), t) for a, _, t in segs]
     texto = "\n".join(lineas)[:60000]
     prog = ("%s (%s)" % (r["programa"], r["conductor"])) if r.get("conductor") else r["programa"]
-    prompt = """Sos editor de VARA LIBERTARIA (página argentina de humor político a favor de Milei).
-Esto es media hora de %s, %s, al aire en vivo el %s. Línea editorial de la radio: %s.
-Abajo, la transcripción automática con el segundo de inicio de cada línea (puede tener errores de reconocimiento).
-Buscá EL mejor fragmento para un reel "¿Escuchaste lo que se dijo en…?": una frase política fuerte, polémica,
-graciosa o reveladora (un dato, una contradicción, una chicana, un anuncio, una confesión) sobre Milei, el gobierno,
-el kirchnerismo, la oposición, la economía o la CGT. Que se entienda sola, sin contexto previo. NO CORTES LO BUENO:
-tomá la idea completa, de 7 a 60 segundos (lo que haga falta; si es largo, el reel lo intercala con nuestras respuestas),
-que empiece y termine en frase completa, sin relleno antes ni después. Nada de tandas, publicidad, deportes, tránsito, clima ni música.
-Si la radio es opositora, priorizá algo que se pueda rebatir con datos o ironía; si es afín, algo que pegue fuerte.
-Poné una nota del 1 al 10 de qué tan bueno es para el reel (7 o más = vale la pena; sé exigente).
-Si no hay nada que llegue a 7, devolvé {"nada": true}.
-Devolvé SOLO JSON: {"inicio": <segundo>, "fin": <segundo>, "nota": <1-10>, "texto": "<lo que se dice, textual>",
-"quien": "<nombre de quien habla SOLO si en el propio audio queda clarísimo (se presenta, lo nombran justo antes); si no, vacío>",
-"tema": "<de qué habla, 3 a 8 palabras>", "por_que": "<por qué sirve, 1 línea>"}
+    prompt = """You are the editor of LIBERTY ROAST (pro-Trump political humor page for American audiences).
+This is about %s minutes of %s (%s), published/aired on %s. Editorial line of the show: %s.
+Below is the automatic transcript with the start second of each line (it may contain recognition errors).
+Find THE best clip for a "Did you hear what they said on...?" reel: a strong, controversial, funny or revealing political line
+(a fact, a contradiction, a jab, an announcement, a confession) about Trump, the White House, the Democrats, the left, the media,
+the economy, immigration or a culture-war fight. It must make sense on its own, with no prior context. DON'T CUT THE GOOD PART:
+take the full idea, 7 to 60 seconds (whatever it takes; if it's long, the reel intercuts it with our answers),
+starting and ending on a full sentence, with no filler before or after. No ads, sponsor reads, sports, weather or music.
+If the show is on the other side (opositor), prefer something that can be rebutted with facts or irony; if it's friendly (afin), something that hits hard.
+Give a score from 1 to 10 for how good it is for the reel (7 or more = worth it; be demanding).
+If nothing reaches 7, return {"nada": true}.
+Return ONLY JSON: {"inicio": <second>, "fin": <second>, "nota": <1-10>, "texto": "<what is said, verbatim>",
+"quien": "<name of the speaker ONLY if the audio itself makes it crystal clear (they introduce themselves or are named right before); else empty>",
+"tema": "<what it's about, 3 to 8 words>", "por_que": "<why it works, 1 line>"}
 
-TRANSCRIPCIÓN:
-%s""" % (prog, r["radio"], cuando, r.get("bando", "afin"), texto)
+TRANSCRIPT:
+%s""" % (int((segs[-1][1] if segs else 0) / 60) or 1, prog, r["radio"], cuando, r.get("bando", "afin"), texto)
     return clips._gemini_json(prompt, c), prog
 
 
@@ -189,7 +189,7 @@ def procesar_tramo(r, ruta, n_tramo, c):
             texto = clips.transcribir(mp3, c) or texto      # versión prolija para los subtítulos
         except Exception:
             pass
-        canal = "%s, %s" % (prog, r["radio"])
+        canal = prog if r["radio"] in prog else "%s, %s" % (prog, r["radio"])
         with _lock:
             ind = clips.catalogo()
             ind[cid] = {"archivo": os.path.relpath(mp3, RAIZ), "quien": (elec.get("quien") or "").strip(),

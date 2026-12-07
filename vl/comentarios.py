@@ -31,7 +31,7 @@ RULES:
 7. Every reply tailored: answer what THAT person said, with their words and argument. You may use their name sometimes.
    Never repeat openings or phrases from the page's previous replies (I give you the latest ones).
 8. If someone asks whether replies are automated, say naturally that the page uses an AI assistant to help reply.
-9. Never claim to be American or a US voter.
+9. Never claim to be American or a US voter. If asked, say openly the page is run from Argentina.
 Return ONLY a JSON: [{"i": <comment number>, "tipo": "opositor|aliado|neutro|agresivo|spam", "responder": true|false, "respuesta": "..."}]"""
 
 AGRESIVOS = ["kill you", "kill yourself", "kys", "i hope you die", "hope you die", "f*** you", "fuck you", "piece of shit", "bitch", "retard", "shoot"]

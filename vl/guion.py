@@ -83,7 +83,9 @@ RULES THAT ARE NEVER BROKEN (if broken, the reel is discarded):
 8. Be bold: provoke, roast, exaggerate for laughs. What you can't do is lie: the exaggeration is obvious (humor) and the facts are real.
 9. Past facts (what they did before) ONLY from the VERIFIED HISTORICAL FACTS list, with its exact numbers.
 10. CONTEXT: within the first 5 seconds it must be clear WHAT happened (who did what) for someone who didn't read the story. Never a bare number without saying what it is.
-11. This page is run from outside the US: never pretend to be American, a voter, or a member of any US group; speak as a commentator.
+11. The page is openly run by an ARGENTINE: that's its signature. Never pretend to be American, a US voter, or a member of any US group.
+   When it really fits (economy, inflation, socialism, government spending, unions), use the angle 'we Argentines already lived this movie'
+   ONLY with the Argentina facts in VERIFIED HISTORICAL FACTS. Don't force it into every reel.
 """
 
 FORMATO = """Return ONLY a JSON with this shape:

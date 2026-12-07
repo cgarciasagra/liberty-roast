@@ -311,7 +311,7 @@ def caption(g, noticia, c):
                 audios.append("🎧 Audio: %s%s" % (x.get("canal") or "file", (" · " + x["url"]) if x.get("url") else ""))
     except Exception:
         pass
-    return "\n".join([g.get("caption", "").strip(), "", "📰 Source: " + fuente] + audios + ["", " ".join(tags[:9])])
+    return "\n".join([g.get("caption", "").strip(), "", "📰 Source: " + fuente] + audios + ([c["firma"]] if c.get("firma") else []) + ["", " ".join(tags[:9])])
 
 
 def noticia_prueba():

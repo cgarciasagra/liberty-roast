@@ -253,16 +253,16 @@ def partes(cl):
 def para_el_guion(disp):
     if not disp:
         return ""
-    lin = ["CLIPS DE AUDIO REALES DISPONIBLES (para el ángulo 'clip'; se escucha la voz real):"]
+    lin = ["REAL AUDIO CLIPS AVAILABLE (for the 'clip' angle; the real voice plays):"]
     for k, v in disp.items():
-        lin.append('- %s · %s%s (%.0f s, %d parte%s): "%s"' % (k, (v["quien"] + " en ") if v.get("quien") else "lo que se dijo en ",
-                                                   v.get("canal") or "un audio", v.get("dur", 0), partes(v),
-                                                   "s" if partes(v) > 1 else "", v["texto"][:900]))
-    lin.append("Si el clip tiene 1 parte: un bloque {\"visual\": \"clip\", \"clip\": \"<id>\", \"voz\": \"\"}. Si tiene 2 o más partes, "
-               "usalas TODAS en orden ({\"visual\": \"clip\", \"clip\": \"<id>\", \"parte\": 1}, después \"parte\": 2, etc.) y entre cada una "
-               "un bloque tuyo corto que frena y rebate (sello 'ALTO AHÍ', 'PAUSA', 'ESPERÁ'): el audio no se recorta, se intercala. Antes, un bloque que lo "
-               "presente ('¿Escuchaste lo que dijo X en Y? Escuchá.'); después, la respuesta irónica con datos. Si 'quien' está vacío, "
-               "NO le atribuyas la frase a una persona: decí 'mirá lo que se dijo en <canal>'.")
+        lin.append('- %s · %s%s (%s side, %.0f s, %d part%s): "%s"' % (k, (v["quien"] + " on ") if v.get("quien") else "what was said on ",
+                                                   v.get("canal") or "an audio", "friendly" if v.get("bando") == "afin" else "opposing",
+                                                   v.get("dur", 0), partes(v), "s" if partes(v) > 1 else "", v["texto"][:900]))
+    lin.append("If the clip has 1 part: one block {\"visual\": \"clip\", \"clip\": \"<id>\", \"voz\": \"\"}. If it has 2 or more parts, "
+               "use them ALL in order ({\"visual\": \"clip\", \"clip\": \"<id>\", \"parte\": 1}, then \"parte\": 2, etc.) and between each one "
+               "a short block of yours that stops it and rebuts (stamp 'HOLD UP', 'PAUSE', 'WAIT'): the audio is not trimmed, it's intercut. Before it, a block that "
+               "introduces it ('Did you hear what X said on Y? Listen.'); after it, the ironic answer with facts. If 'quien' is empty, "
+               "DO NOT attribute the line to a person: say 'listen to what was said on <show>'.")
     return "\n".join(lin)
 
 
