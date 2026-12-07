@@ -1,0 +1,35 @@
+name: Liberty Roast · Podcasts
+# Cada 6 horas escucha los episodios nuevos de los podcasts (a favor y en contra) y deja clips reales listos.
+on:
+  schedule:
+    - cron: "20 2,8,14,20 * * *"
+  workflow_dispatch: {}
+concurrency: { group: liberty-podcasts, cancel-in-progress: false }
+jobs:
+  podcasts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar herramientas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q requests faster-whisper
+          git config user.name "liberty-roast"
+          git config user.email "liberty-roast@users.noreply.github.com"
+      - name: Escuchar podcasts
+        run: python -m vl.podcasts
+      - name: Guardar
+        if: always()
+        run: |
+          git add clips/_auto/ datos/podcasts_vistos.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Podcasts $(date -u '+%F %H:%M')" && (git pull --rebase -X theirs || true) && git push)
