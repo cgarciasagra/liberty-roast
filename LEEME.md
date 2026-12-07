@@ -1,4 +1,4 @@
-# Liberty Roast · fábrica de reels para público de EE.UU.
+# Roasted by Liberty · fábrica de reels para público de EE.UU.
 
 Copia adaptada de Vara Libertaria: el mismo sistema (radar de noticias, guion irónico con datos verificados, voz, animación,
 publicación, medición y aprendizaje), pero en **inglés** y sobre política de Estados Unidos (Trump vs. demócratas).
@@ -26,7 +26,7 @@ Vara Libertaria sigue en su propio repositorio, sin cambios.
 
 ## Para ponerla en marcha
 
-1. Creá la página de Facebook "Liberty Roast" y un Instagram profesional conectado a ella.
+1. Creá la página de Facebook "Roasted by Liberty" y un Instagram profesional conectado a ella.
 2. Creá una app de Meta nueva y un token (igual que para Vara Libertaria) y completá `meta` en `config.json`.
 3. En el repositorio: Settings → Secrets → `GEMINI_API_KEY` (clave nueva), `META_APP_SECRET`, `META_USER_TOKEN`.
 4. Corré `diagnostico`, después `muestra`. Cuando te guste, poné `"pausado": false`.
