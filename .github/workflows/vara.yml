@@ -98,6 +98,10 @@ jobs:
                             if python -m vl.agenda; then
                               sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
                               pip install -q -r requirements.txt && python -m vl.producir && python -m vl.publicar subir
+                            fi
+                            if python -m vl.agenda placa; then
+                              sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
+                              pip install -q -r requirements.txt && python -m vl.placas producir
                             fi ;;
             semanal)        python -m vl.semanal ;;
             medir)          python -m vl.medir; python -m vl.placas medir ;;
