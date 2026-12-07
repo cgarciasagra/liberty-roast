@@ -199,6 +199,138 @@
    ],
    "prueba": false,
    "issue": 3
+  },
+  "20261207-123415-all-they-have-to-do-is-ask-tru": {
+   "id": "20261207-123415-all-they-have-to-do-is-ask-tru",
+   "estado": "pendiente",
+   "creado": "2026-12-07T12:36:18-03:00",
+   "programado": "2026-12-07T14:30:00-03:00",
+   "hora": "14:30",
+   "noticia": {
+    "id": "544c8cd523",
+    "titulo": "'All They Have to Do Is Ask': Trump Offers Mamdani Federal Help on NYC Crime",
+    "fuente": "inkl",
+    "fuentes": [
+     "inkl",
+     "AOL.com",
+     "Morning Honey",
+     "The Times of India",
+     "Crave Online",
+     "Benzinga",
+     "New York Post",
+     "Breakingthenews.net",
+     "Howl.Link"
+    ],
+    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQeFdCZlRHdUZYdzlIdlEwek45Q0hmZUc0dzBPY0RMamoyU203bzJBV1NpTW5wUjZZcmR3R05FQkk4ZDBkOGNXdUNtLWpqTkNPMHdIWEFVVVhIaC1zWE8zMUNTTUIzNXBJTmVMbWw1YURFNXFUY3FqZHR3dlVuMzRRTnR5UnhnSDdIWXpKRDIwVF95T2JnNWRoaG85ZkdndTNM?oc=5",
+    "tema": "democratas"
+   },
+   "guion": {
+    "elegida": 1,
+    "gancho_pantalla": "TRUMP OFFERS HELP",
+    "beats": [
+     {
+      "visual": "gancho",
+      "voz": "Did you hear what Donald Trump just said to New York?",
+      "imagen": "auto-donald-trump"
+     },
+     {
+      "visual": "titular",
+      "voz": "Trump said the federal government is ready, willing, and able to help New York fight subway crime.",
+      "titular": "Trump offers federal help to tackle New York subway crime",
+      "imagen": "auto-new-york-city-subway"
+     },
+     {
+      "visual": "cita",
+      "voz": "Listen to his exact words:",
+      "cita": "ready, willing, and able",
+      "autor": "Donald Trump"
+     },
+     {
+      "visual": "ironia",
+      "voz": "Because nothing scares local politicians more than actual solutions that work.",
+      "pantalla": "SOLUTIONS OVER POLITICS",
+      "sello": "REALITY"
+     },
+     {
+      "visual": "pregunta",
+      "voz": "Will local leaders finally accept the help or keep ignoring the streets?",
+      "pantalla": "Will they take the help?"
+     }
+    ],
+    "caption": "Donald Trump offers federal help to tackle New York subway crime after a tragic incident. Will local leadership finally put public safety first? 🗽🚇\n\nWill they take the help?",
+    "hashtags": [
+     "#NYC",
+     "#NewYork",
+     "#SubwayCrime",
+     "#DonaldTrump",
+     "#PublicSafety"
+    ],
+    "titulo_youtube": "Trump Offers Federal Help To Tackle New York Subway Crime",
+    "es_humor": false,
+    "foto_que_falta": ""
+   },
+   "estilo": {
+    "tono": "relato_suspenso",
+    "gancho": "pregunta_incomoda",
+    "cierre": "pregunta_directa",
+    "duracion": "corto",
+    "angulo": "cita",
+    "argentina": true,
+    "imagenes": "con"
+   },
+   "motor_guion": "gemini-3.5-flash-lite",
+   "voz": "gemini:Puck",
+   "tema_visual": "diario",
+   "duracion": 18.27,
+   "potencial": 0.9128,
+   "caption": "Donald Trump offers federal help to tackle New York subway crime after a tragic incident. Will local leadership finally put public safety first? 🗽🚇\n\nWill they take the help?\n\n📰 Source: inkl, AOL.com, Morning Honey\n🇦🇷 Roasted from Argentina · an outsider's take on American politics\n\n#NYC #NewYork #SubwayCrime #DonaldTrump #PublicSafety #Trump #Politics #Democrats #News",
+   "titulo_youtube": "Trump Offers Federal Help To Tackle New York Subway Crime",
+   "trial": true,
+   "musica": "slick.mp3",
+   "brazos": [
+    [
+     "tema",
+     "democratas"
+    ],
+    [
+     "tono",
+     "relato_suspenso"
+    ],
+    [
+     "gancho_tipo",
+     "pregunta_incomoda"
+    ],
+    [
+     "cierre",
+     "pregunta_directa"
+    ],
+    [
+     "duracion",
+     "corto"
+    ],
+    [
+     "hora",
+     "14:30"
+    ],
+    [
+     "voz",
+     "gemini:Puck"
+    ],
+    [
+     "tema_visual",
+     "diario"
+    ],
+    [
+     "angulo",
+     "cita"
+    ],
+    [
+     "imagenes",
+     "con"
+    ]
+   ],
+   "prueba": false,
+   "issue": 4
   }
  },
  "brazos": {
@@ -233,7 +365,7 @@
    "diario": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    },
    "neon": {
     "ok": 0.0,
@@ -262,7 +394,7 @@
    "corto": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    },
    "medio": {
     "ok": 0.0,
@@ -289,7 +421,7 @@
    "relato_suspenso": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    },
    "cargada_futbolera": {
     "ok": 0.0,
@@ -301,7 +433,7 @@
    "pregunta_incomoda": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    },
    "dato_shock": {
     "ok": 0.0,
@@ -328,7 +460,7 @@
    "pregunta_directa": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    },
    "eleccion_binaria": {
     "ok": 0.0,
@@ -350,7 +482,7 @@
    "gemini:Puck": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    },
    "gemini:Charon": {
     "ok": 0.0,
@@ -367,11 +499,16 @@
    "democratas": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    }
   },
   "hora": {
    "02:26": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 1
+   },
+   "14:30": {
     "ok": 0.0,
     "mal": 0.0,
     "usos": 1
@@ -381,20 +518,49 @@
    "cita": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
+   },
+   "noticia": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 0
+   },
+   "contradiccion": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 0
+   },
+   "clip": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 0
+   },
+   "antes_ahora": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 0
+   },
+   "cuento": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 0
    }
   },
   "imagenes": {
    "con": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    }
   }
  },
- "frecuencia": {},
+ "frecuencia": {
+  "por_dia": 3
+ },
  "avisos": [],
- "usadas": [],
+ "usadas": [
+  "544c8cd523"
+ ],
  "placas": {
   "placa-20261207-022637-chuck-schumer-announces-": {
    "id": "placa-20261207-022637-chuck-schumer-announces-",
