@@ -1,0 +1,305 @@
+# -*- coding: utf-8 -*-
+"""
+IMÁGENES · fotos propias que el sistema recorta y anima
+======================================================
+Subí fotos a la carpeta fotos/ del repositorio (con o sin fondo, da igual). Nombre = de qué es la foto:
+  milei-sonriendo.jpg · milei-motosierra.png · kicillof-enojado.jpg · cristina-balcon.jpg · casa-rosada.jpg · billetes.jpg
+- Personas y objetos: el sistema les SACA EL FONDO solo (rembg, gratis) y los usa como "stickers" animados
+  que entran rebotando, se mueven con la voz y tiemblan en el remate.
+- Paisajes y lugares (si al recortar no queda una figura clara): se usan de fondo completo con zoom lento.
+- Los recortes se guardan en fotos/_recortes/ para no repetir el trabajo.
+- La IA elige qué foto va en cada bloque según de qué habla. Una persona solo aparece cuando se habla de ella,
+  y nunca junto a una frase entre comillas (no se le ponen palabras en la boca a nadie).
+- El aprendizaje mide si los reels rinden más con imágenes o sin imágenes.
+Usá fotos tuyas o que tengas derecho a usar: las de los diarios tienen derechos de autor y Meta castiga el contenido ajeno.
+"""
+import os, json, re, subprocess, sys, shutil, random
+from .comun import RAIZ, MOTOR, log, norm
+
+FOTOS = os.path.join(RAIZ, "fotos")
+RECORTES = os.path.join(FOTOS, "_recortes")
+INDICE = os.path.join(RECORTES, "indice.json")
+EXT = (".jpg", ".jpeg", ".png", ".webp")
+
+
+def _nombre(archivo):
+    return re.sub(r"[^a-z0-9]+", "-", norm(os.path.splitext(os.path.basename(archivo))[0])).strip("-")
+
+
+def _cobertura(img):
+    """Qué parte de la imagen quedó con figura (0 a 1) después de recortar."""
+    a = img.getchannel("A")
+    h = a.histogram()
+    return 1 - sum(h[:16]) / float(img.width * img.height)
+
+
+ES_FONDO = re.compile(r"^(auto-|fondo|background|protest|rally|supermarket|capitol|congress|white-house|dollar|money|street|city|border)")
+
+
+def _rembg():
+    """Devuelve una función que recorta. Carga el modelo UNA sola vez (si no, tarda muchísimo por foto)."""
+    try:
+        from rembg import remove, new_session  # noqa
+    except ImportError:
+        log("Instalando el recortador de fondos (una sola vez por tanda)…")
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "rembg", "onnxruntime"], check=False)
+        try:
+            from rembg import remove, new_session
+        except ImportError:
+            return None
+    sesion = new_session("u2net")
+    return lambda img: remove(img, session=sesion)
+
+
+def preparar():
+    """Procesa las fotos nuevas. Devuelve el catálogo {nombre: {"archivo", "tipo"}}."""
+    if not os.path.isdir(FOTOS):
+        return {}
+    from PIL import Image
+    os.makedirs(RECORTES, exist_ok=True)
+    indice = json.load(open(INDICE, encoding="utf-8")) if os.path.exists(INDICE) else {}
+    archivos = [f for f in os.listdir(FOTOS) if f.lower().endswith(EXT)]
+    vigentes = {_nombre(f) for f in archivos}
+    remove = None
+    import time
+    limite = time.time() + float(os.environ.get("VL_FOTOS_SEG", 480))   # el resto queda para la próxima corrida
+    pendientes = 0
+    for f in archivos:
+        nom = _nombre(f)
+        ruta = os.path.join(FOTOS, f)
+        firma = "%s:%d" % (f, os.path.getsize(ruta))
+        if nom in indice and indice[nom].get("firma") == firma:
+            continue
+        if time.time() > limite:
+            pendientes += 1
+            continue
+        img = Image.open(ruta)
+        img.thumbnail((1400, 1400))
+        tipo, salida = "fondo", ruta
+        recorte = None
+        if ES_FONDO.match(nom):
+            pass   # lugares y escenas (marchas, góndolas, Congreso…): siempre de fondo, sin recortar
+        elif img.mode in ("RGBA", "LA") and _cobertura(img.convert("RGBA")) < 0.9:
+            recorte = img.convert("RGBA")
+        else:
+            remove = remove or _rembg()
+            if remove:
+                try:
+                    recorte = remove(img.convert("RGB"))
+                except Exception as e:
+                    log("No pude recortar %s: %s" % (f, e))
+        if recorte is not None:
+            cob = _cobertura(recorte)
+            if 0.04 < cob < 0.85:
+                bbox = recorte.getchannel("A").point(lambda x: 255 if x > 20 else 0).getbbox()
+                if bbox:
+                    recorte = recorte.crop(bbox)
+                salida = os.path.join(RECORTES, nom + ".png")
+                recorte.save(salida, optimize=True)
+                tipo = "recorte"
+        if tipo == "fondo":
+            salida = os.path.join(RECORTES, nom + ".jpg")
+            img.convert("RGB").save(salida, quality=88)
+        indice[nom] = {"firma": firma, "tipo": tipo, "archivo": os.path.relpath(salida, RAIZ)}
+        json.dump(indice, open(INDICE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)   # guarda de a una
+        log("Imagen lista: %s (%s)" % (nom, tipo))
+    if pendientes:
+        log("Quedan %d fotos por recortar: siguen en la próxima corrida." % pendientes)
+    for nom in list(indice):
+        if nom not in vigentes:
+            indice.pop(nom)
+    json.dump(indice, open(INDICE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return indice
+
+
+def catalogo():
+    """Fotos propias (fotos/) + fotos de apoyo bajadas de bancos libres (fotos/_auto/)."""
+    propio = json.load(open(INDICE, encoding="utf-8")) if os.path.exists(INDICE) else {}
+    try:
+        from . import bancos
+        auto = bancos.catalogo()
+    except Exception:
+        auto = {}
+    return dict(auto, **propio)
+
+
+def para_el_guion(cat):
+    if not cat:
+        return ""
+    lin = ["IMAGES AVAILABLE (optional: add \"imagen\": \"<name>\" to the blocks where it helps; not needed in all):"]
+    lin += ["- %s (%s)" % (k, "cut-out figure" if v["tipo"] == "recorte" else "full-screen background") for k, v in sorted(cat.items())
+            if not k.startswith("auto-")]
+    auto = sorted(k for k in cat if k.startswith("auto-"))[-40:]
+    if auto:
+        lin.append("Support photos already downloaded from free banks (backgrounds): " + ", ".join(auto))
+    lin.append("A person ONLY in blocks that talk about that person. Never use quotation marks in a block with a person's photo.")
+    return "\n".join(lin)
+
+
+def validar(g, cat):
+    """Saca imágenes inexistentes o mal usadas."""
+    for b in g.get("beats", []):
+        im = b.get("imagen")
+        if not im:
+            continue
+        im = _nombre(str(im))
+        if im not in cat:
+            b.pop("imagen", None); continue
+        b["imagen"] = im
+        texto = " ".join(str(b.get(k, "")) for k in ("voz", "pantalla", "titular"))
+        if cat[im]["tipo"] == "recorte" and b.get("visual") != "cita" and re.search(r"[\"“«]", texto):
+            b.pop("imagen", None)
+
+
+def copiar_al_motor(rid, g, cat):
+    """Pone las imágenes elegidas al alcance del motor de video. Devuelve {nombre: ruta_relativa}."""
+    out = {}
+    d = os.path.join(MOTOR, "spec")
+    os.makedirs(d, exist_ok=True)
+    for b in g.get("beats", []):
+        im = b.get("imagen")
+        if im and im in cat and im not in out:
+            src = os.path.join(RAIZ, cat[im]["archivo"])
+            if os.path.exists(src):
+                dst = "%s-%s%s" % (rid, im, os.path.splitext(src)[1])
+                shutil.copy(src, os.path.join(d, dst))
+                out[im] = "spec/" + dst
+    return out
+
+
+if __name__ == "__main__":
+    print(json.dumps(preparar(), ensure_ascii=False, indent=1))
+
+
+# ---------------------------------------------------------------------------
+# PRIMER SEGUNDO: el gancho siempre arranca con la cara del protagonista
+# ---------------------------------------------------------------------------
+OFICIALISMO = ("donald-trump", "jd-vance", "marco-rubio", "karoline-leavitt", "pete-hegseth", "pam-bondi", "elon-musk",
+               "scott-bessent", "kristi-noem", "tom-homan", "mike-johnson", "javier-milei", "nayib-bukele")
+GESTO_GANA = r"smil|happy|thumbs|cheer|laugh|wave|fist|win|celebr|rally"
+GESTO_PIERDE = r"angry|upset|sad|serious|frown|cry|confus|shock|worried|disgust|yell"
+
+
+def _fotos_de(clave, cat):
+    partes = clave.split("-")
+    return [k for k in cat if all(p in k.split("-") for p in partes) and not (clave == "javier-milei" and "karina" in k)]
+
+
+def foto_en_gancho(g, cat, solo_si_nombra=False):
+    """Si el primer bloque no trae foto, le pone la del protagonista que nombra (con un gesto acorde)."""
+    beats = g.get("beats") or []
+    if not beats or not cat:
+        return
+    b0 = beats[0]
+    if b0.get("imagen") in cat:
+        return
+    from .fotos import PERSONAS, LUGARES
+    texto = norm(" ".join(str(x) for x in (b0.get("voz"), g.get("gancho_pantalla"),
+                                           beats[1].get("voz") if len(beats) > 1 else "")))
+    elegida = None
+    for nombre, (clave, pats) in list(PERSONAS.items()) + list(LUGARES.items()):
+        if any(re.search(norm(p), texto) for p in pats) and _fotos_de(clave, cat):
+            elegida = clave; break
+    if not elegida:
+        for nombre, (clave, pats) in PERSONAS.items():
+            if any(re.search(norm(p), texto) for p in pats):
+                try:
+                    from . import bancos
+                    n = bancos.buscar(nombre.split(" (")[0])
+                except Exception:
+                    n = None
+                if n:
+                    cat[n] = bancos.catalogo()[n]
+                    b0["imagen"] = n
+                    return
+                break
+    if not elegida and not solo_si_nombra:
+        if re.search(r"democrat|\bdems?\b|biden|left", texto) and _fotos_de("joe-biden", cat):
+            elegida = "joe-biden"
+        elif _fotos_de("donald-trump", cat):
+            elegida = "donald-trump"
+    if not elegida:
+        return
+    opciones = _fotos_de(elegida, cat)
+    patron = GESTO_GANA if elegida in OFICIALISMO else GESTO_PIERDE
+    con_gesto = [k for k in opciones if re.search(patron, k)]
+    pool = [k for k in (con_gesto or opciones) if cat[k]["tipo"] == "recorte"] or (con_gesto or opciones)
+    b0["imagen"] = random.choice(pool)
+
+
+# ---------------------------------------------------------------------------
+# CALIDAD: se compara cada foto propia con la mejor del banco libre y se usa la mejor
+# ---------------------------------------------------------------------------
+CALIDAD = os.path.join(RECORTES, "calidad.json")
+
+
+def puntaje_img(im):
+    """Nota de calidad 0-100: resolución, nitidez, contraste y exposición."""
+    from PIL import ImageFilter, ImageStat, Image
+    w, h = im.size
+    if im.mode in ("RGBA", "LA"):
+        fondo = Image.new("RGB", im.size, (128, 128, 128))
+        fondo.paste(im.convert("RGBA"), mask=im.convert("RGBA").getchannel("A"))
+        im = fondo
+    g = im.convert("L")
+    g.thumbnail((512, 512))
+    bordes = ImageStat.Stat(g.filter(ImageFilter.FIND_EDGES)).stddev[0]
+    st = ImageStat.Stat(g)
+    media, contraste = st.mean[0], st.stddev[0]
+    p = 35 * min(1, min(w, h) / 1000.0) + 40 * min(1, bordes / 40.0) + 15 * min(1, contraste / 60.0)
+    if not 40 <= media <= 215:
+        p -= 10
+    return round(max(0, p), 1)
+
+
+def calidad(nombre, cat):
+    """Nota de calidad de una foto del catálogo (se calcula una vez y se guarda)."""
+    v = cat.get(nombre) or {}
+    ruta = os.path.join(RAIZ, v.get("archivo", "-"))
+    if not os.path.exists(ruta):
+        return 0
+    try:
+        memo = json.load(open(CALIDAD, encoding="utf-8"))
+    except Exception:
+        memo = {}
+    firma = "%s:%d" % (v["archivo"], os.path.getsize(ruta))
+    if firma not in memo:
+        from PIL import Image
+        try:
+            memo[firma] = puntaje_img(Image.open(ruta))
+        except Exception:
+            memo[firma] = 0
+        os.makedirs(RECORTES, exist_ok=True)
+        json.dump(memo, open(CALIDAD, "w", encoding="utf-8"), indent=0)
+    return memo[firma] + (10 if v.get("tipo") == "recorte" else 0)   # la figura recortada se anima mejor
+
+
+def mejorar(g, cat):
+    """Para cada bloque con la foto de una persona, la compara con la mejor foto libre de esa persona
+    (Wikimedia Commons) y usa la de mejor calidad. Una foto propia con el gesto justo tiene ventaja,
+    porque el gesto le da contexto al chiste."""
+    from .fotos import PERSONAS
+    try:
+        from . import bancos
+    except Exception:
+        return cat
+    for b in g.get("beats", []):
+        im = b.get("imagen")
+        if not im or im not in cat or im.startswith("auto-"):
+            continue
+        persona = next((n for n, (clave, _) in PERSONAS.items() if all(p in im.split("-") for p in clave.split("-"))), None)
+        if not persona:
+            continue
+        try:
+            alt = bancos.buscar(persona.split(" (")[0])
+        except Exception:
+            alt = None
+        if not alt:
+            continue
+        cat[alt] = bancos.catalogo()[alt]
+        propia = calidad(im, cat) + (15 if re.search(GESTO_GANA + "|" + GESTO_PIERDE, im) else 0)
+        libre = calidad(alt, cat)
+        if libre > propia + 5:
+            log("📸 Foto mejorada: %s (%.0f) → %s (%.0f)" % (im, propia, alt, libre))
+            b["imagen"] = alt
+    return cat

@@ -1,0 +1,64 @@
+# -*- coding: utf-8 -*-
+"""
+YOUTUBE SHORTS (opcional, gratis) · sube el mismo reel a tu canal
+=================================================================
+Se activa en config.json → "youtube": {"activo": true} y con 3 secrets en GitHub:
+  YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN   (se sacan una sola vez con: python -m vl.youtube_token)
+Límite gratis: 100 subidas por día (sobra).
+IMPORTANTE: YouTube deja en PRIVADO los videos subidos por API desde proyectos que no pasaron su auditoría (gratis,
+con un formulario). Si pasa, el sistema te avisa en GitHub y deja de subir hasta que la auditoría esté aprobada.
+El video se declara como "contenido alterado o sintético" (voz generada por IA), como pide YouTube.
+"""
+import os, json, requests
+from .comun import cfg, log
+
+
+def activo():
+    return cfg().get("youtube", {}).get("activo") and all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"))
+
+
+def _token():
+    r = requests.post("https://oauth2.googleapis.com/token", data={
+        "client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
+        "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}, timeout=60)
+    if r.status_code >= 400:
+        raise RuntimeError("YouTube no aceptó el permiso (¿se venció el YT_REFRESH_TOKEN?): %s" % r.text[:200])
+    return r.json()["access_token"]
+
+
+def subir(video, titulo, descripcion, etiquetas):
+    y = cfg()["youtube"]
+    tok = _token()
+    meta = {"snippet": {"title": (titulo[:90] + " #Shorts")[:100], "description": descripcion[:4800],
+                        "tags": [t.lstrip("#") for t in etiquetas][:15], "categoryId": y.get("categoria", "25"), "defaultLanguage": "es"},
+            "status": {"privacyStatus": y.get("privacidad", "public"), "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
+    ini = requests.post("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+                        headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json; charset=UTF-8",
+                                 "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(os.path.getsize(video))},
+                        data=json.dumps(meta), timeout=60)
+    if ini.status_code >= 400:
+        raise RuntimeError("YouTube rechazó la subida: %s" % ini.text[:300])
+    with open(video, "rb") as f:
+        r = requests.put(ini.headers["Location"], data=f, headers={"Authorization": "Bearer " + tok, "Content-Type": "video/mp4"}, timeout=900)
+    if r.status_code >= 400:
+        raise RuntimeError("Falló la subida a YouTube: %s" % r.text[:300])
+    j = r.json()
+    vid = j["id"]
+    priv = (j.get("status") or {}).get("privacyStatus")
+    if y.get("privacidad", "public") == "public" and priv == "private":
+        raise BloqueoPrivado(vid)
+    log("Subido a YouTube: https://youtube.com/shorts/" + vid)
+    return vid
+
+
+class BloqueoPrivado(Exception):
+    """YouTube dejó el video en privado porque el proyecto de la API todavía no pasó la auditoría."""
+
+
+def metricas(video_id):
+    """Vistas, me gusta y comentarios públicos del Short (no gasta casi cuota)."""
+    tok = _token()
+    r = requests.get("https://www.googleapis.com/youtube/v3/videos", params={"part": "statistics", "id": video_id},
+                     headers={"Authorization": "Bearer " + tok}, timeout=60)
+    it = (r.json().get("items") or [{}])[0].get("statistics", {})
+    return {k: int(v) for k, v in it.items() if str(v).isdigit()}

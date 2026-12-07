@@ -1,0 +1,498 @@
+# -*- coding: utf-8 -*-
+"""
+GUIONISTA · convierte la noticia en un guion irónico, picante y verificable
+==========================================================================
+1. El aprendizaje elige el TONO, el TIPO DE GANCHO, el CIERRE y la DURACIÓN que más rinden (y sigue probando otros).
+2. Gemini (gratis) recibe las mejores noticias del radar, elige la más jugosa y escribe el guion en JSON,
+   con ejemplos reales de los ganchos que mejor y peor funcionaron en la página y los motivos de tus descartes:
+   así cada día escribe mejor.
+3. VERIFICADOR antes de aceptar el guion:
+   - todo número, porcentaje o monto tiene que estar en la noticia (nada inventado),
+   - toda frase entre comillas tiene que estar en la noticia (nada de citas falsas),
+   - nada de insultos ni palabras prohibidas (config.json → ia.palabras_prohibidas),
+   - largo acorde a la duración.
+   Si falla, se lo devuelve a la IA con el error (hasta 3 veces). Si no hay IA o falla todo, usa plantillas.
+"""
+import os, re, json, random, requests
+from .comun import cfg, norm, log
+from . import aprender
+
+TONOS = {
+    "ironia_seca": "dry, deadpan irony, like a stand-up comic who never laughs at his own joke",
+    "burla_exagerada": "over-the-top mockery, dramatizing the Democrats' meltdown like a soap opera",
+    "dato_frio": "cold hard facts first, then one lethal ironic line at the end of each block",
+    "relato_suspenso": "suspenseful storytelling, like a movie trailer, with twists and an ironic payoff",
+    "cargada_futbolera": "victory-lap trash talk, like the fan whose team just won the big game rubbing it in (no slurs)",
+}
+ANGULOS = {
+    "noticia": "tell today's biggest story in a way that makes Trump and conservatives look good or catches the Democrats, the left or the legacy media offside",
+    "contradiccion": ("find the HYPOCRISY: preferably pick a story marked [OPPOSITION] (left-leaning outlets attacking Trump) "
+                      "where they criticize something Democrats also did, defended or made worse. Mock the double standard: "
+                      "'they're outraged about X… the same people who did X'. What they did before can ONLY come from VERIFIED HISTORICAL FACTS"),
+    "cita": ("QUOTE: open with 'Did you hear what X just said?' (X = Trump, an ally, a Democrat, a journalist or a legacy outlet) "
+             "and show in a 'cita' block a VERBATIM sentence that is in the story (copied exactly). Then answer it: "
+             "if it's from a Democrat, take it apart with irony and facts (or their own contradiction); if it's from Trump or an ally, "
+             "hammer home why it lands and who it hurts. Pick the sharpest line in today's news"),
+    "clip": ("REAL AUDIO: build the reel around one of the REAL AUDIO CLIPS AVAILABLE. Hook: 'Did you hear what X said?' "
+             "(or 'listen to what was said on <channel>' if it's unclear who is speaking). Then the 'clip' block (the real voice plays) and "
+             "your answer: if it's the other side, rebut it with irony and verified facts; if it's an ally, underline why it hits. "
+             "If the clip has 2 or more parts: 'PAUSE AND REBUT' → hook · clip part 1 · short block that stops it (stamp 'HOLD UP' or 'PAUSE') "
+             "with a fact or a jab · clip part 2 · another stop · … · payoff · question. "
+             "The system cuts the audio at its natural pauses, nothing said is lost. Someone else's audio can never run longer than "
+             "your answer: our take is the main course"),
+    "antes_ahora": ("THEN VS NOW: take a story where Democrats or a legacy outlet complain about the economy (or that mentions "
+                    "inflation, prices, gas or jobs) and answer it with the Biden-vs-Trump comparison from TODAY'S OFFICIAL DATA, "
+                    "using 'comparacion' blocks (left = 'Biden years', right = 'Trump now') or 'dato'. Numbers go EXACTLY as "
+                    "they appear in that list, with the source. Compare TRENDS (average per year under each president), not just "
+                    "one price. If a data point doesn't help, don't use it and never distort it: pick another"),
+    "cuento": ("HUMOR: tell a short, absurd and very funny mini-story ('Once upon a time…', a fable, an exaggerated police report or a political joke) "
+               "about a Democratic politician or a scandal from VERIFIED HISTORICAL FACTS, tied to today's news if possible. "
+               "The serious part must be exact from that list; anything invented must be OBVIOUSLY exaggerated "
+               "and absurd so nobody takes it as fact. Never invent new crimes and never drag in family members"),
+}
+GANCHOS = {
+    "pregunta_incomoda": "an uncomfortable question aimed at Democrats or the left",
+    "dato_shock": "the strongest fact of the story, dropped bluntly in the first sentence",
+    "mientras_tanto": "a 'While X..., Y...' contrast that exposes the contradiction",
+    "te_acordas": "a 'Remember when they said...?' set against what happened today (only if the story allows it)",
+    "spoiler": "a spoiler of the ending: 'The Democrats are NOT going to like this' or 'Spoiler: ...'",
+}
+CIERRES = {
+    "pregunta_directa": "an open question that makes people want to give their opinion (without saying 'comment')",
+    "eleccion_binaria": "two opposite options so people pick a side, like 'X or Y?'",
+    "desafio_dato": "a challenge: 'If you've got a fact that says otherwise, I'm listening'",
+}
+DUR_PALABRAS = {"corto": (55, 90), "medio": (95, 145), "largo": (180, 240), "extendido": (270, 360)}
+VISUALES = ["titular", "dato", "comparacion", "ironia", "lista", "cita", "clip"]
+
+SISTEMA = """You are the scriptwriter for LIBERTY ROAST, a political humor page for American audiences, pro-Trump and pro-liberty.
+You write vertical short-form reels in punchy, natural AMERICAN ENGLISH, with sharp irony aimed at Democratic politicians, the far left and the legacy media.
+Goal: people who disagree can't resist replying in the comments, and conservatives share it.
+
+RULES THAT ARE NEVER BROKEN (if broken, the reel is discarded):
+1. ONLY facts that are in the news stories I give you or in VERIFIED HISTORICAL FACTS / TODAY'S OFFICIAL DATA. Zero invented data, numbers, dates or events presented as real.
+   Only exception: in HUMOR stories, the invented part must be so absurd nobody could believe it.
+2. No quotes in quotation marks unless the sentence is VERBATIM in the story. Never put words in a real person's mouth.
+3. Mock ideas, politicians and public figures: NEVER ordinary people, the poor, workers, anyone's looks, origin, race, religion, gender or neighborhood. No slurs or profanity: irony hits harder than insults.
+4. No threats, no violence, no calls to harass anyone. Nothing that discourages anyone from voting or misstates how, when or where to vote.
+5. Never ask people to 'comment', 'like', 'share' or 'tag' (Meta penalizes it). The final question must make people want to answer on its own.
+6. Short sentences, written to be spoken out loud. Numbers written as in the story (e.g. "2.9%" or "300,000").
+7. FIRST SECOND: the first sentence names someone people recognize instantly (Trump, the White House, Biden, Kamala, the Democrats,
+   AOC, Newsom, Schumer, the left, CNN…) and hits with the boldest point of the video. No intros: start with the punch.
+   The first block ALWAYS has "imagen" with that person's photo if it's in IMAGES AVAILABLE.
+8. Be bold: provoke, roast, exaggerate for laughs. What you can't do is lie: the exaggeration is obvious (humor) and the facts are real.
+9. Past facts (what they did before) ONLY from the VERIFIED HISTORICAL FACTS list, with its exact numbers.
+10. CONTEXT: within the first 5 seconds it must be clear WHAT happened (who did what) for someone who didn't read the story. Never a bare number without saying what it is.
+11. This page is run from outside the US: never pretend to be American, a voter, or a member of any US group; speak as a commentator.
+"""
+
+FORMATO = """Return ONLY a JSON with this shape:
+{
+ "elegida": <number of the chosen story>,
+ "gancho_pantalla": "<3 to 7 words, CAPS allowed, what shows huge in the first second>",
+ "beats": [
+   {"visual": "gancho", "voz": "<first sentence: the hook, max 14 words>"},
+   {"visual": "titular", "voz": "<what happened, told clearly>", "titular": "<the story in 6 to 12 words>"},
+   {"visual": "cita", "voz": "<'Listen to what X said:' + the line>", "cita": "<VERBATIM sentence copied exactly from the story, no quote marks>", "autor": "<who said it>"},
+   {"visual": "dato", "voz": "...", "valor": "<the number exactly as in the story>", "etiqueta": "<what it is, 2 to 5 words>", "direccion": "sube|baja|igual"},
+   {"visual": "comparacion", "voz": "...", "izq": {"titulo": "...", "valor": "..."}, "der": {"titulo": "...", "valor": "..."}},
+   {"visual": "ironia", "voz": "<the ironic payoff>", "pantalla": "<4 to 9 words>", "sello": "<1 to 2 words like a stamp: 'OOPS', 'BUSTED', 'SHOCKER'>"},
+   {"visual": "lista", "voz": "...", "items": ["<3 to 5 words>", "...", "..."]},
+   {"visual": "pregunta", "voz": "<the final question>", "pantalla": "<the question in 4 to 10 words>"}
+ ],
+ "caption": "<post text: 2 to 4 lines with emojis, ends with the question. No hashtags>",
+ "hashtags": ["#...", "... max 5, specific to the story"],
+ "titulo_youtube": "<YouTube Shorts title, max 80 characters>",
+ "es_humor": <true if it's a story/joke with invented parts; false if it's news>,
+ "foto_que_falta": "<person and expression (or place) whose photo would have helped THIS video and is not in IMAGES AVAILABLE, e.g. 'Newsom laughing'. Empty if not needed>"
+}
+SUPPORT IMAGES (ideally every block has an image showing WHAT IS BEING SAID at that moment):
+- "imagen": "<name>" from IMAGES AVAILABLE (exactly as listed) ONLY if the photo is directly related to that block
+  (the person being discussed, the place, the object). Better no image than an unrelated one.
+- If none fits, add "buscar_imagen": "<2 to 6 words to search a free support photo: the person, the place
+  or the concrete scene; e.g. 'Gavin Newsom', 'United States Capitol', 'White House', 'gas station prices',
+  'supermarket shelves', 'New York City Hall'>". The system finds it in free image banks.
+Use 4 to 8 beats (up to 12 if the duration calls for more than 240 words; then develop context, background and a second payoff, no filler). The first is always 'gancho' and the last always 'pregunta'. 'dato' and 'comparacion' only if the story has the numbers.
+The last line should loop back to the first (so people watch it twice)."""
+
+# ---------------------------------------------------------------------------
+# VERIFICADOR
+# ---------------------------------------------------------------------------
+NUM = re.compile(r"\d+(?:[.,]\d+)*")
+PROTAGONISTAS = (r"\b(trump|donald|white house|president|maga|republican|gop|vance|rubio|musk|hegseth|bondi|leavitt|"
+                 r"biden|kamala|harris|democrat|dems?\b|newsom|aoc|ocasio|pelosi|schumer|obama|walz|mamdani|jeffries|"
+                 r"pritzker|whitmer|shapiro|buttigieg|the left|leftist|liberal|woke|cnn|msnbc|new york times|media)")
+
+NUM_PALABRAS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+                "eleven": 11, "twelve": 12, "fifteen": 15, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
+                "hundred": 100, "double": 2, "triple": 3, "twice": 2}
+
+
+def _con_cifras(t):
+    """'eight years' → '8 years': numbers written as words are verified too."""
+    return re.sub(r"\b(%s)\b" % "|".join(NUM_PALABRAS), lambda m: str(NUM_PALABRAS[m.group(1)]), norm(t or ""))
+
+
+def calendario():
+    """Key dates computed from TODAY, so the AI never does year math by eye."""
+    from .comun import ahora
+    h = ahora()
+    meses = "January February March April May June July August September October November December".split()
+    pasaron = (h.year - 2025) * 12 + (h.month - 1)
+    return ("Today is %s %d, %d. Donald Trump began his second term on January 20, 2025 (about %d months ago); it ends on "
+            "January 20, 2029. The next presidential election is on November 7, 2028. The midterm elections were held on "
+            "November 3, 2026: do NOT state midterm results unless they are in the news stories." % (meses[h.month - 1], h.day, h.year, pasaron))
+
+
+def _numeros(t):
+    return [n for n in NUM.findall(t or "")]
+
+
+def _num_norm(n):
+    return re.sub(r"[.,]", "", n)
+
+
+def textos_del_guion(g):
+    out = [g.get("gancho_pantalla", "")]
+    for b in g.get("beats", []):
+        for k in ("voz", "pantalla", "titular", "valor", "etiqueta", "sello", "autor"):
+            out.append(str(b.get(k, "") or ""))
+        for k in ("izq", "der"):
+            if isinstance(b.get(k), dict):
+                out += [str(b[k].get("titulo", "")), str(b[k].get("valor", ""))]
+        out += [str(x) for x in b.get("items", []) or []]
+    return out
+
+
+def _datos_hoy(lista=False):
+    try:
+        from . import datos_hoy
+        l = datos_hoy.lineas()
+    except Exception:
+        l = []
+    return l if lista else " ".join(l)
+
+
+def verificar(g, noticia, dur_tipo, c):
+    """Devuelve lista de problemas (vacía = guion aprobado)."""
+    prob = []
+    beats = g.get("beats") or []
+    if len(beats) < 3:
+        return ["El guion necesita al menos 3 beats."]
+    if beats[0].get("visual") != "gancho":
+        prob.append("The first beat must be 'gancho'.")
+    if beats[-1].get("visual") != "pregunta":
+        prob.append("The last beat must be 'pregunta'.")
+    fuente = " ".join([noticia["titulo"], noticia.get("resumen", "")] + noticia.get("otros_titulos", []))
+    _cc = {}
+    try:
+        from . import clips as _cl
+        _cc = _cl.catalogo()
+        fuente += " " + " ".join(_cc[b["clip"]]["texto"] for b in beats if b.get("visual") == "clip" and b.get("clip") in _cc)
+    except Exception:
+        pass
+    hechos = " ".join(c["ia"].get("hechos_historicos", [])) + " " + calendario() + " " + _datos_hoy()
+    nums_fuente = {_num_norm(n) for n in _numeros(_con_cifras(fuente + " " + hechos))}
+    g0 = norm(str(beats[0].get("voz", "")) + " " + str(g.get("gancho_pantalla", "")))
+    if not re.search(PROTAGONISTAS, g0):
+        prob.append("The first sentence must name a well-known figure (Trump, the White House, Biden, Kamala, the Democrats, AOC, Newsom, the left, CNN…).")
+    textos = textos_del_guion(g)
+    todo = " ".join(textos)
+    todo_cifras = _con_cifras(todo)
+    for m in NUM.finditer(todo_cifras):
+        n = m.group(0)
+        suelto = len(n) == 1 and not todo_cifras[m.end():m.end() + 2].strip().startswith("%") and \
+                 not re.match(r"\s*(anos|meses|dias|semanas|veces|millones|mil)\b", todo_cifras[m.end():m.end() + 12])
+        if _num_norm(n) not in nums_fuente and not suelto:   # 0-9 sueltos se permiten ("3 cosas", "1 de cada 2")
+            prob.append("The number '%s' is not in the story or the verified data (careful with year math: use CALENDAR): remove it or use one that is." % n)
+    for cita in re.findall(r"[\"“«]([^\"”»]{8,})[\"”»]", todo):
+        if norm(cita) not in norm(fuente + " " + hechos):
+            prob.append("The quote \"%s\" is not verbatim in the story: don't use quotation marks." % cita[:60])
+    t = " " + norm(todo) + " "
+    for p in c["ia"]["palabras_prohibidas"]:
+        if re.search(r"\b%s(s|es)?\b" % re.escape(norm(p)), t):
+            prob.append("Banned word: '%s'." % p)
+    for p in (r"\bcomment (below|down)\b", r"\bdrop a comment\b", r"\bsmash (the|that) like\b", r"\bhit (the|that) like\b",
+              r"\bshare this\b", r"\btag a\b", r"\bfollow (us|the page|for more)\b", r"\blike and share\b"):
+        if re.search(p, t):
+            p = p.replace("\\b", "")
+            prob.append("Don't ask people to '%s' (Meta cuts reach for that)." % p)
+    _usados = {b.get("clip") for b in beats if b.get("visual") == "clip" and b.get("clip") in _cc}
+    _pal_clip = sum(int(2.4 * _cc[k].get("dur", 0)) for k in _usados)
+    palabras = sum(len(str(b.get("voz", "")).split()) for b in beats)       # solo nuestra voz
+    if _pal_clip and _pal_clip > palabras:
+        prob.append("Someone else's audio can't run longer than our answer: add more of our own take between the parts.")
+    for k in _usados:
+        n = _cl.partes(_cc[k])
+        hay = [b.get("parte") for b in beats if b.get("visual") == "clip" and b.get("clip") == k]
+        if n > 1 and hay != list(range(1, n + 1)):
+            prob.append("Clip %s has %d parts: use them all in order ('parte': 1 … %d), each in its own block, with your answer in between." % (k, n, n))
+        if n == 1 and len(hay) != 1:
+            prob.append("Clip %s goes in a single block, without 'parte'." % k)
+    lo, hi = DUR_PALABRAS[dur_tipo]
+    if _usados:   # con audio real el reel se estira lo que haga falta: no se corta lo bueno
+        hi = max(hi, int(_pal_clip * 1.3))
+    if palabras < lo * 0.75 or palabras > hi * 1.15:
+        prob.append("The voiceover has %d words and a '%s' reel needs between %d and %d." % (palabras, dur_tipo, lo, hi))
+    from . import clips as _clips
+    _disp = _clips.catalogo()
+    for b in beats:
+        if b.get("visual") == "clip":
+            if b.get("clip") not in _disp:
+                prob.append("The 'clip' block must use an id from CLIPS AVAILABLE (this one doesn't exist: %s)." % b.get("clip"))
+            b["voz"] = ""
+            continue
+        if b.get("visual") == "cita":
+            cita = str(b.get("cita", "")).strip().strip('"“”«»')
+            if len(cita.split()) < 3 or norm(cita) not in norm(fuente):
+                prob.append("The 'cita' must be a VERBATIM sentence from the story, copied exactly (this one isn't there: \"%s\")." % cita[:60])
+            if not str(b.get("autor", "")).strip():
+                prob.append("The 'cita' needs 'autor' (who said it).")
+        if not str(b.get("voz", "")).strip():
+            prob.append("There's a beat without 'voz'.")
+        if b.get("visual") not in VISUALES + ["gancho", "pregunta"]:
+            b["visual"] = "ironia"
+        if b.get("visual") == "dato" and not b.get("valor"):
+            b["visual"] = "ironia"
+        if b.get("visual") == "comparacion" and not (isinstance(b.get("izq"), dict) and isinstance(b.get("der"), dict)):
+            b["visual"] = "ironia"
+        if b.get("visual") == "lista" and not b.get("items"):
+            b["visual"] = "ironia"
+    return sorted(set(prob), key=prob.index)
+
+
+# ---------------------------------------------------------------------------
+# IA (Gemini, gratis)
+# ---------------------------------------------------------------------------
+def _gemini(prompt, c, sistema=None):
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("sin GEMINI_API_KEY")
+    errores = []
+    for modelo in c["ia"]["modelos_gemini"]:
+      for vuelta in range(2):   # si el modelo está saturado (503/500) se reintenta una vez
+        url = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo
+        body = {"systemInstruction": {"parts": [{"text": sistema or SISTEMA}]},
+                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": c["ia"].get("temperatura", 0.9), "responseMimeType": "application/json"}}
+        try:
+            r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=120)
+            if r.status_code in (404, 400) and "model" in r.text.lower():
+                errores.append("%s no existe" % modelo); break
+            if r.status_code == 429:
+                errores.append("%s: cupo gratis agotado" % modelo); break
+            if r.status_code in (500, 502, 503) and vuelta == 0:
+                errores.append("%s: saturado (%d), reintento" % (modelo, r.status_code))
+                import time; time.sleep(20); continue
+            r.raise_for_status()
+            partes = r.json()["candidates"][0]["content"]["parts"]
+            txt = "".join(p.get("text", "") for p in partes if not p.get("thought"))
+            txt = re.sub(r"^```(?:json)?|```$", "", txt.strip()).strip()
+            return json.loads(txt), modelo
+        except Exception as e:
+            errores.append("%s: %s" % (modelo, str(e)[:160])); break
+    raise RuntimeError(" | ".join(errores) or "Gemini no respondió")
+
+
+def _aprendido_para_prompt(est):
+    pub = [r for r in est["reels"].values() if r.get("estado") == "publicado" and r.get("puntaje") is not None and r.get("guion")]
+    pub.sort(key=lambda r: -r["puntaje"])
+    lin = []
+    if len(pub) >= 4:
+        lin.append("HOOKS THAT WORKED BEST ON THE PAGE (copy the energy, not the words):")
+        lin += ['- "%s" (score %.2f, %s comments)' % (r["guion"]["beats"][0]["voz"], r["puntaje"],
+                (r.get("metricas_72h") or r.get("metricas_24h") or {}).get("comments", "?")) for r in pub[:5]]
+        lin.append("HOOKS THAT WORKED WORST (avoid that style):")
+        lin += ['- "%s" (score %.2f)' % (r["guion"]["beats"][0]["voz"], r["puntaje"]) for r in pub[-3:]]
+    desc = [r for r in est["reels"].values() if r.get("estado") == "descartado" and r.get("motivo_descarte")]
+    if desc:
+        lin.append("THE PAGE OWNER REJECTED THESE SCRIPTS (keep this in mind):")
+        for r in desc[-6:]:
+            lin.append('- "%s" → reason: %s' % ((r.get("guion") or {}).get("beats", [{}])[0].get("voz", "?"), r["motivo_descarte"][:150]))
+    return "\n".join(lin)
+
+
+def _prompt(cands, elec, est, problemas=None, previo=None):
+    lo, hi = DUR_PALABRAS[elec["duracion"]]
+    from .comun import cfg as _cfg
+    c = _cfg()
+    opos = set(c["noticias"].get("medios_opositores", []))
+    partes = ["ANGLE FOR THIS REEL: " + ANGULOS[elec.get("angulo", "noticia")], "",
+              "TODAY'S NEWS (pick the one that will spark the most debate; TRENDING topics from the thermometer count double):"]
+    for i, n in enumerate(cands):
+        marca = " [OPPOSITION]" if any(f in opos for f in n["fuentes"]) else ""
+        partes.append("[%d]%s %s · %s (%d outlets) · topic: %s\n    Summary: %s\n    Other headlines: %s" % (
+            i, marca, n["titulo"], ", ".join(n["fuentes"][:4]), len(n["fuentes"]), n["tema"], n.get("resumen") or "-", " | ".join(n.get("otros_titulos", [])) or "-"))
+    if elec.get("angulo") == "clip":
+        from . import clips
+        partes += ["", clips.para_el_guion(clips.disponibles())]
+    partes += ["", "CALENDAR (don't do year math yourself; use this): " + calendario()]
+    _dh = _datos_hoy(lista=True)
+    if _dh:
+        partes += ["", "TODAY'S OFFICIAL DATA (verified; you may use these exactly as written, with the exact numbers):"] + ["- " + x for x in _dh]
+    if c["ia"].get("hechos_historicos"):
+        partes += ["", "VERIFIED HISTORICAL FACTS (the only past facts you may use, exactly as written):"]
+        partes += ["- " + h for h in c["ia"]["hechos_historicos"]]
+    partes += ["",
+               "STYLE FOR THIS REEL (chosen by the system based on what has been working):",
+               "- Tone: " + TONOS[elec["tono"]],
+               "- Hook: " + GANCHOS[elec["gancho"]],
+               "- Ending: " + CIERRES[elec["cierre"]],
+               "- Length: between %d and %d words of voiceover in total." % (lo, hi), ""]
+    if True:   # el primer bloque siempre lleva foto: el catálogo va en todos los guiones
+        from . import imagenes
+        bl = imagenes.para_el_guion(imagenes.catalogo())
+        if bl:
+            partes += [bl, ""]
+    from . import termometro
+    tm = termometro.para_el_guion()
+    if tm:
+        partes += [tm, ""]
+    ap = _aprendido_para_prompt(est)
+    if ap:
+        partes += [ap, ""]
+    partes.append(FORMATO)
+    if problemas:
+        partes += ["", "YOUR PREVIOUS SCRIPT WAS REJECTED BY THE FACT-CHECKER. Fix this and return the full JSON:"] + ["- " + p for p in problemas]
+        partes += ["Previous script:", json.dumps(previo, ensure_ascii=False)[:4000]]
+    return "\n".join(partes)
+
+
+# ---------------------------------------------------------------------------
+# PLANTILLAS (si no hay IA)
+# ---------------------------------------------------------------------------
+REMATES = {
+    "economia": ["Y en algún lugar, un economista K está recalculando su pronóstico de hiperinflación. Por décima vez.",
+                 "Los que decían que esto era imposible hoy están muy callados.",
+                 "Spoiler: no hizo falta emitir un solo peso para esto."],
+    "kirchnerismo": ["Veinte años explicándonos cómo se hacía. Y mirá.",
+                     "Lo raro no es la noticia. Lo raro es que todavía les sorprenda.",
+                     "La memoria es selectiva, pero los archivos no."],
+    "gremios": ["Paran para defender a los trabajadores. Los trabajadores, mientras tanto, quieren trabajar.",
+                "Curioso: los mismos dirigentes desde hace treinta años.",
+                "Nunca un paro por la inflación del 200%. Qué casualidad."],
+    "estado": ["Si cerrás algo y nadie lo extraña, quizás no hacía falta.",
+               "Motosierra, capítulo nuevo. Y la casta, nerviosa.",
+               "Cada peso que no gasta el Estado es un peso que no te sacan a vos."],
+    "seguridad": ["Orden. Una palabra que a algunos todavía les da alergia.",
+                  "Protocolo cumplido. Lloriqueo también."],
+    "politica": ["La casta tiene miedo. Y se nota.",
+                 "Mientras unos gobiernan, otros hacen comunicados.",
+                 "Y pensar que hace poco nadie daba dos pesos por esto."],
+}
+GANCHOS_PLANTILLA = {
+    "pregunta_incomoda": "¿Alguien le avisa al kirchnerismo de esto?",
+    "dato_shock": "Ojo con esta noticia, porque a más de uno le va a doler.",
+    "mientras_tanto": "Mientras unos lloran, otros trabajan. Mirá esto.",
+    "te_acordas": "¿Te acordás cuando decían que esto no iba a pasar?",
+    "spoiler": "Spoiler: esto no le va a gustar a la casta.",
+}
+PREGUNTAS = {
+    "pregunta_directa": ("¿Vos qué pensás? ¿Vamos bien o vamos mal?", "¿VAMOS BIEN O VAMOS MAL?"),
+    "eleccion_binaria": ("Motosierra o volver al pasado. ¿Vos de qué lado estás?", "¿MOTOSIERRA O PASADO?"),
+    "desafio_dato": ("Si tenés un dato que diga lo contrario, te leo.", "¿TENÉS UN DATO MEJOR?"),
+}
+
+
+def plantilla(n, elec):
+    remates = REMATES.get(n["tema"], REMATES["politica"])
+    voz_p, pant_p = PREGUNTAS[elec["cierre"]]
+    beats = [{"visual": "gancho", "voz": GANCHOS_PLANTILLA[elec["gancho"]]},
+             {"visual": "titular", "voz": "%s. Lo publicó %s." % (n["titulo"].rstrip("."), n["fuente"]), "titular": n["titulo"]}]
+    if len(n["fuentes"]) > 1:
+        beats.append({"visual": "lista", "voz": "Y no lo dice un solo diario: lo levantaron %d medios." % min(9, len(n["fuentes"])),
+                      "items": n["fuentes"][:3]})
+    beats.append({"visual": "ironia", "voz": random.choice(remates), "pantalla": "MIENTRAS TANTO…", "sello": "CHAN"})
+    beats.append({"visual": "pregunta", "voz": voz_p, "pantalla": pant_p})
+    return {"elegida": 0, "gancho_pantalla": GANCHOS_PLANTILLA[elec["gancho"]].upper()[:48], "beats": beats,
+            "caption": "%s 👀\n\n%s\n\n%s 👇" % (n["titulo"], random.choice(remates), voz_p), "hashtags": [],
+            "titulo_youtube": n["titulo"][:80], "_plantilla": True}
+
+
+# ---------------------------------------------------------------------------
+def _hay_clips():
+    try:
+        from . import clips
+        return bool(clips.disponibles())
+    except Exception:
+        return False
+
+
+def elegir_estilo(est, c, forzar=None):
+    durs = list(c["video"]["duraciones"])
+    for k, v in c["video"].get("ventaja_inicial", {}).items():   # ventaja de arranque (una sola vez)
+        b = aprender._brazo(est, "duracion", k)
+        if not b.get("sembrado"):
+            b["ok"] += v; b["sembrado"] = True
+    e = {"tono": aprender.elegir(est, "tono", list(TONOS)),
+         "gancho": aprender.elegir(est, "gancho_tipo", list(GANCHOS)),
+         "cierre": aprender.elegir(est, "cierre", list(CIERRES)),
+         "duracion": aprender.elegir(est, "duracion", durs),
+         "angulo": aprender.elegir(est, "angulo", [a for a in ANGULOS if (a != "clip" or _hay_clips()) and (a != "antes_ahora" or _datos_hoy())])}
+    e.update(forzar or {})
+    return e
+
+
+class SinIA(RuntimeError):
+    pass
+
+
+def escribir(est, cands, elec, c=None, permitir_plantilla=True):
+    """Devuelve (guion, noticia, info). Si no hay IA: plantilla, o SinIA si no se permite (en producción
+    un reel de plantilla rinde poco: es mejor esperar al próximo turno)."""
+    c = c or cfg()
+    if not cands:
+        raise RuntimeError("No hay noticias candidatas (¿corrió el radar?)")
+    problemas, previo = None, None
+    for intento in range(3):
+        try:
+            g, modelo = _gemini(_prompt(cands, elec, est, problemas, previo), c)
+        except RuntimeError as e:
+            if not permitir_plantilla:
+                raise SinIA(str(e))
+            log("IA no disponible (%s): uso plantilla" % e)
+            break
+        idx = g.get("elegida", 0)
+        n = cands[idx] if isinstance(idx, int) and 0 <= idx < len(cands) else cands[0]
+        problemas = verificar(g, n, elec["duracion"], c)
+        from . import imagenes
+        _cat = imagenes.catalogo()
+        imagenes.validar(g, _cat if elec.get("imagenes") == "con" else {})
+        if elec.get("imagenes") == "con":
+            try:
+                from . import bancos
+                _cat = bancos.completar_guion(g, _cat)
+            except Exception as e:
+                log("Bancos de imágenes no disponibles:", e)
+        else:
+            for _b in g.get("beats", []):
+                _b.pop("buscar_imagen", None)
+        imagenes.foto_en_gancho(g, _cat)
+        if elec.get("imagenes") == "con":
+            try:
+                _cat = imagenes.mejorar(g, _cat)
+            except Exception as e:
+                log("Comparación de fotos no disponible:", e)
+        if g.get("es_humor") or elec.get("angulo") == "cuento":
+            g["es_humor"] = True
+            g["beats"][0]["tag"] = "HUMOR"
+            if not str(g.get("caption", "")).startswith("😂"):
+                g["caption"] = "😂 Political humor · " + str(g.get("caption", ""))
+        if not problemas:
+            log("Guion aprobado por el verificador (%s, intento %d)" % (modelo, intento + 1))
+            try:
+                from . import fotos
+                fotos.registrar_pedido(est, g.get("foto_que_falta"))
+            except Exception as e:
+                log("Pedido de foto no registrado:", e)
+            return g, n, {"motor": modelo, "intentos": intento + 1}
+        log("Verificador rechazó el guion (intento %d): %s" % (intento + 1, "; ".join(problemas[:4])))
+        previo = g
+    if not permitir_plantilla:
+        raise SinIA("el verificador rechazó los 3 guiones de la IA")
+    n = cands[0]
+    g = plantilla(n, elec)
+    pr = [p for p in verificar(g, n, elec["duracion"], c) if "palabras" not in p]
+    if pr:
+        log("Aviso plantilla:", pr)
+    return g, n, {"motor": "plantilla", "intentos": 0}

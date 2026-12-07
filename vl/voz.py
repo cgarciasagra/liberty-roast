@@ -1,0 +1,206 @@
+# -*- coding: utf-8 -*-
+"""
+VOZ EN OFF GRATIS · voces neuronales argentinas de Microsoft (edge-tts, sin clave y sin costo)
+==============================================================================================
+- es-AR-TomasNeural (hombre) y es-AR-ElenaNeural (mujer): el sistema aprende cuál rinde más.
+- Genera cada frase por separado y saca el momento exacto de cada palabra: con eso se hacen
+  los subtítulos "karaoke" (la palabra que se dice se ilumina), que es lo que más retiene.
+"""
+import asyncio, os, re, base64, subprocess, json
+from .comun import duracion, log, norm
+
+# Cómo se dicen los nombres (se escribe con tilde donde va el acento: "Miléi", no "Mílei")
+PRONUNCIA = {r"\bGOP\b": "G O P", r"\bAOC\b": "A O C", r"\bDOGE\b": "Doge", r"\bDNC\b": "D N C"}
+# Cómo "actúa" cada tipo de frase con la voz de Microsoft (velocidad, tono, volumen)
+ACTUACION = {
+    "gancho": ("+18%", "+6Hz", "+15%"), "titular": ("+10%", "+0Hz", "+0%"), "dato": ("+4%", "-2Hz", "+10%"),
+    "comparacion": ("+8%", "+0Hz", "+0%"), "lista": ("+12%", "+2Hz", "+0%"), "ironia": ("-4%", "-6Hz", "+0%"),
+    "pregunta": ("+6%", "+8Hz", "+10%"),
+}
+
+
+def _para_decir(texto):
+    for k, v in PRONUNCIA.items():
+        texto = re.sub(k, v, texto)
+    return texto
+
+
+async def _sintetizar(texto, voz, velocidad, tono, destino, volumen="+0%"):
+    import edge_tts
+    try:
+        com = edge_tts.Communicate(texto, voz, rate=velocidad, pitch=tono, volume=volumen, boundary="WordBoundary")
+    except TypeError:          # versiones viejas de edge-tts no tienen 'boundary' (ya mandan palabras)
+        com = edge_tts.Communicate(texto, voz, rate=velocidad, pitch=tono, volume=volumen)
+    palabras = []
+    with open(destino, "wb") as f:
+        async for ch in com.stream():
+            if ch["type"] == "audio":
+                f.write(ch["data"])
+            elif ch["type"] == "WordBoundary":
+                palabras.append((ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7, ch["text"]))
+    return palabras
+
+
+def tiempos_palabras(texto, frontera, dur):
+    """Tiempo (inicio, fin) de cada palabra del texto ORIGINAL (para mostrarla tal cual se escribió)."""
+    palabras = texto.split()
+    if frontera and len(frontera) == len(palabras):
+        return [(w, round(a, 3), round(b, 3)) for w, (a, b, _) in zip(palabras, frontera)]
+    # si no coinciden, se reparte por largo de cada palabra dentro de la parte hablada
+    t0 = frontera[0][0] if frontera else 0.05
+    t1 = frontera[-1][1] if frontera else max(0.3, dur - 0.1)
+    pesos = [len(re.sub(r"\W", "", w)) + 2 for w in palabras]
+    tot, t, out = sum(pesos), t0, []
+    for w, p in zip(palabras, pesos):
+        d = (t1 - t0) * p / tot
+        out.append((w, round(t, 3), round(t + d, 3)))
+        t += d
+    return out
+
+
+def _suma(a, b, unidad):
+    return "%+d%s" % (int(re.sub(r"[^-\d]", "", a) or 0) + int(re.sub(r"[^-\d]", "", b) or 0), unidad)
+
+
+def frase(texto, voz, destino, c, intentos=4, visual=None):
+    """Graba una frase con la voz de Microsoft. Devuelve (duración, [(palabra, inicio, fin), ...])."""
+    v = c["voz"]
+    r, p, vol = ACTUACION.get(visual, ("+0%", "+0Hz", "+0%"))
+    vel, ton = _suma(v.get("velocidad", "+10%"), r, "%"), _suma(v.get("tono", "+0Hz"), p, "Hz")
+    ultimo = None
+    for i in range(intentos):
+        try:
+            fr = asyncio.run(_sintetizar(_para_decir(texto), voz, vel, ton, destino, vol))
+            if os.path.getsize(destino) < 2000:
+                raise RuntimeError("audio vacío")
+            d = duracion(destino)
+            return d, tiempos_palabras(texto, fr, d)
+        except Exception as e:
+            ultimo = e
+            log("Voz: reintento %d (%s)" % (i + 1, str(e)[:120]))
+            import time; time.sleep(4 * (i + 1))
+    raise RuntimeError("No pude generar la voz: %s" % ultimo)
+
+
+# ---------------------------------------------------------------------------
+# VOZ ACTUADA (Gemini TTS, gratis con límite diario): lee TODO el guion de una vez, con intención
+# ---------------------------------------------------------------------------
+DIRECCION = """You are the voice of an American political humor page. You read scripts in natural American English,
+like a sharp, charismatic political commentator with a lot of personality: the hook with energy and urgency, the facts with
+confidence, the irony with a smirk and a beat of silence before the punchline, and the final question with a challenge.
+Fast, lively pace, never monotone. Between one paragraph and the next, leave a clear one-second pause.
+Read ONLY the text you are given, without adding anything."""
+
+
+
+def arranca_bien(wav, primera_frase, c):
+    """Escucha los primeros segundos con Gemini y confirma que arranca con el guion (y no leyendo indicaciones).
+    Si no se puede verificar (sin cupo), lo da por bueno."""
+    import requests
+    corte = wav + ".ini.mp3"
+    try:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-t", "9", "-ac", "1", "-b:a", "48k", corte], check=True)
+        datos = base64.b64encode(open(corte, "rb").read()).decode()
+        os.remove(corte)
+        for modelo in c["ia"]["modelos_gemini"]:
+            url = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo
+            body = {"contents": [{"parts": [{"inlineData": {"mimeType": "audio/mp3", "data": datos}},
+                                            {"text": "Transcribe verbatim, in English, what is said in this audio. Only the transcription."}]}]}
+            r = requests.post(url, json=body, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=90)
+            if r.status_code != 200:
+                continue
+            oido = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
+            o, f = norm(oido).split(), [w for w in norm(_para_decir(primera_frase)).split()][:8]
+            if re.search(r"you are the voice|political humor page|read only the text|commentator with", norm(oido)):
+                return False, oido
+            coinciden = sum(1 for w in f if w in o[:14])
+            return coinciden >= max(2, len(f) // 2), oido
+    except Exception as e:
+        log("No pude verificar el arranque de la voz:", str(e)[:120])
+    return True, ""
+
+
+def gemini_disponible(c):
+    return bool(os.environ.get("GEMINI_API_KEY")) and c["voz"].get("gemini_tts", {}).get("activo", True)
+
+
+def guion_actuado(beats, voz_gemini, destino_wav, c):
+    """Una sola llamada para todo el guion. Devuelve la ruta del audio o lanza RuntimeError (ej: cupo diario agotado)."""
+    import requests
+    key = os.environ["GEMINI_API_KEY"]
+    def _cerrar(x):
+        x = x.strip()
+        return x if re.search(r"[.!?…]$", x) else x + "."
+    # las indicaciones van como instrucción de sistema (no se leen); el contenido es SOLO el guion
+    texto = "\n\n".join(_cerrar(_para_decir(b["voz"])) for b in beats)
+    ultimo = None
+    for modelo in c["voz"].get("gemini_tts", {}).get("modelos", ["gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]):
+        url = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo
+        body = {"systemInstruction": {"parts": [{"text": DIRECCION}]},
+                "contents": [{"parts": [{"text": texto}]}],
+                "generationConfig": {"responseModalities": ["AUDIO"],
+                                     "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voz_gemini}}}}}
+        try:
+            r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=180)
+            if r.status_code == 400 and "nstruction" in r.text:   # el modelo no acepta instrucción de sistema: solo el guion
+                body.pop("systemInstruction")
+                r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=180)
+            if r.status_code in (400, 404, 429):
+                ultimo = "%s: %s" % (modelo, r.text[:160]); continue
+            r.raise_for_status()
+            parte = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+            pcm = base64.b64decode(parte["data"])
+            tasa = int((re.search(r"rate=(\d+)", parte.get("mimeType", "")) or [0, 24000])[1])
+            raw = destino_wav + ".pcm"
+            open(raw, "wb").write(pcm)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(tasa), "-ac", "1", "-i", raw,
+                            "-af", "silenceremove=start_periods=1:start_threshold=-45dB", destino_wav], check=True)
+            os.remove(raw)
+            n_pal = sum(len(_para_decir(b["voz"]).split()) for b in beats)
+            if duracion(destino_wav) > n_pal / 1.8 + 4:   # leyó de más (ej. las indicaciones): no sirve
+                ultimo = "%s: audio demasiado largo (%.0fs para %d palabras)" % (modelo, duracion(destino_wav), n_pal); continue
+            ok, oido = arranca_bien(destino_wav, beats[0]["voz"], c)
+            if not ok:
+                ultimo = "%s: el audio no arranca con el guion (se oye: %s)" % (modelo, oido[:80]); continue
+            log("Voz actuada con %s (%s)" % (modelo, voz_gemini))
+            return destino_wav
+        except Exception as e:
+            ultimo = "%s: %s" % (modelo, str(e)[:160])
+    raise RuntimeError(ultimo or "Gemini TTS no respondió")
+
+
+def cortar_en_bloques(wav, beats):
+    """Encuentra las pausas entre bloques. Devuelve [(inicio, fin)] de cada bloque dentro del audio.
+    Cada corte se busca CERCA de donde debería caer según el largo del texto (no 'las pausas más largas':
+    una pausa dramática dentro de una frase confundía el corte y desincronizaba voz y pantalla).
+    Si algún bloque queda muy desproporcionado, lanza error y se usa la voz de respaldo (sincronía exacta)."""
+    d = duracion(wav)
+    out = subprocess.run(["ffmpeg", "-i", wav, "-af", "silencedetect=noise=-38dB:d=0.18", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    ini = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", out)]
+    fin = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", out)]
+    sil = [(a, b) for a, b in zip(ini, fin) if 0.3 < a < d - 0.3]
+    largos = [max(1, len(_para_decir(b["voz"]))) for b in beats]
+    tot = float(sum(largos))
+    esperado, acc = [], 0.0
+    for L in largos[:-1]:
+        acc += L / tot * d
+        esperado.append(acc)
+    prom = d / len(beats)
+    cortes, desde = [], 0.0
+    for e in esperado:
+        cand = [x for x in sil if x[0] > desde + 0.4 and abs((x[0] + x[1]) / 2 - e) < max(1.5, prom * 0.45)]
+        if cand:
+            x = min(cand, key=lambda x: abs((x[0] + x[1]) / 2 - e) - 1.5 * (x[1] - x[0]))
+        else:
+            x = (max(e - 0.1, desde + 0.4), max(e + 0.1, desde + 0.6))
+        cortes.append(x); desde = x[1]
+    bordes, t = [], 0.0
+    for a, b in cortes:
+        bordes.append((t, a)); t = b
+    bordes.append((t, d))
+    for (a, b), L in zip(bordes, largos):
+        esperado_b = L / tot * d
+        if b - a < 0.4 or not (0.45 < (b - a) / esperado_b < 2.2):
+            raise RuntimeError("corte de bloques desproporcionado (%.1fs vs %.1fs esperados)" % (b - a, esperado_b))
+    return bordes

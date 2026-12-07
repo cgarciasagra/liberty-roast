@@ -1,0 +1,107 @@
+# -*- coding: utf-8 -*-
+"""
+MEDIR · lee las métricas de cada reel y aprende
+===============================================
+A las 24 h, 72 h y 7 días de publicado pide a Instagram: alcance, vistas, comentarios, compartidos, guardados,
+me gusta, tiempo promedio visto y tasa de salteo. Con eso puntúa el reel y le enseña al sistema.
+Cada 'dias_para_evaluar' días ajusta cuántos reels por día conviene publicar.
+Escribe datos/RESUMEN.md con lo aprendido, en castellano.
+"""
+import os, statistics, datetime
+from .comun import RAIZ, cfg, leer_estado, guardar_estado, ahora, iso, desde_iso, log
+from . import meta, aprender, youtube
+
+
+def ajustar_frecuencia(c, est):
+    f = est["frecuencia"]
+    dias = c["frecuencia"]["dias_para_evaluar"]
+    if f.get("ultimo_ajuste") and (ahora() - desde_iso(f["ultimo_ajuste"])).days < dias:
+        return
+    medidos = [r for r in est["reels"].values() if r.get("metricas_72h") and r.get("publicado")]
+    lim = ahora() - datetime.timedelta(days=dias)
+    lim2 = lim - datetime.timedelta(days=dias)
+    rec = [r["metricas_72h"].get("reach") or 0 for r in medidos if desde_iso(r["publicado"]) >= lim]
+    ant = [r["metricas_72h"].get("reach") or 0 for r in medidos if lim2 <= desde_iso(r["publicado"]) < lim]
+    actual = f.get("por_dia", c["frecuencia"]["inicial"])
+    if len(rec) < 6:
+        return
+    if not ant:
+        f.update({"ultimo_ajuste": iso(), "mediana_alcance": statistics.median(rec)}); return
+    m_rec, m_ant = statistics.median(rec), statistics.median(ant)
+    nuevo = actual
+    if m_rec >= 0.85 * m_ant and actual < c["frecuencia"]["maximo"]:
+        nuevo = actual + 1
+    elif m_rec < 0.65 * m_ant and actual > c["frecuencia"]["minimo"]:
+        nuevo = actual - 1
+    f.update({"por_dia": nuevo, "ultimo_ajuste": iso(), "mediana_alcance": m_rec, "mediana_anterior": m_ant})
+    if nuevo != actual:
+        log("Frecuencia: %d → %d reels por día (alcance mediano %d vs %d)" % (actual, nuevo, m_rec, m_ant))
+
+
+def main():
+    c, est = cfg(), leer_estado()
+    pub = [r for r in est["reels"].values() if r["estado"] == "publicado" and r.get("media_id")]
+    if not pub:
+        log("Todavía no hay reels publicados para medir."); resumen(est); return
+    tok = meta.token_pagina()
+    for r in sorted(pub, key=lambda x: x["publicado"]):
+        h = (ahora() - desde_iso(r["publicado"])).total_seconds() / 3600
+        for etapa, horas in (("24h", 24), ("72h", 72), ("7d", 168)):
+            k = "metricas_" + etapa
+            if h >= horas and k not in r:
+                r[k] = meta.metricas(r["media_id"], tok)
+                if r.get("facebook_id"):
+                    try:
+                        r["fb_" + etapa] = meta.metricas_facebook(r["facebook_id"], tok)
+                    except Exception as e:
+                        log("Facebook métricas:", e)
+                if r.get("youtube_id") and youtube.activo():
+                    try:
+                        r["youtube_" + etapa] = youtube.metricas(r["youtube_id"])
+                    except Exception as e:
+                        log("YouTube métricas:", e)
+                log("Métricas %s de %s: %s" % (etapa, r["id"], r[k]))
+                if etapa in ("24h", "72h"):
+                    log("Puntaje %s: %.2f" % (etapa, aprender.acreditar(est, r, etapa)))
+        if h < 168 and not r.get("metricas_7d"):
+            try:
+                r["vivo"] = {"ig": meta.metricas(r["media_id"], tok), "t": iso()}
+                if r.get("facebook_id"):
+                    r["vivo"]["fb"] = meta.metricas_facebook(r["facebook_id"], tok)
+            except Exception as e:
+                log("Métricas en vivo:", e)
+    aprender.reacreditar_pendientes(est)
+    ajustar_frecuencia(c, est)
+    guardar_estado(est)
+    resumen(est)
+
+
+TITULOS = (("tema", "Temas de noticia"), ("tono", "Tono"), ("gancho_tipo", "Tipo de gancho"), ("cierre", "Cierre"),
+           ("duracion", "Duración"), ("hora", "Horarios"), ("voz", "Voz"), ("tema_visual", "Estilo visual"))
+
+
+def resumen(est):
+    lin = ["# Lo que aprendió Liberty Roast", "", "_Actualizado: %s_" % ahora().strftime("%d/%m/%Y %H:%M"), ""]
+    pub = [r for r in est["reels"].values() if r["estado"] == "publicado"]
+    lin += ["**Reels publicados:** %d · **Reels por día ahora:** %s" % (len(pub), est["frecuencia"].get("por_dia", "-")), ""]
+    for grupo, titulo in TITULOS:
+        b = est["brazos"].get(grupo, {})
+        if not b:
+            continue
+        lin += ["## " + titulo, "", "| Opción | Usos | Tasa de éxito |", "|---|---|---|"]
+        for k, v in sorted(b.items(), key=lambda kv: -(kv[1]["ok"] + 1) / (kv[1]["ok"] + kv[1]["mal"] + 2)):
+            lin.append("| %s | %d | %.0f%% |" % (k, v["usos"], 100 * (v["ok"] + 1) / (v["ok"] + v["mal"] + 2)))
+        lin.append("")
+    mejores = sorted([r for r in pub if r.get("puntaje") is not None], key=lambda r: -r["puntaje"])[:5]
+    if mejores:
+        lin += ["## Los 5 mejores reels", ""]
+        for r in mejores:
+            m = r.get("metricas_72h") or r.get("metricas_24h") or {}
+            lin.append("- **%.2f** · \"%s\" · alcance %s · comentarios %s · compartidos %s · [ver](%s)" % (
+                r["puntaje"], r["guion"]["beats"][0]["voz"], m.get("reach"), m.get("comments"), m.get("shares"), r.get("permalink")))
+    os.makedirs(os.path.join(RAIZ, "datos"), exist_ok=True)
+    open(os.path.join(RAIZ, "datos", "RESUMEN.md"), "w", encoding="utf-8").write("\n".join(lin) + "\n")
+
+
+if __name__ == "__main__":
+    main()

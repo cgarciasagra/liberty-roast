@@ -1,0 +1,176 @@
+# -*- coding: utf-8 -*-
+"""
+PUBLICAR · aprobaciones y publicación
+=====================================
+modo "subir":     sube el reel recién producido a GitHub y te abre un aviso (Issue) con el video, el guion y la fuente.
+modo "publicar":  lee tus respuestas y publica en Instagram, Facebook (y YouTube Shorts si está activo) los aprobados cuya hora llegó.
+Respuestas en el Issue:  publicar · ahora · descartar: motivo  (el motivo se le pasa a la IA para que no lo repita)
+"""
+import os, sys, re, datetime, traceback
+from .comun import SALIDA, cfg, leer_estado, guardar_estado, ahora, iso, desde_iso, log
+from . import github, meta, youtube
+
+APROBAR = re.compile(r"^\s*(publicar|publicalo|ok|okey|si|sí|dale|aprobado|aprobar|ahora)\b", re.I)
+DESCARTAR = re.compile(r"^\s*(descartar|descartalo|no|rechazar|borrar)\b", re.I)
+
+
+def _cuerpo(r, url_video):
+    c = cfg()
+    dt = desde_iso(r["programado"])
+    nota = {"aprobar": "No se publica nada sin tu OK.",
+            "silencio": "Si no respondés en %d minutos, se publica solo." % c["aprobacion"]["minutos_silencio"],
+            "automatico": "Modo automático: se publica solo."}[c["aprobacion"]["modo"]]
+    n = r["noticia"]
+    guion = "\n".join("%d. [%s] %s" % (i + 1, b["visual"], b["voz"]) for i, b in enumerate(r["guion"]["beats"]))
+    return "\n".join([
+        "### 🎬 [Ver el video](%s)" % url_video, "",
+        "**Sale:** %s a las %s · **Duración:** %.0f s · **Guion:** %s · **Tono:** %s · **Voz:** %s%s" % (
+            dt.strftime("%d/%m"), dt.strftime("%H:%M"), r["duracion"], r.get("motor_guion"), r["estilo"]["tono"],
+            (r["voz"].split(":", 1)[1] + " (Google)") if r["voz"].startswith("gemini:") else r["voz"].split("-")[-1].replace("Neural", ""), " · **Trial reel**" if r.get("trial") else ""),
+        "", "**📰 Noticia:** [%s](%s) — %s (%d diarios)" % (n["titulo"], n.get("link") or "#", n["fuente"], len(n.get("fuentes") or [1])),
+        "", "**Guion:**", "```", guion, "```",
+        "**Texto de la publicación:**", "```", r["caption"], "```", "---",
+        "Revisá que el dato sea correcto antes de que salga. Respondé: `publicar` · `ahora` · `descartar: motivo`", "", "_%s_" % nota])
+
+
+def subir_pendientes():
+    est = leer_estado()
+    if not github.activo():
+        log("Sin GitHub: los videos quedan en la carpeta salida/"); return
+    github.asegurar_etiquetas()
+    for r in est["reels"].values():
+        if r.get("issue") or r["estado"] not in ("pendiente", "aprobado", "muestra"):
+            continue
+        mp4 = os.path.join(SALIDA, r["id"] + ".mp4")
+        if not os.path.exists(mp4):
+            continue
+        a = github.subir_asset(mp4)
+        jpg = mp4.replace(".mp4", ".jpg")
+        if os.path.exists(jpg):
+            github.subir_asset(jpg)
+        if r["estado"] == "muestra":
+            iss = github.crear_issue("🧪 MUESTRA (no se publica) · " + r["noticia"]["titulo"][:70],
+                                     "**Esto es una muestra: no se publica nunca.**\n\n" + _cuerpo(r, a["browser_download_url"]).split("\n---\n")[0], ["aviso"])
+            r["issue"] = iss["number"]; guardar_estado(est); log("Muestra subida: aviso #%s" % iss["number"]); continue
+        titulo = "%s %s · %s" % ("✅" if r["estado"] == "aprobado" else "🕐", desde_iso(r["programado"]).strftime("%d/%m %H:%M"), r["noticia"]["titulo"][:70])
+        iss = github.crear_issue(titulo, _cuerpo(r, a["browser_download_url"]), ["pendiente"])
+        r["issue"] = iss["number"]
+        guardar_estado(est)
+        log("Aviso #%s abierto para %s" % (iss["number"], r["id"]))
+
+
+def leer_respuestas(est):
+    c = cfg()
+    for r in est["reels"].values():
+        if r["estado"] != "pendiente":
+            continue
+        decision = None
+        if r.get("issue"):
+            for com in github.comentarios(r["issue"]):
+                if com.get("author_association") not in ("OWNER", "MEMBER", "COLLABORATOR"):
+                    continue
+                txt = com.get("body", "")
+                if DESCARTAR.search(txt):
+                    decision = ("descartar", txt)
+                elif APROBAR.search(txt):
+                    decision = ("ahora" if re.match(r"^\s*ahora", txt, re.I) else "publicar", txt)
+        if decision and decision[0] == "descartar":
+            r["estado"] = "descartado"
+            r["motivo_descarte"] = re.sub(r"^\s*\w+\s*:?\s*", "", decision[1])[:300] or "sin motivo"
+            for g, k in r.get("brazos", []):
+                est["brazos"].setdefault(g, {}).setdefault(k, {"ok": 0, "mal": 0, "usos": 0})["mal"] += 0.5
+            github.comentar(r["issue"], "🗑️ Descartado. La IA lo va a tener en cuenta en los próximos guiones.")
+            github.cerrar(r["issue"], ["descartado"])
+            _borrar_video(r)
+            log("Descartado", r["id"])
+        elif decision:
+            r["estado"] = "aprobado"
+            if decision[0] == "ahora":
+                r["programado"] = iso()
+            log("Aprobado", r["id"])
+        elif c["aprobacion"]["modo"] == "automatico":
+            r["estado"] = "aprobado"
+        elif c["aprobacion"]["modo"] == "silencio":
+            if (ahora() - desde_iso(r["creado"])).total_seconds() / 60 >= c["aprobacion"]["minutos_silencio"]:
+                r["estado"] = "aprobado"; r["aprobado_por_silencio"] = True
+                log("Aprobado por silencio", r["id"])
+
+
+def _borrar_video(r):
+    if not github.activo():
+        return
+    try:
+        github.borrar_asset(r["id"] + ".mp4"); github.borrar_asset(r["id"] + ".jpg")
+    except Exception as e:
+        log("No pude borrar el video de GitHub:", e)
+
+
+def publicar_listos():
+    c = cfg()
+    est = leer_estado()
+    if c.get("pausado"):
+        log("Sistema en pausa: no se publica."); return
+    leer_respuestas(est); guardar_estado(est)
+    # un reel que perdió su horario por más de 3 horas ya no es noticia: se descarta solo
+    for r in est["reels"].values():
+        if r["estado"] in ("pendiente", "aprobado") and (ahora() - desde_iso(r["programado"])).total_seconds() > 3 * 3600:
+            r["estado"] = "vencido"; log("Vencido (la noticia ya no es fresca):", r["id"])
+            if r.get("issue") and github.activo():
+                github.comentar(r["issue"], "⌛ No salió a tiempo y la noticia ya no es fresca: no se publica."); github.cerrar(r["issue"], ["descartado"])
+    margen = ahora() + datetime.timedelta(minutes=15)
+    listos = sorted([r for r in est["reels"].values() if r["estado"] == "aprobado" and desde_iso(r["programado"]) <= margen],
+                    key=lambda r: r["programado"])
+    if not listos:
+        guardar_estado(est); log("Nada para publicar ahora."); return
+    try:
+        tok = meta.token_pagina()
+    except meta.ErrorMeta as e:
+        github.avisar("⚠️ No puedo conectarme con Instagram",
+                      "Detalle: `%s`\n\n**Cómo se arregla:** generá un token nuevo en el Explorador de la API Graph, extendelo en el "
+                      "Depurador de token y pegalo en GitHub → Settings → Secrets and variables → Actions → `META_USER_TOKEN`." % e)
+        raise
+    r = listos[0]   # uno por pasada
+    local = os.path.join(SALIDA, r["id"] + ".mp4")
+    if not os.path.exists(local):
+        os.makedirs(SALIDA, exist_ok=True)
+        if not (github.activo() and github.bajar_asset(r["id"] + ".mp4", local)):
+            log("No encuentro el video de", r["id"]); r["estado"] = "error"; guardar_estado(est); return
+    try:
+        res = meta.publicar_instagram(local, r["caption"], tok, trial=r.get("trial", False), ia=c["meta"]["marcar_como_ia"], thumb_ms=300)
+        r.update({"estado": "publicado", "publicado": iso(), "media_id": res["id"], "permalink": res.get("permalink"), "trial": res["trial"]})
+        log("Publicado en Instagram:", res.get("permalink"))
+        if c["meta"]["publicar_en_facebook"]:
+            try:
+                r["facebook_id"] = meta.publicar_facebook(local, r["caption"], tok)["id"]
+            except meta.ErrorMeta as e:
+                log("Facebook falló (Instagram sí salió):", e)
+        if youtube.activo() and not est.get("youtube_bloqueado"):
+            try:
+                tags = re.findall(r"#\w+", r["caption"])
+                r["youtube_id"] = youtube.subir(local, r["titulo_youtube"], r["caption"], tags)
+            except youtube.BloqueoPrivado as e:
+                est["youtube_bloqueado"] = iso()
+                github.avisar("⚠️ YouTube dejó los Shorts en privado",
+                              "YouTube bloquea en **privado** los videos subidos por programas que no pasaron su auditoría. "
+                              "Dejé de subir a YouTube para no llenar tu canal de videos ocultos.\n\n"
+                              "**Cómo se arregla (gratis):** completá el formulario *YouTube API Services - Audit and Quota Extension Form* "
+                              "con el número de tu proyecto de Google Cloud. Cuando te lo aprueben, borrá la línea `youtube_bloqueado` "
+                              "de `datos/estado.json` y vuelve a subir solo.\n\nMientras tanto, podés subir los Shorts a mano desde el video del aviso.")
+            except Exception as e:
+                log("YouTube falló (Instagram sí salió):", e)
+        if r.get("issue"):
+            github.comentar(r["issue"], "🚀 Publicado: %s" % (res.get("permalink") or res["id"]))
+            github.cerrar(r["issue"], ["publicado"])
+        _borrar_video(r)
+    except Exception as e:
+        r["intentos"] = r.get("intentos", 0) + 1
+        log("Error publicando %s: %s" % (r["id"], e)); traceback.print_exc()
+        if r["intentos"] >= 3:
+            r["estado"] = "error"
+            github.avisar("⚠️ No se pudo publicar un reel", "Reel `%s` falló 3 veces.\n\nÚltimo error: `%s`" % (r["id"], e))
+    guardar_estado(est)
+
+
+if __name__ == "__main__":
+    modo = sys.argv[1] if len(sys.argv) > 1 else "publicar"
+    subir_pendientes() if modo == "subir" else publicar_listos()

@@ -1,0 +1,127 @@
+# -*- coding: utf-8 -*-
+"""Avisos y aprobaciones por GitHub (gratis): cada reel nuevo abre un "Issue" con el video.
+GitHub te manda un mail / notificación al celular. Respondés en el Issue:
+  publicar   → se publica en su horario
+  ahora      → se publica en la próxima pasada
+  descartar  → no se publica (podés agregar el motivo: "descartar: muy largo")
+"""
+import os, requests, mimetypes
+from .comun import log
+
+API = "https://api.github.com"
+
+
+def _h():
+    tok = os.environ.get("GITHUB_TOKEN")
+    if not tok:
+        return None
+    return {"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+
+
+def repo():
+    return os.environ.get("GITHUB_REPOSITORY", "")
+
+
+def activo():
+    return bool(_h() and repo())
+
+
+def _req(m, ruta, **kw):
+    r = requests.request(m, API + ruta, headers=_h(), timeout=120, **kw)
+    if r.status_code >= 400:
+        raise RuntimeError("GitHub %s %s: %s" % (m, ruta, r.text[:300]))
+    return r.json() if r.content else {}
+
+
+def asegurar_etiquetas():
+    for nombre, color in (("pendiente", "e3c06a"), ("publicado", "2aa39a"), ("descartado", "9fb2cc"), ("aviso", "f06a6a")):
+        try:
+            _req("POST", "/repos/%s/labels" % repo(), json={"name": nombre, "color": color})
+        except RuntimeError:
+            pass
+
+
+def release_videos():
+    try:
+        return _req("GET", "/repos/%s/releases/tags/videos" % repo())
+    except RuntimeError:
+        return _req("POST", "/repos/%s/releases" % repo(), json={"tag_name": "videos", "name": "Videos de Liberty Roast",
+                    "body": "Videos generados por el sistema. Se borran solos después de publicarse.", "prerelease": True})
+
+
+def subir_asset(ruta):
+    rel = release_videos()
+    nombre = os.path.basename(ruta)
+    url = rel["upload_url"].split("{")[0] + "?name=" + nombre
+    with open(ruta, "rb") as f:
+        r = requests.post(url, headers=dict(_h(), **{"Content-Type": mimetypes.guess_type(ruta)[0] or "application/octet-stream"}), data=f, timeout=600)
+    if r.status_code >= 400:
+        raise RuntimeError("No se pudo subir %s: %s" % (nombre, r.text[:200]))
+    return r.json()
+
+
+def bajar_asset(nombre, destino):
+    rel = release_videos()
+    for a in rel.get("assets", []):
+        if a["name"] == nombre:
+            r = requests.get(a["url"], headers=dict(_h(), Accept="application/octet-stream"), timeout=600, stream=True)
+            r.raise_for_status()
+            with open(destino, "wb") as f:
+                for ch in r.iter_content(1 << 20):
+                    f.write(ch)
+            return destino
+    return None
+
+
+def borrar_asset(nombre):
+    rel = release_videos()
+    for a in rel.get("assets", []):
+        if a["name"] == nombre:
+            _req("DELETE", "/repos/%s/releases/assets/%s" % (repo(), a["id"]))
+
+
+def crear_issue(titulo, cuerpo, etiquetas):
+    # se asigna al dueño y lo menciona: así GitHub le manda el mail de aviso (los Issues de un robot no avisan solos)
+    duenio = repo().split("/")[0]
+    cuerpo = cuerpo + "\n\n---\n📩 @" + duenio + " · respondé **publicar**, **ahora** o **descartar: motivo** (también podés responder este mail)."
+    try:
+        return _req("POST", "/repos/%s/issues" % repo(), json={"title": titulo, "body": cuerpo, "labels": etiquetas, "assignees": [duenio]})
+    except Exception:
+        return _req("POST", "/repos/%s/issues" % repo(), json={"title": titulo, "body": cuerpo, "labels": etiquetas})
+
+
+def comentar(num, texto):
+    return _req("POST", "/repos/%s/issues/%s/comments" % (repo(), num), json={"body": texto})
+
+
+def comentarios(num):
+    return _req("GET", "/repos/%s/issues/%s/comments?per_page=100" % (repo(), num))
+
+
+def cerrar(num, etiquetas):
+    return _req("PATCH", "/repos/%s/issues/%s" % (repo(), num), json={"state": "closed", "labels": etiquetas})
+
+
+def editar(num, **kw):
+    return _req("PATCH", "/repos/%s/issues/%s" % (repo(), num), json=kw)
+
+
+def avisar_o_sumar(titulo, texto):
+    """Como avisar(), pero si ya hay un aviso abierto con ese título le agrega un comentario (así te llega otro mail)."""
+    if not activo():
+        log("AVISO:", titulo, texto); return
+    abiertos = _req("GET", "/repos/%s/issues?state=open&labels=aviso&per_page=50" % repo())
+    for i in abiertos:
+        if i["title"] == titulo:
+            comentar(i["number"], texto); return
+    crear_issue(titulo, texto, ["aviso"])
+
+
+def avisar(titulo, texto):
+    """Abre un aviso (problemas que necesitan tu atención). No repite avisos abiertos con el mismo título."""
+    if not activo():
+        log("AVISO:", titulo, texto); return
+    abiertos = _req("GET", "/repos/%s/issues?state=open&labels=aviso&per_page=50" % repo())
+    if any(i["title"] == titulo for i in abiertos):
+        return
+    crear_issue(titulo, texto, ["aviso"])

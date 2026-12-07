@@ -1,0 +1,78 @@
+# -*- coding: utf-8 -*-
+"""DIAGNÓSTICO · revisa que todo esté conectado: diarios, IA, voz, Meta y YouTube. GitHub → Actions → Run workflow → diagnostico."""
+import os, tempfile
+from .comun import cfg, log
+from . import noticias, meta, youtube
+
+
+def main():
+    c = cfg()
+    ok = True
+    print("== Diarios ==")
+    notas, estado = noticias.recolectar(c)
+    for k, v in estado.items():
+        print(("  ✓ " if isinstance(v, int) and v else "  ✗ ") + k + ": " + str(v))
+    grupos = noticias.agrupar(notas, c)
+    print("Noticias relevantes agrupadas:", len(grupos))
+    for g in grupos[:3]:
+        print("  ·", g["titulo"][:100], "(%d diarios)" % len(g["fuentes"]))
+    if not grupos:
+        ok = False; print("  ERROR: no llegó ninguna noticia")
+
+    print("\n== Termómetro (YouTube y Google Tendencias) ==")
+    from . import termometro
+    try:
+        t = termometro.medir(c)
+        for k, v in t["estado"].items():
+            print(("  ✓ " if isinstance(v, int) else "  ✗ ") + k + ": " + str(v))
+    except Exception as e:
+        print("  ✗", e)
+
+    print("\n== IA (Gemini) ==")
+    if os.environ.get("GEMINI_API_KEY"):
+        from . import guion
+        try:
+            r, modelo = guion._gemini('Respondé solo {"ok": true}', c)
+            print("  ✓ responde el modelo", modelo)
+        except Exception as e:
+            print("  ✗", e, "→ se van a usar plantillas")
+    else:
+        print("  — sin GEMINI_API_KEY: se usan plantillas (funciona, pero menos creativo)")
+
+    print("\n== Voz ==")
+    try:
+        from . import voz
+        p = os.path.join(tempfile.gettempdir(), "prueba.mp3")
+        for v in c["voz"]["voces"]:
+            d, _ = voz.frase("Hi, this is Liberty Roast.", v, p, c, intentos=2)
+            print("  ✓ %s (%.1f s)" % (v, d))
+    except Exception as e:
+        ok = False; print("  ✗", e)
+
+    print("\n== Meta ==")
+    for s in ("META_APP_SECRET", "META_USER_TOKEN"):
+        print(" ", s, "OK" if os.environ.get(s) else "FALTA")
+    try:
+        tok = meta.token_pagina()
+        p = meta.llamar("GET", c["meta"]["pagina_id"], tok, {"fields": "name,instagram_business_account{username}"})
+        print("  ✓ Página:", p.get("name"), "· Instagram:", p.get("instagram_business_account", {}).get("username"))
+        print("  Límite de publicación:", meta.limite_publicacion(tok))
+    except Exception as e:
+        ok = False; print("  ✗", e)
+
+    print("\n== YouTube ==")
+    if c.get("youtube", {}).get("activo"):
+        try:
+            youtube._token(); print("  ✓ conectado")
+        except Exception as e:
+            ok = False; print("  ✗", e)
+    else:
+        print("  — desactivado (config.json → youtube.activo)")
+
+    print("\nRESULTADO:", "✅ Todo en orden" if ok else "❌ Hay que revisar lo de arriba")
+    if not ok:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
