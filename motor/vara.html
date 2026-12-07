@@ -110,7 +110,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 (function(){
 const S = window.SPEC, R = document.getElementById('R'), E = document.getElementById('escena');
 R.className = 't-' + (S.tema || 'leon');
-document.getElementById('marcaT').textContent = S.usuario || 'Liberty Roast';
+document.getElementById('marcaT').textContent = S.usuario || 'Roasted by Liberty';
 document.getElementById('fuente').textContent = S.fuente ? 'Fuente: ' + S.fuente : '';
 const cl = (x,a,b)=>Math.max(a,Math.min(b,x));
 const ease = x=>1-Math.pow(1-cl(x,0,1),3);
