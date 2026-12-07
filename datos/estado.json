@@ -523,6 +523,131 @@
      "_error": null
     }
    }
+  },
+  "20261207-204455-mamdani-says-family-of-liang-j": {
+   "id": "20261207-204455-mamdani-says-family-of-liang-j",
+   "estado": "pendiente",
+   "creado": "2026-12-07T20:45:57-03:00",
+   "programado": "2026-12-07T22:30:00-03:00",
+   "hora": "22:30",
+   "noticia": {
+    "id": "03de181a69",
+    "titulo": "Mamdani says family of Liang Jie Cai granted travel visas by Trump after fatal subway attack",
+    "fuente": "CNN",
+    "fuentes": [
+     "CNN",
+     "USA Today",
+     "Yahoo",
+     "The Hill",
+     "KHOU",
+     "Bloomberg.com",
+     "Fox News",
+     "SNJ Today",
+     "Newsweek",
+     "New York Post"
+    ],
+    "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOdHhiSDV4N1ZJazBxNy1MWmNqaWdBSUxDVGhuaTNqWFRVaE50UWR5SmhGajd0MzNsQTFyaU5yNTZrNV9zQkJqYnN4MFhoVzlBY2RuMUtXaTc4MWFvQlZIOG5TbUpHLTBqVE1pNDE1dFdwNnRBX0J6WmFkTGdDaGhVcVVkTzBvNFRzX2V1VF9fMXVzeVlsNjZweDdQRVZ5MlEzSEFqanJlQ3I?oc=5",
+    "tema": "democratas"
+   },
+   "guion": {
+    "elegida": 3,
+    "gancho_pantalla": "VISAS FOR THE FAMILY",
+    "beats": [
+     {
+      "visual": "gancho",
+      "voz": "Did you hear what New York City Mayor Zohran Mamdani just announced about President Trump?",
+      "imagen": "auto-zohran-mamdani"
+     },
+     {
+      "visual": "titular",
+      "voz": "President Trump agreed to grant temporary visas to the family of Liang Jie Cai, the Brooklyn chef killed in a subway attack.",
+      "titular": "Trump grants visas to family of NYC subway attack victim"
+     },
+     {
+      "visual": "ironia",
+      "voz": "Guessing the left's favorite talking heads won't be mentioning this act of human decency on their podcasts today.",
+      "pantalla": "CRICKETS FROM THE LEFT",
+      "sello": "BUSTED"
+     },
+     {
+      "visual": "pregunta",
+      "voz": "Will the media ever give credit where it's actually due?",
+      "pantalla": "Will the media ever give credit?"
+     }
+    ],
+    "caption": "NYC Mayor Zohran Mamdani announced that President Trump has secured temporary visas for the family of subway attack victim Liang Jie Cai.\n\nWill the media ever give credit where it's due?",
+    "hashtags": [
+     "#ZohranMamdani",
+     "#NewYorkCity",
+     "#SubwayAttack",
+     "#WhiteHouse"
+    ],
+    "titulo_youtube": "Mamdani: Trump Grants Visas to NYC Subway Victim Family",
+    "es_humor": false,
+    "foto_que_falta": "Zohran Mamdani speaking"
+   },
+   "estilo": {
+    "tono": "burla_exagerada",
+    "gancho": "pregunta_incomoda",
+    "cierre": "pregunta_directa",
+    "duracion": "corto",
+    "angulo": "clip",
+    "argentina": false,
+    "imagenes": "con"
+   },
+   "motor_guion": "gemini-3.5-flash-lite",
+   "voz": "gemini:Puck",
+   "tema_visual": "diario",
+   "duracion": 20.3,
+   "potencial": 0.8692,
+   "caption": "NYC Mayor Zohran Mamdani announced that President Trump has secured temporary visas for the family of subway attack victim Liang Jie Cai.\n\nWill the media ever give credit where it's due?\n\n📰 Source: CNN, USA Today, Yahoo\n🇦🇷 Roasted from Argentina · an outsider's take on American politics\n\n#ZohranMamdani #NewYorkCity #SubwayAttack #WhiteHouse #Trump #Politics #Democrats #News #America",
+   "titulo_youtube": "Mamdani: Trump Grants Visas to NYC Subway Victim Family",
+   "trial": true,
+   "musica": "energy.mp3",
+   "brazos": [
+    [
+     "tema",
+     "democratas"
+    ],
+    [
+     "tono",
+     "burla_exagerada"
+    ],
+    [
+     "gancho_tipo",
+     "pregunta_incomoda"
+    ],
+    [
+     "cierre",
+     "pregunta_directa"
+    ],
+    [
+     "duracion",
+     "corto"
+    ],
+    [
+     "hora",
+     "22:30"
+    ],
+    [
+     "voz",
+     "gemini:Puck"
+    ],
+    [
+     "tema_visual",
+     "diario"
+    ],
+    [
+     "angulo",
+     "clip"
+    ],
+    [
+     "imagenes",
+     "con"
+    ]
+   ],
+   "prueba": false,
+   "issue": 9
   }
  },
  "brazos": {
@@ -557,7 +682,7 @@
    "diario": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    },
    "neon": {
     "ok": 0.0,
@@ -586,7 +711,7 @@
    "corto": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 2
+    "usos": 3
    },
    "medio": {
     "ok": 1.5,
@@ -604,7 +729,7 @@
    "burla_exagerada": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    },
    "dato_frio": {
     "ok": 0.0,
@@ -626,7 +751,7 @@
    "pregunta_incomoda": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    },
    "dato_shock": {
     "ok": 0.0,
@@ -653,7 +778,7 @@
    "pregunta_directa": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 2
+    "usos": 3
    },
    "eleccion_binaria": {
     "ok": 0.0,
@@ -675,7 +800,7 @@
    "gemini:Puck": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 2
+    "usos": 3
    },
    "gemini:Charon": {
     "ok": 0.0,
@@ -692,7 +817,7 @@
    "democratas": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 3
+    "usos": 4
    }
   },
   "hora": {
@@ -707,6 +832,11 @@
     "usos": 1
    },
    "19:09": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 1
+   },
+   "22:30": {
     "ok": 0.0,
     "mal": 0.0,
     "usos": 1
@@ -731,7 +861,7 @@
    "clip": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    },
    "antes_ahora": {
     "ok": 0.0,
@@ -748,7 +878,7 @@
    "con": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 3
+    "usos": 4
    }
   }
  },
@@ -758,7 +888,8 @@
  "avisos": [],
  "usadas": [
   "544c8cd523",
-  "70dd959f46"
+  "70dd959f46",
+  "03de181a69"
  ],
  "placas": {
   "placa-20261207-022637-chuck-schumer-announces-": {
@@ -865,6 +996,11 @@
    "texto": "Alexandria Ocasio-Cortez silent expression",
    "n": 1,
    "ultima": "2026-12-07T19:09:35-03:00"
+  },
+  "zohran mamdani speaking": {
+   "texto": "Zohran Mamdani speaking",
+   "n": 1,
+   "ultima": "2026-12-07T20:44:55-03:00"
   }
  },
  "fotos_demanda": {
