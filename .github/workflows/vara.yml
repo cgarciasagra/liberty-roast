@@ -27,7 +27,7 @@ on:
         options: [diagnostico, autorizar-youtube, autorizar-youtube-codigo, auto, comentarios-rapido, muestra, radar, estudio, ola, semanal, termometro, producir, producir-ahora, placa, publicar, medir, comentarios, fotos, borrar, clips]
         default: diagnostico
       objetivo:
-        description: "Para 'borrar': número de issue o id · Para 'autorizar-youtube-codigo': la dirección 127.0.0.1 que dejó Google"
+        description: "Para 'borrar': número de issue o id · Para 'autorizar-youtube-codigo': la dirección que dejó Google (oauthplayground/?code=...)"
         required: false
         default: ""
 concurrency: { group: liberty, cancel-in-progress: false }
