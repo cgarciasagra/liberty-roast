@@ -1,24 +1,24 @@
 {
- "actualizado": "2026-12-07T19:38:43-03:00",
+ "actualizado": "2026-12-07T23:22:45-03:00",
  "fuentes": {
-  "Google: Trump": 100,
+  "Google: Trump": "ERROR 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?",
   "Google: White House": 100,
   "Google: Democrats": 100,
-  "Google: Kamala Harris": 31,
-  "Google: Gavin Newsom": 42,
+  "Google: Kamala Harris": 33,
+  "Google: Gavin Newsom": 49,
   "Google: AOC Ocasio-Cortez": 99,
   "Google: Chuck Schumer": 100,
-  "Google: JD Vance": 87,
-  "Google: tariffs economy": 58,
-  "Google: inflation CPI": 72,
+  "Google: JD Vance": 100,
+  "Google: tariffs economy": 61,
+  "Google: inflation CPI": 73,
   "Google: gas prices": 100,
-  "Google: border immigration ICE": 37,
+  "Google: border immigration ICE": 40,
   "Google: Mamdani New York": 100,
-  "Google: Pritzker Illinois": 32,
+  "Google: Pritzker Illinois": 33,
   "Google: government shutdown": 100,
   "Google: Supreme Court ruling": 100,
-  "Google: site:cnn.com Trump": 96,
-  "Google: site:msnbc.com Trump": 0,
+  "Google: site:cnn.com Trump": 99,
+  "Google: site:ms.now Trump": 72,
   "Google: site:nytimes.com Trump": 100,
   "Google: site:washingtonpost.com Trump": 97,
   "Fox News": 25,
@@ -28,86 +28,370 @@
   "NPR": 10,
   "The New York Times": 20,
   "Washington Examiner": 10,
-  "Breitbart": 48
+  "Breitbart": 49
  },
  "items": [
   {
-   "titulo": "What to know about 23/5 stock trading",
-   "resumen": "Welcome to The Hill's Business & Economy newsletter {beacon} Business & Economy Business & Economy The Big Story What to know about 23/5 stock trading Sunday marked the first trading of \"23/5\" trading on the Nasdaq and New York Stock Exchange (NYSE) Arca platforms, a new era for Wall Street. © AP Photo/Seth Wenig...",
-   "fuente": "The Hill",
-   "link": "https://thehill.com/newsletters/business-economy/6264526-what-to-know-about-23-5-stock-trading/",
-   "fecha": "2026-12-07T19:32:17-03:00",
+   "titulo": "Democratic Rep. Haley Stevens says she expects to meet with Trump",
+   "resumen": "The Michigan representative, who angered her party with a late endorsement of the Republican in her state’s Senate race, said she expected to visit the president this week at the White House.",
+   "fuente": "MS NOW",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQZnJoLUNRbUltVGhPdkt6Qk1oVXhWREV1T1VJODFWV01EUlhkVmR3WEZKUWdYOEVpWmpVcTNuTmptWC16ZVFMaEVSTFVPeVhTNFloQ1FqMzd3dURGSFFYZHBaSmZtRXJPRGQzWVo2eG5hUXI1T1FZeWkyYVR2elZPYnJvMUhOZTRYaFNRMXl5UGZEUQ?oc=5",
+   "fecha": "2026-12-07T22:46:02-03:00",
    "fuentes": [
-    "The Hill",
-    "www.the-journal.com",
-    "U.S. News & World Report",
-    "The Brasilians",
-    "USA Today",
-    "Fox News",
+    "MS NOW",
+    "MLive.com",
     "The New York Times",
-    "The Journal News | lohud.com",
-    "WKYC"
+    "NOTUS",
+    "Michigan Advance",
+    "Yahoo News New Zealand",
+    "News Channel 3-12",
+    "CNN"
    ],
    "otros_titulos": [
-    "Schumer says Democrats will launch majority with bills on stock trading, healthcare and tariffs",
-    "Schumer Says Democrats Will Launch Majority With Bills on Stock Trading, Healthcare and Tariffs",
-    "What You Need To Know About New White House Press Secretary Mike Waltz",
-    "Where does Congress stand on avoiding a government shutdown? What to know"
+    "Michigan Rep. Haley Stevens expected to meet with Trump at White House",
+    "Haley Stevens, Democratic Outcast, Plans to Meet With Trump: ‘I Admire His Strength’",
+    "Haley Stevens Plans to Meet With Trump at the White House",
+    "Report: Haley Stevens to meet with Trump during upcoming White House visit"
    ],
-   "id": "75c278a5a6",
-   "tema": "economia",
-   "calor": 1.0,
-   "puntaje": 0.9385
-  },
-  {
-   "titulo": "Trump threatens troop withdrawals if Democrats force shutdown",
-   "resumen": "Donald Trump warns a government shutdown would force U.S. troops to withdraw from Asia, Europe and Africa and halt foreign aid, including to Ukraine.",
-   "fuente": "The Times",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNT2dMZVdnSHRGUWtZdUwxUzh5eE9zV05pVFNkSDJnNTR0NkZHb21PQm91Ymdha2xlU0hiWURCRURHdU5RRzRIS2lsTk9LWFhJZnBtOU5GSXVpTldtcnRwSmppUm82eGd2aFNxM0R0U0NDTWFFblA1b2dzVUdaSGxpTzU1NTN5VzloRXphTjdneFJwa0pTeEJ1cHdxVzJjb3h6OXNQWk1RWUxJTXM?oc=5",
-   "fecha": "2026-12-07T18:41:18-03:00",
-   "fuentes": [
-    "The Times",
-    "조선일보",
-    "USA Today",
-    "The Hill",
-    "Fox News"
-   ],
-   "otros_titulos": [
-    "Trump Warns of Troop Moves if Democrats Force Shutdown",
-    "Trump threatens troop withdrawals, ending Ukraine aid under shutdown",
-    "Trump warns shutdown would force troop withdrawals, cuts to foreign aid",
-    "Trump warns Democrats forcing government shutdown would trigger overseas troop withdrawals, halt foreign aid"
-   ],
-   "id": "bee8b1f1b8",
+   "id": "1691c35297",
    "tema": "politica",
-   "calor": 0.937,
-   "puntaje": 0.914
+   "calor": 0.802,
+   "puntaje": 0.8918
   },
   {
-   "titulo": "Vance defends use of TikTok settlement funds for Trump’s DC beautification projects",
+   "titulo": "‘This is illegal’: Critics BLAST Trump plan to use $300M TikTok settlement for vanity projects",
+   "resumen": "The White House has confirmed reports that it plans to fund President Trump's D.C. arch with $300 million from a recent settlement with TikTok over children's privacy violations.",
+   "fuente": "MS NOW",
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQLWlkajlaVV9qX0lVaWUwMGo1Y0xYd28xMnZJRm5LQ1NKSHVPSktSdmMxNWlscVY0OVJnbms2c3Q5WFAtRWVQRkZGYlJJVE55NDBMVEdpaS1iSzlSbE9hMWxxQ2hhSExPNUk5VU1QektTOEhFTGVRYnhnSXI4dGVwY3poSDZQOVZpOG1iMTFrXzMtRDBLUlVpT0pyZVFjWUFxMHowUElVY0ZpYVBXZmVQQnJqZ1VwWHVhbjYxQmExMkFOUk5JcEdoeG5nWm81TS1FTUhfeUJWX29BQzA?oc=5",
+   "fecha": "2026-12-07T22:47:26-03:00",
+   "fuentes": [
+    "MS NOW",
+    "Daily Gate City",
+    "WHAS11",
+    "NPR",
+    "CBC",
+    "BBC",
+    "CNN",
+    "New York Post"
+   ],
+   "otros_titulos": [
+    "JD Vance defends using $300M from a TikTok settlement for Trump’s projects",
+    "White House attempting to use $300M TikTok settlement to fund Trump's arch",
+    "Trump wants to fund his arch with TikTok settlement money. Critics call it illegal",
+    "Vance says TikTok settlement to be leveraged for Trump's Washington construction projects"
+   ],
+   "id": "3717f34cae",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.8784
+  },
+  {
+   "titulo": "Trump Threatens Troop, Ukraine Aid Cuts If Government Shuts Down",
+   "resumen": "",
+   "fuente": "Bloomberg.com",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNRFV3VVBfTlBTZ2RnZWY3WHdrOWpOd3g5QjhHakdaSFBBTnp0OGIzMmRseEc3Qms1dHlmR3l3Zkg0T0JtcTVSbzJzd0QwY21YUENtaE9mS0ZGcTQwSUthMHBpUW5zYjB2cnNmRUtUYjdjN0J4NHc4cXlralRZZEZfQWw5dTB0ZngycTBmU2xkUHMxblA4cFcxUEJ0YUptUGktSVBfOXlvUUVYNmpTU0RydDBjVUI?oc=5",
+   "fecha": "2026-12-07T20:51:49-03:00",
+   "fuentes": [
+    "Bloomberg.com",
+    "WLTX",
+    "The Japan Times",
+    "USA Today",
+    "ABC News - Breaking News, Latest News and Videos",
+    "EL PAÍS English",
+    "Forbes"
+   ],
+   "otros_titulos": [
+    "Trump warns of troop removal from around world if government shuts down",
+    "Trump threatens troop, Ukraine aid cuts if government shuts down",
+    "Trump threatens troop withdrawals, ending Ukraine aid under shutdown",
+    "Trump threatens removal of US troops from around the world if government shuts down - ABC News"
+   ],
+   "id": "f9b346382c",
+   "tema": "politica",
+   "calor": 0.802,
+   "puntaje": 0.8652
+  },
+  {
+   "titulo": "Government shutdown looms ahead of Christmas as Congress debates Iran war funding",
+   "resumen": "",
+   "fuente": "FOX 10 Phoenix",
+   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5NdmhFXzhqVG9lOE56VWgzSHFJWE1ZMUxZWnFRSDN0SDNHbVMzeWZXWllaNnhzYUQtN1hCZDl2Q2lQYUkxY2E5TEdPLUtoX3RlMVBkVHRCZVh5WXJiSUJqeEZ2TDlqZ9IBa0FVX3lxTE1TUjJDOC1OQjVQS3d5X0ZyamVUekp4Um9uNkdub3ByR2ltUS0wMzlmMUw1SWRQVFNrdzRWZ0hjV0FHN2hxbHRxSzUtT3g2RWdyQlhpZEh3aWNvVE02Q0ZheU42c3Rpbl8xNGRj?oc=5",
+   "fecha": "2026-12-07T22:25:21-03:00",
+   "fuentes": [
+    "FOX 10 Phoenix",
+    "Greenville Online",
+    "Montgomery Advertiser",
+    "The Hill",
+    "Alabama Daily News"
+   ],
+   "otros_titulos": [
+    "U.S. government shutdown could come before Christmas 2026",
+    "Government shutdown looms. How Alabama could be affected",
+    "Congress eyes government funding megabill",
+    "Democrats see new leverage to restrict Trump’s war in Iran as a possible government shutdown looms"
+   ],
+   "id": "c46addda02",
+   "tema": "politica",
+   "calor": 0.69,
+   "puntaje": 0.8646
+  },
+  {
+   "titulo": "Empty 2029 picture frame lets Trump bring a touch of 'The Apprentice' to the White House",
+   "resumen": "",
+   "fuente": "The Washington Post",
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPTmV0QUptOVp2UDY0M1N2UjlIeUhPb0gwLWRiM0hSQmZTZXQ3VlRSRnBTNlktWktYc09UOU5tYy1RWXl5dlg4ckxMaDBIM044WWFlZ19lOTFLblJ4TkhXOFVCV2x0SUNXdlZrdC1LTk8xdDdlRGtUMlJkTEVZN2pCNE9CeUlkLVJLZVFkdWxEWHp2dGJGWXFLUlU3SkVIZmstZXBQN0pLX2FBbVMtU2dremx1SnF5MUtCZW8yYTNSakJySVZKRzVEYW5CbkNXZw?oc=5",
+   "fecha": "2026-12-07T23:06:32-03:00",
+   "fuentes": [
+    "The Washington Post",
+    "AP News",
+    "Bozeman Daily Chronicle",
+    "ClickOnDetroit | WDIV Local 4",
+    "Oskaloosa Herald",
+    "The Killeen Daily Herald"
+   ],
+   "otros_titulos": [
+    "Empty 2029 picture frame lets Trump bring a touch of ‘The Apprentice’ to the White House",
+    "Empty 2029 picture frame lets Trump bring a touch of 'The Apprentice' to the White House",
+    "Empty 2029 picture frame lets Trump bring a touch of 'The Apprentice' to the White House",
+    "Empty 2029 picture frame lets Trump bring a touch of 'The Apprentice' to the White House"
+   ],
+   "id": "0a74594b63",
+   "tema": "politica",
+   "calor": 0.802,
+   "puntaje": 0.8433
+  },
+  {
+   "titulo": "WH Uses TikTok Settlement Money to Pay for Trump’s Pet Projects in DC",
    "resumen": "",
    "fuente": "CNN",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOLVZ4dzBnM1ViR1ZFU2RzbUQzTTdpUlp5VjNwSmhhYW5ZV0ZkM0F3RUJuZHFFcHNoU0F4Tld4QjRkQ2x4MjBUelk5YjQ4a2dvTzZBbm15NkkycDlXTkN3b095bXRLZTB1dk1jUzBTd1l4Qm5RTDEtRF91ajdhdDl4RG85UDFBN185Wm1LQVJGLWpMTkw4VXFCWmhLdXlRWER1WGwyWjRUaFJlQXI2dWZ2OFFfcmxYWlMzWW1WTUh1Q04yYjA?oc=5",
-   "fecha": "2026-12-07T19:25:00-03:00",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQN0hDYkphbmFfTjNQTjBGUGx4RDBXX0RuUkNQUnhXZC1WbzJIQ0NmRDJSQk5HN3BaUG9hTjM0bnpIYy1tSlVBYklnZG90eHdJVXBnWFBXSjhXT3FpaHdFM2w2bDBHb1hkNjVjT1phYW9yaGFRNmx6TllmM1pvcW1qOHNGNm5lN3NSNklHRnE4cGhteUFBVlFxZGFGVW1rNjFnZjFhMWxueWZlQQ?oc=5",
+   "fecha": "2026-12-07T22:44:28-03:00",
    "fuentes": [
     "CNN",
-    "Vox",
+    "Yahoo News Canada",
+    "The Journal Gazette",
+    "Los Angeles Times",
+    "USA Today",
     "The Washington Post",
-    "CBC",
-    "NewsCord",
     "Yahoo",
-    "ABC News - Breaking News, Latest News and Videos"
+    "WCAX",
+    "Bozeman Daily Chronicle",
+    "KEZI",
+    "Yahoo News Singapore",
+    "NBC News"
    ],
    "otros_titulos": [
-    "TikTok settled with the feds — to fund Trump’s projects",
-    "Democrats vow to investigate Trump’s use of TikTok funds for his projects",
-    "Vance says TikTok settlement to be leveraged for Trump's Washington construction projects",
+    "Vance defends using TikTok settlement money for Trump’s DC projects",
+    "White House taps $300M from TikTok settlement to pay for Trump’s construction projects in Washington",
+    "White House taps $300 million from TikTok settlement to pay for Trump’s construction projects in Washington",
+    "Trump officials dismiss criticism of TikTok settlement paying for pet projects"
+   ],
+   "id": "7f88ae7c18",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.8244
+  },
+  {
+   "titulo": "Vance: Jensen Huang Is Not and Has Not Been Under Investigation",
+   "resumen": "Vice President JD Vance, who has deep ties to Silicon Valley, played a key role in the reinstatement of Mr. Huang as the head of Nvidia.",
+   "fuente": "CNN",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxORFZXX3NxdHoyWW43dlFqeUl1b0Y0SE9seE9LS3dSN1JSbTNZc0hUd09XQ29ERXRpS2xMQ1k3dUxkMWNXRjNhdzBKY0owcGI0aUxpdnN5dkJXYmYyWk5aaDItVy1CNG5JcG9zLWhhZmlLcVBHa0UzbUZfM2lYSTNVVzhIWUtUUjBHaVJTNi15ZVZrREpvR1ZzMmxTa3J4QWJ5QnJyUGE0TWstdw?oc=5",
+   "fecha": "2026-12-07T22:43:54-03:00",
+   "fuentes": [
+    "CNN",
+    "Reuters",
+    "The Korea Times",
+    "India Today",
+    "The Times of India",
+    "NewsCord",
+    "The New York Times",
+    "KTVN",
+    "The Independent",
+    "TradingView",
+    "ABC News - Breaking News, Latest News and Videos",
+    "Українські Національні Новини (УНН)",
+    "Yahoo News Singapore",
+    "Fox News",
+    "NDTV",
+    "Newsweek",
+    "Yahoo",
+    "CNBC"
+   ],
+   "otros_titulos": [
+    "Vance says US told Nvidia's Jensen Huang he is not under investigation",
+    "Vance says US told Nvidia's Jensen Huang he is not under investigation",
+    "No US probe against Jensen Huang, says Vance as Nvidia faces congressional scrutiny",
+    "WATCH: JD Vance's Nasty Jensen Huang Joke Leaves Reporters Laughing; Threat Before Lutnick Hearing"
+   ],
+   "id": "5e9b714df2",
+   "tema": "politica",
+   "calor": 0.884,
+   "puntaje": 0.8011
+  },
+  {
+   "titulo": "Trump will attend Kennedy Center Honors, White House confirms",
+   "resumen": "",
+   "fuente": "The Washington Post",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQd3B3SFA0NHVCZWNGakE4RmJSUlUyLU9hYkhYNWtxUllzeDBCWHhsbE1lRmJqSGhpYkIxdENTMEdyMFVzSmpCeGkyTlhKRm16N2VpTEF3OThkVk41TklHNEljdC1aN2pxVFV3cHRNNFNZUEhpckNzRTh3aEZzZnhEZ0N3SXJaSGM4TG5wZjY1aGNaRnBUV1B1ZWxVSnJoeHZHRlpQcEZLQWxtREJqWDZhckN3?oc=5",
+   "fecha": "2026-12-07T23:10:32-03:00",
+   "fuentes": [
+    "The Washington Post",
+    "Fox News",
+    "The White House (.gov)",
+    "USA Today",
+    "azcentral.com and The Arizona Republic",
+    "LiveNOW from FOX"
+   ],
+   "otros_titulos": [
+    "President Trump hosts Kennedy Center Honorees at the White House",
+    "President Trump Hosts a Trump Kennedy Center Honors Medallion Ceremony",
+    "Trump presents Kennedy Center honorees with medals at White House",
+    "Trump presents Kennedy Center honorees with medals at White House"
+   ],
+   "id": "48dd9158d1",
+   "tema": "politica",
+   "calor": 0.802,
+   "puntaje": 0.7909
+  },
+  {
+   "titulo": "Chuck Schumer To Retire From US Senate In 2028",
+   "resumen": "",
+   "fuente": "Eurasia Review",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNZzlKNldPNVpkS1hSOXVmODlOUHdrQnlLck5hM1NfbzlodDRUYk5aRWMxMUZDcWJsVGNCM01wQmc3UnhlMVN0MGJpNWZLV1otVFBqVFlNRE1GckppSGp6ZndnVDk0MkVOanRqb2JNejQ4YzNVa2ZuMjctSlhZMWpicDZyNWtiUEx5aC1Zdk9rRQ?oc=5",
+   "fecha": "2026-12-07T22:13:44-03:00",
+   "fuentes": [
+    "Eurasia Review",
+    "KSHB 41 Kansas City",
+    "Yahoo",
+    "Mezha.net",
+    "WJRT ABC12",
+    "WGRZ",
+    "CBS News",
+    "FOX 5 Atlanta",
+    "The Daily Gazette",
+    "National Security Journal",
+    "Washington Jewish Week",
+    "WPRI.com",
+    "Gothamist",
+    "starcitytv.com",
+    "Your Wyoming Link",
+    "ABC10",
+    "KVEC News Talk 920 AM 96.5 FM",
+    "The Hill",
+    "Fox Business",
+    "WHAS11",
+    "WSVN",
+    "Dosya Haber",
+    "BizPac Review",
+    "cwibc.co.id",
+    "KTVN",
+    "Axios",
+    "Taipei Times",
+    "Democracy Now!",
+    "USA Today",
+    "Radio Catskill",
+    "Denver Gazette",
+    "Channel 3000",
+    "FOX 10 Phoenix",
+    "Kalshi News",
+    "The Eastern Herald",
+    "FOX 9 Minneapolis-St. Paul",
+    "TODAY.com",
+    "CNN",
+    "Morning Honey",
+    "Anchorage Daily News",
+    "Reuters",
+    "Benzinga"
+   ],
+   "otros_titulos": [
+    "Sen. Chuck Schumer to retire in 2028, ending nearly half-century career in politics",
+    "AOC for president or Senate? How Chuck Schumer’s retirement is shaping her big 2028 decision.",
+    "Kirsten Gillibrand weighs bid to succeed Chuck Schumer as Senate Democratic leader",
+    "Chuck Schumer to retire in 2028, ending nearly half-century career in politics"
+   ],
+   "id": "fdc6635603",
+   "tema": "politica",
+   "calor": 0.299,
+   "puntaje": 0.7837
+  },
+  {
+   "titulo": "Knicks owner gifts Trump an NBA championship ring and jersey — without the players",
+   "resumen": "James Dolan, owner of the New York Knicks, on Monday gifted President Trump with a championship ring and a special jersey at the White House, without the players in attendance. \"On behalf of the New York Knicks, it is an honor to present President Trump, a native New Yorker and a long-time fan, with a...",
+   "fuente": "CNN",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSXJabnAyWFpBNENsUm1LSjJQS0JuTnlPeENfSWZ5Sl9SUC1rNHU4dWVqaHRlRXFDYWJhYXhLRVd0NnFRdnpyWVMzNUpUbVhKU3pSZldza1hycDQ5MGdxeFZWazZtR2wybk9kR3RERkRscy1GR084RTU3Z0cwTDBjN0w0ZVZJbnExZmtxeHFEcGJvSHZCeVczd2lRd3FpMldEMk5xZGdsb0h6VDMwYUhXdUN2YTlXTnh5TnRpMlU3UXZKQQ?oc=5",
+   "fecha": "2026-12-07T22:28:00-03:00",
+   "fuentes": [
+    "CNN",
+    "The Washington Post",
+    "The New York Times",
+    "The Hill",
+    "TheGrio",
+    "New York Post",
+    "ABC7 New York",
+    "NOTUS",
+    "ESPN",
+    "People.com",
+    "Yahoo Sports",
+    "Washington Times"
+   ],
+   "otros_titulos": [
+    "Trump gets Knicks championship ring as players are set to skip White House",
+    "Knicks Owner Gave Trump an NBA Championship Ring",
+    "Knicks owner gifts Trump championship ring during White House visit without players",
+    "New York Knicks owner awards Trump NBA championship ring, personalized jersey after team declines White House visit"
+   ],
+   "id": "492dc088a5",
+   "tema": "politica",
+   "calor": 0.802,
+   "puntaje": 0.781
+  },
+  {
+   "titulo": "Democrats vow to investigate Trump’s use of TikTok funds for his projects",
+   "resumen": "",
+   "fuente": "The Washington Post",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQeUhSNzMtZnd0N0ZadHlMcWtVVEFwdER6dlNBVGZTTDE5QVlWYW1pN1lWYVBKQkxZVURTaDdaTWtLWkZoX0hORjFjc0czQ25vWnE0a29WejkyY1Y4dWJ6QVJEOGdsTzlnb282RWFsaHBteURLOFhkSXJxZUZUQ3NFRnU3cFNaX2VNMlJBLUlJT1ZMZlgwZ3FPUmNYRzNDWVM5SXNhU19kdlk0WTQ1TnFDOFNFc0I?oc=5",
+   "fecha": "2026-12-07T22:52:17-03:00",
+   "fuentes": [
+    "The Washington Post",
+    "Rural Radio Network",
+    "CNN",
+    "NewsCord"
+   ],
+   "otros_titulos": [
+    "White House says DOJ has ‘thoroughly vetted’ using TikTok settlement funds for Trump’s DC beautification projects",
+    "Democrats plan to investigate Trump’s use of $300M TikTok settlement funds for DC projects",
     "White House Says DOJ Found TikTok Settlement Funds Legal for Trump’s D.C. Beautification Projects"
    ],
-   "id": "93a12a281b",
+   "id": "99bc468cac",
    "tema": "politica",
-   "calor": 0.992,
-   "puntaje": 0.8819
+   "calor": 0.805,
+   "puntaje": 0.7806
+  },
+  {
+   "titulo": "What Should Alexandria Ocasio-Cortez Do Next?",
+   "resumen": "Alexandria Ocasio-Cortez has set a template for how a political outsider can build influence within a system they want to change — one that could offer a roadmap for a crop of incoming DSA lawmakers.",
+   "fuente": "Political Currents by Ross Barkan",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9PYlM2OFNhNWVaS1hUaHlRWDAtVTlaYXY3NnRBTWgxbndSUjZGMEF5Q3lHZjJUYUtrU2piQnMwYXE3THQ1Ml8wRi1XeDc0Y19randLbHZnMkZ2UnFpckhKX1RiaE45NW92WXVyTHQ0U3plMDE4a0pQc3hVOA?oc=5",
+   "fecha": "2026-12-07T22:26:39-03:00",
+   "fuentes": [
+    "Political Currents by Ross Barkan",
+    "TMZ",
+    "We Got This Covered",
+    "The Real Deal",
+    "NPR",
+    "Facebook",
+    "AOL.com"
+   ],
+   "otros_titulos": [
+    "Alexandria Ocasio-Cortez Breaks Silence About Chef's Subway Murder",
+    "Will Alexandria Ocasio-Cortez take Chuck Schumer's seat after his retirement?",
+    "Alexandria Ocasio-Cortez takes another run at affordable housing",
+    "What DSA-backed lawmakers might learn from the rise of Alexandria Ocasio-Cortez"
+   ],
+   "id": "13a79b7c61",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.7669
   },
   {
    "titulo": "Mamdani says family of Liang Jie Cai granted travel visas by Trump after fatal subway attack",
@@ -117,369 +401,227 @@
    "fecha": "2026-12-07T18:24:00-03:00",
    "fuentes": [
     "CNN",
+    "The New York Times",
     "USA Today",
     "Yahoo",
     "The Hill",
-    "KHOU",
-    "Bloomberg.com",
     "Fox News",
-    "SNJ Today",
-    "Newsweek",
     "New York Post"
    ],
    "otros_titulos": [
+    "Mamdani Says Trump Will Grant Visas to Family of NYC Subway Attack Victim: What to Know",
     "Trump to give visas to family of Brooklyn chef attacked on subway, Mamdani says",
     "Trump agrees to visas for family after NY subway attack, Mamdani says",
-    "Trump grants visas to family of Liang Jie Cai at Mamdani’s request",
-    "President Trump grants visas for family of Brooklyn chef killed in subway attack"
+    "Trump grants visas to family of Liang Jie Cai at Mamdani’s request"
    ],
    "id": "03de181a69",
    "tema": "democratas",
    "calor": 1.0,
-   "puntaje": 0.8692
+   "puntaje": 0.7636
   },
   {
-   "titulo": "\"Hiding Like A Rat\": Daniel Penny Torches AOC's Silence On Subway Stomping Death | ZeroHedge",
-   "resumen": "",
-   "fuente": "Howl.Link",
-   "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE0zdTYzSkI1bWY5dmpnUDhiTF9zUUcyWFQycVVQNFZxcWtoMDF3MjNSU2VhY0YtbjdRajY4?oc=5",
-   "fecha": "2026-12-07T16:40:00-03:00",
-   "fuentes": [
-    "Howl.Link",
-    "The Western Journal",
-    "The Daily Wire",
-    "The Post Millennial",
-    "Hindustan Times",
-    "Daily Mail"
-   ],
-   "otros_titulos": [
-    "Subway Hero Daniel Penny Calls Out AOC for Blasting Him When He Stopped a Murder, Says She's 'Hiding Like a Rat' After Teen Thugs Murder Asian Chef",
-    "Daniel Penny Torches AOC For ‘Hiding Like A Rat’ After NYC Subway Beating",
-    "Daniel Penny calls out AOC for her silence on brutal Jacky Liang NYC subway killing, says she’s ‘hiding like a rat’",
-    "Daniel Penny questions AOC’s silence over Brooklyn chef's death following subway attack: ‘Hiding like a rat’ | Hindustan Times"
-   ],
-   "id": "70dd959f46",
-   "tema": "democratas",
-   "calor": 1.0,
-   "puntaje": 0.845
-  },
-  {
-   "titulo": "Haley Stevens, Democratic Outcast, Plans to Meet With Trump: ‘I Admire His Strength’",
-   "resumen": "The Michigan representative, who angered her party with a late endorsement of the Republican in her state’s Senate race, said she expected to visit the president this week at the White House.",
-   "fuente": "The New York Times",
-   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPb1g4a0tSRWVseWNkYWhEejRGUUYyck9CQ1dBNlBINVdZMzFldmhhSmZlOVdKYmxXeE41bk5sZW5GbEpYbEtvUGhQVnhtTk83WkVrMnlZNXFHQjBaTUVkZXd2OVpySEQwYXQ2dFZuTnh6OURBS2lpY1R2NDJzVlAwRGZQNWt0QQ?oc=5",
-   "fecha": "2026-12-07T19:00:34-03:00",
-   "fuentes": [
-    "The New York Times",
-    "Mezha.net",
-    "NOTUS",
-    "CNN"
-   ],
-   "otros_titulos": [
-    "Haley Stevens expected to meet Trump at White House this week",
-    "Haley Stevens Plans to Meet With Trump at the White House",
-    "Haley Stevens plans to meet with Trump at White House this week"
-   ],
-   "id": "9fdf4a171f",
-   "tema": "politica",
-   "calor": 0.802,
-   "puntaje": 0.8315
-  },
-  {
-   "titulo": "Exclusive | Trump gifted Knicks jersey, first NBA championship ring during White House visit",
-   "resumen": "Trump became the first sitting president to attend a Finals game when he and his entourage took in Game 3 between the Knicks and San Antonio Spurs at MSG this past June.",
-   "fuente": "New York Post",
-   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNbGloei1nMmd5dXZKT016VVhTb2ZkR09mejNlekUtV2VzTjlkdUV2Y21NUnYxWjFOX3FvTHpJN1c4a0RUamhLcWlnNzBoYmJHX2NfVUl3VjRHRDVMS3BzV254Ml9WeXNmTndjX3hBTWlXS2hZamRCamVWLXZubTJWd2JZWDJKdWN4SlE2T29JVjRMdHNJbkI4b2VSaWlwNWo0WnZQR0QwRDVCdmZXeWZRYkhnTzNmZzc2OGRkYkJDVVg?oc=5",
-   "fecha": "2026-12-07T19:14:35-03:00",
-   "fuentes": [
-    "New York Post",
-    "The Washington Post",
-    "ABC7 New York",
-    "CNN",
-    "Bleacher Report",
-    "Yahoo Sports",
-    "NOTUS",
-    "NBC News",
-    "People.com",
-    "Forbes",
-    "Michigan Advance",
-    "Washington Times"
-   ],
-   "otros_titulos": [
-    "Trump gets Knicks championship ring as players are set to skip White House",
-    "Knicks owner James Dolan makes White House trip, presents Trump with jersey, ring",
-    "Knicks owner gifts Trump an NBA championship ring and jersey — without the players",
-    "Knicks Present an NBA Championship Ring and Jersey to President Donald Trump"
-   ],
-   "id": "ae279a9f09",
-   "tema": "politica",
-   "calor": 1.0,
-   "puntaje": 0.8277
-  },
-  {
-   "titulo": "White House says DOJ has vetted using TikTok settlement funds for Trump's DC projects",
-   "resumen": "",
-   "fuente": "ABC7 Chicago",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5MTU50T3lxRkZCV3haeG9HejlNNUE1c0xNNXEwNVotN212VlZIalJtZ2EtQlN6d295VXpBa2h1c0ZYMnpXVlJ2R0oxUkNTMlE0UnB5MTR3?oc=5",
-   "fecha": "2026-12-07T19:17:52-03:00",
-   "fuentes": [
-    "ABC7 Chicago",
-    "The Journal Gazette",
-    "WHAS11",
-    "Toronto Star",
-    "WJTV",
-    "Al Jazeera",
-    "The Washington Post",
-    "BBC",
-    "Butler Eagle",
-    "Oskaloosa Herald",
-    "Chicago Tribune",
-    "The Daily Reflector",
-    "WHIO TV",
-    "WFMZ.com",
-    "News4JAX",
-    "AP News",
-    "Audacy",
-    "Yahoo News Singapore",
-    "KEZI",
-    "WQOW",
-    "NBC Bay Area",
-    "Spectrum News",
-    "Seymour Tribune",
-    "KXLY.com",
-    "NBC News",
-    "CNN"
-   ],
-   "otros_titulos": [
-    "White House taps $300M from TikTok settlement to pay for Trump’s construction projects in Washington",
-    "White House attempting to use $300M TikTok settlement to fund Trump's arch",
-    "White House taps $300M from TikTok settlement to pay for Trump’s construction projects in Washington",
-    "White House taps $300M from TikTok settlement to pay for Trump’s construction projects in Washington"
-   ],
-   "id": "1de1042d5f",
-   "tema": "politica",
-   "calor": 0.992,
-   "puntaje": 0.8269
-  },
-  {
-   "titulo": "Trump Releases Renderings Showing Proposed Changes to Kennedy Center and Lincoln Memorial",
-   "resumen": "President Donald Trump shared before and after renderings of the Kennedy Center in Washington, DC, in Truth Social posts on Saturday, with images featuring an updated neoclassical exterior. The post PHOTOS: President Trump Shares Before and After Renderings of Kennedy Center appeared first on Breitbart .",
-   "fuente": "ARTnews.com",
-   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQNVMtVlptbDZkeWlwTU1SUkxma25GOTBQZzgxX2FNd2FrYzE2VVpLbXo2dWlhUFlPdkFJUEhGYTNBQ2V6N1p6dWs0ZUNWTk9oU3NPU2F6LWkzME9lUl9CbGtCUS1DLXEyNTI1UFk3NGxLOVFpcGJjTVdGbWVvWENudFlqbk16VFd2XzRvUEw4NFhIVDBGdHVpQk9zZnJGUHJwZGE3TVhJcjVfOVFwV0lr?oc=5",
-   "fecha": "2026-12-07T19:09:00-03:00",
-   "fuentes": [
-    "ARTnews.com",
-    "WBAL-TV",
-    "Breitbart",
-    "Forbes",
-    "WUSA9",
-    "The Washington Post"
-   ],
-   "otros_titulos": [
-    "Trump touts renderings of Lincoln Memorial promenade as next DC project",
-    "PHOTOS: President Trump Shares Before and After Renderings of Kennedy Center",
-    "Trump Shares AI Renderings Of Proposed Promenade Near Lincoln Memorial (Photos)",
-    "Trump shares plans for Lincoln Memorial promenade"
-   ],
-   "id": "b199d3a2e5",
-   "tema": "politica",
-   "calor": 1.0,
-   "puntaje": 0.8264
-  },
-  {
-   "titulo": "Trump will attend Kennedy Center Honors, White House confirms",
+   "titulo": "Chuck Schumer lays out Democratic majority’s agenda for next Congress",
    "resumen": "",
    "fuente": "The Washington Post",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQd3B3SFA0NHVCZWNGakE4RmJSUlUyLU9hYkhYNWtxUllzeDBCWHhsbE1lRmJqSGhpYkIxdENTMEdyMFVzSmpCeGkyTlhKRm16N2VpTEF3OThkVk41TklHNEljdC1aN2pxVFV3cHRNNFNZUEhpckNzRTh3aEZzZnhEZ0N3SXJaSGM4TG5wZjY1aGNaRnBUV1B1ZWxVSnJoeHZHRlpQcEZLQWxtREJqWDZhckN3?oc=5",
-   "fecha": "2026-12-07T19:01:48-03:00",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNNHlCMVpVNTczajlfSkNSa2FTRGYxb2R2ZzEwQ2ZCVGlYRUxvR0JXVklrN3lSbjVTTUFYZU5iZTdFeWo2QjdTMDBXUFYwSW1fYVhGbV9fU0lZUEZQZXBLM1R4VzhhRHYzM0VCMkFkTDBVXzIteFdzWnk5UFg0Q0pLWGQtQ3Q1Y3dpTzVNMGVUQzVSOHE4cnlRSmo1a05oeWtiMXBqcUlCdDBFYjRkdFBVVVBsYWxOVXc?oc=5",
+   "fecha": "2026-12-07T22:46:12-03:00",
    "fuentes": [
     "The Washington Post",
-    "Yahoo",
+    "The Fiscal Times",
     "USA Today",
-    "azcentral.com and The Arizona Republic",
-    "LiveNOW from FOX",
-    "PBS",
-    "NBC News"
+    "The Bulwark",
+    "Slow Boring"
    ],
    "otros_titulos": [
-    "Trump presents Kennedy Center honorees with medals at White House",
-    "Trump presents Kennedy Center honorees with medals at White House",
-    "Trump presents Kennedy Center honorees with medals at White House",
-    "Trump hosts Kennedy Center honorees at White House"
+    "Schumer Lays Out Senate Democrats' 2027 Agenda",
+    "Chuck Schumer lays out Democrats' top priorities in the new Congress",
+    "Chuck Schumer and the Twilight of the Boomers",
+    "What I learned from Chuck Schumer"
    ],
-   "id": "48dd9158d1",
-   "tema": "politica",
-   "calor": 1.0,
-   "puntaje": 0.8247
+   "id": "418352ceaf",
+   "tema": "democratas",
+   "calor": 0.649,
+   "puntaje": 0.7546
   },
   {
    "titulo": "Trump grants visas to families of subway attack, Brooklyn building collapse victims, Mamdani says",
-   "resumen": "",
+   "resumen": "President Trump granted Mayor Zohran Mamdani's request to provide U.S. visas for the family of the man brutally murdered on a NYC subway platform. The post Trump Grants Mamdani’s Visa Requests for Families of Jacky Liang and Flatbush Building Collapse Victims appeared first on Breitbart .",
    "fuente": "WJHG",
    "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNSThpbU5WaU1Td21fRWJXMWVGUjJjeFVqWlRmdnJTQmpOa3pLZzIzbWdHc05iS1pqcm5tZG9sYTVHYVh4U3I2SVljbTA2OXFpMEcydzY5d1d3bTRCZF9nZkk5c2ppNkJGQkZ6UV9kQ0UtajZmYkxjT3hLZEVyVzFZcmhYVS01b0VmREl0Sll4Tk1faEI0VzJmVmR2ZG5xeDV1NGFpN05hbFhhT09UQ2VuQTFhN1RkY0g1R0RITV9UdmdkV0FlWGs1Y2xxYXR3Z2t4NlJZ0gHTAUFVX3lxTE1JOGltTlZpTVN3bV9FYlcxZUZSMmN4VWpaVGZ2clNCak5rektnMjNtZ0dzTmJLWmpybm1kb2xhNUdhWHhTcjZJWWNtMDY5cWkwRzJ3Njl3V3dtNEJkX2dmSTlzamk2QkZCRnpRX2RDRS1qNmZiTGNPeEtkRXJXMVlyaFhVLTVvRWZESXRKWXhOTV9oQjRXMmZWZHZkbnF4NXU0YWk3TmFsWGFPT1RDZW5BMWE3VGRjSDVHREhNX1R2Z2RXQWVYazVjbHFhdHdna3g2Ulk?oc=5",
    "fecha": "2026-12-07T17:40:54-03:00",
    "fuentes": [
     "WJHG",
     "Stamford Advocate",
+    "Breitbart",
     "News India Times",
+    "News Channel 6 | Wichita Falls, TX",
     "New York Daily News",
-    "Tippah News",
     "Washington Examiner",
     "Revolt TV",
-    "The American Bazaar",
-    "ABC7 New York",
-    "Yahoo"
+    "The American Bazaar"
    ],
    "otros_titulos": [
     "Trump grants visas after Brooklyn collapse that killed 8, including son of Connecticut woman",
+    "Trump Grants Mamdani's Visa Requests for Families of Jacky Liang and Flatbush Building Collapse Victims",
     "NYC Mayor Mamdani speaks to Trump, secures visas for families of Flatbush building collapse victims, Jacky Liang",
-    "Trump grants visas for family of Jacky Liang and building collapse victims at Mamdani’s request",
-    "Mamdani says Trump will secure temporary visas for family of NYC subway homicide victim and Flatbush collapse families"
+    "Trump grants visas to families of subway attack, Brooklyn building collapse victims, Mamdani says"
    ],
    "id": "cf1d8f2a5e",
    "tema": "democratas",
    "calor": 1.0,
-   "puntaje": 0.8058
+   "puntaje": 0.7536
   },
   {
-   "titulo": "Trump threatens removal of US troops from around the world if government shuts down - ABC News",
-   "resumen": "President Trump issued his threat on social media just days before funding is set to expire.",
-   "fuente": "ABC News - Breaking News, Latest News and Videos",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQZzhKTHFPTDE2Wm1BcUtESUozZ2dRdFFoUnRnUk51SjRWV3RTSmNDbFV1d2NvaGtwV3JPeVhsN0hHUGZXc0kzZ1ZDeU5JVUgxRmxHQUJOVWhFYnJWczFYWkZFRzNjRGJGNGxqMnV2cldySzBZNjNJNzRwdnJyX05ibWo5bVFUUTNnQkx6aTRaaElDUlBHd1hRNk9xcElKUDh3eXU1ZTVLTdIBrAFBVV95cUxPcjJLaXRwUGlBVTI3RHE2a0swZmtwMU5FTldIX1BxbEdjUTJ3cUsxcmo2MXRwSlRRMU9kMFpXX1NfSUlYU0l6MVltQS1iTkctcnd4TUNsMmtWajh5dFpTOEx6YWFQNHlrbE5iRmJqNnpTRUljNE1NUHkzQlZrQ1I1d0ZXY1F3UVJWQUltVmZCX2RJdnRtRnpBRXdCd1JvdDFQUzdFVTBfYmllZGdr?oc=5",
-   "fecha": "2026-12-07T18:43:37-03:00",
+   "titulo": "Hegseth readies memo to suspend all Ukraine support if government shuts down",
+   "resumen": "Defense Secretary Pete Hegseth has prepared a memo that would suspend all of the Pentagon’s activities in support of Ukraine if the U.S. government shutdown transpires this Friday, according to a copy of the directive obtained by The Hill on Monday. Hegseth said in the 1-page memo that U.S. European Command and other components of...",
+   "fuente": "The Hill",
+   "link": "https://thehill.com/policy/defense/6264787-hegseth-memo-suspends-ukraine-aid/",
+   "fecha": "2026-12-07T22:03:39-03:00",
    "fuentes": [
-    "ABC News - Breaking News, Latest News and Videos",
-    "The New York Times",
-    "Forbes",
-    "WSJ",
-    "The Kyiv Independent",
-    "CNN",
-    "Bloomberg.com"
-   ],
-   "otros_titulos": [
-    "Trump Threatens to Halt Foreign Aid if the Government Shuts Down",
-    "Trump Threatens Relocating U.S. Troops And Cutting Off Ukraine Funds If Government Shuts Down",
-    "Trump Threatens to Pull Troops and Cut Foreign Aid if Government Shuts Down",
-    "Trump says US could halt Ukraine aid, withdraw troops overseas if government shuts down"
-   ],
-   "id": "a01a84f53b",
-   "tema": "cultura",
-   "calor": 0.802,
-   "puntaje": 0.7809
-  },
-  {
-   "titulo": "Gas Prices Regionally Remain Below $3.40 A Gallon",
-   "resumen": "",
-   "fuente": "WKDZ",
-   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQOVZZNkE2cjNLQ1pDVTNIZ2FYTU5ZM2pleEtveUFIdWNoQkhhMWM3cUZnV0lWai1lLU41VkkyNEo1M3dteEEtcmlYWXlrRXBqeHA0UzdYVlNtWUpsUDZ5VGhCVWNVY1lqcjh3VGV4dWloYWZMa1FsdUR4MWd2c1ZVVVFrUHRLTEdHbjBWX09ybDYzbUR2US0wemp1RlI?oc=5",
-   "fecha": "2026-12-07T19:24:53-03:00",
-   "fuentes": [
-    "WKDZ",
-    "Sun Sentinel",
-    "104.9 The Wolf",
-    "WFTV",
-    "WIBW",
-    "The Quad-City Times",
-    "ABC7 WWSB",
-    "PennLive.com",
-    "Forbes",
-    "Oswego County Today",
-    "Cobb Courier",
-    "CBS News"
-   ],
-   "otros_titulos": [
-    "Florida gas prices edging up after dipping near $3 a gallon",
-    "Peoria gas prices fall another 6 cents, remain 81 cents higher than last year",
-    "Central Florida gas prices dip to $3.39-$3.45 per gallon today",
-    "Gas prices dip below $3 a gallon at some Topeka stations"
-   ],
-   "id": "476246edea",
-   "tema": "economia",
-   "calor": 0.175,
-   "puntaje": 0.7718
-  },
-  {
-   "titulo": "Trump Threatens to Blow Things Up If He Triggers Government Shutdown",
-   "resumen": "",
-   "fuente": "New York Magazine",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNa2tvOVdWUDJybW11TGN4MUpZR2puWDJIOVJSREV3SndzZnJNX2VlbERGU1pfN0J5ejlPbnZyRGFWWFdOelFXT202SDEweS1Ic0poTEp5MUpicnV1cHBQUTRIa3YwTjhza0M1UE8zQ3VYYW9pcHhzYTM4SGFMNzBiU0tuRzZOdHNFcnEyUFpodXVHZnBtVktydzN0c1JocWFtODlV?oc=5",
-   "fecha": "2026-12-07T19:00:37-03:00",
-   "fuentes": [
-    "New York Magazine",
-    "EL PAÍS English",
-    "Yahoo"
-   ],
-   "otros_titulos": [
-    "Trump threatens to pull troops from around the world and halt aid to Ukraine if Democrats force government shutdown",
-    "With a government shutdown looming, Congress remains divided and Trump threatens to end foreign aid"
-   ],
-   "id": "b548f74ddf",
-   "tema": "politica",
-   "calor": 0.802,
-   "puntaje": 0.7715
-  },
-  {
-   "titulo": "Questions mount after Chuck Schumer announces 2028 retirement",
-   "resumen": "",
-   "fuente": "WGRZ",
-   "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPS3FFOGU2MWROaW9CVHhXU0NJUE9YTTJsbGtsMDgyMmpwOXpNaG1aX1JzVkVCSUdhMnprTDY3MVBrbThBcGZQNzRkRVFrZGJGQ1NVYzZ5Nm5qaGFBOW94S2ZkLUVlbWlIME1QV1MzRHV2R0I0aFNTaVJMQ1BEb1JwZ1hmeDFseXA3cHhjMTB3bjZkVmdNQXFFcTYzVW1kWG1tVFkta2Q1T2dVVy1FaE9sLTlRcmg3SnUwNWV0UHFHa291Rzc3S0xIMkc3cVhCVkp0OG1ZQV9MVnZucVpud1MtcEE3VndXTXdFdV9ZUF9mNDV4UQ?oc=5",
-   "fecha": "2026-12-07T19:24:00-03:00",
-   "fuentes": [
-    "WGRZ",
-    "cbs19.tv",
     "The Hill",
-    "Fox Business",
-    "WHAS11",
-    "Democracy Now!",
-    "USA Today",
-    "Newsmax",
-    "Denver Gazette",
-    "KERN Radio",
-    "FOX 9 Minneapolis-St. Paul",
-    "CBS News",
-    "CNN",
-    "The Journal News | lohud.com",
-    "Benzinga"
+    "www.thenationalnews.com",
+    "The New York Times"
    ],
    "otros_titulos": [
-    "Sen. Chuck Schumer announces retirement plans after 50-year political career",
-    "Sen. Chuck Schumer retiring from Senate in 2028",
-    "John Catsimatidis eyes Senate seat as Chuck Schumer plans 2028 retirement",
-    "Democratic Senate leader Chuck Schumer announces retirement in 2028"
+    "Trump threatens foreign aid cuts and ending Ukraine support if government shuts down",
+    "Trump Threatens to Halt Ukraine Aid if Government Shuts Down"
    ],
-   "id": "3cd231760d",
+   "id": "9b7f387c00",
    "tema": "politica",
-   "calor": 0.404,
-   "puntaje": 0.764
+   "calor": 1.0,
+   "puntaje": 0.7482
   },
   {
-   "titulo": "Mayor Zohran Mamdani Gets Visa Requests Granted as President Trump Offers to Fight NYC Crime",
+   "titulo": "Congress is running out of time for a deal to avoid a government shutdown",
    "resumen": "",
-   "fuente": "Yahoo",
-   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOWDZ4OU10UVY3V01XTUJvQnJFeU1mNmpMOFVOeGFfaVpWLWVPbm5nSFpOeHFEbi1JRWJIYzViWmZqMWt2R2djb1VKdzhfWF9sdzVXYXhkU0Y4X1RzelF6MkE2aHZKN3hmN3VRdDkwT1ZsaThldXVFdDkwTXo2S3lVcDAyZ1BUci1DVl9wOA?oc=5",
-   "fecha": "2026-12-07T13:27:10-03:00",
+   "fuente": "The Washington Post",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPakd5NnhNaDZSczJoc1V0ekNVZU5FMEJVX0hTTllFQ1lXamNqY3VhejhpaHVtS2tYdmJrZ2JNeW1VSkhXTG1jOWp0bFQ1ZEx3NEp1UWZKVmlpRzFRUXdtcXJ2cHZVZWRTLTFBbGl3M3RMSjZPMWVwR3BsTy1ESExCT0xEOTVSSld2MkZfbkREV1M5Z0FLN3BIaFJKVzRGazJic0Z4Ti1acFVoRHAyWkNjSUg3aDNnQUxLLTlZ?oc=5",
+   "fecha": "2026-12-07T22:40:08-03:00",
    "fuentes": [
-    "Yahoo",
-    "Crain's New York",
-    "The Source Magazine",
-    "The Jerusalem Post"
+    "The Washington Post",
+    "KTVN",
+    "cbs19.tv",
+    "weareiowa.com",
+    "kcentv.com",
+    "WUSA9",
+    "WSMV",
+    "National League of Cities",
+    "The Hill",
+    "WPEC",
+    "NonStop Local Billings",
+    "KYMA",
+    "Baltimore Sun",
+    "NBC Montana",
+    "KRCR",
+    "KBAK",
+    "KVII",
+    "13WHAM-TV"
    ],
    "otros_titulos": [
-    "Trump offers Mamdani D.C.-style intervention to fight NYC subway crime",
-    "NYC Mayor Zohran Mamdani Secures Visas From President Trump for Grieving Families",
-    "Donald Trump tells Zohran Mamdani he is ready to fight NYC crime, including on subway system"
+    "Potential government shutdown looms",
+    "Congress faces Friday deadline to avoid government shutdown as Democrats push to end Iran war",
+    "Congress working to avoid government shutdown",
+    "Congress faces Friday deadline to avoid government shutdown"
    ],
-   "id": "8ad0223713",
-   "tema": "democratas",
+   "id": "f7610ce226",
+   "tema": "politica",
+   "calor": 0.345,
+   "puntaje": 0.7457
+  },
+  {
+   "titulo": "Trump threatens troop withdrawals if Democrats force shutdown",
+   "resumen": "Donald Trump warns a government shutdown would force U.S. troops to withdraw from Asia, Europe and Africa and halt foreign aid, including to Ukraine.",
+   "fuente": "The Times",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNT2dMZVdnSHRGUWtZdUwxUzh5eE9zV05pVFNkSDJnNTR0NkZHb21PQm91Ymdha2xlU0hiWURCRURHdU5RRzRIS2lsTk9LWFhJZnBtOU5GSXVpTldtcnRwSmppUm82eGd2aFNxM0R0U0NDTWFFblA1b2dzVUdaSGxpTzU1NTN5VzloRXphTjdneFJwa0pTeEJ1cHdxVzJjb3h6OXNQWk1RWUxJTXM?oc=5",
+   "fecha": "2026-12-07T18:41:18-03:00",
+   "fuentes": [
+    "The Times",
+    "The Hill",
+    "Fox News"
+   ],
+   "otros_titulos": [
+    "Trump warns shutdown would force troop withdrawals, cuts to foreign aid",
+    "Trump warns Democrats forcing government shutdown would trigger overseas troop withdrawals, halt foreign aid"
+   ],
+   "id": "bee8b1f1b8",
+   "tema": "politica",
+   "calor": 0.937,
+   "puntaje": 0.7417
+  },
+  {
+   "titulo": "Vice President Vance and the Universal Destination of Goods",
+   "resumen": "Breitbart News will bring together senior political and business leaders from the United States and Europe to discuss the future of transatlantic relations, economic security, and strategic priorities in a summit featuring Vice President JD Vance. The summit will take place in Athens, Greece, on February 17th and 18th, 2027. The post Vice President JD Vance Will Headline Breitbart News European Su",
+   "fuente": "Catholic World Report",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOSFphOXVnaHFsLUNHZXR4VkdfOEswczNyQ1ZtT2R6SHJiYldnNlV6LTVicXRkMGpESVZmSk4wNUlDVmpHdGZHMjRLWklCMm5FeU9ONUQ2YmFyV25WdGZLeWdjV3lSSVF0YlE2UkZsVUY1ZkF3MnFPOW05V3AzdzR1YjVLR05XM1NySFQyMTQySnFodXZiMjNsZzZKZk9qVzVUcW1scGc5eVYxWGM?oc=5",
+   "fecha": "2026-12-07T22:27:39-03:00",
+   "fuentes": [
+    "Catholic World Report",
+    "C-SPAN",
+    "The Daily News | Texas' Oldest Newspaper",
+    "GreekReporter.com",
+    "The White House (.gov)",
+    "WKNO FM",
+    "Breitbart"
+   ],
+   "otros_titulos": [
+    "Vice President Vance Announces New Fraud Elimination Actions",
+    "US Vice President JD Vance holds a press conference at the White House",
+    "US Vice President JD Vance to Visit Greece in February 2027",
+    "Vice President JD Vance Holds a Fraud Task Force Press Conference, Dec. 7, 2026"
+   ],
+   "id": "5cc1e304c9",
+   "tema": "politica",
+   "calor": 0.299,
+   "puntaje": 0.7336
+  },
+  {
+   "titulo": "Congress Struggles to Finalize a Plan to Avert a Shutdown",
+   "resumen": "",
+   "fuente": "The Fiscal Times",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPV2N4d1hVNDQ2alBHY0EtRElpMHVMSnVpVXM2VG5vRmFwdjY3dkM3dWNGQlhUZ2huV3pWVnJYLWpjY0RBQUxpVFZsTlFFdTNQV2dZbFp5aGV2eWxHZlFqeWRaMVZDVEl0TEpFS3Q5Rk9LZ3VLY212SWdQNWtYcGFfVlc0SFpmdF9HY3JpZ0hHSWpxVEk?oc=5",
+   "fecha": "2026-12-07T21:01:01-03:00",
+   "fuentes": [
+    "The Fiscal Times",
+    "Reuters",
+    "The Guardian"
+   ],
+   "otros_titulos": [
+    "Hemp, Iran War, food stamps: what is in play as Congress weighs 'mega bill' to avert shutdown",
+    "Trump threatens to withdraw Ukraine aid and US troops if Congress doesn’t avert shutdown"
+   ],
+   "id": "2f8b9f585c",
+   "tema": "politica",
    "calor": 1.0,
-   "puntaje": 0.74
+   "puntaje": 0.7336
+  },
+  {
+   "titulo": "White House defends using TikTok settlement to fund makeover projects in DC",
+   "resumen": "",
+   "fuente": "CBS News",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQWZ5NFlrUm9BaEpwbWk1Nk85QnFfTkdnWUV5Y1JvM2RVT090RXhRbmItcjJpTmZUQXVRNVJvVFdlb2lBekpFa0gxbUtXWGhaNk8wMXcwaEVWOElnbVphYXdKSmNuRTFxWEo1TUoxMFlKdkppWG00WnV2SDBzeGFoTkFjNldwbUJGMEVzYWJtU3F1TW9PQmtFMUc2SmhyQ2I3MDJPUkJ2Y0tlOFRpbjRNLWx4Q0g?oc=5",
+   "fecha": "2026-12-07T20:15:00-03:00",
+   "fuentes": [
+    "CBS News",
+    "ABC7 Chicago",
+    "Newsweek",
+    "ABC News - Breaking News, Latest News and Videos"
+   ],
+   "otros_titulos": [
+    "White House says DOJ has vetted using TikTok settlement funds for Trump's DC projects",
+    "JD Vance Defends Using $300M TikTok Settlement for Trump’s DC Makeover",
+    "White House says DOJ has 'thoroughly vetted' using TikTok settlement funds for Trump's DC beautification projects - ABC News"
+   ],
+   "id": "2648eed9a0",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.7295
   },
   {
    "titulo": "Vietnam announces new 86-story Trump Tower in Hanoi",
    "resumen": "",
    "fuente": "The Washington Post",
    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUHdsT01hWUtfdENFVGxtZlF2Z3NhdnFZVVlPNDRmN0RpaVRaTjUzTzFydkJEV1lDNmRab3BkRUs0MDVIZTQ3T25SWTBBNXBUdktqVFBsV1pVQVd2el9TTlBRdmFYUTAyQ1dqMHJScE1TZGQzalR1Q3RkYlZXSzZmMldoU3NGeGotdzYwRURUSTA4VnZjVFdwc01JNWhVdw?oc=5",
-   "fecha": "2026-12-07T19:35:52-03:00",
+   "fecha": "2026-12-07T22:36:10-03:00",
    "fuentes": [
     "The Washington Post",
     "ИФЗ РАН",
@@ -492,308 +634,700 @@
    "id": "82064c9c81",
    "tema": "economia",
    "calor": 0.802,
-   "puntaje": 0.7264
+   "puntaje": 0.7162
   },
   {
-   "titulo": "Hochul says she’ll raise taxes on New York businesses and the wealthy to fund free childcare",
-   "resumen": "New York Gov. Kathy Hochul says Trump's tax cuts gave corporations windfalls, justifying her tax hike on businesses and the wealthy to fund childcare.",
-   "fuente": "Gothamist",
-   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNUnM0MjBzTFRDc0s3TmJrYkVlNlVLYVd3MmtSYzdZcVZ6OVRqZUFWUmhPRUxUenRQUi01d013OHowN2JiVjN5SjFtaWFhZDNpZU5CUEpkSVJqLW9qNGlUNnBLQXRqRjNnXzBlRjdETklmNVZvVFhsb2lrRW85UmJ3M05xUWE1T1pjVEVnOHFpLWFfYnFWZ3FLTEhPeVBNbndRaWNOMHRRODk2RnJ5SG1oQkw5aVFwWVhabmhR?oc=5",
-   "fecha": "2026-12-07T18:23:00-03:00",
+   "titulo": "Trump says he’s ‘entitled’ to use TikTok settlement money for triumphal arch",
+   "resumen": "President Trump said Monday that he’s “entitled” to use the TikTok settlement money for his planned triumphal arch and other D.C. projects. \"I made $10 billion for the country with that, and I'm entitled to use it for the enhancement of Washington and the triumphal arch would be a tremendous enhancement,\" Trump said on the...",
+   "fuente": "The Hill",
+   "link": "https://thehill.com/homenews/administration/6264820-trump-tiktok-settlement-arch/",
+   "fecha": "2026-12-07T22:38:06-03:00",
    "fuentes": [
-    "Gothamist",
-    "Idaho State Journal",
-    "Forbes",
-    "Fox News"
-   ],
-   "otros_titulos": [
-    "New York governor wants to raise taxes on big businesses and the wealthy to pay for free child care",
-    "Hochul Proposes Raising Taxes On The Wealthy And Big Businesses To Pay For Childcare",
-    "Hochul defends New York tax hike to raise billions for free childcare, citing Trump law as justification"
-   ],
-   "id": "b6d756c93e",
-   "tema": "politica",
-   "calor": 0.802,
-   "puntaje": 0.7161
-  },
-  {
-   "titulo": "Texas Democrats Weigh in on San Antonio ICE Shooting",
-   "resumen": "",
-   "fuente": "The Texan",
-   "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPOVIwU0xHNS05NmFaWlZ4UzdxMnRHNHBCMzlWZXlTSkdYMjBxM3BNMzF1UzlhMUhyVWFrZU9YdW8xRzlPbGFvZlo5cjM4c2dyNmw1WjAzanY3SnRRb19YaG5NQTJLTWw3T0p6b1FEZWhGa0tyVkk3MnUzQXdlTTk4MXg2V2JUbENZYzUxY0ZMTEw4Q3QwSU00bjlyQ3lGQkdYYldYR3pDVVljYUtZd213NWFnYjJXRmttcDRsOURwNGI5OU5oQzhFWjBjd09pNWdTbW9IM2RId0RTNmctazZQeENrQjJ1WnM1b0hST0dn?oc=5",
-   "fecha": "2026-12-07T18:05:00-03:00",
-   "fuentes": [
-    "The Texan",
-    "KSAT",
-    "The Texas Tribune",
-    "CNN",
-    "Wisevoter",
-    "Cato Institute"
-   ],
-   "otros_titulos": [
-    "How Gina Hinojosa, James Talarico, other local leaders react to ICE shooting in San Antonio",
-    "San Antonio ICE shooting draws scrutiny from local prosecutors",
-    "\"It was a matter of time\": Mayor of San Antonio responds to ICE shooting and outstanding questions",
-    "Texas Voters Oppose San Antonio ICE Detention Center, Poll Finds"
-   ],
-   "id": "fb74e30bd4",
-   "tema": "democratas",
-   "calor": 0.175,
-   "puntaje": 0.6998
-  },
-  {
-   "titulo": "Trump wants to fund his arch with TikTok settlement money. Critics call it illegal",
-   "resumen": "The White House has confirmed reports that it plans to fund President Trump's D.C. arch with $300 million from a recent settlement with TikTok over children's privacy violations.",
-   "fuente": "NPR",
-   "link": "https://www.npr.org/2026/12/07/nx-s1-6067974/trump-wants-to-fund-his-arch-with-tiktok-settlement-money-critics-call-it-illegal",
-   "fecha": "2026-12-07T18:38:10-03:00",
-   "fuentes": [
-    "NPR",
-    "The Guardian",
-    "Reuters"
-   ],
-   "otros_titulos": [
-    "Trump administration plans to use $300m TikTok settlement to fund DC arch",
-    "Trump administration to use millions from TikTok settlement for triumphal arch"
-   ],
-   "id": "0bf48d9eaa",
-   "tema": "politica",
-   "calor": 0.977,
-   "puntaje": 0.6946
-  },
-  {
-   "titulo": "Champaign gas prices drop 13 cents, nearing national average",
-   "resumen": "",
-   "fuente": "The News-Gazette",
-   "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPOE1uZl9kUmpKbEJGckdBNllEVm5wRFhZWURLNzkwY1haTFVZal9ReHp0REloOEtBWFhvQ1E5blowTmQ1cHVGTldQR0oxRlNDZXpfa2NrV3dkcHAwTFdlRDN2WEZFdjZBdkREbHdSZFlIVEZ2SWJQMjV3b2dUNl8tbnZzdURPT0dhdVJoM2xpUThsUmhmRWkwalhuWWNSSXMtN0VWTTNlUjkwY2dPdFFRQXp2aHVUMWFnRkZybDN1aWt1Vm1FZWl5dDJhNlRtNmRVWEdPOVE0Y2RrSVVsekZkdXZqVnBRVHNBdDZUcHRFWms1V3phTmFn?oc=5",
-   "fecha": "2026-12-07T19:26:00-03:00",
-   "fuentes": [
-    "The News-Gazette",
-    "Big Country News |",
-    "CSP Daily News",
-    "KHGI",
-    "Dailyfly News",
-    "Yahoo",
-    "KRIS 6 News Corpus Christi",
-    "KMTR",
-    "norfolkneradio.com",
-    "KFXL",
-    "Cap City News",
-    "WDEF",
-    "KTVB",
-    "rocketcitynow.com",
-    "FOX 2 Detroit",
-    "WLUK",
-    "WZZM13.com"
-   ],
-   "otros_titulos": [
-    "Some Holiday Cheer! Idaho Gas Prices Drop 21 Cents to Match National Average at $3.47 per Gallon",
-    "Gasoline prices drop 30 cents a gallon",
-    "Nebraska gas prices down 12 cents to $3.22 a gallon",
-    "AAA: Idaho Gas Prices Drop 21 Cents, Match National Average"
-   ],
-   "id": "78476d81f1",
-   "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.6837
-  },
-  {
-   "titulo": "Vance Defends Jensen Huang and Calls on Congress to Strengthen Export Controls",
-   "resumen": "Vice President JD Vance, who has deep ties to Silicon Valley, played a key role in the reinstatement of Mr. Huang as the head of Nvidia.",
-   "fuente": "The New York Times",
-   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBmVWFJYjNWVDB1N0U0cy1CQjJaQ2JmZEJCMGFKMmVlTkRDTmtGYXVBTi1nQkFtUE9hUGxxNk0xZElFc1ZBS3diMTJsV3NmTW5fU0xzc0xXb2NyQ3U4eWZMd2lXUDJpQmlvVVNIOFFoYXU1eU5hZ0J6bTFNWlFvZw?oc=5",
-   "fecha": "2026-12-07T19:16:39-03:00",
-   "fuentes": [
-    "The New York Times",
-    "Forbes",
-    "ANI News",
-    "Quartz",
-    "C-SPAN",
-    "Fox News",
-    "Newsweek",
-    "Yahoo",
-    "CNBC"
-   ],
-   "otros_titulos": [
-    "Vance Defends His Push To Reinstate Huang",
-    "\"Jensen Huang not under investigation, hasn't been\": JD Vance defends Nvidia CEO; urges Congress to strengthen export controls",
-    "JD Vance urged Congress to strengthen AI chip export controls after Jensen Huang's testimony",
-    "VP Vance Says NVIDIA CEO Jensen Huang Wasn't Under Investigation, Pushes for Tighter Export Controls"
-   ],
-   "id": "92e0dab949",
-   "tema": "politica",
-   "calor": 0.24,
-   "puntaje": 0.6762
-  },
-  {
-   "titulo": "Congress Divided Over Stopgap vs Mega Bill as Shutdown Looms on Dec. 11",
-   "resumen": "",
-   "fuente": "Forth.News",
-   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE4tcGx4ZjhIbDQtbUZJRkhfMnJiYm5sLXVyWllaMWV3X2dPeDkwbzRIQjNWMmM1STMwaXFyY0ZyNEtraWZkWHpWV0tFTElSUHRUdVZVdk1oTWcwNTBNU1U2VlNn?oc=5",
-   "fecha": "2026-12-07T19:08:50-03:00",
-   "fuentes": [
-    "Forth.News",
-    "Fresno Bee",
-    "Sacramento Bee",
-    "Reuters",
-    "Berkshire Eagle"
-   ],
-   "otros_titulos": [
-    "Factbox-Hemp, Iran War, food stamps: what is in play as Congress weighs 'mega bill' to avert shutdown",
-    "Factbox-Hemp, Iran War, food stamps: what is in play as Congress weighs 'mega bill' to avert shutdown",
-    "Hemp, Iran War, food stamps: what is in play as Congress weighs 'mega bill' to avert shutdown",
-    "Another government shutdown looms on Dec. 11"
-   ],
-   "id": "598938955e",
-   "tema": "politica",
-   "calor": 0.228,
-   "puntaje": 0.672
-  },
-  {
-   "titulo": "Will Ocasio-Cortez Seek Schumer’s Seat? Here’s Who Else Might Run.",
-   "resumen": "If Representative Alexandria Ocasio-Cortez does not enter the race, the Democratic field may be crowded.",
-   "fuente": "The New York Times",
-   "link": "https://www.nytimes.com/2026/12/07/us/politics/schumer-senate-seat-aoc-potential-candidates.html",
-   "fecha": "2026-12-07T18:51:50-03:00",
-   "fuentes": [
-    "The New York Times",
-    "immigration-analytics.com",
     "The Hill",
-    "The Seattle Times"
+    "Breitbart",
+    "Spectrum News"
    ],
    "otros_titulos": [
-    "Ocasio-Cortez on Immigration: Her Record as Schumer’s Seat Opens",
-    "Will AOC run for Schumer’s Senate seat in 2028?",
-    "Will Ocasio-Cortez seek Schumer’s seat? Here’s who else might run"
+    "Trump Administration Plans to Fund Triumphal Arch with TikTok Settlement Money",
+    "White House defends use of TikTok settlement money for Trump arch"
    ],
-   "id": "de92f335cf",
-   "tema": "democratas",
-   "calor": 0.0,
-   "puntaje": 0.6691
-  },
-  {
-   "titulo": "Chuck Schumer to retire in 2028, shutdown deadline looms",
-   "resumen": "",
-   "fuente": "FOX 5 Atlanta",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE04VkFtbE1fcktqVi1oVGhpRVhTSkxmZFhpNjl4M1hQTzVsVVd0WldsZUtBOHh4X1BrYkt1M0lyVTF5ek1yN0xGc3JlUVhHZmRoTDBOVm4xOXV2VFJoOWdNNU1uUzHSAWpBVV95cUxNV19sd1ROWUdHeEhGZGdjY2lvMW0wNnJNTWVoXzlIVTk5X3VzdGY3UTVpMzNpV0ZiMDVlQ2dLZk5Vdmh0aFRLdGRqdmdoNVRXM2o5Qk9vbkJCRmpYU0RYZkpJblFrNFNsVzZB?oc=5",
-   "fecha": "2026-12-07T18:22:23-03:00",
-   "fuentes": [
-    "FOX 5 Atlanta",
-    "Washington Jewish Week",
-    "Taipei Times",
-    "Radio Catskill",
-    "WBKB11.com",
-    "Lee News Central",
-    "Axios",
-    "TODAY.com",
-    "Hawaii Tribune-Herald",
-    "Reuters",
-    "Time Magazine"
-   ],
-   "otros_titulos": [
-    "Sen. Chuck Schumer to Retire, Won’t Run for Re-Election in 2028",
-    "US Senator Chuck Schumer to retire at end of term",
-    "​Democratic Leader Chuck Schumer to Retire at the End of 2028",
-    "Chuck Schumer to retire in 2028, ending almost 50 years in Congress"
-   ],
-   "id": "ed95f2f4f5",
-   "tema": "politica",
-   "calor": 0.0,
-   "puntaje": 0.6689
-  },
-  {
-   "titulo": "Dems’ crime double standard on display in wake of Chinese migrant murder, lawmakers decry",
-   "resumen": "Republican lawmakers claim a double standard over Jacky Liang's NYC subway death, contrasting it with Democrats' condemnation of Daniel Penny in 2023.",
-   "fuente": "Fox News",
-   "link": "https://www.foxnews.com/politics/dems-crime-double-standard-display-wake-chinese-migrant-murder-lawmakers-decry",
-   "fecha": "2026-12-07T18:01:27-03:00",
-   "fuentes": [
-    "Fox News"
-   ],
-   "otros_titulos": [],
-   "id": "07fe0f702e",
-   "tema": "democratas",
-   "calor": 0.93,
-   "puntaje": 0.6633
-  },
-  {
-   "titulo": "Stock markets are tuning out Trump on tariffs",
-   "resumen": "",
-   "fuente": "The Economist",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOOFEtdWcxekdjaWVDU0h6bTRMWHplaGZPcnhINU5aNl94MEdfaVJKbkhYX01FVmtXRGlrOHY1ekxhb25uRHd3cDFpYktRZENiaEIxZWtYZHBPM3lzSXBLblk4dTNVMURIZUpkVm9TeXdIeng1R29GQm9FcVZ3em4xRXJSS2FFX2lGZmlBazJYTi1MR2VXVVdxamhlVkVWRlVJcDJ5Y2dnVQ?oc=5",
-   "fecha": "2026-12-07T18:49:59-03:00",
-   "fuentes": [
-    "The Economist",
-    "Yahoo Finance"
-   ],
-   "otros_titulos": [
-    "Trump Tariffs Keep Kia’s Global Electric Van Out Of The US"
-   ],
-   "id": "82bd961d7e",
-   "tema": "economia",
-   "calor": 0.802,
-   "puntaje": 0.6557
-  },
-  {
-   "titulo": "Mike Waltz’s return to White House as press secretary marks major comeback",
-   "resumen": "",
-   "fuente": "MS NOW",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbmhiUTc3ZU9fdG9nQ2E1UlVQdkZLb0dyM1A4ZUJEdGk4Nk04dHBQUlpfTU9WdUJScVlpaXhIaFNMcmVHUWFib2lkUFFVMV9Bd3BrZU1sR0ZFRUVVc2JjWGJLMmZqNmNDa3dSaUk0c1d6bjdHSHF5UWRZMjltNld1dU1aYm1iUkFHYVRQN3Y5VXRLTkliY3hhcGNzQjlLTVJxQUgwemNDa05ldw?oc=5",
-   "fecha": "2026-12-07T17:15:34-03:00",
-   "fuentes": [
-    "MS NOW",
-    "PRWeek",
-    "Reproductive Freedom for All",
-    "C-SPAN",
-    "WNDB - News Daytona Beach",
-    "FOX 10 Phoenix"
-   ],
-   "otros_titulos": [
-    "5 things to know about new White House press secretary Michael Waltz",
-    "Reproductive Freedom for All Slams Anti-Abortion Record of New White House Press Secretary Mike Waltz",
-    "Incoming White House Press Secretary Mike Waltz Speaks About Being Offered the Job",
-    "Mike Waltz, Former FL-6 Congressman, Named White House Press Secretary - WNDB"
-   ],
-   "id": "61d8997a79",
-   "tema": "politica",
-   "calor": 0.0,
-   "puntaje": 0.6533
-  },
-  {
-   "titulo": "Vance blasted for praising Trump on issue that fueled GOP’s midterm wipeout",
-   "resumen": "",
-   "fuente": "SILive.com",
-   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNZUtFSXRMYmd3QjQtdWNLNy13Zl9mZko0ZlJTRnRldVJhX091MW81WENHc0VmUERXQWlLV2Vsc1ZwN3BwYlc4a3gwZU5GMGxmN0hseUNVU3VzWDN3MHpYQko4Qm9QNjZHcVdPbkZvQmhWS1ppd1dsSFFKc2xwZzFSMkVmZXdVOUpqQmpqWjhDWC1tSUNsOFpqeE4xREtEMDVYSnU1TnZaRlkwaGFpbkRUX2N0WF92M256eWVR?oc=5",
-   "fecha": "2026-12-07T18:12:00-03:00",
-   "fuentes": [
-    "SILive.com",
-    "NJ.com"
-   ],
-   "otros_titulos": [
-    "Vance blasted for praising Trump on issue that fueled GOP’s midterm wipeout"
-   ],
-   "id": "54a3af0f9d",
-   "tema": "politica",
-   "calor": 0.802,
-   "puntaje": 0.6468
-  },
-  {
-   "titulo": "‘What a clown’: Knicks owner sparks outrage after giving Donald Trump an NBA championship ring",
-   "resumen": "",
-   "fuente": "Yahoo Sports",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxORGpOQlM2SEdHWUFfdXBQTUFVb1hYaEgzTHVrbW1VOE12RFNPV3pyVHo4VjA0enVhUXNGQ3p5WERBd2lFWWpmU21BZ1RWQUIybFJDMkh6aVk3S0dQaThfSVNCLXptWV8zSnlUdVlIVDg1a2t4REdUdnRGcXViN283QUVuajNnQW11bWtnVEZybw?oc=5",
-   "fecha": "2026-12-07T19:03:46-03:00",
-   "fuentes": [
-    "Yahoo Sports",
-    "ESPN"
-   ],
-   "otros_titulos": [
-    "Knicks owner Dolan visits Trump without team, gives him championship ring"
-   ],
-   "id": "3e6b5f496b",
+   "id": "3e126aa969",
    "tema": "politica",
    "calor": 1.0,
-   "puntaje": 0.6452
+   "puntaje": 0.7029
+  },
+  {
+   "titulo": "Florida gas prices are down 41 cents from a month ago",
+   "resumen": "",
+   "fuente": "The Apopka Voice",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNckFnTzZadHRmNlFYV0FIRUxfM2h3MzFsWW9UNHRzMXdJS2dMMDdBcEdncl9JV21EUk5CNWlOQmZLUDFfSGd6d1dhaTBEdjdST1pPZ2gydW96NkZnSjRtUG9JS2xrOExfR3N3dmZSUDJpSmpVQXBiNnpMOFotMGxnN2RhNUJaVFhxUFRCd2cycUFxX29SXzc2MDN0cw?oc=5",
+   "fecha": "2026-12-07T20:09:02-03:00",
+   "fuentes": [
+    "The Apopka Voice",
+    "Herald/Review Media",
+    "Orlando Sentinel",
+    "KFXL",
+    "KHGI",
+    "Forbes"
+   ],
+   "otros_titulos": [
+    "Arizona gas prices edge down to $3.70 a gallon",
+    "Florida gas prices dip after midweek increase",
+    "Nebraska gas prices down 12 cents to $3.22 a gallon",
+    "Nebraska gas prices down 12 cents to $3.22 a gallon"
+   ],
+   "id": "8cb55c48c8",
+   "tema": "economia",
+   "calor": 0.0,
+   "puntaje": 0.6948
+  },
+  {
+   "titulo": "With a government shutdown looming, Congress remains divided and Trump threatens to end foreign aid",
+   "resumen": "",
+   "fuente": "Yahoo",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPTHU5Z2kzbDIxN1FGeFhlOHdLZU9ZQ2NMNW4yRXhlSXVyTVNRNjlRcEMyQzVRS25uRmZ4ZmVUWTBPNEkzTXh0bDEtem1PYThfaU9FM3FtRllMWEVpTlNwLU1aTlhuQlZiV09EWGliNC1pa2RYMnFQbmwweXQ0N2hpTGZEVkNmMzUwSVdubk44R25QMGlrMnZRU3hWQXNQWmFwYVFsZkFuLUlGWGVMVldoVDBjaDhiRmI5N2RJcWYwaWNpU0FpdHkxOEhhSnlycDQ?oc=5",
+   "fecha": "2026-12-07T20:51:55-03:00",
+   "fuentes": [
+    "Yahoo",
+    "New York Magazine",
+    "KIRO 7 News Seattle"
+   ],
+   "otros_titulos": [
+    "Trump Threatens to Blow Things Up If He Triggers Government Shutdown",
+    "Government shutdown looming over the rest of the week"
+   ],
+   "id": "d222a797be",
+   "tema": "politica",
+   "calor": 0.802,
+   "puntaje": 0.6919
+  },
+  {
+   "titulo": "Obamacare fraud scheme helped some foreign nationals buy Ferraris and racehorses, Vance says",
+   "resumen": "",
+   "fuente": "The Washington Post",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPU2lBaGZ6bW10RWNDMUxCYkYxcWkteFRWTzNkYlREeWVXNkV5QmFoOGt0ZGhuNFpfNWdkN3VEUEprX0xWdkExM1M1T3NPU1pYR2dteUxiVlhXRVI1U1l1OXBnUExLdjdLanpxM0l5SUFtWVRTYjdFanhITnBYMTlqcUlsaDJXRnQzWlU2MnY0TG1YQzR5eUpSNW5kb1hXOWl5ZnFLRW0zSFpSVFJjYkJBSW9Ia3pvZUIxZnZlaVVLMnVHakt6VlVjRnpBNDhqLS00WUxCTThsNzU?oc=5",
+   "fecha": "2026-12-07T23:04:36-03:00",
+   "fuentes": [
+    "The Washington Post",
+    "South China Morning Post",
+    "AP News",
+    "WHIO TV",
+    "The Boston Globe"
+   ],
+   "otros_titulos": [
+    "Obamacare fraud helped foreign nationals buy Ferraris and racehorses, says Vance",
+    "Obamacare fraud scheme helped some foreign nationals buy Ferraris and racehorses, Vance says",
+    "Obamacare fraud scheme helped some foreign nationals buy Ferraris and racehorses, Vance says",
+    "Obamacare fraud scheme helped some foreign nationals buy Ferraris and racehorses, Vance says"
+   ],
+   "id": "56fcb723c6",
+   "tema": "democratas",
+   "calor": 0.299,
+   "puntaje": 0.6889
+  },
+  {
+   "titulo": "Trump Administration Used $300 Million TikTok Settlement to Fund D.C. Makeover",
+   "resumen": "",
+   "fuente": "The New York Times",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOLXBaX3ZzQmJWWmI2WGFELTB2T0FtcnprSkNZUVpSd0cydEg3NDZwREE0RGhPQ0dETk0zWUU0N05ucElXU0hJNno3Z3FqQ0ZScld0WWc2RDYzSDJRbmJQU2xkZ0hTMzBIX3VYSGhGTy14RWl4YUpwM2dyWnpXdWtFZ01pZ2taRnIzQU5mZkZVRkw?oc=5",
+   "fecha": "2026-12-07T21:19:00-03:00",
+   "fuentes": [
+    "The New York Times",
+    "WQAD",
+    "NBC Bay Area"
+   ],
+   "otros_titulos": [
+    "White House to use $300 million from TikTok settlement to fund Arch construction",
+    "White House tapping $300 million TikTok settlement to fund Trump's arch and other projects"
+   ],
+   "id": "d931b38e35",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.6845
+  },
+  {
+   "titulo": "Schumer says Democrats will launch majority with bills on stock trading, healthcare and tariffs",
+   "resumen": "",
+   "fuente": "The Washington Post",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQcXRTM2E3ZHlFQ0pEVGZ3Wm1maE5xSUp3aExWLWpvdWFEQ09jWGt6M016eEdXdXBma2l4M1VCWnd1VmZWR3hCanU1UmVmZmJDbEUwNkRNMmM5WElwUkxzNlJMbG91MDVVWTBQSmlFUXdjczlOYXlqcFdkNk10Yk82SnN4MDdYUUtYY2tZZkpMS1p1MS1USDBmZ2llUkJPT1pRYW1YS0RTTlU3SUNjcVNRaEdMVDJfc184Q1diUGM3alV6RkR5TWMwcA?oc=5",
+   "fecha": "2026-12-07T23:06:32-03:00",
+   "fuentes": [
+    "The Washington Post",
+    "PBS",
+    "Boston Herald",
+    "Macomb Daily",
+    "The Press-Enterprise",
+    "Marin Independent Journal",
+    "Trentonian",
+    "Vallejo Times Herald",
+    "Bozeman Daily Chronicle",
+    "Durango Herald",
+    "Audacy"
+   ],
+   "otros_titulos": [
+    "Schumer says Democrats will launch new majority with bills on stock trading, healthcare and tariffs",
+    "Schumer says Democrats will launch majority with bills on stock trading, healthcare and tariffs",
+    "Schumer says Democrats will launch majority with bills on stock trading, healthcare and tariffs",
+    "Schumer says Democrats will launch majority with bills on stock trading, healthcare and tariffs"
+   ],
+   "id": "3cfbedf863",
+   "tema": "economia",
+   "calor": 0.0,
+   "puntaje": 0.6829
+  },
+  {
+   "titulo": "Losing and running: Trump loses AGAIN as top Republicans FLEE as spy sex scandal EXPLODES",
+   "resumen": "",
+   "fuente": "MS NOW",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQLVpqMzZuS0t6OE42VmJ0amhyQ3dRY1U2R2RrSW5FWDdyUkhLME1LcGVNNDFqZTV1T1hHOG05eVpHby1ILXpmbGdFcDNsLTlrVWNmVFhQbTZwV1d6SHg3aFdSQV9PSTZpN2VXeGtqUXgwUy0tV0hlVGJ3Y01vUi1QVWhtMzlNVE13ZGZPdUhQUEFvZWxyUklMY1lJM0NzcndMUUI3eXZxVFFIemJidG9Tb095aXBlRlc3WWdiMnVPaHZROXgxSl9zU0RzX0dHVFhJa0xuVEUxRnJ5XzdZcmc?oc=5",
+   "fecha": "2026-12-07T21:52:18-03:00",
+   "fuentes": [
+    "MS NOW"
+   ],
+   "otros_titulos": [],
+   "id": "7fa51b044d",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.6789
+  },
+  {
+   "titulo": "DOJ taps antitrust lawyers to defend Trump’s immigration detentions as division awaits new leadership",
+   "resumen": "The Justice Department on Monday ordered attorneys responsible for policing corporate monopolies and anticompetitive business practices to help defend the Trump administration against a surge of lawsuits challenging the detention of illegal immigrants. Associate Attorney General Stanley Woodward, the department’s No. 3 official, informed attorneys in the Antitrust Division that they would be the f",
+   "fuente": "Washington Examiner",
+   "link": "https://www.washingtonexaminer.com/news/justice/4825735/doj-antitrust-lawyers-trump-immigration-detentions/",
+   "fecha": "2026-12-07T21:49:40-03:00",
+   "fuentes": [
+    "Washington Examiner"
+   ],
+   "otros_titulos": [],
+   "id": "f9bb80d36f",
+   "tema": "inmigracion",
+   "calor": 1.0,
+   "puntaje": 0.6783
+  },
+  {
+   "titulo": "Some holiday cheer! Idaho gas prices match national average",
+   "resumen": "",
+   "fuente": "East Idaho News",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQNnNoYVNib29FUl8xSHVKbnBQRTZXWXRXMldiODFpZ2xVeVh0cWdTdHNmajBycU1wcENvNUd6LWxJR1lPYnBieVpYbGVBVDVNZTdlYWw0RWtPUzVXU2FON0s0MDJ6RGlrVUNtVnZQQkE3V0hLSzI2V1lleE5YUW11NFFDd1FjaWFWNnVqVHdndjJZSzR0amQ0UGhWTkIydw?oc=5",
+   "fecha": "2026-12-07T22:30:00-03:00",
+   "fuentes": [
+    "East Idaho News",
+    "WAVY.com",
+    "WGRZ",
+    "Daily Gate City",
+    "The News-Gazette"
+   ],
+   "otros_titulos": [
+    "Gas prices continue to go down",
+    "WNY gas prices higher than national average",
+    "Gas prices continue to fall",
+    "Champaign gas prices drop 13 cents, nearing national average"
+   ],
+   "id": "a6c115af5a",
+   "tema": "economia",
+   "calor": 0.0,
+   "puntaje": 0.6744
+  },
+  {
+   "titulo": "AOC Praises Schumer After Retirement Announcement: 'There Will Never Be Another New Yorker Like' Him",
+   "resumen": "Far-left Rep. Alexandria Ocasio-Cortex (D-NY) heaped praise on Sen. Chuck Schumer (D-NY) after the 76-year-old Democrat announced his retirement in 2028, deeming him wholly \"indefatigable\" and gushing about his \"historic\" leadership over the last five decades despite her past criticisms. The post AOC Praises Schumer After Retirement Announcement: ‘There Will Never Be Another New Yorker Like’ Him a",
+   "fuente": "Breitbart News",
+   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOZnVsYWN5MzBkcm1NdlhOdWxLRGFSNzlVMHFsZmlRNkxLTlZ5ejFyT251Q3NnYUlFRXdxNGFhU1N2VWNkSHVRbmdKbHYtdjlObHRFWlp0dmUzRnlzLTY5bk5VWmc2bzdFZWl0b01BaTNYb3NqSE5SbGJVSHM2ajZOc0JEUUpvbG9rMzlsdkZKNWlQcjZtLVAxdHRrOWlMMklZLWpSWWp5MDhLRllOaHktRTd4SWR0aVFnU1VxZU9vYmV1OE5vZVVzWDZPRWZEY0J4SlNZVTNMdWZUdXp6?oc=5",
+   "fecha": "2026-12-07T22:14:39-03:00",
+   "fuentes": [
+    "Breitbart News",
+    "WIOD",
+    "Action Network",
+    "Breitbart",
+    "Newsmax"
+   ],
+   "otros_titulos": [
+    "Schumer Retirement Shifts Focus To AOC",
+    "AOC Emerges as Favorite After Schumer Retirement News",
+    "AOC Praises Schumer After Retirement Announcement: 'There Will Never Be Another New Yorker Like' Him",
+    "Schumer's Retirement Fuels AOC 2028 Speculation"
+   ],
+   "id": "0a871cdfc4",
+   "tema": "democratas",
+   "calor": 0.0,
+   "puntaje": 0.6708
+  },
+  {
+   "titulo": "Incoming WH Press Secretary: Trump wants a ‘fighter’ in briefing room",
+   "resumen": "",
+   "fuente": "CNN",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1vQzVOWVdQR2JnMzlScUkwbmNjYzJYbjIxRzB4Wmd0WGlPSUhrbDl1NFJTS2lRdFNjTnQ1QnFfRldpZ0ZuQjFEQkVubHc3dmc0NHV4ZW9Jck9PbGYteDVBcEc5amJIdFk?oc=5",
+   "fecha": "2026-12-07T23:01:00-03:00",
+   "fuentes": [
+    "CNN",
+    "C-SPAN",
+    "The Hill"
+   ],
+   "otros_titulos": [
+    "President Trump Praises Incoming White House Press Secretary Mike Waltz",
+    "Waltz: Trump wants ‘fighter’ in White House press room"
+   ],
+   "id": "508b407f34",
+   "tema": "politica",
+   "calor": 0.802,
+   "puntaje": 0.6687
+  },
+  {
+   "titulo": "Gas prices fall slowly ahead of holiday travel season",
+   "resumen": "",
+   "fuente": "WSAW",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNSllmZDJGREo1VVVTZ2lVZndrSTRKMlR3MTJUQWhQdzgtclVmLWpaWnR2cXdyS3lkZ0tRM3RFQ1doS3BYLWgyRHB0R3d2NExzMHR0Q3NoZmpGOEZuVjFOVm5TcDh4RjdTMURwNjctb3JvYmdiYWRZa2dSdW5hRHZkZmxnemstai1UZUtZSlczcDZnWFk?oc=5",
+   "fecha": "2026-12-07T21:07:00-03:00",
+   "fuentes": [
+    "WSAW",
+    "WBAY",
+    "CBS News",
+    "WNEG Radio",
+    "FOX 2",
+    "WSB-TV",
+    "KTVB",
+    "Cobb Courier"
+   ],
+   "otros_titulos": [
+    "Gas prices continue to fall in northeast Wisconsin",
+    "Gas prices in Massachusetts continue to fall",
+    "Georgia Gas Prices ease Ahead of Holidays",
+    "Missouri among states with lowest gas prices ahead of holiday travel"
+   ],
+   "id": "906f802433",
+   "tema": "economia",
+   "calor": 0.0,
+   "puntaje": 0.655
+  },
+  {
+   "titulo": "Trump adds empty presidential portrait to White House colonnade teasing 2028 successor",
+   "resumen": "President Trump made a new addition to the White House colonnade: an empty presidential portrait amid speculation concerning which Democrats and Republicans will launch presidential bids for 2028. The new portrait features a gold detailed frame with the picture reading, “Who will be next?” A gold plate at the bottom also reads, “2029-2033,” referencing Trump’s...",
+   "fuente": "The Hill",
+   "link": "https://thehill.com/homenews/administration/6264571-trump-adds-empty-portrait/",
+   "fecha": "2026-12-07T20:02:51-03:00",
+   "fuentes": [
+    "The Hill"
+   ],
+   "otros_titulos": [],
+   "id": "12c512ecc9",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.6534
+  },
+  {
+   "titulo": "JD Vance says US is not in 'major combat operations' after F-16 downed",
+   "resumen": "",
+   "fuente": "Detroit Free Press",
+   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOTXg5UGdfQ3V1ZkduZnhZQWdyc0hnR2V4S1FYUEhQcnFpNVRUZlY1VTQ3QzRwcmJNbHdxdWN6ZGtITHhnSTl2RE9LMmFhN0R2Rng2akJKZXRtYUw3TFJPMDR6c1F1Y3NiOXA3amh3NkpUQV9ILV94UmxZMVdCdlRqR2NNRW1PWEtsRjRRVnNxRlFoRWh4dHhPMXVOZ2U1OTdxbzY3cHlob0JkRjg0bFRCS2plaXh6dlFtTXhmdklnUFJvMkVtVnVHaDZkYUd6QTF1?oc=5",
+   "fecha": "2026-12-07T19:12:57-03:00",
+   "fuentes": [
+    "Detroit Free Press",
+    "X",
+    "Middle East Online",
+    "Kurdistan24",
+    "Reuters",
+    "Kansas City Star",
+    "The Jerusalem Post"
+   ],
+   "otros_titulos": [
+    "🇺🇸🇮🇷 JD Vance explained why the U.S. is holding off on major combat in Iran. \"Right now, we do not feel like the risk to our troops is at a level where major combat operations are justified.\" A war that stays smaller is better news for everyone in the region. Writ",
+    "Vance says US not engaged in major combat operations with Iran",
+    "JD Vance: No Major Combat Operations For Now",
+    "Vance: US not in major combat operations with Iran after downed jet near Hormuz Strait"
+   ],
+   "id": "a811698d5e",
+   "tema": "politica",
+   "calor": 0.644,
+   "puntaje": 0.6505
+  },
+  {
+   "titulo": "Average Michigan gas prices drop to lowest in 9 months, AAA reports",
+   "resumen": "",
+   "fuente": "WZZM13.com",
+   "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNV1Y3TlF2RnVCM2N3Y3pEVTRKaHE0bE1xU09LQTFPeWIzWUpVQWdHNWMzSWh5VWt2SENmcGNQdGpfOU9aa1oxQTR0QkIwbzZ5VTZDckNSLS1QNldZVW01WWxhWWhQRGpmanJlZmhPZ0VTVUZjVWxQRXlFTmJ5M3FVY3l6OXhOUWdCVE03NDRWSlF0RzR3b2ZqRnYyUEE2dGhHVjFhMHVXUkxaMjZLN1Q3R2FQOXp2S2JTMFM0djdVTS1qUTJfa3dJY192SFNRbWpGV0d6QnFPRHRxcThCQWJr?oc=5",
+   "fecha": "2026-12-07T20:16:00-03:00",
+   "fuentes": [
+    "WZZM13.com",
+    "Newsradio WOOD 1300 and 106.9 FM",
+    "KCBY",
+    "CBS News",
+    "The Detroit News",
+    "ABC7 WWSB",
+    "FOX 2 Detroit",
+    "WILX",
+    "KTTC",
+    "FOX Carolina News"
+   ],
+   "otros_titulos": [
+    "Gas prices plummet in West Michigan",
+    "Eugene gas prices drop 11.5 cents to $3.75 per gallon average",
+    "Michigan gas prices fall to lowest level since March",
+    "Michigan gas prices fall to lowest level since March, AAA says"
+   ],
+   "id": "e6d8580536",
+   "tema": "economia",
+   "calor": 0.0,
+   "puntaje": 0.6431
+  },
+  {
+   "titulo": "How Schumer's timing measures up",
+   "resumen": "",
+   "fuente": "Newsday",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPY0NnYVZMZ25rNXo2MVN6bGtwVXBEQkxCREhtR0d1bnM1elRObzQtYnRVaDFoTmxFN1FRTEVRT1l1WUJ6Sm5vNzlUdGtrXzBSSURaamxqa0NRVldzdlRSVS1xWVdRQUZJZGZYZG53Skh3aTR3MFdxNG5MYmtld2hTclpHVzlsM2pQZUVRTzVVUzJNdkpIcFpWckVSMTNWZV9LLXpOTkJyZVRkNHhhcUlwZExn?oc=5",
+   "fecha": "2026-12-07T20:31:01-03:00",
+   "fuentes": [
+    "Newsday",
+    "The New York Times",
+    "PolitiFact",
+    "NBC News"
+   ],
+   "otros_titulos": [
+    "How Chuck Schumer Turned Weekend News Conferences Into His Political Brand",
+    "We’ve fact-checked Chuck Schumer 29 times on the Truth-O-Meter. Here’s how his record stacks up",
+    "Democrats eye AOC to replace Schumer and how Israel’s foreign policy may shift after Netanyahu: Morning Rundown"
+   ],
+   "id": "9218afd571",
+   "tema": "democratas",
+   "calor": 0.0,
+   "puntaje": 0.6399
+  },
+  {
+   "titulo": "Trump rages that punk, 13, charged with murder in Jacky Liang NYC subway beating should ‘pay a bigger price’",
+   "resumen": "“He was violent, vicious, and the way he jumped right on the throat … there has to be retribution for that. They cannot let that go unchecked.”",
+   "fuente": "New York Post",
+   "link": "https://nypost.com/2026/12/07/us-news/trump-rages-that-punk-13-charged-with-murder-in-jacky-liang-nyc-subway-beating-should-pay-a-bigger-price/",
+   "fecha": "2026-12-07T22:24:57-03:00",
+   "fuentes": [
+    "New York Post"
+   ],
+   "otros_titulos": [],
+   "id": "59a29044dc",
+   "tema": "inmigracion",
+   "calor": 1.0,
+   "puntaje": 0.6332
+  },
+  {
+   "titulo": "Gas Prices Regionally Remain Below $3.40 A Gallon",
+   "resumen": "",
+   "fuente": "firstcoastnews.com",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQOG5nMkEzWTR2a3h0aEd3djdPUVZFUTBCOEE1aDl3b2g5OEFZeDFkaHBWUmVNZnVtRlJQYWp0N3lwWGdvb3lXamRaeUswTWNwLTVVb1I2YXNJQ3hOc2VBLXI1czk0d0RqWFhhVzYtRWxNY2YxemhlUnZpd1hkYk9ic3VnN19IT1dTX2JnRXpvODdyRnVUallMQWZqSkY4eHptSWxlRzhocjRfME9lQUJmYm1ucVNZdlRHQUZHaDlWWUZMX0F1aVR5b0RaVk4?oc=5",
+   "fecha": "2026-12-07T19:24:18-03:00",
+   "fuentes": [
+    "firstcoastnews.com",
+    "WKDZ",
+    "Sun Sentinel",
+    "1470 & 100.3 WMBD",
+    "norfolkneradio.com",
+    "WFTV",
+    "WIBW",
+    "PennLive.com",
+    "NBC4 WCMH-TV",
+    "CBS News",
+    "WLUK"
+   ],
+   "otros_titulos": [
+    "Florida gas prices edging up after dipping near $3 a gallon",
+    "Jacksonville gas prices climb nearly 12 cents in a week, average $3.39 a gallon",
+    "Peoria gas prices fall another 6 cents, remain 81 cents higher than last year",
+    "Nebraska gas prices fall 11.5 cents as statewide average drops to $3.22 per gallon"
+   ],
+   "id": "476246edea",
+   "tema": "economia",
+   "calor": 0.0,
+   "puntaje": 0.631
+  },
+  {
+   "titulo": "The Latest: Supreme Court declines to review case of Illinois politician convicted of corruption",
+   "resumen": "",
+   "fuente": "The Washington Post",
+   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPMnYwczZtMWFSYnVkSHRoNFh6SXNhbmdGeTlWU3pzZkdaMzdxaE5NdUJ3ekdoQXVlX24xZHFubzhwN1VweUUwUkRWX1ZiVkpZWWhNWWxhZUQtbHlrUVp6eTVmeXNSYlV3NFJXRHJoT0FNRkhPNUNVejRyRU16b3hZUngxWGVhbWE3RUxEZUUwQXlzNTNBMXIxV1Y1Y1FLZ3hhLWN6LXc2aF9nOF9RUjFMRjVMYW9NWnM5WW9KVDYtdE9WaXZpeXVIMkY4Y2pmT3FHcl9hZA?oc=5",
+   "fecha": "2026-12-07T23:04:36-03:00",
+   "fuentes": [
+    "The Washington Post",
+    "The State Journal-Register",
+    "The Journal Gazette",
+    "KIRO 7 News Seattle",
+    "CBS News",
+    "NPR Illinois",
+    "ABC News - Breaking News, Latest News and Videos"
+   ],
+   "otros_titulos": [
+    "Supreme Court declines to review Madigan's conviction",
+    "Supreme Court declines to review case of disgraced Illinois political leader convicted of corruption",
+    "Supreme Court declines review in GEO detention center case, leaving $23 million judgment in place",
+    "U.S. Supreme Court declines to take up former Illinois House Speaker Michael Madigan's corruption case"
+   ],
+   "id": "82d487b3cd",
+   "tema": "politica",
+   "calor": 0.0,
+   "puntaje": 0.6291
+  },
+  {
+   "titulo": "Sen. Blumenthal: Need to ‘consider impeachment’ of Trump officials over Nvidia scandal",
+   "resumen": "",
+   "fuente": "MS NOW",
+   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNUUpGTVFhdjhMUlV2OFoySlppVXN2UzZzaW5ud1N6VFJiUFZoRWE4blBCRFRuQjlyRkF4bEdKeC0yaHVueFgtTUNMWThtUWt3eG81X1FyVXU5bVZMWjJ2WW5oQjFmUGtaNDhwaWRMN21jbno2aGpIN01YOVlxbDdtc01DRzllM0ZhbDVPUk5Ub2RxLTEyazdRbHhtMUk3UDRpVjlvX0VKVmZlaGo0RDlTZEdKbzF2bGkyVU50aUhiQWEtNVhpcFBvOThvTnh6c3Rl?oc=5",
+   "fecha": "2026-12-07T21:05:53-03:00",
+   "fuentes": [
+    "MS NOW"
+   ],
+   "otros_titulos": [],
+   "id": "fba8159a72",
+   "tema": "politica",
+   "calor": 0.802,
+   "puntaje": 0.6285
+  },
+  {
+   "titulo": "Vance says government 'looked the other way' on Obamacare fraud",
+   "resumen": "",
+   "fuente": "FOX Carolina News",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQXZkM3A2NG5lc0tIakxvaU9NaTNjNExwUGlGdnQtU3cwbjFhQUVGWUJzbGlwdlhHdTFJR2d2TmZPV20xejRVUXRGblIxb25IMXUxazZHaDhodzVvY3ZIRWlIR0ZINGkzSndMT2hZUU5DcTdkRFpVb1d6SnpKal9kWko5RjhDbUl3Yno0bDNRZHB5LXdSUW9oNDM0NjBwa0pVU2c?oc=5",
+   "fecha": "2026-12-07T18:43:00-03:00",
+   "fuentes": [
+    "FOX Carolina News",
+    "Atlanta News First",
+    "WSMV",
+    "Alaska's News Source",
+    "fox8live.com",
+    "Dakota News Now",
+    "FOX5 Vegas",
+    "WEAU",
+    "fox10tv.com",
+    "WGEM",
+    "KFYR-TV",
+    "Upper Michigan's Source",
+    "WIS News 10",
+    "Cleveland 19 News",
+    "WBTV"
+   ],
+   "otros_titulos": [
+    "Vance says government 'looked the other way' on Obamacare fraud",
+    "Vance says government 'looked the other way' on Obamacare fraud",
+    "Vance says government 'looked the other way' on Obamacare fraud",
+    "Vance says government 'looked the other way' on Obamacare fraud"
+   ],
+   "id": "85e91279d5",
+   "tema": "democratas",
+   "calor": 0.299,
+   "puntaje": 0.6279
+  },
+  {
+   "titulo": "The Fed faces a test of inflation immediately after its year-end meeting.",
+   "resumen": "",
+   "fuente": "Vietnam.vn",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNRUhkdnJRSGJHU3hyWFAxTzFTajA2M3REVWZPY3J2alg3NFRpUm4xZ2tiTnJHVTBGcmx3NmJLWmd2OGNsWk5PRmU4TGxGc1V0a014ekE4QWI2ZHl5aTFoeTBSN3FGWmZ3RU5PMGdnRmVlQ2hQUGlNX0VtMTNoeUppcDU5SlozNzg?oc=5",
+   "fecha": "2026-12-07T22:55:16-03:00",
+   "fuentes": [
+    "Vietnam.vn",
+    "FXStreet",
+    "Pluang",
+    "LinkedIn"
+   ],
+   "otros_titulos": [
+    "Gold faces a fresh test with Fed decision and inflation data looming",
+    "Bitcoin faces Fed and U.S. inflation decisions ...",
+    "Next week's Fed meeting, inflation data could be the year's last major catalysts. Here's what's ahead - CNBC TV18"
+   ],
+   "id": "d0bbf3daca",
+   "tema": "economia",
+   "calor": 0.299,
+   "puntaje": 0.6267
+  },
+  {
+   "titulo": "See what happens if Congress misses Friday's shutdown deadline",
+   "resumen": "",
+   "fuente": "Gray TV",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOT1RHb1d2YW1aWGxaN3BHTFlqOFpELWEtY013WFhpR0hmSUJmN1FPdGEtQlo3YUtlcTB3UDVSbENpMnlzVDU0eE9NNU56bUkxRkxlTVotdm1qUXR2R3hGQXhtalZLa1FDN1VQNS0xOUROU2hKajNJTGdpTkxZOHV3Y0ZYeF9OaTNnQmxtUjgxc2toa2F4WFQ1RVN1ZHlsVWFwN1lVVzNYOFRocEFqMWc?oc=5",
+   "fecha": "2026-12-07T22:32:00-03:00",
+   "fuentes": [
+    "Gray TV",
+    "ABC7 WWSB",
+    "KTTC | Rochester, MN",
+    "WDTV 5"
+   ],
+   "otros_titulos": [
+    "See what happens if Congress misses Friday's shutdown deadline",
+    "See what happens if Congress misses Friday's shutdown deadline",
+    "See what happens if Congress misses Friday's shutdown deadline"
+   ],
+   "id": "787f072d67",
+   "tema": "politica",
+   "calor": 0.299,
+   "puntaje": 0.6213
+  },
+  {
+   "titulo": "Trump Deals Vance Brutal Public Blow in Heart of White House",
+   "resumen": "",
+   "fuente": "The Daily Beast",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQbURjbUdEdE5Oa2oyMGF1NmNuMHNFN1ptNDR6NExnd3hpZ0lZcjhmMXlxbWhNWk4tM2NPNDVlbHRkMndvQnlEdWtZb0lFN2xlMGh6MllONWxIOFQ1R2szRGhaMGpsVGEzT1kxRjJKLVNSeEZDeFVmZkFLbUJqeUFJc2ZOTzFpdFpZd2tZZkdPRzJ3OXkt?oc=5",
+   "fecha": "2026-12-07T21:01:00-03:00",
+   "fuentes": [
+    "The Daily Beast",
+    "Yahoo"
+   ],
+   "otros_titulos": [
+    "Trump Deals Vance Brutal Public Blow in Heart of White House"
+   ],
+   "id": "724aff2047",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.6203
+  },
+  {
+   "titulo": "New York Times investigation: Trump waived rules at Texas plant spewing carcinogens",
+   "resumen": "",
+   "fuente": "CNN",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9ndEJMMnI2NDlwdjM3NEUzRDk0aFhaOURIeTVQMV9yc0FtV3lQVXBwWFB1SWFscGFXOTVHanFCU09hc3pqc0tsb0pSV0dlRmdwYzN0ZFFtaVVIM0w1RFQ5R254MXpyZ0NRdjVISzBTdjlSWWpUdmF1bEp3?oc=5",
+   "fecha": "2026-12-07T23:09:05-03:00",
+   "fuentes": [
+    "CNN",
+    "The New York Times"
+   ],
+   "otros_titulos": [
+    "Trump Waived the Pollution Rules at a Texas Plant. It’s Spewing Carcinogens."
+   ],
+   "id": "5e9400dfc9",
+   "tema": "politica",
+   "calor": 0.802,
+   "puntaje": 0.6105
+  },
+  {
+   "titulo": "Blumenthal alleges ‘pay-to-play scheme’ in Nvidia’s $25 million ballroom donation",
+   "resumen": "Sen. Richard Blumenthal (D-CT) is demanding answers from Nvidia CEO Jensen Huang over the chipmaker’s $25 million contribution to President Donald Trump’s White House ballroom, suggesting the company made the donation in exchange for favorable treatment from the administration. In a Monday letter to Huang, Blumenthal, the ranking member of the Senate Homeland Security Investigations […]",
+   "fuente": "Washington Examiner",
+   "link": "https://www.washingtonexaminer.com/news/senate/4825907/blumenthal-nvidia-huang-trump-ballroom-donation/",
+   "fecha": "2026-12-07T22:35:34-03:00",
+   "fuentes": [
+    "Washington Examiner",
+    "The Hill"
+   ],
+   "otros_titulos": [
+    "Blumenthal questions Huang over alleged pay-to-play White House ballroom donation"
+   ],
+   "id": "2c9bf19612",
+   "tema": "politica",
+   "calor": 0.825,
+   "puntaje": 0.6073
+  },
+  {
+   "titulo": "Local gas prices continue to fall as state, nationwide averages stabilize",
+   "resumen": "",
+   "fuente": "WCIA.com",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNeGMyd3VybTNLeVlCYWFtRU1EQU5wWEdWbHo5T3Y2V2Q1c3gxZk91MXUzcVBnNE1RRko1RjNUR18xX3oxdWh3ZXhyRjJURnRfMUNERzdZbWtmakNSQTRFRlVkN0xTYUZMNGRVM09yMDdMSVY4V0dtSkM3UFQ4YmgzMm43U0o1aFV0X2hmTkZ6bjlDclprOFRmYnpVLWk3T2U4RlluOFFrUlowU0cydWZ5LTJ6RdIBuAFBVV95cUxPYXY1OHF5ZUtCU2pWVEtUX0EtSVJCYVVody0zYmlscDNCM21PWHBfRF9iT0RaRGVjMjVUd19XbXVnT2tqTmk5cVFQbTI3VHkzYmExYi1jRFRzcHAwSG90UUNjaDlsZDBMS0xmQ2R0ZVYyallQMm9tYnFTcjBzX1BBcjBycmtGTklvWVdYR2w2MDYyZ0NDZDhRdDNLdmF0MWdBLVJGS0dhektvb1lDMjBLN2ZvRUk3cUtJ?oc=5",
+   "fecha": "2026-12-07T20:14:22-03:00",
+   "fuentes": [
+    "WCIA.com",
+    "Daily Freeman",
+    "Cap City News",
+    "Finger Lakes Daily News"
+   ],
+   "otros_titulos": [
+    "Average Mid-Hudson Valley gas prices continue to fall",
+    "Laramie County’s average gas prices drops below $3 as state, national averages fall",
+    "Gas Prices Continue to Fall Across NY, Finger Lakes Region"
+   ],
+   "id": "95735396b4",
+   "tema": "economia",
+   "calor": 0.12,
+   "puntaje": 0.6067
+  },
+  {
+   "titulo": "Trump Says He’s Paying for His D.C. Projects. He’s Actually Using Public Money.",
+   "resumen": "President Trump has quietly tapped into public money from increasingly hard-to-track revenue streams as he remakes much of Washington.",
+   "fuente": "The New York Times",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOSnVVQWhITHhfLVFzRG13V21VUjhVTmVORjBzVFIySnUyRUhkWE5QOUhxM0xSQXZVN1RYX2lXSmE0QVB3WXFBQXhCWC1seEdadEdGUW1uZnBhbmZqNHZZQnVQQzVsZHcwWEFlT3JMSjRRZ3psNjNlbmQ5S1lIajE1V29OQkdFa25TeXc?oc=5",
+   "fecha": "2026-12-07T22:23:59-03:00",
+   "fuentes": [
+    "The New York Times",
+    "MS NOW"
+   ],
+   "otros_titulos": [
+    "‘He’s absolutely STEALING’: Nicolle and Acosta on Trump using $300M of government money for MAKEOVER"
+   ],
+   "id": "acd49a5ada",
+   "tema": "politica",
+   "calor": 0.817,
+   "puntaje": 0.603
+  },
+  {
+   "titulo": "District attorney will launch independent probe into ICE shooting in San Antonio",
+   "resumen": "",
+   "fuente": "The Washington Post",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdlFacWhPaU96QkVlOWJSZDVlVkR5QURGWEVhVEMtN3pfdUk4SEZ6eDZfd04zc1B2RHVoVWZEYU00eEtBajVKUFdxbGlPN3J0Z3lzTW8ydU5vQWhTNzZ5eVAzeUJ2NmRNVUlLazZfN3A0LVpTUVhNWW5tMnFCbmlGRnhKTTVaQ1lFSTJ6ajg0ZXV1d2VrM3VLNlFyQkVGaDh0WTRHWktDWFhOMVh0QzdGcldFTnJxZw?oc=5",
+   "fecha": "2026-12-07T23:17:34-03:00",
+   "fuentes": [
+    "The Washington Post",
+    "WOAI",
+    "The Texan"
+   ],
+   "otros_titulos": [
+    "Police, District Attorney launch investigations into ICE officer-involved shooting",
+    "Texas Democrats Weigh in on San Antonio ICE Shooting"
+   ],
+   "id": "fc44654a6a",
+   "tema": "seguridad",
+   "calor": 0.184,
+   "puntaje": 0.6023
+  },
+  {
+   "titulo": "Trump threatens Ukraine aid, military shift over budget row with Democrats",
+   "resumen": "",
+   "fuente": "Al Jazeera",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOa1QwaGRBM0lkWGpYT0U4dEJIc3hPUkxRQkloUVNvWHJ5cVpicWVXYU5UUW8zWUFsMnVTcmtZNGs0MkduOWNMYnROQVViMW5kd3NVMUZYLW0zMFNtYVZjdGpSLWlpcUd1UXlPY1R1ZTMxZXpicFNjeUtuZFVDamhiNURsZWNiWmgzZWo4S2ctVFZ5dmRJa0lxLXpYY3FHLTlQRDNTZDFwZkdDbjhwVVp0S3VvalrSAboBQVVfeXFMUEU3S3pPUXpHU1k4dllJRTdKWm9kanVtcTVWRlFJNmZPX2VHQUVib3lLc1F4dlZfMUZNNjQ3Wi1uSkNuT2hGWnZKY3Z0QU9jWi15dmVSRXFXY2JoNFRMbkRMTHJ6MlR3cnpFX2N0eHNVa2pWenh1OXdaLWtxV3VyclVPZTdUb1NTbXMzc1BZYVhXZlZXRVBsOUdpZzhhTG5aZVBEM21ZbGhMcHJWLThNOGtWdjh6M1J0djBR?oc=5",
+   "fecha": "2026-12-07T20:01:34-03:00",
+   "fuentes": [
+    "Al Jazeera"
+   ],
+   "otros_titulos": [],
+   "id": "c2d239b3d8",
+   "tema": "democratas",
+   "calor": 1.0,
+   "puntaje": 0.5997
+  },
+  {
+   "titulo": "THE TRUMP EFFECT: US Consumers Paying the Most for Fuel Price Spikes From Iran War, Study Says",
+   "resumen": "",
+   "fuente": "EnergyNow.com",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQcGFkaTFwTUg4bXBndTN4MnRMcFg1dzFOWXhYdHZka3dXMFppaWZHSXNQaXA5akxubC05bzRoNVlEU0tnV19LamVELVBPcHpmSEJDblBFNDh5ODhNV3hWOU80QjVMVFJTMFo5blZya2FPVVVHMHRMQTB1dkVqS04tejZJT3V5T1ktSFNtZXB6Wld6cVVnUGdxVU5DdHNhZ3E3b2cyb3dSUlU4ek5ENXVNMjhubkMtRV9yTzVFdC1jVWg?oc=5",
+   "fecha": "2026-12-07T19:58:12-03:00",
+   "fuentes": [
+    "EnergyNow.com"
+   ],
+   "otros_titulos": [],
+   "id": "8d0d1dd45d",
+   "tema": "inmigracion",
+   "calor": 1.0,
+   "puntaje": 0.5989
+  },
+  {
+   "titulo": "Democrats weigh their future as Schumer prepares to step aside",
+   "resumen": "",
+   "fuente": "myfox28columbus.com",
+   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPbGNUMGc2Y0lrdjNZNGNoRU1nMGFqVnFVaHl6bkZfbkU0dWpqajhra0wtUFJvSWJSaUFzSHh4OFV4UzhPOWlKZE9Pa0RpVHVQU0QzNDEwVzljc09sc29Qc3c1RXdpX0x1WDJNX3RDV1Fad3BxdzRHejR5RTBoNk40cm1JcGo1UW1Wb3lITW9ZdTJnM3pQMnRjcFU0Y1V6SnJVejUtQVpDUHQyOVRvcWFwbTZadGxldE5teWZtaU1EWm5EZDJEUkNkRl9haG5keGszRWVzMjhUMWxCSXI5aFdFYlVBS0NDbFhL?oc=5",
+   "fecha": "2026-12-07T20:47:54-03:00",
+   "fuentes": [
+    "myfox28columbus.com",
+    "WBFF",
+    "WXLV",
+    "WGXA",
+    "WSTM",
+    "KATV",
+    "KRCG",
+    "KSNV",
+    "KOKH",
+    "WKEF"
+   ],
+   "otros_titulos": [
+    "Democrats weigh their future as Schumer prepares to step aside",
+    "Democrats weigh their future as Schumer prepares to step aside",
+    "Democrats weigh their future as Schumer prepares to step aside",
+    "Democrats weigh their future as Schumer prepares to step aside"
+   ],
+   "id": "2c4f507f43",
+   "tema": "democratas",
+   "calor": 0.0,
+   "puntaje": 0.5972
   },
   {
    "titulo": "Visa approval offers relief to slain chef’s family as 17-year-old suspect indicted on murder charge",
@@ -808,25 +1342,165 @@
    "id": "d9cca1910e",
    "tema": "democratas",
    "calor": 1.0,
-   "puntaje": 0.6447
+   "puntaje": 0.5924
   },
   {
-   "titulo": "Trump threatens to withdraw Ukraine aid and US troops if Congress doesn’t avert shutdown",
-   "resumen": "President Trump criticized Congress over lawmakers' support of military aid to Ukraine over funding the U.S. military’s war against Iran, calling their priorities “misguided.” “Isn’t it ironic that Congress is willing to give unlimited amounts of money, munitions, and the most sophisticated weapons anywhere in the World to Ukraine, but is unwilling to give the...",
-   "fuente": "The Guardian",
-   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVllkWVBycFdiVndVNWR1ckgwRC1jbUpaQkNoQmt4RG1IVmFEZVY2Q0NQVy1JTVJ1TUhfWl9DdUNwV2FmYUZmMTdieUJkbGlIYkxJc2ZyMXNlN0Q3aUxQOEt2elRyT1o5N3JpcVBGNGRWcjh1bGJ4S3VLcUJaNzZqcm1LTU5yREJpVnVqWGpKZkI?oc=5",
-   "fecha": "2026-12-07T18:01:00-03:00",
+   "titulo": "Supreme Court hears arguments in case about parental notification of minors in shelters",
+   "resumen": "",
+   "fuente": "KABB",
+   "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPem16cWdUek5ma3ZvOVJIekdTRnlueHJ4cDBZc3FtXzA2WHRXWTFmSnFKSnBib3BWdl9ON2VQS2FVU09JNkc4REJuLUtqSXp3SlF4ZlNrUEowaEhMd1FCSUdBNDlJMXI5VHRfTGYzT0JTdG1BMkpLRG5aTHN5X1NKTzY0N080WXJjQmVBeUNya0RPdUtLT2FsQ2hJUGdIc3ZmOVlxS3lkSVZ5UmhyOG5tem11Z21fbVFOdHB3VU1XNXFYTUU3UjVGRWlCRFBndEtSSkJvc0pJdE96UHRUVWNrMzUxUDExMlU?oc=5",
+   "fecha": "2026-12-07T22:03:36-03:00",
    "fuentes": [
-    "The Guardian",
-    "The Hill"
+    "KABB",
+    "fox23.com",
+    "Deseret News",
+    "Fox 28",
+    "The Journal Record",
+    "NewsNation",
+    "WBUR",
+    "KING5.com"
    ],
    "otros_titulos": [
-    "Trump criticizes Congress over Ukraine aid, calls priorities ‘misguided’"
+    "Supreme Court hears arguments in case about parental notification of minors in shelters",
+    "U.S. Supreme Court hears arguments in parental rights case involving transgender minors",
+    "Supreme Court hears arguments in case about parental notification of minors in shelters",
+    "Oklahoma Supreme Court hears arguments over Stitt’s convention order"
    ],
-   "id": "d1b326e8a7",
-   "tema": "politica",
+   "id": "7605fbd6f5",
+   "tema": "cultura",
+   "calor": 0.15,
+   "puntaje": 0.5915
+  },
+  {
+   "titulo": "Subway case sparks outrage, rallies and political pressure on Mayor Mamdani",
+   "resumen": "",
+   "fuente": "WCIV",
+   "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxObFM0MGNUbV8xR19DLV9hWkkwM0RxVWg5QWg3UE9paFJwM2MtVXBqd0w0Y3BJUmp0SjdZT3lrNkt6T2ZIazlhaW1DeWpoczFuT2VDM3VqcWJVVEl5NDV2eVplcks4MlB0bFd6YUR4UlJMaGFsa1Z1MVM4Vk5DOW5PaXFPUFhMUkptcVE1Ym12dE9SWnE0WmVJemw4aGZmNUV2TEhVMUh4TkhLYWpxZEU0UFJlNW9jaTNtd1NINW1Eb1RmWllNaUxzMFdLbTQ0cTIyRDJyT1BpeTBDZWwxRnM2M00zRVhTWXNkV2J4QVFTQQ?oc=5",
+   "fecha": "2026-12-07T20:11:34-03:00",
+   "fuentes": [
+    "WCIV",
+    "KATU",
+    "KHGI",
+    "KFDM",
+    "WOAI",
+    "KBAK",
+    "WKRC"
+   ],
+   "otros_titulos": [
+    "Subway case sparks outrage, rallies and political pressure on Mayor Mamdani",
+    "Subway case sparks outrage, rallies and political pressure on Mayor Mamdani",
+    "Subway case sparks outrage, rallies and political pressure on Mayor Mamdani",
+    "Subway case sparks outrage, rallies and political pressure on Mayor Mamdani"
+   ],
+   "id": "d900015450",
+   "tema": "democratas",
+   "calor": 0.276,
+   "puntaje": 0.5906
+  },
+  {
+   "titulo": "Pritzker Calls Fellow Democratic Governors “Team Cave” After They Decline to Follow His Lead Against Trump",
+   "resumen": "",
+   "fuente": "Illinois Review",
+   "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOSm9lLXlpcFNqVmNqRzhOMU5SS0txTXcxbUhyMDRnUGs5UnpHdklhVU5NVy1vM25wSzVmZDZUaWJpeWVGS2NmbnNMMUlXZlk1eEdmUVRnb2dSQjV2c05VTy0zb0dxSWdCQXd4dXF1ZUhtYVhkbVdGRE02TmV3bEkyRGdfMVN0SXNTMXhuMWV4VWdYUnFsZUI1Mmx5RzVSd2tCa1haZEx3VWlNR3BlT2RCSTMxci1SeUlxS0hRNnpBZFhvUEJUZFo0Yy1CUDZsemJUVzZTcE9OS3FZLU5HUkZBRjRXakJQdjBWY2dtaFJSYzVXS3hqUnc?oc=5",
+   "fecha": "2026-12-07T17:50:46-03:00",
+   "fuentes": [
+    "Illinois Review",
+    "Politico"
+   ],
+   "otros_titulos": [
+    "Pritzker sizes up governors"
+   ],
+   "id": "19100a9d58",
+   "tema": "democratas",
    "calor": 0.802,
-   "puntaje": 0.6443
+   "puntaje": 0.5896
+  },
+  {
+   "titulo": "Vance urges greater focus on export controls after Nvidia grilling",
+   "resumen": "",
+   "fuente": "The Washington Post",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNY2gwV0RMWmdCb29lbUxnOUctYjFMYmhPeFU2V0FVUmYxZlJZV3VuazZ4UDdBSVlTc1pYOUxRdkVjZWs0V1RnbTBHNktwY0pjM1BodndOSFl1Z2h5eFoxby1PbS1aTWQwSmJEbEFfeGxjZGFlQ3VYNFk2dTZVQVB0NXF4R0lhcWNwTXdSMzNYQkZ1U1BqVGFGMjRCNnNZTDM0bm1scTFPMGZwVUIyTk5ialNTVQ?oc=5",
+   "fecha": "2026-12-07T23:02:49-03:00",
+   "fuentes": [
+    "The Washington Post",
+    "Quartz",
+    "A News"
+   ],
+   "otros_titulos": [
+    "JD Vance urges Congress to strengthen AI chip export controls after Jensen Huang's testimony",
+    "Vance says Nvidia CEO is not under investigation, urges tighter US tech export controls"
+   ],
+   "id": "cd2f06a20f",
+   "tema": "politica",
+   "calor": 0.644,
+   "puntaje": 0.5841
+  },
+  {
+   "titulo": "Where does Congress stand on avoiding a government shutdown? What to know",
+   "resumen": "",
+   "fuente": "USA Today",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxObHRZSHVnZmlIREtUOGZMYUVNbnZVeUw4c2V6S3NDTVNnZ0Frb3ZNZkVfOWVpa0J2QnFSc0gzdXJ3ZGRhbVNLOXQ5Ui0zSnN1WVBtcmZUd3pWMUp6c3EtLVBaNkJRTXZZUm9zOS1qczkxOHBoQ1E0eFZPQUl2Uzl0QnBiUmRoS2g3VGtEM3ZkSWwxb2RlZ2hUUHlIT1R4QTFpZGRJdWpWZXljZVdKT3BnaHRtekhDQVp0UnhpekdhYUhsUQ?oc=5",
+   "fecha": "2026-12-07T19:45:00-03:00",
+   "fuentes": [
+    "USA Today",
+    "Delawareonline.com",
+    "The Palm Beach Post",
+    "Tallahassee Democrat"
+   ],
+   "otros_titulos": [
+    "What are the odds of another government shutdown this week?",
+    "What are the odds of a government shutdown this month?",
+    "What are the odds of a government shutdown this month?"
+   ],
+   "id": "5ce80155a8",
+   "tema": "politica",
+   "calor": 0.299,
+   "puntaje": 0.5823
+  },
+  {
+   "titulo": "Tracking Trump: Trump diverts TikTok funds to arch; Vance calls for stronger export controls; the ‘Trump promenade’; and more",
+   "resumen": "",
+   "fuente": "The Washington Post",
+   "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOVm53WmNYMGFMOFRGcWF0Qld2Uy1OMWE0ZHpObUlIVjd3NDFtZWRzM2NhTWVGRV9KT0xiNnZhWnVoYWhlcEZCUGVqalEtM0FhamRKSHRKVWV0Z0hHdV9nTGJ3SGVxX05rSzU4eGNuZUZydXIxY19CX2FiMlhTSHpZM0h1eXozMjBVWTNvdVhBX2ZHdnl3REk3alk0SklUdE1DVDFpeGFxSWlkVDVSeGRLdmdtbU5WZkVET0d4aUg2cTNKZGtsVTh5TGVhZGNYeVV6MnRFU3ZxRGd0VFoweDFSY1B0cllMMXVJMk9KWU5qZFBzbmJyOXc?oc=5",
+   "fecha": "2026-12-07T22:33:35-03:00",
+   "fuentes": [
+    "The Washington Post"
+   ],
+   "otros_titulos": [],
+   "id": "5707642910",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.5819
+  },
+  {
+   "titulo": "‘Another slush fund’: Hayes rips Trump for siphoning settlement funds for his vanity arch",
+   "resumen": "",
+   "fuente": "MS NOW",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOdklMbDlOdWIyVzIwZDFDaGJuVllBdDRZeFpkTlRQUkE2UWRYeWFyQ081Qk0tcW1tLVQ4d2IwMkRoTngzajZQaDJoS0VIdmVwMmxBTHd2Rl9BeW1mN2hzVFF0SmtVYlpHUldKMlF6VXR4TDRUeUdjSjNZRFRFU1dKYTlNWktkbGR1eGhyNlFZNXZtOHg5TDlhblU2a2YwQ1B6azZteWZ3WnpNVTZpbHdSZGpvR2RMWkV1emVBd3R6YXJfRHltNlB1TlYzZmo?oc=5",
+   "fecha": "2026-12-07T22:23:31-03:00",
+   "fuentes": [
+    "MS NOW"
+   ],
+   "otros_titulos": [],
+   "id": "f2afefa1f1",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.5795
+  },
+  {
+   "titulo": "Dems’ crime double standard on display in wake of Chinese migrant murder, lawmakers decry",
+   "resumen": "Republican lawmakers claim a double standard over Jacky Liang's NYC subway death, contrasting it with Democrats' condemnation of Daniel Penny in 2023.",
+   "fuente": "Fox News",
+   "link": "https://www.foxnews.com/politics/dems-crime-double-standard-display-wake-chinese-migrant-murder-lawmakers-decry",
+   "fecha": "2026-12-07T18:01:27-03:00",
+   "fuentes": [
+    "Fox News"
+   ],
+   "otros_titulos": [],
+   "id": "07fe0f702e",
+   "tema": "democratas",
+   "calor": 0.759,
+   "puntaje": 0.5768
   },
   {
    "titulo": "Zohran Mamdani Keeps Showing Democrats How to Work with Donald Trump",
@@ -840,679 +1514,274 @@
    "otros_titulos": [],
    "id": "2bcd590248",
    "tema": "democratas",
-   "calor": 1.0,
-   "puntaje": 0.6404
-  },
-  {
-   "titulo": "What are the odds of another government shutdown this week?",
-   "resumen": "",
-   "fuente": "Delawareonline.com",
-   "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOZUkzVnFQMkVGUl82TzdvTnlfZ3dCZERKYXZuM0RST1NnZ2V5M3Y3aW9FVmZjcDJtNW9TSVFJODF1S2ROaE5BRm5abjFneUIyTUtiaGJCMHVTSVNEYnhFQm9KcVF3SW5pd3g4NGlYZHVPMHkyMUIycVM1N09rUzlSRzNaVFBBSnFNSlBLTFBueE1LS2FMcWdYSXgwZUhyUXhXU2pBcWw0VjJLQjVrQ2lMZXR6dG8xdzJlMUZzTUNncWVMTUw0NzZXcUZiZGhfNFRJc3Bac3Nnb1M2X0pUMzVMazAydmFiU3E5eHhQMjRpZnlvYk5HVTExZzZ3?oc=5",
-   "fecha": "2026-12-07T16:53:00-03:00",
-   "fuentes": [
-    "Delawareonline.com",
-    "Yahoo",
-    "The Palm Beach Post",
-    "Tallahassee Democrat",
-    "Leesburg Daily Commercial",
-    "Daytona Beach News-Journal",
-    "Palm Beach Daily News",
-    "The News-Press",
-    "Naples Daily News",
-    "Treasure Coast News"
-   ],
-   "otros_titulos": [
-    "Arizona faces the impacts of another possible government shutdown",
-    "What are the odds of a government shutdown this month?",
-    "What are the odds of a government shutdown this month?",
-    "What are the odds of a government shutdown this month?"
-   ],
-   "id": "73892606b7",
-   "tema": "politica",
-   "calor": 0.228,
-   "puntaje": 0.6403
-  },
-  {
-   "titulo": "Mamdani condemns 'despicable' NY subway assault that killed Brooklyn chef",
-   "resumen": "",
-   "fuente": "Reuters",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9JRVlyOExWV0gxbE13ZTRtZWlrR00xYWx0bHNuTWpnMHEyQ1A5WVc2RzVSNGcwVjV6WUw3dVR3WUkyRHhid0JScld3ZWgteWkyYVR5LUpCT1IyU0NCeFhMZlRFV1hrMjA?oc=5",
-   "fecha": "2026-12-07T14:44:45-03:00",
-   "fuentes": [
-    "Reuters",
-    "Newsday"
-   ],
-   "otros_titulos": [
-    "Trump offers Mamdani 'immediate' help to police NYC subways in wake of attack that killed Brooklyn chef"
-   ],
-   "id": "70a5c83017",
-   "tema": "democratas",
-   "calor": 1.0,
-   "puntaje": 0.6381
-  },
-  {
-   "titulo": "Trump DOJ seeks to close East Potomac golf course with new law despite judge’s temporary block",
-   "resumen": "",
-   "fuente": "NBC News",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZndPV1luSi1PQWpQUVZlOUJKeXB1VElyc3d2Y19laUl0R2xYUDdOYzFEaWgtQWY1S2pNVU1BVGhwQjBpRDY5bnlfVnlrREJWLVdKUEZ1Tl9OT0ZEUWMtYWhPVGhvb2kzR2ZCT3VjTlh3aHllS2M3STNPYUtZUUszOVRjYU9DRm5XbUtrdEJ0ZHFFVy1lY1N3U1JDS0o1djcyc0thN3VoYnN3cnZieW1DR3pBRkI?oc=5",
-   "fecha": "2026-12-07T16:45:22-03:00",
-   "fuentes": [
-    "NBC News",
-    "The Hill",
-    "The Washington Post"
-   ],
-   "otros_titulos": [
-    "Trump administration cites new permitting law in East Potomac golf course case",
-    "Trump officials invoke new permitting-reform law in effort to close golf course"
-   ],
-   "id": "3059e033c3",
-   "tema": "politica",
-   "calor": 0.802,
-   "puntaje": 0.6333
-  },
-  {
-   "titulo": "Fed Rate Hike and Inflation Data Put AI Stocks to the Test",
-   "resumen": "",
-   "fuente": "JournalArta",
-   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxObWkxenZsbVlHcXFlWjNNdnVyaHBlTnZLbG1yYjFSV3AyS1plc0FMZFlPX0lQSnctSHc2bTV1cEEwX1JDTV8xT0lFZkFkc19oejJyMEFKbEJTTl9ZdV9pd3V2WjA4MGp2b0VnUXpiRk5GQ3E3dlp2R3VqQ21SY0RTUmN5N0VMakRSbFE?oc=5",
-   "fecha": "2026-12-07T15:46:14-03:00",
-   "fuentes": [
-    "JournalArta",
-    "FXStreet",
-    "Nasdaq",
-    "FrenchEntrée",
-    "Invezz"
-   ],
-   "otros_titulos": [
-    "Gold faces a fresh test with Fed decision and inflation data looming",
-    "Action-Packed Week Brings Inflation Data, Fed Hike: Stocks to Watch",
-    "Fed Decision and US Inflation Data Put Dollar in Focus: Sterling Update",
-    "Gold price forecast ahead of Fed interest rate decision and US inflation data"
-   ],
-   "id": "b1741ba567",
-   "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.6324
-  },
-  {
-   "titulo": "President Donald Trump grants posthumous pardon to celebrated singer Billie Holiday for a federal drug conviction",
-   "resumen": "",
-   "fuente": "ABC11 News",
-   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOUVY3Y2FrUkxZSV9YS0JOdHFwXzBZQjExLTQ1dm1JbmJ2c3FmOHBBQ1hrODBpNmJ3RXh1ZDNGZFdQQk53NlpHVEdJMF9VTXZWRmJDODVFTGRHcDRpanIyc21LWWxMUTQ1SnVjbkR6d0oyb2RSN1g0bXJVanFlNGNWTHZHU2xsclh6U2FXY29NeHlqbDh4X0NINURCaW1SMFV5amtVM3R6R0lOTXRQN0MzWU5vUi02ZHQ1elo3aUFhS0dSei1IZDZpZjRQUXY1THJxYVpr0gHYAUFVX3lxTFBqSElGZ2VZenZ5bmh2VklwYWl6MXVPTF9sOTFSQXN3dzZRRV9fVURMNzR1THlwYWg4LUxlZjV2dWx3ZDBhQlBqQmhjbWRJV2s4U2hQc2ZRdUVMZE8xZzRJczJsblZfVDJkYV9QcnhRNWdleVpOMXhTLWVOTDdVcFliSDBmWTg1OW1Sd0E4T1NMbE5BN3c2ZHJ2MXJIWWREM24yS2VWUnMxNUI2QV9oX1JxUU1jYVNLaWdfNDhGVFJVUHhuUUJxTmNDMjhRVHk5R2pvek00UWFJag?oc=5",
-   "fecha": "2026-12-07T19:01:44-03:00",
-   "fuentes": [
-    "ABC11 News",
-    "The New York Times"
-   ],
-   "otros_titulos": [
-    "Billie Holiday Receives Posthumous Pardon From Trump"
-   ],
-   "id": "f484bed8bb",
-   "tema": "politica",
    "calor": 0.937,
-   "puntaje": 0.6321
+   "puntaje": 0.5756
   },
   {
-   "titulo": "PHOTOS: Column install begins in Trump's latest White House ballroom update",
+   "titulo": "Vance blasted for praising Trump on issue that fueled GOP’s midterm wipeout",
    "resumen": "",
-   "fuente": "WBFF",
-   "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPRW5PT1dnWDhLX0NqZUVtWEVaU09aMGIyS0dra1pEMk9fY1NnN2hCV1dqQnlrMTZGbzBFNjVPdlJScG1ES0h2SVBuZGdWVU9VMnZ2Y041LVgtYkh1SzZ4SlVsVk1PRzZFVlpxR2poUXlkelQ2bnNUQVFKVVRFY2t1ZWVmc1NpS0dsbjd2LUxWSE1lTFg1ZHgtT0g2X0ljZXJRQmxCbUV3ZE82MjN1X0tnbTNmZTFjbk9HdHM0bmhkMG5rMzRURExodXpmVnR1aTlURWs0MTZrRVRJcDZFa3JmVGo5ZkFsVUo4Q2ljMVVxbGZUUzJVLW0yWXQxaTVRS2NmR0JZb0dB?oc=5",
-   "fecha": "2026-12-07T12:10:30-03:00",
+   "fuente": "AL.com",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZzBXSVVnX3AxSHJ6dndyZXJTRDJ6TllkUGY2ZEpqa2JnQ3JOTjJFRTdJM0NOZjdaZFFwZ3ZDbWF0U1p1R2tlVGlLWVJvQlJaUzVud244Z2xmWUx5MnBhcGRRS1RaQm1qdFFndWhPVEVKOHk2ZHNxQ1dmalRhZHhnOV9iRmZpSGNJUS05UGQ3LXJWYTR6Q1JtTXYwVThHMWdrY2JwRnNiUGhRendQTEl1OVVOTlNiQQ?oc=5",
+   "fecha": "2026-12-07T18:12:00-03:00",
    "fuentes": [
-    "WBFF",
-    "WLOS",
-    "13wham.com",
-    "WEAR-TV"
-   ],
-   "otros_titulos": [
-    "PHOTOS: Column install begins in Trump's latest White House ballroom update",
-    "PHOTOS: Column install begins in Trump's latest White House ballroom update",
-    "PHOTOS: Column install begins in Trump's latest White House ballroom update"
-   ],
-   "id": "8fac798412",
-   "tema": "politica",
-   "calor": 0.802,
-   "puntaje": 0.6291
-  },
-  {
-   "titulo": "Schumer's exit sparks Senate succession battle as AOC and others weigh bids - ABC News",
-   "resumen": "",
-   "fuente": "ABC News - Breaking News, Latest News and Videos",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNZ0xWX2pjU2U5a2g4Qi1JOVRuQzZTM00wYTU0ZXZMQmY3cjVKbmhGYlhseS0wRkpIUmlaUnRfdnpvUThQRmNTY0VYZlJwUGtvOWhLTFBfT0RHdTZvLU5sYVNmUzR2QURISUNnQVBXUU9STkl1T2ZrSFF4N2lxZ2l4d1YtbHRmVkxkQWtZcElzMFJGUkxtYzR6ZURvRGYtRkxNc012VTZn0gGrAUFVX3lxTFA2cXVGMENhVzFNVjIybzZ6Z3hhNWljWnk4Ul9CTF8tNnZwM2JHbjktcjdPV3Q4aHgtZy1MRDRXaENmYXRwUjY5ZVhaRzBHdThBU2pBaWU5ZGRNWUdpbmVEcVppZ0dwVlFsNDV2TWZfd21xbktEWk9ybWwwaTVQOE9pVWp1cDBGa3JwakJZN0tQb0d4SC1QS1pCWml3eTJLTEU2Zi1uQndTOVBndw?oc=5",
-   "fecha": "2026-12-07T19:07:30-03:00",
-   "fuentes": [
-    "ABC News - Breaking News, Latest News and Videos",
-    "Yahoo",
-    "SuaraGarut.ID",
-    "CNN",
-    "NBC New York"
-   ],
-   "otros_titulos": [
-    "Will AOC run for Schumer's Senate seat in 2028?",
-    "Schumer Sets 2028 Senate Exit and Forces AOC's Decision",
-    "Schumer's Exit Opens the Door for AOC",
-    "Is AOC running for Schumer's seat in the Senate?"
-   ],
-   "id": "8650823047",
-   "tema": "democratas",
-   "calor": 0.0,
-   "puntaje": 0.626
-  },
-  {
-   "titulo": "Tennessee gas prices hold steady at $3.14 after brief bump",
-   "resumen": "",
-   "fuente": "Kingsport Times News",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOeE4xdEVzVk9NMXhId09yT2p0czF1LUxzbGI2a0tuejVUQ1hCYkIxSnpXQm9MX1ZidDljdU92MmVPRFlQXzE5U2dWTHdhYnRLWHpTWjRPUmZFWncyTEdkUG1yanp4MGdpNlcwU0wxNXpQR0paV2ZxN3JqS09TZ3N5dEozdlcyOEd5d0hkb1ZwYWFZTjBVdnc?oc=5",
-   "fecha": "2026-12-07T19:31:14-03:00",
-   "fuentes": [
-    "Kingsport Times News",
-    "foxbangor.com",
-    "MyNewsLA.com",
-    "Unleash Prosperity"
-   ],
-   "otros_titulos": [
-    "Gas prices fall more than $0.12 in a week",
-    "LA, Orange County Gas Prices Holding Steady",
-    "Gas Prices Falling Fast"
-   ],
-   "id": "38789b63c5",
-   "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.6249
-  },
-  {
-   "titulo": "Congress is running out of time for a deal to avoid a government shutdown",
-   "resumen": "",
-   "fuente": "The Washington Post",
-   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPakd5NnhNaDZSczJoc1V0ekNVZU5FMEJVX0hTTllFQ1lXamNqY3VhejhpaHVtS2tYdmJrZ2JNeW1VSkhXTG1jOWp0bFQ1ZEx3NEp1UWZKVmlpRzFRUXdtcXJ2cHZVZWRTLTFBbGl3M3RMSjZPMWVwR3BsTy1ESExCT0xEOTVSSld2MkZfbkREV1M5Z0FLN3BIaFJKVzRGazJic0Z4Ti1acFVoRHAyWkNjSUg3aDNnQUxLLTlZ?oc=5",
-   "fecha": "2026-12-07T19:02:17-03:00",
-   "fuentes": [
-    "The Washington Post",
-    "National League of Cities",
-    "The Hill",
-    "Yahoo",
-    "WPEC",
-    "KING5.com",
-    "Baltimore Sun",
-    "KFXL",
-    "WRGB",
-    "KBAK",
-    "KVII",
-    "WSBT",
-    "13WHAM-TV",
-    "National News Desk",
-    "The Detroit News"
-   ],
-   "otros_titulos": [
-    "Congress Negotiating New Continuing Resolution to Avoid a Government Shutdown",
-    "Congress faces Friday deadline to avoid government shutdown",
-    "Congress faces Friday deadline to avoid government shutdown",
-    "Congress works to avoid impending shutdown"
-   ],
-   "id": "f7610ce226",
-   "tema": "politica",
-   "calor": 0.0,
-   "puntaje": 0.6248
-  },
-  {
-   "titulo": "Supreme Court case could threaten states’ power to restrict guns",
-   "resumen": "",
-   "fuente": "San Diego Union-Tribune",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxONHF6UlBBanpiOWUwMTJwckZGYnFCdTFhc1B5WmpxS3pENzE0T2R4N0tmUWJJZlVjVEk4NW9KZVVkNV8teG5lZnFyQ2Zzc1hlMUdOLVhqb203Nl9tVnViUzRjWkNPUWNhVF9zOHNGNGdwWmdYTVN3NjdVTXpQTlZhUGJQZmtLczhvYlVRTk9jWjNNQ0Z0TWd4YVVMdHVnbEN2ODV3bFhsTFVPVWRXYUFxcjZXbDU?oc=5",
-   "fecha": "2026-12-07T16:01:47-03:00",
-   "fuentes": [
-    "San Diego Union-Tribune",
-    "The Washington Post",
-    "Newsweek"
-   ],
-   "otros_titulos": [
-    "Supreme Court case could let states tighten voter proof-of-citizenship laws",
-    "Gorsuch Challenges Trump DOJ’s View of Federal Power in Supreme Court Case"
-   ],
-   "id": "c9303bd331",
-   "tema": "politica",
-   "calor": 0.802,
-   "puntaje": 0.6231
-  },
-  {
-   "titulo": "Obamacare fraud scheme helped some foreign nationals buy Ferraris and racehorses, Vance says",
-   "resumen": "",
-   "fuente": "WECT",
-   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMERBUlVrX3FjcVJ0UTJVZDNDZlpiMGh6M3F6cE52Z0RWTjhmLXRIMkdxTWZZTVlranpreDFOOHloUGRMZDVEOWpxSnhPQldMNUdtZk9TUkdtaGZ2NXZNZ095d3VwSnB4amhKczNMOEZtNnlpMnpwU2hJRmtaTTByR2hGMG5HZFRjVVVXNVlKOHZUS3FoRm1wSGdWMEVaWmxCTHJReGdOdF9QUm9LZEtWLXA3aFNtTU15TTk1WNIB0AFBVV95cUxObHFKTUJ0c18yM3pSYzFFaHI5cHBRRnpRWGtabEhYM3JmSS04b2ZrT2RPdUZXbUtwQkFzWDFHT2ZTbmFnLU0wODJxZDN2NUY1ODc2ZXBScXZiVVpWdlFYZTRPQUFScFd5c043ckxGTlFhVFVvV0E2TDJiSmRGMDl4eE43czhzLVBlM3JFNDg3ZmRBeW5RRS1ua1h4aUZPMV9KR2FXOHpMRkM0RWd4cFhSbmpQX1pMaDgwZnBDWFQzaUJFZ1J0QVRNYW1wLVZCY3VI?oc=5",
-   "fecha": "2026-12-07T18:53:00-03:00",
-   "fuentes": [
-    "WECT",
-    "South China Morning Post",
-    "myMotherLode.com",
-    "KMPH Fox 26",
-    "The Washington Post",
-    "The Oakland Press",
-    "www.pressenterprise.com",
-    "Sun Sentinel",
-    "Hartford Courant",
-    "Vallejo Times Herald",
-    "The Vacaville Reporter",
-    "The Morning Sun",
-    "Monterey Herald",
-    "Pioneer Press",
-    "East Bay Times",
-    "Reading Eagle",
-    "Bozeman Daily Chronicle",
-    "Click2Houston"
-   ],
-   "otros_titulos": [
-    "Obamacare fraud helped foreign nationals buy Ferraris and racehorses, says Vance",
-    "Obamacare fraud scheme helped some foreign nationals buy Ferraris and racehorses, Vance says",
-    "Obamacare fraud scheme helped foreign nationals buy Ferraris and racehorses, Vance says",
-    "Obamacare fraud scheme helped some foreign nationals buy Ferraris and racehorses, Vance says"
-   ],
-   "id": "56fcb723c6",
-   "tema": "democratas",
-   "calor": 0.0,
-   "puntaje": 0.6227
-  },
-  {
-   "titulo": "Blanche and Vance insist Trump can spend US’s $300M TikTok settlement anyway he wants",
-   "resumen": "",
-   "fuente": "The Independent",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNR203ZXpqa1dGWEVZVGZIZEd2U2JBWlE2dTQ5WFRyOVJMSFJVUzJyWXpSdERHQzYxcllXOWEzX1JOamMzT1Ayb0JrNExTd0NsN3ZXaEF3RUlBMHpHN3dEbGh4cW1JTDA3eEVBTnZxWDRWTnBGLTJ4Ul94MjN6bVlIejRBanNVc3lkQm1YZk5uanZCdnNFVlRQVkMyVmswSjlFd0lxQjZOQVZRQ1VUSkJ0TTIteW0?oc=5",
-   "fecha": "2026-12-07T17:44:00-03:00",
-   "fuentes": [
-    "The Independent",
-    "CNN"
-   ],
-   "otros_titulos": [
-    "How Trump is spending $300m from a TikTok settlement | CNN Politics"
-   ],
-   "id": "9f5c9325d5",
-   "tema": "politica",
-   "calor": 0.977,
-   "puntaje": 0.622
-  },
-  {
-   "titulo": "Democrats’ divisions are already emerging ahead of 2028 even as they celebrate 2026 wins",
-   "resumen": "",
-   "fuente": "Macomb Daily",
-   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFAya2ItcWNrdVAwWjBOMFpiNmpTdWN0QTdUUnBZTlJfTElkWVR2d1BRSXVfZ0pyVVh3Zjg3Y2stTkc0XzBhUjN1dEtpLV9oVzdsTVRxcGxmbHpZLW5UNnUwcDRndVVLVFl0MnQ0QVNWaHo1dEVPR2w0ag?oc=5",
-   "fecha": "2026-12-07T18:44:01-03:00",
-   "fuentes": [
-    "Macomb Daily",
-    "WTTW News",
-    "Los Angeles Times",
-    "Durango Herald",
-    "Sun Sentinel",
-    "Boston Herald",
-    "The Virginian-Pilot",
-    "Delco Times",
-    "Mainline Media News",
-    "Orlando Sentinel",
-    "San Bernardino Sun",
-    "Santa Cruz Sentinel",
-    "Orange County Register",
-    "East Bay Times"
-   ],
-   "otros_titulos": [
-    "Democrats’ Divisions Are Already Emerging Ahead of 2028 With Pritzker Outlining Options to ‘Fight’ or ‘Cave’",
-    "Democrats’ divisions are already emerging ahead of 2028 even as they celebrate 2026 wins",
-    "Democrats’ divisions are already emerging ahead of 2028 even as they celebrate 2026 wins",
-    "Democrats’ divisions are already emerging ahead of 2028 even as they celebrate 2026 wins"
-   ],
-   "id": "813d0a7bbc",
-   "tema": "democratas",
-   "calor": 0.0,
-   "puntaje": 0.6206
-  },
-  {
-   "titulo": "Vance says government 'looked the other way' on Obamacare fraud",
-   "resumen": "",
-   "fuente": "WEAU",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPYlhTRjJVaW9fQnptbnpJWm9lQ2lHMW1OSFoxUnB3dlRXSFFXdHNiSFF3eFhEeFIxbEU2NW8zQ1FmOFkzVjdKRDNvYjZQamEtWUcwNU0xeFdKeXJrdGNLZkF0OThlcVFkMG4tUDlhYUhCQkF5UUJNNnRFVWdBczdqTnJLVjlsUlRuN0pOUG1HMUo5VDl2TXAxaQ?oc=5",
-   "fecha": "2026-12-07T18:43:00-03:00",
-   "fuentes": [
-    "WEAU",
-    "WSMV",
-    "Alaska's News Source",
-    "FOX5 Vegas",
-    "fox10tv.com",
-    "Upper Michigan's Source"
-   ],
-   "otros_titulos": [
-    "Vance says government 'looked the other way' on Obamacare fraud",
-    "Vance says government 'looked the other way' on Obamacare fraud",
-    "Vance says government 'looked the other way' on Obamacare fraud",
-    "Vance says government 'looked the other way' on Obamacare fraud"
-   ],
-   "id": "85e91279d5",
-   "tema": "democratas",
-   "calor": 0.0,
-   "puntaje": 0.6203
-  },
-  {
-   "titulo": "Gas Tax impact on pump prices",
-   "resumen": "",
-   "fuente": "WHIO TV",
-   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQa2xZcERSVVdvQ3VmYXY1enBiamtqdWxGUHk0NGtYdDJ2NlI3aVkyVng5V2t2T1RUVVRaTmNDdVpKN25DSTRLZXhNREZKV2JINEZQRUJwV1VDcVJ1bTRmZXpxZGZjdmVPejZqb3MxN2RnZ2RoRzZpbms0Sm44TTk1dFhSN3lDU2NMVFlIX09XX0ZZWXJv?oc=5",
-   "fecha": "2026-12-07T19:21:14-03:00",
-   "fuentes": [
-    "WHIO TV",
-    "NottinghamMD.com",
-    "WSLS"
-   ],
-   "otros_titulos": [
-    "U.S. gas prices edge down again as Indiana and North Carolina surge after tax holidays end",
-    "Roanoke drivers see small relief at the pump as gas prices continue to fall"
-   ],
-   "id": "fba23add65",
-   "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.6159
-  },
-  {
-   "titulo": "Tracking Trump: Trump diverts TikTok funds to arch; Vance calls for stronger export controls; the ‘Trump promenade’; and more",
-   "resumen": "",
-   "fuente": "The Washington Post",
-   "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOVm53WmNYMGFMOFRGcWF0Qld2Uy1OMWE0ZHpObUlIVjd3NDFtZWRzM2NhTWVGRV9KT0xiNnZhWnVoYWhlcEZCUGVqalEtM0FhamRKSHRKVWV0Z0hHdV9nTGJ3SGVxX05rSzU4eGNuZUZydXIxY19CX2FiMlhTSHpZM0h1eXozMjBVWTNvdVhBX2ZHdnl3REk3alk0SklUdE1DVDFpeGFxSWlkVDVSeGRLdmdtbU5WZkVET0d4aUg2cTNKZGtsVTh5TGVhZGNYeVV6MnRFU3ZxRGd0VFoweDFSY1B0cllMMXVJMk9KWU5qZFBzbmJyOXc?oc=5",
-   "fecha": "2026-12-07T19:35:52-03:00",
-   "fuentes": [
-    "The Washington Post",
-    "The Hill"
-   ],
-   "otros_titulos": [
-    "Vance defends use of TikTok settlement funds for arch"
-   ],
-   "id": "5707642910",
-   "tema": "politica",
-   "calor": 0.802,
-   "puntaje": 0.6131
-  },
-  {
-   "titulo": "Michigan gas prices fall to lowest level since March",
-   "resumen": "",
-   "fuente": "CBS News",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOejVhMDhFbGVkWDRobEZDR2lRdEFhR1phc1FaNDQ2eFl4QTNMRjl0c0lyODRTUjU4cXVYdnMxdk4wQlZuam1Kb2dITzNyVFk2cWVYTkZjR3hrT29mc3dHNDRMc3dtVjBuYXN3RUxCeGVUTnQwdVZ4VjNNZHAzTUpaNUtmTnp0SHNYazdvWVhxNlNtNDZWa1E?oc=5",
-   "fecha": "2026-12-07T14:10:00-03:00",
-   "fuentes": [
-    "CBS News",
-    "The Detroit News",
-    "WILX",
-    "KBTX News 3",
-    "KTTC",
-    "FOX Carolina News",
-    "AZ Family",
-    "Alaska's News Source",
-    "fox10tv.com"
-   ],
-   "otros_titulos": [
-    "Michigan gas prices fall to lowest level since March, AAA says",
-    "Michigan gas prices drop to lowest level since early March",
-    "Michigan gas prices drop to lowest level since early March",
-    "Michigan gas prices drop to lowest level since early March"
-   ],
-   "id": "3ec3c71a78",
-   "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.61
-  },
-  {
-   "titulo": "Supreme Court hears arguments in case about parental notification of minors in shelters",
-   "resumen": "",
-   "fuente": "KFOX",
-   "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNM0R0bGpwT2RBMzdFaDFya2l4YURrUXdrV1kzeWRjeUJfVnZDb281MmRNcU9uQVlhc3M1LVRaWktuU0ZYNi1OaUpVbThZY045OHdVTFB3UWtIN2U5dWM4bDhRbWhfNHFBWlh4Yl96THlmTXN6WUdOaVVIa3V4YVhTcWtZMklvUWxUOW1fWmhWRmRYNWxHSHBhVnhpSnZuY1hmZC1mcEZhdVpmcElrbFhCc3g2bk1TNEluWVNUYW4tR3A4WTQ3VW9vVmRDc0piazZ0OXhMQU5HY1BZNjBYZXEzWVJKbWwzdWx5RFNnVnU0M0lneUZjSS16bm5iYTJwQQ?oc=5",
-   "fecha": "2026-12-07T19:33:38-03:00",
-   "fuentes": [
-    "KFOX",
-    "The Journal Record",
-    "NewsNation",
-    "WBUR",
-    "upi",
-    "NBC News",
-    "KING5.com"
-   ],
-   "otros_titulos": [
-    "Oklahoma Supreme Court hears arguments over Stitt’s convention order",
-    "Supreme Court hears parental rights case involving child gender transitions",
-    "Supreme Court hears case about Washington law on youth gender transitions and shelters",
-    "Supreme Court hears case over parental notification for trans runaways"
-   ],
-   "id": "7605fbd6f5",
-   "tema": "cultura",
-   "calor": 0.15,
-   "puntaje": 0.6088
-  },
-  {
-   "titulo": "Democrats weigh their future as Schumer prepares to step aside",
-   "resumen": "",
-   "fuente": "KRCR",
-   "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOSHN1RWdjaFI4NmRzWjB5ck5yMEF5c1pyRktyQmZmSThFMGx1cDNmQTNCTGQ2cW5MZUNoMmUtSEZvU1NaYW5QTE40emJSZGQ1M3doR3pJOTIySmR4Sm1LaFdjT1VORkoxd3QwWE1ZQmpVRGZ0RmdROUx1OGJaZ0l3X0JyS1hVM190UUxxdldyTXZtWVh0bFQ5Zk9nTnZFSzJYOFpRNTdZaHR2Tk1ZLWZUTkhVbEVmQkpvRjhUaGI0aHJEYlhlQUtSNkFiZWNLTUU4MWY1ZEpzS285OTBoUHhyR0dEMlluZkpzVkEtdHZ3NnlqUQ?oc=5",
-   "fecha": "2026-12-07T17:53:10-03:00",
-   "fuentes": [
-    "KRCR",
-    "KATU",
-    "KTXS",
-    "WXLV",
-    "WGXA",
-    "WCIV",
-    "WSTM",
-    "WOAI",
-    "KRCG",
-    "WEAR-TV",
-    "KABB",
-    "KSNV",
-    "KOKH",
-    "WKEF"
-   ],
-   "otros_titulos": [
-    "Democrats weigh their future as Schumer prepares to step aside",
-    "Democrats weigh their future as Schumer prepares to step aside",
-    "Democrats weigh their future as Schumer prepares to step aside",
-    "Democrats weigh their future as Schumer prepares to step aside"
-   ],
-   "id": "2c4f507f43",
-   "tema": "democratas",
-   "calor": 0.0,
-   "puntaje": 0.6087
-  },
-  {
-   "titulo": "Something Strange Is Happening to AOC: Chuck Schumer's Senate Seat Is 'Hers for the Taking,' but She May Want the White House",
-   "resumen": "",
-   "fuente": "National Security Journal",
-   "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNeWhUTzB1Wno4MzJTMXM2WmtPNzBwZXNfXzZqTVZmamV0SXlua1ZTZnB0LUtzZ3E1VWVfX2w0Y01EMTJRcWdtVmVGdnBhdWRYQTJmMXY3Y3dnMXhPdm1LM1pmd2RfeEZoUUNPOVdfZjFlQW03STVUc2pMZmtEU3Y0dUtsUUctU2xUODRCMHNDSmpFZjVrMnV4NlBLXzgwZWNQcXhvNHpTTFB4aE1OdFJOcHR4OXhja0JlR1hxc09fc0M1X0czVUFQUUVHZGM5QW9jSlZGeVpRMGdEeGRUT0FCVUtRRHhySjN6T2RzdERR?oc=5",
-   "fecha": "2026-12-07T17:49:10-03:00",
-   "fuentes": [
-    "National Security Journal",
-    "weareiowa.com",
-    "شبكة تواصل الإخبارية",
-    "Newsweek",
-    "Morning Honey"
-   ],
-   "otros_titulos": [
-    "Chuck Schumer will not run for reelection to US Senate",
-    "Senate or White House? AOC faces crucial 2028 decision",
-    "Senate or White House? AOC Faces Crucial 2028 Decision",
-    "Senate colleagues urge AOC to run for Chuck Schumer's seat"
-   ],
-   "id": "e04c8ac5b4",
-   "tema": "politica",
-   "calor": 0.0,
-   "puntaje": 0.6078
-  },
-  {
-   "titulo": "Daniel Penny Shames AOC for Her Response to the Jacky Liang Murder",
-   "resumen": "\"Lost\" and \"Hawaii Five-0\" star Daniel Dae Kim is calling out New York City's socialist Mayor Zohran Mamdani in the wake of the murder of Chef Jacky Liang, a migrant from China, who was brutally attacked and murdered in the city's subway. The post ‘Lost’ Star Daniel Dae Kim Fears Mamdani will Be ‘Performative Politician’ After Murder of Chef Jacky Liang appeared first on Breitbart .",
-   "fuente": "Townhall",
-   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPS0lwVzNMTXhHWlVMMl94NkdQS2dTckRHUlkwSDBHUkNjMzZVZjlibWsyWmk4V04tWnRPd3U5MlRHenJVTkJkdVVqTXU3VkhOZU1JUHZTOFpLbXYxY3VzaVhtQjBTZW5VQ2JRTW5CZWVWdG9Jb0NLRUZRSmplRHVkV0stbDVPTVk?oc=5",
-   "fecha": "2026-12-07T12:00:26-03:00",
-   "fuentes": [
-    "Townhall",
-    "Breitbart",
-    "MEAWW News"
-   ],
-   "otros_titulos": [
-    "'Lost' Star Daniel Dae Kim Fears Mamdani will Be 'Performative Politician' After Murder of Chef Jacky Liang",
-    "Daniel Penny accuses AOC of double standard over Jacky Liang and Jordan Neely NYC subway deaths"
-   ],
-   "id": "223e9c1c70",
-   "tema": "democratas",
-   "calor": 1.0,
-   "puntaje": 0.6064
-  },
-  {
-   "titulo": "AOC Asked Point-Blank: ‘Will You Replace Chuck Schumer Once He Retires?’ Shock Answer Follows",
-   "resumen": "",
-   "fuente": "The Times of India",
-   "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNN25WWFp1X3VDdDFtRmI4MWd6YUxrbE81d09udU1MUmktOENCcVJvU1Q3cFJEU3FLSTFrVVhwRXRRLUtrem1Zb3R1TUxscXRCVXJuRWxwVVFEXzE2UENBQVFzWEoxQ2ZjeWltYUd6RTVNNnYtU0RPQWUtSE5vU09BLXM3eTFDTU5vd1BQTXJLVEpEaUVxSjFoMmxGcjNyRnRjVmI1NEp0cGVwZE9wRE9tLTY1QS1ocGdJMGxrX2xfTUtHTkVaNV9vbDJ1S1I0eHhHVXp5VlIzT284VU1ZM0x5NVZ3akxvTGZ5dm1EVzl2X2RHdk5JR1IxMklzMUdpamfSAYQCQVVfeXFMTm1UdGxvRjkzeGVOdHVpNDRtMWVKUzRMT3k4Uk9Ea0hEUGkxY0pVS1E4cmNqNjFrQVdhdUFCQTdEWDA2TnNKQmJ4MlFaUlVfdl9NMDNrTHdXS0F4RmtSTmFvdjFqVWs4ZU9xVmNvdVM0LWItSjZUX0RPWVdGTTJhLVlpLVl3bTk4emNrUWstRDhqWXdRQ3dCTWRLcTVxWXlTLTE0c0RkTHNOdWNDOXhVOEVISlB1R3FpNmJpbUNTYTVQNnZCTy1xTHRUMzN4RFpNNjY5TFF4TVZSRTB0TUVJd3Faa2l0ZVN4bllBdUkwaXA1NE9PTnVBOTFGbjFKclF3TXI0Zng?oc=5",
-   "fecha": "2026-12-07T18:00:01-03:00",
-   "fuentes": [
-    "The Times of India",
-    "The Contrarian",
-    "Fox Business",
-    "Politico"
-   ],
-   "otros_titulos": [
-    "AOC Is the Immediate Front-Runner to Replace Schumer",
-    "Democrats pitch AOC to replace Chuck Schumer in the Senate",
-    "The race to replace Chuck Schumer is underway"
-   ],
-   "id": "669bd6d714",
-   "tema": "democratas",
-   "calor": 0.0,
-   "puntaje": 0.6036
-  },
-  {
-   "titulo": "13-year-old to face murder charge as thousands demand justice for NYC chef killed in subway attack",
-   "resumen": "",
-   "fuente": "ABC7 Los Angeles",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOYTNab183WFpnN3lJZXFtdHE4WWZkRUZwMWFUaXdWM3J1V3pZSEdiZWdVQTZSYTNaZHQwbks5elVaVkRhWFEwM1JqNXFUTy1CRURLdHpyOXh5RWVqMFRnZlh1cndOeWFIZDVNenptNDBqZUNvTzhlaklFbEtSVTQ0dFM1ekQ3R2xKMmZuRDN6bGY0S205YlBEQTN3MkRQLTEwbUlreHJnVGFkYk0?oc=5",
-   "fecha": "2026-12-07T16:01:12-03:00",
-   "fuentes": [
-    "ABC7 Los Angeles",
-    "BBC"
-   ],
-   "otros_titulos": [
-    "New Yorkers march to honour immigrant chef killed in subway attack"
-   ],
-   "id": "cbe4ae4d11",
-   "tema": "inmigracion",
-   "calor": 1.0,
-   "puntaje": 0.6026
-  },
-  {
-   "titulo": "Massachusetts And Maryland Lawmakers Urge AOC To Run For Schumer’s Seat In 2028",
-   "resumen": "",
-   "fuente": "Tampa Free Press",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPN0NWWGZNNmp0V2V4b3FRR2N6NmFCa3h2Z2NKNnRZQlpCNkg4YzBPdjBYQVN6V0ZEVTh6YXBnMUIyV0JFRGxsakdrU1g2azhCSmtDZ2VXb1RyVW5TQXdUMzdXMF90eTdydEZncDBXa19xaFZqTUVCOG9iZnhOSHBsVlFGN3otNlJCdVAwR2ludkhSU2M0aXprT2ptZGlzTDl2OFg2d3hB?oc=5",
-   "fecha": "2026-12-07T17:42:10-03:00",
-   "fuentes": [
-    "Tampa Free Press",
-    "The American Conservative",
-    "CNN",
-    "Yahoo"
-   ],
-   "otros_titulos": [
-    "AOC Backed By Senate Heavyweights to Run for Schumer’s Seat in 2028",
-    "Schumer’s move pushes AOC into 2028 choice",
-    "Schumer’s move pushes AOC into 2028 choice"
-   ],
-   "id": "d30f6309ce",
-   "tema": "democratas",
-   "calor": 0.0,
-   "puntaje": 0.5995
-  },
-  {
-   "titulo": "Trump officials issue a ban on synthetic kratom but spare plant favored by supplement industry",
-   "resumen": "",
-   "fuente": "Mississippi Today",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPVWxYd0RHUzd0Z1JVdHlNVkFQOVFQWXljQ1AycDBXLVBfc0dhQUdoMlJMdVlrdmxUUGM1SWxSal9jNVRDNWxXTUc3N1dSeVVxNjZaTkkxb2dteGNxLUFHYWtaM24tbEJsbW5YSUlaU0R3YkdrTGRZbjJTRTFpbW5zVUM5c0Z2dlNqTWJwYVJn?oc=5",
-   "fecha": "2026-12-07T18:30:25-03:00",
-   "fuentes": [
-    "Mississippi Today",
-    "AP News"
-   ],
-   "otros_titulos": [
-    "Trump officials issue a ban on synthetic kratom but spare plant favored by supplement industry"
-   ],
-   "id": "b866f9cfe2",
-   "tema": "politica",
-   "calor": 0.802,
-   "puntaje": 0.5978
-  },
-  {
-   "titulo": "Senate Democratic leader Chuck Schumer won’t run in 2028, ending a career that’s shaped his party",
-   "resumen": "",
-   "fuente": "WPRI.com",
-   "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNa0RwQXZHa2RZRXdjQVFIOG90ZWUxYjRhQ2F2TVRqNlRmeHI0RXR3d241ZHNieE8tN2dEV2VHNkpfVmNyUW1iZmhRemFKQnNTQ0tjNmg5SE1VaUtsYjlPM1ZBSk9uM0tQMmpLZGRvbnBtOGpyUlN6bXh4RjVCdURyOGlLWVJxT0ZFWkhGR0IzcExGRXdvcDJldjNlNlZrTU5UeXFNRnBtNEhVSTJ5ZDRkQ19TODNPbFRwTnZXaFdEU0VBY0w0TW5jcVhCOWRKdFI4RGtpN3dkRUlaTlZIWEtEZjBrSQ?oc=5",
-   "fecha": "2026-12-07T17:04:51-03:00",
-   "fuentes": [
-    "WPRI.com",
-    "WSVN",
-    "WORLD News Group",
-    "FOX 10 Phoenix",
-    "AppleValleyNewsNow.com",
-    "France 24"
-   ],
-   "otros_titulos": [
-    "Senate Democratic leader Chuck Schumer won’t run in 2028, ending a career that’s shaped his party",
-    "Longtime Senate Democratic leader Schumer to retire in 2028",
-    "Senate Majority Leader Chuck Schumer won't seek reelection",
-    "US Senate Democratic leader Chuck Schumer to step down in 2028"
-   ],
-   "id": "8e35da9f0c",
-   "tema": "democratas",
-   "calor": 0.0,
-   "puntaje": 0.5974
-  },
-  {
-   "titulo": "Illegal Immigrant Kidnaps Baby In Migrant Crime Hotbed Targeted By Trump",
-   "resumen": "",
-   "fuente": "The Daily Wire",
-   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPWWZjMERqQW1fUVdfcHE4TVFON29NNXBlTHVGSWZ2UFlsb2U4NHFGYWtaNllsVENQUEtZcVRjOGZmR3BIMGpwd3BMZThQaUJIVmtENWx6bU5XQWtjcmd0anRVZWNxaWozcDZicy1ZTnRCeDlLMzRSOXpXT1FNX1BYSkdOcjhzem9pWl9xbmZvMm94bFhVTE41U2dOQkF1SFBJZ3F6Nk5CX3JDZHJUUmthYk1mdkpfX0tsM2FEdWR3?oc=5",
-   "fecha": "2026-12-07T16:22:40-03:00",
-   "fuentes": [
-    "The Daily Wire"
+    "AL.com"
    ],
    "otros_titulos": [],
-   "id": "60a68c719c",
-   "tema": "inmigracion",
-   "calor": 0.977,
-   "puntaje": 0.5963
+   "id": "54a3af0f9d",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.5742
   },
   {
-   "titulo": "Trump shares concept images of proposed Lincoln Memorial promenade - ABC News",
-   "resumen": "The National Capital Planning Commission is expected to review the proposal at a special meeting Dec. 31.",
-   "fuente": "ABC News - Breaking News, Latest News and Videos",
-   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPZTBSRDdqdEQta0xGZ0NLQWJVdUp6WWRIdG5CZVpCYnJlT3NCTmYwLXFaQm1hZFB0cFg1NTdERE5Eb1R2Y2t1WHFiRkNxU1lXenlXbjZnWGd2T1dhWkdJUDZsYllacmEwZ1l3ekdRb2I0RU5Ncl9mY0VDd3ExRGpDTDhBakxua18teUFEYlIyY1hjaG54NjFSdlI3QTk3SWk0LUw4LXZmbkk?oc=5",
-   "fecha": "2026-12-07T14:02:39-03:00",
+   "titulo": "Trump unveils vision for Kennedy Center, Lincoln Memorial and presidential Walk of Fame",
+   "resumen": "“We’re going to be starting construction in the not-so-distant future,\" Trump said in the Oval Office on Monday at an event with Kennedy Center honorees.",
+   "fuente": "New York Post",
+   "link": "https://nypost.com/2026/12/07/us-news/trump-unveils-vision-for-kennedy-center-lincoln-memorial-and-presidential-walk-of-fame/",
+   "fecha": "2026-12-07T20:29:46-03:00",
    "fuentes": [
-    "ABC News - Breaking News, Latest News and Videos",
-    "New York Post",
+    "New York Post"
+   ],
+   "otros_titulos": [],
+   "id": "cc673633ea",
+   "tema": "inmigracion",
+   "calor": 0.802,
+   "puntaje": 0.5667
+  },
+  {
+   "titulo": "Average gasoline prices in Virginia have fallen in the last week: GasBuddy",
+   "resumen": "",
+   "fuente": "WJLA",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxORnVZck9LMld6ZnRPTW9mRWYtNDBaWC1IVnZod1dkX2YxR09HVHRMZ1ZlN1puMXRVQUZZQTdfUUI1aWpSOEJaLXZLb2ZLLWx6YXl5YkxjV3UyNnFQMlpXRDlLVDI4dWFZeGVfSk1CVkY0dzROMEktYm9yNk1MQUdPWGgyMkRCeVNMVzRMek02TlhHYU9DZlVWTEJHbWRPai1hWjhUdEpxUG1xUUgxZjdwT1dPTWZPQUlN?oc=5",
+   "fecha": "2026-12-07T23:11:13-03:00",
+   "fuentes": [
+    "WJLA",
+    "KTVN",
+    "foxbangor.com"
+   ],
+   "otros_titulos": [
+    "Gas prices down since last week",
+    "Gas prices fall more than $0.12 in a week"
+   ],
+   "id": "70b940282b",
+   "tema": "economia",
+   "calor": 0.0,
+   "puntaje": 0.564
+  },
+  {
+   "titulo": "As shutdown approaches, US House and Senate split over how to keep federal agencies afloat",
+   "resumen": "",
+   "fuente": "Reuters",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOb29SSW1fT2xSeWFDNVRXRDVUcXQzVkxzdzlVOGdHT2JMNE5ocXVTNFlXSEtoZURPSFFDNVpMdjlSa05SdThTa3lFc1picGY1a2tJSWw5Z0Q2QzlHYmVjcEdQdFFTYUpEeUhlX0x6NFpCcmI3aV9Xb1l6VExoVnNaSnVXZDhCVEFPMlQyS1o5d2Uzdm53RG9fMmlLWGVQV054aVdnSzQtTy16clMtNDBJTDB1VHBjY2tmak52eHpuMkZNVElTUXZTWEYzQUQ?oc=5",
+   "fecha": "2026-12-07T22:30:33-03:00",
+   "fuentes": [
+    "Reuters",
+    "PrimeXBT",
+    "Bradenton Herald",
+    "Belleville News-Democrat"
+   ],
+   "otros_titulos": [
+    "House and Senate split over how to avert a US government shutdown by Friday",
+    "As shutdown approaches, US House and Senate split over how to keep federal agencies afloat",
+    "As shutdown approaches, US House and Senate split over how to keep federal agencies afloat"
+   ],
+   "id": "bd565725ab",
+   "tema": "politica",
+   "calor": 0.0,
+   "puntaje": 0.5612
+  },
+  {
+   "titulo": "AOC finally responds to NYC chef’s murder 12 days after attack following Daniel Penny callout",
+   "resumen": "Alexandria Ocasio-Cortez broke her silence on Brooklyn chef Jacky Jie Cai Liang's killing hours after Daniel Penny challenged her to speak out.",
+   "fuente": "Fox News",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOelRNVll4bGFTUW1uXzI3OTNvUEIzTkw2U2xubHQyYkY4YkxBTEtvOEw0WU0tZGE5d0cxbTJQV1hsSkROQkxvWmFHNDJJTG42SmdkNmZlcXpndFJJYnRZNUR1Y0RUOEpyUUpyWGxtcUxHN1VSNHpONkkySHlOVko5ZEJmdG5La0twN2duVERwVFlOUVF3SUNYdlozSDBabDc5NDdvNU92UkEtdjVHQU5DZUNNZXVXOWpneW5wdHJ6c9IBxAFBVV95cUxNWEkxVnBGckpueElyb0h2Y2cxdS1kQ1hGdU9DU29hbXBmOEI1aVh4ZGVKdHpyaGVxNjFUS1BiVUFLX3VWMFN5SExSTjhoYzB6ajFVaWR5QVVVZ0R5S0QtZWdTMGlqdVpkNkxVVHVXV01hQ203VUVKSzdad1JsVjVRQVJWME9NTkpJTGx0Z1ZCbm1xcE02NUdKWDQ2X09KS0lsX1doXzhLMDZqRTF3UkVIUmZVdHkzcGxiYmRBdGRtUUNaUXpR?oc=5",
+   "fecha": "2026-12-07T21:30:22-03:00",
+   "fuentes": [
+    "Fox News",
+    "Townhall"
+   ],
+   "otros_titulos": [
+    "Daniel Penny Shames AOC for Her Response to the Jacky Liang Murder"
+   ],
+   "id": "514b440d55",
+   "tema": "democratas",
+   "calor": 0.667,
+   "puntaje": 0.5605
+  },
+  {
+   "titulo": "Dollar Weakens as Traders Await Fed Decision and U.S. CPI Data",
+   "resumen": "",
+   "fuente": "TradingView",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPOGtESXJpcGEzNU5LcTMxaGJDcElhMGJMQ1RoX1JBOXk3YmFHa3hFc25tTjg0WGhYS1FxbGt5M2J5OWtPLWhJZkNISUNrSVd4a2hYcEV6eVlGa20tTlNjQUxzWmU0c2VGeUc1U0lHdG1WQzFDeWhkS2dGZU9LT21QeHBtTmZVX2RZWDExVlNKaXh6TGpfR1JuR1VzRndaRmh0ejVpaHV5LVpOUVZuNW1MaU1SalZJSllvZkZiRGNoNERMQQ?oc=5",
+   "fecha": "2026-12-07T18:09:55-03:00",
+   "fuentes": [
+    "TradingView",
+    "Briefs Finance",
+    "FOREX.com",
+    "FrenchEntrée",
+    "BigGo Finance"
+   ],
+   "otros_titulos": [
+    "Fed Rate Decision, CPI and Costco Results",
+    "Gold forecast: Fed decision and CPI could expose limits to dollar strength",
+    "Fed Decision and US Inflation Data Put Dollar in Focus: Sterling Update",
+    "Silver Slips as Dollar Firms; Traders Brace for Fed Decision and CPI"
+   ],
+   "id": "1a5576e7f7",
+   "tema": "economia",
+   "calor": 0.0,
+   "puntaje": 0.5603
+  },
+  {
+   "titulo": "What Jensen Huang’s Testimony Means for JD Vance",
+   "resumen": "",
+   "fuente": "puck.news",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNbGVZUlJfdlNtYkpiT19GUjZrbkUyNUhxOEJrdmRRbjR5cC0ta1VhQk45VEw0elc4VGgzbS1fdG9MVnBZTE9GTkYzR2xpUjZjM2JCT052akpmYk5qdXNoclNNaUtfUEVneFY5RXc4VWJ0SS0xdGpEdDJwaGpoaG9TWW1pRm10YUxKZWE2dw?oc=5",
+   "fecha": "2026-12-07T21:52:57-03:00",
+   "fuentes": [
+    "puck.news",
+    "The Hill",
+    "Forbes"
+   ],
+   "otros_titulos": [
+    "Vance offers to speak with lawmakers about his role in Jensen Huang’s Nvidia return",
+    "Vance Defends His Involvement In Jensen Huang’s Reinstatement"
+   ],
+   "id": "9b844fe156",
+   "tema": "politica",
+   "calor": 0.598,
+   "puntaje": 0.5586
+  },
+  {
+   "titulo": "Supreme Court to decide if Arizona can require citizenship proof",
+   "resumen": "",
+   "fuente": "Gray TV",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOLVJIZTFtWGlEMVd3TjQ1VmJMajVGNTllSVRRbkV6Q0ZXSTZNTmx1MTBLcGppS1lDOElxVFQ5NjBJRVdaeEpOY3lGUTZQMnppUlB3RkdIQ0JqczdiQTNTNmhZanBzZF8tNldRbWQ2dWo2bGdPMk0zM0x0SDV4TlFmalIxcUVzR1FCdU9jaTJ4RTA4OXdfMHRBX1R5UEx2amV1cmIyNGRR?oc=5",
+   "fecha": "2026-12-07T21:50:00-03:00",
+   "fuentes": [
+    "Gray TV",
+    "WTVY",
+    "WRDW",
+    "WAFF",
+    "KFYR-TV",
+    "NOTUS",
+    "The Washington Post",
+    "The National Constitution Center"
+   ],
+   "otros_titulos": [
+    "Supreme Court to decide if Arizona can require citizenship proof",
+    "Supreme Court to decide if Arizona can require citizenship proof",
+    "Supreme Court to decide if Arizona can require citizenship proof",
+    "Supreme Court to decide if Arizona can require citizenship proof"
+   ],
+   "id": "0440daab87",
+   "tema": "politica",
+   "calor": 0.0,
+   "puntaje": 0.5584
+  },
+  {
+   "titulo": "Will Ocasio-Cortez Seek Schumer’s Seat? Here’s Who Else Might Run.",
+   "resumen": "If Representative Alexandria Ocasio-Cortez does not enter the race, the Democratic field may be crowded.",
+   "fuente": "The New York Times",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOdkRpQjV3dUdUQXItZnMzMlU3ZWRHcGVycWtCNkZjVExFWDRSVk44T3ktcHZNU05fMjlRTmtjbFE1QnQ4QVRTOEhMWHhlWXNqUHFBM3lveGhIa0NuQlZyRUVEWWFIcmdqWmpncUppQUZNR2plS2UtZFJSQVFGQnN1SFBfeURmSzlrQlJEM1V0dnVPQkZFazJlYmNBWWY?oc=5",
+   "fecha": "2026-12-07T18:51:50-03:00",
+   "fuentes": [
+    "The New York Times",
+    "immigration-analytics.com",
+    "The Seattle Times"
+   ],
+   "otros_titulos": [
+    "Ocasio-Cortez on Immigration: Her Record as Schumer’s Seat Opens",
+    "Will Ocasio-Cortez seek Schumer’s seat? Here’s who else might run"
+   ],
+   "id": "de92f335cf",
+   "tema": "democratas",
+   "calor": 0.0,
+   "puntaje": 0.5568
+  },
+  {
+   "titulo": "EXCLUSIVE: Trump business scheme with Iran ally sets off national security ALARMS",
+   "resumen": "",
+   "fuente": "MS NOW",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNd05rZWRNT0VEeGY0N25SbDM5YlNsTDhvR2VuY254WWM2OVhHZ3NPbVJhT2FvTWVYNUp1SXVwMTJ2TzFWSWRWenBLdUJLMXFudzlsZHFCSUVnTmRsU1ZGSFJUb1EtOWRYZzVTREhhY3VlNUhXY0tDTjJUNllEX0FSTmlJYkNmWFk5ZkZSdElOQkhuWEJadlREWTJJQU9ESFdBWFF0WUxwRlFsVldMN3ZRTC1PNHN1Z0lCaUIyYXhsdlRLSXJua1VpaVlfakZjYjBxU0pvNl9ESQ?oc=5",
+   "fecha": "2026-12-07T20:37:24-03:00",
+   "fuentes": [
+    "MS NOW"
+   ],
+   "otros_titulos": [],
+   "id": "42550c9781",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.5547
+  },
+  {
+   "titulo": "Trump offers Mamdani D.C.-style intervention to fight NYC subway crime",
+   "resumen": "",
+   "fuente": "Crain's New York Business",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOV3JIZkxxbkd2RnM3TGNFUFpnLXREYmZ0RklhcFpFTXFud3RIem5RV29YRWRqbFdXTy0xSWNUV0I5dl9iSDROVi03cGtTMnl0M3RUY3Iyc1RwWWdGbjhvSWZLUS14cEgxa0NBVTNaaHBVUUZLOUhxMm1BaXdXaDZJT0R1NkhmT2FlYTJZY0pRZGZPLVJobm1FTnVXN1EyZmZ2NVE?oc=5",
+   "fecha": "2026-12-07T12:28:00-03:00",
+   "fuentes": [
+    "Crain's New York Business",
+    "The Times of India"
+   ],
+   "otros_titulos": [
+    "Trump offers federal help to Mamdani to tackle NYC crime, says violence could fall 'almost overnight'"
+   ],
+   "id": "fc9f1d1a1b",
+   "tema": "democratas",
+   "calor": 1.0,
+   "puntaje": 0.5539
+  },
+  {
+   "titulo": "Hegseth’s military accidentally targets one of America’s own jets during Trump’s Iran war",
+   "resumen": "",
+   "fuente": "MS NOW",
+   "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNcmNIcDdSakNUdmc5VDNOblAwRUVVR3V2TWVUNGg0d0hmWF9BTlU0djM2dXA0c2RLcE5JeXhEMlBoX0c2ZE5Yb1ZVdE1fSThHTTZSY1BKMTliWWlxc0FXckRscnNCWGpWX1gwOG5KMm10ZGVpdllhZlB2X0xKZUk5Zm81RVlYRmJXUFJsWFpTS29mM1ZHbzRNT1RHLTgxN05xd29FRHRtU0VDWW5aVW1IWmtnbTlJYy1lQ3k3MHZCRnNKbnJMZFZ6M3ZCalhjcG44NFpRUlVtV2IwX2FGQllkZUJqTQ?oc=5",
+   "fecha": "2026-12-07T20:27:26-03:00",
+   "fuentes": [
+    "MS NOW"
+   ],
+   "otros_titulos": [],
+   "id": "70f6c9639f",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.5524
+  },
+  {
+   "titulo": "Trump’s 51st state talk scoffed at by Canadian conservative leader pitching more oil for US",
+   "resumen": "Pierre Poilievre says Canada could boost oil exports by two million barrels a day to the U.S., pitching tariff-free trade as Trump pushes 51st state talk.",
+   "fuente": "Fox News",
+   "link": "https://www.foxnews.com/politics/trumps-51st-state-talk-scoffed-canadian-conservative-leader-pitching-more-oil-us",
+   "fecha": "2026-12-07T16:35:50-03:00",
+   "fuentes": [
     "Fox News"
    ],
-   "otros_titulos": [
-    "Trump reveals stunning vision for Lincoln Memorial waterfront promenade",
-    "Trump reveals stunning vision for Lincoln Memorial waterfront promenade"
-   ],
-   "id": "149fd83712",
-   "tema": "politica",
-   "calor": 0.802,
-   "puntaje": 0.5953
+   "otros_titulos": [],
+   "id": "55600dc5b0",
+   "tema": "economia",
+   "calor": 1.0,
+   "puntaje": 0.5517
   },
   {
-   "titulo": "Beshear says ‘it’s fairly easy’ to combat Trump from a blue state in shot at Pritzker",
+   "titulo": "Watch Schumer’s retirement announcement fuels speculation over possible AOC Senate bid - FNC",
    "resumen": "",
-   "fuente": "Washington Examiner",
-   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOaFR2dmVhYUZIOHY3M2FIcHZrUWFpajlpc1ZhVk5wTnhGRnlkS2wteExyR3oxeGtiOUZvdFNscUdLQXVoWFk4MmZ5WkMyMFZ5Uk4tUDlYSzVHdHhxZHZwRFpja3NJRDdfMG9lcTNPc0thMUpEZ0dEc1FYT2NDbDUweFozMksxSXAzRmFjUTVMZzNENmJqZWxiSnZucGo0MFoxa2JYSnJWZV84UGFLMEczSU9xa2hFZWNiLWNzbFBNQ1JDQkNraWhiYkpZSGI4cEU?oc=5",
-   "fecha": "2026-12-07T17:59:22-03:00",
+   "fuente": "FOX One",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNN0RWa0IzNDIzTXRDejVQNG0ta085TFo1UzhqYmpkdnR3bW9TanMxbldxeFZ5Y1kzNVFLMk03Vk0zSW5aOVZJQzBPUUpmVkx6dUJ1NXpoWUtfR2Fnb0ptdnZMdmxHM1lvWmRJZVJEcGlrSVRRbDQyYThTYlhyU280M0pIdlkzQVQ2NFUzNU9IMXdpVFFHd1FVUGZGTnlSN0V3ZE90R2UydmNrSnRhVUdOMzJpUGNNSlh2MDRuTW40STdSVEk?oc=5",
+   "fecha": "2026-12-07T21:43:27-03:00",
    "fuentes": [
-    "Washington Examiner",
-    "Wisevoter"
+    "FOX One",
+    "The Hill",
+    "New York Daily News",
+    "NBC News"
    ],
    "otros_titulos": [
-    "Pritzker and Beshear Clash Over Fighting Trump"
+    "Will AOC run for Schumer’s Senate seat in 2028?",
+    "Crowded field eyes Schumer’s Senate seat amid retirement announcement",
+    "All eyes are on AOC amid Chuck Schumer’s Senate retirement"
    ],
-   "id": "59b234469a",
+   "id": "a6ac6a07ee",
    "tema": "democratas",
-   "calor": 0.802,
-   "puntaje": 0.5906
+   "calor": 0.0,
+   "puntaje": 0.5502
   },
   {
    "titulo": "What did Gary Hall Jr. say about Newsom and Bass? Olympian calls fire response a \"huge failure\"",
@@ -1533,326 +1802,23 @@
    ],
    "id": "675a55e3f5",
    "tema": "democratas",
-   "calor": 0.228,
-   "puntaje": 0.5882
+   "calor": 0.299,
+   "puntaje": 0.5502
   },
   {
-   "titulo": "Rubio Navigates Nvidia Scandal as Both China Hawk and Trump Loyalist",
-   "resumen": "",
-   "fuente": "WSJ",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQY0JHSG44b0tBOGxCWldJelBhc0s0TFV4VHZxOTBHekZ2bHBzWHNGbFZEaHFNU054LW1LY3cya1hSNTdHYklGby01SE5kQTVKTFJzYnhGcDN1eWFzTXhucjJnaTY1Y1ZrdUtNdE1RWi1LOExzcUxoQzZvNUFaNzBORWxhYmlqQ0JDaW14NGpiQ0w4V080WWx3cWo0eGVpc016em1ZUEw5MXZic1N0SE4zYUNBZw?oc=5",
-   "fecha": "2026-12-07T18:14:51-03:00",
-   "fuentes": [
-    "WSJ"
-   ],
-   "otros_titulos": [],
-   "id": "6fe3bf63b4",
-   "tema": "politica",
-   "calor": 0.802,
-   "puntaje": 0.5875
-  },
-  {
-   "titulo": "The greatness of Trump: No other would have the guts to fight Democrats for John Wayne’s legacy",
-   "resumen": "Democrats cannot help themselves when it comes to culture wars. Time and time again, they have shown they are hell-bent on reshaping the country’s cultural norms to align with their ideological principles. Democratic supervisors in Orange County, California, chose to unleash another preemptive strike in the culture war and remove John Wayne’s name from its […]",
-   "fuente": "Washington Examiner",
-   "link": "https://www.washingtonexaminer.com/opinion/beltway-confidential/4824605/only-trump-has-guts-fight-democrats-john-wayne-legacy/",
-   "fecha": "2026-12-07T18:14:35-03:00",
-   "fuentes": [
-    "Washington Examiner"
-   ],
-   "otros_titulos": [],
-   "id": "8e7d573d6d",
-   "tema": "democratas",
-   "calor": 0.802,
-   "puntaje": 0.5874
-  },
-  {
-   "titulo": "Waltz: Trump wants ‘fighter’ in White House press room",
-   "resumen": "",
-   "fuente": "The Hill",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOajFDcVB6Mnl1a2t3VTRiQ0FNdlNIbHBYRnlGa1BGRjctamxEamhrWC1QcDJBT3BhYUJHdHFDZ083ZHpHbkdnNFFuc0ljeHNzTEZxSU56YmFreVlDMWtzRWM1OXdrU0Q4cDQtaXJScUNYcnJrVGVsTDlNM2RJVlpfWHZXYnprWnREVFduQ0J5MFJqbjMyZHfSAZsBQVVfeXFMUE1iZERuWW8yUnNEZzEyNlYxTG5TYmJKd0ZIN0tOT1BZQ1VESngyNUJoSjY2MXRyMDJyTlh0WTgxOVBIN09oNHpPNVJDZXptWEhfWTkxbFpNM1FWZmt5YzczZFRuUGFTbWNtNXJwcUVQVThWR1BIWHluQks5ZXAtNkVQZmNTaGwtdlVvcnhNa0V1eVJabWxBYm9IbmM?oc=5",
-   "fecha": "2026-12-07T13:14:00-03:00",
-   "fuentes": [
-    "The Hill",
-    "WKYC",
-    "CNN"
-   ],
-   "otros_titulos": [
-    "New White House press secretary says Trump wants a 'fighter' in the briefing room",
-    "New White House press secretary says Trump wants a ‘fighter’ in the briefing room"
-   ],
-   "id": "aa846a125b",
-   "tema": "politica",
-   "calor": 0.802,
-   "puntaje": 0.584
-  },
-  {
-   "titulo": "Trump touts ‘big victory’ on Kennedy Center renovation",
+   "titulo": "Trump impressed by David Foster: ‘I can’t even get one Nobel Prize’",
    "resumen": "",
    "fuente": "CNN",
-   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPQkpaNG5oajhERi0tSGo0Q0cyeVE3Q3hqY0RlZXpOSUFNaE5EcEw5SjNSSzZCVHlCV3lCQ3czM1dNdWQzNWZLOXFNeDVQUDhGZ3F5OElDRnBQOURSYlFmdVhKYWpCNXNMODI3MzBDd3FsdzVtOC0wdTF4QUpaZTJ4TGMwSGl3ZE5aRXpoa2o4VXo0VDlRNUc2eUM3bmM2aDRkc1VVVjdZWHU4X0ZVWlNz?oc=5",
-   "fecha": "2026-12-07T18:49:00-03:00",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOZ0VEMmVZWjZwUDBYMENUT1M0Z1Z6QzZjb2p0dWNUc2xKSWV1UUN2RjZWQmR0SmtfRGlKeGNRUnA5UGFsN2FzU2JYUnRrQTNvc2NIS1hUU000U2QxaUhOWTB5QkhmMnVIWGtwUzlSX25uZE9fT3VxWXRIejFZenNyNVpkWnktdzlOaE5CeUdn?oc=5",
+   "fecha": "2026-12-07T20:15:00-03:00",
    "fuentes": [
     "CNN"
    ],
    "otros_titulos": [],
-   "id": "4930ef6404",
+   "id": "64c3154d48",
    "tema": "politica",
    "calor": 1.0,
-   "puntaje": 0.5817
-  },
-  {
-   "titulo": "US Supreme Court weighs parents’ rights in Washington gender-transition case",
-   "resumen": "Blaire White warns puberty blockers pose lifelong health risks to transgender minors as the Supreme Court hears a parental rights challenge to Washington.",
-   "fuente": "The Catholic Herald",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOVlNlQWJyN0lYU2xvOFBQd3hYclcxSDYxdHJKTDFTM3JVOHJBRVBjVEY4WVZlNlVpSFUtOElWaHVndjlqSnhXdV9LMWl6QmJzVzZ6QVdWc1RYUGI1YlhKb29lY3FOdy1BYTJxeTdrSGJqNVJwMUNmWXdIR3Znc0MyeWMwbVQ3V1FObVR5a09rZk5yMTBZcEp1MUdzTUoxX08tSmV1LWNMYXRLWlI2dUtoWnlYOA?oc=5",
-   "fecha": "2026-12-07T17:37:18-03:00",
-   "fuentes": [
-    "The Catholic Herald",
-    "USA Today",
-    "AP News",
-    "CommonWealth Beacon",
-    "The Hill",
-    "Fox News"
-   ],
-   "otros_titulos": [
-    "Supreme Court trans case could expand parents' ability to sue",
-    "Supreme Court weighs whether parents can challenge Washington law intended to help transgender youth",
-    "Mass. on alert as US Supreme Court weighs AR-15 bans",
-    "Listen: Supreme Court weighs parental rights dispute tied to gender-affirming care for minors"
-   ],
-   "id": "79072a5336",
-   "tema": "cultura",
-   "calor": 0.15,
-   "puntaje": 0.5817
-  },
-  {
-   "titulo": "Chuck Schumer lays out Democratic majority’s agenda for next Congress",
-   "resumen": "",
-   "fuente": "The Washington Post",
-   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNNHlCMVpVNTczajlfSkNSa2FTRGYxb2R2ZzEwQ2ZCVGlYRUxvR0JXVklrN3lSbjVTTUFYZU5iZTdFeWo2QjdTMDBXUFYwSW1fYVhGbV9fU0lZUEZQZXBLM1R4VzhhRHYzM0VCMkFkTDBVXzIteFdzWnk5UFg0Q0pLWGQtQ3Q1Y3dpTzVNMGVUQzVSOHE4cnlRSmo1a05oeWtiMXBqcUlCdDBFYjRkdFBVVVBsYWxOVXc?oc=5",
-   "fecha": "2026-12-07T19:32:18-03:00",
-   "fuentes": [
-    "The Washington Post",
-    "The Bulwark",
-    "Slow Boring"
-   ],
-   "otros_titulos": [
-    "Chuck Schumer and the Twilight of the Boomers",
-    "What I learned from Chuck Schumer"
-   ],
-   "id": "418352ceaf",
-   "tema": "democratas",
-   "calor": 0.348,
-   "puntaje": 0.5814
-  },
-  {
-   "titulo": "Conservative groups urge Trump admin to extend ACA open enrollment deadline",
-   "resumen": "A coalition of conservative groups is calling for the Trump administration to extend the ObamaCare open enrollment period by two weeks, arguing new identity verification rules rolled out this year are making it difficult for people to enroll in coverage. In a letter sent Monday to Centers for Medicare and Medicaid Services administrator Mehmet Oz and...",
-   "fuente": "The Hill",
-   "link": "https://thehill.com/policy/healthcare/6264422-conservative-groups-ask-obamacare-extension/",
-   "fecha": "2026-12-07T18:59:40-03:00",
-   "fuentes": [
-    "The Hill"
-   ],
-   "otros_titulos": [],
-   "id": "90909b90d2",
-   "tema": "democratas",
-   "calor": 0.977,
-   "puntaje": 0.5796
-  },
-  {
-   "titulo": "Gold price surrenders $3,800 as Fed decision, US CPI lurk | FXStreet",
-   "resumen": "",
-   "fuente": "شبكة تواصل الإخبارية",
-   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBpMnNiZmdMMEYyQTg4bk81R0VlVTVlbzlubVV1NEljQmM1UVJtLTJNYk9zQWhsSjNzUThFWXcxS3NkTVNxaTZfcWFMUXNxbW56NFk0?oc=5",
-   "fecha": "2026-12-07T15:41:00-03:00",
-   "fuentes": [
-    "شبكة تواصل الإخبارية",
-    "www.tmgm.com",
-    "FXStreet",
-    "Briefs Finance",
-    "FXEmpire"
-   ],
-   "otros_titulos": [
-    "Ahead of Fed decision and US CPI, gold retreats below $3,800",
-    "Gold price surrenders $3,800 as Fed decision, US CPI lurk",
-    "Fed Rate Decision, CPI and Costco Results",
-    "Gold (XAUUSD) Price Forecast: Can the Rebound Survive the Fed and CPI?"
-   ],
-   "id": "856b57f70b",
-   "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.5779
-  },
-  {
-   "titulo": "Trump says a shutdown would force U.S. troops home. Pentagon guidance says otherwise.",
-   "resumen": "",
-   "fuente": "Axios",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPZnVtNzhHRWtRUm53aFJ1SEszS1NmLTdheVpKUmgyOGpQNnpfbS1DVE1GRjBkLUg4UlBTdTlUV3hTazFMdU9lZWVMUXFXQTFreGJIaEV1Rzc3bVNzcGZsRkduWnpFMF81SmJ2NEprby1sWlpOYndFVHA3dUw0Nnk3WG44NktmMWFh?oc=5",
-   "fecha": "2026-12-07T17:30:49-03:00",
-   "fuentes": [
-    "Axios"
-   ],
-   "otros_titulos": [],
-   "id": "0ff8a6aa11",
-   "tema": "politica",
-   "calor": 0.802,
-   "puntaje": 0.5772
-  },
-  {
-   "titulo": "Trump renames California landmarks. What else has he renamed?",
-   "resumen": "",
-   "fuente": "USA Today",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOUlY3cU94VzZ4NlRla3F0cDN5VU5GdWRsMi1LQm1aeDZMRTVSYm9RSkl2dFBCSkZNZjlZR2c4NUxJWXZMdkIxclF2cHRsVk9CTlJ0dUF6V2J3U2g0b0VhOXgzRGZpNlNCS3RrSk9CWXE2a1lSdEtaR0FrTU5zYUZoT1NIa1RBdkpGVnYtbHVDUTJYZ0NxVVJyNWREdjBKSEp2XzZqUg?oc=5",
-   "fecha": "2026-12-07T18:20:00-03:00",
-   "fuentes": [
-    "USA Today"
-   ],
-   "otros_titulos": [],
-   "id": "0d93ea87a7",
-   "tema": "politica",
-   "calor": 1.0,
-   "puntaje": 0.575
-  },
-  {
-   "titulo": "Vance says US told Nvidia's Jensen Huang he is not under investigation",
-   "resumen": "",
-   "fuente": "Reuters",
-   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcS03ZXV6eEgwdXNUQ0ZvUWdmM3Eza0RJTlhsWTM0cVZPdV9zdnZmNW9lOWF6TjZCN21OVXB1aGVzVk9WZUhDZzdwQ0RIaTdkTGFSUWdHd0J5V1lPeXRfX1MzcTZxRnF5WnZRdVV1Q1o0eGd1MHhnc2hkWGNpcFlUMmVtel9IbU9VMlRrbUZsem5Kc1ZBdnRHOE1LMWQwaENQMlA0YzI5eC1oanl3OUNBSA?oc=5",
-   "fecha": "2026-12-07T19:16:05-03:00",
-   "fuentes": [
-    "Reuters",
-    "KTVN",
-    "101 WIXX",
-    "ABC7 Los Angeles",
-    "South China Morning Post",
-    "Українські Національні Новини (УНН)",
-    "Anadolu Ajansı",
-    "Yahoo News Singapore",
-    "NDTV"
-   ],
-   "otros_titulos": [
-    "VP JD Vance comments on Nvidia CEO Jensen Huang | Videos | 2news.com",
-    "Vance says US told Nvidia’s Jensen Huang he is not under investigation",
-    "Vance says Huang is not under investigation for relationship with alleged Chinese spy",
-    "US told Nvidia’s Jensen Huang he is not under investigation, Vance says"
-   ],
-   "id": "965f3046dd",
-   "tema": "politica",
-   "calor": 0.0,
-   "puntaje": 0.5747
-  },
-  {
-   "titulo": "Will Alexandria Ocasio-Cortez take Chuck Schumer's seat after his retirement?",
-   "resumen": "",
-   "fuente": "We Got This Covered",
-   "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPUmJkQ1UxbDJ1YW8zaHVjX1A4VDBIZ1k1bU5PdldDWXd4bWE3S3g5SE53WjhFX0pScFVuZGF3VmE5WGg1MEV6U1JwUUtFd0VwM1gzbDR6OVpKbmJCSHJUUnVQLXA4eWlqeDVYUzVnRXlsVTcyU0JnS18xZGdWd0haN2I5d1JNaTc2Vll2MlhrZ2NTRjQtTWF4VHZmbXJUYnAtdkdqV1QyXy1lNDZJTEZXNWp3a0VsSDRzSVpLQlc3aUxGaDZhU3hyQVR5ajN4djNLZjJtbEdwQUdtVVZIYUVZY2hXU3B2OU90SVA3bTNlVmNfWXdlMy04eHpaZnVXeW9Ud1JSWVNxTnZCYVU?oc=5",
-   "fecha": "2026-12-07T19:15:00-03:00",
-   "fuentes": [
-    "We Got This Covered",
-    "Facebook",
-    "Demokratis.co.id",
-    "cwibc.co.id",
-    "AOL.com"
-   ],
-   "otros_titulos": [
-    "With Senator Chuck Schumer’s decision not to seek re-election in 2028, Representative Alexandria Ocasio-Cortez could pursue an open Senate seat she would be an early favorite to win, or a more challenging and risky bid for the White House. https://nytimes.visitlink.me/LV-jHt",
-    "Schumer Retirement Puts Ocasio-Cortez at Senate or White House Crossroads",
-    "Schumer Retirement Puts Ocasio-Cortez Senate and Presidential Plans in Focus",
-    "‘I would like to see her run’: Senate colleagues openly encourage Alexandria Ocasio-Cortez to go for Chuck Schumer’s seat, signaling support for her candidacy"
-   ],
-   "id": "b0b5f5857c",
-   "tema": "politica",
-   "calor": 0.0,
-   "puntaje": 0.5745
-  },
-  {
-   "titulo": "JD Vance says US is not in 'major combat operations' after F-16 downed",
-   "resumen": "",
-   "fuente": "USA Today",
-   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPdkVkNjZvZHc1c29pVXBwNURrUDJvZ2JmTnJDSGkyODRUbnhfMDVUM2RiZFBneGp4ZHE5cFA5Z3N5OUFWTlNvNEltNzE3bU5yenh5VnpZZ3RUZGIxalQwc1VwX0wwdjJpYXJaT0RNaERRbHJpYU5sWXE0VFM4M2lGRlpkZC1BN1RjR2w3WlNKWGdDa2lTX3ljLUlkLTN1NHhpaXBUVGdOeWN6Y003S2NHODF2VmZCTXo1bDBBWWNpbWc1a2E3R0Z0UTlJY1V5bDRVZHE4eA?oc=5",
-   "fecha": "2026-12-07T19:12:19-03:00",
-   "fuentes": [
-    "USA Today",
-    "X",
-    "Kurdistan24",
-    "Reuters",
-    "The Times of Israel",
-    "Kansas City Star",
-    "The Jerusalem Post",
-    "Anadolu Ajansı"
-   ],
-   "otros_titulos": [
-    "🇺🇸🇮🇷 JD Vance explained why the U.S. is holding off on major combat in Iran. \"Right now, we do not feel like the risk to our troops is at a level where major combat operations are justified.\" A war that stays smaller is better news for everyone in the region. Writ",
-    "JD Vance: No Major Combat Operations For Now",
-    "Vance: US not in major combat operations with Iran after downed jet near Hormuz Strait",
-    "Vance: There is an ‘acceleration of activity’ in Mideast, but not a major combat operation"
-   ],
-   "id": "a811698d5e",
-   "tema": "politica",
-   "calor": 0.0,
-   "puntaje": 0.5738
-  },
-  {
-   "titulo": "Watch Daniel Penny slams AOC over silence on fatal NYC subway beating - Outnumbered",
-   "resumen": "",
-   "fuente": "FOX One",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdHBZRzNpM0h6VzhQZFYtRFJWVEtORnE3ZEgzSlRJYUp6NDdNeVlRSDFfYWhmTzYxWmdpVFFPcktvR015ZEROZ2dJUWZaaUl2cWhMTWFuczBmSHdwemp5Y28xVV9iZ3hJY1hxN3B2enZ6NERvUFBQczJ5UDBHTWdEOUlKZDlpVzRHeFBKYzRIRGNLbjgwUVA3ZTZhV2dreW1IaTlDWVBpVUpnUnB2LU5JOWIxQXVjZw?oc=5",
-   "fecha": "2026-12-07T15:55:26-03:00",
-   "fuentes": [
-    "FOX One"
-   ],
-   "otros_titulos": [],
-   "id": "6dcf474c65",
-   "tema": "democratas",
-   "calor": 0.895,
-   "puntaje": 0.5736
-  },
-  {
-   "titulo": "Gut microbiome as next focus of RFK Jr.’s war on chronic disease",
-   "resumen": "Understanding the trillions of bacteria and other microorganisms that live inside and on the surface of the human body is the next item in the Trump administration’s Make America Healthy Again agenda for reducing obesity, diabetes, and other chronic diseases in the United States. Health and Human Services Secretary Robert F. Kennedy Jr. participated in […]",
-   "fuente": "Washington Examiner",
-   "link": "https://www.washingtonexaminer.com/policy/healthcare/4825577/gut-microbiome-next-focus-of-rfk-jr-war-on-chronic-disease-school-lunch-restricting-ultraprocessed-food/",
-   "fecha": "2026-12-07T18:22:22-03:00",
-   "fuentes": [
-    "Washington Examiner"
-   ],
-   "otros_titulos": [],
-   "id": "ec6fa02def",
-   "tema": "politica",
-   "calor": 0.977,
-   "puntaje": 0.5709
-  },
-  {
-   "titulo": "Donald Trump Gets Public Thank-You From Zohran Mamdani After Phone Call",
-   "resumen": "",
-   "fuente": "AOL.com",
-   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4ySG83aV8tUVZzUzBmNG41YXFuTmJHYXFtWHptTlpUZ3lOQ2IwNFRnVkZENnVON0ZZb0hxN0F4Z2FRX19QUEo4LTFfZDJxQTMzallVNkViQTl4dlkzR3NUZ0tpbHhpSnQwUThVdk5ybDViUElRalU0RGJKMkxxZ28?oc=5",
-   "fecha": "2026-12-07T17:46:53-03:00",
-   "fuentes": [
-    "AOL.com"
-   ],
-   "otros_titulos": [],
-   "id": "607d86fed0",
-   "tema": "democratas",
-   "calor": 1.0,
-   "puntaje": 0.5672
-  },
-  {
-   "titulo": "Donald Trump received fancier Knicks championship ring than assistant coaches: Sources - The Athletic",
-   "resumen": "",
-   "fuente": "The New York Times",
-   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVzhuY0tiQVpuSjhpdnZtU1hhZGhyQkFwUFJteXliWDRVQkFXR3pfbE5ubWxqaHVySklIN3haRW1BRmZQdnlYSExMbFFZM04tWEJVeDVXLWZ3czZkSGN4eTJSTGdWU2x4enRzZ29BNDZIX2U0UXRFMndockk4WWtEeUlMc25FUnIzbDRlUzlFYmprYXg1WGlTbXRyb1J0SGhUUTdEOGl1QTNIVW01dWh1WEZEWE9fRURMSFd6WA?oc=5",
-   "fecha": "2026-12-07T18:34:35-03:00",
-   "fuentes": [
-    "The New York Times"
-   ],
-   "otros_titulos": [],
-   "id": "4487294ed4",
-   "tema": "politica",
-   "calor": 0.937,
-   "puntaje": 0.5658
+   "puntaje": 0.5495
   }
  ]
 }
