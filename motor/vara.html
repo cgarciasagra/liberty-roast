@@ -87,6 +87,12 @@ html:not(.h) #fuente{position:fixed;z-index:7;right:30px;bottom:6px;top:auto;fon
 .eq{display:flex;gap:9px;align-items:center;height:130px;margin-top:10px}
 .eq i{display:block;width:15px;height:30px;background:#fff;border-radius:8px;opacity:.9}
 .beat.esclip .stk{height:500px}
+.ntag{position:absolute;left:50%;top:0;transform:translateX(-50%);font-family:Anton;font-size:46px;letter-spacing:1px;background:var(--ac2);color:#fff;padding:4px 24px;border-radius:12px;opacity:0;z-index:6;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.host{position:absolute;right:36px;top:330px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:6;opacity:0}
+.host img{width:168px;height:168px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:6px solid #fff;box-shadow:0 8px 0 rgba(0,0,0,.35)}
+.host span{font-weight:900;font-size:22px;line-height:1.1;background:rgba(0,0,0,.65);padding:4px 12px;border-radius:8px;text-transform:uppercase;text-align:center;max-width:230px}
+.h .ntag{left:74%}
+.h .host{right:auto;left:60px;top:auto;bottom:150px}
 /* subtítulos karaoke */
 #subs{position:absolute;left:60px;right:60px;top:1250px;height:200px;display:flex;align-items:center;justify-content:center;text-align:center}
 #subs .s{display:inline-block;margin:0 .2em;font-weight:900;font-size:74px;line-height:1.08;text-transform:uppercase;color:#fff;-webkit-text-stroke:14px #000;paint-order:stroke fill;margin:0 .14em}
@@ -209,10 +215,13 @@ const B = S.beats.map((b,i)=>{
     if(b.sello){o.sello=h('div','sello',esc(b.sello)); el.appendChild(o.sello); el.classList.add('consello')}
   } else if(v==='clip'){
     const quien=b.quien||('What was said on '+(b.canal||''));
-    const cab=h('div','clipcab','<span class="onair">🎧 LISTEN</span><div class="cquien">'+esc(quien)+'</div>'+(b.quien&&b.canal?'<div class="ccanal">on '+esc(b.canal)+'</div>':''));
+    const cab=h('div','clipcab','<span class="onair">🎧 LISTEN</span><div class="cquien">'+esc(quien)+'</div>'+(b.quien&&b.canal?'<div class="ccanal">on '+esc(b.canal)+'</div>':'')+(b.entrevistador&&!b.host_img?'<div class="ccanal">with '+esc(b.entrevistador)+'</div>':''));
     c.appendChild(cab);o.cab=cab;o.eq=h('div','eq',Array.from({length:22},()=>'<i></i>').join(''));c.appendChild(o.eq);
     o.cimgs=(b.imgs||[]).map(src=>{const im=document.createElement('img');im.className='stk';im.src=src;im.style.opacity=0;el.appendChild(im);return im});
-    if(o.cimgs.length){el.classList.add('conimg');el.classList.add('esclip')}
+    o.nimgs=(b.nombrados||[]).map(n=>{const im=document.createElement('img');im.className='stk';im.src=n.src;im.style.opacity=0;el.appendChild(im);return im});
+    o.ntag=h('div','ntag','');el.appendChild(o.ntag);
+    if(b.host_img){o.host=h('div','host','<img src="'+b.host_img+'"><span>'+(b.entrevistador?'Asked by: '+esc(b.entrevistador):'')+'</span>');el.appendChild(o.host)}
+    if(o.cimgs.length||o.nimgs.length){el.classList.add('conimg');el.classList.add('esclip')}
     aj(cab.querySelector('.cquien'),940,o.cimgs.length?180:300,84,44);
   } else if(v==='cita'){
     const ci=b.img&&b.img_tipo==='recorte';const k=h('div','citabox','<div class="cq">“</div>');const g=h('div','gran citat',palabras(b.cita||b.voz,false));
@@ -303,7 +312,15 @@ function mostrar(o,t){
     const q=back(p(.4));o.cab.style.transform='scale('+(0.7+0.3*q)+')';o.cab.style.opacity=cl(p(.2),0,1);
     o.cab.querySelector('.onair').style.transform='scale('+(1+0.06*Math.sin(t*8))+') rotate(-2deg)';
     o.eq.querySelectorAll('i').forEach((bar,i)=>{bar.style.height=(16+(Math.abs(Math.sin(t*9.3+i*1.7))*0.55+Math.abs(Math.sin(t*5.1+i*0.9))*0.45)*104)+'px'});
-    const n=o.cimgs.length,per=2.3,tt=Math.max(0,t-b.t0),k=n?Math.floor(tt/per)%n:0,dt=tt%per;
+    // la persona que se nombra aparece justo cuando se la menciona (3 s); el resto del tiempo, quien habla
+    let act=-1;(b.nombrados||[]).forEach((nb,j)=>{if(t>=nb.t-0.1&&t<nb.t+3)act=j});
+    o.nimgs.forEach((im,j)=>{const on=j===act,dn=t-(b.nombrados[j].t-0.1);im.style.opacity=on?1:0;
+      if(on)im.style.transform='translateX(-50%) translateY('+(1-back(Math.min(1,dn/.3)))*180+'px) rotate('+(j%2?3:-3)+'deg) scale('+(1+0.02*Math.sin(t*7))+')'});
+    if(act>=0){const dn=t-(b.nombrados[act].t-0.1),im=o.nimgs[act];o.ntag.textContent=b.nombrados[act].nombre;
+      o.ntag.style.top=(im.offsetTop+im.offsetHeight-70)+'px';o.ntag.style.opacity=cl(dn/.15,0,1);
+      o.ntag.style.transform='translateX(-50%) scale('+(0.6+0.4*back(Math.min(1,dn/.3)))+') rotate(-2deg)'} else o.ntag.style.opacity=0;
+    if(o.host){const q=back(prog(t,b.t0+0.5,.4));o.host.style.opacity=cl(q,0,1);o.host.style.transform='scale('+(0.6+0.4*q)+')'}
+    const n=act>=0?0:o.cimgs.length,per=2.3,tt=Math.max(0,t-b.t0),k=n?Math.floor(tt/per)%n:-1,dt=tt%per;
     o.cimgs.forEach((im,j)=>{const on=j===k;im.style.opacity=on?1:0;
       im.style.transform='translateX(calc(-50% + '+((k%2?1:-1)*40)+'px)) translateY('+(on?(1-back(Math.min(1,dt/.35)))*160:0)+'px) rotate('+(k%2?3:-3)+'deg) scale('+(1+0.025*Math.sin(t*7))+')'});
   } else if(v==='cita'){
