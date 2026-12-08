@@ -63,8 +63,8 @@ def es_la_persona(im, nombre):
         buf = BytesIO()
         x = im.copy(); x.thumbnail((768, 768)); x.convert("RGB").save(buf, "JPEG", quality=85)
         datos = base64.b64encode(buf.getvalue()).decode()
-        pedido = ("¿Esta foto muestra claramente a %s (figura pública de la política o los medios)? Si no se ve bien la cara, "
-                  "o es otra persona, o es un cartel, un dibujo o un grupo donde no se distingue, respondé NO. Respondé solo SI o NO." % nombre)
+        pedido = ("Does this photo clearly show %s (a US public figure in politics or the media)? If the face isn't clearly visible, "
+                  "or it's someone else, a sign, a drawing or a group where you can't tell, answer NO. Answer only YES or NO." % nombre)
         for modelo in cfg()["ia"]["modelos_gemini"][:3]:
             r = requests.post("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo,
                               json={"contents": [{"parts": [{"inlineData": {"mimeType": "image/jpeg", "data": datos}}, {"text": pedido}]}],
@@ -73,7 +73,7 @@ def es_la_persona(im, nombre):
             if r.status_code != 200:
                 continue
             txt = norm("".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"] if not p.get("thought")))
-            return txt.strip().startswith("si")
+            return txt.strip().startswith(("yes", "si"))
     except Exception as e:
         log("No pude verificar la foto de %s: %s" % (nombre, str(e)[:100]))
     return None
