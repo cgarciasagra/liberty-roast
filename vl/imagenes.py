@@ -120,7 +120,17 @@ def catalogo():
         auto = bancos.catalogo()
     except Exception:
         auto = {}
-    return dict(auto, **propio)
+    cat = dict(auto, **propio)
+    # cada recorte salió de una foto original completa que sigue en fotos/: esa foto también se ofrece (tipo fondo),
+    # así el estilo serio y las portadas usan la foto real de calidad en vez del recorte
+    for k, v in list(propio.items()):
+        if v.get("tipo") == "recorte" and k + "-foto" not in cat:
+            for ext in EXT:
+                orig = os.path.join(FOTOS, k + ext)
+                if os.path.exists(orig):
+                    cat[k + "-foto"] = dict(v, tipo="fondo", archivo=os.path.relpath(orig, RAIZ))
+                    break
+    return cat
 
 
 def para_el_guion(cat):

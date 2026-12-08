@@ -65,7 +65,7 @@ WHAT HOSTS SAID ON AIR (radio / podcasts). You may quote these lines VERBATIM in
 Return ONLY this JSON:
 {
  "titulo": "<YouTube title, max 70 characters: a known name + curiosity, no clickbait lies. E.g. 'Newsom's $5 Gas Excuse Just Fell Apart'>",
- "miniatura": {"texto": "<2 to 4 HUGE words for the thumbnail that ADD curiosity to the title, e.g. 'HE SAID WHAT?'>", "imagen": "<a person's photo from IMAGES AVAILABLE or empty>", "quien": "<the main person>", "rival": "<if the story is a clash, the other person's full name; else empty>", "dato": "<if there's a shocking number from the sources, max 8 characters, e.g. '$2T' or '87%%'; else empty>"},
+ "miniatura": {"texto": "<2 to 4 HUGE words for the thumbnail that ADD curiosity to the title, e.g. 'HE SAID WHAT?'>", "subtexto": "<second, smaller line: 3 to 6 words saying WHO and WHAT, e.g. 'TRUMP CORNERS SCHUMER'>", "imagen": "<a person's photo from IMAGES AVAILABLE or empty>", "quien": "<the main person>", "rival": "<if the story is a clash, the other person's full name; else empty>", "dato": "<if there's a shocking number from the sources, max 8 characters, e.g. '$2T' or '87%%'; else empty>"},
  "descripcion": "<2 or 3 lines for the YouTube description: what the episode covers, ending with a question>",
  "tags": ["<8 to 12 YouTube tags: names and topics>"],
  "hashtags": ["#...", "#...", "#..."],
@@ -526,9 +526,10 @@ def _foto_mini(quien, cat, evitar=()):
     for nom, (clave, pats) in PERSONAS.items():
         if any(re.search(norm(p), q) for p in pats) or norm(nom.split(" (")[0]) == q:
             fs = [f for f in imagenes._fotos_de(clave, cat) if f not in evitar]
-            rec = [f for f in fs if cat[f].get("tipo") == "recorte"]
-            if rec or fs:
-                return imagenes.menos_usada(rec or fs)
+            completas = [f for f in fs if cat[f].get("tipo") != "recorte"]   # la portada usa fotos reales completas
+            fuerte = [f for f in completas if re.search(r"enoj|grit|sorprend|senal|asco|risa|llor|decepcion|bravo|arenga|furi|indign|puno|furious|angry|shock|yell|point", f)]
+            if fuerte or completas or fs:
+                return imagenes.menos_usada(fuerte or completas or fs)   # una emoción clara es lo que hace cliquear
     try:
         from . import bancos
         n_b = bancos.foto_persona(str(quien)) or bancos.buscar(str(quien))
@@ -595,6 +596,43 @@ const maxH=id==='t2'?300:(document.getElementById('vs')?230:560);
 while(f>54&&(t.scrollHeight>maxH||t.scrollWidth>t.clientWidth+4)){f-=6;t.style.fontSize=f+'px'}}</script></body></html>""" % (css, cuerpo)
 
 
+
+def _mini_noticia(texto, sub, cara, rival, escena, acento="#FFD400", marco="#FFD400"):
+    """PORTADA ESTILO NOTICIERO DE ALTO IMPACTO. Aprendida mirando las portadas de los canales que más crecen con noticias
+    (MeidasTouch, Benny Johnson, Timcast, Fran Fijap, TN): fotos REALES y enormes (nada de recortes), la cara principal
+    a la izquierda con una emoción clara, el rival o la escena a la derecha, una flecha amarilla que señala, dos líneas de
+    texto gigante abajo a la izquierda (amarilla: el gancho; blanca: quién y qué) y un marco del mismo color en TODAS
+    (el espectador reconoce el canal en el feed). La esquina inferior derecha queda libre (ahí va la duración)."""
+    der = rival or escena
+    css = """@font-face{font-family:Anton;src:url(fuentes/anton.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1280px;height:720px;overflow:hidden;background:#0a0a0a}
+#fondo{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.42) saturate(1.25) blur(3px);transform:scale(1.06)}
+.ph{position:absolute;top:0;bottom:0;overflow:hidden}
+.ph i{position:absolute;inset:0;background-size:cover;background-position:50% 20%;transform:scale(1.16);transform-origin:50% 22%;
+ filter:saturate(1.35) contrast(1.15) brightness(1.06)}
+#izq{left:0;width:720px;-webkit-mask-image:linear-gradient(90deg,#000 76%,transparent)}
+#der{right:0;width:640px;-webkit-mask-image:linear-gradient(270deg,#000 78%,transparent)}
+#sombra{position:absolute;left:0;right:0;bottom:0;height:430px;background:linear-gradient(0deg,rgba(0,0,0,.93),rgba(0,0,0,.55) 55%,transparent)}
+#t{position:absolute;left:44px;right:190px;bottom:34px;font-family:Anton;text-transform:uppercase;line-height:.98;-webkit-text-stroke:14px #000;
+ paint-order:stroke fill;text-shadow:0 10px 0 rgba(0,0,0,.7)}
+#t .a{display:block;color:ACENTO;font-size:156px;white-space:nowrap}
+#t .b{display:block;color:#fff;font-size:84px;margin-top:6px;white-space:nowrap}
+#marco{position:absolute;inset:0;border:12px solid MARCO}
+#logo{position:absolute;left:30px;top:26px;width:92px;height:92px;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.6);border:4px solid #fff}
+#fl{position:absolute;left:560px;top:110px;width:250px;height:150px;filter:drop-shadow(0 8px 0 rgba(0,0,0,.55))}"""
+    css = css.replace("ACENTO", acento).replace("MARCO", marco)
+    fl = ('<svg id="fl" viewBox="0 0 250 150"><path d="M10 40 L170 70 L160 30 L240 95 L145 140 L155 100 L5 75 Z" fill="%s" '
+          'stroke="#000" stroke-width="9" stroke-linejoin="round"/></svg>' % acento) if der else ""
+    cuerpo = ('<div id="fondo" style="background-image:url(%s)"></div>' % (escena or der or cara or "")) + \
+        ('<div class="ph" id="der"><i style="background-image:url(%s)"></i></div>' % der if der else "") + \
+        ('<div class="ph" id="izq"><i style="background-image:url(%s)"></i></div>' % cara if cara else "") + \
+        '<div id="sombra"></div>' + fl + \
+        '<div id="t"><span class="a">%s</span>%s</div>' % (html.escape(texto), ('<span class="b">%s</span>' % html.escape(sub)) if sub else "") + \
+        '<img id="logo" src="logo.png"><div id="marco"></div>'
+    js = """<script>const t=document.getElementById('t');for(const c of ['a','b']){const e=t.querySelector('.'+c);if(!e)continue;
+let f=parseFloat(getComputedStyle(e).fontSize);while(f>48&&e.scrollWidth>t.clientWidth){f-=4;e.style.fontSize=f+'px'}}</script>"""
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><style>%s</style></head><body>%s%s</body></html>' % (css, cuerpo, js)
+
 def miniatura(rid, ep, cat, tema, c, destino):
     """Miniatura 1280x720: es lo que decide el clic. Se arman hasta 3 variantes con las reglas que el sistema aprendió
     de las portadas que mejor rinden en los canales de referencia (vl/portadas.py): cara grande + texto, dos caras
@@ -615,9 +653,15 @@ def miniatura(rid, ep, cat, tema, c, destino):
     rival = (rutas[riv], cat[riv].get("tipo") != "recorte") if riv in rutas else None
     texto = " ".join(str(m.get("texto") or ep.get("titulo", "")).upper().split()[:max(2, b["palabras_max"])])[:44]
     dato = str(m.get("dato") or "").strip().upper()[:12]
-    variantes = ["cara"] + (["versus"] if cara and rival else []) + (["dato"] if dato and re.search(r"\d", dato) else [])
-    if b.get("layout") in variantes:   # lo que más rinde en el nicho, primero
-        variantes.remove(b["layout"]); variantes.insert(0, b["layout"])
+    sub = " ".join(str(m.get("subtexto") or "").upper().split())[:40]
+    # escena: un lugar o tema del episodio (sin cara) para el fondo o el lado derecho
+    esc = next((x.get("imagen") for x in (ep.get("_beats") or []) if x.get("imagen") in cat and not imagenes.persona_de(x["imagen"], cat)
+                and cat[x["imagen"]].get("tipo") != "recorte"), None)
+    if esc and esc not in rutas:
+        rutas.update(imagenes.copiar_al_motor(rid + "-e", {"beats": [{"imagen": esc}]}, cat))
+    escena = rutas.get(esc) if esc else None
+    acento, marco = (c.get("largo") or {}).get("mini_acento", "#FFD400"), (c.get("largo") or {}).get("mini_marco", "#FFD400")
+    variantes = ["noticia"] + (["noticia-dato"] if dato and re.search(r"\d", dato) else []) + (["noticia-escena"] if escena and rival else [])
     hechas = []
     with sync_playwright() as p:
         chrome = os.environ.get("CHROME", "/usr/bin/google-chrome")
@@ -625,7 +669,15 @@ def miniatura(rid, ep, cat, tema, c, destino):
         pg = br.new_page(viewport={"width": 1280, "height": 720})
         for lay in variantes:
             pag = os.path.join(MOTOR, "_mini_%s_%s.html" % (rid, lay))
-            open(pag, "w", encoding="utf-8").write(_mini_html(lay, b, texto, cara, rival, dato))
+            if lay == "noticia":
+                h = _mini_noticia(texto, sub, cara and cara[0], rival and rival[0], escena, acento, marco)
+            elif lay == "noticia-dato":
+                h = _mini_noticia(dato, texto, cara and cara[0], rival and rival[0], escena, acento, marco)
+            elif lay == "noticia-escena":
+                h = _mini_noticia(texto, sub, cara and cara[0], None, escena, acento, marco)
+            else:
+                h = _mini_html(lay, b, texto, cara, rival, dato)
+            open(pag, "w", encoding="utf-8").write(h)
             pg.goto(__import__("pathlib").Path(pag).resolve().as_uri())
             pg.wait_for_timeout(1000)
             ruta = destino.replace(".jpg", "-%s.jpg" % lay)
