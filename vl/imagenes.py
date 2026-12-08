@@ -249,7 +249,7 @@ def foto_en_gancho(g, cat, solo_si_nombra=False):
     if not elegida and not solo_si_nombra:
         if re.search(r"democrat|\bdems?\b|biden|left", texto) and _fotos_de("joe-biden", cat):
             elegida = "joe-biden"
-        elif _fotos_de("donald-trump", cat):
+        elif re.search(GOBIERNO, texto) and _fotos_de("donald-trump", cat):   # antes: Trump en la portada aunque no fuera de él
             elegida = "donald-trump"
     if not elegida:
         return
@@ -457,11 +457,125 @@ def variar(g, cat, separacion=4):
             if not nuevas:   # no hay más fotos de esa persona: al menos que no esté pegada a la anterior
                 nuevas = [k for k in pool if i - ult.get(k, -99) > separacion]
             if nuevas:
-                b["imagen"] = menos_usada(nuevas, uso); cambios += 1
+                b["imagen"] = menos_usada(_mismo_gesto(im, nuevas), uso); cambios += 1
         im = b["imagen"]
         vistas[im] = vistas.get(im, 0) + 1
         ult[im] = i
     if cambios:
         log("🖼️ Variedad: cambié %d fotos repetidas (%d fotos distintas en %d bloques con imagen)"
             % (cambios, len(vistas), sum(vistas.values())))
+    return cat
+
+
+# ---------------------------------------------------------------------------
+# COHERENCIA: que cada foto tenga que ver con lo que se dice en ESE momento
+# ---------------------------------------------------------------------------
+GOBIERNO = r"\bwhite house\b|\badministration\b|\bpresident\b|\boval office\b|\bmaga\b|\btrump team\b"
+
+
+ASOCIADOS = [   # faces that stand for a topic even when nobody is named
+    (GOBIERNO, ["donald-trump", "karoline-leavitt", "jd-vance"]),
+    (r"\bdemocrats?\b|\bdems\b|\bthe left\b|\bprogressives?\b", ["chuck-schumer", "hakeem-jeffries", "nancy-pelosi"]),
+    (r"\bsquad\b|\bsocialis", ["alexandria-ocasio-cortez", "bernie-sanders"]),
+    (r"\bcalifornia\b|\bsacramento\b", ["gavin-newsom"]),
+    (r"\bnew york city\b|\bnyc\b", ["zohran-mamdani"]),
+    (r"\btariffs?\b|\btreasury\b|\binflation\b|\bthe economy\b", ["scott-bessent", "donald-trump"]),
+    (r"\bborder\b|\bice\b|\bdeport", ["tom-homan", "kristi-noem"]),
+    (r"\bpentagon\b|\bmilitary\b", ["pete-hegseth"]),
+    (r"\bjustice department\b|\bdoj\b|\battorney general\b", ["pam-bondi"]),
+]
+
+
+def asociados(texto):
+    t = norm(texto or "")
+    return [k for patron, ks in ASOCIADOS if re.search(patron, t) for k in ks]
+
+
+def _lugar_para(texto, cat, evitar=()):
+    from .fotos import LUGARES
+    t = norm(texto or "")
+    for _, (clave, pats) in LUGARES.items():
+        if any(re.search(norm(p), t) for p in pats):
+            fotos = [k for k in _fotos_de(clave, cat) if k not in evitar]
+            if fotos:
+                return menos_usada(fotos)
+    return None
+
+
+def personas_en(texto):
+    """Claves de las personas nombradas en un texto, en el orden en que aparecen."""
+    from .fotos import PERSONAS
+    t = norm(texto or "")
+    hallados = []
+    for nombre, (clave, pats) in PERSONAS.items():
+        pos = [m.start() for p in pats for m in [re.search(norm(p), t)] if m]
+        if pos:
+            hallados.append((min(pos), clave))
+    out = []
+    for _, k in sorted(hallados):
+        if k not in out and not (k == "javier-milei" and "karina-milei" in out and not re.search(r"\bjavier\b|\bpresidente\b", t)):
+            out.append(k)
+    return out
+
+
+def _texto_beat(b):
+    return " ".join(str(b.get(k, "")) for k in ("voz", "pantalla", "titular", "autor", "quien", "cita", "etiqueta"))
+
+
+def _mismo_gesto(original, opciones):
+    for patron in (GESTO_GANA, GESTO_PIERDE):
+        if re.search(patron, original):
+            iguales = [k for k in opciones if re.search(patron, k)]
+            if iguales:
+                return iguales
+    return opciones
+
+
+def coherencia(g, cat, contexto=""):
+    """Revisa bloque por bloque que la cara que se ve sea de la persona de la que se habla:
+    - si el bloque nombra a alguien y la foto es de OTRA persona → se cambia por una foto de la nombrada (mismo gesto si hay);
+    - si el bloque no nombra a nadie, la foto vale solo si esa persona venía de los 2 bloques anteriores o es la de la noticia;
+    - si no hay foto correcta posible, el bloque queda sin foto (mejor sin foto que con la cara equivocada).
+    Las fotos de lugares/objetos (Congreso, billetes, marcha) no se tocan."""
+    beats = g.get("beats", [])
+    ctx = personas_en(contexto)
+    recientes, cambios, sacadas = [], 0, 0
+    for i, b in enumerate(beats):
+        if i and (b.get("_cap", 0) != beats[i - 1].get("_cap", 0) or b.get("visual") == "titular"):
+            recientes = []          # cambió la historia: la persona de la anterior ya no "viene de antes"
+        nombrados = personas_en(_texto_beat(b))
+        im = b.get("imagen")
+        if im and im in cat:
+            quien = persona_de(im, cat)
+            if quien:
+                asoc = [k for k in asociados(_texto_beat(b)) if alternativas(k, cat, con_banco=False)]
+                if nombrados:
+                    ok = quien in nombrados
+                elif asoc:
+                    ok = quien in asoc
+                else:
+                    ok = (quien in recientes[-2:] or quien in ctx or (i <= 1 and quien in asociados(contexto))
+                          or i == 0 and quien in personas_en(_texto_beat(beats[1]) if len(beats) > 1 else ""))
+                if not ok:
+                    nuevo = None
+                    for k in nombrados or asoc:
+                        texto = _texto_beat(b)
+                        comillas = b.get("visual") != "cita" and re.search(r"[\"“«]", texto)
+                        pool = [x for x in alternativas(k, cat) if not (comillas and cat[x]["tipo"] == "recorte")]
+                        if pool:
+                            nuevo = menos_usada(_mismo_gesto(im, pool)); break
+                    if nuevo:
+                        log("🎯 Coherencia: bloque %d habla de %s → cambio %s por %s" % (i, (nombrados or asoc)[0], im, nuevo))
+                        b["imagen"] = nuevo; cambios += 1
+                    else:
+                        previa = beats[i - 1].get("imagen") if i else None
+                        lugar = _lugar_para(_texto_beat(b) + " " + contexto, cat, evitar={previa})
+                        log("🎯 Coherencia: bloque %d no habla de %s → %s" % (i, quien, ("pongo " + lugar) if lugar else "saco la foto " + im))
+                        if lugar:
+                            b["imagen"] = lugar; cambios += 1
+                        else:
+                            b.pop("imagen", None); sacadas += 1
+        recientes += nombrados or ([persona_de(b["imagen"], cat)] if b.get("imagen") in cat and persona_de(b["imagen"], cat) else [])
+    if cambios or sacadas:
+        log("🎯 Coherencia de fotos: %d cambiadas, %d sacadas" % (cambios, sacadas))
     return cat

@@ -14,7 +14,7 @@ Uso:  python -m vl.producir            → el próximo horario
       python -m vl.producir prueba     → uno sin internet (noticia y voz de ejemplo), para ver cómo queda
 """
 import os, re, sys, json, random, subprocess, time, glob, datetime
-from .comun import RAIZ, MOTOR, SALIDA, NOTICIAS, cfg, leer_estado, guardar_estado, leer_json, ahora, iso, desde_iso, duracion, slug, log
+from .comun import RAIZ, MOTOR, SALIDA, NOTICIAS, cfg, leer_estado, guardar_estado, leer_json, ahora, iso, desde_iso, duracion, slug, log, norm
 from . import aprender, guion, noticias
 
 FPS = 30
@@ -321,7 +321,35 @@ def caption(g, noticia, c):
                 audios.append("🎧 Audio: %s%s" % (x.get("canal") or "file", (" · " + x["url"]) if x.get("url") else ""))
     except Exception:
         pass
-    return "\n".join([g.get("caption", "").strip(), "", "📰 Source: " + fuente] + audios + ([c["firma"]] if c.get("firma") else []) + ["", " ".join(tags[:9])])
+    return "\n".join([g.get("caption", "").strip()] + _promo_largo(noticia) + ["", "📰 Source: " + fuente] + audios + ([c["firma"]] if c.get("firma") else []) + ["", " ".join(tags[:9])])
+
+
+def _promo_largo(noticia):
+    """If today's long episode covers this same story, the reel points to it (long-form pays far more per view).
+    It doesn't ask for shares or comments: it just says where the full story is."""
+    try:
+        from . import largo
+        from .comun import desde_iso
+        pal = lambda t: {w for w in re.findall(r"[a-z]{5,}", norm(t))}
+        mia = pal(noticia.get("titulo", ""))
+        for v in largo.leer().get("videos", {}).values():
+            cuando = v.get("programado")
+            if not cuando or v.get("prueba") or not (v.get("facebook_id") or v.get("youtube_id")):
+                continue
+            t = desde_iso(cuando)
+            if t.date() != ahora().date() or t <= ahora():
+                continue
+            for h in v.get("historias", []):
+                otra = pal(h)
+                if mia and otra and len(mia & otra) / min(len(mia), len(otra)) >= 0.4:
+                    from zoneinfo import ZoneInfo
+                    et = t.astimezone(ZoneInfo("America/New_York"))   # hora de Nueva York (cambia sola con el horario de verano)
+                    otras = len(v.get("historias", [])) - 1
+                    return ["", "🎬 The full story%s drops today at %s ET in our long episode on YouTube and Facebook."
+                            % ((" (plus %d more)" % otras) if otras > 0 else "", et.strftime("%-I:%M %p"))]
+    except Exception as e:
+        log("Promo del episodio largo no disponible:", str(e)[:100])
+    return []
 
 
 def noticia_prueba():

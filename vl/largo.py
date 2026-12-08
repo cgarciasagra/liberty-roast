@@ -409,7 +409,7 @@ def escribir(c, est, items, dichos, L, idi):
             problemas.append(("Too long: %d words, max %d." if idi == "en" else "Muy largo: %d palabras, máximo %d.") % (n_pal, hi))
         if len(marcas) < 3:
             problemas.append("At least 3 chapters (cold open + 2 stories or more)." if idi == "en" else "Al menos 3 capítulos.")
-        if problemas and intento == 2 and n_pal >= lo * 0.8 and all(re.search(r"Too short|Muy corto", p) for p in problemas):
+        if problemas and intento == 2 and n_pal >= lo * 0.9 and all(re.search(r"Too short|Muy corto", p) for p in problemas):
             log("Último intento: el episodio queda algo más corto (%d palabras) pero sin errores; sale igual" % n_pal)
             problemas = []
         if not problemas:
@@ -557,7 +557,20 @@ def caras(g, cat):
     for i, b in enumerate(beats):
         if b.get("imagen") in cat or b.get("visual") in ("dato", "comparacion", "lista"):
             continue
-        fotos = pool_cap.get(b.get("_cap", 0)) or list(dict.fromkeys(todas))
+        # primero la persona que se nombra en ESTE bloque; si no nombra a nadie, la del bloque anterior (la charla sigue
+        # sobre ella); recién si no, las del capítulo. Así la cara siempre corresponde a lo que se está diciendo.
+        nombrados = imagenes.personas_en(" ".join(str(b.get(x, "")) for x in ("voz", "pantalla", "titular", "autor", "quien")))
+        mismo_cap = i and beats[i - 1].get("_cap", 0) == b.get("_cap", 0) and b.get("visual") != "titular"
+        previa = imagenes.persona_de(beats[i - 1]["imagen"], cat) if mismo_cap and beats[i - 1].get("imagen") in cat else None
+        texto_b = " ".join(str(b.get(x, "")) for x in ("voz", "pantalla", "titular"))
+        fotos = []
+        for clave in nombrados or imagenes.asociados(texto_b) or ([previa] if previa else []):
+            fotos = imagenes.alternativas(clave, cat)
+            if fotos:
+                break
+        if not fotos and not nombrados:
+            lugar = imagenes._lugar_para(texto_b, cat)
+            fotos = [lugar] if lugar else pool_cap.get(b.get("_cap", 0), [])   # nunca fotos de OTRO capítulo
         if not fotos:
             continue
         texto = " ".join(str(b.get(x, "")) for x in ("voz", "pantalla"))
@@ -635,6 +648,10 @@ def producir(prueba=False):
     except Exception as e:
         log("Comparación de fotos no disponible:", e)
     caras(g, cat)
+    try:
+        cat = imagenes.coherencia(g, cat, " ".join(str(x.get("titulo", "")) for x in items[:3]))
+    except Exception as e:
+        log("Revisión de coherencia de fotos no disponible:", e)
     try:
         cat = imagenes.variar(g, cat, separacion=6)
     except Exception as e:

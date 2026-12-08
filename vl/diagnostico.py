@@ -59,6 +59,14 @@ def _main():
             print("  ✗", e, "→ se van a usar plantillas"); marca("gemini", "mal", e)
     else:
         print("  — sin GEMINI_API_KEY: se usan plantillas (funciona, pero menos creativo)"); marca("gemini", "falta")
+    import requests as _rq
+    for _n, _k in (("segunda", "GEMINI_API_KEY_2"), ("tercera", "GEMINI_API_KEY_3")):
+        _v = os.environ.get(_k)
+        if _v:
+            _r = _rq.get("https://generativelanguage.googleapis.com/v1beta/models", params={"key": _v}, timeout=30)
+            print("  %s %s clave (%s): %s" % ("✓" if _r.status_code == 200 else "✗", _n, _k, "anda" if _r.status_code == 200 else "error %s" % _r.status_code))
+        else:
+            print("  — sin %s (opcional: más cupo gratis)" % _k)
 
     print("\n== Voz ==")
     try:

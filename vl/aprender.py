@@ -24,7 +24,9 @@ import random, math
 FOCO = ("tema", "tono", "gancho_tipo", "cierre", "duracion", "hora", "voz", "imagenes", "angulo")
 # "segundos" = segundos vistos por persona: es lo que paga Facebook (Content Monetization paga por vistas y tiempo de reproducción),
 # así el aprendizaje no castiga a un reel más largo si la gente lo mira.
-PESOS = {"comments": 0.20, "shares": 0.15, "segundos": 0.20, "visto": 0.12, "no_salteo": 0.13, "reach": 0.10, "likes": 0.07, "saved": 0.03}
+# shares and retention up: Instagram barely recommends political content to non-followers (growth comes from shares) and
+# Facebook doesn't pay views under 5 seconds (so not being skipped matters)
+PESOS = {"shares": 0.22, "no_salteo": 0.18, "comments": 0.18, "segundos": 0.15, "visto": 0.10, "reach": 0.09, "likes": 0.05, "saved": 0.03}
 
 
 def _brazo(estado, grupo, clave):

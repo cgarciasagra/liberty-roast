@@ -14,7 +14,7 @@ GUIONISTA · convierte la noticia en un guion irónico, picante y verificable
    Si falla, se lo devuelve a la IA con el error (hasta 3 veces). Si no hay IA o falla todo, usa plantillas.
 """
 import os, re, json, random, requests
-from .comun import cfg, norm, log
+from .comun import cfg, norm, log, ahora
 from . import aprender
 
 TONOS = {
@@ -61,6 +61,9 @@ CIERRES = {
     "pregunta_directa": "an open question that makes people want to give their opinion (without saying 'comment')",
     "eleccion_binaria": "two opposite options so people pick a side, like 'X or Y?'",
     "desafio_dato": "a challenge: 'If you've got a fact that says otherwise, I'm listening'",
+    # what gets shared in DMs most: a video that "talks to" someone the viewer knows. Never ask to share or tag.
+    "dedicatoria": ("a closing dedication that paints a type of person everyone knows, e.g. 'This one's for everyone who still says "
+                    "Bidenomics was working' (WITHOUT asking people to share, send or tag), followed by a short question"),
 }
 DUR_PALABRAS = {"corto": (50, 80), "medio": (80, 120), "largo": (120, 160), "extendido": (270, 360)}
 VISUALES = ["titular", "dato", "comparacion", "ironia", "lista", "cita", "clip"]
@@ -91,6 +94,10 @@ RULES THAT ARE NEVER BROKEN (if broken, the reel is discarded):
    everyday American phrasing. Never stiff textbook English like "Let us remember" or "Do not think for a second".
 13. Stick to the story: don't present guesses about someone's motives or future plans as facts. If you speculate, make it obviously
    a joke or a question ("Is he really leaving… or just warming the seat?").
+14. ORIGINAL VALUE (Meta only recommends and pays ORIGINAL content): every reel has at least one 'dato', 'comparacion' or 'lista' block
+   with information organized by us, or a 'clip'/'cita' that is then answered with facts. Never just a voice over photos.
+15. THE FIRST 5 SECONDS PAY: Facebook doesn't count (or pay) views under 5 seconds. The hook must plant a question in the viewer's
+   head that only gets answered later ("…and it gets worse").
 """
 
 FORMATO = """Return ONLY a JSON with this shape:
@@ -457,6 +464,15 @@ def elegir_estilo(est, c, forzar=None):
          "angulo": aprender.elegir(est, "angulo", [a for a in ANGULOS if (a != "clip" or _hay_clips()) and (a != "antes_ahora" or _datos_hoy())])}
     import random
     e["argentina"] = random.random() < float(c.get("ia", {}).get("prob_argentina", 0.1))
+    # a VERY good (8+) and fresh (under 6 h) podcast/radio clip doesn't get to expire: the next reel uses it
+    if not (forzar or {}).get("angulo"):
+        try:
+            from . import clips
+            lim = (ahora() - __import__("datetime").timedelta(hours=6)).isoformat()[:19]
+            if any(float(v.get("nota") or 0) >= 8 and str(v.get("fecha", ""))[:19] >= lim for v in clips.disponibles().values()):
+                e["angulo"] = "clip"
+        except Exception:
+            pass
     e.update(forzar or {})
     return e
 
@@ -503,6 +519,10 @@ def escribir(est, cands, elec, c=None, permitir_plantilla=True):
                 _cat = imagenes.mejorar(g, _cat)
             except Exception as e:
                 log("Comparación de fotos no disponible:", e)
+            try:
+                _cat = imagenes.coherencia(g, _cat, n.get("titulo", "") + " " + n.get("resumen", ""))
+            except Exception as e:
+                log("Revisión de coherencia de fotos no disponible:", e)
             try:
                 _cat = imagenes.variar(g, _cat)
             except Exception as e:

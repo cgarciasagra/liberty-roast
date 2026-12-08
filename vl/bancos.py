@@ -42,6 +42,43 @@ def _limpiar(t, n=48):
     return t[:n]
 
 
+def _es_persona(q):
+    try:
+        from .fotos import PERSONAS
+        return next((n.split(" (")[0] for n in PERSONAS if norm(n.split(" (")[0]) == norm(q)), None)
+    except Exception:
+        return None
+
+
+def es_la_persona(im, nombre):
+    """Le pregunta a Gemini (mirando la foto) si es realmente esa persona. True / False / None (no se pudo verificar).
+    Evita que, por un homónimo o una foto mal etiquetada en Commons, salga la cara de otra persona."""
+    key = os.environ.get("GEMINI_API_KEY_2") or os.environ.get("GEMINI_API_KEY")
+    if not key:
+        return None
+    try:
+        import base64
+        from io import BytesIO
+        from .comun import cfg
+        buf = BytesIO()
+        x = im.copy(); x.thumbnail((768, 768)); x.convert("RGB").save(buf, "JPEG", quality=85)
+        datos = base64.b64encode(buf.getvalue()).decode()
+        pedido = ("¿Esta foto muestra claramente a %s (figura pública de la política o los medios)? Si no se ve bien la cara, "
+                  "o es otra persona, o es un cartel, un dibujo o un grupo donde no se distingue, respondé NO. Respondé solo SI o NO." % nombre)
+        for modelo in cfg()["ia"]["modelos_gemini"][:3]:
+            r = requests.post("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo,
+                              json={"contents": [{"parts": [{"inlineData": {"mimeType": "image/jpeg", "data": datos}}, {"text": pedido}]}],
+                                    "generationConfig": {"temperature": 0}},
+                              headers={"x-goog-api-key": key}, timeout=60)
+            if r.status_code != 200:
+                continue
+            txt = norm("".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"] if not p.get("thought")))
+            return txt.strip().startswith("si")
+    except Exception as e:
+        log("No pude verificar la foto de %s: %s" % (nombre, str(e)[:100]))
+    return None
+
+
 def _commons(q):
     url = "https://commons.wikimedia.org/w/api.php"
     params = {"action": "query", "generator": "search", "gsrsearch": q + " filetype:bitmap", "gsrnamespace": 6,
@@ -62,6 +99,8 @@ def _commons(q):
             continue
         # que el título de la foto tenga algo que ver con lo buscado
         if palabras and not any(x in norm(titulo) for x in palabras):
+            continue
+        if _es_persona(q) and norm(q).split()[-1] not in norm(titulo):   # una persona: el apellido tiene que estar en la foto
             continue
         autor = _limpiar((meta.get("Artist") or {}).get("value", ""), 40) or "autor desconocido"
         out.append({"url": ii.get("thumburl") or ii.get("url"), "pagina": ii.get("descriptionurl"),
@@ -142,6 +181,10 @@ def _bajar(q, ind, excluir=(), n_ya=0):
             im = Image.open(BytesIO(r.content)).convert("RGB")
             im.thumbnail((1400, 1400))
             p = puntaje_img(im)
+            persona = _es_persona(q)
+            if persona and p > nota and es_la_persona(im, persona) is False:
+                log("🎯 Foto descartada: no es %s (%s)" % (persona, cand.get("pagina", "")[:80]))
+                continue
             if p > nota:
                 mejor, nota, elegido = im, p, cand
         except Exception as e:
