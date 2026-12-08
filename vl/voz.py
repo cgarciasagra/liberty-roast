@@ -86,6 +86,8 @@ def frase(texto, voz, destino, c, intentos=4, visual=None):
 # VOZ ACTUADA (Gemini TTS, gratis con límite diario): lee TODO el guion de una vez, con intención
 # ---------------------------------------------------------------------------
 DIRECCION = """You are the voice of an American political humor page: think a sharp, charismatic US podcast host roasting the news.
+ACCENT: native General American English, like a host born and raised in the Midwest. Absolutely no foreign, Latin American,
+Spanish or British accent, no rolled R's, American vowels and American intonation throughout. Warm, confident, slightly low register.
 Natural, conversational American English with real attitude, NOT a newsreader. Vary your pace and pitch all the time:
 punch the hook fast and urgent, slow down and stress the key words of each fact, drop to a dry, sarcastic tone for the irony
 with a tiny beat of silence right before the punchline, let a hint of a smirk or laugh come through, and end with a direct,
@@ -189,9 +191,13 @@ def guion_actuado(beats, voz_gemini, destino_wav, c):
         body = {"systemInstruction": {"parts": [{"text": DIRECCION}]},
                 "contents": [{"parts": [{"text": texto}]}],
                 "generationConfig": {"responseModalities": ["AUDIO"],
-                                     "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voz_gemini}}}}}
+                                     "speechConfig": {"languageCode": c["voz"].get("idioma_tts", "en-US"),
+                                                      "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voz_gemini}}}}}
         try:
             r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=180)
+            if r.status_code == 400 and "languageCode" in r.text:   # modelo que no acepta el idioma explícito
+                body["generationConfig"]["speechConfig"].pop("languageCode", None)
+                r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=180)
             if r.status_code == 400 and "nstruction" in r.text:   # el modelo no acepta instrucción de sistema: solo el guion
                 body.pop("systemInstruction")
                 r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=180)

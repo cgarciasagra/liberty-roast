@@ -64,7 +64,7 @@ WHAT HOSTS SAID ON AIR (radio / podcasts). You may quote these lines VERBATIM in
 Return ONLY this JSON:
 {
  "titulo": "<YouTube title, max 70 characters: a known name + curiosity, no clickbait lies. E.g. 'Newsom's $5 Gas Excuse Just Fell Apart'>",
- "miniatura": {"texto": "<2 to 4 HUGE words for the thumbnail, e.g. 'HE SAID WHAT?'>", "imagen": "<a person's photo from IMAGES AVAILABLE or empty>", "quien": "<the main person>"},
+ "miniatura": {"texto": "<2 to 4 HUGE words for the thumbnail that ADD curiosity to the title, e.g. 'HE SAID WHAT?'>", "imagen": "<a person's photo from IMAGES AVAILABLE or empty>", "quien": "<the main person>", "rival": "<if the story is a clash, the other person's full name; else empty>", "dato": "<if there's a shocking number from the sources, max 8 characters, e.g. '$2T' or '87%%'; else empty>"},
  "descripcion": "<2 or 3 lines for the YouTube description: what the episode covers, ending with a question>",
  "tags": ["<8 to 12 YouTube tags: names and topics>"],
  "hashtags": ["#...", "#...", "#..."],
@@ -114,7 +114,7 @@ LO QUE DIJERON AL AIRE (radios / podcasts). Podés citar estas frases TEXTUALES 
 Devolvé SOLO este JSON:
 {
  "titulo": "<título de YouTube, máx 70 caracteres: un nombre conocido + intriga, sin mentir>",
- "miniatura": {"texto": "<2 a 4 palabras ENORMES para la miniatura, ej. '¿DIJO ESO?'>", "imagen": "<foto de una persona de IMÁGENES DISPONIBLES o vacío>", "quien": "<la persona principal>"},
+ "miniatura": {"texto": "<2 a 4 palabras ENORMES para la miniatura que SUMEN intriga al título, ej. '¿DIJO ESO?'>", "imagen": "<foto de una persona de IMÁGENES DISPONIBLES o vacío>", "quien": "<la persona principal>", "rival": "<si la historia es un choque, nombre y apellido del otro; si no, vacío>", "dato": "<si hay un número impactante de las fuentes, máx 8 caracteres, ej. '$2T' o '87%%'; si no, vacío>"},
  "descripcion": "<2 o 3 líneas para la descripción de YouTube: qué cubre el episodio, terminando con una pregunta>",
  "tags": ["<8 a 12 etiquetas de YouTube: nombres y temas>"],
  "hashtags": ["#...", "#...", "#..."],
@@ -377,6 +377,11 @@ def escribir(c, est, items, dichos, L, idi):
         por_hist = max(10, int(round((lo / 24.0 - 7) / L["historias"])))
         prompt = t["pedido"] % (L["historias"], lo, hi, por_hist, por_hist + 4, 7 + por_hist * L["historias"],
                                 "\n\n".join(bloques), ds, extra, imgs, _formas())
+        try:   # cómo escribir el texto de la miniatura, según lo que rinde esta semana en el nicho
+            from . import portadas
+            prompt += "\n\n" + portadas.para_prompt(c)
+        except Exception:
+            pass
         if problemas:
             prompt += ("\n\nYOUR PREVIOUS SCRIPT WAS REJECTED. Keep what worked and fix ONLY this:\n- " if idi == "en"
                        else "\n\nTU GUION ANTERIOR FUE RECHAZADO. Mantené lo que estaba bien y corregí SOLO esto:\n- ") + "\n- ".join(problemas[:12])
@@ -472,66 +477,130 @@ def grabar(g, marcas, rid, c, sin_voz=False):
 
 
 # ---------------------------------------------------------------------------
+def _foto_mini(quien, cat, evitar=()):
+    """Foto de una persona para la miniatura: primero un recorte propio (silueta limpia), después una foto libre."""
+    from . import imagenes
+    from .fotos import PERSONAS
+    q = norm(str(quien or ""))
+    if not q:
+        return None
+    for nom, (clave, pats) in PERSONAS.items():
+        if any(re.search(norm(p), q) for p in pats) or norm(nom.split(" (")[0]) == q:
+            fs = [f for f in imagenes._fotos_de(clave, cat) if f not in evitar]
+            rec = [f for f in fs if cat[f].get("tipo") == "recorte"]
+            if rec or fs:
+                return imagenes.menos_usada(rec or fs)
+    try:
+        from . import bancos
+        n_b = bancos.foto_persona(str(quien)) or bancos.buscar(str(quien))
+        if n_b:
+            cat[n_b] = bancos.catalogo().get(n_b, {"tipo": "fondo"})
+            return n_b
+    except Exception as e:
+        log("Foto para la miniatura no disponible:", str(e)[:120])
+    return None
+
+
+MINI_CSS = """@font-face{font-family:Anton;src:url(fuentes/anton.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1280px;height:720px;overflow:hidden;background:#000}
+#R{position:absolute;inset:0;background:radial-gradient(1000px 760px at 68% 42%,FONDO,FONDO2 78%)}
+#luz{position:absolute;inset:0;background:radial-gradient(520px 520px at 70% 40%,rgba(255,255,255,.28),transparent 70%)}
+#rayas{position:absolute;inset:-200px;background:repeating-conic-gradient(from 0deg at 70% 45%,rgba(255,255,255,.07) 0 6deg,transparent 6deg 18deg)}
+.t{position:absolute;font-family:Anton;line-height:.95;color:TEXTO;text-transform:uppercase;-webkit-text-stroke:12px #000;paint-order:stroke fill;
+ text-shadow:0 12px 0 rgba(0,0,0,.55)}
+.t .r{color:RESALTE}
+.t .k{display:inline-block;background:CAJA;color:#fff;-webkit-text-stroke:0;padding:0 18px 6px;border-radius:10px;transform:rotate(-3deg);
+ box-shadow:0 10px 0 rgba(0,0,0,.45);margin-top:10px}
+.p{position:absolute;bottom:-12px;object-fit:contain;filter:saturate(1.3) contrast(1.12) drop-shadow(9px 0 0 #fff) drop-shadow(-9px 0 0 #fff)
+ drop-shadow(0 -9px 0 #fff) drop-shadow(0 26px 34px rgba(0,0,0,.75))}
+.p.fondo{filter:saturate(1.3) contrast(1.12);object-fit:cover;border:10px solid #fff;border-radius:22px;box-shadow:0 24px 40px rgba(0,0,0,.7);bottom:60px}
+#vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg);font-family:Anton;font-size:190px;color:RESALTE;
+ -webkit-text-stroke:14px #000;paint-order:stroke fill;text-shadow:0 14px 0 rgba(0,0,0,.6);z-index:5}
+#flecha{position:absolute;width:230px;height:120px;z-index:6}
+#logo{position:absolute;left:40px;bottom:34px;width:96px;height:96px;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.6)}"""
+
+
+def _mini_html(layout, b, texto, cara, rival, dato):
+    """HTML de una variante de miniatura. layout: cara (cara grande + texto), versus (dos caras), dato (número gigante)."""
+    css = MINI_CSS
+    for k, v in (("FONDO2", b["fondo2"]), ("FONDO", b["fondo"]), ("TEXTO", b["color_texto"]), ("RESALTE", b["color_resalte"]), ("CAJA", b["color_caja"])):
+        css = css.replace(k, v)
+    pal = html.escape(texto).split()
+    if len(pal) >= 2:   # la última palabra va en el recuadro rojo; la anteúltima, resaltada
+        pal[-1] = '<span class="k">%s</span>' % pal[-1]
+        pal[-2] = '<span class="r">%s</span>' % pal[-2]
+    txt = " ".join(pal)
+
+    def img(src, clase, estilo):
+        return '<img class="p %s" src="%s" style="%s">' % (clase, src[0], estilo) if src else ""
+    fo = lambda x: "fondo" if (x and x[1]) else ""
+    tam = lambda x, a, b: a if (x and x[1]) else b
+    if layout == "versus":
+        cuerpo = (img(cara, fo(cara), "left:10px;height:%s;width:%s;" % tam(cara, ("560px", "560px"), ("690px", "600px"))) +
+                  img(rival, fo(rival), "right:10px;height:%s;width:%s;transform:scaleX(-1);" % tam(rival, ("560px", "560px"), ("690px", "600px"))) +
+                  '<div id="vs">VS</div><div class="t" id="t" style="left:0;right:0;top:26px;text-align:center;font-size:110px">%s</div>' % txt)
+    elif layout == "dato":
+        cuerpo = (img(cara, fo(cara), "right:30px;height:%s;width:%s;" % tam(cara, ("600px", "540px"), ("720px", "620px"))) +
+                  '<div class="t" id="t" style="left:44px;top:60px;width:700px;font-size:200px"><span class="r">%s</span></div>' % html.escape(dato) +
+                  '<div class="t" id="t2" style="left:44px;top:330px;width:700px;font-size:96px">%s</div>' % txt +
+                  '<svg id="flecha" style="left:600px;top:250px" viewBox="0 0 230 120"><path d="M8 60 L170 60 M120 14 L196 60 L120 106" fill="none" '
+                  'stroke="#000" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 60 L170 60 M120 14 L196 60 L120 106" '
+                  'fill="none" stroke="%s" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg>' % b["color_caja"])
+    else:
+        cuerpo = (img(cara, fo(cara), "right:40px;height:%s;width:%s;" % tam(cara, ("600px", "560px"), ("760px", "660px"))) +
+                  '<div class="t" id="t" style="left:44px;top:56px;width:%dpx;font-size:170px">%s</div>' % (690 if cara else 1180, txt))
+    return """<!DOCTYPE html><html><head><meta charset="utf-8"><style>%s</style></head><body><div id="R"><div id="rayas"></div><div id="luz"></div>
+%s<img id="logo" src="logo.png"></div>
+<script>for(const id of ['t','t2']){const t=document.getElementById(id);if(!t)continue;let f=parseFloat(getComputedStyle(t).fontSize);
+const maxH=id==='t2'?300:(document.getElementById('vs')?230:560);
+while(f>54&&(t.scrollHeight>maxH||t.scrollWidth>t.clientWidth+4)){f-=6;t.style.fontSize=f+'px'}}</script></body></html>""" % (css, cuerpo)
+
+
 def miniatura(rid, ep, cat, tema, c, destino):
-    """Miniatura 1280x720: la cara del protagonista recortada + 2 a 4 palabras enormes. Es lo que decide el clic."""
+    """Miniatura 1280x720: es lo que decide el clic. Se arman hasta 3 variantes con las reglas que el sistema aprendió
+    de las portadas que mejor rinden en los canales de referencia (vl/portadas.py): cara grande + texto, dos caras
+    enfrentadas (si la historia es un choque) y número gigante (si hay un dato fuerte). La IA, mirándolas como un
+    espectador del feed, elige la más cliqueable. ANTES había una sola, de fondo casi negro y la cara chica."""
     from playwright.sync_api import sync_playwright
     from .comun import MOTOR
-    from . import imagenes
+    from . import imagenes, portadas
+    b = portadas.leer(c)
     m = ep.get("miniatura") or {}
     im = m.get("imagen") if m.get("imagen") in cat else None
-    if not im:
-        from .fotos import PERSONAS
-        quien = norm(str(m.get("quien", "")))
-        for nom, (clave, pats) in PERSONAS.items():
-            if quien and any(re.search(norm(p), quien) for p in pats):
-                fs = [f for f in imagenes._fotos_de(clave, cat) if cat[f]["tipo"] == "recorte"]
-                if fs:
-                    im = fs[0]; break
-    if not im and m.get("quien"):
-        try:
-            from . import bancos
-            n_b = bancos.buscar(str(m["quien"]))
-            if n_b:
-                cat = imagenes.catalogo(); cat.setdefault(n_b, bancos.catalogo().get(n_b, {"tipo": "fondo"})); im = n_b
-        except Exception as e:
-            log("Foto para la miniatura no disponible:", str(e)[:120])
+    im = im or _foto_mini(m.get("quien"), cat)
     if not im:   # cualquier cara del episodio antes que una miniatura sin cara
-        im = next((b.get("imagen") for b in (ep.get("_beats") or []) if b.get("imagen") in cat), None)
-    src = ""
-    fondo = bool(im) and cat.get(im, {}).get("tipo") != "recorte"
-    if im:
-        src = imagenes.copiar_al_motor(rid, {"beats": [{"imagen": im}]}, cat).get(im, "")
-    texto = html.escape(str(m.get("texto") or ep.get("titulo", ""))[:40].upper())
-    pal = texto.split()
-    if len(pal) > 1:
-        pal[-1] = "<b>%s</b>" % pal[-1]
-    pag = os.path.join(MOTOR, "_mini_%s.html" % rid)
-    open(pag, "w", encoding="utf-8").write("""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:Anton;src:url(fuentes/anton.ttf)}
-*{margin:0;padding:0;box-sizing:border-box}html,body{width:1280px;height:720px;overflow:hidden}
-#R{position:absolute;inset:0;background:radial-gradient(900px 700px at 70%% 40%%,%s,#050505 75%%)}
-#rayas{position:absolute;inset:-200px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 30px,transparent 30px 90px)}
-#t{position:absolute;left:46px;top:70px;width:%dpx;font-family:Anton;font-size:150px;line-height:.98;color:#fff;text-transform:uppercase;
- -webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:0 10px 0 rgba(0,0,0,.6)}
-#t b{color:%s;font-weight:normal}
-#p{position:absolute;right:-20px;bottom:-10px;height:700px;}
-#p.recorte{filter:drop-shadow(8px 0 0 #fff) drop-shadow(-8px 0 0 #fff) drop-shadow(0 -8px 0 #fff) drop-shadow(0 24px 30px rgba(0,0,0,.7))}
-#p.fondo{right:0;top:0;bottom:0;height:720px;width:720px;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%%)}
-#logo{position:absolute;left:46px;bottom:36px;width:110px;height:110px;border-radius:50%%}
-#barra{position:absolute;left:0;right:0;bottom:0;height:16px;background:%s}
-</style></head><body><div id="R"><div id="rayas"></div>%s<div id="t">%s</div><img id="logo" src="logo.png"><div id="barra"></div></div>
-<script>const t=document.getElementById('t');let f=150;while(f>60&&(t.scrollHeight>560||t.scrollWidth>t.clientWidth)){f-=6;t.style.fontSize=f+'px'}</script>
-</body></html>""" % ("#3a2a00" if tema == "leon" else "#1d1f4a", 700 if src else 1180, "#FFD400", "#FF3B30",
-                    ('<img id="p" class="%s" src="%s">' % ("fondo" if fondo else "recorte", src)) if src else "", " ".join(pal)))
+        im = next((x.get("imagen") for x in (ep.get("_beats") or []) if x.get("imagen") in cat and imagenes.persona_de(x["imagen"], cat)), None)
+    riv = _foto_mini(m.get("rival"), cat, evitar=(im,)) if m.get("rival") else None
+    rutas = imagenes.copiar_al_motor(rid, {"beats": [{"imagen": x} for x in (im, riv) if x]}, cat)
+    cara = (rutas[im], cat[im].get("tipo") != "recorte") if im in rutas else None
+    rival = (rutas[riv], cat[riv].get("tipo") != "recorte") if riv in rutas else None
+    texto = " ".join(str(m.get("texto") or ep.get("titulo", "")).upper().split()[:max(2, b["palabras_max"])])[:44]
+    dato = str(m.get("dato") or "").strip().upper()[:12]
+    variantes = ["cara"] + (["versus"] if cara and rival else []) + (["dato"] if dato and re.search(r"\d", dato) else [])
+    if b.get("layout") in variantes:   # lo que más rinde en el nicho, primero
+        variantes.remove(b["layout"]); variantes.insert(0, b["layout"])
+    hechas = []
     with sync_playwright() as p:
         chrome = os.environ.get("CHROME", "/usr/bin/google-chrome")
-        b = p.chromium.launch(executable_path=chrome if os.path.exists(chrome) else None, args=["--allow-file-access-from-files"])
-        pg = b.new_page(viewport={"width": 1280, "height": 720})
-        pg.goto(__import__("pathlib").Path(pag).resolve().as_uri())
-        pg.wait_for_timeout(1200)
-        pg.screenshot(path=destino, type="jpeg", quality=90)
-        b.close()
-    os.remove(pag)
+        br = p.chromium.launch(executable_path=chrome if os.path.exists(chrome) else None, args=["--allow-file-access-from-files"])
+        pg = br.new_page(viewport={"width": 1280, "height": 720})
+        for lay in variantes:
+            pag = os.path.join(MOTOR, "_mini_%s_%s.html" % (rid, lay))
+            open(pag, "w", encoding="utf-8").write(_mini_html(lay, b, texto, cara, rival, dato))
+            pg.goto(__import__("pathlib").Path(pag).resolve().as_uri())
+            pg.wait_for_timeout(1000)
+            ruta = destino.replace(".jpg", "-%s.jpg" % lay)
+            pg.screenshot(path=ruta, type="jpeg", quality=90)
+            hechas.append((lay, ruta))
+            os.remove(pag)
+        br.close()
+    k = portadas.elegir([r for _, r in hechas], str(ep.get("titulo", "")), c) if len(hechas) > 1 else 0
+    ep["_miniatura_layout"] = hechas[k][0]
+    os.replace(hechas[k][1], destino)
+    for _, r in hechas:
+        if os.path.exists(r):
+            os.remove(r)
+    log("Miniatura: %d variantes, elegida '%s'" % (len(hechas), hechas[k][0]))
     return destino
 
 
@@ -758,6 +827,7 @@ def producir(prueba=False):
                         "motor_guion": modelo, "capitulos": capitulos, "descripcion": descripcion(ep, capitulos, items, marcas, c, idi),
                         "tags": [str(x) for x in (ep.get("tags") or [])][:15], "estado": "listo", "prueba": prueba,
                         "noticia": {"titulo": str(ep.get("titulo", "")), "fuente": t["fuente"]},
+                        "miniatura": ep.get("miniatura") or {}, "miniatura_layout": ep.get("_miniatura_layout", ""),
                         "guion": {"beats": [{k: v for k, v in b.items() if k in ("visual", "voz")} for b in g["beats"]]},
                         "historias": [items[m[2]]["titulo"] for m in marcas if isinstance(m[2], int) and 0 <= m[2] < len(items)]}
     guardar(d)
@@ -795,6 +865,10 @@ def publicar(rid, video, mini):
                     log("No pude subir el avance:", str(e)[:200])
                 finally:
                     os.remove(corto)
+            try:   # lista de episodios: el siguiente arranca solo y suma tiempo de sesión
+                youtube.a_lista(vid, L.get("lista", "Daily Episodes"), L.get("lista_desc", ""))
+            except Exception as e:
+                log("No pude agregar el episodio a la lista (¿falta el permiso nuevo del token?):", str(e)[:160])
             try:
                 youtube.miniatura(vid, mini)
             except Exception as e:
@@ -854,9 +928,72 @@ def toca_hoy(c, forzar=False):
     return True
 
 
+def medir_miniaturas(c):
+    """CTR real de cada miniatura (a partir de los 3 días, cuando ya hubo impresiones): es lo que enseña qué composición
+    se cliquea en NUESTRO canal (vl/portadas.py la pone primero). Necesita el permiso de YouTube Analytics en el token."""
+    from . import youtube
+    if not youtube.activo():
+        return
+    d = leer()
+    n = 0
+    for v in d["videos"].values():
+        if not v.get("youtube_id") or v.get("prueba") or not v.get("publicado") or v.get("ctr_final"):
+            continue
+        dias = (ahora() - desde_iso(v["publicado"])).total_seconds() / 86400
+        if dias < 3:
+            continue
+        a = youtube.analitica(v["youtube_id"], v["publicado"])
+        if not a:
+            return   # sin permiso de Analytics: no insistir
+        v["impresiones"] = int(a.get("videoThumbnailImpressions") or 0)
+        v["ctr"] = round(float(a.get("videoThumbnailImpressionsClickRate") or 0), 2)
+        v["retencion"] = round(float(a.get("averageViewPercentage") or 0), 1)
+        if dias >= 14:
+            v["ctr_final"] = True
+        n += 1
+    if n:
+        guardar(d)
+        log("CTR de miniaturas medido en %d episodios" % n)
+
+
+def reintentar_miniaturas(c):
+    """Los episodios que quedaron con la miniatura automática de YouTube (un cuadro cualquiera del video) porque el canal
+    todavía no estaba verificado por teléfono: en cuanto YouTube lo permite, se les pone la miniatura propia."""
+    from . import youtube, imagenes
+    d = leer()
+    pend = [v for v in d["videos"].values() if v.get("miniatura_pendiente") and v.get("youtube_id") and not v.get("youtube_privado")]
+    if not pend or not youtube.activo():
+        return
+    cat = imagenes.catalogo()
+    for v in pend[-3:]:
+        ep = {"titulo": v.get("titulo", ""), "miniatura": dict(v.get("miniatura") or {})}
+        if not ep["miniatura"].get("quien"):   # episodios viejos: la persona del título ("Daniel Penny Exposes AOC…")
+            m = re.search(r"([A-Z][a-z]+(?: [A-Z][a-z]+)+)", v.get("titulo", ""))
+            ep["miniatura"]["quien"] = m.group(1) if m else ""
+        try:
+            jpg = miniatura(v["id"] + "-r", ep, cat, "leon", c, os.path.join(SALIDA, v["id"] + "-mini.jpg"))
+            youtube.miniatura(v["youtube_id"], jpg)
+            v.pop("miniatura_pendiente", None)
+            v["miniatura_layout"] = ep.get("_miniatura_layout", "")
+            log("Miniatura propia puesta (tarde) en", v["youtube_id"])
+        except Exception as e:
+            log("Miniatura todavía pendiente en %s: %s" % (v["youtube_id"], str(e)[:160]))
+            if "permissions" in str(e):
+                break   # el canal sigue sin verificar: no tiene sentido probar los demás
+    guardar(d)
+
+
 def main():
     arg = sys.argv[1] if len(sys.argv) > 1 else ""
     c = cfg()
+    try:
+        reintentar_miniaturas(c)
+    except Exception as e:
+        log("No pude reintentar miniaturas:", str(e)[:150])
+    try:
+        medir_miniaturas(c)
+    except Exception as e:
+        log("No pude medir las miniaturas:", str(e)[:150])
     if arg == "prueba":
         rid, video, mini = producir(prueba=True)
         log("Prueba lista:", video, mini); return

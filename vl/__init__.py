@@ -11,7 +11,7 @@
 import os as _os
 import sys as _sys
 
-_DE_FONDO = {"comentarios", "radio", "podcasts", "clips", "estudio", "ola", "termometro", "semanal", "medir", "bancos"}
+_DE_FONDO = {"comentarios", "radio", "podcasts", "clips", "estudio", "ola", "termometro", "semanal", "medir", "bancos", "portadas"}
 _HOST = "generativelanguage.googleapis.com"
 
 

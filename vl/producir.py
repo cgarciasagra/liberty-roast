@@ -231,6 +231,10 @@ def _fotos_clip(rid, b, cat):
             usar.append(n)
     r2 = imagenes.copiar_al_motor(rid, {"beats": [{"imagen": x} for x in usar]}, cat)
     b["imgs"] = [r2[x] for x in principal if x in r2]
+    # el círculo fijo de quien habla: mejor una foto de cara (no un recorte de cuerpo entero)
+    caras_q = [x for x in principal if x in r2 and cat.get(x, {}).get("tipo") != "recorte"] or [x for x in principal if x in r2]
+    if caras_q:
+        b["habla_img"] = r2[caras_q[0]]
     if host and host in r2:
         b["host_img"] = r2[host]
     b["nombrados"] = [{"t": seg, "src": r2[n], "nombre": et} for seg, n, et in nomb if n in r2]

@@ -124,13 +124,14 @@ def transcribir(ruta, c):
 
 
 def _subtitulos(meta):
-    """Subtítulos (automáticos o manuales) en español → [(segundo, texto)]."""
+    """Subtítulos (automáticos o manuales) en INGLÉS → [(segundo, texto)]. Antes buscaba subtítulos en español (copiado de
+    Vara Libertaria): en los canales de EE.UU. nunca los encontraba y no salía ningún clip de YouTube."""
     pistas = {}
     for k in ("subtitles", "automatic_captions"):
         for lang, lst in (meta.get(k) or {}).items():
-            if lang.startswith("es"):
+            if lang.startswith("en"):
                 pistas.setdefault(lang, lst)
-    for lang in sorted(pistas, key=lambda x: (x != "es-orig", x != "es", len(x))):
+    for lang in sorted(pistas, key=lambda x: (x != "en-orig", x != "en", len(x))):
         url = next((f["url"] for f in pistas[lang] if f.get("ext") == "json3"), None)
         if not url:
             continue
@@ -153,17 +154,18 @@ def _elegir_fragmento(meta, fuente, segs, c):
         if total > 45000:
             break
         lineas.append(l)
-    prompt = """Sos editor de VARA LIBERTARIA (página argentina de humor político a favor de Milei).
-Video: "%s" · canal: %s (%s).
-Abajo está la transcripción con el segundo de inicio de cada línea. Elegí EL fragmento más jugoso para un reel:
-una frase política fuerte, polémica o reveladora (un dato, una contradicción, una chicana, un anuncio), que se entienda
-sola, de 7 a 25 segundos. Si el canal es opositor, buscá algo que se pueda rebatir; si es afín, algo que pegue.
-Si no hay nada político que valga la pena, devolvé {"nada": true}.
-Devolvé SOLO JSON: {"inicio": <segundo>, "fin": <segundo>, "texto": "<lo que se dice, textual>",
-"quien": "<nombre de quien habla SOLO si el título o la propia frase lo dejan clarísimo; si no, vacío>",
-"tema": "<de qué habla, 3 a 8 palabras>", "por_que": "<por qué sirve, 1 línea>"}
+    prompt = """You are the editor of ROASTED BY LIBERTY (a US conservative political humor page for an American audience).
+Video: "%s" · channel: %s (%s).
+Below is the transcript with the start second of each line. Pick THE juiciest fragment for a reel:
+a strong, controversial or revealing political line (a fact, a contradiction, a jab, an announcement, a gaffe) that makes
+sense on its own, 7 to 25 seconds. If the channel is opposing, pick something we can rebut; if friendly, something that lands hard.
+If there's nothing political worth it, return {"nada": true}.
+Return ONLY JSON: {"inicio": <second>, "fin": <second>, "texto": "<what is said, verbatim>",
+"quien": "<speaker's name ONLY if the title or the line itself makes it crystal clear; else empty>",
+"entrevistador": "<who asks the questions, ONLY if crystal clear; else empty>",
+"tema": "<what it's about, 3 to 8 words>", "por_que": "<why it works, 1 line>"}
 
-TRANSCRIPCIÓN:
+TRANSCRIPT:
 %s""" % (meta.get("title", ""), fuente["nombre"], fuente.get("bando", "afin"), "\n".join(lineas))
     return _gemini_json(prompt, c)
 
@@ -223,6 +225,7 @@ def buscar_nuevos(c=None, maximo=1, presupuesto_seg=300):
                 except Exception:
                     texto = elec.get("texto", "")
                 ind[cid] = {"archivo": os.path.relpath(mp3, RAIZ), "quien": (elec.get("quien") or "").strip(),
+                            "entrevistador": (elec.get("entrevistador") or "").strip(),
                             "canal": f["nombre"], "bando": f.get("bando", "afin"), "titulo": meta.get("title", ""),
                             "url": url + "&t=%d" % int(a), "texto": texto, "tema": elec.get("tema", ""),
                             "dur": round(duracion(mp3), 1), "fecha": iso(), "licencia": f.get("licencia", "")}

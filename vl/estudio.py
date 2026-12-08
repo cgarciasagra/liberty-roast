@@ -377,6 +377,11 @@ def estudiar(c=None, forzar=False):
             res["error_ia"] = str(e)[:600]
             log("Estudio: la IA no respondió (se reintenta en el próximo radar):", str(e)[:300])
     guardar_json(ARCHIVO, res)
+    try:   # cada 3 días: qué portadas se cliquean en el nicho (para las miniaturas de los episodios largos)
+        from . import portadas
+        portadas.estudiar(c)
+    except Exception as e:
+        log("Portadas: no se pudo estudiar:", str(e)[:150])
     log("Estudio listo: %d destacados (YouTube %d, Instagram %d)%s" % (len(items), len(yt), len(ig),
                                                                          " con comentarios" if con_comentarios else " (sin YOUTUBE_API_KEY: sin comentarios)"))
     return res

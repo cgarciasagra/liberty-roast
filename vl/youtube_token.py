@@ -14,7 +14,9 @@ def main():
     redir = "http://127.0.0.1:%d" % PUERTO
     url = "https://accounts.google.com/o/oauth2/v2/auth?" + urllib.parse.urlencode({
         "client_id": cid, "redirect_uri": redir, "response_type": "code", "access_type": "offline", "prompt": "consent",
-        "scope": "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly"})
+        # force-ssl: subir, miniaturas, comentarios y listas · yt-analytics: CTR de las miniaturas (para aprender cuál se cliquea)
+        "scope": "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly "
+                 "https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/yt-analytics.readonly"})
     codigo = {}
 
     class H(http.server.BaseHTTPRequestHandler):

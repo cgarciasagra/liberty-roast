@@ -10,7 +10,7 @@ con un formulario). Si pasa, el sistema te avisa en GitHub y deja de subir hasta
 El video se declara como "contenido alterado o sintético" (voz generada por IA), como pide YouTube.
 """
 import os, json, requests
-from .comun import cfg, log
+from .comun import cfg, log, DATOS, leer_json, guardar_json
 
 
 def activo():
@@ -72,6 +72,42 @@ def metricas(video_id):
                      headers={"Authorization": "Bearer " + tok}, timeout=60)
     it = (r.json().get("items") or [{}])[0].get("statistics", {})
     return {k: int(v) for k, v in it.items() if str(v).isdigit()}
+
+
+def analitica(video_id, desde):
+    """Impresiones, CTR de la miniatura y retención de un video (YouTube Analytics). {} si el token no tiene ese permiso."""
+    tok = _token()
+    r = requests.get("https://youtubeanalytics.googleapis.com/v2/reports", headers={"Authorization": "Bearer " + tok}, timeout=60,
+                     params={"ids": "channel==MINE", "startDate": desde[:10], "endDate": __import__("datetime").date.today().isoformat(),
+                             "metrics": "videoThumbnailImpressions,videoThumbnailImpressionsClickRate,averageViewPercentage,views",
+                             "filters": "video==" + video_id})
+    if r.status_code >= 400:
+        return {}
+    j = r.json()
+    fila = (j.get("rows") or [[]])[0]
+    return {h["name"]: v for h, v in zip(j.get("columnHeaders", []), fila)}
+
+
+def a_lista(video_id, titulo, descripcion=""):
+    """Agrega el video a una lista del canal (la crea si no existe). Las listas encadenan un episodio con el siguiente
+    y suman tiempo de sesión, que es lo que YouTube premia. Necesita el permiso youtube.force-ssl en el token."""
+    tok = _token()
+    h = {"Authorization": "Bearer " + tok}
+    estado = leer_json(os.path.join(DATOS, "listas_yt.json"), {})
+    lid = estado.get(titulo)
+    if not lid:
+        r = requests.post("https://www.googleapis.com/youtube/v3/playlists", params={"part": "snippet,status"}, headers=h, timeout=60,
+                          json={"snippet": {"title": titulo, "description": descripcion}, "status": {"privacyStatus": "public"}})
+        if r.status_code >= 400:
+            raise RuntimeError(r.text[:200])
+        lid = r.json()["id"]
+        estado[titulo] = lid
+        guardar_json(os.path.join(DATOS, "listas_yt.json"), estado)
+    r = requests.post("https://www.googleapis.com/youtube/v3/playlistItems", params={"part": "snippet"}, headers=h, timeout=60,
+                      json={"snippet": {"playlistId": lid, "position": 0, "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
+    if r.status_code >= 400:
+        raise RuntimeError(r.text[:200])
+    log("Agregado a la lista '%s'" % titulo)
 
 
 def miniatura(video_id, jpg):
