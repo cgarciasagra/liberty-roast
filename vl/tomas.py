@@ -112,6 +112,12 @@ def _armar(origen, desde, nombre):
     gif = os.path.join(TOMAS, "_previa", nombre + ".gif")
     _ff(["-ss", "%.2f" % desde, "-t", str(SEG), "-i", origen, "-an", "-vf",
          "fps=6,scale=320:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=80[p];[b][p]paletteuse", gif])
+    mp4 = os.path.join(TOMAS, "_previa", nombre + ".mp4")
+    try:
+        _ff(["-ss", "%.2f" % desde, "-t", str(SEG), "-i", origen, "-an", "-vf", "scale=640:-2,fps=25",
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "27", "-pix_fmt", "yuv420p", "-movflags", "+faststart", mp4])
+    except Exception:
+        pass
     return tira, gif
 
 
@@ -138,7 +144,8 @@ def _nueva(ind, vistos, fuente_id, origen, desde, persona, tema, credito, pagina
     if nombre in ind:
         return None
     tira, gif = _armar(origen, desde, nombre)
-    ind[nombre] = {"archivo": os.path.relpath(tira, RAIZ), "previa": os.path.relpath(gif, RAIZ), "cols": COLS,
+    ind[nombre] = {"archivo": os.path.relpath(tira, RAIZ), "previa": os.path.relpath(gif, RAIZ),
+                   "previa_mp4": os.path.relpath(os.path.join(TOMAS, "_previa", nombre + ".mp4"), RAIZ), "cols": COLS,
                    "n": int(SEG * FPS), "fps": FPS, "persona": persona, "tema": tema, "credito": credito,
                    "pagina": pagina, "titulo": titulo[:120], "fuente_id": fuente_id, "estado": "pendiente", "creada": iso()}
     log("Toma candidata:", nombre, "·", titulo[:70])
@@ -254,25 +261,32 @@ def _protagonistas(maximo=6):
         if v.get("persona") and v.get("estado") in ("aprobada", "pendiente"):
             tienen[v["persona"]] = tienen.get(v["persona"], 0) + 1
     orden = sorted(cuenta, key=lambda k: -cuenta[k])
-    if not orden:
-        orden = [k for _, (k, _) in list(PERSONAS.items())[:12]]
+    orden += [k for _, (k, _) in list(PERSONAS.items())[:max(12, maximo)] if k not in orden]
     nombres = {k: n for n, (k, _) in PERSONAS.items()}
     return [(nombres[k], k) for k in orden if tienen.get(k, 0) < 4 and k in nombres][:maximo]
 
 
-def buscar(presupuesto=480):   # corto: mientras corre, las publicaciones del canal esperan en fila
+def lote(presupuesto=2700, maximo=45):
+    """TANDA GRANDE para arrancar: muchas personas (2 tomas c/u) y todos los temas (2 c/u). No abre Issue: las vistas previas
+    se revisan en la carpeta Tomas de la computadora; lo que se borra queda rechazado y lo que queda, aprobado."""
+    return buscar(presupuesto, maximo=maximo, personas=25, por_persona=2, por_tema=2, issue=False)
+
+
+def buscar(presupuesto=480, maximo=None, personas=6, por_persona=1, por_tema=1, issue=True):   # corto: mientras corre, las publicaciones esperan
     from .clips import Bloqueado
     C = _conf()
     if not C["activo"]:
         return []
+    if maximo:
+        C["por_tanda"] = maximo
     ind = _todo()
     vistos = {v.get("fuente_id") for v in ind.values()} | set(json.load(open(INDICE + ".vistos", encoding="utf-8")) if os.path.exists(INDICE + ".vistos") else [])
     nuevas, t0 = [], time.time()
     tmp = tempfile.mkdtemp()
     yt_ok = True
     # 1) personas de las noticias: Commons y canales oficiales
-    for nombre, clave in _protagonistas():
-        if len(nuevas) >= C["por_tanda"] - 3 or time.time() - t0 > presupuesto * 0.7:
+    for nombre, clave in [x for x in _protagonistas(personas) for _ in range(por_persona)]:
+        if len(nuevas) >= C["por_tanda"] - (3 if issue else len(C["temas"])) or time.time() - t0 > presupuesto * 0.7:
             break
         n = None
         for canal in C["youtube"]:
@@ -296,7 +310,7 @@ def buscar(presupuesto=480):   # corto: mientras corre, las publicaciones del ca
     for v in ind.values():
         if v.get("tema") and v.get("estado") in ("aprobada", "pendiente"):
             cuenta[v["tema"]] = cuenta.get(v["tema"], 0) + 1
-    for tema in sorted(C["temas"], key=lambda x: (cuenta.get(x["clave"], 0), random.random())):
+    for tema in [t for t in sorted(C["temas"], key=lambda x: (cuenta.get(x["clave"], 0), random.random())) for _ in range(por_tema)]:
         if len(nuevas) >= C["por_tanda"] or time.time() - t0 > presupuesto:
             break
         n = None
@@ -314,8 +328,13 @@ def buscar(presupuesto=480):   # corto: mientras corre, las publicaciones del ca
     json.dump(sorted(x for x in vistos if x)[-3000:], open(INDICE + ".vistos", "w", encoding="utf-8"))
     _guardar(ind)
     shutil.rmtree(tmp, ignore_errors=True)
-    if nuevas:
+    if nuevas and issue:
         _pedir_ok(nuevas, ind)
+    elif nuevas:
+        from .comun import iso as _iso
+        for n in nuevas:
+            ind[n]["lote"] = _iso()[:10]
+        _guardar(ind)
     log("Tomas: %d candidatas nuevas" % len(nuevas))
     return nuevas
 
@@ -359,11 +378,44 @@ def _numeros(txt, palabra):
     return {int(x) for x in re.findall(r"\d+", g)}
 
 
+def _decision_carpeta(ind):
+    """tomas/decision.json = {"aprobar": [...], "rechazar": [...]}: lo que quedó o se borró de la carpeta de revisión."""
+    ruta = os.path.join(TOMAS, "decision.json")
+    if not os.path.exists(ruta):
+        return 0
+    try:
+        dec = json.load(open(ruta, encoding="utf-8"))
+    except Exception:
+        return 0
+    n = 0
+    for k in dec.get("aprobar", []):
+        if k in ind and ind[k].get("estado") == "pendiente":
+            ind[k]["estado"] = "aprobada"; ind[k]["aprobada"] = iso(); n += 1
+    for k in dec.get("rechazar", []):
+        if k in ind and ind[k].get("estado") == "pendiente":
+            ind[k]["estado"] = "rechazada"; n += 1
+            try:
+                os.remove(os.path.join(RAIZ, ind[k]["archivo"]))
+            except Exception:
+                pass
+    for k in list(dec.get("aprobar", [])) + list(dec.get("rechazar", [])):
+        for f in ("previa", "previa_mp4"):
+            try:
+                os.remove(os.path.join(RAIZ, (ind.get(k) or {}).get(f, "") or "x"))
+            except Exception:
+                pass
+    os.remove(ruta)
+    _guardar(ind)
+    log("Tomas: %d decisiones de la carpeta aplicadas" % n)
+    return n
+
+
 def leer():
     from . import github
+    ind = _todo()
+    _decision_carpeta(ind)
     if not github.activo():
         return
-    ind = _todo()
     issues = sorted({v["issue"] for v in ind.values() if v.get("estado") == "pendiente" and v.get("issue")})
     cambios = 0
     for num in issues:
@@ -406,5 +458,7 @@ if __name__ == "__main__":
     modo = sys.argv[1] if len(sys.argv) > 1 else "leer"
     if modo == "buscar":
         leer(); buscar()
+    elif modo == "lote":
+        leer(); lote()
     else:
         leer()
