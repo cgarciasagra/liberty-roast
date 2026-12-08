@@ -561,6 +561,7 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
         if b.get("imagen") in rutas:
             b["img"], b["img_tipo"] = rutas[b["imagen"]], cat[b["imagen"]]["tipo"]
             b["extra"] = imagenes.extras_spec(b, rutas, cat)
+            b["img_persona"] = bool(imagenes.persona_de(b["imagen"], cat))   # personas en marco; escenas y lugares a pantalla completa
             if cat[b["imagen"]].get("credito"):
                 b["credito"] = cat[b["imagen"]]["credito"]
     for b in spec["beats"]:

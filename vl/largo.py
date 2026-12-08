@@ -738,6 +738,7 @@ def avance(rid, g, marcas, partes, tiempos, palabras, rutas, cat, pseudo, tema, 
         if b.get("imagen") in rutas:
             b["img"], b["img_tipo"] = rutas[b["imagen"]], cat[b["imagen"]]["tipo"]
             b["extra"] = imagenes.extras_spec(b, rutas, cat)
+            b["img_persona"] = bool(imagenes.persona_de(b["imagen"], cat))   # personas en marco; escenas y lugares a pantalla completa
             if cat[b["imagen"]].get("credito"):
                 b["credito"] = cat[b["imagen"]]["credito"]
     audio = os.path.join(SALIDA, rid2 + ".m4a")
@@ -852,6 +853,7 @@ def producir(prueba=False):
         if b.get("imagen") in rutas:
             b["img"], b["img_tipo"] = rutas[b["imagen"]], cat[b["imagen"]]["tipo"]
             b["extra"] = imagenes.extras_spec(b, rutas, cat)
+            b["img_persona"] = bool(imagenes.persona_de(b["imagen"], cat))   # personas en marco; escenas y lugares a pantalla completa
             if cat[b["imagen"]].get("credito"):
                 b["credito"] = cat[b["imagen"]]["credito"]
     audio = os.path.join(SALIDA, rid + ".m4a")

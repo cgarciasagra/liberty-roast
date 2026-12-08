@@ -720,6 +720,7 @@ def extras_spec(b, rutas, cat):
     for k in b.get("extras") or []:
         if k in rutas and k in cat:
             e = {"src": rutas[k], "tipo": cat[k].get("tipo", "fondo")}
+            e["persona"] = bool(persona_de(k, cat) or cat[k].get("persona"))
             if e["tipo"] == "toma":
                 e.update({x: cat[k][x] for x in ("cols", "n", "fps") if x in cat[k]})
             if cat[k].get("credito"):
