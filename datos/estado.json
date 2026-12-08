@@ -1449,7 +1449,7 @@
    "titular": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    },
    "frase": {
     "ok": 0.0,
@@ -1714,7 +1714,8 @@
   "13a79b7c61",
   "b12962fa8c",
   "911eb99a1f",
-  "1b4b9bd66a"
+  "1b4b9bd66a",
+  "43bffb196a"
  ],
  "placas": {
   "placa-20261207-022637-chuck-schumer-announces-": {
@@ -1890,6 +1891,66 @@
     },
     "t": "2026-12-08T16:52:54-03:00"
    }
+  },
+  "placa-20261208-174259-aoc-is-out-will-any-wome": {
+   "id": "placa-20261208-174259-aoc-is-out-will-any-wome",
+   "estado": "pendiente",
+   "creado": "2026-12-08T17:43:08-03:00",
+   "programado": "2026-12-08T19:30:00-03:00",
+   "hora": "19:30",
+   "tipo": "titular",
+   "motor": "plantilla",
+   "placa": {
+    "elegida": 0,
+    "tipo": "titular",
+    "titular": "AOC is out. Will any women run for president in 2028?",
+    "titulo": "",
+    "pregunta": "Winning or losing?",
+    "caption": "AOC is out. Will any women run for president in 2028? 👀\n\nWhat do you think? 👇",
+    "_plantilla": true
+   },
+   "caption": "AOC is out. Will any women run for president in 2028? 👀\n\nWhat do you think? 👇\n\n📰 Fuente: The 19th News, The Independent, Yahoo\n\n#Trump #Politics #Democrats #News #America #PoliticalHumor",
+   "prueba": false,
+   "noticia": {
+    "id": "43bffb196a",
+    "titulo": "AOC is out. Will any women run for president in 2028?",
+    "fuente": "The 19th News",
+    "fuentes": [
+     "The 19th News",
+     "The Independent",
+     "Yahoo",
+     "Deadline",
+     "Silver Bulletin",
+     "Axios",
+     "MS NOW"
+    ],
+    "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1haWZxR2loa1dhMk5nUHdSQ19hRkpVVWJ4VWNPUV9kVE9hUlNDRDd2Qm55cEhuZHBaUHVvZUROdTZTLWZIbERmVUJaZDRYVW1JX25qRkpxbDVYbm5rWC1sN2pqVWhRQWM1UXdUcGV4Nl9rQQ?oc=5",
+    "tema": "politica"
+   },
+   "brazos": [
+    [
+     "placa_tipo",
+     "titular"
+    ],
+    [
+     "placa_fondo",
+     "foto"
+    ],
+    [
+     "placa_dia",
+     "semana"
+    ],
+    [
+     "tema",
+     "politica"
+    ],
+    [
+     "tema_visual",
+     "diario"
+    ]
+   ],
+   "fondo": "foto",
+   "issue": 19
   }
  },
  "fotos_pedidas": {
@@ -2607,10 +2668,10 @@
   "la IA decidió no responder (agresivo)": 1
  },
  "comentarios_ultimo": {
-  "publicaciones": 8,
+  "publicaciones": 5,
   "nuevos": 0,
   "respondidos": 0,
   "errores_lectura": 0,
-  "t": "2026-12-08T17:12:36-03:00"
+  "t": "2026-12-08T17:38:03-03:00"
  }
 }
