@@ -194,8 +194,8 @@ def _verificar(origen, desdes, persona, tema):
         r = _gemini_vision(partes, cfg())
         ok = json.loads(re.search(r"\{.*\}", r, re.S).group(0)).get("tramos_ok", [])
     except Exception as e:
-        log("Tomas: no pude verificar con la IA (%s); la descarto" % str(e)[:100])
-        return None
+        log("Tomas: no pude verificar con la IA (%s); la dejo para otra vuelta" % str(e)[:100])
+        return "error"
     for letra, d0 in zip(etiquetas, desdes):
         if letra in ok:
             return d0
@@ -211,6 +211,8 @@ def _nueva(ind, vistos, fuente_id, origen, desde, persona, tema, credito, pagina
     if not desdes:
         log("Tomas: %s descartada (casi sin movimiento)" % titulo[:60]); return None
     desde = _verificar(origen, desdes, persona, tema)
+    if desde == "error":   # la IA no respondió: no se marca como vista, se reintenta en la próxima búsqueda
+        vistos.discard(fuente_id); return None
     if desde is None:
         log("Tomas: %s descartada (no muestra %s)" % (titulo[:60], persona or tema)); return None
     nombre = "toma-" + slug(persona or tema or "video", 24) + "-" + hashlib.md5(fuente_id.encode()).hexdigest()[:8]
