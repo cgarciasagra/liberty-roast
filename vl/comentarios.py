@@ -43,6 +43,7 @@ AMENAZAS = ["kill you", "kill yourself", "kys", "i hope you die", "hope you die"
 PUTEADAS = ["fuck", "f***", "shit", "piece of shit", "bitch", "retard", "asshole", "bastard", "scum", "dumbass", "idiots", "morons"]
 A_LA_PAGINA = r"\b(you|your|youre|admin|page|bot|liberty|roasted)\b"
 AGRESIVOS = AMENAZAS + PUTEADAS
+OBJ = {"activo": True, "ensayo": True, "max_por_reel": 6, "max_por_dia": 30, "max_por_hilo": 2, "horas": 72, "pausa_segundos": [8, 18]}
 
 
 def _clase(txt):
