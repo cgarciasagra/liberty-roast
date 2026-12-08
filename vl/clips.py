@@ -301,3 +301,87 @@ if __name__ == "__main__":
     c = cfg()
     if a == "buscar":
         print(propios(c), buscar_nuevos(c, maximo=2, presupuesto_seg=600))
+
+
+# ---------------------------------------------------------------------------
+# SUBTÍTULOS EN SINCRONÍA: tiempo real de cada palabra del audio
+# ---------------------------------------------------------------------------
+def _tokens(t):
+    from .comun import norm
+    return [re.sub(r"[^a-z0-9ñ]", "", norm(w)) for w in t.split()]
+
+
+def alinear(texto, oidas):
+    """Le pone a cada palabra del texto prolijo (el que sale en pantalla) el tiempo en que se dice de verdad.
+    'oidas' = [(palabra, inicio, fin)] reconocidas en el audio (pueden tener errores). Las que coinciden toman su tiempo
+    exacto; las que no, se reparten entre las vecinas que sí coinciden. ANTES los tiempos se inventaban repartiendo
+    el texto parejo en toda la duración, y en audios con pausas el subtítulo quedaba adelantado o atrasado."""
+    import difflib
+    pal = texto.split()
+    if not pal or not oidas:
+        return []
+    a, b = _tokens(texto), [re.sub(r"[^a-z0-9ñ]", "", x) for x in _tokens(" ".join(w for w, _, _ in oidas))]
+    t = [None] * len(pal)
+    for bl in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        for k in range(bl.size):
+            _, x, y = oidas[bl.b + k]
+            t[bl.a + k] = (x, y)
+    # anclas en los extremos y relleno lineal entre anclas
+    if t[0] is None:
+        t[0] = (oidas[0][1], oidas[0][1] + 0.2)
+    if t[-1] is None:
+        t[-1] = (oidas[-1][2] - 0.2, oidas[-1][2])
+    i = 0
+    while i < len(t):
+        if t[i] is None:
+            j = i
+            while t[j] is None:
+                j += 1
+            ini, fin = t[i - 1][1], t[j][0]
+            paso = max(0.0, fin - ini) / (j - i + 1)
+            paso = min(paso, 0.45)
+            for k in range(i, j):
+                s = ini + paso * (k - i + 0.5)
+                t[k] = (round(s - paso / 2, 3), round(s + paso / 2, 3))
+            i = j
+        i += 1
+    return [(w, round(x, 3), round(y, 3)) for w, (x, y) in zip(pal, t)]
+
+
+def oir_palabras(ruta):
+    """Palabras con tiempo reconocidas por Whisper en el servidor (sin gastar IA). [] si Whisper no está instalado."""
+    try:
+        from faster_whisper import WhisperModel
+    except Exception:
+        return []
+    import numpy as np
+    global _WH
+    if "_WH" not in globals():
+        _WH = WhisperModel(os.environ.get("VL_WHISPER_CLIPS", "base"), device="cpu", compute_type="int8")
+    crudo = subprocess.run(["ffmpeg", "-v", "error", "-i", ruta, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
+                           capture_output=True, check=True, stdin=subprocess.DEVNULL).stdout
+    from .comun import cfg
+    idioma = (cfg().get("youtube") or {}).get("idioma") or "es"
+    segs, _ = _WH.transcribe(np.frombuffer(crudo, dtype=np.float32), language=idioma, word_timestamps=True, beam_size=1)
+    return [(w.word.strip(), float(w.start), float(w.end)) for s in segs for w in (s.words or []) if w.word.strip()]
+
+
+def palabras_de(cid):
+    """Tiempos reales de las palabras de un clip; se calculan una sola vez y quedan guardados en el catálogo."""
+    ind = catalogo()
+    cl = ind.get(cid) or {}
+    if cl.get("palabras"):
+        return [tuple(x) for x in cl["palabras"]]
+    try:
+        oidas = oir_palabras(os.path.join(RAIZ, cl["archivo"]))
+        pal = alinear(cl.get("texto", ""), oidas)
+    except Exception as e:
+        log("No pude sincronizar el subtítulo del clip %s: %s" % (cid, str(e)[:120]))
+        pal = []
+    if pal:
+        cl["palabras"] = [list(x) for x in pal]
+        if os.path.exists(os.path.join(AUTO, "meta", cid + ".json")):
+            guardar_ficha(cid, cl)
+        else:
+            _guardar({k: v for k, v in ind.items() if not os.path.exists(os.path.join(AUTO, "meta", k + ".json"))})
+    return pal

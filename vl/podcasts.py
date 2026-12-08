@@ -117,10 +117,10 @@ def escuchar(p, ep, c, t_limite):
         except Exception:
             pass
         canal = prog if r["radio"] in prog else "%s, %s" % (prog, r["radio"])
-        clips.guardar_ficha(cid, {"archivo": os.path.relpath(mp3, RAIZ), "quien": (elec.get("quien") or "").strip(), "canal": canal,
+        clips.guardar_ficha(cid, dict(radio.datos_clip(mp3, texto, elec, r), **{"archivo": os.path.relpath(mp3, RAIZ), "quien": (elec.get("quien") or "").strip(), "canal": canal,
                                   "bando": r["bando"], "titulo": "%s · %s" % (canal, ep["titulo"][:90]), "url": "", "texto": texto,
                                   "tema": elec.get("tema", ""), "nota": nota, "dur": round(duracion(mp3), 1), "fecha": iso(),
-                                  "licencia": "podcast · fragmento con comentario"})
+                                  "licencia": "podcast · fragmento con comentario"}))
         radio._subir("Clip de podcast: " + canal)
         guardados += 1
         log("Clip listo (nota %s): %s → \"%s\"" % (nota, canal, texto[:100]))

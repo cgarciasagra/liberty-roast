@@ -79,6 +79,41 @@ def es_la_persona(im, nombre):
     return None
 
 
+def _wikipedia(q):
+    """La foto principal del artículo de Wikipedia de una persona (la más reconocible), si está en Commons con licencia libre.
+    Para un nombre propio es mucho más confiable que buscar en Commons (que devuelve homónimos y fotos de grupo)."""
+    if not re.match(r"^[A-ZÁÉÍÓÚÑ][\wáéíóúñ'.-]+( [A-ZÁÉÍÓÚÑ][\wáéíóúñ'.-]+){1,3}$", (q or "").strip()):
+        return None
+    from .comun import cfg
+    lang = (cfg().get("youtube") or {}).get("idioma") or "es"
+    api = "https://%s.wikipedia.org/w/api.php" % lang
+    nombre = None
+    for extra in ({"titles": q, "redirects": 1}, {"generator": "search", "gsrsearch": q, "gsrlimit": 2}):
+        j = requests.get(api, headers=UA, timeout=30,
+                         params=dict(extra, action="query", prop="pageimages", piprop="name", format="json")).json()
+        for pag in sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 0)):
+            # el artículo tiene que ser de esa persona: el apellido en el título (evita homónimos y artículos de otra cosa)
+            if "missing" not in pag and pag.get("pageimage") and norm(q).split()[-1] in norm(pag.get("title", "")):
+                nombre = pag["pageimage"]
+                break
+        if nombre:
+            break
+    if not nombre or re.search(r"(?i)\.svg$|logo|escudo|firma|signature|flag|bandera", nombre):
+        return None
+    j = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=30,
+                     params={"action": "query", "titles": "File:" + nombre, "prop": "imageinfo", "iiprop": "url|extmetadata|size",
+                             "iiurlwidth": 1400, "format": "json"}).json()
+    p = next(iter((j.get("query") or {}).get("pages", {}).values()), {})
+    ii = (p.get("imageinfo") or [{}])[0]
+    meta = ii.get("extmetadata") or {}
+    lic = _limpiar((meta.get("LicenseShortName") or {}).get("value", ""), 40)
+    if not ii.get("url") or not LICENCIAS_OK.match(lic):
+        return None
+    autor = _limpiar((meta.get("Artist") or {}).get("value", ""), 40) or "autor desconocido"
+    return [{"url": ii.get("thumburl") or ii.get("url"), "pagina": ii.get("descriptionurl"),
+             "credito": "%s %s · Wikimedia Commons (%s)" % ("Photo:" if lang == "en" else "Foto:", autor, lic)}]
+
+
 def _commons(q):
     url = "https://commons.wikimedia.org/w/api.php"
     params = {"action": "query", "generator": "search", "gsrsearch": q + " filetype:bitmap", "gsrnamespace": 6,
@@ -100,7 +135,7 @@ def _commons(q):
         # que el título de la foto tenga algo que ver con lo buscado
         if palabras and not any(x in norm(titulo) for x in palabras):
             continue
-        if _es_persona(q) and norm(q).split()[-1] not in norm(titulo):   # una persona: el apellido tiene que estar en la foto
+        if (_es_persona(q) or getattr(_commons, "estricto", False)) and norm(q).split()[-1] not in norm(titulo):   # una persona: el apellido tiene que estar en la foto
             continue
         autor = _limpiar((meta.get("Artist") or {}).get("value", ""), 40) or "autor desconocido"
         out.append({"url": ii.get("thumburl") or ii.get("url"), "pagina": ii.get("descriptionurl"),
@@ -150,13 +185,33 @@ def buscar(q, evitar=(), variedad=3):
     return menos_usada(libres) if libres else (menos_usada(hechas) if hechas else None)
 
 
-def _bajar(q, ind, excluir=(), n_ya=0):
+def foto_persona(nombre):
+    """Foto de UNA persona con nombre y apellido (alguien que habla en un clip, o a quien nombra).
+    Solo Wikipedia y Commons con el apellido en la foto, y la IA confirma la cara: nunca una foto genérica de stock
+    (con el nombre de un político, una cara cualquiera es peor que ninguna)."""
+    nombre = re.sub(r"\s+", " ", (nombre or "").strip())
+    if len(nombre.split()) < 2:
+        return None
+    hechas = variantes(nombre)
+    if hechas:
+        from .imagenes import menos_usada
+        return menos_usada(hechas)
+    _commons.estricto = True
+    try:
+        return _bajar(nombre, catalogo(), motores=(_wikipedia, _commons), persona=nombre)
+    finally:
+        _commons.estricto = False
+
+
+def _bajar(q, ind, excluir=(), n_ya=0, motores=None, persona=None):
     base = "auto-" + slug(q, 40)
     hallado = None
     palabras = q.split()
     intentos = [q] + ([" ".join(palabras[:3])] if len(palabras) > 3 else []) + ([" ".join(palabras[:2])] if len(palabras) > 2 else [])
     for consulta in intentos:   # si la búsqueda es muy específica, se prueba más corta
-        for motor in (_commons, _pexels):
+        if persona and consulta != q:
+            break   # a una persona no se la busca "más corta" (saldría otra gente)
+        for motor in (motores or (_wikipedia, _commons, _pexels)):
             try:
                 hallado = [x for x in (motor(consulta) or []) if x["url"] not in excluir] or None
             except Exception as e:
@@ -181,7 +236,7 @@ def _bajar(q, ind, excluir=(), n_ya=0):
             im = Image.open(BytesIO(r.content)).convert("RGB")
             im.thumbnail((1400, 1400))
             p = puntaje_img(im)
-            persona = _es_persona(q)
+            persona = persona or _es_persona(q)
             if persona and p > nota and es_la_persona(im, persona) is False:
                 log("🎯 Foto descartada: no es %s (%s)" % (persona, cand.get("pagina", "")[:80]))
                 continue

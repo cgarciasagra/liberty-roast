@@ -139,6 +139,35 @@ def _transcribir_largo(ruta):
         return [(s.start, s.end, s.text.strip()) for s in segs if s.text.strip()]
 
 
+def _palabras_oidas(ruta):
+    """[(word, start, end)] of the already-cut clip, with the same (already loaded) Whisper model."""
+    global _modelo
+    with _lock_modelo:
+        import numpy as np
+        crudo = subprocess.run(["ffmpeg", "-v", "error", "-i", ruta, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
+                               capture_output=True, check=True, stdin=subprocess.DEVNULL).stdout
+        if _modelo is None:
+            from faster_whisper import WhisperModel
+            _modelo = WhisperModel(os.environ.get("VL_WHISPER", "small"), device="cpu", compute_type="int8")
+        segs, _ = _modelo.transcribe(np.frombuffer(crudo, dtype=np.float32), language="en", word_timestamps=True, beam_size=1)
+        return [(w.word.strip(), float(w.start), float(w.end)) for s in segs for w in (s.words or []) if w.word.strip()]
+
+
+def datos_clip(mp3, texto, elec, r):
+    """Word timings (subtitles glued to the voice) + who asks the questions, for the clip index."""
+    from . import clips
+    try:
+        pal = clips.alinear(texto, _palabras_oidas(mp3))
+    except Exception as e:
+        log("Clip: no word timings (%s)" % str(e)[:120]); pal = []
+    quien = (elec.get("quien") or "").strip()
+    # the host only counts as "who asks" when someone else is the one speaking (if the speaker is unknown, it may be the host)
+    entrev = (elec.get("entrevistador") or "").strip() or (r.get("conductor", "") if quien else "")
+    if quien and entrev.lower() == quien.lower():
+        entrev = ""
+    return {"palabras": [list(x) for x in pal], "entrevistador": entrev}
+
+
 def _elegir(r, segs, cuando, c):
     lineas = ["[%d] %s" % (int(a), t) for a, _, t in segs]
     texto = "\n".join(lineas)[:60000]
@@ -156,6 +185,7 @@ Give a score from 1 to 10 for how good it is for the reel (7 or more = worth it;
 If nothing reaches 7, return {"nada": true}.
 Return ONLY JSON: {"inicio": <second>, "fin": <second>, "nota": <1-10>, "texto": "<what is said, verbatim>",
 "quien": "<name of the speaker ONLY if the audio itself makes it crystal clear (they introduce themselves or are named right before); else empty>",
+"entrevistador": "<if it's an interview: name of the person asking the questions, ONLY if crystal clear from the audio; else empty>",
 "tema": "<what it's about, 3 to 8 words>", "por_que": "<why it works, 1 line>"}
 
 TRANSCRIPT:
@@ -210,12 +240,13 @@ def procesar_tramo(r, ruta, n_tramo, c):
         except Exception:
             pass
         canal = prog if r["radio"] in prog else "%s, %s" % (prog, r["radio"])
+        extra = datos_clip(mp3, texto, elec, r)
         with _lock:
             ind = clips.catalogo()
-            ind[cid] = {"archivo": os.path.relpath(mp3, RAIZ), "quien": (elec.get("quien") or "").strip(),
+            ind[cid] = dict(extra, **{"archivo": os.path.relpath(mp3, RAIZ), "quien": (elec.get("quien") or "").strip(),
                         "canal": canal, "bando": r.get("bando", "afin"), "titulo": "%s, en vivo %s" % (canal, cuando),
                         "url": "", "texto": texto, "tema": elec.get("tema", ""), "nota": elec.get("nota"),
-                        "dur": round(duracion(mp3), 1), "fecha": iso(), "licencia": "radio en vivo · fragmento con comentario"}
+                        "dur": round(duracion(mp3), 1), "fecha": iso(), "licencia": "radio en vivo · fragmento con comentario"})
             clips._guardar(ind)
             _subir("Clip de radio: " + canal)
         log("Clip de radio listo (nota %s): %s → \"%s\"" % (elec.get("nota"), canal, texto[:100]))

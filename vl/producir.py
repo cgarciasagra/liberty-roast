@@ -138,6 +138,112 @@ def _cortes_clip(ruta, n, pal):
     return cortes
 
 
+def _nombrados(sel, t, d, quien):
+    """Personas que se nombran en el clip, con el segundo del video en que se dicen: [(segundo, clave)].
+    Así la foto de cada uno aparece justo cuando el entrevistado lo menciona."""
+    from .fotos import PERSONAS
+    texto, pos = "", []
+    for w, x, _ in sel:
+        pos.append((len(texto), x))
+        texto += norm(w) + " "
+    out, vistos = [], set()
+    for nombre, (clave, pats) in PERSONAS.items():
+        if clave in vistos or (quien and (norm(nombre) in norm(quien) or any(re.search(norm(p), norm(quien)) for p in pats))):
+            continue
+        m = min((mm for p in pats for mm in [re.search(norm(p), texto)] if mm), key=lambda mm: mm.start(), default=None)
+        if m:
+            x = max(x for c, x in pos if c <= m.start())
+            out.append((round(t + max(0.0, min(d - 0.5, x)), 2), clave))
+            vistos.add(clave)
+    # nombres propios que no están en la lista de personas conocidas ("Diana Mondino"): se buscan por nombre
+    NO = r"^(Casa|Banco|Radio|Plaza|Congreso|Corte|Senado|Estado|Gobierno|Ministerio|Partido|Frente|Unión|Buenos|La|El|Los|Las|San|Santa|Mar|Río|The|White|Supreme|United|New|North|South|West|East|Fox|Wall|Capitol|Federal|National|Social|Middle|Last|Big|Pro|Super|Mr|Mrs|And|But|So|Just|Well|Now|Yes|No|American|Republican|Democratic|Democrats|Republicans)$"
+    for k in range(len(sel) - 1):
+        w1, w2 = [re.sub(r"[^\wáéíóúñÁÉÍÓÚÑ]", "", x) for x in (sel[k][0], sel[k + 1][0])]
+        if re.search(r"[.,;:!?]$", sel[k][0]):      # "Diputados. Por" no es un nombre
+            continue
+        if not (re.match(r"^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,}$", w1) and re.match(r"^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,}$", w2)) or re.match(NO, w1):
+            continue
+        nom = w1 + " " + w2
+        import difflib    # "Javier Milé" (error de transcripción) es Javier Milei
+        parecido = max(((difflib.SequenceMatcher(None, norm(nom), norm(n.split(" (")[0])).ratio(), k2) for n, (k2, _) in PERSONAS.items()),
+                       default=(0, None))
+        if parecido[0] >= 0.82:
+            if parecido[1] not in vistos and not (quien and parecido[1] in slug(quien)):
+                out.append((round(t + max(0.0, min(d - 0.5, sel[k][1])), 2), parecido[1])); vistos.add(parecido[1])
+            continue
+        if (quien and norm(w2) in norm(quien)) or any(norm(w2) in norm(c) for _, c in out):
+            continue
+        out.append((round(t + max(0.0, min(d - 0.5, sel[k][1])), 2), "nombre:" + nom))
+        if sum(1 for _, c in out if c.startswith("nombre:")) >= 2:
+            break
+    return sorted(out)
+
+
+def _foto_de(nombre_o_clave, cat):
+    """Nombre de catálogo de una foto de esa persona (clave de PERSONAS o nombre y apellido), o None."""
+    from .fotos import PERSONAS
+    from . import imagenes
+    q = nombre_o_clave
+    for nom, (clave, pats) in PERSONAS.items():
+        if clave == q or norm(nom.split(" (")[0]) == norm(q) or any(re.search(norm(p), norm(q)) for p in pats):
+            f = imagenes._fotos_de(clave, cat)
+            if f:
+                return imagenes.menos_usada(f) if hasattr(imagenes, "menos_usada") else f[0]
+            q = nom.split(" (")[0]
+            break
+    if "-" in q and " " not in q:
+        q = q.replace("-", " ").title()
+    from . import bancos
+    n = bancos.foto_persona(q)
+    if n:
+        cat.update({n: bancos.catalogo()[n]})
+    return n
+
+
+def _fotos_clip(rid, b, cat):
+    """Las caras del clip: quien habla (fija), quien pregunta (en un recuadro) y cada persona que nombra,
+    que aparece en el momento justo en que la menciona."""
+    from . import imagenes
+    cat = dict(cat)
+    usar = []
+    principal = []
+    if b.get("quien"):
+        from .fotos import PERSONAS
+        for nom, (clave, pats) in PERSONAS.items():
+            if any(re.search(norm(p), norm(b["quien"])) for p in pats) or norm(nom) in norm(b["quien"]):
+                principal = imagenes._fotos_de(clave, cat)[:3]
+                break
+        if not principal:
+            n = _foto_de(b["quien"], cat)
+            principal = [n] if n else []
+    usar += principal
+    host = _foto_de(b["entrevistador"], cat) if b.get("entrevistador") else None
+    if host:
+        usar.append(host)
+    nomb = []
+    for seg, clave in b.get("_nombrados", [])[:4]:
+        n = _foto_de(clave[7:] if clave.startswith("nombre:") else clave, cat)
+        if n and n not in principal:
+            from .fotos import PERSONAS
+            etiqueta = clave[7:] if clave.startswith("nombre:") else next(
+                (nom.split(" (")[0] for nom, (k, _) in PERSONAS.items() if k == clave), clave)
+            nomb.append((seg, n, etiqueta))
+            usar.append(n)
+    r2 = imagenes.copiar_al_motor(rid, {"beats": [{"imagen": x} for x in usar]}, cat)
+    b["imgs"] = [r2[x] for x in principal if x in r2]
+    if host and host in r2:
+        b["host_img"] = r2[host]
+    b["nombrados"] = [{"t": seg, "src": r2[n], "nombre": et} for seg, n, et in nomb if n in r2]
+    creditos = [cat[x].get("credito", "") for x in usar if x in r2 and cat.get(x, {}).get("credito")]
+    if creditos:
+        b["credito"] = " · ".join([b.get("credito", "")] + sorted(set(creditos))[:2]).strip(" ·")
+    try:
+        imagenes.marcar_usadas({"beats": [{"imagen": x} for x in usar if x in r2]})
+    except Exception:
+        pass
+    return cat
+
+
 def _parte_clip(b, rid, i, t):
     """Bloque con audio REAL (clip): se normaliza el volumen y las palabras salen de la transcripción.
     Con 'parte' k se usa solo ese pedazo; los cortes caen en las pausas naturales, así no se pierde nada."""
@@ -145,7 +251,7 @@ def _parte_clip(b, rid, i, t):
     cl = clips.catalogo()[b["clip"]]
     orig = os.path.join(RAIZ, cl["archivo"])
     dt = duracion(orig)
-    pal = voz.tiempos_palabras(cl["texto"], [], dt)
+    pal = clips.palabras_de(b["clip"]) or voz.tiempos_palabras(cl["texto"], [], dt)   # tiempos reales si los hay
     a, z = 0.0, dt
     n = clips.partes(cl)
     if b.get("parte") and n > 1:
@@ -159,6 +265,7 @@ def _parte_clip(b, rid, i, t):
     d = duracion(mp3)
     sel = [(w, x - a, y - a) for w, x, y in pal if (x + y) / 2 >= a and (x + y) / 2 < z]
     b["texto_parte"] = " ".join(w for w, _, _ in sel)
+    b["_nombrados"] = _nombrados(sel, t, d, cl.get("quien", ""))
     return mp3, d, [{"w": w, "a": round(t + max(0, x), 3), "b": round(t + min(d, y), 3)} for w, x, y in sel]
 
 
@@ -242,6 +349,7 @@ def armar_spec(rid, g, noticia, tiempos, palabras, fin, tema, c):
             from . import clips
             cl = clips.catalogo().get(b.get("clip"), {})
             x.update(quien=cl.get("quien", ""), canal=cl.get("canal", ""), texto=b.get("texto_parte") or cl.get("texto", ""),
+                     entrevistador=cl.get("entrevistador", ""), _nombrados=b.get("_nombrados", []),
                      credito="Audio: %s%s" % (cl.get("canal") or "own file", " (YouTube)" if cl.get("url") else ""))
         beats.append(x)
     # el bloque 0 empieza "antes" del video: para el motor usa t0 = -1 pero mostramos sus animaciones como ya hechas
@@ -428,25 +536,11 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
     for b in spec["beats"]:
         if b.get("visual") != "clip":
             continue
-        nombres = []
-        if b.get("quien"):
-            from .fotos import PERSONAS
-            from .comun import norm as _n
-            for nom, (clave, pats) in PERSONAS.items():
-                if any(re.search(_n(p), _n(b["quien"])) for p in pats) or _n(nom) in _n(b["quien"]):
-                    nombres = imagenes._fotos_de(clave, cat)[:4]
-                    break
-            if not nombres:
-                try:
-                    from . import bancos
-                    n_b = bancos.buscar(b["quien"])
-                    if n_b:
-                        cat = imagenes.catalogo(); nombres = [n_b]
-                except Exception:
-                    pass
-        tmp = {"beats": [{"imagen": x} for x in nombres]}
-        r2 = imagenes.copiar_al_motor(rid, tmp, cat)
-        b["imgs"] = [r2[x] for x in nombres if x in r2]
+        try:
+            cat = _fotos_clip(rid, b, cat)
+        except Exception as e:
+            log("Fotos del clip: %s" % str(e)[:150])
+        b.pop("_nombrados", None)
     if not prueba and not muestra:
         try:
             from . import clips
