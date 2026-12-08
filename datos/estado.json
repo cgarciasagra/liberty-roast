@@ -1432,6 +1432,178 @@
      "_error": null
     }
    }
+  },
+  "20261208-184103-trump-administration-used-300-": {
+   "id": "20261208-184103-trump-administration-used-300-",
+   "estado": "pendiente",
+   "creado": "2026-12-08T18:45:29-03:00",
+   "programado": "2026-12-08T20:00:00-03:00",
+   "hora": "20:00",
+   "noticia": {
+    "id": "d931b38e35",
+    "titulo": "Trump Administration Used $300 Million TikTok Settlement to Fund D.C. Makeover",
+    "fuente": "The New York Times",
+    "fuentes": [
+     "The New York Times",
+     "Facebook",
+     "MS NOW",
+     "KWXX - Hawaii",
+     "NPR"
+    ],
+    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOLXBaX3ZzQmJWWmI2WGFELTB2T0FtcnprSkNZUVpSd0cydEg3NDZwREE0RGhPQ0dETk0zWUU0N05ucElXU0hJNno3Z3FqQ0ZScld0WWc2RDYzSDJRbmJQU2xkZ0hTMzBIX3VYSGhGTy14RWl4YUpwM2dyWnpXdWtFZ01pZ2taRnIzQU5mZkZVRkw?oc=5",
+    "tema": "politica"
+   },
+   "guion": {
+    "elegida": 1,
+    "gancho_pantalla": "JD VANCE DEFENDS $300M D.C. MAKEOVER",
+    "beats": [
+     {
+      "visual": "gancho",
+      "voz": "JD Vance just stepped up to defend Trump's 300 million dollar D.C. capital makeover.",
+      "imagen": "auto-jd-vance",
+      "extras": [
+       "auto-dollar-bills-money-counting-2",
+       "auto-dollar-bills-money-counting"
+      ]
+     },
+     {
+      "visual": "titular",
+      "voz": "The White House is facing heat over using TikTok settlement money for new D.C. construction.",
+      "titular": "Trump administration uses $300M TikTok settlement for D.C. makeover",
+      "imagen": "auto-white-house"
+     },
+     {
+      "visual": "cita",
+      "voz": "Did you hear what Vice President JD Vance said on Pod Save America? Listen.",
+      "cita": "security in Washington D.C. How many people have I heard from in the last couple of years who have said I didn't want to come to Washington when Joe Biden was the president because it wasn't safe",
+      "autor": "JD Vance"
+     },
+     {
+      "visual": "clip",
+      "clip": "clip-pod-save-america-20261208-0",
+      "parte": 1,
+      "voz": "",
+      "texto_parte": "security in Washington D.C. How many people have I heard from in the last couple of years who have said I didn't want to come to Washington when Joe Biden was the president because it wasn't safe, not because of politics, but because the murder rate was so high.",
+      "_nombrados": [
+       [
+        20.29,
+        "joe-biden"
+       ]
+      ]
+     },
+     {
+      "visual": "ironia",
+      "voz": "Hold up! Remember when Washington D.C. under Biden was getting slammed for skyrocketing crime rates?",
+      "pantalla": "CRIME RATES IN D.C.",
+      "sello": "HOLD UP",
+      "imagen": "auto-united-states-capitol",
+      "extras": [
+       "auto-crime-scene-tape-night"
+      ]
+     },
+     {
+      "visual": "clip",
+      "clip": "clip-pod-save-america-20261208-0",
+      "parte": 2,
+      "voz": "",
+      "texto_parte": "And now we've invested a lot of resources in ensuring that D.C. is a safe place so that people from all walks of life all across our country can come and benefit from their capital, because this is ultimately their capital. That obviously takes resources,",
+      "_nombrados": []
+     },
+     {
+      "visual": "dato",
+      "voz": "The Trump administration poured 300 million dollars from federal lawsuit settlements into restoring order and upgrading our nation's capital.",
+      "valor": "$300 million",
+      "etiqueta": "TikTok settlement funds",
+      "direccion": "sube"
+     },
+     {
+      "visual": "ironia",
+      "voz": "Democrats claim using settlement money for capital projects bypasses Congress, while courts have temporarily blocked the new triumphal arch. But while the left complains about budget technicalities, the White House is making sure law-abiding Americans can actually walk their own streets again without fear.",
+      "pantalla": "RESTORING THE NATION CAPITAL",
+      "sello": "BUSTED",
+      "imagen": "auto-donald-trump"
+     },
+     {
+      "visual": "pregunta",
+      "voz": "If you've got a fact that says securing our capital is wrong, I'm listening.",
+      "pantalla": "Is restoring D.C. safety and beauty money well spent?"
+     }
+    ],
+    "caption": "Vice President JD Vance defended using $300 million from a TikTok settlement to upgrade D.C. security and infrastructure. While Democrats complain about congressional oversight, the White House is focusing on fixing the capital. Is restoring D.C. money well spent?",
+    "hashtags": [
+     "#JDVance",
+     "#TrumpAdministration",
+     "#WashingtonDC",
+     "#TikTokSettlement",
+     "#CapitalMakeover"
+    ],
+    "titulo_youtube": "JD Vance Defends $300M D.C. Capital Makeover",
+    "es_humor": false,
+    "foto_que_falta": ""
+   },
+   "estilo": {
+    "tono": "relato_suspenso",
+    "gancho": "dato_shock",
+    "cierre": "desafio_dato",
+    "duracion": "largo",
+    "angulo": "clip",
+    "argentina": false,
+    "imagenes": "con"
+   },
+   "motor_guion": "gemini-3.5-flash",
+   "voz": "gemini:Fenrir",
+   "tema_visual": "alerta",
+   "duracion": 73.56,
+   "potencial": 0.9362,
+   "caption": "Vice President JD Vance defended using $300 million from a TikTok settlement to upgrade D.C. security and infrastructure. While Democrats complain about congressional oversight, the White House is focusing on fixing the capital. Is restoring D.C. money well spent?\n\n📰 Source: The New York Times, Facebook, MS NOW\n🎧 Audio: Pod Save America\n🎧 Audio: Pod Save America\n🇦🇷 Roasted from Argentina · an outsider's take on American politics\n\n#JDVance #TrumpAdministration #WashingtonDC #TikTokSettlement #CapitalMakeover #Trump #Politics #Democrats #News",
+   "titulo_youtube": "JD Vance Defends $300M D.C. Capital Makeover",
+   "trial": true,
+   "musica": "slick.mp3",
+   "brazos": [
+    [
+     "tema",
+     "politica"
+    ],
+    [
+     "tono",
+     "relato_suspenso"
+    ],
+    [
+     "gancho_tipo",
+     "dato_shock"
+    ],
+    [
+     "cierre",
+     "desafio_dato"
+    ],
+    [
+     "duracion",
+     "largo"
+    ],
+    [
+     "hora",
+     "20:00"
+    ],
+    [
+     "voz",
+     "gemini:Fenrir"
+    ],
+    [
+     "tema_visual",
+     "alerta"
+    ],
+    [
+     "angulo",
+     "clip"
+    ],
+    [
+     "imagenes",
+     "con"
+    ]
+   ],
+   "prueba": false,
+   "portada": true,
+   "issue": 20
   }
  },
  "brazos": {
@@ -1486,14 +1658,14 @@
    "alerta": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    }
   },
   "duracion": {
    "largo": {
     "ok": 3.0,
     "mal": 0.0,
-    "usos": 3,
+    "usos": 4,
     "sembrado": true
    },
    "extendido": {
@@ -1533,7 +1705,7 @@
    "relato_suspenso": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 2
+    "usos": 3
    },
    "cargada_futbolera": {
     "ok": 0.0,
@@ -1550,7 +1722,7 @@
    "dato_shock": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    },
    "mientras_tanto": {
     "ok": 0.0,
@@ -1582,7 +1754,7 @@
    "desafio_dato": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    },
    "dedicatoria": {
     "ok": 0.0,
@@ -1594,7 +1766,7 @@
    "gemini:Fenrir": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 2
+    "usos": 3
    },
    "gemini:Puck": {
     "ok": 0.0,
@@ -1621,7 +1793,7 @@
    "politica": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 2
+    "usos": 3
    }
   },
   "hora": {
@@ -1654,6 +1826,11 @@
     "ok": 0.0,
     "mal": 0.0,
     "usos": 1
+   },
+   "20:00": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 1
    }
   },
   "angulo": {
@@ -1675,7 +1852,7 @@
    "clip": {
     "ok": 2.0,
     "mal": 0.0,
-    "usos": 4,
+    "usos": 5,
     "sembrado": true
    },
    "antes_ahora": {
@@ -1693,7 +1870,7 @@
    "con": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 7
+    "usos": 8
    }
   }
  },
@@ -1715,7 +1892,8 @@
   "b12962fa8c",
   "911eb99a1f",
   "1b4b9bd66a",
-  "43bffb196a"
+  "43bffb196a",
+  "d931b38e35"
  ],
  "placas": {
   "placa-20261207-022637-chuck-schumer-announces-": {
@@ -1894,7 +2072,7 @@
   },
   "placa-20261208-174259-aoc-is-out-will-any-wome": {
    "id": "placa-20261208-174259-aoc-is-out-will-any-wome",
-   "estado": "pendiente",
+   "estado": "aprobado",
    "creado": "2026-12-08T17:43:08-03:00",
    "programado": "2026-12-08T19:30:00-03:00",
    "hora": "19:30",
@@ -2668,10 +2846,10 @@
   "la IA decidió no responder (agresivo)": 1
  },
  "comentarios_ultimo": {
-  "publicaciones": 8,
+  "publicaciones": 5,
   "nuevos": 0,
   "respondidos": 0,
   "errores_lectura": 0,
-  "t": "2026-12-08T18:28:12-03:00"
+  "t": "2026-12-08T18:39:58-03:00"
  }
 }
