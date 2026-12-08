@@ -1,7 +1,15 @@
 {
- "actualizado": "2026-12-08T08:59:18-03:00",
+ "actualizado": "2026-12-08T10:04:25-03:00",
  "ids": {},
  "afines": [
+  {
+   "canal": "Fox News",
+   "titulo": "Murder charges UPGRADED in deadly Brooklyn subway beating"
+  },
+  {
+   "canal": "Fox News",
+   "titulo": "DRESSED TO DEFRAUD: Alleged fraudster used WIGS, DRESSES in Obamacare scheme"
+  },
   {
    "canal": "Fox News",
    "titulo": "Trump UNLEASHES on subway attack suspect: 'This kid is an ANIMAL'"
@@ -25,14 +33,6 @@
   {
    "canal": "Fox News",
    "titulo": "'They HUNTED him down': Juvenile justice laws under microscope after deadly NYC subway attack"
-  },
-  {
-   "canal": "Fox News",
-   "titulo": "FIRST LOOK: NASA’s new telescope captures stunning images"
-  },
-  {
-   "canal": "Fox News",
-   "titulo": "FBI AT THE DOOR: Former USAID officials reportedly QUESTIONED over censorship files"
   },
   {
    "canal": "Ben Shapiro",
@@ -70,6 +70,18 @@
  "opositores": [
   {
    "canal": "CNN",
+   "titulo": "What happens when a jet engine swallows ice?"
+  },
+  {
+   "canal": "CNN",
+   "titulo": "Residents sue xAI over data center"
+  },
+  {
+   "canal": "CNN",
+   "titulo": "China demands justice after fatal attack on NYC chef"
+  },
+  {
+   "canal": "CNN",
    "titulo": "CNN Exclusive: Declan Rice on his unfinished business at Arsenal"
   },
   {
@@ -89,16 +101,16 @@
    "titulo": "Lawyer says mother of chef killed in NYC has not been informed of his death"
   },
   {
-   "canal": "CNN",
-   "titulo": "Alleged fatal attacker of NYC chef could face only 18 months in jail"
+   "canal": "MSNBC",
+   "titulo": "Trump went to war in Iran. Then his company went into business in an Iran-friendly nation"
   },
   {
-   "canal": "CNN",
-   "titulo": "Vance: Jensen Huang Is Not Under Federal Investigation"
+   "canal": "MSNBC",
+   "titulo": "'So BIZARRE!: Joe BLASTS Trump for threatening Ukraine aid, cutting out Canada"
   },
   {
-   "canal": "CNN",
-   "titulo": "Trump calls for ‘retribution’ for NYC chef’s subway death"
+   "canal": "MSNBC",
+   "titulo": "'Whose side are you on?': Joe slams GOP defending Jensen Huang"
   },
   {
    "canal": "MSNBC",
@@ -119,31 +131,19 @@
   {
    "canal": "MSNBC",
    "titulo": "'He’s absolutely STEALING': Acosta on Trump using $300M of government cash for MAKEOVER"
-  },
-  {
-   "canal": "MSNBC",
-   "titulo": "‘The most amazing thing’: How The K.I.N.D. Fund is changing lives in Malawi"
-  },
-  {
-   "canal": "MSNBC",
-   "titulo": "Lawrence: Navy reveals 14 suicides, 124 attempts"
-  },
-  {
-   "canal": "MSNBC",
-   "titulo": "Maddow: Trump's tough talk ends in humiliation as wheels come off his 'screwed up' DOJ"
   }
  ],
  "tendencias": [
-  "cyberpunk",
-  "deportation",
-  "new",
-  "new york yankees",
-  "indiana fever",
-  "wnba",
-  "orcl stock",
-  "andre drummond",
-  "pick 4",
-  "kratom"
+  "nvidia 5 year share forecast",
+  "magnolia cove north carolina",
+  "anne hathaway",
+  "mirth island release date 2027",
+  "g20 summit",
+  "nancy walton laurie",
+  "population decline",
+  "uber stock",
+  "calabasas",
+  "2026 cfp game predictions"
  ],
  "estado": {
   "Fox News": 15,
@@ -155,24 +155,26 @@
  },
  "calientes": {
   "trump": 6.8,
-  "nyc": 4.6,
-  "subway": 4.2,
-  "fund": 2.0,
-  "using": 2.0,
-  "lawyer": 2.0,
+  "subway": 4.0,
+  "nyc": 3.6,
+  "attack": 2.6,
+  "what": 2.6,
+  "deadly": 2.4,
+  "nvidia": 2.2,
   "chef": 2.0,
-  "death": 2.0,
-  "only": 2.0,
-  "jensen": 2.0,
+  "business": 2.0,
+  "using": 2.0,
+  "aid": 2.0,
+  "ukraine": 2.0,
+  "lawyer": 2.0,
+  "joe": 2.0,
   "huang": 2.0,
-  "maddow": 2.0,
-  "how": 2.0,
-  "calls": 1.8,
-  "under": 1.8,
+  "jensen": 2.0,
+  "out": 1.8,
+  "justice": 1.8,
   "down": 1.8,
-  "vance": 1.8,
-  "attack": 1.6,
-  "deadly": 1.6,
-  "what": 1.6
+  "went": 1.8,
+  "beating": 1.6,
+  "charges": 1.6
  }
 }

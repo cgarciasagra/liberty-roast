@@ -1,25 +1,25 @@
 {
- "fecha": "2026-12-07T08:08:47-03:00",
+ "fecha": "2026-12-08T10:00:42-03:00",
  "fuentes": {
   "Fox News": "pocos videos",
   "Ben Shapiro": "15 videos, 5 destacados",
   "The Daily Wire": "15 videos, 4 destacados",
-  "Megyn Kelly": "14 videos, 3 destacados",
-  "Tucker Carlson": "15 videos, 4 destacados",
-  "CNN": "8 videos, 2 destacados",
-  "MSNBC": "10 videos, 4 destacados",
-  "MeidasTouch": "11 videos, 1 destacados",
-  "Brian Tyler Cohen": "14 videos, 6 destacados",
-  "The Young Turks": "13 videos, 4 destacados",
-  "The Daily Show": "15 videos, 6 destacados",
-  "@foxnews": "12624837 seguidores, 5 destacados",
-  "@megynkelly": "1980475 seguidores, 0 destacados",
-  "@tuckercarlson": "6468218 seguidores, 9 destacados",
-  "@whitehouse": "12734682 seguidores, 6 destacados",
-  "@cnn": "24303266 seguidores, 7 destacados",
-  "@meidastouch": "1864954 seguidores, 8 destacados",
-  "@briantylercohen": "928075 seguidores, 7 destacados",
-  "@gavinnewsom": "4138203 seguidores, 1 destacados"
+  "Megyn Kelly": "12 videos, 3 destacados",
+  "Tucker Carlson": "15 videos, 2 destacados",
+  "CNN": "pocos videos",
+  "MSNBC": "pocos videos",
+  "MeidasTouch": "9 videos, 0 destacados",
+  "Brian Tyler Cohen": "13 videos, 5 destacados",
+  "The Young Turks": "6 videos, 0 destacados",
+  "The Daily Show": "12 videos, 3 destacados",
+  "@foxnews": "12627118 seguidores, 8 destacados",
+  "@megynkelly": "1980582 seguidores, 0 destacados",
+  "@tuckercarlson": "6469708 seguidores, 10 destacados",
+  "@whitehouse": "12736954 seguidores, 5 destacados",
+  "@cnn": "24309457 seguidores, 7 destacados",
+  "@meidastouch": "1865478 seguidores, 7 destacados",
+  "@briantylercohen": "928834 seguidores, 8 destacados",
+  "@gavinnewsom": "4137830 seguidores, 1 destacados"
  },
  "con_comentarios": true,
  "destacados": [
@@ -27,14 +27,42 @@
    "red": "instagram",
    "canal": "@briantylercohen",
    "bando": "opositores",
-   "titulo": "OMG.",
-   "x_promedio": 16.0,
+   "titulo": "OMG",
+   "x_promedio": 34.5,
    "x_debate": null,
    "vistas": null,
-   "likes": 17130,
-   "comentarios": 7041,
-   "polemica": 0.411,
-   "url": "https://www.instagram.com/reel/DglWjc1kvrI/",
+   "likes": 67211,
+   "comentarios": 8207,
+   "polemica": 0.122,
+   "url": "https://www.instagram.com/reel/Dgp94DGJaSM/",
+   "visto": null
+  },
+  {
+   "red": "youtube",
+   "canal": "Tucker Carlson",
+   "bando": "afines",
+   "titulo": "Tucker Carlson Interviews Iran’s Foreign Minister Abbas Araghchi",
+   "x_promedio": 19.4,
+   "x_debate": 2.3,
+   "vistas": 1836000,
+   "likes": 70800,
+   "comentarios": 13788,
+   "polemica": 0.195,
+   "url": "https://youtu.be/ZNk047sMs04",
+   "visto": null
+  },
+  {
+   "red": "instagram",
+   "canal": "@foxnews",
+   "bando": "afines",
+   "titulo": "President Trump calls for harsher punishment in the deadly NYC subway beating of Brooklyn chef Jacky Liang.\n\n“I don’t care if he’s 12 years old or if he’s 100 years old. He’s an animal.”\n\nThe 13-year-old suspect faces up",
+   "x_promedio": 19.6,
+   "x_debate": null,
+   "vistas": null,
+   "likes": 142650,
+   "comentarios": 10055,
+   "polemica": 0.07,
+   "url": "https://www.instagram.com/reel/Dgq1PpOk9BH/",
    "visto": null
   },
   {
@@ -42,333 +70,41 @@
    "canal": "@meidastouch",
    "bando": "opositores",
    "titulo": "Trump: I’ll tell you what. We don’t win that election — November 3 — we don’t have a country any longer. And you people know it because I know the thought process. I know your policies almost better than you do. We would",
-   "x_promedio": 13.3,
+   "x_promedio": 14.7,
    "x_debate": null,
    "vistas": null,
-   "likes": 102076,
-   "comentarios": 12240,
+   "likes": 102765,
+   "comentarios": 12305,
    "polemica": 0.12,
    "url": "https://www.instagram.com/reel/Dgjkwf4hGsv/",
    "visto": null
-  },
-  {
-   "red": "youtube",
-   "canal": "MSNBC",
-   "bando": "opositores",
-   "titulo": "‘He believes his own DELUSION’: Trump delivers head-scratching speech",
-   "x_promedio": 10.9,
-   "x_debate": 1.2,
-   "vistas": 817233,
-   "likes": 8549,
-   "comentarios": 1701,
-   "polemica": 0.199,
-   "url": "https://youtu.be/PXlneicrOm0",
-   "visto": {
-    "resumen": "Mesa redonda en MSNBC analizando un discurso y un vídeo de Trump. Comentan sus confusiones sobre las fechas electorales, los datos económicos y su uso de la IA.",
-    "momentos": [
-     {
-      "minuto": "0:25",
-      "quien": "Donald Trump",
-      "frase": "Our country's financial and jobs numbers are the best ever, best ever, all because of what I've done, because of our tax cuts on November 3rd, and because of tariffs, and because of me...",
-      "por_que_pega": "Mezcla las fechas de las elecciones presidenciales y las legislativas, además de atribuirse la marcha económica actual con tono triunfalista."
-     },
-     {
-      "minuto": "6:37",
-      "quien": "Donald Trump (vídeo IA con Ronald Reagan)",
-      "frase": "Sometimes I wonder if America would have been better off if I had never come down that escalator. Maybe I should have never run for president. Maybe nobody really understands what this job has cost me...",
-      "por_que_pega": "Muestra un montaje de IA autoparódico y pesimista que luego la mesa utiliza para debatir sobre su visión distorsionada de la realidad."
-     },
-     {
-      "minuto": "5:30",
-      "quien": "Kai Wright",
-      "frase": "This man made $15 million in a single day off of a national security scandal... while the rest of us are wondering, do I get groceries or do I go on vacation?",
-      "por_que_pega": "Contrasta el enriquecimiento personal de Trump con la precariedad de la ciudadanía, subrayando el abismo socioeconómico."
-     },
-     {
-      "minuto": "4:16",
-      "quien": "Paola Ramos",
-      "frase": "You eventually believe your own lie... If you lie and you lie and you lie for 10 years, you believe it. And so he believes his own delusion.",
-      "por_que_pega": "Explica la raíz psicológica del trumpismo: cómo la repetición constante crea un universo alternativo asumido por el líder y sus seguidores."
-     }
-    ],
-    "tono": "Crítico, burlón y de advertencia sobre los peligros políticos y sociales del trumpismo.",
-    "gancho": "La presentadora Antonia Hylton introduce el tema cuestionando cómo alguien puede olvidar las recientes elecciones de medio término.",
-    "modelo": "gemini-3.5-flash-lite"
-   }
   },
   {
    "red": "instagram",
    "canal": "@tuckercarlson",
    "bando": "afines",
    "titulo": "Why are Israeli terrorists burning Christian churches? It’s a question worth thinking about.",
-   "x_promedio": 15.2,
+   "x_promedio": 11.0,
    "x_debate": null,
    "vistas": null,
-   "likes": 61846,
-   "comentarios": 3300,
+   "likes": 63081,
+   "comentarios": 3347,
    "polemica": 0.053,
    "url": "https://www.instagram.com/reel/Dgd8dMsqgK3/",
    "visto": null
   },
   {
-   "red": "youtube",
-   "canal": "The Daily Show",
-   "bando": "opositores",
-   "titulo": "Jensen Huang Gets Roasted on Capitol Hill & Nvidia Needs an HR Department | The Daily Show",
-   "x_promedio": 17.2,
-   "x_debate": 0.9,
-   "vistas": 3456474,
-   "likes": 61647,
-   "comentarios": 2358,
-   "polemica": 0.038,
-   "url": "https://youtu.be/0hPeVoH_GKU",
-   "visto": {
-    "resumen": "Jensen Huang, director ejecutivo de Nvidia, comparece ante el Congreso de EE. UU. en una audiencia cargada de tensión sobre espionaje y seguridad nacional, mientras la comedia y las críticas políticas se mezclan en la cobertura televisiva.",
-    "momentos": [
-     {
-      "minuto": "0:30",
-      "quien": "Presentador",
-      "frase": "I'll give a f***",
-      "por_que_pega": "La reacción del presentador desata risas y establece un tono informal y satírico sobre la seriedad del tema."
-     },
-     {
-      "minuto": "1:05",
-      "quien": "Presentador de noticias",
-      "frase": "NVIDIA CEO faces bipartisan grilling during tense public hearing",
-      "por_que_pega": "Muestra la gravedad institucional con la que los medios tratan la comparecencia de Huang ante los legisladores."
-     },
-     {
-      "minuto": "1:17",
-      "quien": "Elizabeth Warren",
-      "frase": "You lied to the public and you lied to your investors.",
-      "por_que_pega": "Destaca la confrontación directa de una figura política contra el directivo de Nvidia, elevando la tensión dramática."
-     },
-     {
-      "minuto": "7:31",
-      "quien": "John Kennedy",
-      "frase": "She wants to have sex with you.",
-      "por_que_pega": "Un comentario provocador y absurdo que rompe el protocolo formal del Senado y genera sorpresa en la audiencia."
-     }
-    ],
-    "tono": "Mocking",
-    "gancho": "El video abre con la presentación enérgica del presentador de The Daily Show anunciando el escándalo de Nvidia de forma sensacionalista.",
-    "modelo": "gemini-3.5-flash-lite"
-   }
-  },
-  {
-   "red": "youtube",
-   "canal": "Tucker Carlson",
-   "bando": "afines",
-   "titulo": "BREAKING: Christian Churches Burned in Israeli Terror Attack as American Leaders Sit and Watch",
-   "x_promedio": 9.2,
-   "x_debate": 1.5,
-   "vistas": 893511,
-   "likes": 28562,
-   "comentarios": 5715,
-   "polemica": 0.2,
-   "url": "https://youtu.be/OIGTH63VPMg",
-   "visto": null
-  },
-  {
    "red": "instagram",
    "canal": "@cnn",
    "bando": "opositores",
-   "titulo": "This Hanukkah, architect Daniel Libeskind, former ambassador Mark Wallace, and the Counter Extremism Project (CEP) are transforming House 88, the former home of the Auschwitz commandant, into a “powerful symbol of hope” ",
-   "x_promedio": 14.5,
+   "titulo": "President Donald Trump said “there has to be retribution” for the deadly subway beating of Brooklyn chef, Liang Jie Cai.",
+   "x_promedio": 8.4,
    "x_debate": null,
    "vistas": null,
-   "likes": 62566,
-   "comentarios": 2475,
-   "polemica": 0.04,
-   "url": "https://www.instagram.com/reel/Dgm9p0YpPLY/",
-   "visto": null
-  },
-  {
-   "red": "youtube",
-   "canal": "The Daily Show",
-   "bando": "opositores",
-   "titulo": "Jon Stewart questions why the very future of humanity seems to rest on Jensen Huang’s shoulders",
-   "x_promedio": 14.7,
-   "x_debate": 1.6,
-   "vistas": 2958113,
-   "likes": 124195,
-   "comentarios": 3398,
-   "polemica": 0.027,
-   "url": "https://youtu.be/qha6h62V4ww",
-   "visto": {
-    "resumen": "Jon Stewart satiriza la extrema fragilidad de la economía global de la inteligencia artificial, mostrando con maquetas cómicas cómo el futuro de la humanidad depende de unos pocos ejecutivos, una sola empresa de chips y la isla de Taiwán. A través del humor visual y el sarcasmo, cuestiona el peligroso e ilógico equilibrio geopolítico sobre el que se asienta esta tecnología.",
-    "momentos": [
-     {
-      "minuto": "0:21",
-      "quien": "Jon Stewart",
-      "frase": "These six, five or six knuckleheads who want to turn your grandma into a data center.",
-      "por_que_pega": "Ridiculiza la enorme dependencia global respecto a un puñado de magnates tecnológicos mediante una imagen cómica y exagerada."
-     },
-     {
-      "minuto": "0:50",
-      "quien": "Jon Stewart",
-      "frase": "The single chip company is apparently completely reliant on just Jensen Huang.",
-      "por_que_pega": "Ilustra visualmente con una figura de Lego cómo la estabilidad económica y tecnológica mundial descansa sobre la figura de una sola persona."
-     },
-     {
-      "minuto": "1:25",
-      "quien": "Jon Stewart",
-      "frase": "We should be bubble wrapping them and making them live underground until this shit is done. Half these motherfuckers can't even be out in the sun anyway.",
-      "por_que_pega": "Desata las carcajadas del público al hacer referencia a la famosa foto de Mark Zuckerberg pálido en el agua y sugerir proteger a los magnates como objetos frágiles."
-     },
-     {
-      "minuto": "2:04",
-      "quien": "Jon Stewart",
-      "frase": "So the entire foundation of this existential war against China rests precariously on a tiny island within swimming distance of, wait for it, fucking China.",
-      "por_que_pega": "Remata con ironía la paradoja geopolítica de luchar tecnológicamente contra China mientras toda la producción de chips clave ocurre al lado de sus costas, provocando el colapso accidental de su maqueta."
-     }
-    ],
-    "tono": "Sarcástico, satírico y de burla indignada ante el absurdo geopolítico y tecnológico.",
-    "gancho": "Jon Stewart inicia cuestionando el encuadre absurdo de los medios sobre cómo el destino del mundo supuestamente pende de un hilo por la inteligencia artificial.",
-    "modelo": "gemini-3.5-flash"
-   }
-  },
-  {
-   "red": "youtube",
-   "canal": "CNN",
-   "bando": "opositores",
-   "titulo": "We’ve never seen a generation more angry: What it means for 2028",
-   "x_promedio": 7.3,
-   "x_debate": 1.3,
-   "vistas": 476842,
-   "likes": 4239,
-   "comentarios": 1348,
-   "polemica": 0.318,
-   "url": "https://youtu.be/aEMQes71wpk",
-   "visto": {
-    "resumen": "Harry Enten analiza datos de encuestas que revelan un descontento e insatisfacción sin precedentes entre los votantes de 18 a 29 años en Estados Unidos. El informe explora la extrema volatilidad ideológica de la juventud, su rechazo a las figuras tradicionales de ambos partidos y sus preocupaciones sobre la economía y la inteligencia artificial de cara a las elecciones de 2028.",
-    "momentos": [
-     {
-      "minuto": "0:18",
-      "quien": "Harry Enten",
-      "frase": "We are talking 90% of them are dissatisfied with the state of the United States",
-      "por_que_pega": "Muestra la magnitud del descontento del electorado joven, siendo la cifra de insatisfacción más alta registrada entre todos los grupos de edad."
-     },
-     {
-      "minuto": "1:10",
-      "quien": "Harry Enten",
-      "frase": "Minus 66 points... That is the worst ever since we have the polling data at this point in an election cycle",
-      "por_que_pega": "Expone el nivel récord de desaprobación de Donald Trump entre los jóvenes, evidenciando el castigo electoral que sufren los líderes cuando no cumplen sus expectativas."
-     },
-     {
-      "minuto": "4:53",
-      "quien": "Harry Enten",
-      "frase": "Capitalism has a minus 55 point net favorability rating, socialism on the other hand... plus 52 points",
-      "por_que_pega": "Revela un choque generacional e ideológico abismal dentro del Partido Demócrata, donde los jóvenes rechazan masivamente el capitalismo a diferencia de los mayores de 65 años."
-     },
-     {
-      "minuto": "12:38",
-      "quien": "Harry Enten",
-      "frase": "70% say that AI's effect on society is that it is hurtful",
-      "por_que_pega": "Refleja el temor y la desconfianza de la juventud hacia el impacto de la inteligencia artificial en la economía y el empleo futuro."
-     }
-    ],
-    "tono": "Enérgico, dinámico y expresivo, utilizando gráficos llamativos y un tono marcadamente analítico a la vez que teatral.",
-    "gancho": "Abre captando la atención con una frase contundente sobre la rabia de los votantes jóvenes y la cifra récord del 90% de insatisfacción en pantalla.",
-    "modelo": "gemini-3.5-flash"
-   }
-  },
-  {
-   "red": "instagram",
-   "canal": "@foxnews",
-   "bando": "afines",
-   "titulo": "“Will you be the same kind of performative politician as those who came before, the kind that finds it convenient to ignore us, or care more for the assailants’ rights than the victim’s?”\n\n“Lost” star Daniel Dae Kim is c",
-   "x_promedio": 12.1,
-   "x_debate": null,
-   "vistas": null,
-   "likes": 80197,
-   "comentarios": 3520,
-   "polemica": 0.044,
-   "url": "https://www.instagram.com/p/Dgm3pAmN6lL/",
-   "visto": null
-  },
-  {
-   "red": "youtube",
-   "canal": "The Young Turks",
-   "bando": "opositores",
-   "titulo": "Military Families Are FUMING Over This",
-   "x_promedio": 6.3,
-   "x_debate": 0.9,
-   "vistas": 309264,
-   "likes": 5659,
-   "comentarios": 1301,
-   "polemica": 0.23,
-   "url": "https://youtu.be/a9BIZk7zSDk",
-   "visto": null
-  },
-  {
-   "red": "youtube",
-   "canal": "Megyn Kelly",
-   "bando": "afines",
-   "titulo": "Netflix's New RIDICULOUS Woke Version of \"Pride and Prejudice\"",
-   "x_promedio": 5.5,
-   "x_debate": 1.9,
-   "vistas": 567442,
-   "likes": 9300,
-   "comentarios": 2907,
-   "polemica": 0.313,
-   "url": "https://youtu.be/0kFfR6sUOZ0",
-   "visto": null
-  },
-  {
-   "red": "instagram",
-   "canal": "@foxnews",
-   "bando": "afines",
-   "titulo": "WATCH: New Yorkers march across the Brooklyn Bridge to City Hall and chant “Where’s Mamdani?” just one day after a Brooklyn chef died from a vicious subway beating.\n\nJie Cai “Jacky” Liang, 42, passed away in the hospital",
-   "x_promedio": 5.9,
-   "x_debate": null,
-   "vistas": null,
-   "likes": 34454,
-   "comentarios": 3400,
-   "polemica": 0.099,
-   "url": "https://www.instagram.com/reel/DgnNezYjn4a/",
-   "visto": null
-  },
-  {
-   "red": "instagram",
-   "canal": "@tuckercarlson",
-   "bando": "afines",
-   "titulo": "What’s a path to peace look like with Iran? Iran’s foreign minister explains. Watch the interview tomorrow at 8 AM ET on TuckerCarlson.com.",
-   "x_promedio": 8.1,
-   "x_debate": null,
-   "vistas": null,
-   "likes": 32665,
-   "comentarios": 1847,
-   "polemica": 0.057,
-   "url": "https://www.instagram.com/p/DgniSdIKfbc/",
-   "visto": null
-  },
-  {
-   "red": "instagram",
-   "canal": "@whitehouse",
-   "bando": "afines",
-   "titulo": "Coming soon to a town near you. 🇺🇸 AMERICA'S NEXT BIG BUILD STARTS NOW. \n\nLower costs, more jobs, more energy, and an America that builds again, all thanks to the Bipartisan American Affordability and Jobs Act!",
-   "x_promedio": 8.3,
-   "x_debate": null,
-   "vistas": null,
-   "likes": 79551,
-   "comentarios": 4287,
-   "polemica": 0.054,
-   "url": "https://www.instagram.com/reel/DgkgDI0AI89/",
-   "visto": null
-  },
-  {
-   "red": "instagram",
-   "canal": "@cnn",
-   "bando": "opositores",
-   "titulo": "“I’m still alive and I'm watching you play me.\" Sylvester Stallone speaks with Anthony Ippolito, who plays him in \"I Play Rocky,\" and says that watching the film about the making of \"Rocky\" felt like stepping into a time",
-   "x_promedio": 13.3,
-   "x_debate": null,
-   "vistas": null,
-   "likes": 62003,
-   "comentarios": 865,
-   "polemica": 0.014,
-   "url": "https://www.instagram.com/reel/DgnBNmJtJj2/",
+   "likes": 56703,
+   "comentarios": 4253,
+   "polemica": 0.075,
+   "url": "https://www.instagram.com/reel/DgrDm6tugqE/",
    "visto": null
   },
   {
@@ -376,27 +112,27 @@
    "canal": "The Daily Show",
    "bando": "opositores",
    "titulo": "New MAGA Rep. Anthony Constantino Is on a Mission to Turn Gays Into Republicans | The Daily Show",
-   "x_promedio": 7.2,
-   "x_debate": 1.1,
-   "vistas": 1446750,
-   "likes": 23161,
-   "comentarios": 1148,
-   "polemica": 0.05,
+   "x_promedio": 9.6,
+   "x_debate": 0.8,
+   "vistas": 1542717,
+   "likes": 24343,
+   "comentarios": 1187,
+   "polemica": 0.049,
    "url": "https://youtu.be/nZN5rNs_W74",
    "visto": null
   },
   {
-   "red": "youtube",
-   "canal": "Ben Shapiro",
-   "bando": "afines",
-   "titulo": "The NVIDIA Hearing Was Insane. WATCH.",
-   "x_promedio": 4.2,
-   "x_debate": 1.3,
-   "vistas": 326253,
-   "likes": 4950,
-   "comentarios": 1261,
-   "polemica": 0.255,
-   "url": "https://youtu.be/V58bywJssJQ",
+   "red": "instagram",
+   "canal": "@briantylercohen",
+   "bando": "opositores",
+   "titulo": "",
+   "x_promedio": 5.7,
+   "x_debate": null,
+   "vistas": null,
+   "likes": 7222,
+   "comentarios": 2668,
+   "polemica": 0.369,
+   "url": "https://www.instagram.com/reel/DgqwbbFmfg3/",
    "visto": null
   },
   {
@@ -404,83 +140,114 @@
    "canal": "Tucker Carlson",
    "bando": "afines",
    "titulo": "Journalist’s Reporting on Zelensky’s Corruption Gets Him Censored and His Family Debanked",
-   "x_promedio": 4.1,
-   "x_debate": 1.5,
-   "vistas": 402707,
-   "likes": 13318,
-   "comentarios": 2668,
-   "polemica": 0.2,
+   "x_promedio": 4.8,
+   "x_debate": 1.9,
+   "vistas": 451888,
+   "likes": 14640,
+   "comentarios": 2911,
+   "polemica": 0.199,
    "url": "https://youtu.be/3mEXNAklL8g",
    "visto": null
   },
   {
    "red": "youtube",
-   "canal": "The Daily Show",
-   "bando": "opositores",
-   "titulo": "John Wayne endorsing white supremacy makes him a white supremacist? This is just cancel culture",
-   "x_promedio": 5.5,
-   "x_debate": 3.2,
-   "vistas": 1102392,
-   "likes": 57071,
-   "comentarios": 2574,
-   "polemica": 0.045,
-   "url": "https://youtu.be/wtAOjzayK2o",
+   "canal": "Ben Shapiro",
+   "bando": "afines",
+   "titulo": "The NYC Subway Killing: What Everyone Knows and Nobody Will Say",
+   "x_promedio": 4.5,
+   "x_debate": 1.8,
+   "vistas": 338925,
+   "likes": 10213,
+   "comentarios": 2159,
+   "polemica": 0.211,
+   "url": "https://youtu.be/pT6_yUtsC-A",
    "visto": null
   },
   {
    "red": "instagram",
-   "canal": "@tuckercarlson",
+   "canal": "@foxnews",
    "bando": "afines",
-   "titulo": "This footage is shocking.",
+   "titulo": "“Every teenage boy has their issues.”\n\nA 20-year-old woman who describes the 13-year-old suspect in the deadly NYC subway assault as being like a nephew to her tells Fox News he “just was outside trying to have fun with ",
    "x_promedio": 5.0,
    "x_debate": null,
    "vistas": null,
-   "likes": 18629,
-   "comentarios": 1591,
-   "polemica": 0.085,
-   "url": "https://www.instagram.com/reel/DgdqH9EKv0W/",
+   "likes": 13390,
+   "comentarios": 10295,
+   "polemica": 0.769,
+   "url": "https://www.instagram.com/reel/Dgqj68rEbDu/",
    "visto": null
   },
   {
    "red": "instagram",
    "canal": "@tuckercarlson",
    "bando": "afines",
-   "titulo": "Marco Rubio refuses to criticize the burning of Christian churches.",
-   "x_promedio": 5.8,
+   "titulo": "What’s a path to peace look like with Iran? Iran’s foreign minister explains. Watch the interview tomorrow at 8 AM ET on TuckerCarlson.com.",
+   "x_promedio": 6.7,
    "x_debate": null,
    "vistas": null,
-   "likes": 22964,
-   "comentarios": 1483,
-   "polemica": 0.065,
-   "url": "https://www.instagram.com/reel/Dgig4TXTr2Q/",
+   "likes": 37907,
+   "comentarios": 2245,
+   "polemica": 0.059,
+   "url": "https://www.instagram.com/p/DgniSdIKfbc/",
    "visto": null
   },
   {
    "red": "youtube",
-   "canal": "The Young Turks",
-   "bando": "opositores",
-   "titulo": "Our Banking Systems Are On The BRINK Of Collapse",
-   "x_promedio": 4.0,
-   "x_debate": 0.6,
-   "vistas": 195806,
-   "likes": 2347,
-   "comentarios": 513,
-   "polemica": 0.219,
-   "url": "https://youtu.be/UPuZsGi9JT0",
-   "visto": null
+   "canal": "Ben Shapiro",
+   "bando": "afines",
+   "titulo": "This Clip of Communists vs. Konstantin Kisin Is Unreal",
+   "x_promedio": 4.4,
+   "x_debate": 0.9,
+   "vistas": 327656,
+   "likes": 4805,
+   "comentarios": 985,
+   "polemica": 0.205,
+   "url": "https://youtu.be/yttszTTv5-c",
+   "visto": {
+    "resumen": "Konstantin Kisin debate con comunistas sobre la hambruna en la URSS y el fracaso histórico del sistema. Ben Shapiro comenta y ridiculiza las posturas de los defensores del comunismo.",
+    "momentos": [
+     {
+      "minuto": "0:26",
+      "quien": "Konstantin Kisin",
+      "frase": "The Soviet Union literally collapsed because people couldn't get bread and sausage.",
+      "por_que_pega": "Afirma de forma directa que la URSS colapsó por la escasez básica de alimentos, generando inmediato rechazo en los participantes defensores del sistema."
+     },
+     {
+      "minuto": "1:00",
+      "quien": "Konstantin Kisin",
+      "frase": "I was one of the people standing next to my dad in those bread lines.",
+      "por_que_pega": "Aporta una vivencia personal directa desde su infancia en la Unión Soviética, desmontando los argumentos teóricos de sus oponentes."
+     },
+     {
+      "minuto": "3:19",
+      "quien": "Konstantin Kisin",
+      "frase": "Hong Kong publisher Jimmy Lai, 78, was sentenced in February 2028 to 20 years under the national security law...",
+      "por_que_pega": "Utiliza un dato real sobre represión en China para confrontar a un autodenominado comunista que afirma poder criticar al gobierno chino."
+     },
+     {
+      "minuto": "4:46",
+      "quien": "Konstantin Kisin",
+      "frase": "The starvation is a product of the system.",
+      "por_que_pega": "Ataca el núcleo doctrinal comunista al culpar al propio modelo económico de las hambrunas históricas, provocando un acalorado debate sobre causas y culpas."
+     }
+    ],
+    "tono": "irónico y burlón",
+    "gancho": "Ben Shapiro introduce un debate catalogándolo como 'el más divertido episodio de Jubilee nunca antes visto', atrayendo inmediatamente la atención sobre lo absurdo de la discusión.",
+    "modelo": "gemini-3.5-flash-lite"
+   }
   },
   {
    "red": "instagram",
-   "canal": "@briantylercohen",
-   "bando": "opositores",
-   "titulo": "Sick.",
-   "x_promedio": 5.7,
+   "canal": "@foxnews",
+   "bando": "afines",
+   "titulo": "Biden inaugural poet Amanda Gorman links the deadly subway beating of a Chinese immigrant allegedly attacked by Black teenagers to “the system of White supremacy.”\n\nGorman, who rose to national prominence at former Presi",
+   "x_promedio": 4.7,
    "x_debate": null,
    "vistas": null,
-   "likes": 11478,
-   "comentarios": 684,
-   "polemica": 0.06,
-   "url": "https://www.instagram.com/p/DglduKbDiwm/",
+   "likes": 15327,
+   "comentarios": 8789,
+   "polemica": 0.573,
+   "url": "https://www.instagram.com/p/DgqbM_-hHxN/",
    "visto": null
   },
   {
@@ -488,55 +255,156 @@
    "canal": "Ben Shapiro",
    "bando": "afines",
    "titulo": "What a Government Report Just Found About Tucker Carlson Is Wild",
-   "x_promedio": 3.7,
-   "x_debate": 1.2,
-   "vistas": 287928,
-   "likes": 8223,
-   "comentarios": 1038,
-   "polemica": 0.126,
+   "x_promedio": 4.3,
+   "x_debate": 1.0,
+   "vistas": 318687,
+   "likes": 8809,
+   "comentarios": 1123,
+   "polemica": 0.127,
    "url": "https://youtu.be/aHRCZewFiAA",
+   "visto": null
+  },
+  {
+   "red": "instagram",
+   "canal": "@briantylercohen",
+   "bando": "opositores",
+   "titulo": "Huh??",
+   "x_promedio": 4.5,
+   "x_debate": null,
+   "vistas": null,
+   "likes": 4767,
+   "comentarios": 2397,
+   "polemica": 0.503,
+   "url": "https://www.instagram.com/reel/Dgp2JqUCSKJ/",
+   "visto": null
+  },
+  {
+   "red": "instagram",
+   "canal": "@whitehouse",
+   "bando": "afines",
+   "titulo": "Coming soon to a town near you. 🇺🇸 AMERICA'S NEXT BIG BUILD STARTS NOW. \n\nLower costs, more jobs, more energy, and an America that builds again, all thanks to the Bipartisan American Affordability and Jobs Act!",
+   "x_promedio": 6.3,
+   "x_debate": null,
+   "vistas": null,
+   "likes": 82858,
+   "comentarios": 4502,
+   "polemica": 0.054,
+   "url": "https://www.instagram.com/reel/DgkgDI0AI89/",
    "visto": null
   },
   {
    "red": "youtube",
    "canal": "Megyn Kelly",
    "bando": "afines",
-   "titulo": "WATCH: Jennifer Lopez's Very Weird Whispering Promo For Her $150 Lip Balm",
-   "x_promedio": 3.2,
-   "x_debate": 2.1,
-   "vistas": 331772,
-   "likes": 10711,
-   "comentarios": 1895,
-   "polemica": 0.177,
-   "url": "https://youtu.be/VReMxjCDCnw",
+   "titulo": "Meghan Markle COPIES Princess Catherine as She Reacts to Kids' Voicemails on Christmas Radio Special",
+   "x_promedio": 3.0,
+   "x_debate": 1.6,
+   "vistas": 119204,
+   "likes": 4749,
+   "comentarios": 726,
+   "polemica": 0.153,
+   "url": "https://youtu.be/ak1VsWR62nI",
+   "visto": {
+    "resumen": "Megyn Kelly critica con dureza un clip del especial de radio navideño de Meghan Markle en el Reino Unido, acusándola de fingir sorpresa ante los audios de sus hijos. La presentadora califica la reacción de insincera y asegura que todo fue previamente grabado y supervisado por la propia Markle.",
+    "momentos": [
+     {
+      "minuto": "0:05",
+      "quien": "Megyn Kelly",
+      "frase": "Who the hell wants to hear from Meghan Markle on their radio around Christmas?",
+      "por_que_pega": "Cuestiona con desdén la relevancia mediática de Markle y abre el debate sobre su aceptación pública."
+     },
+     {
+      "minuto": "0:29",
+      "quien": "Meghan Markle",
+      "frase": "And because Christmas is all about family, I thought it'd be nice to ask my family to send you their Christmas wishes as well.",
+      "por_que_pega": "Introduce el segmento emotivo con sus hijos que posteriormente es tildado de manipulación publicitaria."
+     },
+     {
+      "minuto": "1:00",
+      "quien": "Meghan Markle",
+      "frase": "Oh, I can't.",
+      "por_que_pega": "Es el pico de emotividad de Markle al cubrirse el rostro, el cual desata la burla inmediata de Kelly."
+     },
+     {
+      "minuto": "1:07",
+      "quien": "Megyn Kelly",
+      "frase": "I can't, oh my god, my children! Just stop, okay? There's zero chance you did not screen that.",
+      "por_que_pega": "Imita de forma sarcástica a Markle y desmonta la supuesta espontaneidad del momento en cabina."
+     }
+    ],
+    "tono": "Sarcástico, indignado y mordaz",
+    "gancho": "Megyn Kelly arranca cuestionando ácidamente a quién podría interesarle escuchar a Meghan Markle en la radio por Navidad.",
+    "modelo": "gemini-3.5-flash"
+   }
+  },
+  {
+   "red": "youtube",
+   "canal": "The Daily Show",
+   "bando": "opositores",
+   "titulo": "Jon Stewart and The News Team on Schumer's Re-Election & Huang's Senate Grilling | The Daily Show",
+   "x_promedio": 5.3,
+   "x_debate": 0.7,
+   "vistas": 843606,
+   "likes": 12588,
+   "comentarios": 533,
+   "polemica": 0.042,
+   "url": "https://youtu.be/SZBXuCEclp0",
    "visto": null
   },
   {
    "red": "instagram",
    "canal": "@cnn",
    "bando": "opositores",
-   "titulo": "Former Israeli military chief Gadi Eisenkot announced that he is ready to form a new government, a move that could end Prime Minister Benjamin Netanyahu’s grip on power. Eisenkot informed Israeli President Isaac Herzog o",
-   "x_promedio": 5.2,
+   "titulo": "A police officer advised a protester to change the punctuation on her sign to avoid being arrested under terrorism laws. The exchange happened at a protest in southwest England against the ban on Palestine Action, a grou",
+   "x_promedio": 6.5,
    "x_debate": null,
    "vistas": null,
-   "likes": 22047,
-   "comentarios": 978,
-   "polemica": 0.044,
-   "url": "https://www.instagram.com/reel/DgoF-R_BVoJ/",
+   "likes": 48995,
+   "comentarios": 1493,
+   "polemica": 0.03,
+   "url": "https://www.instagram.com/reel/DgqnWWxs8gu/",
+   "visto": null
+  },
+  {
+   "red": "instagram",
+   "canal": "@tuckercarlson",
+   "bando": "afines",
+   "titulo": "Iranian Foreign Minister Abbas Araghchi says he has no communications with his US counterpart, Secretary of State Marco Rubio. Why is that?",
+   "x_promedio": 4.5,
+   "x_debate": null,
+   "vistas": null,
+   "likes": 25150,
+   "comentarios": 1573,
+   "polemica": 0.063,
+   "url": "https://www.instagram.com/reel/DgqlhIwKgwM/",
+   "visto": null
+  },
+  {
+   "red": "instagram",
+   "canal": "@briantylercohen",
+   "bando": "opositores",
+   "titulo": "Exactly!",
+   "x_promedio": 5.1,
+   "x_debate": null,
+   "vistas": null,
+   "likes": 12120,
+   "comentarios": 506,
+   "polemica": 0.042,
+   "url": "https://www.instagram.com/p/DgqhhbgDm7J/",
    "visto": null
   },
   {
    "red": "youtube",
-   "canal": "Tucker Carlson",
+   "canal": "Ben Shapiro",
    "bando": "afines",
-   "titulo": "Here’s Why Cremation Is Wrong",
-   "x_promedio": 2.7,
-   "x_debate": 1.4,
-   "vistas": 262366,
-   "likes": 10603,
-   "comentarios": 1596,
-   "polemica": 0.151,
-   "url": "https://youtu.be/1gqcaWntq_0",
+   "titulo": "Congress Just Found Something in the JFK Files the CIA Hid for Decades",
+   "x_promedio": 2.9,
+   "x_debate": 0.6,
+   "vistas": 216820,
+   "likes": 3202,
+   "comentarios": 457,
+   "polemica": 0.143,
+   "url": "https://youtu.be/Hs4oGhbIlKc",
    "visto": null
   },
   {
@@ -544,123 +412,149 @@
    "canal": "@gavinnewsom",
    "bando": "opositores",
    "titulo": "Sorry, Donald.",
-   "x_promedio": 5.4,
+   "x_promedio": 5.6,
    "x_debate": null,
    "vistas": null,
-   "likes": 72639,
-   "comentarios": 2411,
+   "likes": 75356,
+   "comentarios": 2485,
    "polemica": 0.033,
    "url": "https://www.instagram.com/p/DggnEc4MA8C/",
    "visto": null
   },
   {
-   "red": "instagram",
-   "canal": "@briantylercohen",
+   "red": "youtube",
+   "canal": "Brian Tyler Cohen",
    "bando": "opositores",
-   "titulo": "Do you agree?",
-   "x_promedio": 5.0,
+   "titulo": "OMG: Trump issues INSANE UPDATE on new Epstein Files bill",
+   "x_promedio": 2.0,
+   "x_debate": 3.2,
+   "vistas": 505895,
+   "likes": 15315,
+   "comentarios": 2693,
+   "polemica": 0.176,
+   "url": "https://youtu.be/bPa2vG-7psM",
+   "visto": null
+  },
+  {
+   "red": "instagram",
+   "canal": "@whitehouse",
+   "bando": "afines",
+   "titulo": "85 years ago, a surprise attack on Pearl Harbor claimed more than 2,400 lives. \n\nOn National Pearl Harbor Remembrance Day, we honor those who fought and fell on that “date which will live in infamy” & salute the courage ",
+   "x_promedio": 8.3,
    "x_debate": null,
    "vistas": null,
-   "likes": 10847,
-   "comentarios": 397,
-   "polemica": 0.037,
-   "url": "https://www.instagram.com/p/DgnIDr4ji0F/",
+   "likes": 125812,
+   "comentarios": 639,
+   "polemica": 0.005,
+   "url": "https://www.instagram.com/p/DgpilWDuMMG/",
    "visto": null
+  },
+  {
+   "red": "youtube",
+   "canal": "Brian Tyler Cohen",
+   "bando": "opositores",
+   "titulo": "Kaitlan Collins CATCHES Trump with DEVASTATING question",
+   "x_promedio": 2.5,
+   "x_debate": 1.8,
+   "vistas": 628004,
+   "likes": 21013,
+   "comentarios": 1892,
+   "polemica": 0.09,
+   "url": "https://youtu.be/wguARun9drw",
+   "visto": null
+  },
+  {
+   "red": "youtube",
+   "canal": "Brian Tyler Cohen",
+   "bando": "opositores",
+   "titulo": "BREAKING: TRUMP NAMES NEW PRESS SECRETARY",
+   "x_promedio": 3.3,
+   "x_debate": 0.9,
+   "vistas": 850672,
+   "likes": 18015,
+   "comentarios": 1206,
+   "polemica": 0.067,
+   "url": "https://youtu.be/XIdRX4Rk_Y4",
+   "visto": null
+  },
+  {
+   "red": "youtube",
+   "canal": "The Daily Wire",
+   "bando": "afines",
+   "titulo": "Your freedom comes from your Christian heritage.",
+   "x_promedio": 3.7,
+   "x_debate": 1.0,
+   "vistas": 270336,
+   "likes": 9959,
+   "comentarios": 485,
+   "polemica": 0.049,
+   "url": "https://youtu.be/l40GbFZqLZE",
+   "visto": {
+    "resumen": "El video contrasta un tuit que atribuye la libertad de las mujeres en Occidente a la \"suerte geográfica\" en comparación con Afganistán. A continuación, contrapone esa idea mostrando imágenes históricas y religiosas para argumentar que dicha libertad es fruto del legado y los valores del cristianismo.",
+    "momentos": [
+     {
+      "minuto": "00:00",
+      "quien": "love is blind 🟌 (@myapricityybts)",
+      "frase": "the only difference btw me and the women in afghanistan is geographical luck",
+      "por_que_pega": "Provoca debate al reducir las diferencias de derechos y libertades de las mujeres a un mero azar geográfico."
+     },
+     {
+      "minuto": "00:05",
+      "quien": "Creador del video",
+      "frase": "the 'luck':",
+      "por_que_pega": "Cuestiona con ironía el concepto de 'suerte' al mostrar una sucesión de imágenes sobre la herencia y fe cristiana como la verdadera causa del desarrollo occidental."
+     }
+    ],
+    "tono": "Irónico, reivindicativo y moralizante",
+    "gancho": "Aparece un tuit controversial sobre imágenes de hombres en Afganistán para generar indigación o curiosidad inmediata en el espectador.",
+    "modelo": "gemini-3.5-flash"
+   }
+  },
+  {
+   "red": "youtube",
+   "canal": "Brian Tyler Cohen",
+   "bando": "opositores",
+   "titulo": "OMG: Trump issues BOMBSHELL round of pardons",
+   "x_promedio": 1.9,
+   "x_debate": 2.1,
+   "vistas": 481304,
+   "likes": 14901,
+   "comentarios": 1663,
+   "polemica": 0.112,
+   "url": "https://youtu.be/GduhIKpfZEY",
+   "visto": {
+    "resumen": "El presentador Brian Tyler Cohen denuncia una nueva ola de indultos concedidos por Donald Trump a empresarios condenados por delitos ambientales y fraudes millonarios. Argumenta que estas medidas benefician a donantes y aliados clave, demostrando la existencia de un sistema de justicia privilegiado.",
+    "momentos": [
+     {
+      "minuto": "0:00",
+      "quien": "Brian Tyler Cohen",
+      "frase": "The corrupt gravy train continues as news broke that Donald Trump has issued 63 new pardons and commutations...",
+      "por_que_pega": "Abre el video denunciando el uso del poder de clemencia presidencial para favorecer a intereses privados y aliados."
+     },
+     {
+      "minuto": "1:12",
+      "quien": "Donald Trump",
+      "frase": "We have the cleanest air in the world in the United States and it's gotten better since I'm president.",
+      "por_que_pega": "Evidencia la contradicción entre el discurso oficial sobre protección ambiental y el indulto a personas condenadas por violar la Ley de Aire Limpio."
+     },
+     {
+      "minuto": "4:54",
+      "quien": "Jensen Huang",
+      "frase": "Vice President Vance called me and he offered if it was helpful to our board of directors that they could have access to the administration...",
+      "por_que_pega": "Muestra el testimonio bajo jura sobre cómo altos cargos del gobierno ofrecieron acceso e influencias a ejecutivos bajo investigación."
+     },
+     {
+      "minuto": "7:12",
+      "quien": "Brian Tyler Cohen",
+      "frase": "The two-tiered system of justice is not something Trump's fighting, it's something he's running.",
+      "por_que_pega": "Remata el análisis señalando que el discurso contra el 'sistema de justicia de dos niveles' es hipócrita al ser promovido por la propia administración."
+     }
+    ],
+    "tono": "Indignado, crítico y sarcástico.",
+    "gancho": "Inicia directamente con la noticia de 63 nuevos indultos concedidos por Trump a personas implicadas en delitos graves.",
+    "modelo": "gemini-3.5-flash"
+   }
   }
  ],
- "analisis": {
-  "temas_que_funcionan": [
-   {
-    "tema": "Ataques a iglesias cristianas e hipocresía en política exterior",
-    "bando": "afines",
-    "por_que": "Tucker Carlson generó picos masivos (hasta 15.2x el promedio) exponiendo violencia contra comunidades cristianas en Medio Oriente y cuestionando la inacción de políticos conservadores como Marco Rubio."
-   },
-   {
-    "tema": "Fragilidad económica y monopolio de la Inteligencia Artificial",
-    "bando": "ambos",
-    "por_que": "La excesiva dependencia del mercado global en contadas empresas como Nvidia y la comparecencia de Jensen Huang ante el Congreso captaron audiencias tanto de izquierda (The Daily Show, 17.2x) como de derecha (Ben Shapiro)."
-   },
-   {
-    "tema": "Lapsus de memoria y confusión de datos en figuras políticas",
-    "bando": "opositores",
-    "por_que": "Las desorientaciones de fechas electorales e inconsistencias en discursos de Trump generan altos ratios de comentarios burlescos e indignación en el electorado demócrata."
-   },
-   {
-    "tema": "Enojo generacional por el costo de vida y la desconexión de las élites",
-    "bando": "opositores",
-    "por_que": "Los datos sobre el rechazo masivo de la juventud hacia el sistema político y económico actual conectan con el resentimiento general hacia la gerontocracia y las élites."
-   },
-   {
-    "tema": "Guerra cultural y versiones 'woke' de clásicos",
-    "bando": "afines",
-    "por_que": "Las críticas a producciones de Hollywood que reescriben literatura o cine tradicional desatan oleadas de indignación y debate sobre la preservación cultural."
-   }
-  ],
-  "ganchos_que_funcionan": [
-   "Títulos ultra cortos de una sola palabra con tono de asombro o rechazo ('OMG.', 'Sick.')",
-   "Encabezados con formato de alerta urgente ('BREAKING: [...]')",
-   "Uso de maquetas o props físicos de juguete para explicar crisis complejas mediante la sátira visual",
-   "Preguntas retóricas que cuestionan la moral de un político o aliado ('Why are...', 'Where's...')",
-   "Uso de términos psicológicos o de diagnóstico en mayúsculas ('DELUSION', 'unhinged')"
-  ],
-  "indignacion": [
-   {
-    "tema": "Conflicto en Medio Oriente y silencio de líderes de EE. UU.",
-    "nivel": 10,
-    "quien_se_enoja": "afines",
-    "que_los_enoja": "Que se ataquen recintos e iglesias cristianas y que los políticos de Washington eviten condenarlo por alianzas geopolíticas.",
-    "palabras_del_publico": [
-     "Israel is not my ally",
-     "Washington is occupied",
-     "Our politicians are their slaves"
-    ]
-   },
-   {
-    "tema": "Lapsus mentales y discursos confusos de Donald Trump",
-    "nivel": 9,
-    "quien_se_enoja": "opositores",
-    "que_los_enoja": "Que un líder confunda las fechas de elecciones previas y mantenga discursos triunfalistas alejados de la realidad sin ser sancionado.",
-    "palabras_del_publico": [
-     "Dementia Don",
-     "Believing ones own delusion",
-     "unhinged"
-    ]
-   },
-   {
-    "tema": "Concentración de poder en magnates de la tecnología e IA",
-    "nivel": 8,
-    "quien_se_enoja": "ambos",
-    "que_los_enoja": "Que la estabilidad del empleo y la economía mundial estén supeditadas a donaciones corporativas y a un puñado de ejecutivos de Silicon Valley.",
-    "palabras_del_publico": [
-     "existential threat",
-     "corporate oligarchy",
-     "rigged for the wealthy"
-    ]
-   },
-   {
-    "tema": "Reescritura progresista de clásicos en plataformas de streaming",
-    "nivel": 8,
-    "quien_se_enoja": "afines",
-    "que_los_enoja": "Las adaptaciones modernas de novelas o películas icónicas que alteran la esencia del trabajo original bajo la agenda 'woke'.",
-    "palabras_del_publico": [
-     "time for me to cancel Netflix",
-     "destroying everything that has meaning",
-     "1995 version is a masterpiece"
-    ]
-   }
-  ],
-  "como_usarlo": [
-   "Crear memes confrontando las posturas de políticos conservadores cuando ignoran agresiones a comunidades religiosas en el extranjero.",
-   "Explicar temas económicos complejos utilizando maquetas absurdas o figuras de acción en pantalla para satirizar el 'Jenga' del sistema financiero.",
-   "Producir clips cortos comparando las fechas o datos reales con los lapsus pronunciados en discursos públicos por líderes de ambos bandos.",
-   "Publicar tráilers paródicos exagerando la reescritura 'woke' de obras icónicas de la cultura pop para detonar el debate en comentarios.",
-   "Diseñar gráficas irónicas sobre el abismo entre las preocupaciones de la juventud (precios de alimentos/vivienda) y la agenda de los políticos mayores."
-  ],
-  "evitar": [
-   "Análisis legislativos o económicos densos sin un remate cómico o soporte visual satírico.",
-   "Ataques ad hominem que violen hechos verificados o caigan en falsedades informativas.",
-   "Discusiones sobre geopolítica o tecnología sin un personaje específico a quien responsabilizar o ridiculizar."
-  ]
- },
- "modelo": "gemini-3.5-flash"
+ "error_ia": "gemini-3.7-flash: saturado (503), reintento | gemini-3.7-flash: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.7-flash:generateContent | gemini-3.5-flash: saturado (503), reintento | gemini-3.5-flash: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent | gemini-flash-latest: saturado (503), reintento | gemini-flash-latest: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:gen"
 }
