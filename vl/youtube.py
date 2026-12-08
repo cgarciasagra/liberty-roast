@@ -14,10 +14,23 @@ from .comun import cfg, log, DATOS, leer_json, guardar_json
 
 
 def activo():
-    return cfg().get("youtube", {}).get("activo") and all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"))
+    return cfg().get("youtube", {}).get("activo") and all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET")) \
+        and (os.environ.get("YT_REFRESH_TOKEN") or os.path.exists(os.path.join(DATOS, "youtube.token")))
 
 
 _TOK = {}
+
+
+def _permiso():
+    """El permiso renovado desde el navegador (vl/autorizar.py, guardado cifrado) o, si no hay, el YT_REFRESH_TOKEN."""
+    try:
+        from . import autorizar
+        nuevo = autorizar.guardado()
+        if nuevo:
+            return nuevo
+    except Exception:
+        pass
+    return os.environ["YT_REFRESH_TOKEN"]
 
 
 def _token():
@@ -26,7 +39,7 @@ def _token():
         return _TOK["v"]
     r = requests.post("https://oauth2.googleapis.com/token", data={
         "client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
-        "refresh_token": os.environ["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}, timeout=60)
+        "refresh_token": _permiso(), "grant_type": "refresh_token"}, timeout=60)
     if r.status_code >= 400:
         raise RuntimeError("YouTube no aceptó el permiso (¿se venció el YT_REFRESH_TOKEN?): %s" % r.text[:200])
     _TOK.update(v=r.json()["access_token"], hasta=time.time() + 2400)
