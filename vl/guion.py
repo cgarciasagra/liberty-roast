@@ -503,6 +503,10 @@ def escribir(est, cands, elec, c=None, permitir_plantilla=True):
                 _cat = imagenes.mejorar(g, _cat)
             except Exception as e:
                 log("Comparación de fotos no disponible:", e)
+            try:
+                _cat = imagenes.variar(g, _cat)
+            except Exception as e:
+                log("Variedad de fotos no disponible:", e)
         if g.get("es_humor") or elec.get("angulo") == "cuento":
             g["es_humor"] = True
             g["beats"][0]["tag"] = "HUMOR"

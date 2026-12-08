@@ -50,6 +50,8 @@ def main():
             k = "metricas_" + etapa
             if h >= horas and k not in r:
                 r[k] = meta.metricas(r["media_id"], tok)
+                if isinstance(r[k], dict):
+                    r[k]["respuestas_pagina"] = r.get("respuestas", 0)
                 if r.get("facebook_id"):
                     try:
                         r["fb_" + etapa] = meta.metricas_facebook(r["facebook_id"], tok)

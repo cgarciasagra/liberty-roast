@@ -451,8 +451,7 @@ def grabar(g, marcas, rid, c, sin_voz=False):
                 voz.guion_actuado(habla, voz_g, wav, c)
                 for i, (a, z) in zip(toma, voz.cortar_en_bloques(wav, habla)):
                     mp3 = os.path.join(SALIDA, "%s-b%03d.mp3" % (rid, i))
-                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "%.3f" % max(0, a - 0.04), "-to", "%.3f" % (z + 0.06), "-i", wav,
-                                    "-ar", "48000", mp3], check=True)
+                    producir.cortar_bloque(wav, a, z, mp3)
                     d = duracion(mp3)
                     pal = voz.tiempos_palabras(beats[i]["voz"], [], d)
                     partes.append((mp3, t)); tiempos.append((t, d))
@@ -535,30 +534,44 @@ def miniatura(rid, ep, cat, tema, c, destino):
 
 
 def caras(g, cat):
-    """Ningún bloque de charla sin una foto real: si le falta, usa las fotos del capítulo (las de las personas de esa historia),
-    alternándolas para que la imagen cambie. Los gráficos (dato, comparación, lista) quedan limpios."""
+    """Ningún bloque de charla sin una foto real: si le falta, usa fotos de las PERSONAS del capítulo, pero de todo su
+    repertorio (fotos propias con distintos gestos + fotos libres), no solo las 1 o 2 que eligió la IA: antes un capítulo
+    de 12 bloques alternaba las mismas dos fotos y cansaba. Los gráficos (dato, comparación, lista) quedan limpios."""
+    from . import imagenes
     beats = g["beats"]
     por_cap = {}
     for b in beats:
         if b.get("imagen") in cat:
             por_cap.setdefault(b.get("_cap", 0), []).append(b["imagen"])
     todas = [im for ims in por_cap.values() for im in ims]
-    k = 0
+    pool_cap = {}
+    for cap, ims in por_cap.items():
+        pool = list(ims)
+        for clave in dict.fromkeys(filter(None, (imagenes.persona_de(im, cat) for im in ims))):
+            pool += imagenes.alternativas(clave, cat)
+        pool_cap[cap] = list(dict.fromkeys(pool))
+    usadas = {}
+    for b in beats:
+        if b.get("imagen") in cat:
+            usadas[b["imagen"]] = usadas.get(b["imagen"], 0) + 1
     for i, b in enumerate(beats):
         if b.get("imagen") in cat or b.get("visual") in ("dato", "comparacion", "lista"):
             continue
-        fotos = por_cap.get(b.get("_cap", 0)) or todas
-        fotos = [f for f in dict.fromkeys(fotos)]
+        fotos = pool_cap.get(b.get("_cap", 0)) or list(dict.fromkeys(todas))
         if not fotos:
             continue
-        previa = beats[i - 1].get("imagen") if i else None
-        opciones = [f for f in fotos if f != previa] or fotos
-        b["imagen"] = opciones[k % len(opciones)]; k += 1
         texto = " ".join(str(b.get(x, "")) for x in ("voz", "pantalla"))
-        if cat[b["imagen"]]["tipo"] == "recorte" and b.get("visual") != "cita" and re.search(r"[\"“«]", texto):
-            b.pop("imagen")
+        if b.get("visual") != "cita" and re.search(r"[\"“«]", texto):
+            fotos = [f for f in fotos if cat[f]["tipo"] != "recorte"]
+        cerca = {beats[j].get("imagen") for j in range(max(0, i - 3), i)}
+        opciones = [f for f in fotos if f not in cerca] or fotos
+        if not opciones:
+            continue
+        menos = min(usadas.get(f, 0) for f in opciones)
+        b["imagen"] = imagenes.menos_usada([f for f in opciones if usadas.get(f, 0) == menos])
+        usadas[b["imagen"]] = usadas.get(b["imagen"], 0) + 1
     con = sum(1 for b in beats if b.get("imagen") in cat)
-    log("Fotos reales en %d de %d bloques" % (con, len(beats)))
+    log("Fotos reales en %d de %d bloques (%d fotos distintas)" % (con, len(beats), len({b.get("imagen") for b in beats if b.get("imagen") in cat})))
 
 
 def _mmss(s):
@@ -622,6 +635,10 @@ def producir(prueba=False):
     except Exception as e:
         log("Comparación de fotos no disponible:", e)
     caras(g, cat)
+    try:
+        cat = imagenes.variar(g, cat, separacion=6)
+    except Exception as e:
+        log("Variedad de fotos no disponible:", e)
     rid = "largo-" + ahora().strftime("%Y%m%d-%H%M") + "-" + slug(ep.get("titulo", "episodio"), 24)
     os.makedirs(SALIDA, exist_ok=True)
     partes, palabras, tiempos, fin, voz_id = grabar(g, marcas, rid, c, sin_voz=prueba and not P._hay_tts())
@@ -640,6 +657,8 @@ def producir(prueba=False):
             hist = marcas[k][2] if k < len(marcas) else -1
             b["medio"] = items[hist].get("fuente", "") if isinstance(hist, int) and 0 <= hist < len(items) else t["fuente"]
     rutas = imagenes.copiar_al_motor(rid, g, cat) if cat else {}
+    if not prueba:
+        imagenes.marcar_usadas(g)
     for b in spec["beats"]:
         if b.get("imagen") in rutas:
             b["img"], b["img_tipo"] = rutas[b["imagen"]], cat[b["imagen"]]["tipo"]

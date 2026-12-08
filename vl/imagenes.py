@@ -257,7 +257,7 @@ def foto_en_gancho(g, cat, solo_si_nombra=False):
     patron = GESTO_GANA if elegida in OFICIALISMO else GESTO_PIERDE
     con_gesto = [k for k in opciones if re.search(patron, k)]
     pool = [k for k in (con_gesto or opciones) if cat[k]["tipo"] == "recorte"] or (con_gesto or opciones)
-    b0["imagen"] = random.choice(pool)
+    b0["imagen"] = menos_usada(pool)
 
 
 # ---------------------------------------------------------------------------
@@ -324,7 +324,7 @@ def mejorar(g, cat):
         if not persona:
             continue
         try:
-            alt = bancos.buscar(persona.split(" (")[0])
+            alt = bancos.buscar(persona.split(" (")[0], evitar={x.get("imagen") for x in g.get("beats", [])})
         except Exception:
             alt = None
         if not alt:
@@ -332,7 +332,136 @@ def mejorar(g, cat):
         cat[alt] = bancos.catalogo()[alt]
         propia = calidad(im, cat) + (15 if re.search(GESTO_GANA + "|" + GESTO_PIERDE, im) else 0)
         libre = calidad(alt, cat)
-        if libre > propia + 5:
+        # ANTES se cambiaba con 5 puntos de diferencia: casi todas las fotos propias (con gesto, variadas) terminaban
+        # reemplazadas por LA MISMA foto de Commons. Ahora solo se reemplaza una foto propia realmente mala.
+        if propia < 40 and libre > propia + 15:
             log("📸 Foto mejorada: %s (%.0f) → %s (%.0f)" % (im, propia, alt, libre))
             b["imagen"] = alt
+    return cat
+
+
+# ---------------------------------------------------------------------------
+# VARIEDAD: que no se repitan siempre las mismas fotos (pedido de Cristian, dic 2026)
+# ---------------------------------------------------------------------------
+USO = os.path.join(RAIZ, "datos", "imagenes_uso.json")
+
+
+def _uso():
+    try:
+        return json.load(open(USO, encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def menos_usada(lista, uso=None):
+    """De varias fotos posibles, la que menos se vio últimamente (la usada hace más tiempo; desempata al azar)."""
+    lista = [x for x in dict.fromkeys(lista) if x]
+    if not lista:
+        return None
+    uso = _uso() if uso is None else uso
+    random.shuffle(lista)
+    return min(lista, key=lambda k: ((uso.get(k) or {}).get("t", ""), (uso.get(k) or {}).get("n", 0)))
+
+
+def marcar_usadas(g):
+    """Anota qué fotos salieron en este video (se guarda en datos/, así la memoria sigue de un día al otro)."""
+    from .comun import iso
+    uso = _uso()
+    for b in g.get("beats", []):
+        im = b.get("imagen")
+        if im:
+            u = uso.setdefault(im, {"n": 0})
+            u["n"] = u.get("n", 0) + 1
+            u["t"] = iso()
+    os.makedirs(os.path.dirname(USO), exist_ok=True)
+    json.dump(uso, open(USO, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+
+
+def persona_de(im, cat):
+    """Clave de la persona que muestra una foto ('javier-milei'), o None si es un lugar/objeto."""
+    from .fotos import PERSONAS
+    partes = im.split("-")
+    busq = norm((cat.get(im) or {}).get("busqueda", ""))
+    for nombre, (clave, _) in PERSONAS.items():
+        if all(p in partes for p in clave.split("-")) and not (clave == "javier-milei" and "karina" in partes):
+            return clave
+        if busq and busq == norm(nombre.split(" (")[0]):
+            return clave
+    return None
+
+
+def alternativas(clave, cat, con_banco=True):
+    """Todas las fotos de una persona: las propias (con gestos) y las libres ya bajadas."""
+    from .fotos import PERSONAS
+    fotos = _fotos_de(clave, cat)
+    nombre = next((n for n, (k, _) in PERSONAS.items() if k == clave), None)
+    if nombre and con_banco:
+        try:
+            from . import bancos
+            for k in bancos.variantes(nombre.split(" (")[0]):
+                cat.setdefault(k, bancos.catalogo()[k]); fotos.append(k)
+        except Exception:
+            pass
+    return list(dict.fromkeys(fotos))
+
+
+def _reciente(u, horas=24):
+    if not u or not u.get("t"):
+        return False
+    from .comun import ahora, desde_iso
+    try:
+        return (ahora() - desde_iso(u["t"])).total_seconds() < horas * 3600
+    except Exception:
+        return False
+
+
+def variar(g, cat, separacion=4):
+    """Recorre el guion y cambia las fotos repetidas por otra de la MISMA persona (nunca otra persona):
+    - la misma foto no vuelve a salir en el mismo video mientras haya otras de esa persona;
+    - si no queda otra, al menos no se repite dentro de 'separacion' bloques;
+    - entre fotos posibles, gana la que hace más tiempo que no se ve (memoria entre videos).
+    Si a una persona le faltan fotos, se baja otra libre (Wikimedia Commons) en el momento."""
+    beats = g.get("beats", [])
+    uso, vistas, ult = _uso(), {}, {}
+    cambios, agotadas = 0, set()     # personas para las que el banco ya no tiene más fotos (no se vuelve a buscar)
+    for i, b in enumerate(beats):
+        im = b.get("imagen")
+        if not im or im not in cat:
+            continue
+        clave = persona_de(im, cat)
+        repetida = im in vistas
+        # también se cambia la que ya salió en las últimas 24 h, por otra de la misma persona con un gesto parecido
+        if clave and not repetida and _reciente(uso.get(im)):
+            gesto = GESTO_GANA if re.search(GESTO_GANA, im) else (GESTO_PIERDE if re.search(GESTO_PIERDE, im) else None)
+            frescas = [k for k in alternativas(clave, cat, con_banco=False) if k not in vistas and not _reciente(uso.get(k))
+                       and cat[k]["tipo"] == cat[im]["tipo"] and (not gesto or re.search(gesto, k))]
+            if frescas:
+                b["imagen"] = menos_usada(frescas, uso); cambios += 1
+                im = b["imagen"]
+        if clave and repetida:
+            texto = " ".join(str(b.get(x, "")) for x in ("voz", "pantalla", "titular"))
+            comillas = b.get("visual") != "cita" and re.search(r"[\"“«]", texto)
+            pool = [k for k in alternativas(clave, cat) if not (comillas and cat[k]["tipo"] == "recorte")]
+            nuevas = [k for k in pool if k not in vistas]
+            if not nuevas and clave not in agotadas:
+                agotadas.add(clave)
+                from .fotos import PERSONAS
+                nombre = next((n for n, (k, _) in PERSONAS.items() if k == clave), None)
+                try:
+                    from . import bancos
+                    n = bancos.buscar(nombre.split(" (")[0], evitar=set(vistas)) if nombre else None
+                    if n and n not in vistas:
+                        cat[n] = bancos.catalogo()[n]; nuevas = [n]; agotadas.discard(clave)
+                except Exception:
+                    pass
+            if not nuevas:   # no hay más fotos de esa persona: al menos que no esté pegada a la anterior
+                nuevas = [k for k in pool if i - ult.get(k, -99) > separacion]
+            if nuevas:
+                b["imagen"] = menos_usada(nuevas, uso); cambios += 1
+        im = b["imagen"]
+        vistas[im] = vistas.get(im, 0) + 1
+        ult[im] = i
+    if cambios:
+        log("🖼️ Variedad: cambié %d fotos repetidas (%d fotos distintas en %d bloques con imagen)"
+            % (cambios, len(vistas), sum(vistas.values())))
     return cat

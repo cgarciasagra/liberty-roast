@@ -91,19 +91,36 @@ def _gemini_json(prompt, c):
 
 
 def transcribir(ruta, c):
-    """Transcripción textual de un audio corto con Gemini."""
+    """Verbatim transcription of a short clip with Gemini (for the reel subtitles): whole clip, retries, proper names."""
+    import time
     mp3 = ruta + ".tx.mp3"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ruta, "-t", "40", "-ac", "1", "-b:a", "64k", mp3], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ruta, "-t", "90", "-ac", "1", "-b:a", "64k", mp3], check=True)
     datos = base64.b64encode(open(mp3, "rb").read()).decode()
     os.remove(mp3)
-    for modelo in c["ia"]["modelos_gemini"]:
-        url = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo
-        body = {"contents": [{"parts": [{"inlineData": {"mimeType": "audio/mp3", "data": datos}},
-                                        {"text": "Transcribe verbatim, in English, what is said. Only the transcription, no quotation marks."}]}]}
-        r = requests.post(url, json=body, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=120)
-        if r.status_code == 200:
-            return "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"]).strip()
-    raise RuntimeError("no pude transcribir")
+    try:
+        from .fotos import PERSONAS
+        nombres = ", ".join(n.split(" (")[0] for n in PERSONAS)[:1500]
+    except Exception:
+        nombres = "Donald Trump, JD Vance, Gavin Newsom, Kamala Harris"
+    pedido = ("Transcribe verbatim, in English, everything that is said, word by word until the end. Spell proper names correctly "
+              "(they may include: %s). Only the transcription, no quotation marks or notes." % nombres)
+    ultimo = None
+    for intento in range(2):
+        for modelo in c["ia"]["modelos_gemini"]:
+            url = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo
+            body = {"contents": [{"parts": [{"inlineData": {"mimeType": "audio/mp3", "data": datos}}, {"text": pedido}]}],
+                    "generationConfig": {"temperature": 0.1}}
+            try:
+                r = requests.post(url, json=body, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=120)
+            except requests.RequestException as e:
+                ultimo = str(e)[:120]; continue
+            if r.status_code == 200:
+                txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"] if not p.get("thought")).strip()
+                if txt:
+                    return txt
+            ultimo = "%s: %s" % (modelo, r.status_code)
+        time.sleep(20)
+    raise RuntimeError("no pude transcribir (%s)" % ultimo)
 
 
 def _subtitulos(meta):

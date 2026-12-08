@@ -84,22 +84,42 @@ def _pexels(q):
     return out or None
 
 
-def buscar(q):
-    """Devuelve el nombre de catálogo de una foto de apoyo para la búsqueda q (o None)."""
+def variantes(q):
+    """Las fotos ya bajadas para una búsqueda (la principal y sus alternativas -2, -3…)."""
+    base = "auto-" + slug(q, 40)
+    ind = catalogo()
+    return [k for k in ind if (k == base or re.match(re.escape(base) + r"-\d+$", k))
+            and os.path.exists(os.path.join(RAIZ, ind[k]["archivo"]))]
+
+
+def buscar(q, evitar=(), variedad=3):
+    """Devuelve el nombre de catálogo de una foto de apoyo para la búsqueda q (o None).
+    ANTES guardaba UNA sola foto por búsqueda: todos los bloques sobre Milei terminaban con la misma foto de Commons,
+    en todos los videos. Ahora guarda hasta 'variedad' fotos distintas por búsqueda y devuelve la menos usada
+    que no esté en 'evitar' (las que ya salieron en este video)."""
     q = (q or "").strip()
     if len(q) < 3:
         return None
-    nombre = "auto-" + slug(q, 40)
-    ind = catalogo()
-    if nombre in ind and os.path.exists(os.path.join(RAIZ, ind[nombre]["archivo"])):
-        return nombre
+    from .imagenes import menos_usada
+    hechas = variantes(q)
+    libres = [k for k in hechas if k not in evitar]
+    if libres and (len(hechas) >= variedad or len(libres) > 1 or os.environ.get("VL_SIN_RED")):
+        return menos_usada(libres)
+    nueva = _bajar(q, catalogo(), excluir={catalogo()[k].get("url") for k in hechas}, n_ya=len(hechas))
+    if nueva:
+        return nueva
+    return menos_usada(libres) if libres else (menos_usada(hechas) if hechas else None)
+
+
+def _bajar(q, ind, excluir=(), n_ya=0):
+    base = "auto-" + slug(q, 40)
     hallado = None
     palabras = q.split()
     intentos = [q] + ([" ".join(palabras[:3])] if len(palabras) > 3 else []) + ([" ".join(palabras[:2])] if len(palabras) > 2 else [])
     for consulta in intentos:   # si la búsqueda es muy específica, se prueba más corta
         for motor in (_commons, _pexels):
             try:
-                hallado = motor(consulta)
+                hallado = [x for x in (motor(consulta) or []) if x["url"] not in excluir] or None
             except Exception as e:
                 log("Banco de imágenes (%s) falló: %s" % (motor.__name__, e))
             if hallado:
@@ -107,13 +127,14 @@ def buscar(q):
         if hallado:
             break
     if not hallado:
-        log("Sin foto libre para: %s" % q)
+        if not n_ya:
+            log("Sin foto libre para: %s" % q)
         return None
     # se bajan las candidatas y se queda la de mejor calidad (nitidez, resolución, contraste)
     from PIL import Image
     from io import BytesIO
     from .imagenes import puntaje_img
-    mejor, nota = None, -1
+    mejor, nota, elegido = None, -1, None
     for cand in hallado:
         try:
             r = requests.get(cand["url"], headers=UA, timeout=60)
@@ -122,19 +143,21 @@ def buscar(q):
             im.thumbnail((1400, 1400))
             p = puntaje_img(im)
             if p > nota:
-                mejor, nota, hallado1 = im, p, cand
+                mejor, nota, elegido = im, p, cand
         except Exception as e:
             log("No pude bajar una foto candidata (%s): %s" % (q, str(e)[:80]))
-    if mejor is None:
+    if mejor is None or (n_ya and nota < 35):     # una alternativa mala no suma variedad: suma fealdad
         return None
-    hallado = hallado1
+    nombre = base if not n_ya else "%s-%d" % (base, n_ya + 1)
+    while nombre in ind:
+        n_ya += 1; nombre = "%s-%d" % (base, n_ya + 1)
     os.makedirs(AUTO, exist_ok=True)
     dest = os.path.join(AUTO, nombre + ".jpg")
     mejor.save(dest, quality=88)
-    ind[nombre] = {"tipo": "fondo", "archivo": os.path.relpath(dest, RAIZ), "credito": hallado["credito"],
-                   "pagina": hallado.get("pagina"), "busqueda": q}
+    ind[nombre] = {"tipo": "fondo", "archivo": os.path.relpath(dest, RAIZ), "credito": elegido["credito"],
+                   "pagina": elegido.get("pagina"), "busqueda": q, "url": elegido["url"]}
     _guardar(ind)
-    log("Foto de apoyo: %s → %s" % (q, hallado["credito"]))
+    log("Foto de apoyo: %s → %s (%s)" % (q, nombre, elegido["credito"]))
     return nombre
 
 
@@ -144,7 +167,8 @@ def completar_guion(g, cat):
         q = b.pop("buscar_imagen", None)
         if b.get("imagen") or not q or b.get("visual") in ("dato", "comparacion", "lista"):
             continue
-        n = buscar(str(q))
+        usadas = {x.get("imagen") for x in g.get("beats", []) if x.get("imagen")}
+        n = buscar(str(q), evitar=usadas)
         if n:
             b["imagen"] = n
             cat[n] = catalogo()[n]

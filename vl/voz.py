@@ -121,6 +121,55 @@ def arranca_bien(wav, primera_frase, c):
     return True, ""
 
 
+def decodificar_audio_gemini(datos, mime, destino_wav):
+    """Convierte el audio que devuelve Gemini TTS en un WAV limpio.
+    OJO (causa del 'crash' al final de los reels): gemini-3.8-flash-tts devuelve un archivo WAV COMPLETO (con encabezado al
+    principio y un bloque de metadatos al final), no PCM crudo como los modelos viejos. Si se lo lee como PCM crudo, esos bytes
+    se reproducen como un chasquido al principio y una ráfaga de estática al final. Acá se detecta el formato real."""
+    tasa = int((re.search(r"rate=(\d+)", mime or "") or [0, 24000])[1])
+    if datos[:4] == b"RIFF" or "wav" in (mime or "").lower():
+        crudo = destino_wav + ".in.wav"
+        entrada = ["-i", crudo]                     # ffmpeg lee el encabezado y descarta los metadatos del final
+    else:
+        crudo = destino_wav + ".pcm"
+        entrada = ["-f", "s16le", "-ar", str(tasa), "-ac", "1", "-i", crudo]
+    open(crudo, "wb").write(datos)
+    try:
+        subprocess.run(["ffmpeg", "-v", "error", "-y"] + entrada + ["-ac", "1",
+                        "-af", "silenceremove=start_periods=1:start_threshold=-45dB", destino_wav], check=True)
+    finally:
+        if os.path.exists(crudo):
+            os.remove(crudo)
+    limpiar_cola(destino_wav)
+    return destino_wav
+
+
+def limpiar_cola(wav, umbral="-40dB"):
+    """Saca lo que quede después de la última palabra: silencio largo y ráfagas cortas de ruido (algunas tomas de
+    Gemini terminan con un 'pff' o estática de 50-250 ms separado de la voz). Deja 0,25 s de aire y un fundido suave."""
+    try:
+        d = duracion(wav)
+        out = subprocess.run(["ffmpeg", "-i", wav, "-af", "silencedetect=noise=%s:d=0.12" % umbral, "-f", "null", "-"],
+                             capture_output=True, text=True).stderr
+        ini = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", out)]
+        fin = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", out)]
+        corte = d
+        if len(ini) > len(fin):                      # termina en silencio: se corta donde empieza
+            corte = ini[-1]
+            ini, fin = ini[:-1], fin
+        # ráfaga corta aislada al final (después de una pausa): es ruido, no una palabra
+        if fin and ini and corte - fin[-1] < 0.25 and fin[-1] > d * 0.6:
+            corte = ini[-1]
+        corte = min(d, corte + 0.25)
+        if corte < d - 0.02:
+            tmp = wav + ".cola.wav"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-t", "%.3f" % corte,
+                            "-af", "afade=t=out:st=%.3f:d=0.12" % max(0, corte - 0.12), tmp], check=True)
+            os.replace(tmp, wav)
+    except Exception as e:
+        log("No pude limpiar el final de la voz:", str(e)[:120])
+
+
 def gemini_disponible(c):
     return bool(os.environ.get("GEMINI_API_KEY")) and c["voz"].get("gemini_tts", {}).get("activo", True)
 
@@ -150,13 +199,7 @@ def guion_actuado(beats, voz_gemini, destino_wav, c):
                 ultimo = "%s: %s" % (modelo, r.text[:160]); continue
             r.raise_for_status()
             parte = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
-            pcm = base64.b64decode(parte["data"])
-            tasa = int((re.search(r"rate=(\d+)", parte.get("mimeType", "")) or [0, 24000])[1])
-            raw = destino_wav + ".pcm"
-            open(raw, "wb").write(pcm)
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(tasa), "-ac", "1", "-i", raw,
-                            "-af", "silenceremove=start_periods=1:start_threshold=-45dB", destino_wav], check=True)
-            os.remove(raw)
+            decodificar_audio_gemini(base64.b64decode(parte["data"]), parte.get("mimeType", ""), destino_wav)
             n_pal = sum(len(_para_decir(b["voz"]).split()) for b in beats)
             if duracion(destino_wav) > n_pal / 1.8 + 4:   # leyó de más (ej. las indicaciones): no sirve
                 ultimo = "%s: audio demasiado largo (%.0fs para %d palabras)" % (modelo, duracion(destino_wav), n_pal); continue

@@ -105,7 +105,8 @@ def armar_audio(partes, eventos, fin, destino, c):
         ult = "mx"
     else:
         ult = capas[0]
-    flt.append("[%s]loudnorm=I=-14:TP=-1.5:LRA=11[o]" % ult)
+    # fundido final de 0,3 s: el reel se repite en bucle y un corte seco se oye como un golpe al volver a empezar
+    flt.append("[%s]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,afade=t=out:st=%.2f:d=0.3[o]" % (ult, max(0, fin - 0.32)))
     subprocess.run(["ffmpeg", "-v", "error", "-y"] + ins + ["-filter_complex", ";".join(flt), "-map", "[o]", "-t", "%.2f" % fin,
                     "-ar", "48000", "-c:a", "aac", "-b:a", "160k", destino], check=True)
     return os.path.basename(musica) if musica else None
@@ -161,6 +162,16 @@ def _parte_clip(b, rid, i, t):
     return mp3, d, [{"w": w, "a": round(t + max(0, x), 3), "b": round(t + min(d, y), 3)} for w, x, y in sel]
 
 
+def cortar_bloque(wav, a, z, destino):
+    """Recorta un bloque de la toma de voz con fundidos cortos de entrada y salida: un corte seco en medio de la onda
+    suena como un 'clic' (y en el último bloque, como un golpe al final del video)."""
+    a0 = max(0, a - 0.04)
+    largo = max(0.05, (z + 0.06) - a0)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "%.3f" % a0, "-t", "%.3f" % largo, "-i", wav,
+                    "-af", "afade=t=in:d=0.012,afade=t=out:st=%.3f:d=0.03" % max(0, largo - 0.03),
+                    "-ar", "48000", destino], check=True)
+
+
 def grabar(g, voz_id, rid, c, sin_voz=False):
     """Graba cada beat. Devuelve (partes, palabras, tiempos_de_beats, fin). Los bloques 'clip' usan el audio real."""
     from . import voz
@@ -179,8 +190,7 @@ def grabar(g, voz_id, rid, c, sin_voz=False):
                     continue
                 a, z = next(cortes)
                 mp3 = os.path.join(SALIDA, "%s-b%02d.mp3" % (rid, i))
-                subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "%.3f" % max(0, a - 0.04), "-to", "%.3f" % (z + 0.06), "-i", wav,
-                                "-ar", "48000", mp3], check=True)
+                cortar_bloque(wav, a, z, mp3)
                 d = duracion(mp3)
                 pal = voz.tiempos_palabras(b["voz"], [], d)
                 partes.append((mp3, t))
@@ -377,6 +387,11 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
     spec = armar_spec(rid, g, n, tiempos, palabras, fin, tema, c)
     cat = imagenes.catalogo()   # incluye las fotos de apoyo que se bajaron para este guion
     rutas = imagenes.copiar_al_motor(rid, g, cat) if cat else {}
+    if not prueba and not muestra:
+        try:
+            imagenes.marcar_usadas(g)
+        except Exception as e:
+            log("No pude anotar las fotos usadas:", e)
     for b in spec["beats"]:
         if b.get("imagen") in rutas:
             b["img"], b["img_tipo"] = rutas[b["imagen"]], cat[b["imagen"]]["tipo"]

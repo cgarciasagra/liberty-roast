@@ -64,7 +64,8 @@ def senales(m, dur):
          "shares": (m.get("shares") or 0) / alc,
          "saved": (m.get("saved") or 0) / alc,
          "likes": (m.get("likes") or 0) / alc,
-         "comments": (m.get("comments") or 0) / alc,
+         # the page's own replies also count as Instagram comments: subtract them so learning isn't skewed
+         "comments": max(0, (m.get("comments") or 0) - (m.get("respuestas_pagina") or 0)) / alc,
          "visto": min(1.5, (m.get("ig_reels_avg_watch_time") or 0) / 1000.0 / max(1, dur)),
          "segundos": (m.get("ig_reels_avg_watch_time") or 0) / 1000.0}
     if m.get("reels_skip_rate") is not None:

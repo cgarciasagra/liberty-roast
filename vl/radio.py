@@ -130,7 +130,7 @@ def _transcribir_largo(ruta):
     with _lock_modelo:
         if _modelo is None:
             from faster_whisper import WhisperModel
-            _modelo = WhisperModel(os.environ.get("VL_WHISPER", "base"), device="cpu", compute_type="int8")
+            _modelo = WhisperModel(os.environ.get("VL_WHISPER", "small"), device="cpu", compute_type="int8")
         # el audio se decodifica con ffmpeg (la lectura interna de faster-whisper choca con versiones nuevas de PyAV)
         import numpy as np
         crudo = subprocess.run(["ffmpeg", "-v", "error", "-i", ruta, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
@@ -199,8 +199,11 @@ def procesar_tramo(r, ruta, n_tramo, c):
         cid = "clip-%s-%s" % (r["id"], hora_ar().strftime("%Y%m%d-%H%M"))
         mp3 = os.path.join(clips.AUTO, cid + ".mp3")
         os.makedirs(clips.AUTO, exist_ok=True)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "%.2f" % max(0, a - 0.25), "-to", "%.2f" % (b + 0.5),
-                        "-i", ruta, "-ac", "1", "-b:a", "96k", mp3], check=True)
+        largo_clip = (b + 0.5) - max(0, a - 0.25)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "%.2f" % max(0, a - 0.25), "-t", "%.2f" % largo_clip,
+                        "-i", ruta, "-ac", "1", "-b:a", "96k",
+                        # fundidos cortos: sin ellos el corte en medio de la transmisión suena como un golpe
+                        "-af", "afade=t=in:d=0.08,afade=t=out:st=%.2f:d=0.25" % max(0, largo_clip - 0.25), mp3], check=True)
         texto = " ".join(t for s, f, t in segs if f > a and s < b) or elec.get("texto", "")
         try:
             texto = clips.transcribir(mp3, c) or texto      # versión prolija para los subtítulos
