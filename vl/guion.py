@@ -213,7 +213,10 @@ def verificar(g, noticia, dur_tipo, c):
         prob.append("The first sentence must name a well-known figure (Trump, the White House, Biden, Kamala, the Democrats, AOC, Newsom, the left, CNN…).")
     textos = textos_del_guion(g)
     todo = " ".join(textos)
-    todo_cifras = _con_cifras(todo)
+    # expresiones con números que no son datos ("100% seguro", "24/7", "9/11", "1600 Pennsylvania"): no se verifican.
+    # (el 08/12 el episodio de Liberty se rechazó 4 veces por un "100" que era una forma de hablar)
+    todo_cifras = _con_cifras(re.sub(r"(?i)\b(1600 pennsylvania|24/7|9/11|50/50|50-50|101\b|100 ?(%|percent|por ciento) (sure|right|wrong|correct|true|honest|seguro|segura|cierto|claro)|"
+                                     r"(a|un|al) 100 ?(%|percent|por ciento))", " ", todo))
     for m in NUM.finditer(todo_cifras):
         n = m.group(0)
         suelto = len(n) == 1 and not todo_cifras[m.end():m.end() + 2].strip().startswith("%") and \

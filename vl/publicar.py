@@ -196,6 +196,62 @@ def publicar_listos():
     guardar_estado(est)
 
 
+def publicar_avances():
+    """El avance de cada episodio largo, como reel en Instagram y Facebook, a su hora (25 min después del episodio)."""
+    from . import largo
+    c = cfg()
+    if c.get("pausado"):
+        return
+    d = largo.leer()
+    pend = [v for v in d.get("videos", {}).values() if (v.get("avance_reel") or {}).get("estado") == "pendiente"]
+    if not pend:
+        return
+    for v in pend:
+        a = v["avance_reel"]
+        t = desde_iso(a["programado"])
+        if t > ahora() + datetime.timedelta(minutes=10):
+            continue
+        if (ahora() - t).total_seconds() > 6 * 3600:
+            a["estado"] = "vencido"; log("Avance vencido:", a["asset"]); continue
+        local = os.path.join(SALIDA, a["asset"])
+        os.makedirs(SALIDA, exist_ok=True)
+        try:
+            if not os.path.exists(local) and not (github.activo() and github.bajar_asset(a["asset"], local)):
+                raise RuntimeError("no encuentro el video del avance")
+            tok = meta.token_pagina()
+            try:
+                url_pub = github.url_asset(a["asset"]) if github.activo() else None
+            except Exception:
+                url_pub = None
+            res = meta.publicar_instagram(local, a["caption"], tok, ia=c["meta"]["marcar_como_ia"], thumb_ms=300, url_publica=url_pub)
+            a.update(estado="publicado", media_id=res["id"], permalink=res.get("permalink"), publicado=iso())
+            log("Avance del episodio publicado en Instagram:", res.get("permalink"))
+            if c["meta"].get("publicar_en_facebook"):
+                try:
+                    a["facebook_id"] = meta.publicar_facebook(local, a["caption"], tok)["id"]
+                except Exception as e:
+                    log("Avance: Facebook falló (Instagram sí salió):", e)
+        except Exception as e:
+            a["intentos"] = a.get("intentos", 0) + 1
+            log("No pude publicar el avance (%d/3): %s" % (a["intentos"], str(e)[:200]))
+            if a["intentos"] >= 3:
+                a["estado"] = "error"
+        finally:
+            if os.path.exists(local):
+                os.remove(local)
+        break   # uno por pasada
+    largo.guardar(d)
+
+
 if __name__ == "__main__":
     modo = sys.argv[1] if len(sys.argv) > 1 else "publicar"
-    subir_pendientes() if modo == "subir" else publicar_listos()
+    if modo == "subir":
+        subir_pendientes()
+    else:
+        try:
+            publicar_listos()
+        finally:
+            try:
+                publicar_avances()
+            except Exception as e:
+                log("Avances del episodio largo:", str(e)[:200])

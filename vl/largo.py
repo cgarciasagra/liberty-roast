@@ -76,6 +76,7 @@ BLOCK SHAPES (same as reels; no 'clip' blocks):
 %s""",
  "menu": "COMING UP", "aud": "Source", "suscribite": "", "fuente": "Roasted by Liberty",
  "trailer_pantalla": "FULL STORY IN TODAY'S EPISODE", "trailer_desc": "Full episode 👉 https://youtu.be/%s",
+ "avance_caption": "🎬 Today's full episode is out: the whole story, with the receipts. Watch it on our YouTube channel and our Facebook page (link in bio).",
 },
 "es": {
  "sistema_extra": """
@@ -126,6 +127,7 @@ FORMA DE LOS BLOQUES (igual que en los reels; sin bloques 'clip'):
 %s""",
  "menu": "LO QUE VIENE", "aud": "Fuente", "suscribite": "", "fuente": "Vara Libertaria",
  "trailer_pantalla": "LA HISTORIA COMPLETA, EN EL EPISODIO DE HOY", "trailer_desc": "Episodio completo 👉 https://youtu.be/%s",
+ "avance_caption": "🎬 Ya salió el episodio de hoy: la historia completa, con los datos. Miralo entero en nuestra página de Facebook (pestaña Videos).",
 }}
 
 
@@ -431,7 +433,8 @@ def escribir(c, est, items, dichos, L, idi):
             problemas.append(("Too long: %d words, max %d." if idi == "en" else "Muy largo: %d palabras, máximo %d.") % (n_pal, hi))
         if len(marcas) < 3:
             problemas.append("At least 3 chapters (cold open + 2 stories or more)." if idi == "en" else "Al menos 3 capítulos.")
-        if problemas and intento == 3 and n_pal >= lo * 0.9 and all(re.search(r"Too short|Muy corto", p) for p in problemas):
+        # último intento: si lo único que falla es el largo y pasa de los 8 minutos (anuncios en el medio), sale igual
+        if problemas and intento == 3 and n_pal >= lo * 0.8 and all(re.search(r"Too short|Muy corto", p) for p in problemas):
             log("Último intento: el episodio queda algo más corto (%d palabras) pero sin errores; sale igual" % n_pal)
             problemas = []
         if not problemas:
@@ -863,11 +866,11 @@ def publicar(rid, video, mini):
             v["programado"] = iso(objetivo)
     except Exception as e:
         log("Hora de publicación inválida:", e)
+    corto = AVANCES.pop(rid, None)
     if L["youtube"] and youtube.activo():
         try:
             vid = youtube.subir(video, v["titulo"], v["descripcion"], v["tags"], corto=False, publicar_a=cuando)
             v["youtube_id"] = vid
-            corto = AVANCES.pop(rid, None)
             if corto and os.path.exists(corto):
                 try:
                     import datetime as _dt
@@ -878,8 +881,6 @@ def publicar(rid, video, mini):
                     log("Avance publicado como Short: https://youtube.com/shorts/%s" % v["youtube_avance_id"])
                 except Exception as e:
                     log("No pude subir el avance:", str(e)[:200])
-                finally:
-                    os.remove(corto)
             try:   # lista de episodios: el siguiente arranca solo y suma tiempo de sesión
                 youtube.a_lista(vid, L.get("lista", "Daily Episodes"), L.get("lista_desc", ""))
             except Exception as e:
@@ -901,6 +902,24 @@ def publicar(rid, video, mini):
             log("Episodio publicado en Facebook:", v["facebook_id"])
         except Exception as e:
             log("Facebook falló:", str(e)[:300])
+    # el avance vertical también sale como reel en Instagram y Facebook, 25 minutos después del episodio:
+    # lleva a la gente de los reels (donde están las vistas) al video largo (donde está la plata). Lo publica la tarea
+    # de reels (vl/publicar.py → publicar_avances) a su hora; acá solo se guarda el video y el texto.
+    if corto and os.path.exists(corto):
+        try:
+            if L.get("avance_redes", True) and github.activo() and (v.get("facebook_id") or v.get("youtube_id")):
+                import datetime as _dt
+                t = TXT[estudio._idioma(c)]
+                github.subir_asset(corto)
+                tags = " ".join("#" + re.sub(r"\W", "", str(x)) for x in (v.get("tags") or [])[:5] if re.sub(r"\W", "", str(x)))
+                v["avance_reel"] = {"asset": os.path.basename(corto), "estado": "pendiente",
+                                    "programado": iso((cuando or ahora()) + _dt.timedelta(minutes=25)),
+                                    "caption": "\n\n".join(x for x in (t["avance_caption"], v["descripcion"].split("\n")[0], tags) if x)}
+                log("Avance guardado para salir como reel a las", v["avance_reel"]["programado"][11:16])
+        except Exception as e:
+            log("No pude guardar el avance para los reels:", str(e)[:200])
+        finally:
+            os.remove(corto)
     v["estado"] = "publicado" if (v.get("youtube_id") and not v.get("youtube_privado")) or v.get("facebook_id") else "sin_publicar"
     v["publicado"] = iso()
     # el archivo queda en GitHub para bajarlo (y subirlo a mano si YouTube todavía no lo acepta por la API)
