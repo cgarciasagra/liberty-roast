@@ -329,7 +329,9 @@ window.render=function(t){
   let act=0;B.forEach((o,i)=>{if(t>=o.b.t0)act=i});
   let shake=0;
   B.forEach((o,i)=>{if(o.fondo){const on=i===act,dt2=t-Math.max(0,o.b.t0);o.fondo.style.opacity=on?Math.min(1,dt2/.25+(o.b.t0<=0?1:0)):0;
-    o.fondo.style.transform='scale('+(1.04+0.1*cl(dt2/Math.max(1,o.b.t1-o.b.t0),0,1))+')'}});
+    const u=cl(dt2/Math.max(1,o.b.t1-o.b.t0),0,1),mv=i%5;   // 5 movimientos de cámara distintos: el ojo no se cansa del mismo zoom
+    o.fondo.style.transform=mv===0?'scale('+(1.04+0.1*u)+')':mv===1?'scale('+(1.16-0.1*u)+')':
+      mv===2?'scale(1.14) translateX('+(-3+6*u)+'%)':mv===3?'scale(1.14) translateX('+(3-6*u)+'%)':'scale(1.12) translateY('+(2.5-5*u)+'%)'}});
   B.forEach((o,i)=>{const on=i===act;o.el.style.display=on?'block':'none';if(on)mostrar(o,t);if(on&&o.slam&&t>=o.slam&&t<o.slam+.25)shake=1-(t-o.slam)/.25});
   const a=B[act].b, dt=t-a.t0;
   const punch=a.t0>0&&dt<.3?1.07-0.07*ease(dt/.3):1;
