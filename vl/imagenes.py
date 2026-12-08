@@ -666,7 +666,8 @@ def sumar_extras(g, cat, cada=2.6, tope=3):
                     pass
         if not b.get("imagen"):
             continue
-        n = min(tope, int(_segundos(b) / cada + 0.35) - 1)
+        c_b = 1.6 if b.get("visual") == "gancho" else cada   # el gancho cambia más rápido: los primeros 3 s deciden si se queda
+        n = min(tope, int(_segundos(b) / c_b + 0.35) - 1)
         if n <= 0:
             continue
         texto = _texto_beat(b)

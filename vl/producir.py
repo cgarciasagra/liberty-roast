@@ -59,6 +59,7 @@ def efectos():
         "golpe": "sine=f=58:d=0.6,volume=2.2,afade=t=out:st=0.03:d=0.57",
         "pop": "sine=f=880:d=0.09,afade=t=out:st=0.01:d=0.08",
         "pip": "sine=f=1320:d=0.07,volume=0.6,afade=t=in:d=0.005,afade=t=out:st=0.02:d=0.05",
+        "aire": "anoisesrc=d=0.38:c=pink:a=0.7,highpass=f=500,lowpass=f=3200,afade=t=in:d=0.16,afade=t=out:st=0.16:d=0.22",
     }
     out = {}
     for k, f in fx.items():
@@ -84,7 +85,7 @@ def armar_audio(partes, eventos, fin, destino, c):
         for j, (k, t) in enumerate(eventos):
             ins += ["-i", fx[k]]
             ms = int(max(0, t) * 1000)
-            vol = {"whoosh": 0.35, "golpe": 0.55, "pop": 0.25, "pip": 0.22}.get(k, 0.3)
+            vol = {"whoosh": 0.35, "golpe": 0.55, "pop": 0.25, "pip": 0.22, "aire": 0.11}.get(k, 0.3)
             flt.append("[%d:a]aresample=48000,aformat=channel_layouts=mono,volume=%.2f,adelay=%d|%d[e%d]" % (n + j, vol, ms, ms, j))
         flt.append("".join("[e%d]" % j for j in range(len(eventos))) + "amix=inputs=%d:normalize=0,apad[fx]" % len(eventos))
         flt.append("[voz][fx]amix=inputs=2:normalize=0:duration=first[vozfx]")
@@ -375,7 +376,17 @@ def eventos_sonido(spec):
         for b in spec["beats"][1:]:
             if b.get("visual") in ("dato", "comparacion") and b["t0"] - ult > 6:
                 ev.append(("pip", b["t0"] + 0.05)); ult = b["t0"]
-        return ev
+        # un soplido muy suave acompaña cada cambio de imagen (el oído "ve" la transición; no compite con la voz)
+        ult = -99
+        for b in spec["beats"]:
+            if not b.get("img") or b.get("visual") == "clip":
+                continue
+            a0, n = max(0.0, b["t0"]), 1 + len(b.get("extra") or [])
+            for k in range(n):
+                t = a0 + (b["t1"] - a0) * k / n
+                if t > 0.3 and t - ult > 1.2 and len(ev) < 100 and not any(abs(t - x) < 0.4 for _, x in ev):
+                    ev.append(("aire", t - 0.1)); ult = t
+        return sorted(ev, key=lambda e: e[1])
     for b in spec["beats"][1:]:
         ev.append(("whoosh", b["t0"] - 0.12))
         if b.get("visual") == "ironia" and b.get("sello"):
