@@ -902,6 +902,242 @@
     }
    },
    "respuestas": 0
+  },
+  "20261208-135932-ocasio-cortez-to-run-for-us-se": {
+   "id": "20261208-135932-ocasio-cortez-to-run-for-us-se",
+   "estado": "pendiente",
+   "creado": "2026-12-08T14:05:11-03:00",
+   "programado": "2026-12-08T14:30:00-03:00",
+   "hora": "14:30",
+   "noticia": {
+    "id": "911eb99a1f",
+    "titulo": "Ocasio-Cortez to run for US Senate, reshaping Democrats' 2028 presidential field",
+    "fuente": "Clarin.com",
+    "fuentes": [
+     "Clarin.com",
+     "Reuters",
+     "Bloomberg",
+     "AP News",
+     "Newsday",
+     "NBC News",
+     "BBC",
+     "The National",
+     "TheGrio",
+     "Hungarian Conservative",
+     "Newsweek",
+     "CBS News",
+     "RFI",
+     "ABC7 New York",
+     "France 24",
+     "The Times",
+     "Facebook",
+     "New York Amsterdam News",
+     "MS NOW",
+     "EL PAÍS English",
+     "thejewishnews.com",
+     "Cape Cod Times",
+     "USA Today",
+     "Time Magazine",
+     "The Cut",
+     "Yahoo",
+     "Axios",
+     "CNN",
+     "Go Skagit",
+     "Idaho State Journal",
+     "ABC News - Breaking News, Latest News and Videos",
+     "TradingView",
+     "Mother Jones",
+     "NPR",
+     "Vogue",
+     "The 19th News",
+     "Los Angeles Times",
+     "The New Arab",
+     "Jewish Telegraphic Agency",
+     "Crain's New York Business",
+     "The Jerusalem Post",
+     "fox61.com",
+     "News12 | Westchester",
+     "NewsNation",
+     "Washington Examiner",
+     "Fox News",
+     "The Guardian",
+     "The Hill",
+     "NBC New York",
+     "Politico",
+     "NOTUS",
+     "WSLS",
+     "News4JAX",
+     "TelegraphHerald.com"
+    ],
+    "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQYzhsMmZUdEJheEIyd3ZrTEdHRDJfa2FQRklrdDdHWTk2dG1idHJrdFluYUlySFlDLTFZMC1QbG5ieDFXWmZiREJhZGFqUVBYS1BBQlVpSHVWSVpQU3pRY1RoZzhIQV9keHpFSlhoOTNwTE0tclhudUNhLWJSZk1RXzRHaWJFS19Gdy1HUGhzMjFTVGhXT01adTlVNkJMeEkyb2FoVVNQV1hZUm1VVzhhQ2NQMlZ5cFQ1TS1GbkRUTlRRdUlwbXhpMkgwcnUxTkdYOTRKMnhJTzVObzF5LWNHM0ZSa9IB4wFBVV95cUxQYzhsMmZUdEJheEIyd3ZrTEdHRDJfa2FQRklrdDdHWTk2dG1idHJrdFluYUlySFlDLTFZMC1QbG5ieDFXWmZiREJhZGFqUVBYS1BBQlVpSHVWSVpQU3pRY1RoZzhIQV9keHpFSlhoOTNwTE0tclhudUNhLWJSZk1RXzRHaWJFS19Gdy1HUGhzMjFTVGhXT01adTlVNkJMeEkyb2FoVVNQV1hZUm1VVzhhQ2NQMlZ5cFQ1TS1GbkRUTlRRdUlwbXhpMkgwcnUxTkdYOTRKMnhJTzVObzF5LWNHM0ZSaw?oc=5",
+    "tema": "democratas"
+   },
+   "guion": {
+    "elegida": 1,
+    "gancho_pantalla": "AOC PASSES ON WHITE HOUSE",
+    "beats": [
+     {
+      "visual": "gancho",
+      "voz": "Did you hear what was said about AOC and Chuck Schumer's Senate seat? Listen.",
+      "imagen": "auto-alexandria-ocasio-cortez"
+     },
+     {
+      "visual": "clip",
+      "clip": "clip-the-clay-travis-and--20261207-0",
+      "parte": 1,
+      "voz": "",
+      "texto_parte": "You look at these numbers, you see that Schumer's favorable rating considerably lower, and of course, his unfavorable rating considerably higher than AOC's, making a net favorable rating storm that simply put I don't think Chuck Schumer wanted to face. Of course,",
+      "_nombrados": [
+       [
+        6.92,
+        "chuck-schumer"
+       ],
+       [
+        11.85,
+        "alexandria-ocasio-cortez"
+       ]
+      ]
+     },
+     {
+      "visual": "ironia",
+      "voz": "Hold up. Chuck Schumer is seventy-six and stepping down, so AOC immediately jumped on his seat instead of running for president.",
+      "pantalla": "Schumer steps down, AOC jumps in",
+      "sello": "HOLD UP",
+      "imagen": "auto-chuck-schumer"
+     },
+     {
+      "visual": "clip",
+      "clip": "clip-the-clay-travis-and--20261207-0",
+      "parte": 2,
+      "voz": "",
+      "texto_parte": "Alexandrio Cassio Cortez has some real questions of her own that she has to answer. And that is, does she want to run for Senate, or does she want to run for president? And you know, if you look at the prediction market odds, the casting prediction market odds, look,",
+      "_nombrados": [
+       [
+        24.64,
+        "nombre:Alexandrio Cassio"
+       ],
+       [
+        25.13,
+        "nombre:Cassio Cortez"
+       ]
+      ]
+     },
+     {
+      "visual": "ironia",
+      "voz": "Pause right there. She completely passed on the 2028 White House race just two days after Schumer announced his retirement plans.",
+      "pantalla": "Passing on the White House",
+      "sello": "PAUSE",
+      "imagen": "auto-chuck-schumer-2"
+     },
+     {
+      "visual": "clip",
+      "clip": "clip-the-clay-travis-and--20261207-0",
+      "parte": 3,
+      "voz": "",
+      "texto_parte": "she's the favorite right now. She's the favorite to win the Democratic nomination for the United States Senate from the great state of New York, a 55% chance. Look at President. Look at President. That's no slouch of a number either. They were talking a 17% chance.",
+      "_nombrados": [
+       [
+        48.47,
+        "nombre:States Senate"
+       ]
+      ]
+     },
+     {
+      "visual": "lista",
+      "voz": "So instead of facing a tough national primary, she’s choosing the easy path in New York. First, avoiding national scrutiny on her progressive record. Second, taking over Schumer's establishment machine. Third, securing a safe blue Senate seat for six full years.",
+      "items": [
+       "Avoiding national scrutiny",
+       "Taking establishment machine",
+       "Securing safe blue seat"
+      ]
+     },
+     {
+      "visual": "ironia",
+      "voz": "Why fight for the whole country when you can just stay in your comfortable empire state bubble forever?",
+      "pantalla": "Empire State bubble forever",
+      "sello": "SHOCKER",
+      "imagen": "auto-chuck-schumer-3"
+     },
+     {
+      "visual": "pregunta",
+      "voz": "Is AOC playing smart politics by taking Schumer's seat, or is she terrified of a national primary?",
+      "pantalla": "Smart play or scared of a primary?"
+     }
+    ],
+    "caption": "AOC just officially passed on running for President in 2028 to target Chuck Schumer's open Senate seat instead. 🚨\n\nShe's playing it safe in New York rather than facing voters nationwide.\n\nIs AOC playing smart politics by taking Schumer's seat, or is she terrified of a national primary?",
+    "hashtags": [
+     "#AOC",
+     "#ChuckSchumer",
+     "#USSenate",
+     "#NewYorkPolitics",
+     "#2028Elections"
+    ],
+    "titulo_youtube": "AOC Skips 2028 Presidential Run to Grab Schumer's Senate Seat! 🚨",
+    "es_humor": false,
+    "foto_que_falta": ""
+   },
+   "estilo": {
+    "tono": "ironia_seca",
+    "gancho": "te_acordas",
+    "cierre": "eleccion_binaria",
+    "duracion": "largo",
+    "angulo": "clip",
+    "argentina": false,
+    "imagenes": "con"
+   },
+   "motor_guion": "gemini-3.5-flash",
+   "voz": "gemini:Charon",
+   "tema_visual": "americana",
+   "duracion": 81.08,
+   "potencial": 0.8855,
+   "caption": "AOC just officially passed on running for President in 2028 to target Chuck Schumer's open Senate seat instead. 🚨\n\nShe's playing it safe in New York rather than facing voters nationwide.\n\nIs AOC playing smart politics by taking Schumer's seat, or is she terrified of a national primary?\n\n📰 Source: Clarin.com, Reuters, Bloomberg\n🎧 Audio: The Clay Travis and Buck Sexton Show\n🎧 Audio: The Clay Travis and Buck Sexton Show\n🎧 Audio: The Clay Travis and Buck Sexton Show\n🇦🇷 Roasted from Argentina · an outsider's take on American politics\n\n#AOC #ChuckSchumer #USSenate #NewYorkPolitics #2028Elections #Trump #Politics #Democrats #News",
+   "titulo_youtube": "AOC Skips 2028 Presidential Run to Grab Schumer's Senate Seat! 🚨",
+   "trial": true,
+   "musica": "sidewalk-sway.mp3",
+   "brazos": [
+    [
+     "tema",
+     "democratas"
+    ],
+    [
+     "tono",
+     "ironia_seca"
+    ],
+    [
+     "gancho_tipo",
+     "te_acordas"
+    ],
+    [
+     "cierre",
+     "eleccion_binaria"
+    ],
+    [
+     "duracion",
+     "largo"
+    ],
+    [
+     "hora",
+     "14:30"
+    ],
+    [
+     "voz",
+     "gemini:Charon"
+    ],
+    [
+     "tema_visual",
+     "americana"
+    ],
+    [
+     "angulo",
+     "clip"
+    ],
+    [
+     "imagenes",
+     "con"
+    ]
+   ],
+   "prueba": false,
+   "issue": 17
   }
  },
  "brazos": {
@@ -947,13 +1183,23 @@
     "ok": 0.0,
     "mal": 0.0,
     "usos": 1
+   },
+   "americana": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 1
+   },
+   "alerta": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 0
    }
   },
   "duracion": {
    "largo": {
     "ok": 3.0,
     "mal": 0.0,
-    "usos": 1,
+    "usos": 2,
     "sembrado": true
    },
    "extendido": {
@@ -978,7 +1224,7 @@
    "ironia_seca": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    },
    "burla_exagerada": {
     "ok": 0.0,
@@ -1020,7 +1266,7 @@
    "te_acordas": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    },
    "spoiler": {
     "ok": 0.0,
@@ -1037,7 +1283,7 @@
    "eleccion_binaria": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 2
+    "usos": 3
    },
    "desafio_dato": {
     "ok": 0.0,
@@ -1064,7 +1310,7 @@
    "gemini:Charon": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    },
    "gemini:Orus": {
     "ok": 0.0,
@@ -1076,7 +1322,7 @@
    "democratas": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 4
+    "usos": 5
    },
    "politica": {
     "ok": 0.0,
@@ -1093,7 +1339,7 @@
    "14:30": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    },
    "19:09": {
     "ok": 0.0,
@@ -1130,7 +1376,7 @@
    "clip": {
     "ok": 2.0,
     "mal": 0.0,
-    "usos": 2,
+    "usos": 3,
     "sembrado": true
    },
    "antes_ahora": {
@@ -1148,7 +1394,7 @@
    "con": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 5
+    "usos": 6
    }
   }
  },
@@ -1167,7 +1413,8 @@
   "70dd959f46",
   "03de181a69",
   "13a79b7c61",
-  "b12962fa8c"
+  "b12962fa8c",
+  "911eb99a1f"
  ],
  "placas": {
   "placa-20261207-022637-chuck-schumer-announces-": {
@@ -2060,10 +2307,10 @@
   "la IA decidió no responder (agresivo)": 1
  },
  "comentarios_ultimo": {
-  "publicaciones": 7,
+  "publicaciones": 3,
   "nuevos": 0,
   "respondidos": 0,
   "errores_lectura": 1,
-  "t": "2026-12-08T13:40:19-03:00"
+  "t": "2026-12-08T13:52:46-03:00"
  }
 }
