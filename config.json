@@ -222,6 +222,8 @@
       "activo": true,
       "voces": [
         "Fenrir",
+        "Orus",
+        "Charon",
         "Puck"
       ],
       "modelos": [
@@ -230,7 +232,9 @@
         "gemini-2.5-flash-preview-tts"
       ],
       "_explicacion": "voz actuada de Google (gratis, ~10 grabaciones por día: alcanza porque cada reel se graba de una vez). Si se agota, usa la voz de Microsoft."
-    }
+    },
+    "idioma_tts": "en-US",
+    "_voces": "Voces masculinas de Gemini para EE.UU.: Fenrir (enérgica), Orus (firme), Charon (grave, informativa), Puck (animada). El aprendizaje se queda con la que más rinde. idioma_tts fija el acento estadounidense."
   },
   "video": {
     "inicio": 0.15,
@@ -242,8 +246,8 @@
     "temas_visuales": [
       "leon",
       "diario",
-      "neon",
-      "pizarra"
+      "americana",
+      "alerta"
     ],
     "duraciones": {
       "corto": [
@@ -310,6 +314,8 @@
       4
     ],
     "hora_publicacion": "14:00",
+    "lista": "Roasted by Liberty · Daily Episodes",
+    "lista_desc": "Every weekday: the stories the mainstream media spun, roasted with the facts. New episode Monday to Friday.",
     "palabras": [
       1700,
       2200
