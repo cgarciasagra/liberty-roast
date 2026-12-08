@@ -49,6 +49,8 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -95,6 +97,7 @@ jobs:
             publicar)       python -m vl.publicar publicar; python -m vl.placas publicar; python -m vl.comentarios || true ;;
             ola)            python -m vl.ola ;;
             auto)           python -m vl.publicar publicar; python -m vl.placas publicar
+                            VL_COMENT_HORAS=8 python -m vl.comentarios || true
                             if python -m vl.agenda; then
                               sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
                               pip install -q -r requirements.txt && python -m vl.producir && python -m vl.publicar subir
@@ -118,4 +121,12 @@ jobs:
           git config user.email "vara-libertaria@users.noreply.github.com"
           git add datos/ || true
           git add fotos/_recortes/ fotos/_auto/ clips/_auto/ 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "Memoria $(date -u '+%F %H:%M')" && (git pull --rebase -X theirs || git pull --rebase -X theirs) && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "Memoria $(date -u '+%F %H:%M')"
+          # varias tareas guardan a la vez (reels, radio, episodio largo): se reintenta hasta 6 veces antes de rendirse
+          for i in 1 2 3 4 5 6; do
+            if git pull --rebase --autostash -X theirs && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 8))
+          done
+          echo "No pude guardar la memoria después de 6 intentos"; exit 1
