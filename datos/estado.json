@@ -919,7 +919,7 @@
    "titular": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    },
    "frase": {
     "ok": 0.0,
@@ -1160,7 +1160,8 @@
   "544c8cd523",
   "70dd959f46",
   "03de181a69",
-  "13a79b7c61"
+  "13a79b7c61",
+  "b12962fa8c"
  ],
  "placas": {
   "placa-20261207-022637-chuck-schumer-announces-": {
@@ -1255,6 +1256,70 @@
    ],
    "fondo": "diseno",
    "issue": 2
+  },
+  "placa-20261208-085304-us-shutdown-threat-can-t": {
+   "id": "placa-20261208-085304-us-shutdown-threat-can-t",
+   "estado": "pendiente",
+   "creado": "2026-12-08T08:53:17-03:00",
+   "programado": "2026-12-08T11:00:00-03:00",
+   "hora": "11:00",
+   "tipo": "titular",
+   "motor": "plantilla",
+   "placa": {
+    "elegida": 0,
+    "tipo": "titular",
+    "titular": "US shutdown threat: Can Trump pull troops globally, cut Ukraine aid?",
+    "titulo": "",
+    "pregunta": "Winning or losing?",
+    "caption": "US shutdown threat: Can Trump pull troops globally, cut Ukraine aid? 👀\n\nWhat do you think? 👇",
+    "_plantilla": true
+   },
+   "caption": "US shutdown threat: Can Trump pull troops globally, cut Ukraine aid? 👀\n\nWhat do you think? 👇\n\n📰 Fuente: Al Jazeera, Diplomacy and Law, NBC News\n\n#Trump #Politics #Democrats #News #America #PoliticalHumor",
+   "prueba": false,
+   "noticia": {
+    "id": "b12962fa8c",
+    "titulo": "US shutdown threat: Can Trump pull troops globally, cut Ukraine aid?",
+    "fuente": "Al Jazeera",
+    "fuentes": [
+     "Al Jazeera",
+     "Diplomacy and Law",
+     "NBC News",
+     "The Washington Post",
+     "UNITED24 Media",
+     "CNBC",
+     "CNN",
+     "REFORM.news",
+     "WSJ",
+     "EL PAÍS English",
+     "The Guardian"
+    ],
+    "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQTTJWelg3YTJYNXVPeVE2SnNkaEIxRFJfREJ6cXFPVGpoMXpINFpNM2RxT3NBbWlUVlJmeXZRRkYydmptN1ktUm1zeFRJLTR6TkhXNFMwTzlub1F6am02WmxNbEhfa3MxQzRiNjFOV0pmbFpIQ1JkcEhIQjF4RU1fUGtMTnRDRnl0VHdxUUVmQmlLMFE0V2d1WFdvZ1ZBSlN1c09rTkhmSEJXZ9IBrwFBVV95cUxPVlpJaGdYaHd5UnpudmFndm80OEZwaUtjd3h6Z3pRY21oRUs2MXhjS2U1TklJUU9rOHpGTzBHczNnSXJpdEVDTzNrazU0eVFuTEdiREQyX3puUjN2bkJYcks4emRpbGFJcFhQRjkxM2g3T3M2Nllmcm1pdjNIelBzODg3cFdoNmtUd2w3UHBXbFJXeGptQVVmOW1NbWF4bTRlWEpZVGN4OUxFRE5YMlNz?oc=5",
+    "tema": "politica"
+   },
+   "brazos": [
+    [
+     "placa_tipo",
+     "titular"
+    ],
+    [
+     "placa_fondo",
+     "diseno"
+    ],
+    [
+     "placa_dia",
+     "semana"
+    ],
+    [
+     "tema",
+     "politica"
+    ],
+    [
+     "tema_visual",
+     "leon"
+    ]
+   ],
+   "fondo": "diseno",
+   "issue": 13
   }
  },
  "fotos_pedidas": {
@@ -1717,31 +1782,9 @@
  "fotos_issue_cerrado": true,
  "respuestas_dia": {
   "fecha": "2026-12-08",
-  "n": 2
- },
- "comentarios_vistos": [
-  "yt:UgxUt64osRZxcr7a88N4AaABAg",
-  "yt:UgxsBAbkDDQQbwggvpp4AaABAg"
- ],
- "hilos": {
-  "yt:UgxUt64osRZxcr7a88N4AaABAg": {
-   "n": 1,
-   "reel": "20261207-190935-hiding-like-a-rat-daniel-penny",
-   "ultima": "Thanks Thomas! Accountability in court certainly gets attention faster than a press release. Do you think public officials should be required to speak on major local incidents?",
-   "t": "2026-12-08T08:44:52-03:00"
-  },
-  "yt:UgxsBAbkDDQQbwggvpp4AaABAg": {
-   "n": 1,
-   "reel": "20261207-123415-all-they-have-to-do-is-ask-tru",
-   "ultima": "If NYC leadership really has everything under control as you say, what's the harm in taking extra federal resources? Do you think local leaders should turn down backup when it's offered?",
-   "t": "2026-12-08T08:45:47-03:00"
-  }
+  "n": 0
  },
  "comentarios_reintentos": {},
  "vistos_v2": true,
- "vistos_v3": true,
- "ultimas_respuestas": [
-  "Thanks Thomas! Accountability in court certainly gets attention faster than a press release. Do you think public officials should be required to speak on major local incidents?",
-  "If NYC leadership really has everything under control as you say, what's the harm in taking extra federal resources? Do you think local leaders should turn down backup when it's offered?"
- ]
+ "vistos_v3": true
 }
