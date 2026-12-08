@@ -152,11 +152,16 @@ html.h,html.h body{width:1920px;height:1080px}
 <div id="prog"></div><div id="capi"></div>
 <div id="top"><div id="marca"><img id="logo" src="logo.png" alt=""><span id="marcaT"></span></div><div id="fuente"></div></div><div id="credG"></div>
 <div id="brillo"></div><div class="onda" id="onda"></div><div id="flash"></div>
+<div id="resumen"></div>
+<style>#resumen{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:30;opacity:0;font-family:Anton;font-size:44px;letter-spacing:2px;
+color:#fff;background:rgba(0,0,0,.62);border-left:10px solid var(--ac);padding:10px 30px;white-space:nowrap}
+.serio #brillo,.serio #onda,.serio #flash,.serio #parts,.serio #rayas{display:none!important}.serio .tag{transform:none}</style>
 </div>
 <script src="spec/__ID__.js"></script>
 <script>
 (function(){
 const S = window.SPEC, R = document.getElementById('R'), E = document.getElementById('escena');
+if((S.estilo||'')==='serio')document.documentElement.classList.add('serio');
 R.className = 't-' + (S.tema || 'leon');
 const HZ = S.formato==='h'; if(HZ){document.documentElement.classList.add('h')}
 const ANCHO = HZ?1920:1080, ALTO = HZ?1080:1920;
@@ -166,7 +171,11 @@ document.getElementById('marcaT').textContent = S.usuario || 'Roasted by Liberty
 document.getElementById('fuente').textContent = S.fuente ? 'Source: ' + S.fuente : '';
 const cl = (x,a,b)=>Math.max(a,Math.min(b,x));
 const ease = x=>1-Math.pow(1-cl(x,0,1),3);
-const back = x=>{x=cl(x,0,1);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const back0 = x=>{x=cl(x,0,1);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// MODO SERIO (config.json → video.estilo): sin rebotes, sin bamboleo, sin giros ni temblores; cortes limpios y zoom lento.
+// El movimiento "bailarín" de los recortes hacía ver el video como un meme barato y le quitaba credibilidad.
+const SERIO=((window.SPEC||{}).estilo||'')==='serio', Z=SERIO?0:1;
+const back = x=>SERIO?(x=>{x=cl(x,0,1);return 1-Math.pow(1-x,3)})(x):back0(x);
 const prog = (t,a,d)=>cl((t-a)/d,0,1);
 function rnd(i){const x=Math.sin(i*9301+49297)*233280;return x-Math.floor(x)}
 const esc = s=>String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -286,12 +295,12 @@ const subEls=bloques.map(bl=>{const d=h('div');d.style.display='block';bl.forEac
 function mostrar(o,t){
   const b=o.b, t0=(b.t0<=0?-5:b.t0), d=Math.max(.5,b.t1-b.t0), p=x=>prog(t,t0,x), r=(t-b.t0)/d;
   const v=b.visual, G=golpe(o,t);
-  if(o.stk){const q=back(prog(t,b.t0<=0?-1:b.t0+0.12,.45)),bob=Math.sin(t*4.2)*10,rot=Math.sin(t*2.1)*2.2+o.lado*3;
-    const habla=W.some(w=>t>=w.a&&t<=w.b)?1:0, pulso=1+0.018*habla*Math.abs(Math.sin(t*18));
-    const Gs=golpe(o,t),corr=Gs.k?(Gs.k%2?-1:1)*o.lado*130*ease(Gs.dh/.35)+(Gs.k>1?((Gs.k-1)%2?-1:1)*o.lado*130*(1-ease(Gs.dh/.35)):0):0,salto=pop(Gs.dh,.45,60)*(Gs.k?1:0);
+  if(o.stk){const q=back(prog(t,b.t0<=0?-1:b.t0+0.12,SERIO?.6:.45)),bob=Z*Math.sin(t*4.2)*10,rot=Z*(Math.sin(t*2.1)*2.2+o.lado*3);
+    const habla=W.some(w=>t>=w.a&&t<=w.b)?1:0, pulso=SERIO?1+0.04*cl((t-b.t0)/Math.max(1,b.t1-b.t0),0,1):1+0.018*habla*Math.abs(Math.sin(t*18));
+    const Gs=SERIO?{k:0,dh:0}:golpe(o,t),corr=Gs.k?(Gs.k%2?-1:1)*o.lado*130*ease(Gs.dh/.35)+(Gs.k>1?((Gs.k-1)%2?-1:1)*o.lado*130*(1-ease(Gs.dh/.35)):0):0,salto=pop(Gs.dh,.45,60)*(Gs.k?1:0);
     o.stk.style.transform='translateX(calc(-50% + '+(o.lado*(1-q)*700+corr)+'px)) translateY('+((1-q)*500+bob-salto)+'px) rotate('+(rot+(Gs.k%2?-4:0))+'deg) scale('+(0.9+0.1*q)*pulso+')';}
   if(v==='gancho'){
-    const pulso=1+0.025*Math.sin(t*7.5);
+    const pulso=1+Z*0.025*Math.sin(t*7.5);
     o.g.style.transform='scale('+(b.t0<=0?pulso:back(p(.35))*pulso)+') rotate('+(Math.sin(t*23)*0.4)+'deg)';
     if(o.tag) o.tag.style.opacity=(Math.floor(t*3)%2)?1:.75;
     o.g.querySelectorAll('.w').forEach((w,i)=>{const q=b.t0<=0?1:prog(t,b.t0+i*0.07,.18);w.style.opacity=q});
@@ -358,9 +367,10 @@ function mostrar(o,t){
 window.render=function(t){
   // fondo vivo
   document.getElementById('rayas').style.transform='translateX('+((t*40)%120)+'px)';
-  document.getElementById('bg').style.transform='scale('+(1.05+0.03*Math.sin(t*.6))+') rotate('+Math.sin(t*.3)*1.5+'deg)';
+  document.getElementById('bg').style.transform='scale('+(1.05+0.03*Math.sin(t*.6))+') rotate('+Z*Math.sin(t*.3)*1.5+'deg)';
   parts.forEach(p=>{p.d.style.transform='translate('+(p.x+Math.sin(t+p.f)*30)+'px,'+(((p.y-t*p.v)%ALTO+ALTO)%ALTO)+'px)'});
   document.getElementById('prog').style.width=(cl(t/S.dur,0,1)*100)+'%';
+  {const RS=document.getElementById('resumen');if(S.resumen){if(!RS.textContent)RS.textContent=S.resumen;RS.style.opacity=cl(prog(t,.2,.4),0,1)*(1-cl(prog(t,5.2,.5),0,1))}}
   if(CAPS.length){let ci=0;CAPS.forEach((x,k)=>{if(t>=x.t0)ci=k});const F=document.getElementById('fuente');if(F.dataset.c!=String(ci)){F.dataset.c=ci;F.textContent=CAPS[ci].titulo}
     capiBars.forEach((bb,k)=>{const a=CAPS[k].t0,z=k+1<CAPS.length?CAPS[k+1].t0:S.dur;bb.style.width=(cl((t-a)/Math.max(1,z-a),0,1)*100)+'%'})}
   // beat actual
@@ -374,14 +384,16 @@ window.render=function(t){
       mv===2?'scale(1.14) translateX('+(-3+6*u)+'%)':mv===3?'scale(1.14) translateX('+(3-6*u)+'%)':'scale(1.12) translateY('+(2.5-5*u)+'%)'}});
   B.forEach((o,i)=>{const on=i===act;o.el.style.display=on?'block':'none';if(on)mostrar(o,t);if(on&&o.slam&&t>=o.slam&&t<o.slam+.25)shake=1-(t-o.slam)/.25});
   const a=B[act].b, dt=t-a.t0;
-  const punch=a.t0>0&&dt<.3?1.07-0.07*ease(dt/.3):1;
+  const punch=a.t0>0&&dt<.3?1+(SERIO?.015:.07)*(1-ease(dt/.3)):1;
   const kb=1+0.025*cl(dt/Math.max(1,a.t1-a.t0),0,1);
-  const sx=shake?Math.sin(t*90)*18*shake:0, sy=shake?Math.cos(t*77)*14*shake:0;
+  const sx=shake&&!SERIO?Math.sin(t*90)*18*shake:0, sy=shake&&!SERIO?Math.cos(t*77)*14*shake:0;
   // encuadre: cambia en cada golpe con un movimiento corto (como cortes de cámara)
   const ob=B[act],G=golpe(ob,t),fa=FR[(ob.cam+G.k)%FR.length],fp=FR[(ob.cam+Math.max(0,G.k-1))%FR.length],e=G.k?ease(G.dh/.32):1;
   const fs=fp.s+(fa.s-fp.s)*e,fx=fp.x+(fa.x-fp.x)*e,fy=fp.y+(fa.y-fp.y)*e,fr=fp.r+(fa.r-fp.r)*e;
-  const deriva=Math.sin(t*.9)*6;
-  E.style.transform='translate('+(sx+fx+deriva)+'px,'+(sy+fy)+'px) rotate('+fr+'deg) scale('+(punch*kb*fs)+')';
+  const deriva=Z*Math.sin(t*.9)*6;
+  E.style.transform='translate('+(sx+fx+deriva)+'px,'+(sy+fy)+'px) rotate('+(Z*fr)+'deg) scale('+(punch*kb*fs)+')';
+  if(SERIO){   // nada gira ni tiembla: se limpian los giros de todos los elementos (el sello de "FALSO" conserva su inclinación fija)
+    R.querySelectorAll('[style*="rotate"]').forEach(x=>{if(!x.classList.contains('sello'))x.style.transform=x.style.transform.replace(/rotate\([^)]*\)/g,'')})}
   const gk=G.k>0&&G.dh<.12;
   document.getElementById('flash').style.opacity=a.t0>0&&dt<.14?(0.4*(1-dt/.14)):gk?0.14*(1-G.dh/.12):0;
   const bq=G.k>0?prog(t,ob.golpes[G.k],.6):(a.t0>0?prog(t,a.t0,.6):1);
