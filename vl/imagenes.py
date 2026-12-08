@@ -464,6 +464,12 @@ def variar(g, cat, separacion=4):
     if cambios:
         log("🖼️ Variedad: cambié %d fotos repetidas (%d fotos distintas en %d bloques con imagen)"
             % (cambios, len(vistas), sum(vistas.values())))
+    try:
+        from .comun import cfg
+        if (cfg().get("video") or {}).get("estilo", "serio") == "serio":
+            cat = sin_recortes(g, cat)
+    except Exception as e:
+        log("No pude cambiar los recortes por fotos completas:", str(e)[:150])
     return cat
 
 
@@ -578,4 +584,44 @@ def coherencia(g, cat, contexto=""):
         recientes += nombrados or ([persona_de(b["imagen"], cat)] if b.get("imagen") in cat and persona_de(b["imagen"], cat) else [])
     if cambios or sacadas:
         log("🎯 Coherencia de fotos: %d cambiadas, %d sacadas" % (cambios, sacadas))
+    return cat
+
+
+def sin_recortes(g, cat):
+    """ESTILO SERIO: nada de personas recortadas; cada bloque usa una FOTO COMPLETA de calidad (se anima con zoom lento).
+    Si la persona tiene fotos completas propias, se usa la menos usada; si no, se busca una libre (Wikipedia/Commons) y
+    queda guardada. Si no hay ninguna, el bloque queda sin foto (fondo de color) antes que mostrar un recorte."""
+    cambios = 0
+    buscadas = {}
+    for b in g.get("beats", []):
+        im = b.get("imagen")
+        if not im or (cat.get(im) or {}).get("tipo") != "recorte":
+            continue
+        quien = persona_de(im, cat)
+        nuevo = None
+        if quien:
+            completas = [k for k in _fotos_de(quien, cat) if cat[k].get("tipo") != "recorte"]
+            if completas:
+                nuevo = menos_usada(completas)
+            else:
+                if quien not in buscadas:
+                    buscadas[quien] = None
+                    try:
+                        from . import bancos
+                        from .fotos import PERSONAS
+                        nombre = next((n.split(" (")[0] for n, (k, _) in PERSONAS.items() if k == quien), quien.replace("-", " ").title())
+                        n = bancos.foto_persona(nombre)
+                        if n:
+                            cat[n] = bancos.catalogo()[n]
+                            buscadas[quien] = n
+                    except Exception as e:
+                        log("Foto completa de %s no disponible: %s" % (quien, str(e)[:100]))
+                nuevo = buscadas[quien]
+        if nuevo:
+            b["imagen"] = nuevo
+        else:
+            b.pop("imagen", None)
+        cambios += 1
+    if cambios:
+        log("Estilo serio: %d recortes reemplazados por fotos completas" % cambios)
     return cat

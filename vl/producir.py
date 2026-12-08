@@ -188,6 +188,7 @@ def _foto_de(nombre_o_clave, cat):
     for nom, (clave, pats) in PERSONAS.items():
         if clave == q or norm(nom.split(" (")[0]) == norm(q) or any(re.search(norm(p), norm(q)) for p in pats):
             f = imagenes._fotos_de(clave, cat)
+            f = [x for x in f if cat[x].get("tipo") != "recorte"] or f   # foto completa antes que recorte
             if f:
                 return imagenes.menos_usada(f) if hasattr(imagenes, "menos_usada") else f[0]
             q = nom.split(" (")[0]
@@ -212,7 +213,8 @@ def _fotos_clip(rid, b, cat):
         from .fotos import PERSONAS
         for nom, (clave, pats) in PERSONAS.items():
             if any(re.search(norm(p), norm(b["quien"])) for p in pats) or norm(nom) in norm(b["quien"]):
-                principal = imagenes._fotos_de(clave, cat)[:3]
+                fs = imagenes._fotos_de(clave, cat)
+                principal = ([f for f in fs if cat[f].get("tipo") != "recorte"] or fs)[:3]   # fotos completas primero
                 break
         if not principal:
             n = _foto_de(b["quien"], cat)
