@@ -1435,7 +1435,7 @@
   },
   "20261208-184103-trump-administration-used-300-": {
    "id": "20261208-184103-trump-administration-used-300-",
-   "estado": "pendiente",
+   "estado": "aprobado",
    "creado": "2026-12-08T18:45:29-03:00",
    "programado": "2026-12-08T20:00:00-03:00",
    "hora": "20:00",
@@ -1603,7 +1603,8 @@
    ],
    "prueba": false,
    "portada": true,
-   "issue": 20
+   "issue": 20,
+   "aprobado_por_silencio": true
   }
  },
  "brazos": {
@@ -2072,7 +2073,7 @@
   },
   "placa-20261208-174259-aoc-is-out-will-any-wome": {
    "id": "placa-20261208-174259-aoc-is-out-will-any-wome",
-   "estado": "aprobado",
+   "estado": "publicado",
    "creado": "2026-12-08T17:43:08-03:00",
    "programado": "2026-12-08T19:30:00-03:00",
    "hora": "19:30",
@@ -2128,7 +2129,12 @@
     ]
    ],
    "fondo": "foto",
-   "issue": 19
+   "issue": 19,
+   "publicado": "2026-12-08T19:43:48-03:00",
+   "media_id": "18117505676272638",
+   "permalink": "https://www.instagram.com/p/DgtGsVrEX3C/",
+   "facebook_id": "122097867849578426",
+   "respuestas": 0
   }
  },
  "fotos_pedidas": {
@@ -2959,10 +2965,10 @@
   "la IA decidió no responder (agresivo)": 1
  },
  "comentarios_ultimo": {
-  "publicaciones": 7,
+  "publicaciones": 5,
   "nuevos": 0,
   "respondidos": 0,
   "errores_lectura": 0,
-  "t": "2026-12-08T19:33:21-03:00"
+  "t": "2026-12-08T19:43:59-03:00"
  }
 }
