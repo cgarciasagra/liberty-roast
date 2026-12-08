@@ -24,10 +24,10 @@ on:
       tarea:
         description: "¿Qué hacer?"
         type: choice
-        options: [diagnostico, auto, comentarios-rapido, muestra, radar, estudio, ola, semanal, termometro, producir, producir-ahora, placa, publicar, medir, comentarios, fotos, borrar, clips]
+        options: [diagnostico, autorizar-youtube, autorizar-youtube-codigo, auto, comentarios-rapido, muestra, radar, estudio, ola, semanal, termometro, producir, producir-ahora, placa, publicar, medir, comentarios, fotos, borrar, clips]
         default: diagnostico
       objetivo:
-        description: "Solo para 'borrar': número de issue o id de la publicación"
+        description: "Para 'borrar': número de issue o id · Para 'autorizar-youtube-codigo': la dirección 127.0.0.1 que dejó Google"
         required: false
         default: ""
 concurrency: { group: liberty, cancel-in-progress: false }
@@ -86,6 +86,8 @@ jobs:
             *) pip install -q requests cryptography pillow ;;
           esac
       - name: Ejecutar
+        env:
+          OBJ: ${{ github.event.inputs.objetivo }}
         run: |
           case "${{ steps.t.outputs.tarea }}" in
             radar)          (python -m vl.estudio || true) && python -m vl.noticias && python -m vl.fotos informe ;;
@@ -97,6 +99,8 @@ jobs:
             producir-ahora) python -m vl.producir ahora && python -m vl.publicar subir ;;
             muestra)        python -m vl.placas muestra; python -m vl.producir muestra && python -m vl.publicar subir ;;
             borrar)         VL_OBJETIVO="${{ github.event.inputs.objetivo }}" python -m vl.borrar ;;
+            autorizar-youtube)        python -m vl.autorizar ;;
+            autorizar-youtube-codigo) echo "::add-mask::$OBJ"; VL_OBJETIVO="$OBJ" python -m vl.autorizar codigo ;;
             placa)          python -m vl.placas producir ;;
             publicar)       python -m vl.publicar publicar; python -m vl.placas publicar; python -m vl.comentarios || true ;;
             ola)            python -m vl.ola ;;
