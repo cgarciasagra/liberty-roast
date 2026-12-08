@@ -671,6 +671,16 @@ def miniatura(rid, ep, cat, tema, c, destino):
     # escena: un lugar o tema del episodio (sin cara) para el fondo o el lado derecho
     esc = next((x.get("imagen") for x in (ep.get("_beats") or []) if x.get("imagen") in cat and not imagenes.persona_de(x["imagen"], cat)
                 and cat[x["imagen"]].get("tipo") != "recorte"), None)
+    if not esc and not os.environ.get("VL_SIN_RED"):   # algo concreto de lo que habla el episodio: celda, billetes, Congreso...
+        try:
+            from . import escenas, bancos
+            e_ = escenas.escena(" ".join([str(ep.get("titulo", "")), texto, sub]))
+            if e_:
+                esc = bancos.buscar(e_["q"])
+                if esc:
+                    cat[esc] = bancos.catalogo()[esc]
+        except Exception as e:
+            log("Escena para la portada no disponible:", str(e)[:100])
     if esc and esc not in rutas:
         rutas.update(imagenes.copiar_al_motor(rid + "-e", {"beats": [{"imagen": esc}]}, cat))
     escena = rutas.get(esc) if esc else None
@@ -682,7 +692,11 @@ def miniatura(rid, ep, cat, tema, c, destino):
     propio = portadas.layout_propio() if hasattr(portadas, "layout_propio") else None
     if propio and propio.startswith("noticia-") and propio.split("-", 1)[1] in estilos:
         estilos.remove(propio.split("-", 1)[1]); estilos.insert(0, propio.split("-", 1)[1])
-    variantes = ["noticia-" + estilos[0], "noticia-" + estilos[1]] + (["dato-" + estilos[2]] if dato and re.search(r"\d", dato) else ["noticia-" + estilos[2]])
+    # no siempre dos caras: una variante usa la cara + lo que se nombra en el video (la escena), si la hay
+    v1 = "noticia-" + estilos[0] if rival else ("escena-" + estilos[0] if escena else "noticia-" + estilos[0])
+    v2 = "escena-" + estilos[1] if escena else "noticia-" + estilos[1]
+    v3 = "dato-" + estilos[2] if dato and re.search(r"\d", dato) else ("noticia-" + estilos[2] if rival else "escena-" + estilos[2] if escena else "noticia-" + estilos[2])
+    variantes = list(dict.fromkeys([v1, v2, v3]))
     hechas = []
     with sync_playwright() as p:
         chrome = os.environ.get("CHROME", "/usr/bin/google-chrome")
@@ -692,6 +706,8 @@ def miniatura(rid, ep, cat, tema, c, destino):
             pag = os.path.join(MOTOR, "_mini_%s_%s.html" % (rid, lay))
             if lay.startswith("noticia-"):
                 h = _mini_noticia(texto, sub, cara and cara[0], rival and rival[0], escena, acento, marco, lay.split("-", 1)[1])
+            elif lay.startswith("escena-"):
+                h = _mini_noticia(texto, sub, cara and cara[0], None, escena, acento, marco, lay.split("-", 1)[1])
             elif lay.startswith("dato-"):
                 h = _mini_noticia(dato, texto, cara and cara[0], rival and rival[0], escena, acento, marco, lay.split("-", 1)[1])
             else:

@@ -418,7 +418,13 @@ def portada_reel(rid, spec, g, c, destino):
     if not caras:
         return False
     cara = caras[0]
-    otro = next((s for s in caras[1:] if s != cara), None) or (escenas[0] if escenas else None)
+    # no siempre dos caras: muchas veces va la cara + lo que se nombra en el video (la celda, los billetes, el Congreso)
+    segunda = next((s for s in caras[1:] if s != cara), None)
+    k0 = int(hashlib.md5((rid + "x").encode()).hexdigest(), 16)
+    if escenas and (not segunda or k0 % 3):
+        otro = escenas[0]
+    else:
+        otro = segunda or (escenas[0] if escenas else None)
     gb = next((b for b in spec.get("beats", []) if b.get("visual") == "gancho"), {})
     texto = str(gb.get("pantalla") or g.get("gancho_pantalla") or "").upper()[:48]
     sub = str(gb.get("tag") or "").upper()[:34]
