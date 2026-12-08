@@ -265,6 +265,11 @@ def workflows():
         for cron in re.findall(r'cron:\s*"([^"]+)"', texto):
             if len(cron.split()) != 5:
                 mal("%s: cron inválido '%s'" % (nombre, cron))
+            elif "Elegir tarea" in texto and '"%s"' % cron not in texto.split("Elegir tarea", 1)[1]:
+                mal("%s: el horario '%s' no tiene tarea asignada (correría el diagnóstico)" % (nombre, cron))
+        for linea in re.findall(r"^\s*git add ([^\n|;&]+?)\s*(?:2>/dev/null)?\s*\|\|\s*true", texto, re.M):
+            if len(linea.split()) > 1:
+                mal("%s: 'git add %s' junta varias rutas: si una no existe no se guarda ninguna" % (nombre, linea.strip()))
     ok("workflows revisados")
 
 
