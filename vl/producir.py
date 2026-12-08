@@ -479,7 +479,10 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
         cands = noticia_prueba()
     else:
         datos = leer_json(NOTICIAS, {"items": []})
-        if not datos.get("actualizado") or (ahora() - desde_iso(datos["actualizado"])).total_seconds() > 3 * 3600:
+        # cada reel sale con las noticias de la última hora: si la búsqueda tiene más de 75 minutos, se rehace ANTES de elegir.
+        # (antes el límite era 3 h: el reel de la tarde podía salir con lo que se sabía a media mañana)
+        frescura = float(c.get("noticias", {}).get("max_minutos", 75)) * 60
+        if not datos.get("actualizado") or (ahora() - desde_iso(datos["actualizado"])).total_seconds() > frescura:
             noticias.main()
         cands = noticias.candidatas(est)
     from . import imagenes

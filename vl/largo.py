@@ -346,8 +346,19 @@ def reparar(ep, problemas):
             primero, ultimo = (ci == 0 and bi == 0), (n == total)
             txt = norm(" ".join(str(b.get(k, "")) for k in ("voz", "pantalla", "titular", "valor", "cita", "etiqueta")) + " " +
                        json.dumps(b.get("izq", "")) + json.dumps(b.get("der", "")) + " ".join(map(str, b.get("items", []))))
-            if not primero and not ultimo and any(k and re.search(r"(?<![\d.,])" + re.escape(k) + r"(?!\d)", txt) for k in claves):
-                continue
+            malo = lambda s: any(k and re.search(r"(?<![\d.,])" + re.escape(k) + r"(?!\d)", norm(s)) for k in claves)
+            if malo(txt):
+                if not primero and not ultimo:
+                    continue
+                # la apertura y el cierre no se sacan: se saca SOLO la frase con el dato que no está en la fuente.
+                # (hoy, 08/12, el episodio se cayó 3 veces porque el número rechazado estaba en la primera frase)
+                frases = re.split(r"(?<=[.!?…])\s+", str(b.get("voz", "")))
+                quedan = [f for f in frases if not malo(f)]
+                if quedan and len(" ".join(quedan).split()) >= 6:
+                    b["voz"] = " ".join(quedan)
+                    for k2 in ("pantalla", "titular", "valor"):
+                        if b.get(k2) and malo(str(b[k2])):
+                            b.pop(k2, None)
             nuevos.append(b)
         ch["beats"] = nuevos
     ep["capitulos"] = [ch for ch in caps if ch.get("beats")]
@@ -377,7 +388,7 @@ def escribir(c, est, items, dichos, L, idi):
               "resumen": " ".join([g.get("resumen", "") + " " + (g.get("texto") or "") for g in items] + [d["texto"] for d in dichos])}
     sistema = guion.SISTEMA + "\n" + t["sistema_extra"]
     problemas, ep, modelo, previo = None, None, None, None
-    for intento in range(3):
+    for intento in range(4):
         por_hist = max(10, int(round((lo / 24.0 - 7) / L["historias"])))
         prompt = t["pedido"] % (L["historias"], lo, hi, por_hist, por_hist + 4, 7 + por_hist * L["historias"],
                                 "\n\n".join(bloques), ds, extra, imgs, _formas())
@@ -420,7 +431,7 @@ def escribir(c, est, items, dichos, L, idi):
             problemas.append(("Too long: %d words, max %d." if idi == "en" else "Muy largo: %d palabras, máximo %d.") % (n_pal, hi))
         if len(marcas) < 3:
             problemas.append("At least 3 chapters (cold open + 2 stories or more)." if idi == "en" else "Al menos 3 capítulos.")
-        if problemas and intento == 2 and n_pal >= lo * 0.9 and all(re.search(r"Too short|Muy corto", p) for p in problemas):
+        if problemas and intento == 3 and n_pal >= lo * 0.9 and all(re.search(r"Too short|Muy corto", p) for p in problemas):
             log("Último intento: el episodio queda algo más corto (%d palabras) pero sin errores; sale igual" % n_pal)
             problemas = []
         if not problemas:
@@ -431,7 +442,7 @@ def escribir(c, est, items, dichos, L, idi):
         solo_largo = any(re.search(r"Too short|Muy corto", p) for p in problemas) and \
             all(re.search(r"Too short|Muy corto|first sentence|primera frase|VERBATIM|TEXTUAL|number|número", p) for p in problemas)
         previo = {k: v for k, v in ep.items() if k != "_beats"} if solo_largo else None
-    raise RuntimeError("el verificador rechazó los 3 episodios: " + "; ".join(problemas[:4]))
+    raise RuntimeError("el verificador rechazó los 4 episodios: " + "; ".join(problemas[:4]))
 
 
 # ---------------------------------------------------------------------------

@@ -16,6 +16,12 @@ _HOST = "generativelanguage.googleapis.com"
 
 
 def _modulo_llamador():
+    # todo lo que pasa dentro del episodio largo (guion, voz, fotos) cuenta como "largo", aunque lo llame otro módulo
+    g = _sys._getframe(2)
+    while g is not None:
+        if g.f_globals.get("__name__", "") == "vl.largo" and g.f_code.co_name != "arranca_bien":
+            return "largo"
+        g = g.f_back
     f = _sys._getframe(2)
     while f is not None:
         mod = f.f_globals.get("__name__", "")
@@ -32,7 +38,10 @@ def _claves(modulo):
     k1 = (_os.environ.get("GEMINI_API_KEY") or "").strip()
     k2 = (_os.environ.get("GEMINI_API_KEY_2") or "").strip()
     k3 = (_os.environ.get("GEMINI_API_KEY_3") or "").strip()   # opcional: tercera clave, de respaldo para todo (sobre todo la voz)
-    orden = [k2, k3, k1] if modulo in _DE_FONDO else [k1, k3, k2]
+    if modulo == "largo":      # el episodio largo usa primero la 3ª clave: así la voz no compite con el cupo que gastan los reels
+        orden = [k3, k2, k1]
+    else:
+        orden = [k2, k3, k1] if modulo in _DE_FONDO else [k1, k3, k2]
     return [k for i, k in enumerate(orden) if k and k not in orden[:i]]
 
 
