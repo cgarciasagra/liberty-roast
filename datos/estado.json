@@ -526,7 +526,7 @@
   },
   "20261207-204455-mamdani-says-family-of-liang-j": {
    "id": "20261207-204455-mamdani-says-family-of-liang-j",
-   "estado": "pendiente",
+   "estado": "aprobado",
    "creado": "2026-12-07T20:45:57-03:00",
    "programado": "2026-12-07T22:30:00-03:00",
    "hora": "22:30",
@@ -647,7 +647,8 @@
     ]
    ],
    "prueba": false,
-   "issue": 9
+   "issue": 9,
+   "aprobado_por_silencio": true
   }
  },
  "brazos": {
