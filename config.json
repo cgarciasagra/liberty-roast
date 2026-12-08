@@ -237,6 +237,8 @@
     "_voces": "Voces masculinas de Gemini para EE.UU.: Fenrir (enérgica), Orus (firme), Charon (grave, informativa), Puck (animada). El aprendizaje se queda con la que más rinde. idioma_tts fija el acento estadounidense."
   },
   "video": {
+    "estilo": "serio",
+    "_estilo": "serio = sin rebotes ni bamboleos, zoom lento y cortes limpios, sonido solo en los datos (más creíble). Poné \"animado\" para volver al estilo anterior.",
     "inicio": 0.15,
     "pausa_entre_frases": 0.1,
     "final": 0.8,
