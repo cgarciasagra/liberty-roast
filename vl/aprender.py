@@ -82,7 +82,39 @@ def _percentil(v, h):
     return (sum(1 for x in h if x < v) + 0.5 * sum(1 for x in h if x == v)) / len(h)
 
 
+def senales_yt(m):
+    """Señales de YouTube (Shorts): vistas, y me gusta y comentarios por vista."""
+    v = max(1, int(m.get("viewCount") or 0))
+    return {"yt_vistas": math.log10(v), "yt_likes": int(m.get("likeCount") or 0) / v, "yt_comentarios": int(m.get("commentCount") or 0) / v}
+
+
+PESOS_YT = {"yt_vistas": 0.6, "yt_comentarios": 0.25, "yt_likes": 0.15}
+
+
+def puntaje_yt(estado, reel, etapa):
+    m = reel.get("youtube_" + etapa)
+    if not m or not m.get("viewCount"):
+        return None
+    s = senales_yt(m)
+    hist = [senales_yt(r["youtube_" + etapa]) for r in estado["reels"].values()
+            if r is not reel and (r.get("youtube_" + etapa) or {}).get("viewCount")][-60:]
+    tot = sum(w * (_percentil(s[k], [x[k] for x in hist]) if len(hist) >= 3 else 0.5) for k, w in PESOS_YT.items())
+    return round(tot, 4)
+
+
 def puntaje(estado, reel, etapa):
+    """Puntaje del reel combinando redes. YouTube recomienda política a quien no te sigue (Instagram casi no):
+    si el reel salió en YouTube, sus vistas pesan más (config.json → aprender_plataformas)."""
+    p_meta = _puntaje_meta(estado, reel, etapa)
+    p_yt = puntaje_yt(estado, reel, etapa)
+    if p_yt is None:
+        return p_meta
+    from .comun import cfg
+    w = (cfg().get("aprender_plataformas") or {}).get("youtube", 0.6)
+    return round((1 - w) * p_meta + w * p_yt, 4)
+
+
+def _puntaje_meta(estado, reel, etapa):
     m = reel.get("metricas_" + etapa) or {}
     s = senales(m, reel.get("duracion", 30))
     otros = sorted([r for r in estado["reels"].values() if r is not reel and r.get("metricas_" + etapa)],

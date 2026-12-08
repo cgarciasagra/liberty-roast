@@ -68,6 +68,11 @@ def main():
         if h < 168 and not r.get("metricas_7d"):
             try:
                 r["vivo"] = {"ig": meta.metricas(r["media_id"], tok), "t": iso()}
+                if r.get("youtube_id") and youtube.activo():
+                    try:
+                        r["vivo"]["yt"] = youtube.metricas(r["youtube_id"])
+                    except Exception as e:
+                        log("YouTube métricas en vivo:", str(e)[:100])
                 if r.get("facebook_id"):
                     r["vivo"]["fb"] = meta.metricas_facebook(r["facebook_id"], tok)
             except Exception as e:
