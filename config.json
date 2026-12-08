@@ -502,5 +502,9 @@
     "x_min": 2.5,
     "min_vistas": 40000,
     "_explicacion": "un video de un referente que va 2,5 veces arriba de lo normal de su canal y ya tiene 40 mil vistas dispara un reel (los canales de EE.UU. son más grandes)"
+  },
+  "aprender_plataformas": {
+    "youtube": 0.7,
+    "_explicacion": "cuánto pesa YouTube en el puntaje de cada reel (0 a 1). Instagram casi no recomienda política a quien no te sigue; YouTube sí: por eso pesa más."
   }
 }
