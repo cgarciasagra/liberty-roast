@@ -99,21 +99,28 @@ Devolvé SOLO JSON: {"reglas": ["<6 a 8 reglas concretas y aplicables, la más i
 }
 
 
+_MALAS = set()
+
+
 def _gemini_vision(partes, c):
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not key:
-        raise RuntimeError("sin GEMINI_API_KEY")
+    """Gemini con imágenes. Prueba las 3 claves (si una no sirve o se quedó sin cupo, sigue con la otra)."""
+    claves = [k for k in (os.environ.get(n, "").strip() for n in ("GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GEMINI_API_KEY")) if k and k not in _MALAS]
+    if not claves:
+        raise RuntimeError("sin claves de Gemini válidas")
     err = None
-    for modelo in c["ia"]["modelos_gemini"][:3]:
-        try:
-            r = requests.post("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo,
-                              json={"contents": [{"parts": partes}], "generationConfig": {"temperature": 0.3}},
-                              headers={"x-goog-api-key": key}, timeout=120)
-            if r.status_code != 200:
-                err = "%s: %s" % (modelo, r.text[:150]); continue
-            return "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
-        except Exception as e:
-            err = "%s: %s" % (modelo, str(e)[:150])
+    for key in claves:
+        for modelo in c["ia"]["modelos_gemini"][:3]:
+            try:
+                r = requests.post("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo,
+                                  json={"contents": [{"parts": partes}], "generationConfig": {"temperature": 0.3}},
+                                  headers={"x-goog-api-key": key}, timeout=120)
+                if r.status_code in (400, 401, 403) and "API key" in r.text:
+                    _MALAS.add(key); err = "clave no válida"; break
+                if r.status_code != 200:
+                    err = "%s: %s" % (modelo, r.text[:150]); continue
+                return "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
+            except Exception as e:
+                err = "%s: %s" % (modelo, str(e)[:150])
     raise RuntimeError(err or "Gemini no respondió")
 
 
