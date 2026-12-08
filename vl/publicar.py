@@ -98,6 +98,23 @@ def leer_respuestas(est):
                 log("Aprobado por silencio", r["id"])
 
 
+def _toca_youtube(est, c):
+    """YouTube no premia subir de más: con muchos Shorts por día cada uno recibe menos alcance, y un canal que sube muchos
+    videos parecidos se parece a lo que YouTube llama contenido repetitivo (sin monetización). Por eso: como máximo
+    'max_shorts_dia' reels por día en YouTube (más el avance del episodio) y al menos 'horas_entre' horas entre uno y otro.
+    Los demás reels salen igual en Instagram y Facebook."""
+    from .comun import desde_iso
+    y = c.get("youtube", {})
+    tope, horas = int(y.get("max_shorts_dia", 3)), float(y.get("horas_entre", 2.5))
+    hoy = ahora().date()
+    subidos = [desde_iso(x["youtube_t"]) for x in est["reels"].values() if x.get("youtube_t")]
+    if sum(1 for t in subidos if t.date() == hoy) >= tope:
+        log("YouTube: ya salieron %d Shorts hoy; este reel va solo a Instagram y Facebook" % tope); return False
+    if subidos and (ahora() - max(subidos)).total_seconds() < horas * 3600:
+        log("YouTube: el último Short salió hace menos de %.1f h; este va solo a Instagram y Facebook" % horas); return False
+    return True
+
+
 def _borrar_video(r):
     if not github.activo():
         return
@@ -151,10 +168,11 @@ def publicar_listos():
                 r["facebook_id"] = meta.publicar_facebook(local, r["caption"], tok)["id"]
             except meta.ErrorMeta as e:
                 log("Facebook falló (Instagram sí salió):", e)
-        if youtube.activo() and not est.get("youtube_bloqueado"):
+        if youtube.activo() and not est.get("youtube_bloqueado") and _toca_youtube(est, c):
             try:
                 tags = re.findall(r"#\w+", r["caption"])
                 r["youtube_id"] = youtube.subir(local, r["titulo_youtube"], r["caption"], tags)
+                r["youtube_t"] = iso()
             except youtube.BloqueoPrivado as e:
                 est["youtube_bloqueado"] = iso()
                 github.avisar("⚠️ YouTube dejó los Shorts en privado",

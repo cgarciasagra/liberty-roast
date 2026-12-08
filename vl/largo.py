@@ -75,6 +75,7 @@ Return ONLY this JSON:
 BLOCK SHAPES (same as reels; no 'clip' blocks):
 %s""",
  "menu": "COMING UP", "aud": "Source", "suscribite": "", "fuente": "Roasted by Liberty",
+ "trailer_pantalla": "FULL STORY IN TODAY'S EPISODE", "trailer_desc": "Full episode 👉 https://youtu.be/%s",
 },
 "es": {
  "sistema_extra": """
@@ -124,6 +125,7 @@ Devolvé SOLO este JSON:
 FORMA DE LOS BLOQUES (igual que en los reels; sin bloques 'clip'):
 %s""",
  "menu": "LO QUE VIENE", "aud": "Fuente", "suscribite": "", "fuente": "Vara Libertaria",
+ "trailer_pantalla": "LA HISTORIA COMPLETA, EN EL EPISODIO DE HOY", "trailer_desc": "Episodio completo 👉 https://youtu.be/%s",
 }}
 
 
@@ -587,6 +589,56 @@ def caras(g, cat):
     log("Fotos reales en %d de %d bloques (%d fotos distintas)" % (con, len(beats), len({b.get("imagen") for b in beats if b.get("imagen") in cat})))
 
 
+AVANCES = {}   # rid del episodio → ruta del avance vertical (vive solo durante esta corrida)
+
+
+def avance(rid, g, marcas, partes, tiempos, palabras, rutas, cat, pseudo, tema, c, t):
+    """AVANCE VERTICAL: un Short armado con la apertura en frío del episodio (el momento más fuerte, sin resolver) y un cierre
+    que manda al episodio completo. No gasta IA ni voz: reutiliza el guion y el audio ya grabados.
+    Es UN Short por día (no cinco recortes): subir muchos cortes del mismo video es justo lo que YouTube trata como
+    contenido repetitivo; uno solo, con gancho propio, es el puente Short → video largo que YouTube recomienda."""
+    from . import producir as P
+    beats = g["beats"]
+    a = marcas[0][0]
+    z = marcas[1][0] if len(marcas) > 1 else len(beats)
+    idx, dur = [], 0.0
+    for i in range(a, z):
+        if dur + tiempos[i][1] > 50 and idx:
+            break
+        idx.append(i); dur += tiempos[i][1]
+    if len(idx) < 2:
+        return None
+    gap, ini = c["video"]["pausa_entre_frases"], c["video"]["inicio"]
+    t0 = tiempos[idx[0]][0]
+    sub, tiem, partes2 = [], [], []
+    for i in idx:
+        b = dict(beats[i]); b.pop("_cap", None)
+        sub.append(b)
+        tiem.append((round(tiempos[i][0] - t0 + ini, 3), tiempos[i][1]))
+    mp3s = [pp for pp in partes if t0 - 0.01 <= pp[1] <= tiempos[idx[-1]][0] + 0.01]
+    partes2 = [(pp[0], round(pp[1] - t0 + ini, 3)) for pp in mp3s]
+    fin_voz = tiem[-1][0] + tiem[-1][1]
+    sub.append({"visual": "ironia", "pantalla": t["trailer_pantalla"], "voz": ""})   # sin el cartel de "opiná": acá solo se manda al episodio
+    tiem.append((round(fin_voz + gap, 3), 2.4))
+    fin = round(fin_voz + gap + 2.4 + 0.3, 2)
+    t_fin = tiempos[idx[-1]][0] + tiempos[idx[-1]][1]
+    pal = [{"w": w["w"], "a": round(w["a"] - t0 + ini, 3), "b": round(w["b"] - t0 + ini, 3)} for w in palabras if t0 - 0.01 <= w["a"] <= t_fin]
+    rid2 = rid + "-avance"
+    spec = P.armar_spec(rid2, {"beats": sub, "gancho_pantalla": g.get("gancho_pantalla", "")}, pseudo, tiem, pal, fin, tema, c)
+    for b in spec["beats"]:
+        if b.get("imagen") in rutas:
+            b["img"], b["img_tipo"] = rutas[b["imagen"]], cat[b["imagen"]]["tipo"]
+            if cat[b["imagen"]].get("credito"):
+                b["credito"] = cat[b["imagen"]]["credito"]
+    audio = os.path.join(SALIDA, rid2 + ".m4a")
+    P.armar_audio(partes2, P.eventos_sonido(spec), fin, audio, c)
+    video = os.path.join(SALIDA, rid2 + ".mp4")
+    P.render(rid2, spec, audio, video)
+    os.remove(audio)
+    log("Avance vertical listo (%.0f s): %s" % (fin, video))
+    return video
+
+
 def _mmss(s):
     s = int(s)
     return "%d:%02d:%02d" % (s // 3600, s % 3600 // 60, s % 60) if s >= 3600 else "%d:%02d" % (s // 60, s % 60)
@@ -686,6 +738,12 @@ def producir(prueba=False):
     video = os.path.join(SALIDA, rid + ".mp4")
     t0 = time.time()
     P.render(rid, spec, audio, video, ancho=1920, alto=1080, fps=L["fps"])
+    corto = None
+    if L.get("avance", True):
+        try:
+            corto = avance(rid, g, marcas, partes, tiempos, palabras, rutas, cat, pseudo, tema, c, t)
+        except Exception as e:
+            log("No pude armar el avance vertical:", str(e)[:200])
     for p, _ in partes:
         if os.path.exists(p):
             os.remove(p)
@@ -693,6 +751,8 @@ def producir(prueba=False):
     ep["_beats"] = g["beats"]
     mini = miniatura(rid, ep, cat, tema, c, os.path.join(SALIDA, rid + "-mini.jpg"))
     log("Episodio %s listo: %s (render %d s)" % (rid, _mmss(fin), time.time() - t0))
+    if corto:
+        AVANCES[rid] = corto
     d = leer()
     d["videos"][rid] = {"id": rid, "creado": iso(), "titulo": str(ep.get("titulo", ""))[:95], "duracion": fin, "voz": voz_id,
                         "motor_guion": modelo, "capitulos": capitulos, "descripcion": descripcion(ep, capitulos, items, marcas, c, idi),
@@ -722,6 +782,19 @@ def publicar(rid, video, mini):
         try:
             vid = youtube.subir(video, v["titulo"], v["descripcion"], v["tags"], corto=False, publicar_a=cuando)
             v["youtube_id"] = vid
+            corto = AVANCES.pop(rid, None)
+            if corto and os.path.exists(corto):
+                try:
+                    import datetime as _dt
+                    t = TXT[estudio._idioma(c)]
+                    desc = t["trailer_desc"] % vid + "\n\n" + v["descripcion"].split("\n")[0]
+                    v["youtube_avance_id"] = youtube.subir(corto, v["titulo"], desc, v["tags"], corto=True,
+                                                           publicar_a=(cuando + _dt.timedelta(minutes=20)) if cuando else None)
+                    log("Avance publicado como Short: https://youtube.com/shorts/%s" % v["youtube_avance_id"])
+                except Exception as e:
+                    log("No pude subir el avance:", str(e)[:200])
+                finally:
+                    os.remove(corto)
             try:
                 youtube.miniatura(vid, mini)
             except Exception as e:
