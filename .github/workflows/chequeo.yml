@@ -1,0 +1,28 @@
+name: Chequeo automático
+# Cada vez que se sube un cambio de código, se revisa TODO antes de que lo use una tarea programada:
+# que compile, que no falten nombres ni funciones, config.json, workflows, el motor de video y las piezas clave.
+# Si algo está mal, queda en rojo y abre un aviso en Issues con el detalle.
+on:
+  push:
+    branches: [main]
+    paths: ["vl/**", "motor/**", "config.json", ".github/workflows/**", "requirements.txt"]
+  workflow_dispatch:
+jobs:
+  chequeo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar
+        run: pip install -q -r requirements.txt pyyaml
+      - name: Revisar todo
+        run: python -m vl.chequeo
