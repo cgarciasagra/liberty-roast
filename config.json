@@ -324,7 +324,10 @@
     "activo": true,
     "privacidad": "public",
     "categoria": "25",
-    "idioma": "en"
+    "idioma": "en",
+    "max_shorts_dia": 3,
+    "horas_entre": 2.5,
+    "_cadencia": "como máximo 3 reels por día en YouTube, separados 2,5 h (más el avance del episodio largo). Subir de más reparte el alcance y se parece a contenido repetitivo."
   },
   "hashtags": [
     "#Trump",
