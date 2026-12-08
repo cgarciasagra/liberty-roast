@@ -16,7 +16,7 @@ Las que no marques quedan esperando y no se usan.
 Uso:  python -m vl.tomas buscar   (baja candidatas nuevas y abre el Issue)
       python -m vl.tomas leer     (lee tus respuestas)
 """
-import os, re, sys, json, time, random, shutil, hashlib, subprocess, tempfile
+import os, re, sys, json, base64, time, random, shutil, hashlib, subprocess, tempfile
 import requests
 from .comun import RAIZ, log, norm, slug, iso, cfg
 
@@ -134,12 +134,85 @@ def _bajar(url, destino, tope_mb=60):
     return destino
 
 
+def _cuadro_b64(origen, t):
+    f = tempfile.mktemp(suffix=".jpg")
+    try:
+        _ff(["-ss", "%.2f" % t, "-i", origen, "-frames:v", "1", "-vf", "scale=480:-2", "-q:v", "5", f], 60)
+        return base64.b64encode(open(f, "rb").read()).decode()
+    finally:
+        if os.path.exists(f):
+            os.remove(f)
+
+
+def _foto_referencia(persona):
+    """Una foto conocida de la persona, para que la IA compare caras."""
+    try:
+        from . import imagenes
+        cat = imagenes.catalogo()
+        fs = [k for k in imagenes._fotos_de(persona, cat) if cat[k].get("tipo") != "recorte"] or imagenes._fotos_de(persona, cat)
+        if not fs:
+            from . import bancos
+            from .fotos import PERSONAS
+            nombre = next((n.split(" (")[0] for n, (k, _) in PERSONAS.items() if k == persona), persona.replace("-", " "))
+            n = bancos.foto_persona(nombre)
+            if n:
+                cat = bancos.catalogo(); fs = [n]
+        if fs:
+            ruta = os.path.join(RAIZ, cat[fs[0]]["archivo"])
+            return base64.b64encode(open(ruta, "rb").read()).decode()
+    except Exception as e:
+        log("Tomas: sin foto de referencia de %s (%s)" % (persona, str(e)[:80]))
+    return None
+
+
+def _verificar(origen, desdes, persona, tema):
+    """LA TOMA TIENE QUE MOSTRAR LO QUE DICE. La IA (visión) mira 3 cuadros de cada tramo posible y confirma que la persona
+    aparece CLARAMENTE y en primer plano (comparando con una foto conocida) o que la escena es la del tema. Devuelve el
+    primer tramo que pasa, o None. Antes se aceptaba por el título del archivo y 8 de cada 10 tomas mostraban otra cosa."""
+    from .portadas import _gemini_vision
+    from .fotos import PERSONAS
+    partes, etiquetas = [], []
+    for i, d0 in enumerate(desdes[:3]):
+        letra = "ABC"[i]
+        etiquetas.append(letra)
+        partes.append({"text": "Tramo %s:" % letra})
+        for t in (d0 + 0.4, d0 + SEG / 2, d0 + SEG - 0.4):
+            partes.append({"inline_data": {"mime_type": "image/jpeg", "data": _cuadro_b64(origen, t)}})
+    if persona:
+        nombre = next((n.split(" (")[0] for n, (k, _) in PERSONAS.items() if k == persona), persona.replace("-", " ").title())
+        ref = _foto_referencia(persona)
+        pre = [{"text": "Foto de referencia de %s:" % nombre}, {"inline_data": {"mime_type": "image/jpeg", "data": ref}}] if ref else []
+        preg = ("¿En qué tramos aparece %s CLARAMENTE, de frente o de perfil, como figura principal (no de espaldas, no lejos, "
+                "no tapado, no otra persona parecida)? Sé estricto: si dudás, no." % nombre)
+    else:
+        q = next((t["q"] for t in _conf()["temas"] if t["clave"] == tema), tema)
+        pre = []
+        preg = ("¿En qué tramos se ve CLARAMENTE una escena de '%s' (tema: %s), real y reconocible a primera vista, sin carteles "
+                "ni texto encima? Sé estricto: si dudás, no." % (q, tema))
+    partes = pre + partes + [{"text": preg + ' Respondé SOLO JSON: {"tramos_ok": ["A", ...]}'}]
+    try:
+        r = _gemini_vision(partes, cfg())
+        ok = json.loads(re.search(r"\{.*\}", r, re.S).group(0)).get("tramos_ok", [])
+    except Exception as e:
+        log("Tomas: no pude verificar con la IA (%s); la descarto" % str(e)[:100])
+        return None
+    for letra, d0 in zip(etiquetas, desdes):
+        if letra in ok:
+            return d0
+    return None
+
+
 def _nueva(ind, vistos, fuente_id, origen, desde, persona, tema, credito, pagina, titulo):
     if fuente_id in vistos:
         return None
     vistos.add(fuente_id)
-    if _movimiento(origen, desde) < 1.2:
+    desdes = desde if isinstance(desde, (list, tuple)) else [desde]
+    desdes = [d0 for d0 in desdes if _movimiento(origen, d0) >= 1.2]
+    if not desdes:
         log("Tomas: %s descartada (casi sin movimiento)" % titulo[:60]); return None
+    desde = _verificar(origen, desdes, persona, tema)
+    if desde is None:
+        log("Tomas: %s descartada (no muestra %s)" % (titulo[:60], persona or tema)); return None
     nombre = "toma-" + slug(persona or tema or "video", 24) + "-" + hashlib.md5(fuente_id.encode()).hexdigest()[:8]
     if nombre in ind:
         return None
@@ -212,7 +285,7 @@ def _commons(nombre, clave, ind, vistos, tmp, tema=None):
         if d < SEG + 1:
             continue
         autor = re.sub(r"<[^>]+>", "", (meta.get("Artist") or {}).get("value", "")).strip()[:50] or "Wikimedia Commons"
-        n = _nueva(ind, vistos, fid, orig, max(0.5, d * 0.3), clave, tema, "Video: %s (%s)" % (autor, lic),
+        n = _nueva(ind, vistos, fid, orig, [max(0.5, min(d - SEG - 0.3, d * x)) for x in (0.15, 0.4, 0.65)], clave, tema, "Video: %s (%s)" % (autor, lic),
                    vi.get("descriptionurl", ""), p["title"])
         if n:
             return n

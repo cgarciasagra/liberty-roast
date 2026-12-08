@@ -731,9 +731,48 @@ def extras_spec(b, rutas, cat):
         if k in rutas and k in cat:
             e = {"src": rutas[k], "tipo": cat[k].get("tipo", "fondo")}
             e["persona"] = bool(persona_de(k, cat) or cat[k].get("persona"))
+            if e["persona"] and e["tipo"] != "toma":
+                e["cara"] = cara(os.path.join(MOTOR, rutas[k]))
             if e["tipo"] == "toma":
                 e.update({x: cat[k][x] for x in ("cols", "n", "fps") if x in cat[k]})
             if cat[k].get("credito"):
                 e["credito"] = cat[k]["credito"]
             out.append(e)
     return out
+
+
+# ---------------------------------------------------------------------------
+# DÓNDE ESTÁ LA CARA: para que ningún texto la tape y que ningún encuadre la corte
+# ---------------------------------------------------------------------------
+_CARAS = {}
+
+
+def cara(ruta):
+    """[x, y, ancho, alto] de la cara más grande, en fracciones de la foto (0 a 1), o None si no hay cara clara.
+    Usa el detector de caras de OpenCV (gratis, local). Se guarda en memoria para no repetir."""
+    if not ruta or not os.path.exists(ruta):
+        return None
+    if ruta in _CARAS:
+        return _CARAS[ruta]
+    res = None
+    try:
+        import cv2
+        img = cv2.imread(ruta)
+        if img is not None:
+            g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+            esc = 900.0 / max(g.shape)
+            if esc < 1:
+                g = cv2.resize(g, None, fx=esc, fy=esc)
+            H, W = g.shape
+            minimo = int(0.06 * min(H, W))
+            for xml in ("haarcascade_frontalface_default.xml", "haarcascade_profileface.xml"):
+                det = cv2.CascadeClassifier(cv2.data.haarcascades + xml)
+                fs = det.detectMultiScale(g, 1.1, 6, minSize=(minimo, minimo))
+                if len(fs):
+                    x, y, w, h = max(fs, key=lambda f: f[2] * f[3])
+                    res = [round((x + w / 2) / W, 3), round((y + h / 2) / H, 3), round(w / W, 3), round(h / H, 3)]
+                    break
+    except Exception as e:
+        log("Detector de caras no disponible:", str(e)[:100])
+    _CARAS[ruta] = res
+    return res

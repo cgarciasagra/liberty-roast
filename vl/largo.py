@@ -19,7 +19,7 @@ config.json → "largo": {"activo": true, "dias": [0, 2, 4], ...}   (0 = lunes)
 import hashlib
 import os, re, sys, json, html, time, random, datetime, subprocess
 import requests
-from .comun import (RAIZ, SALIDA, DATOS, NOTICIAS, cfg, leer_estado, leer_json, guardar_json, ahora, iso, desde_iso,
+from .comun import (MOTOR, RAIZ, SALIDA, DATOS, NOTICIAS, cfg, leer_estado, leer_json, guardar_json, ahora, iso, desde_iso,
                     norm, slug, duracion, log)
 from . import guion, estudio
 
@@ -600,16 +600,33 @@ while(f>54&&(t.scrollHeight>maxH||t.scrollWidth>t.clientWidth+4)){f-=6;t.style.f
 
 def _mini_noticia(texto, sub, cara, rival, escena, acento="#FFD400", marco="#FFD400", estilo="izq"):
     """PORTADA ESTILO NOTICIERO DE ALTO IMPACTO. Aprendida mirando las portadas de los canales que más crecen con noticias
-    (MeidasTouch, Benny Johnson, Timcast, Fran Fijap, TN): fotos REALES y enormes (nada de recortes), la cara principal
-    a la izquierda con una emoción clara, el rival o la escena a la derecha, una flecha amarilla que señala, dos líneas de
-    texto gigante abajo a la izquierda (amarilla: el gancho; blanca: quién y qué) y un marco del mismo color en TODAS
-    (el espectador reconoce el canal en el feed). La esquina inferior derecha queda libre (ahí va la duración)."""
-    # VARIEDAD (para que no sean todas iguales y para aprender cuál se cliquea más):
-    #   izq: cara a la izquierda, flecha a la derecha · der: espejado, la cara a la derecha y la flecha apunta a la izquierda
-    #   circulo: sin flecha, un círculo rojo marca al otro protagonista · arriba: el texto arriba y la flecha baja hacia la foto
+    (MeidasTouch, Benny Johnson, Timcast, Fran Fijap, TN): fotos REALES y enormes (nada de recortes), una emoción clara,
+    el rival o lo que se nombra en el video del otro lado, una flecha amarilla o un círculo rojo, dos líneas de texto
+    gigante (amarilla: el gancho; blanca: quién y qué) y un marco del mismo color en TODAS (se reconoce el canal en el feed).
+    REGLA DE ORO: EL TEXTO NUNCA TAPA UNA CARA. El detector de caras ubica cada cara y el texto va del lado sin cara
+    (sobre la escena); si hay dos caras, las caras suben y el texto va abajo. La esquina inferior derecha queda libre (duración).
+    VARIEDAD: izq (cara a la izquierda) · der (espejado) · circulo (círculo rojo en el otro) · arriba (texto arriba)."""
+    from . import imagenes
+    from .comun import MOTOR
+    cara_de = lambda src: imagenes.cara(os.path.join(MOTOR, src)) if src else None
     der = rival or escena
-    if estilo == "der" and der:
+    if estilo == "der" and not der:
+        estilo = "izq"
+    if estilo == "der":
         cara, der = der, cara
+    fi, fd = cara_de(cara), cara_de(der)
+    if estilo == "circulo" and not fd:      # un círculo sobre un edificio no dice nada: flecha
+        estilo = "izq"
+    # dónde va el texto
+    if estilo == "arriba":
+        lado = "arriba"
+    elif der and not fd and fi:
+        lado = "der_panel"                   # la escena está a la derecha: el texto va encima de ella
+    elif der and fd and not fi:
+        lado = "izq_panel"                   # la escena quedó a la izquierda (estilo espejado)
+    else:
+        lado = "abajo"                       # dos caras: suben y el texto va abajo
+    ty = {"arriba": .55, "abajo": .34}.get(lado, .42)
     css = """@font-face{font-family:Anton;src:url(fuentes/anton.ttf)}
 *{margin:0;padding:0;box-sizing:border-box}html,body{width:1280px;height:720px;overflow:hidden;background:#0a0a0a}
 #fondo{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.42) saturate(1.25) blur(3px);transform:scale(1.06)}
@@ -623,29 +640,45 @@ def _mini_noticia(texto, sub, cara, rival, escena, acento="#FFD400", marco="#FFD
  paint-order:stroke fill;text-shadow:0 10px 0 rgba(0,0,0,.7)}
 #t .a{display:block;color:ACENTO;font-size:156px;white-space:nowrap}
 #t .b{display:block;color:#fff;font-size:84px;margin-top:6px;white-space:nowrap}
+.l-der_panel #t{left:660px;right:40px;bottom:70px;text-align:right}
+.l-der_panel #t .b,.l-izq_panel #t .b{white-space:normal;font-size:62px;line-height:1.02}
+.l-der_panel #sombra{left:600px;height:520px;background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.45) 60%,transparent)}
+.l-izq_panel #t{left:44px;right:660px;bottom:70px}
+.l-izq_panel #sombra{right:600px;height:520px}
 #marco{position:absolute;inset:0;border:12px solid MARCO}
 #logo{position:absolute;left:30px;top:26px;width:92px;height:92px;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.6);border:4px solid #fff}
 #fl{position:absolute;left:560px;top:110px;width:250px;height:150px;filter:drop-shadow(0 8px 0 rgba(0,0,0,.55))}
 .e-der #fl{left:470px;transform:scaleX(-1)}
+.l-izq_panel #logo{left:auto;right:30px}
 .e-arriba #t{top:30px;bottom:auto}.e-arriba #sombra{top:0;bottom:auto;transform:scaleY(-1)}.e-arriba #logo{left:auto;right:30px}
 .e-arriba .ph{top:190px}.e-arriba #fl{left:600px;top:250px;transform:rotate(18deg)}
-#circ{position:absolute;left:820px;top:40px;width:380px;height:380px;border-radius:50%;border:14px solid #E3141B;box-shadow:0 0 0 6px #000,inset 0 0 0 6px #000}"""
+#circ{position:absolute;left:785px;top:60px;width:350px;height:350px;border-radius:50%;border:14px solid #E3141B;box-shadow:0 0 0 6px #000,inset 0 0 0 6px #000}"""
     css = css.replace("ACENTO", acento).replace("MARCO", marco)
     fl = ('<svg id="fl" viewBox="0 0 250 150"><path d="M10 40 L170 70 L160 30 L240 95 L145 140 L155 100 L5 75 Z" fill="%s" '
           'stroke="#000" stroke-width="9" stroke-linejoin="round"/></svg>' % acento) if der and estilo != "circulo" else ""
     if estilo == "circulo" and der:
         fl = '<div id="circ"></div>'
-    if estilo == "der" and not der:
-        estilo = "izq"
+    dato_cara = lambda f: (' data-f="%s" data-ty="%s"' % (",".join(str(x) for x in f), ty)) if f else ""
     cuerpo = ('<div id="fondo" style="background-image:url(%s)"></div>' % (escena or der or cara or "")) + \
-        ('<div class="ph" id="der"><i style="background-image:url(%s)"></i></div>' % der if der else "") + \
-        ('<div class="ph" id="izq"><i style="background-image:url(%s)"></i></div>' % cara if cara else "") + \
+        ('<div class="ph" id="der"><i style="background-image:url(%s)"%s></i></div>' % (der, dato_cara(fd)) if der else "") + \
+        ('<div class="ph" id="izq"><i style="background-image:url(%s)"%s></i></div>' % (cara, dato_cara(fi)) if cara else "") + \
         '<div id="sombra"></div>' + fl + \
         '<div id="t"><span class="a">%s</span>%s</div>' % (html.escape(texto), ('<span class="b">%s</span>' % html.escape(sub)) if sub else "") + \
         '<img id="logo" src="logo.png"><div id="marco"></div>'
     js = """<script>const t=document.getElementById('t');for(const c of ['a','b']){const e=t.querySelector('.'+c);if(!e)continue;
-let f=parseFloat(getComputedStyle(e).fontSize);while(f>48&&e.scrollWidth>t.clientWidth){f-=4;e.style.fontSize=f+'px'}}</script>"""
-    return '<!DOCTYPE html><html><head><meta charset="utf-8"><style>%s</style></head><body class="e-%s">%s%s</body></html>' % (css, estilo, cuerpo, js)
+let f=parseFloat(getComputedStyle(e).fontSize);while(f>48&&e.scrollWidth>t.clientWidth){f-=4;e.style.fontSize=f+'px'}}
+""" + ENCUADRE_JS + "</script>"
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><style>%s</style></head><body class="e-%s l-%s">%s%s</body></html>' % (css, estilo, lado, cuerpo, js)
+
+
+# Encuadre por la cara: agranda la foto lo justo para que la cara se vea grande (≈40%% del alto del panel) y la ubica en el
+# lugar pedido (data-ty), sin dejar bordes vacíos. Lo usan las portadas de YouTube y las de los reels.
+ENCUADRE_JS = """document.querySelectorAll('.ph i[data-f]').forEach(el=>{const [fx,fy,fw,fh]=el.dataset.f.split(',').map(Number),ty=+el.dataset.ty;
+const src=el.style.backgroundImage.slice(4,-1).replace(/["']/g,''),im=new Image();im.onload=()=>{const W=el.clientWidth,H=el.clientHeight;
+let s=Math.max(W/im.width,H/im.height);s=Math.max(s,Math.min(s*1.7,(+el.dataset.z||.40)*H/(fh*im.height)));const iw=im.width*s,ih=im.height*s;
+let x=W*.5-fx*iw,y=H*ty-fy*ih;x=Math.min(0,Math.max(W-iw,x));y=Math.min(0,Math.max(H-ih,y));
+el.style.transform='none';el.style.backgroundSize=iw+'px '+ih+'px';el.style.backgroundPosition=x+'px '+y+'px'};im.src=src});"""
+
 
 def miniatura(rid, ep, cat, tema, c, destino):
     """Miniatura 1280x720: es lo que decide el clic. Se arman hasta 3 variantes con las reglas que el sistema aprendió
@@ -826,6 +859,7 @@ def avance(rid, g, marcas, partes, tiempos, palabras, rutas, cat, pseudo, tema, 
             b["img"], b["img_tipo"] = rutas[b["imagen"]], cat[b["imagen"]]["tipo"]
             b["extra"] = imagenes.extras_spec(b, rutas, cat)
             b["img_persona"] = bool(imagenes.persona_de(b["imagen"], cat))   # personas en marco; escenas y lugares a pantalla completa
+            b["img_cara"] = imagenes.cara(os.path.join(MOTOR, b["img"])) if b["img_persona"] else None   # encuadre centrado en la cara
             if cat[b["imagen"]].get("credito"):
                 b["credito"] = cat[b["imagen"]]["credito"]
     audio = os.path.join(SALIDA, rid2 + ".m4a")
@@ -941,6 +975,7 @@ def producir(prueba=False):
             b["img"], b["img_tipo"] = rutas[b["imagen"]], cat[b["imagen"]]["tipo"]
             b["extra"] = imagenes.extras_spec(b, rutas, cat)
             b["img_persona"] = bool(imagenes.persona_de(b["imagen"], cat))   # personas en marco; escenas y lugares a pantalla completa
+            b["img_cara"] = imagenes.cara(os.path.join(MOTOR, b["img"])) if b["img_persona"] else None   # encuadre centrado en la cara
             if cat[b["imagen"]].get("credito"):
                 b["credito"] = cat[b["imagen"]]["credito"]
     audio = os.path.join(SALIDA, rid + ".m4a")

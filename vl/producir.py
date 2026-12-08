@@ -435,6 +435,8 @@ def portada_reel(rid, spec, g, c, destino):
     k = int(hashlib.md5(rid.encode()).hexdigest(), 16)
     estilo = ["arriba", "abajo"][k % 2] if otro else "sola"
     marca = ["flecha", "circulo"][(k // 2) % 2] if otro else ""
+    if marca == "circulo" and otro in escenas and estilo != "abajo":
+        marca = "flecha"
     a, bb = (cara, otro) if estilo != "abajo" else (otro, cara)
     css = """@font-face{font-family:Anton;src:url(fuentes/anton.ttf)}
 *{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0a0a}
@@ -442,7 +444,7 @@ def portada_reel(rid, spec, g, c, destino):
  filter:saturate(1.35) contrast(1.15) brightness(1.05);transform:scale(1.08);transform-origin:50% 25%}
 #a{top:0;height:1080px;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent)}
 #b{top:1200px;height:720px;-webkit-mask-image:linear-gradient(0deg,#000 82%,transparent)}
-.sola #a{height:1920px;-webkit-mask-image:none}
+#fondo{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(14px) brightness(.4) saturate(1.3);transform:scale(1.1)}
 #banda{position:absolute;left:0;right:0;top:760px;height:600px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.82) 30%,rgba(0,0,0,.82) 70%,transparent)}
 #t{position:absolute;left:60px;right:60px;top:850px;text-align:center;font-family:Anton;text-transform:uppercase;line-height:1;
  -webkit-text-stroke:16px #000;paint-order:stroke fill;text-shadow:0 12px 0 rgba(0,0,0,.7)}
@@ -456,15 +458,21 @@ def portada_reel(rid, spec, g, c, destino):
         mk = ('<svg id="fl" style="right:90px;top:1230px;transform:rotate(55deg)" viewBox="0 0 250 150"><path d="M10 40 L170 70 L160 30 L240 95 '
               'L145 140 L155 100 L5 75 Z" fill="%s" stroke="#000" stroke-width="9" stroke-linejoin="round"/></svg>' % acento)
     elif marca == "circulo":
-        mk = '<div id="circ" style="top:1190px"></div>'
+        mk = '<div id="circ" style="top:1310px"></div>'
     else:
         mk = ""
-    cuerpo = ('<div class="ph" id="a"><i style="background-image:url(%s)"></i></div>' % a) + \
-        (('<div class="ph" id="b"><i style="background-image:url(%s)"></i></div>' % bb) if bb else "") + \
+    from . import imagenes
+    from .largo import ENCUADRE_JS
+    def dc(src, ty, z=.40):   # dónde está la cara: el encuadre la pone arriba del texto (panel de arriba) o abajo de él (panel de abajo)
+        f = imagenes.cara(os.path.join(MOTOR, src)) if src else None
+        return (' data-f="%s" data-ty="%s" data-z="%s"' % (",".join(str(x) for x in f), ty, z)) if f else ""
+    cuerpo = ('<div id="fondo" style="background-image:url(%s)"></div>' % (bb or a)) + ('<div class="ph" id="a"><i style="background-image:url(%s)"%s></i></div>' % (a, dc(a, .40))) + \
+        (('<div class="ph" id="b"><i style="background-image:url(%s)"%s></i></div>' % (bb, dc(bb, .50))) if bb else "") + \
         '<div id="banda"></div>' + mk + '<div id="t"><span class="x">%s</span>%s</div>' % (H.escape(texto), ('<span class="y">%s</span>' % H.escape(sub)) if sub else "") + \
         '<img id="logo" src="logo.png"><div id="marco"></div>'
     js = """<script>const t=document.getElementById('t'),x=t.querySelector('.x');let f=170;while(f>90&&x.offsetHeight>380){f-=6;x.style.fontSize=f+'px'}
-const y=t.querySelector('.y');if(y){let g=86;y.style.whiteSpace='nowrap';while(g>44&&y.scrollWidth>t.clientWidth){g-=4;y.style.fontSize=g+'px'}}</script>"""
+const y=t.querySelector('.y');if(y){let g=86;y.style.whiteSpace='nowrap';while(g>44&&y.scrollWidth>t.clientWidth){g-=4;y.style.fontSize=g+'px'}}
+""" + ENCUADRE_JS + "</script>"
     pag = os.path.join(MOTOR, "_portada_%s.html" % rid)
     open(pag, "w", encoding="utf-8").write('<!DOCTYPE html><html><head><meta charset="utf-8"><style>%s</style></head><body class="%s">%s%s</body></html>'
                                            % (css, estilo, cuerpo, js))
@@ -646,6 +654,7 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
             b["img"], b["img_tipo"] = rutas[b["imagen"]], cat[b["imagen"]]["tipo"]
             b["extra"] = imagenes.extras_spec(b, rutas, cat)
             b["img_persona"] = bool(imagenes.persona_de(b["imagen"], cat))   # personas en marco; escenas y lugares a pantalla completa
+            b["img_cara"] = imagenes.cara(os.path.join(MOTOR, b["img"])) if b["img_persona"] else None   # encuadre centrado en la cara
             if cat[b["imagen"]].get("credito"):
                 b["credito"] = cat[b["imagen"]]["credito"]
     for b in spec["beats"]:
