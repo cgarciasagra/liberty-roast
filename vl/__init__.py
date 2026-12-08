@@ -75,7 +75,7 @@ def _instalar():
             if params is not None:
                 kw2["params"] = params
             resp = original(self, method, url, *a, **kw2)
-            if resp.status_code not in (429, 403) and not (resp.status_code == 400 and "API key" in resp.text[:300]):
+            if resp.status_code not in (429, 403, 401) and not (resp.status_code == 400 and "API key" in resp.text[:300]):   # 401: clave inválida → la siguiente
                 return resp
         return resp
 
