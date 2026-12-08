@@ -7,10 +7,10 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 #R{position:absolute;inset:0;overflow:hidden;font-family:Mont,sans-serif;color:#fff}
-.t-leon{--bg1:#0b0b0b;--bg2:#2a2100;--ac:#FFD400;--ac2:#E3141B;--ink:#0b0b0b;--soft:rgba(255,212,0,.10)}
-.t-diario{--bg1:#07101f;--bg2:#142a4d;--ac:#FFCC00;--ac2:#D7263D;--ink:#07101f;--soft:rgba(255,255,255,.06)}
-.t-americana{--bg1:#06142e;--bg2:#123a7a;--ac:#FFC72C;--ac2:#D7263D;--ink:#06142e;--soft:rgba(255,255,255,.06)}
-.t-alerta{--bg1:#1a0306;--bg2:#5a0a12;--ac:#FFD400;--ac2:#0A4BD6;--ink:#1a0306;--soft:rgba(255,212,0,.07)}
+.t-leon{--bg1:#0B4F4A;--bg2:#0E7C74;--ac:#FFD400;--ac2:#D62828;--ink:#0B4F4A;--soft:rgba(255,255,255,.10)}
+.t-diario{--bg1:#172C78;--bg2:#1D4ED8;--ac:#FFD400;--ac2:#D62828;--ink:#172C78;--soft:rgba(255,255,255,.10)}
+.t-americana{--bg1:#1B2F7A;--bg2:#2563EB;--ac:#FFD400;--ac2:#D62828;--ink:#1B2F7A;--soft:rgba(255,255,255,.10)}
+.t-alerta{--bg1:#7A1218;--bg2:#D62828;--ac:#FFE14D;--ac2:#1D4ED8;--ink:#7A1218;--soft:rgba(255,255,255,.10)}
 #bg{position:absolute;inset:-80px;background:radial-gradient(1200px 900px at 50% 35%,var(--bg2),var(--bg1) 70%)}
 #rayas{position:absolute;inset:-400px;background:repeating-linear-gradient(115deg,var(--soft) 0 40px,transparent 40px 120px)}
 #grano{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
@@ -155,6 +155,7 @@ html.h,html.h body{width:1920px;height:1080px}
 <div id="resumen"></div>
 <style>#resumen{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:30;opacity:0;font-family:Anton;font-size:44px;letter-spacing:2px;
 color:#fff;background:rgba(0,0,0,.62);border-left:10px solid var(--ac);padding:10px 30px;white-space:nowrap}
+.serio #vin{opacity:.35}.serio #grano{opacity:.03}
 .serio #brillo,.serio #onda,.serio #flash,.serio #parts,.serio #rayas{display:none!important}.serio .tag{transform:none}</style>
 </div>
 <script src="spec/__ID__.js"></script>
@@ -378,7 +379,11 @@ window.render=function(t){
   document.querySelectorAll('.habla,.host').forEach(x=>{x.style.visibility=(+x.dataset.b===act)?'visible':'hidden'});
   {const CG=document.getElementById('credG'),cr=(B[act]&&B[act].b.credito)||'';if(CG.textContent!==cr)CG.textContent=cr;CG.style.opacity=cr?1:0}
   let shake=0;
-  B.forEach((o,i)=>{if(o.fondo){const on=i===act,dt2=t-Math.max(0,o.b.t0);o.fondo.style.opacity=on?Math.min(1,dt2/.25+(o.b.t0<=0?1:0)):0;
+  // transición: la foto nueva aparece en fundido sobre la anterior (0,6 s en modo serio), sin cortes a negro
+  const tf=SERIO?.6:.25, tAct=B[act]?B[act].b.t0:0;
+  B.forEach((o,i)=>{if(o.fondo){const on=i===act,dt2=t-Math.max(0,o.b.t0);
+    o.fondo.style.zIndex=on?2:1;
+    o.fondo.style.opacity=on?Math.min(1,dt2/tf+(o.b.t0<=0?1:0)):(i<act&&t-tAct<tf&&B.slice(i+1,act).every(x=>!x.fondo)?1:0);
     const u=cl(dt2/Math.max(1,o.b.t1-o.b.t0),0,1),mv=i%5;   // 5 movimientos de cámara distintos: el ojo no se cansa del mismo zoom
     o.fondo.style.transform=mv===0?'scale('+(1.04+0.1*u)+')':mv===1?'scale('+(1.16-0.1*u)+')':
       mv===2?'scale(1.14) translateX('+(-3+6*u)+'%)':mv===3?'scale(1.14) translateX('+(3-6*u)+'%)':'scale(1.12) translateY('+(2.5-5*u)+'%)'}});
