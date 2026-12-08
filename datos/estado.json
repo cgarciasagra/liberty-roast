@@ -905,7 +905,7 @@
   },
   "20261208-135932-ocasio-cortez-to-run-for-us-se": {
    "id": "20261208-135932-ocasio-cortez-to-run-for-us-se",
-   "estado": "pendiente",
+   "estado": "publicado",
    "creado": "2026-12-08T14:05:11-03:00",
    "programado": "2026-12-08T14:30:00-03:00",
    "hora": "14:30",
@@ -1092,7 +1092,7 @@
    "potencial": 0.8855,
    "caption": "AOC just officially passed on running for President in 2028 to target Chuck Schumer's open Senate seat instead. 🚨\n\nShe's playing it safe in New York rather than facing voters nationwide.\n\nIs AOC playing smart politics by taking Schumer's seat, or is she terrified of a national primary?\n\n📰 Source: Clarin.com, Reuters, Bloomberg\n🎧 Audio: The Clay Travis and Buck Sexton Show\n🎧 Audio: The Clay Travis and Buck Sexton Show\n🎧 Audio: The Clay Travis and Buck Sexton Show\n🇦🇷 Roasted from Argentina · an outsider's take on American politics\n\n#AOC #ChuckSchumer #USSenate #NewYorkPolitics #2028Elections #Trump #Politics #Democrats #News",
    "titulo_youtube": "AOC Skips 2028 Presidential Run to Grab Schumer's Senate Seat! 🚨",
-   "trial": true,
+   "trial": false,
    "musica": "sidewalk-sway.mp3",
    "brazos": [
     [
@@ -1137,7 +1137,206 @@
     ]
    ],
    "prueba": false,
-   "issue": 17
+   "issue": 17,
+   "aprobado_por_silencio": true,
+   "publicado": "2026-12-08T15:03:48-03:00",
+   "media_id": "18225983923354297",
+   "permalink": "https://www.instagram.com/reel/DgsmjyoshIH/",
+   "facebook_id": "1656228152655481",
+   "youtube_id": "0NLz3BUd9UU",
+   "youtube_t": "2026-12-08T15:04:05-03:00"
+  },
+  "20261208-145722-heres-the-latest": {
+   "id": "20261208-145722-heres-the-latest",
+   "estado": "aprobado",
+   "creado": "2026-12-08T15:01:08-03:00",
+   "programado": "2026-12-08T15:01:08-03:00",
+   "hora": "14:55",
+   "noticia": {
+    "id": "1b4b9bd66a",
+    "titulo": "Here’s the latest.",
+    "fuente": "The New York Times",
+    "fuentes": [
+     "The New York Times",
+     "Bergen Record",
+     "The Independent",
+     "WTVA",
+     "Norwalk Hour",
+     "Yahoo",
+     "AL.com",
+     "Idaho State Journal",
+     "Audacy",
+     "New York Post",
+     "Midland Daily News",
+     "CNN",
+     "The Hill",
+     "JournalArta",
+     "ABC27",
+     "Cleveland.com",
+     "OregonLive.com",
+     "Lehighvalleylive.com",
+     "The Washington Post"
+    ],
+    "link": "https://www.nytimes.com/live/2026/12/08/us/aoc-senate-2028-president/aoc-senate-2028-president",
+    "tema": "politica"
+   },
+   "guion": {
+    "elegida": 0,
+    "gancho_pantalla": "DEMOCRATS CONFESS TRUTH ON AUDIO",
+    "beats": [
+     {
+      "visual": "gancho",
+      "voz": "Did you hear what the Democrats just admitted on Pod Save America about voters?",
+      "imagen": "auto-chuck-schumer",
+      "extras": [
+       "auto-ballot-box-voting-election-2",
+       "auto-chuck-schumer-2"
+      ]
+     },
+     {
+      "visual": "clip",
+      "clip": "clip-pod-save-america-20261206-0",
+      "parte": 1,
+      "voz": "",
+      "texto_parte": "is, you know, if you like look and you ask voters, what's their top issue? Uh, almost every subgroup you can imagine says the cost of living, you know, young voters, old voters, you know, uh, uh, Latino voters, whatever, uh, and the one exception",
+      "_nombrados": []
+     },
+     {
+      "visual": "ironia",
+      "voz": "Hold up right there. Every normal American family is focused on paying for basic everyday groceries.",
+      "pantalla": "HOLD UP",
+      "sello": "PAUSE",
+      "imagen": "auto-supermarket-aisle-shopping-cart",
+      "extras": [
+       "auto-supermarket-aisle-shopping-cart-2"
+      ]
+     },
+     {
+      "visual": "clip",
+      "clip": "clip-pod-save-america-20261206-0",
+      "parte": 2,
+      "voz": "",
+      "texto_parte": "is the 0.7% of the population that is donated to a Democratic campaign in the last year. For them, climate change is number one, and I think cost of living is like number 11. Uh, and so what that means is that these politically",
+      "_nombrados": []
+     },
+     {
+      "visual": "dato",
+      "voz": "And no wonder. Under Joe Biden, inflation peaked at 9.1% in June 2022, pushing overall prices up 21.4%.",
+      "valor": "21.4%",
+      "etiqueta": "Biden Total Inflation",
+      "direccion": "sube"
+     },
+     {
+      "visual": "comparacion",
+      "voz": "For working voters, inflation was crisis number one. But for Democratic campaign donors, cost of living ranked way down at number 11.",
+      "izq": {
+       "titulo": "Working Voters",
+       "valor": "Top Issue"
+      },
+      "der": {
+       "titulo": "Party Donors",
+       "valor": "Issue #11"
+      }
+     },
+     {
+      "visual": "ironia",
+      "voz": "They literally confessed that the party caters to less than 1% of wealthy donors while ignoring real inflation.",
+      "pantalla": "OUT OF TOUCH",
+      "sello": "BUSTED",
+      "imagen": "auto-supermarket-aisle-shopping-cart-3",
+      "extras": [
+       "auto-supermarket-aisle-shopping-cart-4"
+      ]
+     },
+     {
+      "visual": "pregunta",
+      "voz": "Are Democrats listening to struggling working families, or are they only answering to their wealthy donors?",
+      "pantalla": "WHO DO THEY REALLY SERVE?",
+      "imagen": "auto-chuck-schumer-3"
+     }
+    ],
+    "caption": "Pod Save America host admits Democratic donors care about climate change while everyday voters care about cost of living. 📈\n\nUnder Biden, prices jumped 21.4% in total, but high-dollar donors ranked inflation as issue #11.\n\nAre Democrats listening to struggling working families, or are they only answering to their wealthy donors?",
+    "hashtags": [
+     "#PodSaveAmerica",
+     "#Inflation",
+     "#CostOfLiving",
+     "#Economy",
+     "#USPolitics"
+    ],
+    "titulo_youtube": "Democrats Caught On Audio Admitting They Ignore Inflation",
+    "es_humor": false,
+    "foto_que_falta": ""
+   },
+   "estilo": {
+    "tono": "ironia_seca",
+    "gancho": "te_acordas",
+    "cierre": "pregunta_directa",
+    "duracion": "medio",
+    "angulo": "clip",
+    "argentina": false,
+    "imagenes": "con"
+   },
+   "motor_guion": "gemini-3.5-flash",
+   "voz": "gemini:Charon",
+   "tema_visual": "leon",
+   "duracion": 59.02,
+   "potencial": 0.9365,
+   "caption": "Pod Save America host admits Democratic donors care about climate change while everyday voters care about cost of living. 📈\n\nUnder Biden, prices jumped 21.4% in total, but high-dollar donors ranked inflation as issue #11.\n\nAre Democrats listening to struggling working families, or are they only answering to their wealthy donors?\n\n📰 Source: The New York Times, Bergen Record, The Independent\n🎧 Audio: Pod Save America\n🎧 Audio: Pod Save America\n🇦🇷 Roasted from Argentina · an outsider's take on American politics\n\n#PodSaveAmerica #Inflation #CostOfLiving #Economy #USPolitics #Trump #Politics #Democrats #News",
+   "titulo_youtube": "Democrats Caught On Audio Admitting They Ignore Inflation",
+   "trial": true,
+   "musica": "downtown-day.mp3",
+   "brazos": [
+    [
+     "tema",
+     "politica"
+    ],
+    [
+     "tono",
+     "ironia_seca"
+    ],
+    [
+     "gancho_tipo",
+     "te_acordas"
+    ],
+    [
+     "cierre",
+     "pregunta_directa"
+    ],
+    [
+     "duracion",
+     "largo"
+    ],
+    [
+     "hora",
+     "14:55"
+    ],
+    [
+     "voz",
+     "gemini:Charon"
+    ],
+    [
+     "tema_visual",
+     "leon"
+    ],
+    [
+     "angulo",
+     "clip"
+    ],
+    [
+     "imagenes",
+     "con"
+    ]
+   ],
+   "prueba": false,
+   "ola": {
+    "canal": "Brian Tyler Cohen",
+    "bando": "opositores",
+    "video": "https://youtu.be/cizccJ0Xa4g",
+    "titulo": "BREAKING: MAJOR update at Supreme Court",
+    "x": 2.8,
+    "horas": 2.9
+   },
+   "issue": 18
   }
  },
  "brazos": {
@@ -1167,7 +1366,7 @@
    "leon": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    },
    "diario": {
     "ok": 0.0,
@@ -1199,7 +1398,7 @@
    "largo": {
     "ok": 3.0,
     "mal": 0.0,
-    "usos": 2,
+    "usos": 3,
     "sembrado": true
    },
    "extendido": {
@@ -1224,7 +1423,7 @@
    "ironia_seca": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 2
+    "usos": 3
    },
    "burla_exagerada": {
     "ok": 0.0,
@@ -1266,7 +1465,7 @@
    "te_acordas": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 2
+    "usos": 3
    },
    "spoiler": {
     "ok": 0.0,
@@ -1278,7 +1477,7 @@
    "pregunta_directa": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 3
+    "usos": 4
    },
    "eleccion_binaria": {
     "ok": 0.0,
@@ -1310,7 +1509,7 @@
    "gemini:Charon": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 2
+    "usos": 3
    },
    "gemini:Orus": {
     "ok": 0.0,
@@ -1327,7 +1526,7 @@
    "politica": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    }
   },
   "hora": {
@@ -1355,6 +1554,11 @@
     "ok": 0.0,
     "mal": 0.0,
     "usos": 1
+   },
+   "14:55": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 1
    }
   },
   "angulo": {
@@ -1376,7 +1580,7 @@
    "clip": {
     "ok": 2.0,
     "mal": 0.0,
-    "usos": 3,
+    "usos": 4,
     "sembrado": true
    },
    "antes_ahora": {
@@ -1394,7 +1598,7 @@
    "con": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 6
+    "usos": 7
    }
   }
  },
@@ -1414,7 +1618,8 @@
   "03de181a69",
   "13a79b7c61",
   "b12962fa8c",
-  "911eb99a1f"
+  "911eb99a1f",
+  "1b4b9bd66a"
  ],
  "placas": {
   "placa-20261207-022637-chuck-schumer-announces-": {

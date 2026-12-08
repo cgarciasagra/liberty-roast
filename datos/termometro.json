@@ -1,7 +1,23 @@
 {
- "actualizado": "2026-12-08T13:45:59-03:00",
+ "actualizado": "2026-12-08T14:54:19-03:00",
  "ids": {},
  "afines": [
+  {
+   "canal": "Fox News",
+   "titulo": "Mike Waltz vows to ‘take on the media’ ahead of WH press role"
+  },
+  {
+   "canal": "Fox News",
+   "titulo": "Trump warns government shutdown could impact Ukraine"
+  },
+  {
+   "canal": "Fox News",
+   "titulo": "Man dies after stabbing in Bronx subway station"
+  },
+  {
+   "canal": "Fox News",
+   "titulo": "Yingst: The situation is DIRE for Iran"
+  },
   {
    "canal": "Fox News",
    "titulo": "Dr Oz details use of wigs, dresses in alleged $730M fraud scheme"
@@ -19,20 +35,12 @@
    "titulo": "Suspect in police chief’s death is in US illegally, DHS says"
   },
   {
-   "canal": "Fox News",
-   "titulo": "Treasury Secretary Bessent details Operation Economic Outcast"
+   "canal": "Ben Shapiro",
+   "titulo": "AOC Is Running for Senate. Eat the Rich Is the Platform."
   },
   {
-   "canal": "Fox News",
-   "titulo": "WATCH: French billionaire SLAPPED as he arrives for corruption trial"
-  },
-  {
-   "canal": "Fox News",
-   "titulo": "Iran orders NATIONWIDE SHUTDOWN over fuel crisis"
-  },
-  {
-   "canal": "Fox News",
-   "titulo": "BREAKING: AOC announces 2028 Senate bid"
+   "canal": "Ben Shapiro",
+   "titulo": "This was probably the most predictable thing ever"
   },
   {
    "canal": "Ben Shapiro",
@@ -59,14 +67,6 @@
    "titulo": "This goes for anyone"
   },
   {
-   "canal": "Ben Shapiro",
-   "titulo": "The NYC Subway Killing: What Everyone Knows and Nobody Will Say"
-  },
-  {
-   "canal": "Ben Shapiro",
-   "titulo": "You'll never guess who the Left blamed..."
-  },
-  {
    "canal": "The Daily Wire",
    "titulo": "They actually think this makes sense"
   },
@@ -76,6 +76,22 @@
   }
  ],
  "opositores": [
+  {
+   "canal": "CNN",
+   "titulo": "Trump calls for ‘retribution’ in New York subway beating death"
+  },
+  {
+   "canal": "CNN",
+   "titulo": "Man recalls surviving terrifying crocodile attack"
+  },
+  {
+   "canal": "CNN",
+   "titulo": "Japan’s prime minister defends hair and makeup campaign expenses"
+  },
+  {
+   "canal": "CNN",
+   "titulo": "Ruby Franke's children describe abuse they say they were subjected to by their mother"
+  },
   {
    "canal": "CNN",
    "titulo": "Police caught demanding money from South Korean vlogger"
@@ -93,20 +109,8 @@
    "titulo": "As Kyiv freezes, Trump threatens to cut US support"
   },
   {
-   "canal": "CNN",
-   "titulo": "AOC announces 2028 Senate run"
-  },
-  {
-   "canal": "CNN",
-   "titulo": "Andrew Garfield & Jesse Eisenberg on ‘The Social Network’ | Variety & CNN Actors on Actors"
-  },
-  {
-   "canal": "CNN",
-   "titulo": "Flowers and prayers at vigil for murdered Brooklyn chef"
-  },
-  {
-   "canal": "CNN",
-   "titulo": "AOC announces 2028 Senate run"
+   "canal": "MSNBC",
+   "titulo": "‘Good move’: Joe praises AOC’s Senate run"
   },
   {
    "canal": "MSNBC",
@@ -135,51 +139,46 @@
   {
    "canal": "MSNBC",
    "titulo": "BREAKING: AOC announces 2028 plans"
-  },
-  {
-   "canal": "MSNBC",
-   "titulo": "Has AI Made Math…OBSOLETE? with Prof. Steven Strogatz"
   }
  ],
  "tendencias": [
-  "keisha lance",
-  "dark energy",
-  "melania trump kennedy center honors outfit",
-  "barcelona - espanyol",
-  "barcelona vs espanyol",
-  "2026 college football underperforming teams",
-  "frank miller",
-  "carey hart",
-  "andrew van ginkel",
-  "aircraft pilot"
+  "congress government shutdown",
+  "vevo",
+  "real madrid - madrid",
+  "megaspeed",
+  "elon musk spacex stock sale",
+  "mtg star wars",
+  "discord checkpoint 2026",
+  "nano banana 3",
+  "viking - feyenoord",
+  "wsl"
  ],
  "estado": {
   "Fox News": 15,
-  "Ben Shapiro": 8,
+  "Ben Shapiro": 10,
   "The Daily Wire": 2,
   "CNN": 15,
   "MSNBC": 15,
   "Google Tendencias": 10
  },
  "calientes": {
-  "aoc": 5.6,
-  "trump": 5.2,
-  "announces": 3.8,
-  "2028": 3.8,
-  "senate": 3.6,
-  "run": 2.8,
-  "details": 2.4,
-  "barcelona": 2.4,
-  "espanyol": 2.4,
-  "andrew": 2.2,
+  "trump": 5.8,
+  "aoc": 3.6,
+  "senate": 2.6,
+  "death": 2.6,
+  "government": 2.0,
+  "shutdown": 2.0,
+  "hair": 2.0,
   "nvidia": 2.0,
+  "joe": 2.0,
   "huang": 2.0,
+  "ukraine": 1.8,
+  "subway": 1.8,
+  "man": 1.8,
   "alleged": 1.8,
-  "chef": 1.8,
+  "run": 1.8,
+  "beating": 1.8,
   "police": 1.8,
-  "breaking": 1.8,
-  "nyc": 1.6,
-  "death": 1.6,
-  "what": 1.6
+  "details": 1.6
  }
 }
