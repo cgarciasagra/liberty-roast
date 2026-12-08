@@ -6,7 +6,7 @@ VOZ EN OFF GRATIS · voces neuronales argentinas de Microsoft (edge-tts, sin cla
 - Genera cada frase por separado y saca el momento exacto de cada palabra: con eso se hacen
   los subtítulos "karaoke" (la palabra que se dice se ilumina), que es lo que más retiene.
 """
-import asyncio, os, re, base64, subprocess, json
+import asyncio, os, re, base64, subprocess, json, time
 from .comun import duracion, log, norm
 
 # Cómo se dicen los nombres (se escribe con tilde donde va el acento: "Miléi", no "Mílei")
@@ -200,6 +200,9 @@ def guion_actuado(beats, voz_gemini, destino_wav, c):
                 r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=180)
             if r.status_code == 400 and "nstruction" in r.text:   # el modelo no acepta instrucción de sistema: solo el guion
                 body.pop("systemInstruction")
+                r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=180)
+            if r.status_code >= 500:   # error pasajero de Google: un reintento con el mismo modelo antes de pasar al siguiente
+                time.sleep(15)
                 r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=180)
             if r.status_code in (400, 404, 429):
                 ultimo = "%s: %s" % (modelo, r.text[:160]); continue

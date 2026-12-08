@@ -58,6 +58,7 @@ def efectos():
         "whoosh": "anoisesrc=d=0.45:c=pink:a=0.9,highpass=f=600,lowpass=f=6000,afade=t=in:d=0.18,afade=t=out:st=0.18:d=0.27",
         "golpe": "sine=f=58:d=0.6,volume=2.2,afade=t=out:st=0.03:d=0.57",
         "pop": "sine=f=880:d=0.09,afade=t=out:st=0.01:d=0.08",
+        "pip": "sine=f=1320:d=0.07,volume=0.6,afade=t=in:d=0.005,afade=t=out:st=0.02:d=0.05",
     }
     out = {}
     for k, f in fx.items():
@@ -83,7 +84,7 @@ def armar_audio(partes, eventos, fin, destino, c):
         for j, (k, t) in enumerate(eventos):
             ins += ["-i", fx[k]]
             ms = int(max(0, t) * 1000)
-            vol = {"whoosh": 0.35, "golpe": 0.55, "pop": 0.25}[k]
+            vol = {"whoosh": 0.35, "golpe": 0.55, "pop": 0.25, "pip": 0.22}.get(k, 0.3)
             flt.append("[%d:a]aresample=48000,aformat=channel_layouts=mono,volume=%.2f,adelay=%d|%d[e%d]" % (n + j, vol, ms, ms, j))
         flt.append("".join("[e%d]" % j for j in range(len(eventos))) + "amix=inputs=%d:normalize=0,apad[fx]" % len(eventos))
         flt.append("[voz][fx]amix=inputs=2:normalize=0:duration=first[vozfx]")
@@ -360,11 +361,19 @@ def armar_spec(rid, g, noticia, tiempos, palabras, fin, tema, c):
     otros = len(noticia.get("fuentes", [])) - 1
     fuente = noticia["fuente"] + (" + %d more" % otros if otros > 0 else "")
     return {"id": rid, "dur": fin, "tema": tema, "marca": c["marca"], "fuente": fuente, "gancho_pantalla": g.get("gancho_pantalla", ""),
+            "estilo": c["video"].get("estilo", "serio"),
             "words": palabras, "beats": beats}
 
 
 def eventos_sonido(spec):
     ev = []
+    if spec.get("estilo") == "serio":
+        # un sonido, un propósito: un "pip" corto SOLO cuando entra un dato, una cifra o una comparación; nada en cada corte
+        ult = -99
+        for b in spec["beats"][1:]:
+            if b.get("visual") in ("dato", "comparacion") and b["t0"] - ult > 6:
+                ev.append(("pip", b["t0"] + 0.05)); ult = b["t0"]
+        return ev
     for b in spec["beats"][1:]:
         ev.append(("whoosh", b["t0"] - 0.12))
         if b.get("visual") == "ironia" and b.get("sello"):

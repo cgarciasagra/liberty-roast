@@ -258,6 +258,7 @@ def main():
         if reint[k] >= 3:
             _cerrar(cm)
     ensayo, informe = R["ensayo"], []
+    resumen = {"publicaciones": len(reels), "nuevos": 0, "respondidos": 0, "errores_lectura": 0}
     for r in sorted(reels, key=lambda x: x["publicado"], reverse=True):
         if cont["n"] >= R["max_por_dia"]:
             break
@@ -267,6 +268,8 @@ def main():
                 cands += _recolectar(r, red, tok, c, est, propio)
             except Exception as e:
                 log("No pude leer comentarios %s de %s: %s" % (red, r["id"], str(e)[:200]))
+                resumen["errores_lectura"] += 1
+        resumen["nuevos"] += len(cands)
         hechos = r.setdefault("respuestas", 0)
         lugar = max(0, min(R["max_por_reel"] - hechos, R["max_por_dia"] - cont["n"]))
         cands = sorted(cands, key=lambda x: -(x.get("likes") or 0))[:lugar]
@@ -306,12 +309,18 @@ def main():
             r["respuestas"] = r.get("respuestas", 0) + 1
             cont["n"] += 1
             _cerrar(cm); resueltos.add(i)
+            resumen["respondidos"] += 1
             log("Respondí (%s, %s): %s" % (cm["red"], x.get("tipo"), resp))
             guardar_estado(est)
             time.sleep(random.uniform(*R["pausa_segundos"]))
         for j, cm in enumerate(cands):
             if j not in resueltos:
                 _fallo(cm)
+    # siempre deja constancia de qué hizo (antes, si no había nada nuevo, no escribía nada y parecía que no andaba)
+    log("Comentarios: %d publicaciones revisadas (últimas %.0f h) · %d comentarios nuevos · %d respondidos ahora · %d hoy%s"
+        % (resumen["publicaciones"], R["horas"], resumen["nuevos"], resumen["respondidos"], cont["n"],
+           " · %d redes no se pudieron leer" % resumen["errores_lectura"] if resumen["errores_lectura"] else ""))
+    est["comentarios_ultimo"] = dict(resumen, t=iso())
     est["comentarios_vistos"] = est.get("comentarios_vistos", [])[-6000:]
     for k in list(reint):
         if k in est["comentarios_vistos"]:

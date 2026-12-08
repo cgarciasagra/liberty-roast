@@ -51,6 +51,7 @@ RETENTION IS EVERYTHING (YouTube pays per minute watched):
 LENGTH (very important, YouTube only pays mid-roll ads from 8 minutes): between %d and %d spoken words in total (all 'voz' together).
 To get there: the cold open chapter has 6 to 8 blocks; EACH story chapter has %d to %d blocks; EVERY 'voz' has 18 to 32 words.
 That is at least %d blocks in total. Chapters: the first is the cold open + menu, then one per story.
+VARIETY: at most ONE 'titular' (newspaper headline card) per chapter; alternate 'dato', 'comparacion', 'cita', 'lista' and 'ironia' so the screen keeps changing.
 
 STORIES (with full text when available):
 %s
@@ -102,6 +103,7 @@ LA RETENCIÓN ES TODO (YouTube paga por minuto visto):
 LARGO (muy importante, YouTube paga anuncios en el medio recién desde los 8 minutos): entre %d y %d palabras habladas en total (todas las 'voz' juntas).
 Para llegar: el capítulo de apertura tiene 6 a 8 bloques; CADA capítulo de historia tiene %d a %d bloques; CADA 'voz' tiene 18 a 32 palabras.
 O sea, al menos %d bloques en total. Capítulos: el primero es la apertura + menú, después uno por historia.
+VARIEDAD: como máximo UN bloque 'titular' (la tarjeta del diario) por capítulo; alterná 'dato', 'comparacion', 'cita', 'lista' e 'ironia' para que la pantalla cambie todo el tiempo.
 
 HISTORIAS (con el texto completo cuando está):
 %s
@@ -364,6 +366,13 @@ def reparar(ep, problemas):
             nuevos.append(b)
         ch["beats"] = nuevos
     ep["capitulos"] = [ch for ch in caps if ch.get("beats")]
+    # el texto de la miniatura también se verifica: si el número rechazado está ahí, se saca esa palabra
+    # (el 08/12 Liberty perdió el episodio 4 veces por un "100" que estaba en la miniatura, no en el guion)
+    m = ep.get("miniatura") or {}
+    for k2 in ("texto", "dato"):
+        if m.get(k2) and any(k and re.search(r"(?<![\d.,])" + re.escape(k) + r"(?!\d)", norm(str(m[k2]))) for k in claves):
+            quedan = [w for w in str(m[k2]).split() if not re.search(r"\d", w)]
+            m[k2] = " ".join(quedan) if k2 == "texto" and len(quedan) >= 2 else ""
     return ep
 
 
@@ -418,7 +427,7 @@ def escribir(c, est, items, dichos, L, idi):
             ep2 = reparar(ep, problemas)
             if ep2:
                 b2, m2 = _aplanar(ep2)
-                g2 = {"beats": b2, "gancho_pantalla": g["gancho_pantalla"]}
+                g2 = {"beats": b2, "gancho_pantalla": (ep2.get("miniatura") or {}).get("texto", "")}
                 p2 = [p for p in guion.verificar(g2, pseudo, "largo", c) if not re.search(r"words and a|palabras y un|para un reel|Clip ", p)]
                 if not p2:
                     log("Episodio reparado: saqué %d bloques con datos que no estaban en la fuente" % (len(beats) - len(b2)))
@@ -470,10 +479,22 @@ def grabar(g, marcas, rid, c, sin_voz=False):
         voz_g = random.choice(voces)
         try:
             partes, palabras, tiempos, t = [], [], [], t0
-            for j, toma in enumerate(tomas):
+            cola, j, partidas = list(tomas), 0, 0
+            while cola:
+                toma = cola.pop(0)
                 habla = [beats[i] for i in toma]
-                wav = os.path.join(SALIDA, "%s-t%02d.wav" % (rid, j))
-                voz.guion_actuado(habla, voz_g, wav, c)
+                wav = os.path.join(SALIDA, "%s-t%02d.wav" % (rid, j)); j += 1
+                try:
+                    voz.guion_actuado(habla, voz_g, wav, c)
+                except Exception as e:
+                    # un error de Google en una toma NO pasa todo el episodio a la voz de respaldo (el 08/12 Vara salió
+                    # entero con la voz de Microsoft por un solo error 500): la toma se parte en dos y se graba de nuevo
+                    if len(toma) >= 4 and partidas < 8:
+                        partidas += 1
+                        log("Toma %d falló (%s): la grabo en dos partes" % (j, str(e)[:100]))
+                        cola[:0] = [toma[:len(toma) // 2], toma[len(toma) // 2:]]
+                        continue
+                    raise
                 for i, (a, z) in zip(toma, voz.cortar_en_bloques(wav, habla)):
                     mp3 = os.path.join(SALIDA, "%s-b%03d.mp3" % (rid, i))
                     producir.cortar_bloque(wav, a, z, mp3)
@@ -801,6 +822,16 @@ def producir(prueba=False):
     tema = os.environ.get("VL_TEMA") or aprender.elegir(est, "tema_visual", c["video"]["temas_visuales"])
     spec = P.armar_spec(rid, g, pseudo, tiempos, palabras, fin, tema, c)
     spec["formato"] = "h"
+    # cartel de apertura: "RESUMEN DEL DÍA · MARTES 8 DE DICIEMBRE" (los primeros segundos: el espectador sabe qué está viendo)
+    if estudio._idioma(c) == "en":
+        from zoneinfo import ZoneInfo
+        hoy_et = ahora().astimezone(ZoneInfo("America/New_York"))
+        spec["resumen"] = "TODAY'S RUNDOWN · " + hoy_et.strftime("%A, %B ") .upper() + str(hoy_et.day)
+    else:
+        dias = ["LUNES", "MARTES", "MIÉRCOLES", "JUEVES", "VIERNES", "SÁBADO", "DOMINGO"]
+        meses = ["ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO", "JULIO", "AGOSTO", "SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE"]
+        h = ahora()
+        spec["resumen"] = "RESUMEN DEL DÍA · %s %d DE %s" % (dias[h.weekday()], h.day, meses[h.month - 1])
     capitulos = []
     for i, tit, hist in marcas:
         t_ini = 0.0 if not capitulos else round(tiempos[i][0], 2)

@@ -68,6 +68,81 @@ def nombres_indefinidos(arb):
     ok("nombres revisados")
 
 
+def nombres_por_funcion(arb):
+    """Un nombre importado DENTRO de otra función no existe en esta (ej. 'time' en voz.py, 08/12)."""
+    def ligados(nodo, raiz=False):
+        out = set()
+        cuerpo = nodo.body if raiz else [nodo]
+        for x in ast.walk(nodo) if not raiz else []:
+            pass
+        pila = list(cuerpo) if raiz else list(ast.iter_child_nodes(nodo))
+        while pila:
+            x = pila.pop()
+            if isinstance(x, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                out.add(x.name)
+                if not raiz:
+                    continue   # lo de adentro de una función anidada es de ella
+                continue
+            if isinstance(x, ast.Lambda):
+                continue
+            if isinstance(x, ast.Name) and isinstance(x.ctx, (ast.Store, ast.Del)):
+                out.add(x.id)
+            elif isinstance(x, ast.arg):
+                out.add(x.arg)
+            elif isinstance(x, (ast.Import, ast.ImportFrom)):
+                for al in x.names:
+                    out.add((al.asname or al.name).split(".")[0])
+            elif isinstance(x, ast.ExceptHandler) and x.name:
+                out.add(x.name)
+            elif isinstance(x, (ast.Global, ast.Nonlocal)):
+                out.update(x.names)
+            pila.extend(ast.iter_child_nodes(x))
+        return out
+    base = set(dir(builtins)) | {"__file__", "__name__", "__doc__"}
+    for n, (f, t) in arb.items():
+        modulo = ligados(t, raiz=True) | base
+
+        def revisar(fn, afuera):
+            propios = ligados(fn) | {a.arg for a in ast.walk(fn.args) if isinstance(a, ast.arg)} if not isinstance(fn, ast.Lambda) else set()
+            visibles = afuera | propios
+            pila = list(ast.iter_child_nodes(fn))
+            while pila:
+                x = pila.pop()
+                if isinstance(x, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    revisar(x, visibles); continue
+                if isinstance(x, ast.Lambda):
+                    revisar_lambda(x, visibles); continue
+                if isinstance(x, (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)):
+                    comp = {y.id for g in x.generators for y in ast.walk(g.target) if isinstance(y, ast.Name)}
+                    for y in ast.walk(x):
+                        if isinstance(y, ast.Name) and isinstance(y.ctx, ast.Load) and y.id not in visibles | comp | modulo:
+                            mal("vl/%s.py línea %d: '%s' no existe en la función %s()" % (n, y.lineno, y.id, getattr(fn, "name", "lambda")))
+                    continue
+                if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Load) and x.id not in visibles | modulo:
+                    mal("vl/%s.py línea %d: '%s' no existe en la función %s()" % (n, x.lineno, x.id, getattr(fn, "name", "lambda")))
+                pila.extend(ast.iter_child_nodes(x))
+
+        def revisar_lambda(lm, afuera):
+            vis = afuera | {a.arg for a in ast.walk(lm.args) if isinstance(a, ast.arg)}
+            for y in ast.walk(lm.body):
+                if isinstance(y, ast.Name) and isinstance(y.ctx, ast.Load) and y.id not in vis | modulo:
+                    if not any(isinstance(z, (ast.ListComp, ast.GeneratorExp, ast.SetComp, ast.DictComp)) for z in ast.walk(lm.body)):
+                        mal("vl/%s.py línea %d: '%s' no existe en una lambda" % (n, y.lineno, y.id))
+
+        for x in t.body:
+            if isinstance(x, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                revisar(x, set())
+            elif isinstance(x, ast.ClassDef):
+                for y in x.body:
+                    if isinstance(y, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                        revisar(y, set())
+            elif isinstance(x, (ast.If, ast.Try)):
+                for y in ast.walk(x):
+                    if isinstance(y, (ast.FunctionDef, ast.AsyncFunctionDef)) and any(y in getattr(x, k, []) for k in ("body", "orelse", "finalbody")):
+                        revisar(y, set())
+    ok("nombres por función revisados")
+
+
 def firmas(arb):
     defs = {}
     for n, (f, t) in arb.items():
@@ -282,6 +357,7 @@ def main():
     arb = _arboles()
     compilar_e_importar(arb)
     nombres_indefinidos(arb)
+    nombres_por_funcion(arb)
     firmas(arb)
     configuracion()
     try:
