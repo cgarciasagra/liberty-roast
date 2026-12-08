@@ -17,6 +17,8 @@ jobs:
       contents: write
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       VL_SHARD: ${{ matrix.shard }}
       VL_SHARDS: 5

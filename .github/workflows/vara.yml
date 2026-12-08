@@ -17,13 +17,14 @@ on:
     - cron: "50 14,18,22,1,4 * * *"   # responder comentarios
     - cron: "7 11-23/2,1,3 * * *"     # cada 2 h de 07:07 a 23:07 ET · modo ola (si un referente se dispara, reel YA)
     - cron: "0 1 * * 1"               # domingo 20:00 ET · resumen semanal
+    - cron: "5,35 * * * *"            # cada 30 min, intercalado con la red de seguridad · respuestas rápidas a comentarios
     - cron: "20,50 * * * *"           # cada 30 min · red de seguridad: publica lo pendiente y produce si un horario quedó sin reel
   workflow_dispatch:
     inputs:
       tarea:
         description: "¿Qué hacer?"
         type: choice
-        options: [diagnostico, auto, muestra, radar, estudio, ola, semanal, termometro, producir, producir-ahora, placa, publicar, medir, comentarios, fotos, borrar, clips]
+        options: [diagnostico, auto, comentarios-rapido, muestra, radar, estudio, ola, semanal, termometro, producir, producir-ahora, placa, publicar, medir, comentarios, fotos, borrar, clips]
         default: diagnostico
       objetivo:
         description: "Solo para 'borrar': número de issue o id de la publicación"
@@ -39,6 +40,8 @@ jobs:
       issues: write
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
       YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
@@ -70,6 +73,7 @@ jobs:
             "7 11-23/2,1,3 * * *") T=ola ;;
             "0 1 * * 1") T=semanal ;;
             "20,50 * * * *") T=auto ;;
+            "5,35 * * * *") T=comentarios-rapido ;;
           esac
           echo "tarea=$T" >> $GITHUB_OUTPUT
           echo "Tarea: $T"
@@ -109,6 +113,7 @@ jobs:
             semanal)        python -m vl.semanal ;;
             medir)          python -m vl.medir; python -m vl.placas medir ;;
             comentarios)    python -m vl.comentarios; python -m vl.medir; python -m vl.placas medir ;;
+            comentarios-rapido) VL_COMENT_HORAS=24 python -m vl.comentarios ;;
             *)              python -m vl.diagnostico ;;
           esac
       - name: Avisar si algo falló
