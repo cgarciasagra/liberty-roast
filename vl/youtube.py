@@ -116,8 +116,17 @@ def a_lista(video_id, titulo, descripcion=""):
         lid = r.json()["id"]
         estado[titulo] = lid
         guardar_json(os.path.join(DATOS, "listas_yt.json"), estado)
-    r = requests.post("https://www.googleapis.com/youtube/v3/playlistItems", params={"part": "snippet"}, headers=h, timeout=60,
-                      json={"snippet": {"playlistId": lid, "position": 0, "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
+    ya = requests.get("https://www.googleapis.com/youtube/v3/playlistItems", headers=h, timeout=60,
+                      params={"part": "id", "playlistId": lid, "videoId": video_id, "maxResults": 1})
+    if ya.status_code < 400 and ya.json().get("items"):
+        return   # ya estaba en la lista
+    for intento in range(3):   # YouTube a veces contesta 409 "operation aborted" justo después de subir: se reintenta
+        r = requests.post("https://www.googleapis.com/youtube/v3/playlistItems", params={"part": "snippet"}, headers=h, timeout=60,
+                          json={"snippet": {"playlistId": lid, "position": 0, "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
+        if r.status_code < 400 or (r.status_code != 409 and r.status_code < 500):
+            break
+        import time
+        time.sleep(20 * (intento + 1))
     if r.status_code >= 400:
         raise RuntimeError(r.text[:200])
     log("Agregado a la lista '%s'" % titulo)

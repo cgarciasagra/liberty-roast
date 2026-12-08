@@ -917,8 +917,10 @@ def publicar(rid, video, mini):
                     log("No pude subir el avance:", str(e)[:200])
             try:   # lista de episodios: el siguiente arranca solo y suma tiempo de sesión
                 youtube.a_lista(vid, L.get("lista", "Daily Episodes"), L.get("lista_desc", ""))
+                v["en_lista"] = True
             except Exception as e:
-                log("No pude agregar el episodio a la lista (¿falta el permiso nuevo del token?):", str(e)[:160])
+                log("No pude agregar el episodio a la lista (se reintenta en la próxima corrida):", str(e)[:160])
+                v["lista_pendiente"] = L.get("lista", "Daily Episodes")
             try:
                 youtube.miniatura(vid, mini)
             except Exception as e:
@@ -1029,8 +1031,18 @@ def reintentar_miniaturas(c):
     todavía no estaba verificado por teléfono: en cuanto YouTube lo permite, se les pone la miniatura propia."""
     from . import youtube, imagenes
     d = leer()
+    if not youtube.activo():
+        return
+    L = (c.get("largo") or {})
+    for v in [v for v in d["videos"].values() if v.get("youtube_id") and not v.get("en_lista") and not v.get("youtube_privado")][-4:]:
+        try:   # episodios que no entraron a la lista por un error pasajero de YouTube (si ya está, no se duplica)
+            youtube.a_lista(v["youtube_id"], v.get("lista_pendiente") or L.get("lista", "Daily Episodes"), L.get("lista_desc", ""))
+            v.pop("lista_pendiente", None); v["en_lista"] = True
+        except Exception as e:
+            log("Lista todavía pendiente en %s: %s" % (v["youtube_id"], str(e)[:120]))
+    guardar(d)
     pend = [v for v in d["videos"].values() if v.get("miniatura_pendiente") and v.get("youtube_id") and not v.get("youtube_privado")]
-    if not pend or not youtube.activo():
+    if not pend:
         return
     cat = imagenes.catalogo()
     for v in pend[-3:]:
