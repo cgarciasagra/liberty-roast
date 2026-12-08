@@ -70,7 +70,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .beat.consello .centro{top:120px}
 .beat.consello.conimg .centro{height:300px}
 .beat.consello .sello{top:-6px;font-size:70px;border-width:9px;padding:2px 24px}
-.cred{position:absolute;z-index:6;left:34px;bottom:4px;font-size:19px;font-weight:600;color:rgba(255,255,255,.72);background:rgba(0,0,0,.35);padding:4px 10px;border-radius:6px;max-width:700px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cred{display:none}
+#credG{position:absolute;z-index:7;left:30px;bottom:6px;font-size:15px;font-weight:500;color:rgba(255,255,255,.55);background:rgba(0,0,0,.22);padding:2px 8px;border-radius:5px;max-width:560px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0}
+/* créditos chicos y abajo, para que no tapen el video (pedido del dueño): la fuente de la noticia va abajo a la derecha */
+html:not(.h) #fuente{position:fixed;z-index:7;right:30px;bottom:6px;top:auto;font-size:15px;font-weight:500;opacity:1;color:rgba(255,255,255,.55);background:rgba(0,0,0,.22);padding:2px 8px;border-radius:5px;max-width:420px}
 .citabox{position:relative;background:#fbf8f1;color:#111;border-radius:22px;padding:34px 42px 26px;box-shadow:0 22px 44px rgba(0,0,0,.55);width:940px;box-sizing:border-box;transform-origin:50% 60%}
 .citabox .cq{position:absolute;left:14px;top:-70px;font-family:Bitter;font-size:210px;line-height:1;color:var(--ac2)}
 .beat.conimg .citabox .cq{top:-34px;left:-6px;font-size:130px}
@@ -126,7 +129,7 @@ html.h,html.h body{width:1920px;height:1080px}
 .h #capi i{flex:1;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden;position:relative}
 .h #capi i b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ac)}
 .h #prog{display:none}
-.h .cred{left:90px;bottom:14px}
+.h #credG{left:90px;bottom:44px;font-size:20px;max-width:900px}
 .h .beat.conimg .centro{right:900px}
 .h .stk{left:76%}
 .h #subs .s{margin:0 .24em}
@@ -137,7 +140,7 @@ html.h,html.h body{width:1920px;height:1080px}
 <div id="escena"></div>
 <div id="subs"></div>
 <div id="prog"></div><div id="capi"></div>
-<div id="top"><div id="marca"><img id="logo" src="logo.png" alt=""><span id="marcaT"></span></div><div id="fuente"></div></div>
+<div id="top"><div id="marca"><img id="logo" src="logo.png" alt=""><span id="marcaT"></span></div><div id="fuente"></div></div><div id="credG"></div>
 <div id="brillo"></div><div class="onda" id="onda"></div><div id="flash"></div>
 </div>
 <script src="spec/__ID__.js"></script>
@@ -327,6 +330,7 @@ window.render=function(t){
     capiBars.forEach((bb,k)=>{const a=CAPS[k].t0,z=k+1<CAPS.length?CAPS[k+1].t0:S.dur;bb.style.width=(cl((t-a)/Math.max(1,z-a),0,1)*100)+'%'})}
   // beat actual
   let act=0;B.forEach((o,i)=>{if(t>=o.b.t0)act=i});
+  {const CG=document.getElementById('credG'),cr=(B[act]&&B[act].b.credito)||'';if(CG.textContent!==cr)CG.textContent=cr;CG.style.opacity=cr?1:0}
   let shake=0;
   B.forEach((o,i)=>{if(o.fondo){const on=i===act,dt2=t-Math.max(0,o.b.t0);o.fondo.style.opacity=on?Math.min(1,dt2/.25+(o.b.t0<=0?1:0)):0;
     const u=cl(dt2/Math.max(1,o.b.t1-o.b.t0),0,1),mv=i%5;   // 5 movimientos de cámara distintos: el ojo no se cansa del mismo zoom
