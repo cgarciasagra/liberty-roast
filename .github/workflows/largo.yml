@@ -2,7 +2,7 @@ name: Liberty Roast · Episodio largo
 # Corre aparte del resto (tarda ~1 hora en armar un video de 8-12 minutos) para no frenar los reels.
 on:
   schedule:
-    - cron: "30 10 * * *"    # 7:30 Argentina: se arma con el cupo de la IA recién renovado y queda programado (config.json → largo.hora_publicacion)
+    - cron: "50 11 * * *"    # 8:50 Argentina (6:50 en Nueva York): después de los podcasts de la madrugada y con las noticias de la mañana de EE.UU.; sale programado a las 12:00 ET (config.json → largo.hora_publicacion)
   workflow_dispatch:
     inputs:
       tarea:
@@ -42,6 +42,8 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
           pip install -q -r requirements.txt
+      - name: Noticias frescas (las de la mañana de EE.UU., no las de anoche)
+        run: python -m vl.noticias || true
       - name: Armar y publicar el episodio
         run: |
           if [ "${{ github.event.inputs.tarea }}" = "episodio-forzar" ]; then python -m vl.largo forzar; else python -m vl.largo; fi
