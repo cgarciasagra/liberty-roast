@@ -4,8 +4,8 @@ AUTORIZAR YOUTUBE SIN TERMINAL · renovar el permiso del canal desde el navegado
 Paso 1 (tarea "autorizar-youtube"): arma el link de Google con todos los permisos que usa el sistema y lo deja en
          datos/AUTORIZAR_YOUTUBE.md. (El "client id" que va en el link no es secreto: Google lo muestra en cualquier
          pantalla de permisos. El "client secret" NUNCA sale de los secrets de GitHub.)
-Paso 2: el dueño abre el link, elige el canal y acepta. Google lo manda a una dirección que empieza con
-         http://127.0.0.1:8765/?code=... (la página da error, es normal). Se copia esa dirección entera.
+Paso 2: el dueño abre el link, elige el canal y acepta. Google lo manda a la página "OAuth 2.0 Playground" con una
+         dirección que empieza con https://developers.google.com/oauthplayground/?code=... Se copia esa dirección entera.
 Paso 3 (tarea "autorizar-youtube-codigo", pegando la dirección en el campo de texto): se canjea por el permiso
          nuevo y se guarda CIFRADO en datos/youtube.token (la clave para descifrarlo sale del YT_CLIENT_SECRET, que solo
          existe en los secrets de GitHub). Desde ese momento youtube.py usa este permiso en vez del YT_REFRESH_TOKEN viejo.
@@ -14,7 +14,7 @@ import os, re, sys, base64, hashlib, urllib.parse
 import requests
 from .comun import RAIZ, DATOS, log, iso
 
-REDIR = "http://127.0.0.1:8765"
+REDIR = os.environ.get("YT_REDIRECT", "https://developers.google.com/oauthplayground")   # la dirección permitida en la app de Google Cloud
 PERMISOS = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly",
             "https://www.googleapis.com/auth/youtube.force-ssl", "https://www.googleapis.com/auth/yt-analytics.readonly"]
 ARCHIVO = os.path.join(DATOS, "youtube.token")
@@ -51,7 +51,7 @@ def link():
         "# Renovar el permiso de YouTube\n\n"
         "1. Abrí este link y elegí la cuenta del canal: [AUTORIZAR](%s)\n"
         "2. Si aparece \"Google no verificó esta app\": Avanzado → Ir a… (es tu propia app). Marcá todos los permisos y Continuar.\n"
-        "3. Te va a llevar a una página que da error (127.0.0.1). Es normal: copiá la dirección ENTERA de arriba.\n"
+        "3. Te va a llevar a la página \"OAuth 2.0 Playground\". No toques nada ahí: copiá la dirección ENTERA de arriba (empieza con https://developers.google.com/oauthplayground/?code=).\n"
         "4. En GitHub → Actions → el flujo principal → Run workflow: tarea `autorizar-youtube-codigo` y pegá la dirección en el campo de texto.\n\n"
         "El link vence en unos minutos después de aceptar: hacé el paso 4 enseguida.\n\nGenerado: %s\n" % (url, iso()))
     log("Link de autorización listo en datos/AUTORIZAR_YOUTUBE.md")
@@ -62,7 +62,7 @@ def canjear(direccion):
     q = urllib.parse.parse_qs(urllib.parse.urlparse(direccion).query) if "?" in direccion else {}
     codigo = (q.get("code") or [direccion if re.match(r"^4/[\w-]+$", direccion) else ""])[0]
     if not codigo:
-        raise RuntimeError("En lo que pegaste no hay ningún código (tiene que ser la dirección que empieza con http://127.0.0.1:8765/?code=)")
+        raise RuntimeError("En lo que pegaste no hay ningún código (tiene que ser la dirección que empieza con https://developers.google.com/oauthplayground/?code=)")
     r = requests.post("https://oauth2.googleapis.com/token", timeout=60, data={
         "code": codigo, "client_id": os.environ["YT_CLIENT_ID"], "client_secret": os.environ["YT_CLIENT_SECRET"],
         "redirect_uri": REDIR, "grant_type": "authorization_code"}).json()
