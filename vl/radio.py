@@ -186,7 +186,7 @@ If nothing reaches 7, return {"nada": true}.
 Return ONLY JSON: {"inicio": <second>, "fin": <second>, "nota": <1-10>, "texto": "<what is said, verbatim>",
 "quien": "<name of the speaker ONLY if the audio itself makes it crystal clear (they introduce themselves or are named right before); else empty>",
 "entrevistador": "<if it's an interview: name of the person asking the questions, ONLY if crystal clear from the audio; else empty>",
-"tema": "<what it's about, 3 to 8 words>", "por_que": "<why it works, 1 line>"}
+"tema": "<what it's about, IN ENGLISH, 3 to 8 words>", "por_que": "<why it works, 1 line>"}
 
 TRANSCRIPT:
 %s""" % (int((segs[-1][1] if segs else 0) / 60) or 1, prog, r["radio"], cuando, r.get("bando", "afin"), texto)

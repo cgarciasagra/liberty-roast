@@ -214,9 +214,13 @@ def material(c, est, L):
     try:
         from . import clips
         corte72 = (ahora() - datetime.timedelta(hours=72)).isoformat()[:19]
-        for k, v in clips.catalogo().items():
-            if v.get("fecha", "") >= corte72 and len(str(v.get("texto", "")).split()) >= 8:
-                dichos.append({"quien": v.get("quien") or "", "canal": v.get("canal") or "", "texto": _limpio(v["texto"])[:900]})
+        corte30 = (ahora() - datetime.timedelta(hours=30)).isoformat()[:19]
+        cand = [v for v in clips.catalogo().values() if v.get("fecha", "") >= corte72 and len(str(v.get("texto", "")).split()) >= 8]
+        # lo MEJOR de lo que se escuchó: primero lo de las últimas 30 h, y dentro de eso la nota más alta.
+        # ANTES tomaba los 12 primeros en orden alfabético del archivo (siempre los mismos programas, aunque fueran viejos)
+        cand.sort(key=lambda v: (v.get("fecha", "") >= corte30, float(v.get("nota") or 0), v.get("fecha", "")), reverse=True)
+        for v in cand:
+            dichos.append({"quien": v.get("quien") or "", "canal": v.get("canal") or "", "texto": _limpio(v["texto"])[:900]})
     except Exception as e:
         log("Clips no disponibles para citar:", str(e)[:100])
     return items, dichos[:12]
