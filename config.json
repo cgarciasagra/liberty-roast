@@ -326,7 +326,10 @@
     "facebook": true,
     "youtube": true,
     "_explicacion": "Episodio horizontal de 8 a 12 minutos (lunes a viernes). Se arma a las 8:50 (hora Argentina, 6:50 en Nueva York: con los podcasts de la madrugada y las noticias de la mañana de EE.UU.) y queda programado para salir a hora_publicacion (hora Argentina; 14:00 = 12:00 en Nueva York). Es el formato que más paga en YouTube. dias: 0 = lunes … 6 = domingo.",
-    "_palabras": "la voz en inglés lee ~164 palabras por minuto (medido en el episodio del 07/12): 1700 palabras ≈ 10 minutos; el mínimo aceptado (90%) da más de 9, así nunca queda por debajo de 8 (YouTube pone anuncios en el medio desde los 8 minutos)"
+    "_palabras": "la voz en inglés lee ~164 palabras por minuto (medido en el episodio del 07/12): 1700 palabras ≈ 10 minutos; el mínimo aceptado (90%) da más de 9, así nunca queda por debajo de 8 (YouTube pone anuncios en el medio desde los 8 minutos)",
+    "mini_marco": "#E3141B",
+    "mini_acento": "#FFD400",
+    "_mini": "Portada estilo noticiero: marco del color del canal en todas (se reconoce en el feed) y gancho en amarillo"
   },
   "youtube": {
     "activo": true,
