@@ -216,13 +216,13 @@ def _youtube(canal, nombre, clave, ind, vistos, tmp):
     ape = norm(nombre.split(" (")[0]).split()[-1]
     lista = json.loads(_ytdlp(["--flat-playlist", "--playlist-end", "60", "-J", canal["url"]], 120))
     ents = [e for e in (lista.get("entries") or []) if ape in norm(e.get("title", "")) and "yt:" + str(e.get("id")) not in vistos]
-    for e in ents[:3]:
+    for e in ents[:1]:   # uno por persona: bajar un tramo de YouTube puede tardar varios minutos
         url = "https://www.youtube.com/watch?v=" + e["id"]
         dur = float(e.get("duration") or 600)
         a = max(20, dur * random.uniform(0.2, 0.45))
         dest = os.path.join(tmp, "y%s.%%(ext)s" % e["id"])
         _ytdlp(["-f", "bv*[height<=720][ext=mp4]/bv*[height<=720]/b[height<=720]", "--download-sections",
-                "*%d-%d" % (a, a + SEG + 3), "-o", dest, url], 300)
+                "*%d-%d" % (a, a + SEG + 3), "-o", dest, url], 150)
         orig = next((os.path.join(tmp, f) for f in os.listdir(tmp) if f.startswith("y" + e["id"])), None)
         if not orig:
             continue
@@ -275,7 +275,7 @@ def buscar(presupuesto=480):   # corto: mientras corre, las publicaciones del ca
             break
         n = None
         for canal in C["youtube"]:
-            if n or not yt_ok:
+            if n or not yt_ok or time.time() - t0 > presupuesto * 0.5:
                 break
             try:
                 n = _youtube(canal, nombre, clave, ind, vistos, tmp)
