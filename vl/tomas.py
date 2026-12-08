@@ -172,16 +172,17 @@ def _pexels(tema, ind, vistos, tmp):
     return None
 
 
-def _commons(nombre, clave, ind, vistos, tmp):
-    ape = norm(nombre.split(" (")[0]).split()[-1]
+def _commons(nombre, clave, ind, vistos, tmp, tema=None):
+    """Videos libres de Wikimedia Commons: de una persona (el apellido tiene que estar en el título) o de un tema."""
+    ape = None if tema else norm(nombre.split(" (")[0]).split()[-1]
     r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=60, params={
         "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 12,
-        "gsrsearch": 'filetype:video "%s"%s' % (nombre.split(" (")[0], EXTRA_COMMONS),
+        "gsrsearch": ('filetype:video %s' % nombre) if tema else ('filetype:video "%s"%s' % (nombre.split(" (")[0], EXTRA_COMMONS)),
         "prop": "videoinfo", "viprop": "url|size|extmetadata|derivatives"})
     pags = list(((r.json().get("query") or {}).get("pages") or {}).values())
     random.shuffle(pags)
     for p in pags:
-        if ape not in norm(p.get("title", "")):
+        if ape and ape not in norm(p.get("title", "")):
             continue
         vi = (p.get("videoinfo") or [{}])[0]
         meta = vi.get("extmetadata") or {}
@@ -204,7 +205,7 @@ def _commons(nombre, clave, ind, vistos, tmp):
         if d < SEG + 1:
             continue
         autor = re.sub(r"<[^>]+>", "", (meta.get("Artist") or {}).get("value", "")).strip()[:50] or "Wikimedia Commons"
-        n = _nueva(ind, vistos, fid, orig, max(0.5, d * 0.3), clave, None, "Video: %s (%s)" % (autor, lic),
+        n = _nueva(ind, vistos, fid, orig, max(0.5, d * 0.3), clave, tema, "Video: %s (%s)" % (autor, lic),
                    vi.get("descriptionurl", ""), p["title"])
         if n:
             return n
@@ -298,10 +299,16 @@ def buscar(presupuesto=480):   # corto: mientras corre, las publicaciones del ca
     for tema in sorted(C["temas"], key=lambda x: (cuenta.get(x["clave"], 0), random.random())):
         if len(nuevas) >= C["por_tanda"] or time.time() - t0 > presupuesto:
             break
+        n = None
         try:
             n = _pexels(tema, ind, vistos, tmp)
         except Exception as e:
-            log("Tomas: Pexels %s falló (%s)" % (tema["clave"], str(e)[:120])); n = None
+            log("Tomas: Pexels %s falló (%s)" % (tema["clave"], str(e)[:120]))
+        if not n:   # sin clave de Pexels (o sin resultado): videos libres de Wikimedia Commons sobre el tema
+            try:
+                n = _commons(tema["q"], None, ind, vistos, tmp, tema=tema["clave"])
+            except Exception as e:
+                log("Tomas: Commons %s falló (%s)" % (tema["clave"], str(e)[:120]))
         if n:
             nuevas.append(n); _guardar(ind)
     json.dump(sorted(x for x in vistos if x)[-3000:], open(INDICE + ".vistos", "w", encoding="utf-8"))
