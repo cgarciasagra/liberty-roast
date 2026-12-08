@@ -119,7 +119,7 @@ def token_pagina():
 # ---------------------------------------------------------------------------
 # PUBLICAR
 # ---------------------------------------------------------------------------
-def publicar_instagram(video, caption, token, trial=False, ia=False, thumb_ms=1500, url_publica=None):
+def publicar_instagram(video, caption, token, trial=False, ia=False, thumb_ms=1500, url_publica=None, cover_url=None):
     c = cfg()["meta"]
     ig = c["instagram_id"]
     size = os.path.getsize(video)
@@ -127,12 +127,19 @@ def publicar_instagram(video, caption, token, trial=False, ia=False, thumb_ms=15
               "share_to_feed": "true", "thumb_offset": str(int(thumb_ms))}
     if ia:
         params["is_ai_generated"] = "true"
+    if cover_url:   # portada diseñada (la misma lógica que las miniaturas de YouTube) en vez de un cuadro suelto del video
+        params["cover_url"] = cover_url
+        params.pop("thumb_offset", None)
     if trial:
         params["trial_params"] = json.dumps({"graduation_strategy": "SS_PERFORMANCE"})
     try:
         cont = llamar("POST", "%s/media" % ig, token, params)
     except ErrorMeta as e:
-        if trial or ia:
+        if "cover_url" in params and "cover" in str(e).lower():
+            log("Instagram no aceptó la portada, sigo con un cuadro del video:", e)
+            params.pop("cover_url", None); params["thumb_offset"] = str(int(thumb_ms))
+            cont = llamar("POST", "%s/media" % ig, token, params)
+        elif trial or ia:
             log("Instagram rechazó una opción (trial/IA), reintento sin ella:", e)
             params.pop("trial_params", None)
             if "is_ai_generated" in str(e):
@@ -182,6 +189,15 @@ def publicar_facebook(video, descripcion, token):
         raise ErrorMeta("Subida a Facebook falló: %s" % r.text[:300])
     llamar("POST", "%s/video_reels" % pid, token, {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED", "description": descripcion})
     return {"id": vid}
+
+
+def portada_facebook(video_id, jpg, token):
+    """Pone la portada diseñada en un reel de Facebook (si falla, queda la que eligió Facebook)."""
+    with open(jpg, "rb") as f:
+        r = requests.post("%s/%s/%s/thumbnails" % (GRAPH, _v(), video_id), params={"access_token": token, "is_preferred": "true"},
+                          files={"source": ("portada.jpg", f, "image/jpeg")}, timeout=120)
+    if r.status_code >= 400:
+        raise ErrorMeta("Portada de Facebook: %s" % r.text[:200])
 
 
 # ---------------------------------------------------------------------------

@@ -398,6 +398,84 @@ def eventos_sonido(spec):
     return ev
 
 
+
+def portada_reel(rid, spec, g, c, destino):
+    """PORTADA VERTICAL DEL REEL (Instagram, Facebook y YouTube Shorts): la misma lógica que las miniaturas de YouTube de
+    los canales que más crecen. Foto REAL grande de la persona con emoción, la otra persona o la escena del tema, flecha
+    amarilla, texto gigante (amarillo + blanco) en la franja del medio (la que se ve también en la grilla 4:5 del perfil)
+    y el marco del color del canal. Varía según el reel: cara arriba o abajo, flecha o círculo."""
+    import hashlib, pathlib, html as H
+    from playwright.sync_api import sync_playwright
+    sl = []
+    for b in spec.get("beats", []):
+        if b.get("img") and b.get("visual") != "clip":
+            sl.append((b["img"], b.get("img_persona", True)))
+        for e in b.get("extra") or []:
+            if e.get("tipo") != "toma":
+                sl.append((e["src"], e.get("persona", True)))
+    caras = [s for s, pe in sl if pe]
+    escenas = [s for s, pe in sl if not pe]
+    if not caras:
+        return False
+    cara = caras[0]
+    otro = next((s for s in caras[1:] if s != cara), None) or (escenas[0] if escenas else None)
+    gb = next((b for b in spec.get("beats", []) if b.get("visual") == "gancho"), {})
+    texto = str(gb.get("pantalla") or g.get("gancho_pantalla") or "").upper()[:48]
+    sub = str(gb.get("tag") or "").upper()[:34]
+    if not texto:
+        return False
+    L = c.get("largo") or {}
+    acento, marco = L.get("mini_acento", "#FFD400"), L.get("mini_marco", "#FFD400")
+    k = int(hashlib.md5(rid.encode()).hexdigest(), 16)
+    estilo = ["arriba", "abajo"][k % 2] if otro else "sola"
+    marca = ["flecha", "circulo"][(k // 2) % 2] if otro else ""
+    a, bb = (cara, otro) if estilo != "abajo" else (otro, cara)
+    css = """@font-face{font-family:Anton;src:url(fuentes/anton.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0a0a}
+.ph{position:absolute;left:0;right:0;overflow:hidden}.ph i{position:absolute;inset:0;background-size:cover;background-position:50% 22%;
+ filter:saturate(1.35) contrast(1.15) brightness(1.05);transform:scale(1.08);transform-origin:50% 25%}
+#a{top:0;height:1080px;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent)}
+#b{top:1200px;height:720px;-webkit-mask-image:linear-gradient(0deg,#000 82%,transparent)}
+.sola #a{height:1920px;-webkit-mask-image:none}
+#banda{position:absolute;left:0;right:0;top:760px;height:600px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.82) 30%,rgba(0,0,0,.82) 70%,transparent)}
+#t{position:absolute;left:60px;right:60px;top:850px;text-align:center;font-family:Anton;text-transform:uppercase;line-height:1;
+ -webkit-text-stroke:16px #000;paint-order:stroke fill;text-shadow:0 12px 0 rgba(0,0,0,.7)}
+#t .x{display:block;color:ACENTO;font-size:170px}#t .y{display:block;color:#fff;font-size:86px;margin-top:14px}
+#marco{position:absolute;inset:0;border:16px solid MARCO}
+#logo{position:absolute;right:44px;top:44px;width:120px;height:120px;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.6)}
+#fl{position:absolute;width:300px;height:180px;filter:drop-shadow(0 10px 0 rgba(0,0,0,.55))}
+#circ{position:absolute;left:290px;width:500px;height:500px;border-radius:50%;border:18px solid #E3141B;box-shadow:0 0 0 7px #000,inset 0 0 0 7px #000}"""
+    css = css.replace("ACENTO", acento).replace("MARCO", marco)
+    if marca == "flecha":   # señala la foto de abajo desde la franja del texto
+        mk = ('<svg id="fl" style="right:90px;top:1230px;transform:rotate(55deg)" viewBox="0 0 250 150"><path d="M10 40 L170 70 L160 30 L240 95 '
+              'L145 140 L155 100 L5 75 Z" fill="%s" stroke="#000" stroke-width="9" stroke-linejoin="round"/></svg>' % acento)
+    elif marca == "circulo":
+        mk = '<div id="circ" style="top:1190px"></div>'
+    else:
+        mk = ""
+    cuerpo = ('<div class="ph" id="a"><i style="background-image:url(%s)"></i></div>' % a) + \
+        (('<div class="ph" id="b"><i style="background-image:url(%s)"></i></div>' % bb) if bb else "") + \
+        '<div id="banda"></div>' + mk + '<div id="t"><span class="x">%s</span>%s</div>' % (H.escape(texto), ('<span class="y">%s</span>' % H.escape(sub)) if sub else "") + \
+        '<img id="logo" src="logo.png"><div id="marco"></div>'
+    js = """<script>const t=document.getElementById('t'),x=t.querySelector('.x');let f=170;while(f>90&&x.offsetHeight>380){f-=6;x.style.fontSize=f+'px'}
+const y=t.querySelector('.y');if(y){let g=86;y.style.whiteSpace='nowrap';while(g>44&&y.scrollWidth>t.clientWidth){g-=4;y.style.fontSize=g+'px'}}</script>"""
+    pag = os.path.join(MOTOR, "_portada_%s.html" % rid)
+    open(pag, "w", encoding="utf-8").write('<!DOCTYPE html><html><head><meta charset="utf-8"><style>%s</style></head><body class="%s">%s%s</body></html>'
+                                           % (css, estilo, cuerpo, js))
+    try:
+        with sync_playwright() as p:
+            chrome = os.environ.get("CHROME", "/usr/bin/google-chrome")
+            br = p.chromium.launch(executable_path=chrome if os.path.exists(chrome) else None, args=["--allow-file-access-from-files"])
+            pg = br.new_page(viewport={"width": 1080, "height": 1920})
+            pg.goto(pathlib.Path(pag).resolve().as_uri())
+            pg.wait_for_timeout(900)
+            pg.screenshot(path=destino, type="jpeg", quality=90)
+            br.close()
+    finally:
+        os.remove(pag)
+    log("Portada del reel: %s · %s" % (estilo, marca or "sin marca"))
+    return True
+
 def render(rid, spec, audio, destino, ancho=1080, alto=1920, fps=None):
     fps = fps or FPS
     from playwright.sync_api import sync_playwright
@@ -585,6 +663,11 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
     video = os.path.join(SALIDA, rid + ".mp4")
     t0 = time.time()
     render(rid, spec, audio, video)
+    try:   # portada del reel con la misma lógica que las miniaturas de YouTube (reemplaza el cuadro suelto)
+        portada_ok = portada_reel(rid, spec, g, c, video.replace(".mp4", ".jpg"))
+    except Exception as e:
+        portada_ok = False
+        log("Portada del reel no armada:", str(e)[:150])
     for p, _ in partes:
         os.remove(p)
     os.remove(audio)
@@ -605,7 +688,7 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
         "hora": hora, "noticia": {k: n.get(k) for k in ("id", "titulo", "fuente", "fuentes", "link", "tema")},
         "guion": g, "estilo": elec, "motor_guion": info.get("motor"), "voz": voz_id, "tema_visual": tema, "duracion": fin,
         "potencial": n.get("puntaje"), "caption": caption(g, n, c), "titulo_youtube": (g.get("titulo_youtube") or n["titulo"])[:95], "trial": trial,
-        "musica": musica, "brazos": brazos, "prueba": prueba,
+        "musica": musica, "brazos": brazos, "prueba": prueba, "portada": bool(portada_ok),
     }
     if extra:
         est["reels"][rid].update(extra)

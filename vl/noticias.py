@@ -74,6 +74,9 @@ def _parsear(xml_bytes, fuente_defecto):
         if fuente_defecto == "Google Noticias":
             resumen = ""   # en Google Noticias la bajada es una lista de links, no sirve
         fecha = _fecha(g("pubDate") or g("published") or g("updated"))
+        # títulos genéricos de coberturas en vivo ("Here's the latest.", "Últimas noticias") no dicen nada: se descartan
+        if re.match(r"^(here.s the latest|the latest|live updates?|latest news|what to know|[uú]ltimas noticias|en vivo|minuto a minuto|lo [uú]ltimo)\W*$", titulo.strip(), re.I):
+            continue
         if titulo and len(titulo) > 15:
             out.append({"titulo": titulo, "resumen": resumen[:400], "fuente": fuente.strip(), "link": link.strip(), "fecha": fecha})
     return out

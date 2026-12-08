@@ -159,13 +159,25 @@ def publicar_listos():
             url_pub = github.url_asset(r["id"] + ".mp4") if github.activo() else None
         except Exception:
             url_pub = None
+        portada = local.replace(".mp4", ".jpg")
+        if not os.path.exists(portada) and github.activo():
+            github.bajar_asset(r["id"] + ".jpg", portada)
+        try:
+            url_portada = github.url_asset(r["id"] + ".jpg") if (github.activo() and r.get("portada")) else None
+        except Exception:
+            url_portada = None
         res = meta.publicar_instagram(local, r["caption"], tok, trial=r.get("trial", False), ia=c["meta"]["marcar_como_ia"], thumb_ms=300,
-                                      url_publica=url_pub)
+                                      url_publica=url_pub, cover_url=url_portada)
         r.update({"estado": "publicado", "publicado": iso(), "media_id": res["id"], "permalink": res.get("permalink"), "trial": res["trial"]})
         log("Publicado en Instagram:", res.get("permalink"))
         if c["meta"]["publicar_en_facebook"]:
             try:
                 r["facebook_id"] = meta.publicar_facebook(local, r["caption"], tok)["id"]
+                if r.get("portada") and os.path.exists(portada):
+                    try:
+                        meta.portada_facebook(r["facebook_id"], portada, tok)
+                    except Exception as e:
+                        log("Portada de Facebook no puesta:", str(e)[:150])
             except meta.ErrorMeta as e:
                 log("Facebook falló (Instagram sí salió):", e)
         if youtube.activo() and not est.get("youtube_bloqueado") and _toca_youtube(est, c):
@@ -173,6 +185,11 @@ def publicar_listos():
                 tags = re.findall(r"#\w+", r["caption"])
                 r["youtube_id"] = youtube.subir(local, r["titulo_youtube"], r["caption"], tags)
                 r["youtube_t"] = iso()
+                if r.get("portada") and os.path.exists(portada):
+                    try:
+                        youtube.miniatura(r["youtube_id"], portada)
+                    except Exception as e:
+                        log("Portada del Short no puesta:", str(e)[:150])
             except youtube.BloqueoPrivado as e:
                 est["youtube_bloqueado"] = iso()
                 github.avisar("⚠️ YouTube dejó los Shorts en privado",

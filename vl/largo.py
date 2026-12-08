@@ -16,6 +16,7 @@ Todo pasa por el mismo verificador de los reels: sin datos inventados y citas te
 Se guarda en datos/largos.json (no toca estado.json: corre en paralelo con el resto sin pisarlo).
 config.json → "largo": {"activo": true, "dias": [0, 2, 4], ...}   (0 = lunes)
 """
+import hashlib
 import os, re, sys, json, html, time, random, datetime, subprocess
 import requests
 from .comun import (RAIZ, SALIDA, DATOS, NOTICIAS, cfg, leer_estado, leer_json, guardar_json, ahora, iso, desde_iso,
@@ -597,13 +598,18 @@ while(f>54&&(t.scrollHeight>maxH||t.scrollWidth>t.clientWidth+4)){f-=6;t.style.f
 
 
 
-def _mini_noticia(texto, sub, cara, rival, escena, acento="#FFD400", marco="#FFD400"):
+def _mini_noticia(texto, sub, cara, rival, escena, acento="#FFD400", marco="#FFD400", estilo="izq"):
     """PORTADA ESTILO NOTICIERO DE ALTO IMPACTO. Aprendida mirando las portadas de los canales que más crecen con noticias
     (MeidasTouch, Benny Johnson, Timcast, Fran Fijap, TN): fotos REALES y enormes (nada de recortes), la cara principal
     a la izquierda con una emoción clara, el rival o la escena a la derecha, una flecha amarilla que señala, dos líneas de
     texto gigante abajo a la izquierda (amarilla: el gancho; blanca: quién y qué) y un marco del mismo color en TODAS
     (el espectador reconoce el canal en el feed). La esquina inferior derecha queda libre (ahí va la duración)."""
+    # VARIEDAD (para que no sean todas iguales y para aprender cuál se cliquea más):
+    #   izq: cara a la izquierda, flecha a la derecha · der: espejado, la cara a la derecha y la flecha apunta a la izquierda
+    #   circulo: sin flecha, un círculo rojo marca al otro protagonista · arriba: el texto arriba y la flecha baja hacia la foto
     der = rival or escena
+    if estilo == "der" and der:
+        cara, der = der, cara
     css = """@font-face{font-family:Anton;src:url(fuentes/anton.ttf)}
 *{margin:0;padding:0;box-sizing:border-box}html,body{width:1280px;height:720px;overflow:hidden;background:#0a0a0a}
 #fondo{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.42) saturate(1.25) blur(3px);transform:scale(1.06)}
@@ -619,10 +625,18 @@ def _mini_noticia(texto, sub, cara, rival, escena, acento="#FFD400", marco="#FFD
 #t .b{display:block;color:#fff;font-size:84px;margin-top:6px;white-space:nowrap}
 #marco{position:absolute;inset:0;border:12px solid MARCO}
 #logo{position:absolute;left:30px;top:26px;width:92px;height:92px;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.6);border:4px solid #fff}
-#fl{position:absolute;left:560px;top:110px;width:250px;height:150px;filter:drop-shadow(0 8px 0 rgba(0,0,0,.55))}"""
+#fl{position:absolute;left:560px;top:110px;width:250px;height:150px;filter:drop-shadow(0 8px 0 rgba(0,0,0,.55))}
+.e-der #fl{left:470px;transform:scaleX(-1)}
+.e-arriba #t{top:30px;bottom:auto}.e-arriba #sombra{top:0;bottom:auto;transform:scaleY(-1)}.e-arriba #logo{left:auto;right:30px}
+.e-arriba .ph{top:190px}.e-arriba #fl{left:600px;top:250px;transform:rotate(18deg)}
+#circ{position:absolute;left:820px;top:40px;width:380px;height:380px;border-radius:50%;border:14px solid #E3141B;box-shadow:0 0 0 6px #000,inset 0 0 0 6px #000}"""
     css = css.replace("ACENTO", acento).replace("MARCO", marco)
     fl = ('<svg id="fl" viewBox="0 0 250 150"><path d="M10 40 L170 70 L160 30 L240 95 L145 140 L155 100 L5 75 Z" fill="%s" '
-          'stroke="#000" stroke-width="9" stroke-linejoin="round"/></svg>' % acento) if der else ""
+          'stroke="#000" stroke-width="9" stroke-linejoin="round"/></svg>' % acento) if der and estilo != "circulo" else ""
+    if estilo == "circulo" and der:
+        fl = '<div id="circ"></div>'
+    if estilo == "der" and not der:
+        estilo = "izq"
     cuerpo = ('<div id="fondo" style="background-image:url(%s)"></div>' % (escena or der or cara or "")) + \
         ('<div class="ph" id="der"><i style="background-image:url(%s)"></i></div>' % der if der else "") + \
         ('<div class="ph" id="izq"><i style="background-image:url(%s)"></i></div>' % cara if cara else "") + \
@@ -631,7 +645,7 @@ def _mini_noticia(texto, sub, cara, rival, escena, acento="#FFD400", marco="#FFD
         '<img id="logo" src="logo.png"><div id="marco"></div>'
     js = """<script>const t=document.getElementById('t');for(const c of ['a','b']){const e=t.querySelector('.'+c);if(!e)continue;
 let f=parseFloat(getComputedStyle(e).fontSize);while(f>48&&e.scrollWidth>t.clientWidth){f-=4;e.style.fontSize=f+'px'}}</script>"""
-    return '<!DOCTYPE html><html><head><meta charset="utf-8"><style>%s</style></head><body>%s%s</body></html>' % (css, cuerpo, js)
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><style>%s</style></head><body class="e-%s">%s%s</body></html>' % (css, estilo, cuerpo, js)
 
 def miniatura(rid, ep, cat, tema, c, destino):
     """Miniatura 1280x720: es lo que decide el clic. Se arman hasta 3 variantes con las reglas que el sistema aprendió
@@ -661,7 +675,14 @@ def miniatura(rid, ep, cat, tema, c, destino):
         rutas.update(imagenes.copiar_al_motor(rid + "-e", {"beats": [{"imagen": esc}]}, cat))
     escena = rutas.get(esc) if esc else None
     acento, marco = (c.get("largo") or {}).get("mini_acento", "#FFD400"), (c.get("largo") or {}).get("mini_marco", "#FFD400")
-    variantes = ["noticia"] + (["noticia-dato"] if dato and re.search(r"\d", dato) else []) + (["noticia-escena"] if escena and rival else [])
+    # tres variantes con estilos distintos que van rotando día a día; la IA elige y los clics reales enseñan cuál rinde más
+    estilos = ["izq", "der", "circulo", "arriba"]
+    k0 = int(hashlib.md5(rid.encode()).hexdigest(), 16) % 4
+    estilos = estilos[k0:] + estilos[:k0]
+    propio = portadas.layout_propio() if hasattr(portadas, "layout_propio") else None
+    if propio and propio.startswith("noticia-") and propio.split("-", 1)[1] in estilos:
+        estilos.remove(propio.split("-", 1)[1]); estilos.insert(0, propio.split("-", 1)[1])
+    variantes = ["noticia-" + estilos[0], "noticia-" + estilos[1]] + (["dato-" + estilos[2]] if dato and re.search(r"\d", dato) else ["noticia-" + estilos[2]])
     hechas = []
     with sync_playwright() as p:
         chrome = os.environ.get("CHROME", "/usr/bin/google-chrome")
@@ -669,12 +690,10 @@ def miniatura(rid, ep, cat, tema, c, destino):
         pg = br.new_page(viewport={"width": 1280, "height": 720})
         for lay in variantes:
             pag = os.path.join(MOTOR, "_mini_%s_%s.html" % (rid, lay))
-            if lay == "noticia":
-                h = _mini_noticia(texto, sub, cara and cara[0], rival and rival[0], escena, acento, marco)
-            elif lay == "noticia-dato":
-                h = _mini_noticia(dato, texto, cara and cara[0], rival and rival[0], escena, acento, marco)
-            elif lay == "noticia-escena":
-                h = _mini_noticia(texto, sub, cara and cara[0], None, escena, acento, marco)
+            if lay.startswith("noticia-"):
+                h = _mini_noticia(texto, sub, cara and cara[0], rival and rival[0], escena, acento, marco, lay.split("-", 1)[1])
+            elif lay.startswith("dato-"):
+                h = _mini_noticia(dato, texto, cara and cara[0], rival and rival[0], escena, acento, marco, lay.split("-", 1)[1])
             else:
                 h = _mini_html(lay, b, texto, cara, rival, dato)
             open(pag, "w", encoding="utf-8").write(h)
