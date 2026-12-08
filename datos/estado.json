@@ -340,20 +340,20 @@
    "respuestas": 1,
    "vivo": {
     "ig": {
-     "reach": 49,
-     "views": 60,
+     "reach": 51,
+     "views": 62,
      "saved": 0,
      "shares": 0,
      "comments": 0,
      "likes": 0,
      "total_interactions": 0,
-     "ig_reels_avg_watch_time": 8210,
+     "ig_reels_avg_watch_time": 8012,
      "reels_skip_rate": 49
     },
-    "t": "2026-12-08T12:46:21-03:00",
+    "t": "2026-12-08T16:52:42-03:00",
     "yt": {
-     "viewCount": 1000,
-     "likeCount": 16,
+     "viewCount": 1025,
+     "likeCount": 18,
      "dislikeCount": 0,
      "favoriteCount": 0,
      "commentCount": 3
@@ -368,7 +368,41 @@
      "avg_ms": 30096,
      "_error": null
     }
-   }
+   },
+   "metricas_24h": {
+    "reach": 51,
+    "views": 62,
+    "saved": 0,
+    "shares": 0,
+    "comments": 0,
+    "likes": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 8012,
+    "reels_skip_rate": 49,
+    "respuestas_pagina": 1
+   },
+   "fb_24h": {
+    "views": 1,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "avg_ms": 30096,
+    "_error": null
+   },
+   "youtube_24h": {
+    "viewCount": 1025,
+    "likeCount": 18,
+    "dislikeCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 3
+   },
+   "puntaje_24h": 0.5,
+   "puntaje": 0.5,
+   "pendiente_acreditar": [
+    "24h"
+   ]
   },
   "20261207-190935-hiding-like-a-rat-daniel-penny": {
    "id": "20261207-190935-hiding-like-a-rat-daniel-penny",
@@ -518,10 +552,10 @@
      "ig_reels_avg_watch_time": 10295,
      "reels_skip_rate": 43.7
     },
-    "t": "2026-12-08T12:46:23-03:00",
+    "t": "2026-12-08T16:52:43-03:00",
     "yt": {
-     "viewCount": 980,
-     "likeCount": 22,
+     "viewCount": 1007,
+     "likeCount": 23,
      "dislikeCount": 0,
      "favoriteCount": 0,
      "commentCount": 4
@@ -680,9 +714,9 @@
      "ig_reels_avg_watch_time": 9354,
      "reels_skip_rate": 51
     },
-    "t": "2026-12-08T12:46:24-03:00",
+    "t": "2026-12-08T16:52:45-03:00",
     "yt": {
-     "viewCount": 1097,
+     "viewCount": 1099,
      "likeCount": 5,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -882,9 +916,9 @@
      "ig_reels_avg_watch_time": 36733,
      "reels_skip_rate": 0
     },
-    "t": "2026-12-08T12:46:26-03:00",
+    "t": "2026-12-08T16:52:46-03:00",
     "yt": {
-     "viewCount": 52,
+     "viewCount": 64,
      "likeCount": 1,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -1145,7 +1179,38 @@
    "facebook_id": "1656228152655481",
    "youtube_id": "0NLz3BUd9UU",
    "youtube_t": "2026-12-08T15:04:05-03:00",
-   "respuestas": 0
+   "respuestas": 0,
+   "vivo": {
+    "ig": {
+     "reach": 57,
+     "views": 75,
+     "saved": 0,
+     "shares": 0,
+     "comments": 0,
+     "likes": 2,
+     "total_interactions": 2,
+     "ig_reels_avg_watch_time": 20218,
+     "reels_skip_rate": 43.5
+    },
+    "t": "2026-12-08T16:52:48-03:00",
+    "yt": {
+     "viewCount": 1,
+     "likeCount": 0,
+     "dislikeCount": 0,
+     "favoriteCount": 0,
+     "commentCount": 0
+    },
+    "fb": {
+     "views": 0,
+     "reach": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saved": 0,
+     "avg_ms": 0,
+     "_error": null
+    }
+   }
   },
   "20261208-145722-heres-the-latest": {
    "id": "20261208-145722-heres-the-latest",
@@ -1342,7 +1407,31 @@
    "media_id": "18056217638603496",
    "permalink": "https://www.instagram.com/reel/DgsnialBUEI/",
    "facebook_id": "1130800589729768",
-   "respuestas": 0
+   "respuestas": 0,
+   "vivo": {
+    "ig": {
+     "reach": 1,
+     "views": 1,
+     "saved": 0,
+     "shares": 0,
+     "comments": 0,
+     "likes": 0,
+     "total_interactions": 0,
+     "ig_reels_avg_watch_time": 30500,
+     "reels_skip_rate": 100
+    },
+    "t": "2026-12-08T16:52:50-03:00",
+    "fb": {
+     "views": 0,
+     "reach": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saved": 0,
+     "avg_ms": 0,
+     "_error": null
+    }
+   }
   }
  },
  "brazos": {
@@ -1799,7 +1888,7 @@
      "likes": 0,
      "total_interactions": 0
     },
-    "t": "2026-12-08T12:46:31-03:00"
+    "t": "2026-12-08T16:52:54-03:00"
    }
   }
  },
@@ -2518,10 +2607,10 @@
   "la IA decidió no responder (agresivo)": 1
  },
  "comentarios_ultimo": {
-  "publicaciones": 5,
+  "publicaciones": 9,
   "nuevos": 0,
   "respondidos": 0,
   "errores_lectura": 0,
-  "t": "2026-12-08T16:27:23-03:00"
+  "t": "2026-12-08T16:52:40-03:00"
  }
 }
