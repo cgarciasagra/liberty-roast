@@ -705,6 +705,7 @@ def avance(rid, g, marcas, partes, tiempos, palabras, rutas, cat, pseudo, tema, 
     que manda al episodio completo. No gasta IA ni voz: reutiliza el guion y el audio ya grabados.
     Es UN Short por día (no cinco recortes): subir muchos cortes del mismo video es justo lo que YouTube trata como
     contenido repetitivo; uno solo, con gancho propio, es el puente Short → video largo que YouTube recomienda."""
+    from . import imagenes
     from . import producir as P
     beats = g["beats"]
     a = marcas[0][0]
@@ -736,6 +737,7 @@ def avance(rid, g, marcas, partes, tiempos, palabras, rutas, cat, pseudo, tema, 
     for b in spec["beats"]:
         if b.get("imagen") in rutas:
             b["img"], b["img_tipo"] = rutas[b["imagen"]], cat[b["imagen"]]["tipo"]
+            b["extra"] = imagenes.extras_spec(b, rutas, cat)
             if cat[b["imagen"]].get("credito"):
                 b["credito"] = cat[b["imagen"]]["credito"]
     audio = os.path.join(SALIDA, rid2 + ".m4a")
@@ -849,6 +851,7 @@ def producir(prueba=False):
     for b in spec["beats"]:
         if b.get("imagen") in rutas:
             b["img"], b["img_tipo"] = rutas[b["imagen"]], cat[b["imagen"]]["tipo"]
+            b["extra"] = imagenes.extras_spec(b, rutas, cat)
             if cat[b["imagen"]].get("credito"):
                 b["credito"] = cat[b["imagen"]]["credito"]
     audio = os.path.join(SALIDA, rid + ".m4a")

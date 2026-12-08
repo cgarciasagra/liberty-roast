@@ -259,6 +259,19 @@ PERSONAS = {
     'Mark Rutte': ('mark-rutte', [r"\bmark rutte\b", r"\brutte\b"]),
     'Gustavo Petro': ('gustavo-petro', [r"\bgustavo petro\b", r"\bpetro\b"]),
     'Lula da Silva': ('lula-da-silva', [r"\blula da silva\b", r"\blula\b"]),
+    # --- figuras históricas (las fotos de ellos van en sepia cuando se habla del pasado) ---
+    'Ronald Reagan': ('ronald-reagan', [r"\breagan\b"]),
+    'Richard Nixon': ('richard-nixon', [r"\bnixon\b"]),
+    'John F. Kennedy': ('john-f-kennedy', [r"\bjfk\b", r"\bjohn f\.? kennedy\b"]),
+    'Abraham Lincoln': ('abraham-lincoln', [r"\blincoln\b"]),
+    'Franklin D. Roosevelt': ('franklin-d-roosevelt', [r"\bfdr\b", r"\bfranklin (d\.? )?roosevelt\b"]),
+    'George Washington': ('george-washington', [r"\bgeorge washington\b"]),
+    'Thomas Jefferson': ('thomas-jefferson', [r"\bjefferson\b"]),
+    'George W. Bush': ('george-w-bush', [r"\bgeorge w\.? bush\b", r"\bbush\b"]),
+    'Jimmy Carter': ('jimmy-carter', [r"\bjimmy carter\b"]),
+    'Dick Cheney': ('dick-cheney', [r"\bdick cheney\b"]),
+    'Martin Luther King Jr.': ('martin-luther-king', [r"\bmlk\b", r"\bmartin luther king\b"]),
+    'Winston Churchill': ('winston-churchill', [r"\bchurchill\b"]),
 }
 LUGARES = {
     "White House": ("white-house", [r"\bwhite house\b"]),

@@ -1,0 +1,403 @@
+# -*- coding: utf-8 -*-
+"""TOMAS DE VIDEO (b-roll): planos cortos de 4 segundos, SIN AUDIO, para que la imagen no quede quieta.
+
+Solo fuentes que no generan reclamos de derechos:
+  · Pexels: videos libres (temas y lugares: supermercado, billetes, Congreso, calle...)
+  · Wikimedia Commons: videos con licencia libre (personas y actos oficiales)
+  · Canales oficiales de YouTube que permiten reutilizar (Casa Rosada CC BY 2.5 AR / Casa Blanca, dominio público)
+Nunca canales de TV: sus videos están registrados en Content ID y el reclamo se lleva la monetización.
+
+NADA SE USA SIN TU OK. Cada tanda abre un Issue con las tomas numeradas (con vista previa animada). Respondés:
+    si 1 3 4        → esas quedan aprobadas
+    no 2            → esa se borra
+    si todas        → todas aprobadas
+Las que no marques quedan esperando y no se usan.
+
+Uso:  python -m vl.tomas buscar   (baja candidatas nuevas y abre el Issue)
+      python -m vl.tomas leer     (lee tus respuestas)
+"""
+import os, re, sys, json, time, random, shutil, hashlib, subprocess, tempfile
+import requests
+from .comun import RAIZ, log, norm, slug, iso, cfg
+
+TOMAS = os.path.join(RAIZ, "tomas")
+INDICE = os.path.join(TOMAS, "indice.json")
+FPS, SEG, W, H, COLS, FILAS = 12, 4.0, 640, 360, 6, 8      # 48 cuadros en una sola imagen (el motor los recorre)
+UA = {"User-Agent": "LibertyRoast/1.0 (tomas de video; https://github.com/cgarciasagra)"}
+
+from .escenas import ESCENAS as TEMAS   # las mismas escenas que usan las fotos: cárcel, tribunal, góndola...
+YOUTUBE = [   # canales oficiales con licencia que permite reutilizar (obras del gobierno federal: dominio público)
+    {"nombre": "The White House", "url": "https://www.youtube.com/@WhiteHouse/videos", "credito": "Video: The White House (public domain)"},
+]
+EXTRA_COMMONS = ""   # palabra que ayuda a la búsqueda en Commons
+
+
+def _conf():
+    t = (cfg().get("tomas") or {})
+    return {"temas": t.get("temas") or TEMAS, "youtube": t.get("youtube") or YOUTUBE,
+            "por_tanda": int(t.get("por_tanda", 8)), "activo": t.get("activo", True)}
+
+
+# ---------------------------------------------------------------- índice
+def _todo():
+    try:
+        return json.load(open(INDICE, encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _guardar(ind):
+    os.makedirs(TOMAS, exist_ok=True)
+    json.dump(ind, open(INDICE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def catalogo():
+    """Solo las tomas APROBADAS, con el formato del catálogo de imágenes (tipo 'toma')."""
+    out = {}
+    for k, v in _todo().items():
+        if v.get("estado") == "aprobada" and os.path.exists(os.path.join(RAIZ, v.get("archivo", ""))):
+            out[k] = dict(v, tipo="toma")
+    return out
+
+
+def para(texto, aprobadas=None):
+    """Tomas aprobadas que tienen que ver con lo que se dice: primero las de las personas nombradas, después los temas."""
+    from .imagenes import personas_en, menos_usada
+    aprobadas = catalogo() if aprobadas is None else aprobadas
+    t = norm(texto or "")
+    quienes = personas_en(texto)
+    out = []
+    for q in quienes:
+        ks = [k for k, v in aprobadas.items() if v.get("persona") == q]
+        if ks:
+            out.append(menos_usada(ks))
+    for tema in _conf()["temas"]:
+        if re.search(tema["patron"], t):
+            ks = [k for k, v in aprobadas.items() if v.get("tema") == tema["clave"]]
+            if ks:
+                out.append(menos_usada(ks))
+    return [k for k in dict.fromkeys(out) if k]
+
+
+# ---------------------------------------------------------------- armado de la toma
+def _ff(args, timeout=180):
+    subprocess.run(["ffmpeg", "-v", "error", "-y"] + args, check=True, timeout=timeout)
+
+
+def _dur(ruta):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", ruta],
+                       capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except Exception:
+        return 0.0
+
+
+def _movimiento(ruta, desde):
+    """Cuánto cambia la imagen (0 = foto quieta). Una toma sin movimiento no aporta nada."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(desde), "-t", str(SEG), "-i", ruta, "-an",
+                        "-vf", "fps=4,scale=160:90,signalstats,metadata=mode=print:key=lavfi.signalstats.YDIF:file=-", "-f", "null", "-"],
+                       capture_output=True, text=True, timeout=120)
+    v = [float(x) for x in re.findall(r"YDIF=([\d.]+)", r.stderr + r.stdout)]
+    return sum(v[1:]) / max(1, len(v) - 1) if len(v) > 1 else 0.0
+
+
+def _armar(origen, desde, nombre):
+    """Convierte 4 s del video en una tira de 48 cuadros (sin audio) + vista previa animada para el Issue."""
+    os.makedirs(os.path.join(TOMAS, "_previa"), exist_ok=True)
+    tira = os.path.join(TOMAS, nombre + ".jpg")
+    esc = "scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d" % (W, H, W, H)
+    _ff(["-ss", "%.2f" % desde, "-t", str(SEG), "-i", origen, "-an", "-vf",
+         "fps=%d,%s,tile=%dx%d" % (FPS, esc, COLS, FILAS), "-frames:v", "1", "-q:v", "4", tira])
+    gif = os.path.join(TOMAS, "_previa", nombre + ".gif")
+    _ff(["-ss", "%.2f" % desde, "-t", str(SEG), "-i", origen, "-an", "-vf",
+         "fps=6,scale=320:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=80[p];[b][p]paletteuse", gif])
+    return tira, gif
+
+
+def _bajar(url, destino, tope_mb=150):
+    with requests.get(url, headers=UA, stream=True, timeout=120) as r:
+        r.raise_for_status()
+        n = 0
+        with open(destino, "wb") as f:
+            for ch in r.iter_content(1 << 20):
+                n += len(ch)
+                if n > tope_mb << 20:
+                    raise RuntimeError("archivo demasiado grande")
+                f.write(ch)
+    return destino
+
+
+def _nueva(ind, vistos, fuente_id, origen, desde, persona, tema, credito, pagina, titulo):
+    if fuente_id in vistos:
+        return None
+    vistos.add(fuente_id)
+    if _movimiento(origen, desde) < 1.2:
+        log("Tomas: %s descartada (casi sin movimiento)" % titulo[:60]); return None
+    nombre = "toma-" + slug(persona or tema or "video", 24) + "-" + hashlib.md5(fuente_id.encode()).hexdigest()[:8]
+    if nombre in ind:
+        return None
+    tira, gif = _armar(origen, desde, nombre)
+    ind[nombre] = {"archivo": os.path.relpath(tira, RAIZ), "previa": os.path.relpath(gif, RAIZ), "cols": COLS,
+                   "n": int(SEG * FPS), "fps": FPS, "persona": persona, "tema": tema, "credito": credito,
+                   "pagina": pagina, "titulo": titulo[:120], "fuente_id": fuente_id, "estado": "pendiente", "creada": iso()}
+    log("Toma candidata:", nombre, "·", titulo[:70])
+    return nombre
+
+
+# ---------------------------------------------------------------- fuentes
+def _pexels(tema, ind, vistos, tmp):
+    key = os.environ.get("PEXELS_API_KEY")
+    if not key:
+        return None
+    r = requests.get("https://api.pexels.com/videos/search", headers={"Authorization": key},
+                     params={"query": tema["q"], "per_page": 15, "orientation": "landscape"}, timeout=60)
+    r.raise_for_status()
+    vids = r.json().get("videos", [])
+    random.shuffle(vids)
+    for v in vids:
+        if "pexels:%s" % v["id"] in vistos or (v.get("duration") or 0) < SEG + 1:
+            continue
+        fs = sorted([f for f in v.get("video_files", []) if f.get("file_type") == "video/mp4" and 600 <= (f.get("height") or 0) <= 1080],
+                    key=lambda f: abs((f.get("height") or 0) - 720))
+        if not fs:
+            continue
+        orig = _bajar(fs[0]["link"], os.path.join(tmp, "p%s.mp4" % v["id"]))
+        desde = min(1.0, max(0.0, _dur(orig) - SEG - 0.2))
+        autor = (v.get("user") or {}).get("name", "Pexels")
+        n = _nueva(ind, vistos, "pexels:%s" % v["id"], orig, desde, None, tema["clave"], "Video: %s (Pexels)" % autor,
+                   v.get("url", ""), "Pexels · " + tema["q"])
+        if n:
+            return n
+    return None
+
+
+def _commons(nombre, clave, ind, vistos, tmp):
+    ape = norm(nombre.split(" (")[0]).split()[-1]
+    r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=60, params={
+        "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 12,
+        "gsrsearch": 'filetype:video "%s"%s' % (nombre.split(" (")[0], EXTRA_COMMONS),
+        "prop": "videoinfo", "viprop": "url|size|extmetadata|derivatives"})
+    pags = list(((r.json().get("query") or {}).get("pages") or {}).values())
+    random.shuffle(pags)
+    for p in pags:
+        if ape not in norm(p.get("title", "")):
+            continue
+        vi = (p.get("videoinfo") or [{}])[0]
+        meta = vi.get("extmetadata") or {}
+        lic = (meta.get("LicenseShortName") or {}).get("value", "")
+        if not re.search(r"^(cc|public domain|pd)", lic, re.I) or re.search(r"\bnd\b|nc", lic, re.I):
+            continue
+        ders = sorted([d for d in vi.get("derivatives", []) if 360 <= (d.get("height") or 0) <= 1080],
+                      key=lambda d: abs((d.get("height") or 0) - 720))
+        src = ders[0]["src"] if ders else vi.get("url")
+        if not src:
+            continue
+        fid = "commons:" + p["title"]
+        if fid in vistos:
+            continue
+        try:
+            orig = _bajar(src, os.path.join(tmp, "c%s.webm" % p.get("pageid")))
+        except Exception as e:
+            log("Tomas: Commons no bajó %s (%s)" % (p["title"][:50], str(e)[:80])); continue
+        d = _dur(orig)
+        if d < SEG + 1:
+            continue
+        autor = re.sub(r"<[^>]+>", "", (meta.get("Artist") or {}).get("value", "")).strip()[:50] or "Wikimedia Commons"
+        n = _nueva(ind, vistos, fid, orig, max(0.5, d * 0.3), clave, None, "Video: %s (%s)" % (autor, lic),
+                   vi.get("descriptionurl", ""), p["title"])
+        if n:
+            return n
+    return None
+
+
+def _youtube(canal, nombre, clave, ind, vistos, tmp):
+    from .clips import _ytdlp
+    ape = norm(nombre.split(" (")[0]).split()[-1]
+    lista = json.loads(_ytdlp(["--flat-playlist", "--playlist-end", "60", "-J", canal["url"]], 120))
+    ents = [e for e in (lista.get("entries") or []) if ape in norm(e.get("title", "")) and "yt:" + str(e.get("id")) not in vistos]
+    for e in ents[:3]:
+        url = "https://www.youtube.com/watch?v=" + e["id"]
+        dur = float(e.get("duration") or 600)
+        a = max(20, dur * random.uniform(0.2, 0.45))
+        dest = os.path.join(tmp, "y%s.%%(ext)s" % e["id"])
+        _ytdlp(["-f", "bv*[height<=720][ext=mp4]/bv*[height<=720]/b[height<=720]", "--download-sections",
+                "*%d-%d" % (a, a + SEG + 3), "-o", dest, url], 300)
+        orig = next((os.path.join(tmp, f) for f in os.listdir(tmp) if f.startswith("y" + e["id"])), None)
+        if not orig:
+            continue
+        n = _nueva(ind, vistos, "yt:%s" % e["id"], orig, 1.0, clave, None, canal["credito"], url + "&t=%d" % int(a + 1),
+                   "%s · %s" % (canal["nombre"], e.get("title", "")))
+        if n:
+            return n
+    return None
+
+
+# ---------------------------------------------------------------- búsqueda
+def _protagonistas(maximo=6):
+    """Las personas más nombradas en las noticias recientes que todavía tienen pocas tomas."""
+    from .imagenes import personas_en
+    from .fotos import PERSONAS
+    try:
+        nots = json.load(open(os.path.join(RAIZ, "datos", "noticias.json"), encoding="utf-8"))
+        nots = (nots.get("items") or nots.get("noticias") or []) if isinstance(nots, dict) else nots
+    except Exception:
+        nots = []
+    cuenta = {}
+    for n in nots[:150]:
+        for k in personas_en(" ".join(str(n.get(x, "")) for x in ("titulo", "resumen"))):
+            cuenta[k] = cuenta.get(k, 0) + 1
+    ind = _todo()
+    tienen = {}
+    for v in ind.values():
+        if v.get("persona") and v.get("estado") in ("aprobada", "pendiente"):
+            tienen[v["persona"]] = tienen.get(v["persona"], 0) + 1
+    orden = sorted(cuenta, key=lambda k: -cuenta[k])
+    if not orden:
+        orden = [k for _, (k, _) in list(PERSONAS.items())[:12]]
+    nombres = {k: n for n, (k, _) in PERSONAS.items()}
+    return [(nombres[k], k) for k in orden if tienen.get(k, 0) < 4 and k in nombres][:maximo]
+
+
+def buscar(presupuesto=1200):
+    from .clips import Bloqueado
+    C = _conf()
+    if not C["activo"]:
+        return []
+    ind = _todo()
+    vistos = {v.get("fuente_id") for v in ind.values()} | set(json.load(open(INDICE + ".vistos", encoding="utf-8")) if os.path.exists(INDICE + ".vistos") else [])
+    nuevas, t0 = [], time.time()
+    tmp = tempfile.mkdtemp()
+    yt_ok = True
+    # 1) personas de las noticias: Commons y canales oficiales
+    for nombre, clave in _protagonistas():
+        if len(nuevas) >= C["por_tanda"] - 3 or time.time() - t0 > presupuesto * 0.7:
+            break
+        n = None
+        for canal in C["youtube"]:
+            if n or not yt_ok:
+                break
+            try:
+                n = _youtube(canal, nombre, clave, ind, vistos, tmp)
+            except Bloqueado:
+                yt_ok = False; log("Tomas: YouTube pide verificación a este servidor; sigo con Commons y Pexels.")
+            except Exception as e:
+                log("Tomas: %s en %s falló (%s)" % (nombre, canal["nombre"], str(e)[:120]))
+        if not n:
+            try:
+                n = _commons(nombre, clave, ind, vistos, tmp)
+            except Exception as e:
+                log("Tomas: Commons %s falló (%s)" % (nombre, str(e)[:120]))
+        if n:
+            nuevas.append(n); _guardar(ind)
+    # 2) temas: Pexels (los que tienen menos tomas primero)
+    cuenta = {}
+    for v in ind.values():
+        if v.get("tema") and v.get("estado") in ("aprobada", "pendiente"):
+            cuenta[v["tema"]] = cuenta.get(v["tema"], 0) + 1
+    for tema in sorted(C["temas"], key=lambda x: (cuenta.get(x["clave"], 0), random.random())):
+        if len(nuevas) >= C["por_tanda"] or time.time() - t0 > presupuesto:
+            break
+        try:
+            n = _pexels(tema, ind, vistos, tmp)
+        except Exception as e:
+            log("Tomas: Pexels %s falló (%s)" % (tema["clave"], str(e)[:120])); n = None
+        if n:
+            nuevas.append(n); _guardar(ind)
+    json.dump(sorted(x for x in vistos if x)[-3000:], open(INDICE + ".vistos", "w", encoding="utf-8"))
+    _guardar(ind)
+    shutil.rmtree(tmp, ignore_errors=True)
+    if nuevas:
+        _pedir_ok(nuevas, ind)
+    log("Tomas: %d candidatas nuevas" % len(nuevas))
+    return nuevas
+
+
+# ---------------------------------------------------------------- aprobación
+def _pedir_ok(nombres, ind):
+    from . import github
+    if not github.activo():
+        log("Tomas: sin GitHub, quedan pendientes:", ", ".join(nombres)); return
+    filas = []
+    for i, n in enumerate(nombres, 1):
+        v = ind[n]
+        try:
+            gif = github.subir_asset(os.path.join(RAIZ, v["previa"])).get("browser_download_url", "")
+        except Exception as e:
+            gif = ""; log("Tomas: no pude subir la vista previa de", n, str(e)[:100])
+        v["numero"] = i
+        de = v.get("persona") or v.get("tema") or ""
+        filas.append("### %d · %s\n%s\n\n%s · [ver original](%s)\n" % (
+            i, de.replace("-", " ").title(), ("![toma %d](%s)" % (i, gif)) if gif else "_(sin vista previa)_",
+            v["credito"], v.get("pagina", "")))
+    duenio = github.repo().split("/")[0]
+    cuerpo = ("Tomas de video de 4 segundos, **sin audio**, para que las imágenes de los videos no queden quietas. "
+              "Solo de fuentes libres u oficiales (no generan reclamos de derechos).\n\n" + "\n".join(filas) +
+              "\n---\n📩 @%s · respondé con los números: **si 1 3 4** · **no 2** · o **si todas**. "
+              "Las que no marques no se usan." % duenio)
+    iss = github._req("POST", "/repos/%s/issues" % github.repo(), json={
+        "title": "🎬 %d tomas de video para aprobar" % len(nombres), "body": cuerpo, "labels": ["tomas"], "assignees": [duenio]})
+    for n in nombres:
+        ind[n]["issue"] = iss["number"]
+    _guardar(ind)
+
+
+def _numeros(txt, palabra):
+    m = re.search(r"\b%s\b\s*:?\s*((?:todas|todos|all)\b|[\d\s,y&and-]+)" % palabra, txt, re.I)
+    if not m:
+        return None
+    g = m.group(1).lower()
+    if re.match(r"todas|todos|all", g):
+        return "todas"
+    return {int(x) for x in re.findall(r"\d+", g)}
+
+
+def leer():
+    from . import github
+    if not github.activo():
+        return
+    ind = _todo()
+    issues = sorted({v["issue"] for v in ind.values() if v.get("estado") == "pendiente" and v.get("issue")})
+    cambios = 0
+    for num in issues:
+        del_issue = {k: v for k, v in ind.items() if v.get("issue") == num and v.get("estado") == "pendiente"}
+        si, no = set(), set()
+        for com in github.comentarios(num):
+            if com.get("author_association") not in ("OWNER", "MEMBER", "COLLABORATOR"):
+                continue
+            txt = com.get("body", "")
+            for pal, dest in ((r"(?:si|sí|ok|dale|yes|aprobadas?|van)", si), (r"(?:no|fuera|descartar|borrar)", no)):
+                r = _numeros(txt, pal)
+                if r == "todas":
+                    dest.update(v.get("numero") for v in del_issue.values())
+                elif r:
+                    dest.update(r)
+        for k, v in del_issue.items():
+            if v.get("numero") in no:
+                for f in (v.get("archivo"), v.get("previa")):
+                    try:
+                        os.remove(os.path.join(RAIZ, f))
+                    except Exception:
+                        pass
+                v["estado"] = "rechazada"; cambios += 1
+            elif v.get("numero") in si:
+                v["estado"] = "aprobada"; v["aprobada"] = iso(); cambios += 1
+                try:
+                    os.remove(os.path.join(RAIZ, v["previa"]))
+                except Exception:
+                    pass
+        if all(v["estado"] != "pendiente" for v in del_issue.values()):
+            ok = sum(1 for v in del_issue.values() if v["estado"] == "aprobada")
+            github.comentar(num, "✅ Listo: %d tomas aprobadas, %d descartadas. Ya entran en los videos." % (ok, len(del_issue) - ok))
+            github.cerrar(num, ["tomas"])
+    if cambios:
+        _guardar(ind)
+        log("Tomas: %d decisiones leídas" % cambios)
+
+
+if __name__ == "__main__":
+    modo = sys.argv[1] if len(sys.argv) > 1 else "leer"
+    if modo == "buscar":
+        leer(); buscar()
+    else:
+        leer()

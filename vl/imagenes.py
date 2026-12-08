@@ -157,7 +157,7 @@ def copiar_al_motor(rid, g, cat):
     d = os.path.join(MOTOR, "spec")
     os.makedirs(d, exist_ok=True)
     for b in g.get("beats", []):
-        im = b.get("imagen")
+      for im in [b.get("imagen")] + list(b.get("extras") or []):
         if im and im in cat and im not in out:
             src = os.path.join(RAIZ, cat[im]["archivo"])
             if os.path.exists(src):
@@ -368,7 +368,7 @@ def marcar_usadas(g):
     from .comun import iso
     uso = _uso()
     for b in g.get("beats", []):
-        im = b.get("imagen")
+      for im in [b.get("imagen")] + list(b.get("extras") or []):
         if im:
             u = uso.setdefault(im, {"n": 0})
             u["n"] = u.get("n", 0) + 1
@@ -468,6 +468,7 @@ def variar(g, cat, separacion=4):
         from .comun import cfg
         if (cfg().get("video") or {}).get("estilo", "serio") == "serio":
             cat = sin_recortes(g, cat)
+            cat = sumar_extras(g, cat)
     except Exception as e:
         log("No pude cambiar los recortes por fotos completas:", str(e)[:150])
     return cat
@@ -625,3 +626,102 @@ def sin_recortes(g, cat):
     if cambios:
         log("Estilo serio: %d recortes reemplazados por fotos completas" % cambios)
     return cat
+
+
+# ---------------------------------------------------------------------------
+# VARIAS IMÁGENES POR BLOQUE: la imagen cambia cada ~2,5 s con lo que se va diciendo (fotos y tomas de video)
+# ---------------------------------------------------------------------------
+def _segundos(b):
+    return len(re.findall(r"\w+", str(b.get("voz", "")))) / 2.6
+
+
+def sumar_extras(g, cat, cada=2.6, tope=3):
+    """A cada bloque con foto que dure más de ~4 s le suma imágenes relacionadas con lo que dice ESE bloque:
+    1) tomas de video aprobadas de la persona o el tema, 2) otras personas que se nombran, 3) otra foto de la misma
+    persona, 4) un lugar o tema. Nunca repite una imagen dentro del mismo video."""
+    usadas = {b.get("imagen") for b in g.get("beats", []) if b.get("imagen")}
+    try:
+        from . import tomas
+        aprobadas = tomas.catalogo()
+    except Exception:
+        tomas, aprobadas = None, {}
+    from . import escenas
+    total = 0
+    for b in g.get("beats", []):
+        b.pop("extras", None)
+        if b.get("visual") == "clip":
+            continue
+        tn = escenas.tono(_texto_beat(b))
+        if tn:
+            b["tono"] = tn       # sepia si habla del pasado, blanco y negro si es grave
+        if not b.get("imagen") and b.get("visual") in ("gancho", "ironia") and not os.environ.get("VL_SIN_RED"):
+            esc = escenas.escena(_texto_beat(b))      # bloque sin foto que habla de algo concreto: la escena es su imagen
+            if esc:
+                try:
+                    from . import bancos
+                    k = bancos.buscar(esc["q"], evitar=usadas)
+                    if k:
+                        cat[k] = bancos.catalogo()[k]; b["imagen"] = k; usadas.add(k)
+                except Exception:
+                    pass
+        if not b.get("imagen"):
+            continue
+        n = min(tope, int(_segundos(b) / cada + 0.35) - 1)
+        if n <= 0:
+            continue
+        texto = _texto_beat(b)
+        cands = []
+        if tomas and aprobadas:
+            cands += [k for k in tomas.para(texto, aprobadas) if k not in usadas][:1]
+        esc = escenas.escena(texto)
+        if esc and not os.environ.get("VL_SIN_RED"):     # se habla de cárcel → una celda; de inflación → una góndola
+            try:
+                from . import bancos
+                k = bancos.buscar(esc["q"], evitar=usadas | set(cands))
+                if k:
+                    cat[k] = bancos.catalogo()[k]
+                    cands.append(k)
+            except Exception as e:
+                log("Escena %s no disponible: %s" % (esc["clave"], str(e)[:80]))
+        quien = persona_de(b["imagen"], cat)
+        for clave in personas_en(texto):
+            if clave != quien:
+                fs = [k for k in _fotos_de(clave, cat) if k not in usadas and cat[k].get("tipo") != "recorte"]
+                if not fs:
+                    fs = [k for k in alternativas(clave, cat) if k not in usadas and (cat.get(k) or {}).get("tipo") != "recorte"]
+                if fs:
+                    cands.append(menos_usada(fs))
+        if quien:
+            fs = [k for k in _fotos_de(quien, cat) if k not in usadas and k not in cands and cat[k].get("tipo") != "recorte"]
+            if fs:
+                cands.append(menos_usada(fs))
+        lug = _lugar_para(texto, cat, evitar=usadas | set(cands))
+        if lug:
+            cands.append(lug)
+        elegidas = []
+        for k in cands:
+            if k and k not in usadas and k not in elegidas and k in cat:
+                elegidas.append(k)
+            if len(elegidas) >= n:
+                break
+        if elegidas:
+            b["extras"] = elegidas
+            usadas.update(elegidas)
+            total += len(elegidas)
+    if total:
+        log("Dinámica: %d imágenes extra relacionadas con lo que se dice" % total)
+    return cat
+
+
+def extras_spec(b, rutas, cat):
+    """Lo que el motor necesita de cada imagen extra (las tomas de video llevan su tira de cuadros)."""
+    out = []
+    for k in b.get("extras") or []:
+        if k in rutas and k in cat:
+            e = {"src": rutas[k], "tipo": cat[k].get("tipo", "fondo")}
+            if e["tipo"] == "toma":
+                e.update({x: cat[k][x] for x in ("cols", "n", "fps") if x in cat[k]})
+            if cat[k].get("credito"):
+                e["credito"] = cat[k]["credito"]
+            out.append(e)
+    return out
