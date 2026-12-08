@@ -35,7 +35,7 @@ EXTRA_COMMONS = ""   # palabra que ayuda a la búsqueda en Commons
 def _conf():
     t = (cfg().get("tomas") or {})
     return {"temas": t.get("temas") or TEMAS, "youtube": t.get("youtube") or YOUTUBE,
-            "por_tanda": int(t.get("por_tanda", 8)), "activo": t.get("activo", True)}
+            "por_tanda": int(t.get("por_tanda", 6)), "activo": t.get("activo", True)}
 
 
 # ---------------------------------------------------------------- índice
@@ -115,7 +115,7 @@ def _armar(origen, desde, nombre):
     return tira, gif
 
 
-def _bajar(url, destino, tope_mb=150):
+def _bajar(url, destino, tope_mb=60):
     with requests.get(url, headers=UA, stream=True, timeout=120) as r:
         r.raise_for_status()
         n = 0
@@ -259,7 +259,7 @@ def _protagonistas(maximo=6):
     return [(nombres[k], k) for k in orden if tienen.get(k, 0) < 4 and k in nombres][:maximo]
 
 
-def buscar(presupuesto=1200):
+def buscar(presupuesto=480):   # corto: mientras corre, las publicaciones del canal esperan en fila
     from .clips import Bloqueado
     C = _conf()
     if not C["activo"]:
