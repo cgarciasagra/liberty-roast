@@ -155,7 +155,13 @@ html.h,html.h body{width:1920px;height:1080px}
 <div id="resumen"></div>
 <style>#resumen{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:30;opacity:0;font-family:Anton;font-size:44px;letter-spacing:2px;
 color:#fff;background:rgba(0,0,0,.62);border-left:10px solid var(--ac);padding:10px 30px;white-space:nowrap}
-.serio #vin{opacity:.35}.serio #grano{opacity:.03}
+.serio #vin{opacity:.35}
+/* estilo serio: foto completa dentro de un marco, con el fondo de color visible alrededor */
+.marco{position:absolute;left:110px;top:650px;width:860px;height:540px;border:10px solid #fff;border-radius:30px;overflow:hidden;opacity:0;
+  box-shadow:0 26px 60px rgba(0,0,0,.45),0 0 0 3px var(--ac);transform-origin:50% 50%;will-change:transform,opacity}
+.marco .mi{position:absolute;inset:-5%;background-size:cover;background-position:center 28%}
+.h .marco{left:1070px;top:185px;width:770px;height:600px}
+.serio .stk{border:8px solid #fff;border-radius:24px;object-fit:cover;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}.serio #grano{opacity:.03}
 .serio #brillo,.serio #onda,.serio #flash,.serio #parts,.serio #rayas{display:none!important}.serio .tag{transform:none}</style>
 </div>
 <script src="spec/__ID__.js"></script>
@@ -198,7 +204,9 @@ const B = S.beats.map((b,i)=>{
   const o={b,el,c,anims:[]};
   const v=b.visual;
   if(b.credito){const cr=document.createElement('div');cr.className='cred';cr.textContent=b.credito;el.appendChild(cr)}
-  if(b.img&&b.img_tipo==='recorte'){el.classList.add('conimg');const im=document.createElement('img');im.className='stk';im.src=b.img;el.appendChild(im);o.stk=im;o.lado=(i%2?1:-1)}
+  if(SERIO&&b.img&&b.img_tipo!=='recorte'){b.img_tipo='recorte';b.marco=1}
+  if(b.img&&b.marco){el.classList.add('conimg');const f=h('div','marco'),mi=h('div','mi');mi.style.backgroundImage='url('+b.img+')';f.appendChild(mi);document.getElementById('fondos').appendChild(f);o.marco=f;o.mi=mi;o.lado=(i%2?1:-1)}
+  else if(b.img&&b.img_tipo==='recorte'){el.classList.add('conimg');const im=document.createElement('img');im.className='stk';im.src=b.img;el.appendChild(im);o.stk=im;o.lado=(i%2?1:-1)}
   if(b.img&&b.img_tipo!=='recorte'){const f=h('div','fondoimg');f.style.backgroundImage='url('+b.img+')';document.getElementById('fondos').appendChild(f);o.fondo=f}
   if(v==='gancho'){
     if(b.tag) c.appendChild(o.tag=h('div','tag',esc(b.tag)));
@@ -387,6 +395,16 @@ window.render=function(t){
     const u=cl(dt2/Math.max(1,o.b.t1-o.b.t0),0,1),mv=i%5;   // 5 movimientos de cámara distintos: el ojo no se cansa del mismo zoom
     o.fondo.style.transform=mv===0?'scale('+(1.04+0.1*u)+')':mv===1?'scale('+(1.16-0.1*u)+')':
       mv===2?'scale(1.14) translateX('+(-3+6*u)+'%)':mv===3?'scale(1.14) translateX('+(3-6*u)+'%)':'scale(1.12) translateY('+(2.5-5*u)+'%)'}});
+  // marcos: la foto nueva entra creciendo desde un costado mientras la anterior se achica hacia la esquina y se va
+  B.forEach((o,i)=>{if(!o.marco)return;
+    const b=o.b,TE=.65,tin=b.t0<=0?-5:b.t0,tout=b.t1,sig=B[i+1],m=o.marco;
+    if(t<tin||t>tout+TE){m.style.opacity=0;return}
+    const qi=ease(cl((t-tin)/TE,0,1)),qo=ease(cl((t-tout)/TE,0,1)),u=cl((t-b.t0)/Math.max(1,b.t1-b.t0),0,1);
+    let sc=(0.6+0.4*qi)*(1+0.03*u),x=o.lado*(1-qi)*190,y=(1-qi)*70,op=qi;
+    if(t>tout){if(sig&&sig.marco){sc*=1-0.5*qo;x-=sig.lado*430*qo;y-=110*qo;op=1-cl((qo-.3)/.6,0,1)}else{sc*=1-0.12*qo;op=1-qo}}
+    m.style.zIndex=t>tout?1:2;m.style.opacity=op;
+    m.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+sc.toFixed(4)+')';
+    const mv=i%4;o.mi.style.transform=mv===0?'scale('+(1+0.08*u)+')':mv===1?'scale('+(1.08-0.08*u)+')':'scale(1.06) translateX('+((mv===2?-2:2)*(1-2*u))+'%)'});
   B.forEach((o,i)=>{const on=i===act;o.el.style.display=on?'block':'none';if(on)mostrar(o,t);if(on&&o.slam&&t>=o.slam&&t<o.slam+.25)shake=1-(t-o.slam)/.25});
   const a=B[act].b, dt=t-a.t0;
   const punch=a.t0>0&&dt<.3?1+(SERIO?.015:.07)*(1-ease(dt/.3)):1;
