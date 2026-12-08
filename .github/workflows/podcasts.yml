@@ -40,5 +40,5 @@ jobs:
       - name: Guardar
         if: always()
         run: |
-          git add clips/_auto/ datos/podcasts_vistos_*.json 2>/dev/null || true
+          for p in clips/_auto/ datos/podcasts_vistos_*.json; do [ -e "$p" ] && git add "$p" || true; done   # cada ruta por separado: si una no existe, las demás igual se guardan
           git diff --cached --quiet || (git commit -m "Podcasts $(date -u '+%F %H:%M')" && (for i in 1 2 3 4; do git pull --rebase -X theirs && git push && break; sleep $((i*7)); done))

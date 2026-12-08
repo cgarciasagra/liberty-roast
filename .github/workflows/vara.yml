@@ -133,7 +133,7 @@ jobs:
           git config user.name "vara-libertaria"
           git config user.email "vara-libertaria@users.noreply.github.com"
           git add datos/ || true
-          git add fotos/_recortes/ fotos/_auto/ clips/_auto/ tomas/ 2>/dev/null || true
+          for p in fotos/_recortes/ fotos/_auto/ clips/_auto/ tomas/; do [ -e "$p" ] && git add "$p" || true; done   # cada ruta por separado: si una no existe, las demás igual se guardan
           git diff --cached --quiet && exit 0
           git commit -m "Memoria $(date -u '+%F %H:%M')"
           # varias tareas guardan a la vez (reels, radio, episodio largo): se reintenta hasta 6 veces antes de rendirse
