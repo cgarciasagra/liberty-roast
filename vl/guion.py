@@ -373,6 +373,33 @@ def _aprendido_para_prompt(est):
     return "\n".join(lin)
 
 
+def hechos_frescos(est, c, ultimos=6, minimo=4):
+    """Los hechos históricos que NO salieron en los últimos reels (el 08 y 09/12, 3 de 4 reels volvían a los bolsos de
+    José López). Un hecho cuenta como usado si 3 de sus palabras distintivas aparecen en un guion reciente."""
+    import re as _re
+    hechos = list(c["ia"].get("hechos_historicos") or [])
+    recientes = sorted((r for r in est.get("reels", {}).values() if r.get("estado") in ("pendiente", "aprobado", "publicado")
+                        and r.get("guion") and not r.get("prueba")), key=lambda r: r.get("programado") or "")[-ultimos:]
+    texto = norm(" ".join(json.dumps(r["guion"], ensure_ascii=False) for r in recientes))
+    _gen = {"ultimo", "segun", "mientras", "durante", "antes", "contra", "resto", "poder", "amigos", "causa", "causas",
+            "millones", "dolares", "oficial", "volvio", "general", "cuatro", "entre", "ningun", "anual", "gobierno", "fueron",
+            "president", "during", "after", "their", "which", "where", "while", "about", "years", "million", "billion"}
+    toks = {h: {w for w in _re.findall(r"[a-z0-9ñ]{5,}", norm(h))} - _gen for h in hechos}
+    df = {}
+    for ws in toks.values():
+        for w in ws:
+            df[w] = df.get(w, 0) + 1
+    def usado(h):      # sus palabras PROPIAS (las que no tiene ningún otro hecho): bolsos, convento, ciccone, vacunatorio…
+        propias = [w for w in toks[h] if df[w] == 1]
+        return sum(1 for w in propias if w in texto) >= 2
+    gastados = [h for h in hechos if usado(h)]
+    frescos = [h for h in hechos if h not in gastados]
+    if len(frescos) < minimo:          # siempre quedan opciones: vuelven los menos recientes
+        frescos += gastados[:minimo - len(frescos)]
+        gastados = [h for h in gastados if h not in frescos]
+    return frescos, gastados
+
+
 def _prompt(cands, elec, est, problemas=None, previo=None):
     lo, hi = DUR_PALABRAS[elec["duracion"]]
     from .comun import cfg as _cfg
@@ -397,8 +424,12 @@ def _prompt(cands, elec, est, problemas=None, previo=None):
     if _dh:
         partes += ["", "TODAY'S OFFICIAL DATA (verified; you may use these exactly as written, with the exact numbers):"] + ["- " + x for x in _dh]
     if c["ia"].get("hechos_historicos"):
+        frescos, gastados = hechos_frescos(est, c)
         partes += ["", "VERIFIED HISTORICAL FACTS (the only past facts you may use, exactly as written):"]
-        partes += ["- " + h for h in c["ia"]["hechos_historicos"]]
+        partes += ["- " + h for h in frescos]
+        if gastados:
+            partes += ["(DO NOT use these, they already appeared in the latest reels and people get tired of the same thing: "
+                       + " | ".join(h[:70] + "…" for h in gastados) + ")"]
     partes += ["",
                "STYLE FOR THIS REEL (chosen by the system based on what has been working):",
                "- Tone: " + TONOS[elec["tono"]],

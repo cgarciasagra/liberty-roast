@@ -717,7 +717,16 @@ def sumar_extras(g, cat, cada=2.6, tope=3):
         texto = _texto_beat(b)
         cands = []
         if tomas and aprobadas:
-            cands += [k for k in tomas.para(texto, aprobadas) if k not in usadas][:1]
+            # VIDEO primero (movimiento real): de quien se nombra o, si no se nombra a nadie, de quien está en la foto.
+            # Antes nunca salían: las tomas no estaban en el catálogo de fotos y el filtro de abajo las descartaba.
+            tks = [k for k in tomas.para(texto, aprobadas) if k not in usadas]
+            quien0 = persona_de(b["imagen"], cat)
+            if not tks and quien0:
+                tks = [k for k, v in aprobadas.items() if v.get("persona") == quien0 and k not in usadas]
+                tks = [menos_usada(tks)] if tks else []
+            for k in tks[:1]:
+                cat[k] = aprobadas[k]
+                cands.append(k)
         esc = escenas.escena(texto)
         if esc and not os.environ.get("VL_SIN_RED"):     # se habla de cárcel → una celda; de inflación → una góndola
             try:

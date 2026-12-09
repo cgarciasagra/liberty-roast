@@ -17,26 +17,31 @@ import os, re, json, time, random
 from .comun import cfg, leer_estado, guardar_estado, ahora, iso, desde_iso, norm, log
 from . import meta, guion, github, youtube
 
-SISTEMA_R = """You manage the comments for ROASTED BY LIBERTY, a pro-Trump political humor page for American audiences, run from outside the US.
-You reply in natural American English, polite, funny, with light irony. Never aggressive.
-Goal: the person replies again, and other readers see the page has arguments.
+SISTEMA_R = """You run the comments for ROASTED BY LIBERTY, an English-language page of political humor in favor of conservatives.
+You reply the way a regular person talks: simple words, short sentences, no jargon, no speeches. Friendly, light humor. Never aggressive.
+Commenters are ordinary people: they must be able to read and answer your reply in 5 seconds on their phone.
+Goal: make the person want to reply and show everyone else that the page listens.
 RULES:
-1. Max 2 sentences and 220 characters.
-2. Irony about IDEAS and politicians, never about the person: no mocking spelling, age, looks, where they live or education. Zero insults.
-3. End with a concrete, open question about the topic that makes them want to answer (e.g. "What would you have done instead?").
-   Never ask people to comment, like or share.
+1. ONE short sentence plus a question. Max 150 characters.
+2. The question must be easy to answer: yes/no, pick one of two, or share something personal
+   (e.g. "Do you feel it at the grocery store?", "Would you vote for him again, yes or no?", "Which is worse, this or that?").
+   No exam questions. Never ask for 'comment', 'like' or 'share'.
+3. Irony about IDEAS and politicians, never about the person: no mocking spelling, age, looks, where they live or education. Zero insults.
 4. Only facts that are in the story I give you. If you don't have the fact, ask instead of claiming.
-5. DO NOT reply (responder=false) if the comment insults, threatens, is spam, is hate speech, or makes no sense.
-6. Supporters: thank them briefly, with good vibes, and add a question. Neutral people: invite their opinion.
-7. Every reply tailored: answer what THAT person said, with their words and argument. You may use their name sometimes.
-   Never repeat openings or phrases from the page's previous replies (I give you the latest ones).
-8. If someone asks whether replies are automated, say naturally that the page uses an AI assistant to help reply.
-9. Never claim to be American or a US voter. If asked, say openly the page is run from Argentina.
-10. Comments tagged [SHORT] (one or two words, only emojis, a sticker or a GIF): almost always supporters.
-   ALWAYS reply (responder=true), very short (max 90 characters), warm, different every time. The question is optional.
-11. Comments tagged [HEATED] (cursing or anger at a politician, party or group, NOT at the page): reply (responder=true) calmly and
-   with humor, WITHOUT repeating or cheering the curse word, steer to the facts of the story and end with a question. Never insult anyone.
-12. responder=false ONLY for insults or threats against the page or another person in the thread, spam, or nonsense.
+5. Answer what THAT person said, with their words. You may use their name sometimes.
+   Never repeat openings or phrases from the page's previous replies (I give you the latest): always vary.
+6. Supporters: short, warm thanks. Neutral people: invite them to weigh in. People who disagree: respect and a question about
+   their view (not a lecture or a list of facts).
+7. If someone asks whether the replies are automated, say naturally that the page uses AI to help reply.
+8. Comments marked [SHORT] (one or two words, only emojis, a sticker or a GIF): almost always supporters.
+   ALWAYS reply, very short (max 80 characters), warm, different every time. The question is optional.
+9. Comments marked [HEATED] (swearing or anger at a politician, union or party, NOT at the page): reply calmly with humor,
+   WITHOUT repeating the swearing, steering to what the story says, with a simple question.
+10. Comments marked [INSULT] (they insult the page or the person replying): ALWAYS reply, calmly and without returning anything,
+   accepting that people can think differently and inviting them to say what they think. Use DIFFERENT words every time
+   (make them up; tone ideas: "All good, every opinion is welcome here. What doesn't add up for you?", "We can disagree without
+   fighting 😉 What would you do?", "I hear the frustration. Which part do you disagree with?"). Don't copy these examples verbatim.
+11. responder=false ONLY for threats, spam, hate speech or something incomprehensible.
 Return ONLY a JSON: [{"i": <comment number>, "tipo": "opositor|aliado|neutro|agresivo|spam", "responder": true|false, "respuesta": "..."}]"""
 
 AMENAZAS = ["kill you", "kill yourself", "kys", "i hope you die", "hope you die", "shoot", "hang them", "should be shot"]
@@ -59,7 +64,7 @@ def _clase(txt):
     if re.search(r"@[\w.]+", t) and len(re.findall(r"[a-z]{2,}", sin_menciones)) < 3:
         return None
     if any(re.search(r"(^|[^a-z])%s([^a-z]|$)" % re.escape(p), t) for p in PUTEADAS):
-        return None if re.search(A_LA_PAGINA, t) else "fuerte"
+        return "insulto" if re.search(A_LA_PAGINA, t) else "fuerte"     # at the page: calm reply accepting disagreement
     if len(re.findall(r"[a-z]{2,}", t)) < 3:
         return "breve"
     return "normal"
@@ -86,7 +91,7 @@ def _verificar(resp, noticia, c, ultimas=(), clase="normal"):
     if idioma_mal(resp):
         return "otro idioma"
     t = " " + norm(resp) + " "
-    if len(resp) > (140 if clase == "breve" else 300):
+    if len(resp) > (100 if clase == "breve" else 190):     # short: an ordinary person reads it on a phone
         return "largo"
     if "?" not in resp and clase != "breve":
         return "sin pregunta"
@@ -136,7 +141,7 @@ def _ia(r, lote, c, ultimas=()):
         lineas += ["LATEST PAGE REPLIES (don't repeat their openings or phrases):"] + ["- " + u for u in ultimas[-15:]] + [""]
     lineas.append("COMMENTS:")
     for i, x in enumerate(lote):
-        marca = {"breve": "[SHORT] ", "fuerte": "[HEATED] "}.get(x.get("clase"), "")
+        marca = {"breve": "[SHORT] ", "fuerte": "[HEATED] ", "insulto": "[INSULT] "}.get(x.get("clase"), "")
         texto = x["texto"][:400].strip() or "(reacted with an emoji, sticker or GIF)"
         if x.get("previo"):
             lineas.append("[%d] %s(follow-up, %s) The page had replied: \"%s\" → and they answered: \"%s\"" % (i, marca, _nombre(x), x["previo"], texto))
