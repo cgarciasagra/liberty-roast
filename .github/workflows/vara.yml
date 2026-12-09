@@ -25,7 +25,7 @@ on:
       tarea:
         description: "¿Qué hacer?"
         type: choice
-        options: [diagnostico, tomas, autorizar-youtube, autorizar-youtube-codigo, auto, comentarios-rapido, muestra, radar, estudio, ola, semanal, termometro, producir, producir-ahora, placa, publicar, medir, comentarios, fotos, borrar, clips]
+        options: [diagnostico, auditar-fotos, tomas, autorizar-youtube, autorizar-youtube-codigo, auto, comentarios-rapido, muestra, radar, estudio, ola, semanal, termometro, producir, producir-ahora, placa, publicar, medir, comentarios, fotos, borrar, clips]
         default: diagnostico
       objetivo:
         description: "Para 'borrar': número de issue o id · Para 'autorizar-youtube-codigo': la dirección que dejó Google (oauthplayground/?code=...)"
@@ -97,6 +97,7 @@ jobs:
             fotos)          VL_FOTOS_SEG=1800 python -m vl.fotos preparar ;;
             clips)          python -m vl.clips buscar ;;
             tomas)          python -m vl.tomas buscar ;;
+            auditar-fotos)  VL_AUDITAR_MAX=400 python -m vl.auditar ;;
             termometro)     python -m vl.termometro ;;
             producir)       python -m vl.producir && python -m vl.publicar subir ;;
             producir-ahora) python -m vl.producir ahora && python -m vl.publicar subir ;;
