@@ -213,6 +213,9 @@ def verificar(g, noticia, dur_tipo, c):
         prob.append("The first sentence must name a well-known figure (Trump, the White House, Biden, Kamala, the Democrats, AOC, Newsom, the left, CNN…).")
     textos = textos_del_guion(g)
     todo = " ".join(textos)
+    _t = tema_ok(g, noticia)
+    if _t:
+        prob.append(_t)
     # expresiones con números que no son datos ("100% seguro", "24/7", "9/11", "1600 Pennsylvania"): no se verifican.
     # (el 08/12 el episodio de Liberty se rechazó 4 veces por un "100" que era una forma de hablar)
     todo_cifras = _con_cifras(re.sub(r"(?i)\b(1600 pennsylvania|24/7|9/11|50/50|50-50|101\b|100 ?(%|percent|por ciento) (sure|right|wrong|correct|true|honest|seguro|segura|cierto|claro)|"
@@ -484,6 +487,110 @@ class SinIA(RuntimeError):
     pass
 
 
+def _reparar(g, problemas):
+    """Si el verificador solo objetó números o citas sueltas, arregla el guion en vez de tirarlo (y quedarse sin reel):
+    saca los bloques del medio que los tienen y, en la apertura y el cierre, SOLO la frase con el dato sin respaldo.
+    (09/12: un "60" en el gancho hizo caer los 3 guiones de la ola y la tarea terminó en error.)"""
+    import copy
+    nums = re.findall(r"(?:El número|The number) '([^']+)'", " ".join(problemas))
+    citas = re.findall(r"(?:La cita|The quote) \"([^\"]+)\"", " ".join(problemas))
+    otros = [p for p in problemas if not re.match(r"(El número|The number|La cita|The quote|La voz tiene|The voiceover has)", p)]
+    if otros or not (nums or citas):
+        return None
+    malo = lambda t: any(re.search(r"(?<![\w.,])%s(?![\w])" % re.escape(n), str(t)) for n in nums) or any(ci[:40] in str(t) for ci in citas)
+    g2 = copy.deepcopy(g)
+    beats = g2.get("beats", [])
+    fuera = set()
+    for i, b in enumerate(beats):
+        if not malo(json.dumps(b, ensure_ascii=False)):
+            continue
+        if 0 < i < len(beats) - 1:
+            fuera.add(i); continue
+        frases = re.split(r"(?<=[.!?…])\s+", str(b.get("voz", "")))
+        quedan = [f for f in frases if not malo(f)]
+        if not quedan or len(" ".join(quedan).split()) < 6:
+            return None
+        b["voz"] = " ".join(quedan)
+        for k in ("pantalla", "titular", "valor", "etiqueta"):
+            if b.get(k) and malo(b[k]):
+                b.pop(k, None)
+        if b.get("items"):
+            b["items"] = [x for x in b["items"] if not malo(x)]
+        if malo(json.dumps(b, ensure_ascii=False)):
+            return None
+    if len(fuera) > max(2, len(beats) // 3):
+        return None
+    g2["beats"] = [b for i, b in enumerate(beats) if i not in fuera]
+    for k in ("gancho_pantalla", "caption", "titulo_youtube"):
+        v = str(g2.get(k, ""))
+        if v and malo(v):
+            if k == "caption":
+                v = " ".join(f for f in re.split(r"(?<=[.!?…])\s+", v) if not malo(f))
+            else:
+                v = " ".join(w for w in v.split() if not malo(w))
+            if len(v.split()) < 2:
+                return None
+            g2[k] = v
+    return g2
+
+
+def _corto_aceptable(problemas):
+    """Un guion apenas corto (80% del mínimo o más) se acepta si es lo único que falta."""
+    for p in problemas:
+        m = re.match(r"(?:La voz tiene|The voiceover has) (\d+) .*?(\d+) (?:y|and) (\d+)", p)
+        if not m or int(m.group(1)) < 0.8 * int(m.group(2)):
+            return False
+    return True
+
+
+# nombres que la IA a veces escribe mal (09/12: salió "KITCHNERISMO" en una portada)
+ORTOGRAFIA = [(r"(?i)\bkitch?ne?r", "Kirchner"), (r"(?i)\bkichner", "Kirchner"), (r"(?i)\bkirchnner", "Kirchner"),
+              (r"(?i)\bkicil+of+\b", "Kicillof"), (r"(?i)\bmiley\b", "Milei"), (r"(?i)\bvillaruel\b", "Villarruel"),
+              (r"(?i)\bbulrich\b", "Bullrich"), (r"(?i)\bocasio[- ]cortes\b", "Ocasio-Cortez"), (r"(?i)\bshumer\b", "Schumer")]
+
+
+def _ortografia(g):
+    def arreglar(s):
+        for pat, bien in ORTOGRAFIA:
+            s = re.sub(pat, lambda m: bien.upper() if m.group(0).isupper() else bien, s)
+        return s
+    def rec(x):
+        if isinstance(x, str):
+            return arreglar(x)
+        if isinstance(x, list):
+            return [rec(y) for y in x]
+        if isinstance(x, dict):
+            return {k: (rec(v) if k not in ("imagen", "extras", "clip", "visual") else v) for k, v in x.items()}
+        return x
+    return rec(g)
+
+
+VACIAS = set("""el la los las un una unos unas del al de en con por para sin sobre tras entre que como pero mas muy ya hoy este esta estos
+estas ese esa eso fue era son ser tiene tienen hace dijo dice segun nuevo nueva nuevos nuevas otra otro tambien despues antes
+the and for with from that this these those after before over into about says said will would could have has had their they
+them were been being new news what when where which while just than then more most should next here latest""".split())
+ALIAS = {"aoc": "alexandria ocasio cortez", "cfk": "cristina kirchner", "rfk": "robert kennedy", "potus": "trump", "lla": "libertad avanza"}
+
+
+def tema_ok(g, n):
+    """El guion tiene que hablar de la noticia elegida (09/12: la noticia era el riesgo país y el guion contó lo de José López:
+    fuente, portada y video no tenían nada que ver). Devuelve el problema o None."""
+    titulo = norm(str(n.get("titulo", "")))
+    claves = [w for w in re.findall(r"[a-z0-9]+", titulo) if len(w) >= 4 and w not in VACIAS]
+    if len(claves) < 2:
+        return None
+    texto = norm(" ".join(textos_del_guion(g)) + " " + str(g.get("gancho_pantalla", "")) + " " + str(g.get("caption", "")))
+    texto += " " + " ".join(v for k, v in ALIAS.items() if re.search(r"\b%s\b" % k, texto))
+    pal = set(re.findall(r"[a-z0-9]+", texto))
+    raiz = lambda w: w[:5] if len(w) > 5 else w
+    raices = {raiz(w) for w in pal}
+    hits = [w for w in dict.fromkeys(claves) if w in pal or raiz(w) in raices]
+    if not hits:
+        return ("El guion no habla de la noticia elegida («%s»): contá ESA noticia (podés compararla con otra cosa, pero el tema "
+                "central tiene que ser ese)." % n.get("titulo", "")[:120])
+    return None
+
+
 def escribir(est, cands, elec, c=None, permitir_plantilla=True):
     """Devuelve (guion, noticia, info). Si no hay IA: plantilla, o SinIA si no se permite (en producción
     un reel de plantilla rinde poco: es mejor esperar al próximo turno)."""
@@ -542,7 +649,13 @@ def escribir(est, cands, elec, c=None, permitir_plantilla=True):
                 fotos.registrar_pedido(est, g.get("foto_que_falta"))
             except Exception as e:
                 log("Pedido de foto no registrado:", e)
-            return g, n, {"motor": modelo, "intentos": intento + 1}
+            return _ortografia(g), n, {"motor": modelo, "intentos": intento + 1}
+        g2 = _reparar(g, problemas)
+        if g2 is not None:
+            p2 = verificar(g2, n, elec["duracion"], c)
+            if not p2 or _corto_aceptable(p2):
+                log("Guion reparado: saqué los datos sin respaldo (%s, intento %d)" % (modelo, intento + 1))
+                return _ortografia(g2), n, {"motor": modelo, "intentos": intento + 1, "reparado": True}
         log("Verificador rechazó el guion (intento %d): %s" % (intento + 1, "; ".join(problemas[:4])))
         previo = g
     if not permitir_plantilla:

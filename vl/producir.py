@@ -399,7 +399,7 @@ def eventos_sonido(spec):
 
 
 
-def portada_reel(rid, spec, g, c, destino):
+def portada_reel(rid, spec, g, c, destino, _intento=0, _evitar=()):
     """PORTADA VERTICAL DEL REEL (Instagram, Facebook y YouTube Shorts): la misma lógica que las miniaturas de YouTube de
     los canales que más crecen. Foto REAL grande de la persona con emoción, la otra persona o la escena del tema, flecha
     amarilla, texto gigante (amarillo + blanco) en la franja del medio (la que se ve también en la grilla 4:5 del perfil)
@@ -413,8 +413,12 @@ def portada_reel(rid, spec, g, c, destino):
         for e in b.get("extra") or []:
             if e.get("tipo") != "toma":
                 sl.append((e["src"], e.get("persona", True)))
+    sl = [(s, pe) for s, pe in sl if s not in _evitar]
     caras = [s for s, pe in sl if pe]
     escenas = [s for s, pe in sl if not pe]
+    if _intento:   # segunda vuelta (la IA objetó la primera): solo una cara de la biblioteca propia, sin escena ni fotos bajadas
+        caras = [s for s in caras if not os.path.basename(s).startswith("auto-")] or caras
+        escenas = []
     if not caras:
         return False
     cara = caras[0]
@@ -425,6 +429,8 @@ def portada_reel(rid, spec, g, c, destino):
         otro = escenas[0]
     else:
         otro = segunda or (escenas[0] if escenas else None)
+    if _intento:
+        otro = None
     gb = next((b for b in spec.get("beats", []) if b.get("visual") == "gancho"), {})
     texto = str(gb.get("pantalla") or g.get("gancho_pantalla") or "").upper()[:48]
     sub = str(gb.get("tag") or "").upper()[:34]
@@ -487,8 +493,46 @@ const y=t.querySelector('.y');if(y){let g=86;y.style.whiteSpace='nowrap';while(g
             br.close()
     finally:
         os.remove(pag)
+    ok, motivo = revisar_portada(destino, texto, c)
+    if ok is False:
+        log("🚫 Portada objetada por la IA (%s)%s" % (motivo, ": pruebo una más simple" if not _intento else ": va sin portada propia"))
+        if not _intento:
+            return portada_reel(rid, spec, g, c, destino, 1, set(_evitar) | {a, bb})
+        try:
+            os.remove(destino)
+        except OSError:
+            pass
+        return False
     log("Portada del reel: %s · %s" % (estilo, marca or "sin marca"))
     return True
+
+
+def revisar_portada(ruta, texto, c):
+    """La IA mira la portada terminada antes de publicarla (09/12: salió una con el cartel de desaparecidos de 'Nunca Más'
+    y un homónimo en un reel de humor). (True|False|None, motivo)."""
+    try:
+        import base64
+        from PIL import Image
+        from io import BytesIO
+        from .portadas import _gemini_vision
+        im = Image.open(ruta).convert("RGB"); im.thumbnail((540, 960))
+        buf = BytesIO(); im.save(buf, "JPEG", quality=82)
+        pedido = ("Sos el editor de una página de humor político. Esta es la portada de un video. Texto de la portada: «%s».\n"
+                  "Respondé SOLO un JSON {\"ok\": true|false, \"motivo\": \"...\"}. ok=false si: muestra víctimas, desaparecidos, "
+                  "carteles de derechos humanos o de 'Nunca Más', memoriales, fotos de gente fallecida, muerte, heridos, tragedias, "
+                  "niños, desnudos o símbolos de odio; si puede resultar ofensiva o de mal gusto para un público general; si el texto "
+                  "tiene errores de ortografía en nombres conocidos; o si la cara marcada no corresponde a lo que dice el texto. "
+                  "Una crítica política dura a un político con su foto real SÍ está bien." % texto)
+        txt = _gemini_vision([{"inlineData": {"mimeType": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode()}},
+                              {"text": pedido}], c)
+        m = re.search(r"\{.*\}", txt, re.S)
+        j = json.loads(m.group(0)) if m else {}
+        if "ok" not in j:
+            return None, "sin respuesta clara"
+        return bool(j["ok"]), str(j.get("motivo", ""))[:160]
+    except Exception as e:
+        log("No pude revisar la portada: %s" % str(e)[:120])
+        return None, str(e)[:80]
 
 def render(rid, spec, audio, destino, ancho=1080, alto=1920, fps=None):
     fps = fps or FPS

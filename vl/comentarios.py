@@ -102,6 +102,23 @@ def _verificar(resp, noticia, c, ultimas=(), clase="normal"):
     return None
 
 
+def _acortar(resp, tope):
+    """Deja las primeras oraciones que entran en el tope y, si la pregunta del final se cae, la conserva."""
+    fr = [f.strip() for f in re.split(r"(?<=[.!?…])\s+", resp.strip()) if f.strip()]
+    preg = next((f for f in reversed(fr) if f.endswith("?")), None)
+    out = []
+    for f in fr:
+        if f == preg:
+            continue
+        if len(" ".join(out + [f] + ([preg] if preg else []))) > tope:
+            break
+        out.append(f)
+    if preg and len(preg) <= tope:
+        out.append(preg)
+    t = " ".join(out)
+    return t if t and len(t) <= tope else None
+
+
 def _nombre(x):
     a = (x.get("autor") or "").strip()
     return ("@" + a) if x.get("red") == "ig" else (a.split()[0] if a else "")
@@ -243,6 +260,9 @@ def main():
     if not est.get("vistos_v3"):   # una sola vez: con el filtro nuevo se revisan los que antes se descartaban (emojis, cortos, bronca)
         est["comentarios_vistos"] = [k for k in est.get("comentarios_vistos", []) if k in est.get("hilos", {})]
         est["vistos_v3"] = True
+    if not est.get("vistos_v4"):   # una sola vez (09/12): los que se descartaron por "respuesta larga" se reintentan, ahora se acortan
+        est["comentarios_vistos"] = [k for k in est.get("comentarios_vistos", []) if k in est.get("hilos", {})]
+        est["vistos_v4"] = True
 
     def _cerrar(cm):   # ya se resolvió (respondido o descartado a propósito): no se vuelve a mirar
         k = cm.get("visto")
@@ -293,6 +313,10 @@ def main():
                 _cerrar(cands[i]); resueltos.add(i); continue
             cm, resp = cands[i], str(x.get("respuesta", "")).strip()
             err = _verificar(resp, r["noticia"], c, ultimas, cm.get("clase", "normal"))
+            if err == "largo":   # antes se tiraba y el comentario quedaba sin respuesta (5 en un día): se acorta y se revisa de nuevo
+                corta = _acortar(resp, 140 if cm.get("clase") == "breve" else 300)
+                if corta and corta != resp and not _verificar(corta, r["noticia"], c, ultimas, cm.get("clase", "normal")):
+                    resp, err = corta, None
             if err:
                 _motivo(est, "verificador: " + err)
                 log("Respuesta descartada (%s): %s" % (err, resp[:80])); continue

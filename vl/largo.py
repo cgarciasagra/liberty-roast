@@ -753,6 +753,20 @@ def miniatura(rid, ep, cat, tema, c, destino):
             hechas.append((lay, ruta))
             os.remove(pag)
         br.close()
+    # la IA revisa cada variante antes de elegir: nada ofensivo, de mal gusto, con homónimos o nombres mal escritos
+    from .producir import revisar_portada
+    buenas = []
+    for lay, ruta in hechas:
+        ok, motivo = revisar_portada(ruta, texto, c)
+        if ok is False:
+            log("🚫 Miniatura '%s' objetada: %s" % (lay, motivo))
+        else:
+            buenas.append((lay, ruta))
+    if buenas and len(buenas) < len(hechas):
+        for lay, ruta in hechas:
+            if (lay, ruta) not in buenas and os.path.exists(ruta):
+                os.remove(ruta)
+        hechas = buenas
     k = portadas.elegir([r for _, r in hechas], str(ep.get("titulo", "")), c) if len(hechas) > 1 else 0
     ep["_miniatura_layout"] = hechas[k][0]
     os.replace(hechas[k][1], destino)

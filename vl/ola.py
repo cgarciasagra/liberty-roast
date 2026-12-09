@@ -118,7 +118,16 @@ def main():
     from . import producir, publicar
     info = {"ola": {"canal": v["canal"], "bando": v["bando"], "video": v.get("url") or "https://youtu.be/" + v["id"],
                     "titulo": v["titulo"], "x": v["x"], "horas": v["horas"]}}
-    rid = producir.producir_uno(c, est, ahora().strftime("%H:%M"), ahora(), forzar_cands=[n], extra=info)
+    from . import guion
+    try:
+        rid = producir.producir_uno(c, est, ahora().strftime("%H:%M"), ahora(), forzar_cands=[n], extra=info)
+    except guion.SinIA as e:
+        # no es un error del sistema: la IA no logró un guion que pase el verificador. Se anota y se sigue (sin mail de error).
+        log("Ola: no hubo guion aprobado (%s). Se saltea esta ola." % e)
+        reg["hechas"] = (reg["hechas"] + [{"fecha": iso(), "video": v["id"], "canal": v["canal"], "titulo": v["titulo"],
+                                           "x": v["x"], "reel": None, "noticia": n["titulo"], "fallo": str(e)[:120]}])[-100:]
+        guardar_json(ARCHIVO, reg)
+        return
     r = est["reels"][rid]
     if o.get("saltear_silencio", True) and c["aprobacion"]["modo"] != "aprobar":
         r["estado"], r["programado"] = "aprobado", iso()      # una ola no espera: si llega tarde, ya no sirve

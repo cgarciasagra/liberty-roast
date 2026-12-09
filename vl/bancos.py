@@ -22,6 +22,42 @@ INDICE = os.path.join(AUTO, "indice.json")
 UA = {"User-Agent": "LibertyRoast/1.0 (https://github.com/cgarciasagra/liberty-roast; reels bot)"}
 LICENCIAS_OK = re.compile(r"^(cc0|public domain|dominio p|pd\b|no restrictions|cc[- ]by(-sa)?[- ]\d)", re.I)
 EVITAR = re.compile(r"\b(logo|map|mapa|flag|bandera|escudo|coat of arms|seal|sello|diagram|chart|grafico|svg|signature|firma)\b", re.I)
+# fotos que NUNCA van en un video de humor político: víctimas, memoriales, muerte, tragedias (09/12: en un reel de humor salió
+# una foto del memorial "Nunca Más" de desaparecidos, en la portada y en el video).
+SENSIBLE = re.compile(r"(?i)nunca\s*m[aá]s|desaparecid|memoria y (verdad|justicia)|memorial|madres de plaza|abuelas de plaza|"
+                      r"funeral|velorio|cementerio|cemetery|tumba|tomb|grave\b|ata[uú]d|coffin|cad[aá]ver|corpse|v[ií]ctima|victim|"
+                      r"masacre|massacre|holocaust|genocid|atentado|terror|bombing|explosi[oó]n|herid[oa]s?\b|wounded|sangre|blood|"
+                      r"\besma\b|centro clandestino|tortura|torture|amia|croma[nñ]|tragedia|tragedy|accidente|crash|incendio|"
+                      r"hospital|enferm|ni[nñ]os?\b|children|kids?\b|escuela primaria|refugiad|refugee|guerra|war\b|soldad|muert|dead|death|morgue|"
+                      r"nazi|esv[aá]stica|swastika|kkk")
+
+
+def es_apta(im, q):
+    """Mira la foto (IA) antes de usarla: que muestre lo buscado y que no tenga nada ofensivo o de mal gusto para un video
+    de humor político. True / False / None (no se pudo mirar)."""
+    try:
+        import base64, json as _j
+        from io import BytesIO
+        from .comun import cfg
+        from .portadas import _gemini_vision
+        buf = BytesIO()
+        x = im.copy(); x.thumbnail((640, 640)); x.convert("RGB").save(buf, "JPEG", quality=80)
+        pedido = ("Esta foto se va a usar de fondo en un video corto de humor político sobre: «%s».\n"
+                  "Respondé SOLO un JSON {\"apta\": true|false, \"motivo\": \"...\"}. apta=false si muestra o alude a: víctimas, "
+                  "desaparecidos, memoriales, carteles de derechos humanos o de 'Nunca Más', fotos de personas fallecidas, muerte, "
+                  "heridos, sangre, funerales, cementerios, tragedias, atentados, guerra, niños, desnudos, símbolos de odio, "
+                  "religión usada como burla, o si no tiene nada que ver con lo buscado. Si lo buscado nombra a una persona, tiene que ser ESA persona (no un homónimo: José López ≠ José López Portillo) o una escena del hecho, no otra gente." % q)
+        txt = _gemini_vision([{"inlineData": {"mimeType": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode()}},
+                              {"text": pedido}], cfg())
+        m = re.search(r"\{.*\}", txt, re.S)
+        j = _j.loads(m.group(0)) if m else {}
+        if j.get("apta") is False:
+            log("🚫 Foto descartada (%s): %s" % (q[:40], str(j.get("motivo", ""))[:100]))
+            return False
+        return True if "apta" in j else None
+    except Exception as e:
+        log("No pude revisar la foto (%s): %s" % (q[:40], str(e)[:100]))
+        return None
 
 
 def catalogo():
@@ -98,7 +134,7 @@ def _wikipedia(q):
                 break
         if nombre:
             break
-    if not nombre or re.search(r"(?i)\.svg$|logo|escudo|firma|signature|flag|bandera", nombre):
+    if not nombre or re.search(r"(?i)\.svg$|logo|escudo|firma|signature|flag|bandera", nombre) or SENSIBLE.search(nombre):
         return None
     j = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=30,
                      params={"action": "query", "titles": "File:" + nombre, "prop": "imageinfo", "iiprop": "url|extmetadata|size",
@@ -127,7 +163,8 @@ def _commons(q):
         meta = ii.get("extmetadata") or {}
         lic = _limpiar((meta.get("LicenseShortName") or {}).get("value", ""), 40)
         titulo = p.get("title", "")
-        if not LICENCIAS_OK.match(lic) or EVITAR.search(titulo):
+        desc = _limpiar((meta.get("ImageDescription") or {}).get("value", ""), 400)
+        if not LICENCIAS_OK.match(lic) or EVITAR.search(titulo) or SENSIBLE.search(titulo + " " + desc):
             continue
         w, h = ii.get("width", 0), ii.get("height", 0)
         if min(w, h) < 700 or (w / max(h, 1)) > 2.3:
@@ -229,21 +266,28 @@ def _bajar(q, ind, excluir=(), n_ya=0, motores=None, persona=None):
     from io import BytesIO
     from .imagenes import puntaje_img
     mejor, nota, elegido = None, -1, None
+    bajadas = []
     for cand in hallado:
         try:
             r = requests.get(cand["url"], headers=UA, timeout=60)
             r.raise_for_status()
             im = Image.open(BytesIO(r.content)).convert("RGB")
             im.thumbnail((1400, 1400))
-            p = puntaje_img(im)
-            persona = persona or _es_persona(q)
-            if persona and p > nota and es_la_persona(im, persona) is False:
-                log("🎯 Foto descartada: no es %s (%s)" % (persona, cand.get("pagina", "")[:80]))
-                continue
-            if p > nota:
-                mejor, nota, elegido = im, p, cand
+            bajadas.append((puntaje_img(im), im, cand))
         except Exception as e:
             log("No pude bajar una foto candidata (%s): %s" % (q, str(e)[:80]))
+    persona = persona or _es_persona(q)
+    revisadas = 0
+    for p, im, cand in sorted(bajadas, key=lambda x: -x[0]):
+        if persona and es_la_persona(im, persona) is False:
+            log("🎯 Foto descartada: no es %s (%s)" % (persona, cand.get("pagina", "")[:80]))
+            continue
+        if revisadas < 3:
+            revisadas += 1
+            if es_apta(im, q) is False:
+                continue
+        mejor, nota, elegido = im, p, cand
+        break
     if mejor is None or (n_ya and nota < 35):     # una alternativa mala no suma variedad: suma fealdad
         return None
     nombre = base if not n_ya else "%s-%d" % (base, n_ya + 1)
