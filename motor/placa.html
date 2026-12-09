@@ -49,7 +49,7 @@ html,body{width:1080px;height:1350px;overflow:hidden}
 <body><div id="P"><div id="bg"></div><div id="foto"></div><div id="rayas"></div>
 <div id="top"><div id="marca"><img id="logo" src="logo.png" alt=""><span id="marcaT"></span></div><div id="tag"></div></div>
 <div id="cuerpo"></div>
-<div id="pie"><span id="fuente"></span><span class="te">TE LEO ↓</span></div>
+<div id="pie"><span id="fuente"></span><span class="te">SOUND OFF ↓</span></div>
 </div>
 <script src="spec/__ID__.js"></script>
 <script>
@@ -57,7 +57,7 @@ const S=window.SPEC,P=document.getElementById('P'),C=document.getElementById('cu
 P.className='t-'+(S.tema||'leon');
 document.getElementById('marcaT').textContent=S.usuario||'Roasted by Liberty';
 document.getElementById('tag').textContent=S.tag||'WHAT DO YOU THINK?';
-document.getElementById('fuente').textContent=(S.fuente?'Fuente: '+S.fuente:'')+(S.usuario?'  ·  '+S.usuario:'');
+document.getElementById('fuente').textContent=(S.fuente?'Source: '+S.fuente:'')+(S.usuario?'  ·  '+S.usuario:'');
 if(S.foto){const f=document.getElementById('foto');f.style.backgroundImage='url('+S.foto+')';document.getElementById('rayas').style.opacity=.25}
 const esc=s=>String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const acento=s=>esc(s).replace(/\*([^*]+)\*/g,'<b>$1</b>');
@@ -82,7 +82,7 @@ if(S.tipo==='versus'){
   if(S.titulo)AJ.push([h('tit',acento(S.titulo)),950,200,64,40]);
   AJ.push([h('frase',acento(S.frase||S.titulo)),960,560,130,60]);
 } else {
-  const p=h('papel','<div class="cab">'+esc(S.medio||'Diario')+'<span>HOY</span></div><div class="h"><mark>'+esc(S.titular||S.titulo)+'</mark></div>');
+  const p=h('papel','<div class="cab">'+esc(S.medio||'News')+'<span>TODAY</span></div><div class="h"><mark>'+esc(S.titular||S.titulo)+'</mark></div>');
   AJ.push([p.querySelector('.h'),880,520,76,40]);
 }
 const q=h('preg',esc(S.pregunta));AJ.push([q,1000,260,84,40]);
