@@ -283,8 +283,8 @@
   "respuestas": {
     "activo": true,
     "ensayo": false,
-    "max_por_reel": 6,
-    "max_por_dia": 30,
+    "max_por_reel": 15,
+    "max_por_dia": 60,
     "max_por_hilo": 2,
     "horas": 72,
     "pausa_segundos": [
