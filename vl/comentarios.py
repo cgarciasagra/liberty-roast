@@ -174,7 +174,9 @@ def _recolectar(r, red, tok, c, est, propio):
     out = []
     faltan = est.setdefault("_faltan_ig", [])
     if red == "fb" and r.get("facebook_post_id"):
-        mid = r["facebook_post_id"]
+        mid = str(r["facebook_post_id"])
+        if "_" not in mid:      # guardado sin la página (reels del 09/12): Facebook pide PÁGINA_POSTEO
+            mid = r["facebook_post_id"] = "%s_%s" % (cfg()["meta"]["pagina_id"], mid)
     try:
         lista = leer(mid, tok, faltan) if red == "ig" else leer(mid, tok)
     except meta.ErrorMeta:

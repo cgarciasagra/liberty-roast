@@ -194,7 +194,10 @@ def publicar_facebook(video, descripcion, token):
     if r.status_code >= 400:
         raise ErrorMeta("Subida a Facebook falló: %s" % r.text[:300])
     fin = llamar("POST", "%s/video_reels" % pid, token, {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED", "description": descripcion})
-    return {"id": vid, "post_id": (fin or {}).get("post_id")}
+    post = (fin or {}).get("post_id")
+    if post and "_" not in str(post):
+        post = "%s_%s" % (pid, post)      # Facebook solo acepta el posteo como PÁGINA_POSTEO (el número solo da error #12)
+    return {"id": vid, "post_id": post}
 
 
 def fb_alternativas(video_id, token, descripcion="", ya=()):
