@@ -283,9 +283,36 @@ def limite_publicacion(token):
 # RESPUESTAS A COMENTARIOS (Instagram y Facebook)
 # permisos: instagram_manage_comments · pages_read_user_content · pages_manage_engagement
 # ---------------------------------------------------------------------------
-def ig_comentarios(media_id, token):
-    j = llamar("GET", "%s/comments" % media_id, token, {"fields": "id,text,username,timestamp,like_count", "limit": 100}, intentos=1)
-    return [{"id": x["id"], "texto": x.get("text", ""), "autor": x.get("username", ""), "likes": x.get("like_count", 0)} for x in j.get("data", [])]
+CAMPOS_IG_COMENT = "id,text,username,timestamp,like_count"
+
+
+def ig_comentarios(media_id, token, faltantes=None):
+    """Comentarios de un reel/foto de Instagram. La API de Meta a veces OMITE comentarios en /comments (pasó el 09/12:
+    un comentario visible en Instagram nunca llegó y quedó sin respuesta 12 h). Por eso se lee por dos caminos
+    (/comments y el campo 'comments' del propio medio), se juntan, y si el total de Instagram sigue siendo mayor
+    a lo que se pudo leer, se anota en 'faltantes' para avisar."""
+    vistos, out = set(), []
+
+    def _sumar(lista):
+        for x in lista or []:
+            if x.get("id") and x["id"] not in vistos:
+                vistos.add(x["id"])
+                out.append({"id": x["id"], "texto": x.get("text", ""), "autor": x.get("username", ""), "likes": x.get("like_count", 0),
+                            "respuestas": int((x.get("replies") or {}).get("summary", {}).get("total_count", 0) or len((x.get("replies") or {}).get("data", [])))})
+    j = llamar("GET", "%s/comments" % media_id, token, {"fields": CAMPOS_IG_COMENT + ",replies{id}", "limit": 100}, intentos=1)
+    _sumar(j.get("data"))
+    total = None
+    try:
+        m = llamar("GET", media_id, token, {"fields": "comments_count,comments.limit(100){%s,replies{id}}" % CAMPOS_IG_COMENT}, intentos=1)
+        _sumar((m.get("comments") or {}).get("data"))
+        total = m.get("comments_count")
+    except ErrorMeta:
+        pass
+    if faltantes is not None and total is not None:
+        leidos = len(out) + sum(len_r for len_r in (x["respuestas"] for x in out))
+        if total > leidos:
+            faltantes.append((media_id, total - leidos))
+    return out
 
 
 def ig_respuestas(comment_id, token):

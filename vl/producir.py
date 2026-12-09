@@ -419,6 +419,7 @@ def armar_spec(rid, g, noticia, tiempos, palabras, fin, tema, c):
     otros = len(noticia.get("fuentes", [])) - 1
     fuente = noticia["fuente"] + (" + %d more" % otros if otros > 0 else "")
     return {"id": rid, "dur": fin, "tema": tema, "marca": c["marca"], "fuente": fuente, "gancho_pantalla": g.get("gancho_pantalla", ""),
+            "serie": g.get("_serie", ""),
             "estilo": c["video"].get("estilo", "serio"),
             "words": palabras, "beats": beats}
 
@@ -746,6 +747,17 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
         from .voz import VozNoNatural
         raise VozNoNatural("no hay voz actuada de Google disponible (sin clave o desactivada): no se publica con voz robótica")
     tema = os.environ.get("VL_TEMA") or aprender.elegir(est, "tema_visual", c["video"]["temas_visuales"])
+    ep = None
+    if not (guion_dado or forzar_cands or muestra):   # el capítulo diario de la serie fija (sello, cierre y número)
+        try:
+            from . import serie
+            ep = serie.episodio(c, est, hora, prueba)
+            if ep:
+                serie.aplicar(g, ep, c)
+                log("Serie: este reel es %s Nº %d" % (ep["nombre"], ep["n"]))
+        except Exception as e:
+            ep = None
+            log("Serie no aplicada:", str(e)[:150])
     if not guion_dado:
         marcar_titular(g, n, c)
     partes, palabras, tiempos, fin = grabar(g, voz_id, rid, c, sin_voz=prueba and not _hay_tts())
@@ -830,6 +842,10 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
         "potencial": n.get("puntaje"), "caption": caption(g, n, c), "titulo_youtube": (g.get("titulo_youtube") or n["titulo"])[:95], "trial": trial,
         "musica": musica, "brazos": brazos, "prueba": prueba, "portada": bool(portada_ok),
     }
+    if ep:
+        from . import serie
+        est["reels"][rid].update(serie=ep["n"], caption=serie.caption(est["reels"][rid]["caption"], ep, c),
+                                 titulo_youtube=serie.titulo_yt(est["reels"][rid]["titulo_youtube"], ep, c))
     if extra:
         est["reels"][rid].update(extra)
     if n.get("id") and not muestra:

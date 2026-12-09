@@ -238,11 +238,23 @@ def producir(prueba=False, muestra=False):
         if not datos.get("actualizado") or (ahora() - desde_iso(datos["actualizado"])).total_seconds() > 3 * 3600:
             noticias.main()
         cands = noticias.candidatas(est)
-    if not cands:
+    tl = None
+    from . import tierlist
+    if os.environ.get("VL_PLACA_TIPO") == "tierlist" or (not (prueba or muestra) and tierlist.toca(c, est, dt)):
+        try:   # sábados: la tierlist de la semana (orden por comentarios REALES, casilleros solo con lo ya verificado)
+            tl = tierlist.armar(est, c, cands=tierlist.ejemplo(c) if prueba else None)
+        except Exception as e:
+            log("Tierlist no armada:", str(e)[:200])
+        if not tl:
+            log("Tierlist no disponible: esta placa sale con el formato de siempre")
+    if not cands and not tl:
         log("No hay noticias para la placa."); return None
     finde = (dt or ahora()).weekday() >= 5
     tipo = os.environ.get("VL_PLACA_TIPO") or aprender.elegir(est, "placa_tipo", TIPOS_FINDE if finde else TIPOS_SEMANA)
-    p, n, motor = (plantilla(cands[0]), cands[0], "plantilla") if prueba and not os.environ.get("GEMINI_API_KEY") else escribir(est, cands, tipo, c)
+    if tl:
+        (p, n), motor, tipo = tl, "tierlist", "tierlist"
+    else:
+        p, n, motor = (plantilla(cands[0]), cands[0], "plantilla") if prueba and not os.environ.get("GEMINI_API_KEY") else escribir(est, cands, tipo, c)
     if motor == "plantilla" and not (prueba or muestra):
         # una placa genérica de plantilla no genera debate y suma "contenido repetido" (Meta y YouTube bajan el alcance y la
         # monetización de las páginas que publican plantillas). Mejor no publicar: la red de seguridad reintenta más tarde.
@@ -251,13 +263,15 @@ def producir(prueba=False, muestra=False):
         p, motor = json.load(open(os.environ["VL_PLACA_JSON"], encoding="utf-8")), "ejemplo"
         log("Verificador:", verificar(p, n, c) or "OK")
     tema = os.environ.get("VL_TEMA") or aprender.elegir(est, "tema_visual", c["video"]["temas_visuales"])
-    foto, credito = elegir_foto(est, n, p)
+    foto, credito = (None, "") if tl else elegir_foto(est, n, p)
     fondo = "diseno"
     if foto:
         fondo = "foto"
     otros = len(n.get("fuentes", [])) - 1
     spec = dict(p, tema=tema, foto=foto, credito=credito, marca=c["marca"], usuario=c.get("usuario_instagram", ""), tag=random.choice(TAGS), medio=n["fuente"],
                 fuente=n["fuente"] + (" +%d more" % otros if otros > 0 else ""))
+    if tl:
+        spec["fuente"] = n["fuente"]
     pid = "placa-" + ahora().strftime("%Y%m%d-%H%M%S") + "-" + slug(n["titulo"], 24)
     os.makedirs(SALIDA, exist_ok=True)
     img = os.path.join(SALIDA, pid + ".png")
@@ -271,9 +285,11 @@ def producir(prueba=False, muestra=False):
                           "noticia": {k: n.get(k) for k in ("id", "titulo", "fuente", "fuentes", "link", "tema")},
                           "brazos": [["placa_tipo", p.get("tipo", tipo)], ["placa_fondo", fondo], ["placa_dia", "finde" if finde else "semana"],
                                      ["tema", n["tema"]], ["tema_visual", tema]], "fondo": fondo}
+    if tl:
+        est["placas"][pid]["brazos"] = []
     if n.get("id") and not muestra:
         est["usadas"] = (est.get("usadas", []) + [n["id"]])[-300:]
-    if not muestra:
+    if not muestra and not tl:   # la tierlist es un formato fijo de los sábados: no entra en lo que aprende el sistema
         aprender.marcar_uso(est, "placa_tipo", p.get("tipo", tipo))
     guardar_estado(est)
     log("Placa %s lista (%s, %s) para las %s" % (pid, p.get("tipo"), motor, hora))

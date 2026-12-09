@@ -172,7 +172,9 @@ def _recolectar(r, red, tok, c, est, propio):
     leer, respuestas = {"ig": (meta.ig_comentarios, meta.ig_respuestas), "fb": (meta.fb_comentarios, meta.fb_respuestas),
                         "yt": (youtube.comentarios, youtube.respuestas)}[red]
     out = []
-    for cm in leer(mid, tok):
+    faltan = est.setdefault("_faltan_ig", [])
+    lista = leer(mid, tok, faltan) if red == "ig" else leer(mid, tok)
+    for cm in lista:
         k = red + ":" + cm["id"]
         if propio(cm):
             continue
@@ -347,6 +349,18 @@ def main():
     log("Comentarios: %d publicaciones revisadas (últimas %.0f h) · %d comentarios nuevos · %d respondidos ahora · %d hoy%s"
         % (resumen["publicaciones"], R["horas"], resumen["nuevos"], resumen["respondidos"], cont["n"],
            " · %d redes no se pudieron leer" % resumen["errores_lectura"] if resumen["errores_lectura"] else ""))
+    faltan = est.pop("_faltan_ig", [])
+    if faltan:
+        n = sum(k for _, k in faltan)
+        log("⚠ Instagram dice que hay %d comentario(s) más de los que su API deja leer (en %d publicación/es): "
+            "esos hay que contestarlos a mano desde la app hasta que Meta los muestre" % (n, len(faltan)))
+        resumen["ocultos_por_la_api"] = n
+        hoy = ahora().date().isoformat()
+        av = est.setdefault("avisos", [])
+        if not any(a.get("tipo") == "comentarios_ocultos" and str(a.get("fecha", ""))[:10] == hoy for a in av if isinstance(a, dict)):
+            av.append({"fecha": iso(), "tipo": "comentarios_ocultos",
+                       "detalle": "Instagram muestra %d comentario(s) que la API de Meta no deja leer: revisalos en la app" % n})
+            est["avisos"] = av[-50:]
     est["comentarios_ultimo"] = dict(resumen, t=iso())
     est["comentarios_vistos"] = est.get("comentarios_vistos", [])[-6000:]
     for k in list(reint):
