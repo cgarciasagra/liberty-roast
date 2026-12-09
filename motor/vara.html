@@ -91,7 +91,7 @@ html:not(.h) #fuente{position:fixed;z-index:7;right:30px;bottom:6px;top:auto;fon
 .habla{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:6;opacity:0;transform-origin:50% 0}
 .habla .aro{width:380px;height:380px;border-radius:50%;padding:6px;background:conic-gradient(var(--ac),var(--ac2),var(--ac));box-shadow:0 8px 0 rgba(0,0,0,.35)}
 .habla img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 25%;border:5px solid #fff;display:block}
-.habla span{font-weight:900;font-size:34px;line-height:1.1;background:var(--ac2);color:#fff;padding:4px 12px;border-radius:8px;text-transform:uppercase;text-align:center;max-width:460px;white-space:nowrap}
+.habla span{font-weight:900;font-size:34px;line-height:1.1;background:var(--ac2);color:#fff;padding:4px 12px;border-radius:8px;text-transform:uppercase;text-align:center;max-width:520px;white-space:normal}
 .host{position:absolute;right:36px;top:330px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:6;opacity:0}
 .host img{width:168px;height:168px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:6px solid #fff;box-shadow:0 8px 0 rgba(0,0,0,.35)}
 .host span{font-weight:900;font-size:22px;line-height:1.1;background:rgba(0,0,0,.65);padding:4px 12px;border-radius:8px;text-transform:uppercase;text-align:center;max-width:230px}
@@ -387,8 +387,22 @@ function mostrar(o,t){
       const W=innerWidth,Hh=innerHeight,HZh=W>Hh;
       const A=HZh?{x:W*.74,y:Hh*.17,s:1.25}:{x:W/2,y:Hh*.33,s:1};       // centro: grande
       const Bq=HZh?{x:170,y:Hh-380,s:.5}:{x:150,y:Hh*.17,s:.5};          // esquina: chico
-      const x=A.x+(Bq.x-A.x)*k,y=A.y+(Bq.y-A.y)*k,s=(A.s+(Bq.s-A.s)*k)*(0.6+0.4*q);
-      o.habla.style.opacity=cl(q,0,1);o.habla.style.transform='translate('+(x-o.habla.offsetWidth/2)+'px,'+y+'px) scale('+s+')';
+      let x=A.x+(Bq.x-A.x)*k;const y=A.y+(Bq.y-A.y)*k,s=(A.s+(Bq.s-A.s)*k)*(0.6+0.4*q);
+      // NADA SE PISA: la cara de quien habla nunca tapa la onda de voz ni el cartel (09/12: en el avance se pisaban).
+      // Se mide la onda y el cartel ya ubicados: grande → baja debajo de la onda; chico en la esquina → la onda se angosta.
+      o.eq.style.transform='';const er=o.eq.getBoundingClientRect(),cr=o.cab.getBoundingClientRect(),sb=document.getElementById('subs').getBoundingClientRect();
+      const ow=o.habla.offsetWidth,oh=o.habla.offsetHeight;let yy=y,ss=s;
+      const caja=(X,Y,S)=>({l:X-ow*S/2,r:X+ow*S/2,t:Y,b:Y+oh*S});
+      const choca=(a,r2)=>r2.width>0&&a.l<r2.right+16&&a.r>r2.left-16&&a.t<r2.bottom+16&&a.b>r2.top-16;
+      if(k<0.5){const tope=Math.max(er.bottom,cr.bottom);if(choca(caja(x,yy,ss),er)||choca(caja(x,yy,ss),cr))yy=tope+28;
+        const lim=(sb.top>yy?sb.top:Hh)-24;if(yy+oh*ss>lim)ss=Math.max(.45,(lim-yy)/oh)}
+      else{let c2=caja(x,yy,ss);
+        if(choca(c2,cr)||choca(c2,er)){// chica, al lado de la onda (la cara junto a su voz): centrada en la onda y la onda se corre
+          ss=Math.min(ss,(er.height+70)/(ow||1));const xx=24+ow*ss/2;yy=er.top+er.height/2-ow*ss/2;x=xx;c2=caja(x,yy,ss);
+          const izq=c2.r+26,f=Math.max(.35,Math.min(1,(er.right-izq)/er.width));o.eq.style.transformOrigin='100% 50%';o.eq.style.transform='scaleX('+f+')'}
+        if(choca(c2,sb)){yy=sb.top-20-oh*ss;c2=caja(x,yy,ss)}}
+      const sp=o.habla.querySelector('span');if(sp)sp.style.opacity=k>0.5?0:1;   // chica: sin el cartel (ya se ve el nombre del nombrado)
+      o.habla.style.opacity=cl(q,0,1);o.habla.style.transform='translate('+(x-ow/2)+'px,'+yy+'px) scale('+ss+')';
       o.habla.querySelector('.aro').style.transform='scale('+lat+')'}
     if(o.host){const q=back(prog(t,b.t0+0.5,.4));o.host.style.opacity=cl(q,0,1);o.host.style.transform='scale('+(0.6+0.4*q)+')'}
     const n=act>=0?0:o.cimgs.length,per=2.3,tt=Math.max(0,t-b.t0),k=n?Math.floor(tt/per)%n:-1,dt=tt%per;
