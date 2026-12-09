@@ -604,6 +604,52 @@ def elegir_estilo(est, c, forzar=None):
     return e
 
 
+# ---------------------------------------------------------------------------
+# CONTROL DE CALIDAD (09/12): el guion se pone nota antes de publicarse; si saca menos de 7, se reescribe
+# ---------------------------------------------------------------------------
+JUEZ = 'You are the toughest editor of political short-form video in America. Here\'s the script of a 30-90 second vertical reel.\nScore it from 1 to 10 with this rubric (10 = impossible to stop watching, like the best channels):\n1. HOOK (0-2): max 14 words, names someone well known, sets up a clash and opens a question that pays off at the end.\n2. SPINE (0-2): built around what was said on air or a named conflict; NOT a news-article summary.\n3. PACE (0-2): one idea per block, short sentences, zero filler, no empty or repeated block; each block raises the stakes.\n4. COMEBACK (0-2): rebuts or lands with concrete, current facts (not the same old story), with irony that\'s actually funny.\n5. ENDING (0-2): the strongest beat near the end, the last line loops back to the first, and the question is easy to answer on a phone.\nBe harsh: a correct but flat script is a 5. Return ONLY JSON:\n{"nota": <number>, "fallas": ["<specific flaw>", ...], "arreglos": ["<how to fix it, concretely: which line to change and why>", ...]}'
+
+
+def _calidad(g, n, elec, c):
+    """Lista de problemas de calidad (vacía = aprobado). Primero controles fijos (gratis); después la nota de la IA.
+    Si la IA no responde, el guion pasa igual: el control nunca deja sin reel."""
+    beats = g.get("beats") or []
+    prob = []
+    voz0 = str(beats[0].get("voz", "")) if beats else ""
+    if len(voz0.split()) > 16:
+        prob.append('The hook has %d words: max 14. Open on the punch: a name, a clash, a promise.' % len(voz0.split()))
+    for b in beats:
+        v = str(b.get("voz", "") or "")
+        for fr in re.split(r"(?<=[.!?…])\s+", v):
+            if len(fr.split()) > 24:
+                prob.append('Sentence too long in block \'%s\' ("%s..."): split it into 4-12 word sentences.' % (b.get("visual"), fr[:60])); break
+        if b.get("visual") == "lista" and len(b.get("items") or []) < 2:
+            prob.append("The 'lista' block needs at least 2 items; if there aren't any, drop it.")
+        if b.get("visual") == "comparacion" and not ((b.get("izq") or {}).get("valor") and (b.get("der") or {}).get("valor")):
+            prob.append("The 'comparacion' block needs both values (izq and der); if there's no data, drop it.")
+    if beats and len(str(beats[-1].get("voz", "")).split()) > 18:
+        prob.append('The final question is too long: max 18 words, easy to answer (yes/no or pick one).')
+    if prob:
+        return prob[:5]
+    if not c["ia"].get("control_calidad", True):
+        return []
+    minima = float(c["ia"].get("nota_minima_guion", 7))
+    try:
+        txt = json.dumps({"noticia": n.get("titulo", ""), "angulo": elec.get("angulo"),
+                          "beats": [{k: b.get(k) for k in ("visual", "voz", "pantalla", "items", "valor", "etiqueta", "clip") if b.get(k)} for b in beats]},
+                         ensure_ascii=False)
+        r, _m = _gemini(txt, c, sistema=JUEZ)
+        nota = float(r.get("nota") or 0)
+        g["_nota_calidad"] = nota
+        log('Script quality check: %.1f/10 · %s' % (nota, "; ".join(r.get("fallas") or [])[:300]))
+        if nota >= minima:
+            return []
+        return ['QUALITY %.1f/10 (minimum %.0f). Rewrite it fixing this: %s' % (nota, minima, " | ".join((r.get("arreglos") or r.get("fallas") or [])[:5]))]
+    except Exception as e:
+        log('Quality check unavailable (%s): the script passes anyway' % str(e)[:150])
+        return []
+
+
 class SinIA(RuntimeError):
     pass
 
@@ -773,9 +819,14 @@ def escribir(est, cands, elec, c=None, permitir_plantilla=True):
                 log("Variedad de fotos no disponible:", e)
         if g.get("es_humor") or elec.get("angulo") == "cuento":
             g["es_humor"] = True
-            g["beats"][0]["tag"] = "HUMOR"
             if not str(g.get("caption", "")).startswith("😂"):
                 g["caption"] = "😂 Political humor · " + str(g.get("caption", ""))
+        if not problemas and intento < 2 and not g.get("_plantilla"):
+            problemas = _calidad(g, n, elec, c)
+            if problemas:
+                log('Quality check asks for a rewrite: ' + "; ".join(problemas)[:300])
+                previo = g
+                continue
         if not problemas:
             log("Guion aprobado por el verificador (%s, intento %d)" % (modelo, intento + 1))
             try:

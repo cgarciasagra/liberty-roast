@@ -405,7 +405,7 @@ def armar_spec(rid, g, noticia, tiempos, palabras, fin, tema, c):
         if i == 0:
             x["t0r"] = 0
             x["pantalla"] = g.get("gancho_pantalla") or b.get("voz")
-            x["tag"] = b.get("tag") or random.choice(TAGS)
+            x["tag"] = b.get("tag") or ("" if g.get("es_humor") else random.choice(TAGS))   # humor: sin recuadro (pedido del dueño)
         if x["visual"] == "titular":
             x["medio"] = noticia["fuente"]
         if x["visual"] == "clip":
