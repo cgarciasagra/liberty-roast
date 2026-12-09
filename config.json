@@ -265,7 +265,11 @@
         60
       ]
     },
-    "ventaja_inicial": {"medio": 1.5, "largo": 1.5, "corto": 4.0},
+    "ventaja_inicial": {
+      "medio": 1.5,
+      "largo": 1.5,
+      "corto": 4.0
+    },
     "_ventaja": "Sin ventaja: la primera prueba de 1:47 se hizo larga para tan poco movimiento. El aprendizaje decide entre corto, medio y largo (máx. 1 minuto).",
     "_duraciones": "segundos aproximados de cada tipo. 'largo' (más de 1 minuto) es el que suma para la monetización de TikTok y de YouTube."
   },
@@ -296,7 +300,12 @@
       "11:00",
       "19:30"
     ],
-    "_explicacion": "Hora ARGENTINA (09:00 y 17:30 en la costa Este de EE.UU.)."
+    "_explicacion": "Hora ARGENTINA (09:00 y 17:30 en la costa Este de EE.UU.).",
+    "tierlist": {
+      "activo": true,
+      "dia": 5,
+      "_explicacion": "Saturdays: the first graphic of the day is the week's TIER LIST (what drew the most comments and shares on OUR page, in rows S/A/B/C). dia: 0=Monday … 5=Saturday, 6=Sunday"
+    }
   },
   "trial_reels": {
     "activo": true,
@@ -517,5 +526,13 @@
   "aprender_plataformas": {
     "youtube": 0.7,
     "_explicacion": "cuánto pesa YouTube en el puntaje de cada reel (0 a 1). Instagram casi no recomienda política a quien no te sigue; YouTube sí: por eso pesa más."
+  },
+  "serie": {
+    "activo": true,
+    "nombre": "The Roast Report",
+    "hora": "22:30",
+    "hora_dicha": "at eight thirty Eastern",
+    "hora_publica": "8:30 PM ET",
+    "_explicacion": "daily series with a fixed name, number and time: the reel at 'hora' (Argentina time, like all horarios) gets the 'THE ROAST REPORT · #N' stamp, the spoken sign-off with tomorrow's time and the name in the caption and YouTube title. hora_publica / hora_dicha are what viewers see/hear (US Eastern). Turn off with activo=false"
   }
 }
