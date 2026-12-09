@@ -1955,6 +1955,11 @@
    "fecha": "2026-12-08T12:49:23-03:00",
    "tipo": "sin_ia",
    "detalle": "gemini-3.7-flash: saturado (503), reintento | gemini-3.7-flash: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.7-flash:generateContent | gemini-3.5-flash: saturado (503), reintento | gemini-3.5-flash: 503 Server Error: Service Unavaila"
+  },
+  {
+   "fecha": "2026-12-08T21:47:29-03:00",
+   "tipo": "sin_ia",
+   "detalle": "el verificador rechazó los 3 guiones de la IA"
   }
  ],
  "usadas": [
@@ -3050,10 +3055,10 @@
   "la IA decidió no responder (agresivo)": 1
  },
  "comentarios_ultimo": {
-  "publicaciones": 11,
+  "publicaciones": 6,
   "nuevos": 0,
   "respondidos": 0,
   "errores_lectura": 0,
-  "t": "2026-12-08T21:27:16-03:00"
+  "t": "2026-12-08T21:46:45-03:00"
  }
 }
