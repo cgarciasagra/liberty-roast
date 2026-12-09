@@ -109,26 +109,38 @@ def _gemini_vision(partes, c, salto=0):
     claves = [k for k in (os.environ.get(n, "").strip() for n in ("GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GEMINI_API_KEY")) if k and k not in _MALAS]
     if not claves:
         raise RuntimeError("sin claves de Gemini válidas")
+    if _AGOTADO:
+        raise RuntimeError("cupo gratis de Gemini agotado por hoy (todas las claves y modelos)")
     claves = claves[salto % len(claves):] + claves[:salto % len(claves)]
     # TODOS los modelos, también los "lite" (tienen mucho más cupo gratis por día): antes se usaban 3 y el 09/12 se
     # agotaron a media tarde, sin poder revisar fotos ni voces. Primero los grandes (más precisos), los lite de reserva.
     modelos = list(c["ia"]["modelos_gemini"])
     modelos = (modelos[salto % len(modelos):] + modelos[:salto % len(modelos)]) if modelos else []
-    err = None
+    err, intentos, sin_cupo = None, 0, 0
     for key in claves:
         for modelo in modelos:
+            intentos += 1
             try:
                 r = requests.post("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo,
                                   json={"contents": [{"parts": partes}], "generationConfig": {"temperature": 0.3}},
                                   headers={"x-goog-api-key": key}, timeout=120)
                 if r.status_code in (400, 401, 403) and "API key" in r.text:
                     _MALAS.add(key); err = "clave no válida"; break
+                if r.status_code == 429:
+                    sin_cupo += 1
                 if r.status_code != 200:
                     err = "%s: %s" % (modelo, r.text[:150]); continue
                 return "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
             except Exception as e:
                 err = "%s: %s" % (modelo, str(e)[:150])
+    if intentos and sin_cupo == intentos:
+        # el 09/12 una producción se quedó 40 minutos reintentando foto por foto sin cupo y GitHub la cortó:
+        # si TODO dio "cupo agotado", no se insiste más en esta corrida (las fotos sin revisar no se usan, como siempre)
+        globals()["_AGOTADO"] = True
     raise RuntimeError(err or "Gemini no respondió")
+
+
+_AGOTADO = False
 
 
 def _hex(x, defecto):
