@@ -190,21 +190,32 @@ def publicar_listos():
             url_portada = github.url_asset(r["id"] + ".jpg") if (github.activo() and r.get("portada")) else None
         except Exception:
             url_portada = None
-        res = meta.publicar_instagram(local, r["caption"], tok, trial=r.get("trial", False), ia=c["meta"]["marcar_como_ia"], thumb_ms=300,
-                                      url_publica=url_pub, cover_url=url_portada)
-        r.update({"estado": "publicado", "publicado": iso(), "media_id": res["id"], "permalink": res.get("permalink"), "trial": res["trial"]})
-        log("Publicado en Instagram:", res.get("permalink"))
-        if c["meta"]["publicar_en_facebook"]:
+        # Cada red se publica POR SEPARADO: si Instagram falla, el reel igual sale en Facebook (la red que paga por vistas)
+        # y en YouTube. Antes, un error de Instagram dejaba el reel sin publicar en ninguna parte.
+        # Lo que ya salió queda anotado (media_id / facebook_id / youtube_id) y nunca se vuelve a subir: sin duplicados.
+        errores = {}
+        if not r.get("media_id"):
+            try:
+                res = meta.publicar_instagram(local, r["caption"], tok, trial=r.get("trial", False), ia=c["meta"]["marcar_como_ia"],
+                                              thumb_ms=300, url_publica=url_pub, cover_url=url_portada)
+                r.update({"media_id": res["id"], "permalink": res.get("permalink"), "trial": res["trial"]})
+                log("Publicado en Instagram:", res.get("permalink"))
+            except Exception as e:
+                errores["Instagram"] = str(e)[:300]
+                log("Instagram falló:", e); traceback.print_exc()
+        if c["meta"]["publicar_en_facebook"] and not r.get("facebook_id"):
             try:
                 r["facebook_id"] = meta.publicar_facebook(_con_portada(local, portada) if r.get("portada") else local, r["caption"], tok)["id"]
+                log("Publicado en Facebook:", r["facebook_id"])
                 if r.get("portada") and os.path.exists(portada):
                     try:
                         meta.portada_facebook(r["facebook_id"], portada, tok)
                     except Exception as e:
                         log("Portada de Facebook no puesta:", str(e)[:150])
-            except meta.ErrorMeta as e:
-                log("Facebook falló (Instagram sí salió):", e)
-        if youtube.activo() and not est.get("youtube_bloqueado") and _toca_youtube(est, c):
+            except Exception as e:
+                errores["Facebook"] = str(e)[:300]
+                log("Facebook falló:", e)
+        if not r.get("youtube_id") and youtube.activo() and not est.get("youtube_bloqueado") and _toca_youtube(est, c):
             try:
                 tags = re.findall(r"#\w+", r["caption"])
                 r["youtube_id"] = youtube.subir(_con_portada(local, portada) if r.get("portada") else local,
@@ -224,11 +235,32 @@ def publicar_listos():
                               "con el número de tu proyecto de Google Cloud. Cuando te lo aprueben, borrá la línea `youtube_bloqueado` "
                               "de `datos/estado.json` y vuelve a subir solo.\n\nMientras tanto, podés subir los Shorts a mano desde el video del aviso.")
             except Exception as e:
-                log("YouTube falló (Instagram sí salió):", e)
-        if r.get("issue"):
-            github.comentar(r["issue"], "🚀 Publicado: %s" % (res.get("permalink") or res["id"]))
-            github.cerrar(r["issue"], ["publicado"])
-        _borrar_video(r)
+                errores["YouTube"] = str(e)[:300]
+                log("YouTube falló:", e)
+        if r.get("media_id") or r.get("facebook_id") or r.get("youtube_id"):
+            r["estado"] = "publicado"
+            r.setdefault("publicado", iso())
+            if errores:
+                r["errores_publicacion"] = errores
+            enlaces = [x for x in (r.get("permalink") or (r.get("media_id") and "Instagram " + r["media_id"]),
+                                   r.get("facebook_id") and "Facebook " + r["facebook_id"],
+                                   r.get("youtube_id") and "https://youtube.com/shorts/" + r["youtube_id"]) if x]
+            if r.get("issue"):
+                nota = ""
+                if errores:
+                    nota = ("\n\n⚠️ No salió en: %s. El video queda en el aviso para subirlo a mano.\n%s" %
+                            (", ".join(errores), "\n".join("- %s: `%s`" % kv for kv in errores.items())))
+                github.comentar(r["issue"], "🚀 Publicado: %s%s" % (" · ".join(enlaces), nota))
+                github.cerrar(r["issue"], ["publicado"])
+            if not errores:
+                _borrar_video(r)
+        else:
+            r["intentos"] = r.get("intentos", 0) + 1
+            log("No se pudo publicar %s en ninguna red (%d/3): %s" % (r["id"], r["intentos"], errores))
+            if r["intentos"] >= 3:
+                r["estado"] = "error"
+                github.avisar("⚠️ No se pudo publicar un reel", "Reel `%s` falló 3 veces en todas las redes.\n\n%s" % (
+                    r["id"], "\n".join("- %s: `%s`" % kv for kv in errores.items())))
     except Exception as e:
         r["intentos"] = r.get("intentos", 0) + 1
         log("Error publicando %s: %s" % (r["id"], e)); traceback.print_exc()
@@ -265,14 +297,22 @@ def publicar_avances():
                 url_pub = github.url_asset(a["asset"]) if github.activo() else None
             except Exception:
                 url_pub = None
-            res = meta.publicar_instagram(local, a["caption"], tok, ia=c["meta"]["marcar_como_ia"], thumb_ms=300, url_publica=url_pub)
-            a.update(estado="publicado", media_id=res["id"], permalink=res.get("permalink"), publicado=iso())
-            log("Avance del episodio publicado en Instagram:", res.get("permalink"))
-            if c["meta"].get("publicar_en_facebook"):
+            errores = {}
+            if not a.get("media_id"):   # cada red por separado: si Instagram falla, igual sale en Facebook
+                try:
+                    res = meta.publicar_instagram(local, a["caption"], tok, ia=c["meta"]["marcar_como_ia"], thumb_ms=300, url_publica=url_pub)
+                    a.update(media_id=res["id"], permalink=res.get("permalink"))
+                    log("Avance del episodio publicado en Instagram:", res.get("permalink"))
+                except Exception as e:
+                    errores["Instagram"] = str(e)[:200]; log("Avance: Instagram falló:", e)
+            if c["meta"].get("publicar_en_facebook") and not a.get("facebook_id"):
                 try:
                     a["facebook_id"] = meta.publicar_facebook(local, a["caption"], tok)["id"]
                 except Exception as e:
-                    log("Avance: Facebook falló (Instagram sí salió):", e)
+                    errores["Facebook"] = str(e)[:200]; log("Avance: Facebook falló:", e)
+            if not (a.get("media_id") or a.get("facebook_id")):
+                raise RuntimeError("no salió en ninguna red: %s" % errores)
+            a.update(estado="publicado", publicado=a.get("publicado") or iso())
         except Exception as e:
             a["intentos"] = a.get("intentos", 0) + 1
             log("No pude publicar el avance (%d/3): %s" % (a["intentos"], str(e)[:200]))

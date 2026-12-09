@@ -17,11 +17,13 @@ def ajustar_frecuencia(c, est):
     dias = c["frecuencia"]["dias_para_evaluar"]
     if f.get("ultimo_ajuste") and (ahora() - desde_iso(f["ultimo_ajuste"])).days < dias:
         return
-    medidos = [r for r in est["reels"].values() if r.get("metricas_72h") and r.get("publicado")]
+    # alcance total (Instagram + Facebook): Facebook es la red que paga, no puede quedar afuera de la decisión
+    alc = lambda r: ((r.get("metricas_72h") or {}).get("reach") or 0) + ((r.get("fb_72h") or {}).get("reach") or (r.get("fb_72h") or {}).get("views") or 0)
+    medidos = [r for r in est["reels"].values() if (r.get("metricas_72h") or r.get("fb_72h")) and r.get("publicado")]
     lim = ahora() - datetime.timedelta(days=dias)
     lim2 = lim - datetime.timedelta(days=dias)
-    rec = [r["metricas_72h"].get("reach") or 0 for r in medidos if desde_iso(r["publicado"]) >= lim]
-    ant = [r["metricas_72h"].get("reach") or 0 for r in medidos if lim2 <= desde_iso(r["publicado"]) < lim]
+    rec = [alc(r) for r in medidos if desde_iso(r["publicado"]) >= lim]
+    ant = [alc(r) for r in medidos if lim2 <= desde_iso(r["publicado"]) < lim]
     actual = f.get("por_dia", c["frecuencia"]["inicial"])
     if len(rec) < 6:
         return
@@ -40,7 +42,8 @@ def ajustar_frecuencia(c, est):
 
 def main():
     c, est = cfg(), leer_estado()
-    pub = [r for r in est["reels"].values() if r["estado"] == "publicado" and r.get("media_id")]
+    # también los que salieron solo en Facebook o YouTube (si Instagram falló ese día)
+    pub = [r for r in est["reels"].values() if r["estado"] == "publicado" and (r.get("media_id") or r.get("facebook_id") or r.get("youtube_id"))]
     if not pub:
         log("Todavía no hay reels publicados para medir."); resumen(est); return
     tok = meta.token_pagina()
@@ -49,8 +52,8 @@ def main():
         for etapa, horas in (("24h", 24), ("72h", 72), ("7d", 168)):
             k = "metricas_" + etapa
             if h >= horas and k not in r:
-                r[k] = meta.metricas(r["media_id"], tok)
-                if isinstance(r[k], dict):
+                r[k] = meta.metricas(r["media_id"], tok) if r.get("media_id") else {}
+                if isinstance(r[k], dict) and r[k]:   # vacío = no salió en Instagram (no se inventan métricas)
                     r[k]["respuestas_pagina"] = r.get("respuestas", 0)
                 if r.get("facebook_id"):
                     try:
@@ -67,7 +70,7 @@ def main():
                     log("Puntaje %s: %.2f" % (etapa, aprender.acreditar(est, r, etapa)))
         if h < 168 and not r.get("metricas_7d"):
             try:
-                r["vivo"] = {"ig": meta.metricas(r["media_id"], tok), "t": iso()}
+                r["vivo"] = {"ig": meta.metricas(r["media_id"], tok) if r.get("media_id") else {}, "t": iso()}
                 if r.get("youtube_id") and youtube.activo():
                     try:
                         r["vivo"]["yt"] = youtube.metricas(r["youtube_id"])

@@ -53,7 +53,7 @@ def _clase(txt):
     t = " " + norm(txt or "") + " "
     if re.search(r"https?://|www\.|\bwhatsapp\b|\btelegram\b|\bcrypto\b|\bdm me\b|\bt\.me/", t):
         return None
-    if any(a in t for a in AMENAZAS):
+    if any(re.search(r"(^|[^a-z])%s" % re.escape(a), t) for a in AMENAZAS):
         return None
     sin_menciones = re.sub(r"@[\w.]+", "", t)
     if re.search(r"@[\w.]+", t) and len(re.findall(r"[a-z]{2,}", sin_menciones)) < 3:
@@ -82,6 +82,9 @@ def _verificar(resp, noticia, c, ultimas=(), clase="normal"):
         return "se parece a una respuesta anterior"
     if clase == "breve" and any(norm(resp) == norm(u) for u in ultimas[-20:]):
         return "repetida"
+    from .comun import idioma_mal
+    if idioma_mal(resp):
+        return "otro idioma"
     t = " " + norm(resp) + " "
     if len(resp) > (140 if clase == "breve" else 300):
         return "largo"

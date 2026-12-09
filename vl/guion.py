@@ -188,6 +188,23 @@ def _datos_hoy(lista=False):
     return l if lista else " ".join(l)
 
 
+CEBO_FRASE = re.compile(r"\b(comment (below|down|yes|no|if)|drop a comment|smash (the|that) like|hit (the|that) like|share (this|if)|tag a|follow (us|the page|for more)|like and share|send this to|save this|type (yes|1))\b")
+
+
+def _sin_cebo(txt):
+    """Saca del texto de la publicación las frases que piden comentar, compartir, etiquetar o seguir (Meta las castiga
+    como 'engagement bait' y baja el alcance de toda la página). El resto queda igual, con sus saltos de línea."""
+    if not CEBO_FRASE.search(norm(txt)):
+        return txt
+    lineas = []
+    for lin in txt.split("\n"):
+        frases = re.split(r"(?<=[.!?…])\s+", lin)
+        quedan = [f for f in frases if not CEBO_FRASE.search(norm(f))]
+        if quedan or not lin.strip():
+            lineas.append(" ".join(quedan))
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lineas)).strip() or txt
+
+
 def verificar(g, noticia, dur_tipo, c):
     """Devuelve lista de problemas (vacía = guion aprobado)."""
     prob = []
@@ -211,7 +228,11 @@ def verificar(g, noticia, dur_tipo, c):
     g0 = norm(str(beats[0].get("voz", "")) + " " + str(g.get("gancho_pantalla", "")))
     if not re.search(PROTAGONISTAS, g0):
         prob.append("The first sentence must name a well-known figure (Trump, the White House, Biden, Kamala, the Democrats, AOC, Newsom, the left, CNN…).")
-    textos = textos_del_guion(g)
+    # el texto de la publicación y el título de YouTube también se publican: mismas reglas (números, citas, palabras).
+    # Los pedidos de interacción ahí se limpian solos (se saca la frase) en vez de tirar el guion.
+    if g.get("caption"):
+        g["caption"] = _sin_cebo(str(g["caption"]))
+    textos = textos_del_guion(g) + [str(g.get("caption", "") or ""), str(g.get("titulo_youtube", "") or "")]
     todo = " ".join(textos)
     _t = tema_ok(g, noticia)
     if _t:
@@ -229,12 +250,17 @@ def verificar(g, noticia, dur_tipo, c):
     for cita in re.findall(r"[\"“«]([^\"”»]{8,})[\"”»]", todo):
         if norm(cita) not in norm(fuente + " " + hechos):
             prob.append("The quote \"%s\" is not verbatim in the story: don't use quotation marks." % cita[:60])
+    from .comun import idioma_mal
+    _mal = idioma_mal(todo)
+    if _mal:
+        prob.append("Everything must be in ENGLISH (no Spanish words at all, not even on screen or in the caption): %s." % ", ".join(_mal[:6]))
     t = " " + norm(todo) + " "
     for p in c["ia"]["palabras_prohibidas"]:
         if re.search(r"\b%s(s|es)?\b" % re.escape(norm(p)), t):
             prob.append("Banned word: '%s'." % p)
     for p in (r"\bcomment (below|down)\b", r"\bdrop a comment\b", r"\bsmash (the|that) like\b", r"\bhit (the|that) like\b",
-              r"\bshare this\b", r"\btag a\b", r"\bfollow (us|the page|for more)\b", r"\blike and share\b"):
+              r"\bshare this\b", r"\btag a\b", r"\bfollow (us|the page|for more)\b", r"\blike and share\b",
+              r"\bsend this to\b", r"\bsave this\b", r"\bcomment (yes|no|if)\b", r"\bshare if\b", r"\btype (yes|1)\b"):
         if re.search(p, t):
             p = p.replace("\\b", "")
             prob.append("Don't ask people to '%s' (Meta cuts reach for that)." % p)
@@ -395,35 +421,34 @@ def _prompt(cands, elec, est, problemas=None, previo=None):
 # PLANTILLAS (si no hay IA)
 # ---------------------------------------------------------------------------
 REMATES = {
-    "economia": ["Y en algún lugar, un economista K está recalculando su pronóstico de hiperinflación. Por décima vez.",
-                 "Los que decían que esto era imposible hoy están muy callados.",
-                 "Spoiler: no hizo falta emitir un solo peso para esto."],
-    "kirchnerismo": ["Veinte años explicándonos cómo se hacía. Y mirá.",
-                     "Lo raro no es la noticia. Lo raro es que todavía les sorprenda.",
-                     "La memoria es selectiva, pero los archivos no."],
-    "gremios": ["Paran para defender a los trabajadores. Los trabajadores, mientras tanto, quieren trabajar.",
-                "Curioso: los mismos dirigentes desde hace treinta años.",
-                "Nunca un paro por la inflación del 200%. Qué casualidad."],
-    "estado": ["Si cerrás algo y nadie lo extraña, quizás no hacía falta.",
-               "Motosierra, capítulo nuevo. Y la casta, nerviosa.",
-               "Cada peso que no gasta el Estado es un peso que no te sacan a vos."],
-    "seguridad": ["Orden. Una palabra que a algunos todavía les da alergia.",
-                  "Protocolo cumplido. Lloriqueo también."],
-    "politica": ["La casta tiene miedo. Y se nota.",
-                 "Mientras unos gobiernan, otros hacen comunicados.",
-                 "Y pensar que hace poco nadie daba dos pesos por esto."],
+    "economia": ["Somewhere, a cable-news economist is quietly deleting last year's recession forecast.",
+                 "The people who said this was impossible are awfully quiet today.",
+                 "Funny how the numbers never make the evening news when they look like this."],
+    "democratas": ["Same playbook, new talking points.",
+                   "The memory is selective. The archives are not.",
+                   "The strange part isn't the news. It's that they still act surprised."],
+    "inmigracion": ["Turns out enforcing the law was an option all along.",
+                    "Four years of 'nothing can be done'. And then something was done."],
+    "seguridad": ["Law and order. Two words some people still find offensive.",
+                  "Turns out enforcing the law works. Who knew?"],
+    "cultura": ["Most people just want common sense back. Wild concept, apparently.",
+                "The outrage cycle lasted about as long as the hashtag."],
+    "politica": ["Washington is nervous. And it shows.",
+                 "While some people govern, others write press releases.",
+                 "And not long ago, nobody gave this a chance."],
 }
 GANCHOS_PLANTILLA = {
-    "pregunta_incomoda": "¿Alguien le avisa al kirchnerismo de esto?",
-    "dato_shock": "Ojo con esta noticia, porque a más de uno le va a doler.",
-    "mientras_tanto": "Mientras unos lloran, otros trabajan. Mirá esto.",
-    "te_acordas": "¿Te acordás cuando decían que esto no iba a pasar?",
-    "spoiler": "Spoiler: esto no le va a gustar a la casta.",
+    "pregunta_incomoda": "Should someone tell the Democrats about this?",
+    "dato_shock": "This one is going to sting in Washington.",
+    "mientras_tanto": "While they complain, others get to work.",
+    "te_acordas": "Remember when they said this would never happen?",
+    "spoiler": "Spoiler: the establishment won't like this.",
 }
 PREGUNTAS = {
-    "pregunta_directa": ("¿Vos qué pensás? ¿Vamos bien o vamos mal?", "¿VAMOS BIEN O VAMOS MAL?"),
-    "eleccion_binaria": ("Motosierra o volver al pasado. ¿Vos de qué lado estás?", "¿MOTOSIERRA O PASADO?"),
-    "desafio_dato": ("Si tenés un dato que diga lo contrario, te leo.", "¿TENÉS UN DATO MEJOR?"),
+    "pregunta_directa": ("So what do you think? Are we heading in the right direction?", "RIGHT DIRECTION OR NOT?"),
+    "eleccion_binaria": ("Common sense or back to the old ways. Which side are you on?", "COMMON SENSE OR OLD WAYS?"),
+    "desafio_dato": ("If you've got a fact that says otherwise, I'm listening.", "GOT A BETTER FACT?"),
+    "dedicatoria": ("This one's for everyone who said it couldn't be done. Still think so?", "STILL THINK SO?"),
 }
 
 
@@ -431,11 +456,11 @@ def plantilla(n, elec):
     remates = REMATES.get(n["tema"], REMATES["politica"])
     voz_p, pant_p = PREGUNTAS[elec["cierre"]]
     beats = [{"visual": "gancho", "voz": GANCHOS_PLANTILLA[elec["gancho"]]},
-             {"visual": "titular", "voz": "%s. Lo publicó %s." % (n["titulo"].rstrip("."), n["fuente"]), "titular": n["titulo"]}]
+             {"visual": "titular", "voz": "%s. Reported by %s." % (n["titulo"].rstrip("."), n["fuente"]), "titular": n["titulo"]}]
     if len(n["fuentes"]) > 1:
-        beats.append({"visual": "lista", "voz": "Y no lo dice un solo diario: lo levantaron %d medios." % min(9, len(n["fuentes"])),
+        beats.append({"visual": "lista", "voz": "And it's not just one outlet: %d of them picked it up." % min(9, len(n["fuentes"])),
                       "items": n["fuentes"][:3]})
-    beats.append({"visual": "ironia", "voz": random.choice(remates), "pantalla": "MIENTRAS TANTO…", "sello": "CHAN"})
+    beats.append({"visual": "ironia", "voz": random.choice(remates), "pantalla": "MEANWHILE…", "sello": "OOPS"})
     beats.append({"visual": "pregunta", "voz": voz_p, "pantalla": pant_p})
     return {"elegida": 0, "gancho_pantalla": GANCHOS_PLANTILLA[elec["gancho"]].upper()[:48], "beats": beats,
             "caption": "%s 👀\n\n%s\n\n%s 👇" % (n["titulo"], random.choice(remates), voz_p), "hashtags": [],
@@ -524,8 +549,9 @@ def _reparar(g, problemas):
     for k in ("gancho_pantalla", "caption", "titulo_youtube"):
         v = str(g2.get(k, ""))
         if v and malo(v):
-            if k == "caption":
-                v = " ".join(f for f in re.split(r"(?<=[.!?…])\s+", v) if not malo(f))
+            if k == "caption":   # línea por línea: se saca solo la frase con el dato, el resto queda con su formato
+                v = "\n".join(" ".join(f for f in re.split(r"(?<=[.!?…])\s+", lin) if not malo(f)) for lin in v.split("\n")).strip()
+                v = re.sub(r"\n{3,}", "\n\n", v)
             else:
                 v = " ".join(w for w in v.split() if not malo(w))
             if len(v.split()) < 2:

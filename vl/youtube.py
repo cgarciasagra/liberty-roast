@@ -46,11 +46,30 @@ def _token():
     return _TOK["v"]
 
 
+def _yt_texto(s, max_bytes):
+    """YouTube rechaza '<' y '>' en títulos y descripciones, y la descripción admite 5000 BYTES (no caracteres:
+    los acentos y emojis ocupan más de uno). Se recorta sin romper un carácter."""
+    s = str(s or "").replace("<", "‹").replace(">", "›")
+    b = s.encode("utf-8")
+    return s if len(b) <= max_bytes else b[:max_bytes].decode("utf-8", "ignore").rstrip()
+
+
+def _yt_tags(etiquetas):
+    """Etiquetas sin '#', sin repetir y con el tope de YouTube (500 caracteres en total)."""
+    out, total = [], 0
+    for t in etiquetas:
+        t = _yt_texto(str(t).lstrip("#").strip(), 100)
+        if t and t.lower() not in [x.lower() for x in out] and total + len(t) + 1 <= 480:
+            out.append(t); total += len(t) + 1
+    return out[:15]
+
+
 def subir(video, titulo, descripcion, etiquetas, corto=True, publicar_a=None):
     y = cfg()["youtube"]
     tok = _token()
-    meta = {"snippet": {"title": ((titulo[:90] + " #Shorts") if corto else titulo)[:100], "description": descripcion[:4800],
-                        "tags": [t.lstrip("#") for t in etiquetas][:15], "categoryId": y.get("categoria", "25"), "defaultLanguage": y.get("idioma", "es"), "defaultAudioLanguage": y.get("idioma", "es")},
+    titulo = _yt_texto(titulo, 400)
+    meta = {"snippet": {"title": ((titulo[:90] + " #Shorts") if corto else titulo)[:100], "description": _yt_texto(descripcion, 4900),
+                        "tags": _yt_tags(etiquetas), "categoryId": y.get("categoria", "25"), "defaultLanguage": y.get("idioma", "es"), "defaultAudioLanguage": y.get("idioma", "es")},
             "status": {"privacyStatus": y.get("privacidad", "public"), "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
     if publicar_a is not None:   # programado: YouTube lo pide privado con fecha de publicación y lo hace público solo
         meta["status"]["privacyStatus"] = "private"

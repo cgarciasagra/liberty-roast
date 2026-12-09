@@ -102,15 +102,52 @@ def puntaje_yt(estado, reel, etapa):
     return round(tot, 4)
 
 
+def senales_fb(m, dur):
+    """Señales de Facebook: es la red que PAGA (Content Monetization paga por vistas calificadas y tiempo visto)."""
+    v, alc = max(1, m.get("views") or 0), max(1, m.get("reach") or m.get("views") or 0)
+    seg = (m.get("avg_ms") or 0) / 1000.0
+    return {"fb_vistas": math.log10(v), "fb_segundos": seg, "fb_visto": min(1.5, seg / max(1, dur)),
+            "fb_compartidos": (m.get("shares") or 0) / alc, "fb_comentarios": (m.get("comments") or 0) / alc,
+            "fb_reacciones": (m.get("likes") or 0) / alc}
+
+
+PESOS_FB = {"fb_vistas": 0.35, "fb_segundos": 0.20, "fb_visto": 0.10, "fb_compartidos": 0.15, "fb_comentarios": 0.12, "fb_reacciones": 0.08}
+
+
+def _fb_valido(m):
+    return isinstance(m, dict) and bool(m.get("views") or m.get("reach"))
+
+
+def puntaje_fb(estado, reel, etapa):
+    m = reel.get("fb_" + etapa)
+    if not _fb_valido(m):
+        return None
+    s = senales_fb(m, reel.get("duracion", 30))
+    otros = sorted([r for r in estado["reels"].values() if r is not reel and _fb_valido(r.get("fb_" + etapa))],
+                   key=lambda r: r.get("publicado", ""))[-60:]
+    hist = [senales_fb(r["fb_" + etapa], r.get("duracion", 30)) for r in otros]
+    return round(sum(w * (_percentil(s[k], [x[k] for x in hist]) if len(hist) >= 3 else 0.5) for k, w in PESOS_FB.items()), 4)
+
+
 def puntaje(estado, reel, etapa):
-    """Puntaje del reel combinando redes. YouTube recomienda política a quien no te sigue (Instagram casi no):
-    si el reel salió en YouTube, sus vistas pesan más (config.json → aprender_plataformas)."""
-    p_meta = _puntaje_meta(estado, reel, etapa)
+    """Puntaje del reel combinando redes.
+    - Instagram y Facebook se promedian; Facebook pesa más porque es la que paga (config.json → aprender_plataformas.facebook,
+      1.5 = vale una vez y media lo que Instagram). Antes Facebook no contaba para nada en el aprendizaje.
+    - YouTube recomienda política a quien no te sigue (Instagram casi no): si el reel salió en YouTube, sus vistas pesan más
+      (aprender_plataformas.youtube).
+    - Si un reel salió solo en alguna red (por ejemplo, Instagram falló), se puntúa con las que tiene."""
+    from .comun import cfg
+    pl = cfg().get("aprender_plataformas") or {}
+    p_ig = _puntaje_meta(estado, reel, etapa) if reel.get("metricas_" + etapa) else None
+    p_fb = puntaje_fb(estado, reel, etapa)
+    partes = [(p, w) for p, w in ((p_ig, 1.0), (p_fb, float(pl.get("facebook", 1.5)))) if p is not None]
+    p_meta = sum(p * w for p, w in partes) / sum(w for _, w in partes) if partes else None
     p_yt = puntaje_yt(estado, reel, etapa)
     if p_yt is None:
-        return p_meta
-    from .comun import cfg
-    w = (cfg().get("aprender_plataformas") or {}).get("youtube", 0.6)
+        return round(p_meta, 4) if p_meta is not None else 0.5
+    if p_meta is None:
+        return p_yt
+    w = pl.get("youtube", 0.6)
     return round((1 - w) * p_meta + w * p_yt, 4)
 
 

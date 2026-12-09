@@ -120,6 +120,8 @@ def token_pagina():
 # PUBLICAR
 # ---------------------------------------------------------------------------
 def publicar_instagram(video, caption, token, trial=False, ia=False, thumb_ms=1500, url_publica=None, cover_url=None):
+    from .comun import limitar_hashtags
+    caption = limitar_hashtags(caption)   # Instagram: máximo 5 hashtags
     c = cfg()["meta"]
     ig = c["instagram_id"]
     size = os.path.getsize(video)
@@ -172,7 +174,11 @@ def publicar_instagram(video, caption, token, trial=False, ia=False, thumb_ms=15
         raise ErrorMeta("Instagram tardó demasiado en procesar el video")
     pub = llamar("POST", "%s/media_publish" % ig, token, {"creation_id": cid})
     mid = pub["id"]
-    info = llamar("GET", mid, token, {"fields": "permalink,media_product_type"})
+    # ya está publicado: si falla pedir el enlace no hay que tirar error (se reintentaría y saldría DUPLICADO)
+    try:
+        info = llamar("GET", mid, token, {"fields": "permalink,media_product_type"}, intentos=2)
+    except ErrorMeta as e:
+        log("Publicado en Instagram, pero no obtuve el enlace:", e); info = {}
     return {"id": mid, "permalink": info.get("permalink"), "trial": trial}
 
 
@@ -329,6 +335,8 @@ def publicar_foto_facebook(imagen, texto, token):
 
 
 def publicar_foto_instagram(imagen, caption, token, ia=False):
+    from .comun import limitar_hashtags
+    caption = limitar_hashtags(caption)   # Instagram: máximo 5 hashtags
     """Instagram necesita la imagen en una dirección pública: se sube primero a Facebook como foto oculta
     (no aparece en la página) y se usa esa dirección."""
     c = cfg()["meta"]

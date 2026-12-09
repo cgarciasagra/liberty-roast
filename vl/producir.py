@@ -574,11 +574,8 @@ def render(rid, spec, audio, destino, ancho=1080, alto=1920, fps=None):
 
 # ---------------------------------------------------------------------------
 def caption(g, noticia, c):
-    tags = []
-    for t in (g.get("hashtags") or []) + c["hashtags"]:
-        t = "#" + t.lstrip("#").replace(" ", "")
-        if t.lower() not in [x.lower() for x in tags]:
-            tags.append(t)
+    from .comun import hashtags_finales
+    tags = hashtags_finales(g.get("hashtags"), c["hashtags"], c.get("marca"))   # máximo 5 (Instagram), siempre con el de la marca
     otros = [f for f in noticia.get("fuentes", []) if f != noticia["fuente"]][:2]
     fuente = noticia["fuente"] + (", " + ", ".join(otros) if otros else "")
     audios = []
@@ -591,7 +588,7 @@ def caption(g, noticia, c):
                 audios.append("🎧 Audio: %s%s" % (x.get("canal") or "file", (" · " + x["url"]) if x.get("url") else ""))
     except Exception:
         pass
-    return "\n".join([g.get("caption", "").strip()] + _promo_largo(noticia) + ["", "📰 Source: " + fuente] + audios + ([c["firma"]] if c.get("firma") else []) + ["", " ".join(tags[:9])])
+    return "\n".join([g.get("caption", "").strip()] + _promo_largo(noticia) + ["", "📰 Source: " + fuente] + audios + ([c["firma"]] if c.get("firma") else []) + ["", " ".join(tags[:5])])
 
 
 def _promo_largo(noticia):
@@ -623,10 +620,11 @@ def _promo_largo(noticia):
 
 
 def noticia_prueba():
-    return [{"id": "prueba", "titulo": "La inflación de noviembre fue de 1,9% y acumula 24,8% en el año, la más baja desde 2017",
-             "resumen": "El INDEC informó que el índice de precios al consumidor subió 1,9% en noviembre. La CGT y el kirchnerismo cuestionaron el dato.",
-             "fuente": "Infobae", "fuentes": ["Infobae", "La Nación", "Clarín", "Ámbito", "Perfil"], "link": "https://www.infobae.com",
-             "fecha": iso(), "tema": "economia", "otros_titulos": ["Inflación: 1,9% en noviembre según el INDEC"], "puntaje": 0.9}]
+    """Noticia FICTICIA solo para el modo 'prueba' (nunca se publica): en inglés y de EE.UU., como las reales de esta página."""
+    return [{"id": "prueba", "titulo": "TEST STORY: Democrats push back on new border bill as House vote nears",
+             "resumen": "Sample summary used only to test the video engine. House Democrats criticized the bill; the vote is expected this week.",
+             "fuente": "Test Wire", "fuentes": ["Test Wire", "Sample News", "Demo Post"], "link": "https://example.com",
+             "fecha": iso(), "tema": "inmigracion", "otros_titulos": ["Border bill heads to House floor (test)"], "puntaje": 0.9}]
 
 
 def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_cands=None, guion_dado=None, extra=None):

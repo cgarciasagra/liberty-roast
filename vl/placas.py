@@ -227,6 +227,10 @@ def producir(prueba=False, muestra=False):
     finde = (dt or ahora()).weekday() >= 5
     tipo = os.environ.get("VL_PLACA_TIPO") or aprender.elegir(est, "placa_tipo", TIPOS_FINDE if finde else TIPOS_SEMANA)
     p, n, motor = (plantilla(cands[0]), cands[0], "plantilla") if prueba and not os.environ.get("GEMINI_API_KEY") else escribir(est, cands, tipo, c)
+    if motor == "plantilla" and not (prueba or muestra):
+        # una placa genérica de plantilla no genera debate y suma "contenido repetido" (Meta y YouTube bajan el alcance y la
+        # monetización de las páginas que publican plantillas). Mejor no publicar: la red de seguridad reintenta más tarde.
+        log("La IA no dio una placa válida: no publico una de plantilla (se reintenta en la próxima vuelta)."); return None
     if prueba and os.environ.get("VL_PLACA_JSON"):
         p, motor = json.load(open(os.environ["VL_PLACA_JSON"], encoding="utf-8")), "ejemplo"
         log("Verificador:", verificar(p, n, c) or "OK")
@@ -237,13 +241,14 @@ def producir(prueba=False, muestra=False):
         fondo = "foto"
     otros = len(n.get("fuentes", [])) - 1
     spec = dict(p, tema=tema, foto=foto, credito=credito, marca=c["marca"], usuario=c.get("usuario_instagram", ""), tag=random.choice(TAGS), medio=n["fuente"],
-                fuente=n["fuente"] + (" y %d más" % otros if otros > 0 else ""))
+                fuente=n["fuente"] + (" +%d more" % otros if otros > 0 else ""))
     pid = "placa-" + ahora().strftime("%Y%m%d-%H%M%S") + "-" + slug(n["titulo"], 24)
     os.makedirs(SALIDA, exist_ok=True)
     img = os.path.join(SALIDA, pid + ".png")
     render(pid, spec, img)
-    tags = " ".join(c["hashtags"][:6])
-    cap = "%s\n\n📰 Fuente: %s\n\n%s" % (p.get("caption", "").strip(), ", ".join(n.get("fuentes", [n["fuente"]])[:3]), tags)
+    from .comun import hashtags_finales
+    tags = " ".join(hashtags_finales(p.get("hashtags"), c["hashtags"], c.get("marca")))
+    cap = "%s\n\n📰 Source: %s\n\n%s" % (p.get("caption", "").strip(), ", ".join(n.get("fuentes", [n["fuente"]])[:3]), tags)
     modo = c["aprobacion"]["modo"]
     est["placas"][pid] = {"id": pid, "estado": "muestra" if muestra else ("aprobado" if modo == "automatico" else "pendiente"), "creado": iso(), "programado": iso(dt),
                           "hora": hora, "tipo": p.get("tipo", tipo), "motor": motor, "placa": p, "caption": cap, "prueba": prueba,
@@ -323,22 +328,34 @@ def publicar():
         os.makedirs(SALIDA, exist_ok=True)
         if not (github.activo() and github.bajar_asset(x["id"] + ".png", png)):
             x["estado"] = "error"; guardar_estado(est); return
-    try:
-        r = meta.publicar_foto_instagram(png, x["caption"], tok, ia=False)
-        x.update({"estado": "publicado", "publicado": iso(), "media_id": r["id"], "permalink": r.get("permalink")})
-        log("Placa publicada en Instagram:", r.get("permalink"))
-        if c["meta"]["publicar_en_facebook"]:
-            try:
-                x["facebook_id"] = meta.publicar_foto_facebook(png, x["caption"], tok)["id"]
-            except meta.ErrorMeta as e:
-                log("Facebook falló (Instagram sí salió):", e)
+    # cada red por separado: si Instagram falla, la placa igual sale en Facebook (que también paga por fotos)
+    errores = {}
+    if not x.get("media_id"):
+        try:
+            r = meta.publicar_foto_instagram(png, x["caption"], tok, ia=False)
+            x.update({"media_id": r["id"], "permalink": r.get("permalink")})
+            log("Placa publicada en Instagram:", r.get("permalink"))
+        except Exception as e:
+            errores["Instagram"] = str(e)[:300]; log("Placa: Instagram falló:", e)
+    if c["meta"]["publicar_en_facebook"] and not x.get("facebook_id"):
+        try:
+            x["facebook_id"] = meta.publicar_foto_facebook(png, x["caption"], tok)["id"]
+            log("Placa publicada en Facebook:", x["facebook_id"])
+        except Exception as e:
+            errores["Facebook"] = str(e)[:300]; log("Placa: Facebook falló:", e)
+    if x.get("media_id") or x.get("facebook_id"):
+        x["estado"] = "publicado"; x.setdefault("publicado", iso())
+        if errores:
+            x["errores_publicacion"] = errores
         if x.get("issue"):
-            github.comentar(x["issue"], "🚀 Publicada: %s" % (r.get("permalink") or r["id"])); github.cerrar(x["issue"], ["publicado"])
-    except Exception as e:
+            enl = " · ".join(y for y in (x.get("permalink") or x.get("media_id"), x.get("facebook_id") and "Facebook " + x["facebook_id"]) if y)
+            github.comentar(x["issue"], "🚀 Publicada: %s%s" % (enl, ("\n\n⚠️ No salió en: " + ", ".join(errores)) if errores else ""))
+            github.cerrar(x["issue"], ["publicado"])
+    else:
         x["intentos"] = x.get("intentos", 0) + 1
-        log("Error publicando placa:", e)
+        log("Error publicando placa:", errores)
         if x["intentos"] >= 3:
-            x["estado"] = "error"; github.avisar("⚠️ No se pudo publicar una placa", "`%s`: %s" % (x["id"], e))
+            x["estado"] = "error"; github.avisar("⚠️ No se pudo publicar una placa", "`%s`: %s" % (x["id"], errores))
     guardar_estado(est)
 
 
@@ -359,9 +376,16 @@ def medir():
             continue
         x["metricas_24h"] = dict(meta.metricas(x["media_id"], tok)) or meta.interacciones_basicas(x["media_id"], tok)
         x["metricas_24h"].setdefault("comments", meta.interacciones_basicas(x["media_id"], tok).get("comments", 0))
-        hist = [y["metricas_24h"]["comments"] for y in pub if y is not x and y.get("metricas_24h")]
+        if x.get("facebook_id"):   # los comentarios de Facebook también cuentan (Facebook paga por la interacción en fotos)
+            try:
+                j = meta.llamar("GET", str(x["facebook_id"]), tok, {"fields": "comments.summary(true).limit(0)"}, intentos=1)
+                x["metricas_24h"]["fb_comments"] = ((j.get("comments") or {}).get("summary") or {}).get("total_count") or 0
+            except Exception:
+                pass
+        tot = lambda y: (y["metricas_24h"].get("comments") or 0) + (y["metricas_24h"].get("fb_comments") or 0)
+        hist = [tot(y) for y in pub if y is not x and y.get("metricas_24h")]
         if len(hist) >= 3:
-            v = x["metricas_24h"]["comments"]
+            v = tot(x)
             p = (sum(1 for h in hist if h < v) + 0.5 * sum(1 for h in hist if h == v)) / len(hist)
             for g, k in x["brazos"]:
                 b = est["brazos"].setdefault(g, {}).setdefault(k, {"ok": 0, "mal": 0, "usos": 0})
