@@ -25,7 +25,25 @@ def horarios_activos(c, est):
         ok, mal = b.get(h, {}).get("ok", 0), b.get(h, {}).get("mal", 0)
         return (ok + 1) / (ok + mal + 2) if ok + mal >= 1.5 else 0.5
     orden = {h: i for i, h in enumerate(hs)}   # config.json → "horarios" va de mayor a menor prioridad
-    return sorted(sorted(hs, key=lambda h: (-tasa(h), orden[h]))[:por_dia])
+    rank = sorted(hs, key=lambda h: (-tasa(h), orden[h]))
+    # REPARTIDOS en el día (mañana, mediodía/tarde, noche): dos reels pegados se comen el alcance entre sí y dejan
+    # franjas sin nada. Primero el mejor de cada franja; si sobran lugares, los siguientes por rendimiento.
+    elegidos = []
+    for f in franjas(c):
+        mejor = next((h for h in rank if f[0] <= h < f[1] and h not in elegidos), None)
+        if mejor and len(elegidos) < por_dia:
+            elegidos.append(mejor)
+    for h in rank:
+        if len(elegidos) >= por_dia:
+            break
+        if h not in elegidos:
+            elegidos.append(h)
+    return sorted(elegidos)
+
+
+def franjas(c):
+    """Franjas del día en hora local del sistema, de mayor a menor prioridad (config.json → "franjas" para cambiarlas)."""
+    return [tuple(x) for x in c.get("franjas", [["19:00", "24:00"], ["12:00", "19:00"], ["00:00", "12:00"]])]
 
 
 def _mejor_disponible(est):

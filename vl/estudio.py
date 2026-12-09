@@ -43,6 +43,7 @@ TXT = {
                   "NO es fuente de datos; nunca copies títulos ni frases; si algo no se puede respaldar con la noticia, no lo uses):",
         "temas": "- Temas que rinden", "ganchos": "- Ganchos que rinden", "indig": "- Lo que más indigna (genera comentarios)",
         "usar": "- Cómo usarlo a nuestro favor", "evitar": "- Evitar",
+        "conv": "- Temas que EXPLOTAN A LA VEZ en varios canales de referencia (si la noticia toca uno, usalo de gancho)",
         "rasgos": "- Rasgos de título MEDIDOS en %d videos de los referentes (vistas contra el promedio de su propio canal)",
         "mas": "rinde %.0f%% más", "menos": "rinde %.0f%% menos",
     },
@@ -67,6 +68,7 @@ TXT = {
                   "never copy titles or phrases; if the news doesn't back something, don't use it):",
         "temas": "- Topics that perform", "ganchos": "- Hooks that perform", "indig": "- What angers people most (drives comments)",
         "usar": "- How to use it in our favor", "evitar": "- Avoid",
+        "conv": "- Topics BLOWING UP AT THE SAME TIME on several reference channels (if the story touches one, hook with it)",
         "rasgos": "- Title traits MEASURED on %d reference videos (views vs. each channel's own median)",
         "mas": "performs %.0f%% better", "menos": "performs %.0f%% worse",
     },
@@ -343,6 +345,8 @@ RASGOS = {
         "título corto (45 letras o menos)": lambda t: len(t) <= 45,
         "verbo de choque (estalló, destrozó, humilló...)": lambda t: re.search(r"estall|destroz|humill|explot|liquid|aplast|bomba|furi", t, re.I),
         "nombre propio de otra figura": lambda t: re.search(r"\b(kicillof|cristina|cfk|massa|macri|bullrich|caputo|adorni|villarruel|karina|grabois|moyano)\b", t, re.I),
+        "nombra a un periodista o figura de medios": lambda t: re.search(r"\b(feinmann|etchecopar|majul|trebucq|rial|viale|fantino|rossi|lanata|tenembaum|navarro|rosemblat|mercuriali|sylvestre|duggan|waldman|canosa|szeta)\b", t, re.I),
+        "cruce entre dos (contra, le respondió, vs)": lambda t: re.search(r"\bvs\.?\b|\bcontra\b|cruce|cruz[oó]|le respond|le contest|le dijo|le sacud|le llena", t, re.I),
     },
     "en": {
         "names Trump": lambda t: re.search(r"\btrump\b", t, re.I),
@@ -354,6 +358,8 @@ RASGOS = {
         "short title (45 chars or less)": lambda t: len(t) <= 45,
         "clash verb (destroys, slams, wrecks...)": lambda t: re.search(r"destroy|slam|wreck|obliterat|humiliat|melts? down|epic|torch", t, re.I),
         "names another figure": lambda t: re.search(r"\b(biden|harris|newsom|aoc|obama|pelosi|vance|musk|schumer|mamdani)\b", t, re.I),
+        "names a host or pundit": lambda t: re.search(r"\b(tucker|hannity|maddow|rogan|kimmel|colbert|megyn|shapiro|gutfeld|watters|cuomo|tapper|walz|piers)\b", t, re.I),
+        "clash between two (vs, fires back, responds)": lambda t: re.search(r"\bvs\.?\b|fires back|responds? to|claps back|confront|spar|clash|goes off on", t, re.I),
     },
 }
 
@@ -377,6 +383,33 @@ def rasgos(todos, idioma="es", minimo=8):
             out.append({"rasgo": nombre, "efecto": round(lift, 2), "con": len(con), "sin": len(sin)})
     out.sort(key=lambda x: -abs(math.log(x["efecto"])))
     return {"n": len(vs), "rasgos": out}
+
+
+_VACIAS = set("""sobre desde hasta entre porque cuando donde contra todos todas tiene tienen estan estaba fueron hacer
+dijo dice para pero esto esta este estos estas como mucho muchos nuevo nueva video vivo shorts completo programa entrevista
+noticias hoy that with from this have will your what about after their there they them just were been said says says
+video live full show news today""".split())
+
+
+def convergencias(todos, n=8):
+    """Temas que EXPLOTAN A LA VEZ en varios canales de referencia (los dos bandos): la palabra está en videos que superan
+    1,5 veces su promedio en al menos 2 canales distintos. Es la señal más fuerte de tema del día (medido el 09/12:
+    riesgo país, violencia contra periodistas, Bullrich, Feinmann... coincidían en 3 a 8 canales)."""
+    pal = {}
+    for v in todos:
+        if not v.get("titulo") or not v.get("x_promedio"):
+            continue
+        for w in set(re.findall(r"[a-zñ]{5,}", norm(v["titulo"]))):
+            if w in _VACIAS:
+                continue
+            d = pal.setdefault(w, {"canales": set(), "top": set(), "xs": []})
+            d["canales"].add(v.get("canal")); d["xs"].append(float(v["x_promedio"]))
+            if float(v["x_promedio"]) >= 1.5:
+                d["top"].add(v.get("canal"))
+    out = [{"tema": w, "canales": len(d["top"]), "x": round(sum(d["xs"]) / len(d["xs"]), 1), "quienes": sorted(x for x in d["top"] if x)[:6]}
+           for w, d in pal.items() if len(d["top"]) >= 2]
+    out.sort(key=lambda x: (-x["canales"], -x["x"]))
+    return out[:n]
 
 
 # ---------------------------------------------------------------- análisis
@@ -424,6 +457,10 @@ def estudiar(c=None, forzar=False):
            "destacados": [{k: v.get(k) for k in ("red", "canal", "bando", "titulo", "x_promedio", "x_debate", "vistas", "likes", "comentarios", "polemica", "url", "visto")}
                           for v in items[:30]]}
     try:
+        res["convergencias"] = convergencias(todos)
+    except Exception as e:
+        log("Estudio: no se pudieron medir las convergencias:", str(e)[:150])
+    try:
         res["titulos"] = rasgos(todos, _idioma(c))
     except Exception as e:
         log("Estudio: no se pudieron medir los rasgos de título:", str(e)[:150])
@@ -467,6 +504,9 @@ def para_el_guion(e=None, c=None):
         lin.append(t["usar"] + ": " + " | ".join(a["como_usarlo"][:5]))
     if a.get("evitar"):
         lin.append(t["evitar"] + ": " + " | ".join(a["evitar"][:4]))
+    cv = e.get("convergencias") or []
+    if cv:
+        lin.append(t["conv"] + ": " + ", ".join("%s (%d canales)" % (x["tema"], x["canales"]) for x in cv[:8]))
     r = e.get("titulos") or {}
     if r.get("rasgos"):
         lin.append((t["rasgos"] % r["n"]) + ": " + " | ".join(

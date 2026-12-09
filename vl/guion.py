@@ -323,11 +323,14 @@ def verificar(g, noticia, dur_tipo, c):
 # IA (Gemini, gratis)
 # ---------------------------------------------------------------------------
 def _gemini(prompt, c, sistema=None):
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not key:
+    """Prueba cada modelo con cada una de las 3 claves gratis: antes usaba solo la primera y, cuando se le acababa el cupo
+    del día (09/12), no salía ningún reel aunque las otras dos claves estaban sin usar."""
+    claves = [k for k in dict.fromkeys(os.environ.get(n, "").strip() for n in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3")) if k]
+    if not claves:
         raise RuntimeError("sin GEMINI_API_KEY")
     errores = []
-    for modelo in c["ia"]["modelos_gemini"]:
+    for n_clave, key in enumerate(claves, 1):
+     for modelo in c["ia"]["modelos_gemini"]:
       for vuelta in range(2):   # si el modelo está saturado (503/500) se reintenta una vez
         url = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo
         body = {"systemInstruction": {"parts": [{"text": sistema or SISTEMA}]},
@@ -338,7 +341,7 @@ def _gemini(prompt, c, sistema=None):
             if r.status_code in (404, 400) and "model" in r.text.lower():
                 errores.append("%s no existe" % modelo); break
             if r.status_code == 429:
-                errores.append("%s: cupo gratis agotado" % modelo); break
+                errores.append("%s: cupo gratis agotado (clave %d)" % (modelo, n_clave)); break
             if r.status_code in (500, 502, 503) and vuelta == 0:
                 errores.append("%s: saturado (%d), reintento" % (modelo, r.status_code))
                 import time; time.sleep(20); continue
@@ -511,8 +514,18 @@ def elegir_estilo(est, c, forzar=None):
         try:
             from . import clips
             lim = (ahora() - __import__("datetime").timedelta(hours=6)).isoformat()[:19]
-            if any(float(v.get("nota") or 0) >= 8 and str(v.get("fecha", ""))[:19] >= lim for v in clips.disponibles().values()):
+            disp = clips.disponibles().values()
+            if any(float(v.get("nota") or 0) >= 8 and str(v.get("fecha", ""))[:19] >= lim for v in disp):
                 e["angulo"] = "clip"
+            # VARIEDAD: el audio real (radio/podcast) es lo más atractivo y lo que menos se repite. Si en los últimos
+            # 3 reels no hubo ninguno con clip y hay un fragmento bueno (nota 7+), este reel se arma con audio real.
+            elif any(float(v.get("nota") or 0) >= float(c["video"].get("clip_nota_rotacion", 7)) for v in disp):
+                ult = sorted((r for r in est.get("reels", {}).values()
+                              if r.get("estado") in ("pendiente", "aprobado", "publicado") and not r.get("prueba")),
+                             key=lambda r: r.get("programado") or "")[-3:]
+                if len(ult) == 3 and not any(b.get("visual") == "clip" for r in ult for b in (r.get("guion") or {}).get("beats", [])):
+                    e["angulo"] = "clip"
+                    log("Variedad: 3 reels seguidos sin audio real → este va con un clip de radio/podcast")
         except Exception:
             pass
     e.update(forzar or {})

@@ -181,6 +181,9 @@ the economy, immigration or a culture-war fight. It must make sense on its own, 
 take the full idea, 7 to 60 seconds (whatever it takes; if it's long, the reel intercuts it with our answers),
 starting and ending on a full sentence, with no filler before or after. No ads, sponsor reads, sports, weather or music.
 If the show is on the other side (opositor), prefer something that can be rebutted with facts or irony; if it's friendly (afin), something that hits hard.
+WHAT PERFORMS BEST (measured on reference channels from both sides): a well-known host or public figure "losing it on air"
+or saying something explosive (3x the views), and CLASHES between two people (one firing back at the other: almost 4x).
+If the audio has one of those moments, it goes first.
 Give a score from 1 to 10 for how good it is for the reel (7 or more = worth it; be demanding).
 If nothing reaches 7, return {"nada": true}.
 Return ONLY JSON: {"inicio": <second>, "fin": <second>, "nota": <1-10>, "texto": "<what is said, verbatim>",
