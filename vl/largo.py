@@ -507,10 +507,14 @@ def grabar(g, marcas, rid, c, sin_voz=False):
                 os.remove(wav)
             return partes, palabras, tiempos, round(t - gap + c["video"]["final"] + 1.5, 2), "gemini:" + voz_g
         except Exception as e:
-            log("Voz actuada no disponible para el episodio (%s): grabo todo con la voz de respaldo" % str(e)[:200])
             for f in os.listdir(SALIDA):
                 if f.startswith(rid + "-"):
                     os.remove(os.path.join(SALIDA, f))
+            if not sin_voz and not os.environ.get("VL_PRUEBA"):   # regla del dueño: nunca un episodio con voz robótica
+                raise voz.VozNoNatural("no hubo voz actuada natural para el episodio (%s)" % str(e)[:200])
+            log("Voz actuada no disponible para el episodio (%s): PRUEBA con la voz de respaldo" % str(e)[:200])
+    elif not sin_voz and not os.environ.get("VL_PRUEBA"):
+        raise voz.VozNoNatural("no hay voz actuada de Google disponible para el episodio")
     voz_id = c["voz"]["voces"][0]
     partes, palabras, tiempos, fin = producir.grabar({"beats": beats}, voz_id, rid, c, sin_voz=sin_voz)
     return partes, palabras, tiempos, fin + 1.5, voz_id
@@ -1251,7 +1255,12 @@ def main():
         log("Prueba lista:", video, mini); return
     if not toca_hoy(c, forzar=(arg == "forzar")):
         return
-    rid, video, mini = producir()
+    from . import voz as _voz
+    try:
+        rid, video, mini = producir()
+    except _voz.VozNoNatural as e:
+        log("🎙️ Episodio NO producido: %s. Nunca se publica con voz robótica; se reintenta en la próxima corrida." % e)
+        return
     publicar(rid, video, mini)
 
 

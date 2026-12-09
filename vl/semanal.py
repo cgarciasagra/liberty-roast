@@ -90,8 +90,13 @@ def main(forzar=False):
         pass
     from . import producir, publicar
     elec = guion.elegir_estilo(est, c)
-    rid = producir.producir_uno(c, est, ahora().strftime("%H:%M"), ahora(), guion_dado=(g, pseudo, {"motor": modelo}),
-                                extra={"tipo": "semanal", "semana": semana, "top": [r["id"] for r in top]})
+    from .voz import VozNoNatural
+    try:
+        rid = producir.producir_uno(c, est, ahora().strftime("%H:%M"), ahora(), guion_dado=(g, pseudo, {"motor": modelo}),
+                                    extra={"tipo": "semanal", "semana": semana, "top": [r["id"] for r in top]})
+    except VozNoNatural as e:
+        log("🎙️ Resumen semanal NO producido: %s (nunca con voz robótica; se reintenta en la próxima corrida)" % e)
+        return None
     r = est["reels"][rid]
     if c["aprobacion"]["modo"] != "aprobar":
         r["estado"], r["programado"] = "aprobado", iso()

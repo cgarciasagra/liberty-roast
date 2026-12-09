@@ -316,7 +316,7 @@ def marcar_titular(g, n, c):
             return
 
 
-def _locutora(b, rid, i, t, c, sin_voz):
+def _locutora(b, rid, i, t, c, sin_voz, narrador=None):
     """Graba la lectura del titular. Devuelve (mp3, duración) o None si no se pudo (el reel sigue sin ella)."""
     if not b.get("lee_titular"):
         return None
@@ -327,7 +327,7 @@ def _locutora(b, rid, i, t, c, sin_voz):
             d = max(1.5, len(b["titular"].split()) / 2.6)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", "%.2f" % d, mp3], check=True)
             return mp3, d
-        return mp3, voz.lectura_titular(b["titular"], mp3, c)
+        return mp3, voz.lectura_titular(b["titular"], mp3, c, narrador=narrador)
     except Exception as e:
         log("Locutora del titular no disponible (%s): sigue sin ella" % str(e)[:150])
         b.pop("lee_titular", None)
@@ -351,7 +351,7 @@ def grabar(g, voz_id, rid, c, sin_voz=False):
                     partes.append((mp3, t)); palabras += pw; tiempos.append((t, d)); t += d + gap
                     continue
                 a, z = next(cortes)
-                t_bloque, loc = t, _locutora(b, rid, i, t, c, sin_voz)
+                t_bloque, loc = t, _locutora(b, rid, i, t, c, sin_voz, voz_id.split(":", 1)[-1])
                 if loc:                                   # primero la locutora lee el titular, después habla el comentarista
                     partes.append((loc[0], t)); t += loc[1] + gap
                 mp3 = os.path.join(SALIDA, "%s-b%02d.mp3" % (rid, i))
@@ -365,7 +365,9 @@ def grabar(g, voz_id, rid, c, sin_voz=False):
             os.remove(wav)
             return partes, palabras, tiempos, round(t - gap + c["video"]["final"], 2)
         except Exception as e:
-            log("Voz actuada no disponible (%s): uso la voz de Microsoft" % str(e)[:200])
+            if not os.environ.get("VL_PRUEBA"):   # regla del dueño: nunca se publica con voz robótica
+                raise voz.VozNoNatural("no hubo voz actuada natural (%s)" % str(e)[:200])
+            log("Voz actuada no disponible (%s): PRUEBA con la voz de Microsoft" % str(e)[:200])
             voz_id = c["voz"]["voces"][0]
             partes, palabras, tiempos, t = [], [], [], c["video"]["inicio"]
     for i, b in enumerate(g["beats"]):
@@ -373,7 +375,7 @@ def grabar(g, voz_id, rid, c, sin_voz=False):
             mp3, d, pw = _parte_clip(b, rid, i, t)
             partes.append((mp3, t)); palabras += pw; tiempos.append((t, d)); t += d + gap
             continue
-        t_bloque, loc = t, _locutora(b, rid, i, t, c, sin_voz)
+        t_bloque, loc = t, _locutora(b, rid, i, t, c, sin_voz, voz_id.split(":", 1)[-1])
         if loc:                                           # primero la locutora lee el titular, después habla el comentarista
             partes.append((loc[0], t)); t += loc[1] + gap
         mp3 = os.path.join(SALIDA, "%s-b%02d.mp3" % (rid, i))
@@ -740,6 +742,9 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
     if _voz.gemini_disponible(c) and not prueba:
         voces = ["gemini:" + v for v in c["voz"]["gemini_tts"].get("voces", [])] or voces
     voz_id = aprender.elegir(est, "voz", voces) if len(voces) > 1 else voces[0]
+    if not prueba and not muestra and not voz_id.startswith("gemini:"):
+        from .voz import VozNoNatural
+        raise VozNoNatural("no hay voz actuada de Google disponible (sin clave o desactivada): no se publica con voz robótica")
     tema = os.environ.get("VL_TEMA") or aprender.elegir(est, "tema_visual", c["video"]["temas_visuales"])
     if not guion_dado:
         marcar_titular(g, n, c)
@@ -854,8 +859,15 @@ def main():
             log("No hay horarios libres en las próximas horas."); return None
         if (dt - ahora()).total_seconds() > 2 * 3600:
             log("El próximo horario (%s) está lejos: lo produzco más tarde, con noticias más frescas." % dt.strftime("%d/%m %H:%M")); return None
+    from . import voz as voz_mod
     try:
         rid = producir_uno(c, est, hora, dt, prueba=(arg == "prueba"), muestra=(arg == "muestra"))
+    except voz_mod.VozNoNatural as e:
+        log("🎙️ Sin voz natural confirmada (%s). No publico un reel con voz robótica: se reintenta en el próximo turno." % e)
+        est.setdefault("avisos", []).append({"fecha": iso(), "tipo": "sin_voz_natural", "detalle": str(e)[:300]})
+        est["avisos"] = est["avisos"][-50:]
+        guardar_estado(est)
+        return None
     except guion.SinIA as e:
         log("La IA de guiones no respondió (%s). No publico un reel de plantilla: se reintenta en el próximo turno." % e)
         est.setdefault("avisos", []).append({"fecha": iso(), "tipo": "sin_ia", "detalle": str(e)[:300]})

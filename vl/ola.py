@@ -121,7 +121,7 @@ def main():
     from . import guion
     try:
         rid = producir.producir_uno(c, est, ahora().strftime("%H:%M"), ahora(), forzar_cands=[n], extra=info)
-    except guion.SinIA as e:
+    except (guion.SinIA, __import__('vl.voz', fromlist=['VozNoNatural']).VozNoNatural) as e:
         # no es un error del sistema: la IA no logró un guion que pase el verificador. Se anota y se sigue (sin mail de error).
         log("Ola: no hubo guion aprobado (%s). Se saltea esta ola." % e)
         reg["hechas"] = (reg["hechas"] + [{"fecha": iso(), "video": v["id"], "canal": v["canal"], "titulo": v["titulo"],

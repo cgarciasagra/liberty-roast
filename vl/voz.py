@@ -109,7 +109,7 @@ def arranca_bien(wav, primera_frase, c):
             url = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo
             body = {"contents": [{"parts": [{"inlineData": {"mimeType": "audio/mp3", "data": datos}},
                                             {"text": "Transcribe verbatim, in English, what is said in this audio. Only the transcription."}]}]}
-            r = requests.post(url, json=body, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]}, timeout=90)
+            r = requests.post(url, json=body, headers={"x-goog-api-key": (_claves_tts() or [os.environ.get("GEMINI_API_KEY", "")])[0]}, timeout=90)
             if r.status_code != 200:
                 continue
             oido = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
@@ -173,22 +173,27 @@ def limpiar_cola(wav, umbral="-40dB"):
 
 
 def gemini_disponible(c):
-    return bool(os.environ.get("GEMINI_API_KEY")) and c["voz"].get("gemini_tts", {}).get("activo", True)
+    return bool(_claves_tts()) and c["voz"].get("gemini_tts", {}).get("activo", True)
 
 
 def guion_actuado(beats, voz_gemini, destino_wav, c):
     """Una sola llamada para todo el guion. Devuelve la ruta del audio o lanza RuntimeError (ej: cupo diario agotado)."""
     import requests
-    key = os.environ["GEMINI_API_KEY"]
+    claves = _claves_tts()
+    if not claves:
+        raise RuntimeError("sin clave de Gemini para la voz")
     def _cerrar(x):
         x = x.strip()
         return x if re.search(r"[.!?…]$", x) else x + "."
     # las indicaciones van como instrucción de sistema (no se leen); el contenido es SOLO el guion
     texto = "\n\n".join(_cerrar(_para_decir(b["voz"])) for b in beats)
     ultimo = None
-    for modelo in c["voz"].get("gemini_tts", {}).get("modelos", ["gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]):
+    modelos = c["voz"].get("gemini_tts", {}).get("modelos", ["gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"])
+    # las 3 claves gratis de Google (cada una tiene su propio cupo diario de voz): antes solo se usaba la primera y, al
+    # agotarse, el reel salía con la voz de Microsoft (robótica)
+    for key, modelo in [(k, m) for k in claves for m in modelos]:
         url = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo
-        body = {"systemInstruction": {"parts": [{"text": DIRECCION}]},
+        body = {"systemInstruction": {"parts": [{"text": direccion_para(voz_gemini)}]},
                 "contents": [{"parts": [{"text": texto}]}],
                 "generationConfig": {"responseModalities": ["AUDIO"],
                                      "speechConfig": {"languageCode": c["voz"].get("idioma_tts", "en-US"),
@@ -215,7 +220,10 @@ def guion_actuado(beats, voz_gemini, destino_wav, c):
             ok, oido = arranca_bien(destino_wav, beats[0]["voz"], c)
             if not ok:
                 ultimo = "%s: el audio no arranca con el guion (se oye: %s)" % (modelo, oido[:80]); continue
-            log("Voz actuada con %s (%s)" % (modelo, voz_gemini))
+            nat, por_que = suena_natural(destino_wav, c)
+            if not nat:      # regla del dueño: ningún video con voz robótica. Se graba de nuevo con otro modelo o clave
+                ultimo = "%s: la voz no pasó el control de naturalidad (%s)" % (modelo, por_que); log("🎙️ " + ultimo); continue
+            log("Voz actuada con %s (%s) · natural confirmada por dos revisiones" % (modelo, voz_gemini))
             return destino_wav
         except Exception as e:
             ultimo = "%s: %s" % (modelo, str(e)[:160])
@@ -275,10 +283,16 @@ def conf_titular(c):
     return t
 
 
-def lectura_titular(texto, destino, c):
-    """Graba el titular con la voz de la locutora. Devuelve la duración en segundos (o lanza RuntimeError)."""
+def lectura_titular(texto, destino, c, narrador=None):
+    """Graba el titular con la voz de la locutora. Devuelve la duración en segundos (o lanza RuntimeError).
+    Si el comentarista es una mujer, el titular lo lee un locutor varón (el contraste de voces es la idea)."""
     import requests
-    T = conf_titular(c)
+    T = dict(conf_titular(c))
+    direccion = DIRECCION_TITULAR
+    if narrador in FEMENINAS:
+        T["voz_gemini"] = T.get("voz_gemini_varon", "Charon")
+        for x, y in (("Sos una locutora argentina", "Sos un locutor argentino"), ("expressive American female", "expressive American male")):
+            direccion = direccion.replace(x, y)
     texto = _para_decir(texto.strip())
     if not re.search(r"[.!?…]$", texto):
         texto += "."
@@ -287,7 +301,7 @@ def lectura_titular(texto, destino, c):
         wav = destino.rsplit(".", 1)[0] + "-tit.wav"
         for key in claves[:2]:
             for modelo in (c["voz"].get("gemini_tts") or {}).get("modelos", ["gemini-2.5-flash-preview-tts"]):
-                body = {"systemInstruction": {"parts": [{"text": DIRECCION_TITULAR}]}, "contents": [{"parts": [{"text": texto}]}],
+                body = {"systemInstruction": {"parts": [{"text": direccion}]}, "contents": [{"parts": [{"text": texto}]}],
                         "generationConfig": {"responseModalities": ["AUDIO"],
                                              "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": T["voz_gemini"]}}}}}
                 try:
@@ -303,6 +317,9 @@ def lectura_titular(texto, destino, c):
                     if duracion(wav) > len(texto.split()) / 1.6 + 3:     # leyó de más: no sirve
                         continue
                     limpiar_cola(wav)
+                    nat, por_que = suena_natural(wav, c)
+                    if not nat:       # la locutora también: nada robótico
+                        log("🎙️ Locutora no natural (%s): pruebo otra" % por_que); continue
                     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "48000", destino],
                                    check=True, stdin=subprocess.DEVNULL, timeout=120)
                     os.remove(wav)
@@ -310,8 +327,82 @@ def lectura_titular(texto, destino, c):
                     return duracion(destino)
                 except Exception as e:
                     log("Locutora Gemini (%s): %s" % (modelo, str(e)[:120]))
+    if not os.environ.get("VL_PRUEBA"):   # en lo que se publica, nunca la voz de Microsoft: sin locutora natural, va sin locutora
+        raise VozNoNatural("la locutora no quedó natural")
     vv = dict(c["voz"]); vv["velocidad"] = T.get("velocidad", vv.get("velocidad", "+0%"))
     d, _ = frase(texto, T["voz_microsoft"], destino, dict(c, voz=vv), visual="titular")
     log("Titular leído por la locutora (Microsoft %s)" % T["voz_microsoft"])
     return d
+
+
+# ---------------------------------------------------------------------------
+# VOZ NATURAL SIEMPRE (regla del dueño, 09/12): ningún video se publica con voz robótica.
+# - la voz actuada de Google usa las 3 claves gratis (cada una con su cupo);
+# - cada grabación la escuchan DOS revisiones independientes (otro modelo, otra clave): tiene que sonar humana, expresiva
+#   y con el acento correcto; si no, se vuelve a grabar;
+# - la voz de Microsoft queda solo para pruebas: si no hay voz natural, el reel NO sale y se reintenta en el próximo turno.
+# ---------------------------------------------------------------------------
+class VozNoNatural(RuntimeError):
+    pass
+
+
+FEMENINAS = {"Zephyr", "Kore", "Leda", "Aoede", "Callirrhoe", "Autonoe", "Despina", "Erinome", "Laomedeia", "Achernar",
+             "Gacrux", "Pulcherrima", "Vindemiatrix", "Sulafat"}
+
+
+def _claves_tts():
+    return [k for k in dict.fromkeys((os.environ.get(n) or "").strip() for n in ("GEMINI_API_KEY", "GEMINI_API_KEY_3", "GEMINI_API_KEY_2")) if k]
+
+
+def direccion_para(voz_gemini):
+    """La dirección de actuación según la voz: si es femenina, 'la locutora / la conductora'."""
+    d = DIRECCION
+    if voz_gemini in FEMENINAS:
+        for a, b in (("Sos el locutor", "Sos la locutora"), ("como un conductor", "como una conductora"),
+                     ("You are the voice", "You are the voice"), ("podcast host", "podcast host (a woman)")):
+            d = d.replace(a, b)
+    return d
+
+
+PEDIDO_NATURAL = 'Listen to this voice-over from a social media video. Answer ONLY JSON: {"robotica": true|false, "natural": <1-10>, "expresiva": <1-10>, "acento": "americano"|"otro", "motivo": "..."}. robotica=true if it sounds like a computer, GPS or phone-menu voice: flat or monotone intonation, mechanical rhythm, odd cuts, words glued together, metallic tone. natural = how much it sounds like a real human host (10 = indistinguishable). expresiva = energy, emphasis and attitude. acento = "americano" only if it is a native General American English accent. Be strict.'
+ACENTO_OK = 'americano'
+
+
+def suena_natural(wav, c, revisiones=None):
+    """(True|False, motivo). True solo si DOS revisiones independientes confirman que no es robótica, que es natural y
+    expresiva y que el acento es el del canal. Si no se pudo revisar, es False (no se publica sin confirmar)."""
+    if os.environ.get("VL_PRUEBA"):
+        return True, "prueba"
+    V = (c.get("voz") or {}).get("calidad") or {}
+    min_nat, min_exp = float(V.get("natural_minima", 7)), float(V.get("expresiva_minima", 6))
+    n = int(revisiones or V.get("revisiones", 2))
+    muestra = wav + ".nat.mp3"
+    try:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-t", "25", "-ac", "1", "-b:a", "64k", muestra], check=True,
+                       stdin=subprocess.DEVNULL, timeout=120)
+        datos = base64.b64encode(open(muestra, "rb").read()).decode()
+    except Exception as e:
+        return False, "no pude preparar la muestra: %s" % str(e)[:80]
+    finally:
+        if os.path.exists(muestra):
+            os.remove(muestra)
+    from .portadas import _gemini_vision
+    for k in range(n):
+        try:
+            txt = _gemini_vision([{"inlineData": {"mimeType": "audio/mp3", "data": datos}}, {"text": PEDIDO_NATURAL}], c, salto=k)
+            m = re.search(r"\{.*\}", txt, re.S)
+            j = json.loads(m.group(0)) if m else {}
+        except Exception as e:
+            return False, "revisión %d sin respuesta (%s)" % (k + 1, str(e)[:80])
+        if not j:
+            return False, "revisión %d sin respuesta clara" % (k + 1)
+        try:
+            nat, exp = float(j.get("natural") or 0), float(j.get("expresiva") or 0)
+        except (TypeError, ValueError):
+            nat = exp = 0
+        acento = str(j.get("acento", "")).lower()
+        if j.get("robotica") or nat < min_nat or exp < min_exp or ACENTO_OK not in acento:
+            return False, "revisión %d: robótica=%s natural=%s expresiva=%s acento=%s · %s" % (
+                k + 1, j.get("robotica"), j.get("natural"), j.get("expresiva"), acento, str(j.get("motivo", ""))[:100])
+    return True, "ok"
 
