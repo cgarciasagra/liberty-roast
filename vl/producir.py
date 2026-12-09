@@ -287,6 +287,44 @@ def cortar_bloque(wav, a, z, destino):
                     "-ar", "48000", destino], check=True)
 
 
+def marcar_titular(g, n, c):
+    """Si el titular REAL del diario es largo, lo muestra textual en la tarjeta del diario y lo lee la locutora
+    (voz femenina expresiva, distinta del comentarista). Solo el primer bloque 'titular' y solo noticias de verdad."""
+    from .voz import conf_titular
+    from .comun import idioma_mal
+    T = conf_titular(c)
+    if not T.get("activo") or g.get("es_humor") or not n.get("titulo") or n.get("id") in (None, "", "largo"):
+        return
+    real = re.sub(r"\s+[-|–]\s+[^-|–]{2,40}$", "", str(n["titulo"])).strip()      # "… - Infobae" → sin el medio
+    np_ = len(real.split())
+    if np_ < int(T.get("min_palabras", 8)) or np_ > int(T.get("max_palabras", 30)) or idioma_mal(real):
+        return
+    for b in g.get("beats", []):
+        if b.get("visual") == "titular":
+            b["titular"], b["lee_titular"] = real, True
+            if g.get("_plantilla"):     # la plantilla repetía el titular: con la locutora alcanza con decir quién lo publicó
+                b["voz"] = "Reported by %s." % (n.get("fuente") or "the paper")
+            return
+
+
+def _locutora(b, rid, i, t, c, sin_voz):
+    """Graba la lectura del titular. Devuelve (mp3, duración) o None si no se pudo (el reel sigue sin ella)."""
+    if not b.get("lee_titular"):
+        return None
+    from . import voz
+    mp3 = os.path.join(SALIDA, "%s-t%02d.mp3" % (rid, i))
+    try:
+        if sin_voz:
+            d = max(1.5, len(b["titular"].split()) / 2.6)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", "%.2f" % d, mp3], check=True)
+            return mp3, d
+        return mp3, voz.lectura_titular(b["titular"], mp3, c)
+    except Exception as e:
+        log("Locutora del titular no disponible (%s): sigue sin ella" % str(e)[:150])
+        b.pop("lee_titular", None)
+        return None
+
+
 def grabar(g, voz_id, rid, c, sin_voz=False):
     """Graba cada beat. Devuelve (partes, palabras, tiempos_de_beats, fin). Los bloques 'clip' usan el audio real."""
     from . import voz
@@ -304,13 +342,16 @@ def grabar(g, voz_id, rid, c, sin_voz=False):
                     partes.append((mp3, t)); palabras += pw; tiempos.append((t, d)); t += d + gap
                     continue
                 a, z = next(cortes)
+                t_bloque, loc = t, _locutora(b, rid, i, t, c, sin_voz)
+                if loc:                                   # primero la locutora lee el titular, después habla el comentarista
+                    partes.append((loc[0], t)); t += loc[1] + gap
                 mp3 = os.path.join(SALIDA, "%s-b%02d.mp3" % (rid, i))
                 cortar_bloque(wav, a, z, mp3)
                 d = duracion(mp3)
                 pal = voz.tiempos_palabras(b["voz"], [], d)
                 partes.append((mp3, t))
                 palabras += [{"w": w, "a": round(t + x, 3), "b": round(t + y, 3)} for w, x, y in pal]
-                tiempos.append((t, d))
+                tiempos.append((t_bloque, t + d - t_bloque))
                 t += d + gap
             os.remove(wav)
             return partes, palabras, tiempos, round(t - gap + c["video"]["final"], 2)
@@ -323,6 +364,9 @@ def grabar(g, voz_id, rid, c, sin_voz=False):
             mp3, d, pw = _parte_clip(b, rid, i, t)
             partes.append((mp3, t)); palabras += pw; tiempos.append((t, d)); t += d + gap
             continue
+        t_bloque, loc = t, _locutora(b, rid, i, t, c, sin_voz)
+        if loc:                                           # primero la locutora lee el titular, después habla el comentarista
+            partes.append((loc[0], t)); t += loc[1] + gap
         mp3 = os.path.join(SALIDA, "%s-b%02d.mp3" % (rid, i))
         if sin_voz:   # modo prueba sin internet: silencio del largo aproximado de la frase
             d = max(1.2, len(b["voz"].split()) / 2.7)
@@ -332,7 +376,7 @@ def grabar(g, voz_id, rid, c, sin_voz=False):
             d, pal = voz.frase(b["voz"], voz_id, mp3, c, visual=b.get("visual"))
         partes.append((mp3, t))
         palabras += [{"w": w, "a": round(t + a, 3), "b": round(t + z, 3)} for w, a, z in pal]
-        tiempos.append((t, d))
+        tiempos.append((t_bloque, t + d - t_bloque))
         t += d + gap
     fin = t - gap + c["video"]["final"]
     return partes, palabras, tiempos, round(fin, 2)
@@ -682,6 +726,8 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
         voces = ["gemini:" + v for v in c["voz"]["gemini_tts"].get("voces", [])] or voces
     voz_id = aprender.elegir(est, "voz", voces) if len(voces) > 1 else voces[0]
     tema = os.environ.get("VL_TEMA") or aprender.elegir(est, "tema_visual", c["video"]["temas_visuales"])
+    if not guion_dado:
+        marcar_titular(g, n, c)
     partes, palabras, tiempos, fin = grabar(g, voz_id, rid, c, sin_voz=prueba and not _hay_tts())
     if not prueba and not muestra and os.environ.get("GEMINI_API_KEY"):
         try:   # último control: la IA mira cada foto (que sea la persona correcta y tenga que ver con lo que se dice)

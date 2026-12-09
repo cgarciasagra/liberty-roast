@@ -107,6 +107,8 @@ FORMATO = """Return ONLY a JSON with this shape:
  "beats": [
    {"visual": "gancho", "voz": "<first sentence: the hook, max 14 words>"},
    {"visual": "titular", "voz": "<what happened, told clearly>", "titular": "<the story in 6 to 12 words>"},
+   (if the REAL newspaper headline is long, a FEMALE ANCHOR reads it verbatim right before your 'voz' in that block: you speak
+    right after her, so don't repeat it word for word; add the missing context or react)
    {"visual": "cita", "voz": "<'Listen to what X said:' + the line>", "cita": "<VERBATIM sentence copied exactly from the story, no quote marks>", "autor": "<who said it>"},
    {"visual": "dato", "voz": "...", "valor": "<the number exactly as in the story>", "etiqueta": "<what it is, 2 to 5 words>", "direccion": "sube|baja|igual"},
    {"visual": "comparacion", "voz": "...", "izq": {"titulo": "...", "valor": "..."}, "der": {"titulo": "...", "valor": "..."}},

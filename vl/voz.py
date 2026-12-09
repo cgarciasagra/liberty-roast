@@ -257,3 +257,61 @@ def cortar_en_bloques(wav, beats):
         if b - a < 0.4 or not (0.45 < (b - a) / esperado_b < 2.2):
             raise RuntimeError("corte de bloques desproporcionado (%.1fs vs %.1fs esperados)" % (b - a, esperado_b))
     return bordes
+
+
+# ---------------------------------------------------------------------------
+# LOCUTORA DEL TITULAR: cuando el reel muestra el titular real de un diario (largo), lo lee una segunda voz, femenina y
+# expresiva. Separa "lo que dice el diario" de "lo que opina la página", corta el ritmo y le da credibilidad al dato.
+# Usa la clave de respaldo de Gemini (así no le gasta el cupo de voz al comentarista); si no hay, la voz de Microsoft.
+# config.json → voz.titular = {"activo": true, "voz_gemini": "Zephyr", "voz_microsoft": "en-US-AriaNeural", "min_palabras": 8}
+# ---------------------------------------------------------------------------
+TITULAR_DEF = {"activo": True, "voz_gemini": "Zephyr", "voz_microsoft": "en-US-AriaNeural", "velocidad": "+6%", "min_palabras": 8, "max_palabras": 30}
+DIRECCION_TITULAR = """You are an expressive American female TV news anchor with a native General American accent (no foreign, Latin or British accent). Read the newspaper HEADLINE aloud exactly as written, like quoting it on air: lively, punchy emphasis on the key word, a hint of surprise, good pace, never mocking. Read ONLY the headline, nothing added or removed."""
+
+
+def conf_titular(c):
+    t = dict(TITULAR_DEF)
+    t.update((c.get("voz") or {}).get("titular") or {})
+    return t
+
+
+def lectura_titular(texto, destino, c):
+    """Graba el titular con la voz de la locutora. Devuelve la duración en segundos (o lanza RuntimeError)."""
+    import requests
+    T = conf_titular(c)
+    texto = _para_decir(texto.strip())
+    if not re.search(r"[.!?…]$", texto):
+        texto += "."
+    claves = [k for k in dict.fromkeys((os.environ.get(n) or "").strip() for n in ("GEMINI_API_KEY_3", "GEMINI_API_KEY_2", "GEMINI_API_KEY")) if k]
+    if claves and (c["voz"].get("gemini_tts") or {}).get("activo", True):
+        wav = destino.rsplit(".", 1)[0] + "-tit.wav"
+        for key in claves[:2]:
+            for modelo in (c["voz"].get("gemini_tts") or {}).get("modelos", ["gemini-2.5-flash-preview-tts"]):
+                body = {"systemInstruction": {"parts": [{"text": DIRECCION_TITULAR}]}, "contents": [{"parts": [{"text": texto}]}],
+                        "generationConfig": {"responseModalities": ["AUDIO"],
+                                             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": T["voz_gemini"]}}}}}
+                try:
+                    url = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo
+                    r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=90)
+                    if r.status_code == 400 and "nstruction" in r.text:
+                        body.pop("systemInstruction")
+                        r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=90)
+                    if r.status_code >= 400:
+                        continue
+                    parte = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+                    decodificar_audio_gemini(base64.b64decode(parte["data"]), parte.get("mimeType", ""), wav)
+                    if duracion(wav) > len(texto.split()) / 1.6 + 3:     # leyó de más: no sirve
+                        continue
+                    limpiar_cola(wav)
+                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "48000", destino],
+                                   check=True, stdin=subprocess.DEVNULL, timeout=120)
+                    os.remove(wav)
+                    log("Titular leído por la locutora (Gemini %s, %s)" % (modelo, T["voz_gemini"]))
+                    return duracion(destino)
+                except Exception as e:
+                    log("Locutora Gemini (%s): %s" % (modelo, str(e)[:120]))
+    vv = dict(c["voz"]); vv["velocidad"] = T.get("velocidad", vv.get("velocidad", "+0%"))
+    d, _ = frase(texto, T["voz_microsoft"], destino, dict(c, voz=vv), visual="titular")
+    log("Titular leído por la locutora (Microsoft %s)" % T["voz_microsoft"])
+    return d
+
