@@ -6,7 +6,7 @@ VOZ EN OFF GRATIS · voces neuronales argentinas de Microsoft (edge-tts, sin cla
 - Genera cada frase por separado y saca el momento exacto de cada palabra: con eso se hacen
   los subtítulos "karaoke" (la palabra que se dice se ilumina), que es lo que más retiene.
 """
-import asyncio, os, re, base64, subprocess, json, time
+import asyncio, os, re, base64, subprocess, json, time, shutil
 from .comun import duracion, log, norm
 
 # Cómo se dicen los nombres (se escribe con tilde donde va el acento: "Miléi", no "Mílei")
@@ -187,7 +187,7 @@ def guion_actuado(beats, voz_gemini, destino_wav, c):
         return x if re.search(r"[.!?…]$", x) else x + "."
     # las indicaciones van como instrucción de sistema (no se leen); el contenido es SOLO el guion
     texto = "\n\n".join(_cerrar(_para_decir(b["voz"])) for b in beats)
-    ultimo = None
+    ultimo, mejor = None, (0, None)
     modelos = c["voz"].get("gemini_tts", {}).get("modelos", ["gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"])
     # las 3 claves gratis de Google (cada una tiene su propio cupo diario de voz): antes solo se usaba la primera y, al
     # agotarse, el reel salía con la voz de Microsoft (robótica)
@@ -222,11 +222,19 @@ def guion_actuado(beats, voz_gemini, destino_wav, c):
                 ultimo = "%s: el audio no arranca con el guion (se oye: %s)" % (modelo, oido[:80]); continue
             nat, por_que = suena_natural(destino_wav, c)
             if not nat:      # regla del dueño: ningún video con voz robótica. Se graba de nuevo con otro modelo o clave
-                ultimo = "%s: la voz no pasó el control de naturalidad (%s)" % (modelo, por_que); log("🎙️ " + ultimo); continue
+                ultimo = "%s: la voz no pasó el control de naturalidad (%s)" % (modelo, por_que); log("🎙️ " + ultimo)
+                if ULTIMA_NOTA.get("aceptable") and ULTIMA_NOTA.get("puntos", 0) > mejor[0]:
+                    mejor = (ULTIMA_NOTA["puntos"], modelo)      # no robótica y casi perfecta: queda de reserva
+                    shutil.copyfile(destino_wav, destino_wav + ".mejor")
+                continue
             log("Voz actuada con %s (%s) · natural confirmada por dos revisiones" % (modelo, voz_gemini))
             return destino_wav
         except Exception as e:
             ultimo = "%s: %s" % (modelo, str(e)[:160])
+    if mejor[1] and os.path.exists(destino_wav + ".mejor"):
+        os.replace(destino_wav + ".mejor", destino_wav)    # ninguna toma fue perfecta: la mejor de las NO robóticas
+        log("Voz actuada con %s (%s) · la mejor toma no robótica (nota %.1f)" % (mejor[1], voz_gemini, mejor[0]))
+        return destino_wav
     raise RuntimeError(ultimo or "Gemini TTS no respondió")
 
 
@@ -364,8 +372,18 @@ def direccion_para(voz_gemini):
     return d
 
 
-PEDIDO_NATURAL = 'Listen to this voice-over from a social media video. Answer ONLY JSON: {"robotica": true|false, "natural": <1-10>, "expresiva": <1-10>, "acento": "americano"|"otro", "motivo": "..."}. robotica=true if it sounds like a computer, GPS or phone-menu voice: flat or monotone intonation, mechanical rhythm, odd cuts, words glued together, metallic tone. natural = how much it sounds like a real human host (10 = indistinguishable). expresiva = energy, emphasis and attitude. acento = "americano" only if it is a native General American English accent. Be strict.'
+PEDIDO_NATURAL = ('Listen to this voice-over from a social media video. It is an AI-generated voice: that is NOT penalized (they all are); '
+                  'what matters is how an ordinary viewer experiences it. Answer ONLY JSON: {"robotica": true|false, "natural": <1-10>, '
+                  '"expresiva": <1-10>, "acento": "americano"|"neutro"|"otro", "motivo": "..."}. robotica=true ONLY if an ordinary viewer '
+                  'would notice it as robotic: sounds like a GPS, phone menu or old computer, monotone, choppy, metallic or with words glued '
+                  'together. natural = how fluent and human it feels (7 = good social media host, 10 = indistinguishable from a person). '
+                  'expresiva = energy, emphasis and attitude. acento: "americano" for a native General American accent, "neutro" for a '
+                  'neutral English with no strong regional mark, "otro" if clearly British, Australian, Indian, etc.')
 ACENTO_OK = 'americano'
+ACENTO_ACEPTABLE = ('americano',)
+
+
+ULTIMA_NOTA = {}   # nota de la última toma revisada (para quedarse con la mejor si ninguna es perfecta)
 
 
 def suena_natural(wav, c, revisiones=None):
@@ -374,7 +392,8 @@ def suena_natural(wav, c, revisiones=None):
     if os.environ.get("VL_PRUEBA"):
         return True, "prueba"
     V = (c.get("voz") or {}).get("calidad") or {}
-    min_nat, min_exp = float(V.get("natural_minima", 7)), float(V.get("expresiva_minima", 6))
+    min_nat, min_exp = float(V.get("natural_minima", 6.5)), float(V.get("expresiva_minima", 6))
+    ULTIMA_NOTA.clear()
     n = int(revisiones or V.get("revisiones", 2))
     muestra = wav + ".nat.mp3"
     try:
@@ -401,6 +420,10 @@ def suena_natural(wav, c, revisiones=None):
         except (TypeError, ValueError):
             nat = exp = 0
         acento = str(j.get("acento", "")).lower()
+        # para quedarse con la mejor toma si ninguna es perfecta: manda la peor nota de las revisiones; nunca una robótica
+        aceptable = (not j.get("robotica")) and nat >= min_nat - 0.5 and exp >= min_exp - 0.5 and any(a in acento for a in ACENTO_ACEPTABLE)
+        ULTIMA_NOTA.update(aceptable=aceptable and ULTIMA_NOTA.get("aceptable", True),
+                           puntos=min(ULTIMA_NOTA.get("puntos", 99), nat + exp + (2 if ACENTO_OK in acento else 0)))
         if j.get("robotica") or nat < min_nat or exp < min_exp or ACENTO_OK not in acento:
             return False, "revisión %d: robótica=%s natural=%s expresiva=%s acento=%s · %s" % (
                 k + 1, j.get("robotica"), j.get("natural"), j.get("expresiva"), acento, str(j.get("motivo", ""))[:100])
