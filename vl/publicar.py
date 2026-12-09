@@ -205,7 +205,10 @@ def publicar_listos():
                 log("Instagram falló:", e); traceback.print_exc()
         if c["meta"]["publicar_en_facebook"] and not r.get("facebook_id"):
             try:
-                r["facebook_id"] = meta.publicar_facebook(_con_portada(local, portada) if r.get("portada") else local, r["caption"], tok)["id"]
+                _fb = meta.publicar_facebook(_con_portada(local, portada) if r.get("portada") else local, r["caption"], tok)
+                r["facebook_id"] = _fb["id"]
+                if _fb.get("post_id"):
+                    r["facebook_post_id"] = _fb["post_id"]
                 log("Publicado en Facebook:", r["facebook_id"])
                 if r.get("portada") and os.path.exists(portada):
                     try:

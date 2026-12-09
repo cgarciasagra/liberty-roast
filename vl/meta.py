@@ -193,8 +193,29 @@ def publicar_facebook(video, descripcion, token):
         r = requests.post(url, data=f, timeout=600, headers={"Authorization": "OAuth " + token, "offset": "0", "file_size": str(size)})
     if r.status_code >= 400:
         raise ErrorMeta("Subida a Facebook falló: %s" % r.text[:300])
-    llamar("POST", "%s/video_reels" % pid, token, {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED", "description": descripcion})
-    return {"id": vid}
+    fin = llamar("POST", "%s/video_reels" % pid, token, {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED", "description": descripcion})
+    return {"id": vid, "post_id": (fin or {}).get("post_id")}
+
+
+def fb_alternativas(video_id, token, descripcion="", ya=()):
+    """Otros identificadores del MISMO reel de Facebook. Pasó el 09/12: el reel más visto (3 mil reacciones, 112 comentarios)
+    no dejaba leer sus comentarios por el id del video ('does not exist'). Se prueba el id del posteo y se busca el reel
+    en la lista de reels de la página (por id o por el comienzo del texto)."""
+    pid = cfg()["meta"]["pagina_id"]
+    out = ["%s_%s" % (pid, video_id)]
+    try:
+        j = llamar("GET", "%s/video_reels" % pid, token, {"fields": "id,post_id,description", "limit": 50}, intentos=1)
+        ini = (descripcion or "").strip()[:60]
+        for x in j.get("data", []):
+            if x.get("id") == video_id or (ini and (x.get("description") or "").strip()[:60] == ini):
+                out += [y for y in (x.get("post_id"), x.get("id"), x.get("post_id") and "%s_%s" % (pid, x["post_id"])) if y]
+    except ErrorMeta:
+        pass
+    vistos, res = set(ya) | {video_id}, []
+    for y in out:
+        if y and y not in vistos:
+            vistos.add(y); res.append(y)
+    return res
 
 
 def portada_facebook(video_id, jpg, token):
@@ -311,7 +332,7 @@ def ig_comentarios(media_id, token, faltantes=None):
     if faltantes is not None and total is not None:
         leidos = len(out) + sum(len_r for len_r in (x["respuestas"] for x in out))
         if total > leidos:
-            faltantes.append((media_id, total - leidos))
+            faltantes.append((media_id, total - leidos, total, len(out), leidos - len(out)))
     return out
 
 
