@@ -98,6 +98,20 @@ RULES THAT ARE NEVER BROKEN (if broken, the reel is discarded):
    with information organized by us, or a 'clip'/'cita' that is then answered with facts. Never just a voice over photos.
 15. THE FIRST 5 SECONDS PAY: Facebook doesn't count (or pay) views under 5 seconds. The hook must plant a question in the viewer's
    head that only gets answered later ("…and it gets worse").
+RETENTION (current techniques of the most-watched reels; this is what separates a reel watched to the end from one that gets swiped):
+13. THE SPINE IS WHAT WAS SAID ON AIR. If there's a show/podcast clip, the reel revolves around that moment: who said it, who it hit,
+   what the fight was about. The news article is ONLY backup: one short 'titular' block to show the source (at most one) and the
+   facts to answer with. Never summarize the article: that's boring.
+14. OPEN LOOP: the hook promises something that only pays off at the end ("…and wait till you hear the comeback"). Hold that promise
+   and pay it off in the last third. The strongest fact or comeback goes near the end, NOT at the start.
+15. ESCALATION: each block must raise the stakes over the previous one (worse, more absurd, more contradictory). If a block adds
+   no tension, cut it.
+16. PACE: one idea per block, 4 to 12-word sentences, zero filler ("so", "basically", "today I'm bringing you", "as we know").
+   Between blocks, a micro-hook that pushes viewers on ("but wait", "and it gets worse", "now the best part"), different every
+   time and never two alike in the same reel.
+17. CONFLICT WITH NAMES: specific people clashing (who vs who), not abstract institutions. An on-air clash is gold.
+18. TALK TO ONE PERSON: "you", everyday examples (groceries, gas, rent, the paycheck).
+19. LOOP ENDING: the last line connects back to the first and leaves an easy either/or question.
 """
 
 FORMATO = """Return ONLY a JSON with this shape:
@@ -222,7 +236,8 @@ def verificar(g, noticia, dur_tipo, c):
     try:
         from . import clips as _cl
         _cc = _cl.catalogo()
-        fuente += " " + " ".join(_cc[b["clip"]]["texto"] for b in beats if b.get("visual") == "clip" and b.get("clip") in _cc)
+        fuente += " " + " ".join(" ".join([_cc[b["clip"]]["texto"], _cc[b["clip"]].get("contexto_antes", ""), _cc[b["clip"]].get("contexto_despues", "")])
+                                 for b in beats if b.get("visual") == "clip" and b.get("clip") in _cc)
     except Exception:
         pass
     if noticia.get("clip_obligatorio") and not any(b.get("visual") == "clip" and b.get("clip") == noticia["clip_obligatorio"] for b in beats):
@@ -427,6 +442,9 @@ def _prompt(cands, elec, est, problemas=None, previo=None):
         _ob = cands[0].get("clip_obligatorio") if cands else None
         _cat_cl = clips.catalogo()
         if _ob in _cat_cl:
+            _cx = _cat_cl[_ob]
+            if _cx.get("contexto_antes") or _cx.get("contexto_despues"):
+                partes += ["", "ON-AIR CONTEXT (what was being said before and right after; use it to understand the argument and enrich the script: who was fighting whom, what was at stake. Attribute anything you take from here: 'they said on air that…'; verbatim quotes ONLY from the clip):", "Before: " + (_cx.get("contexto_antes") or "-"), "After: " + (_cx.get("contexto_despues") or "-")]
             partes += ["", clips.para_el_guion({_ob: _cat_cl[_ob]}),
                        "MANDATORY: this reel is built AROUND this clip (%s): it must play, all its parts, and the rest of the script answers it." % _ob]
             if cands[0].get("de_radio"):
@@ -562,6 +580,9 @@ def elegir_estilo(est, c, forzar=None):
             lim = (ahora() - __import__("datetime").timedelta(hours=6)).isoformat()[:19]
             disp = clips.disponibles().values()
             if any(float(v.get("nota") or 0) >= 8 and str(v.get("fecha", ""))[:19] >= lim for v in disp):
+                e["angulo"] = "clip"
+            # LA RADIO PRIMERO (decisión del dueño, 09/12): si hay un fragmento bueno sin usar, el reel se arma con él
+            elif c["video"].get("radio_primero", True) and any(float(v.get("nota") or 0) >= float(c["video"].get("clip_nota_rotacion", 7)) for v in disp):
                 e["angulo"] = "clip"
             # VARIEDAD: el audio real (radio/podcast) es lo más atractivo y lo que menos se repite. Si en los últimos
             # 3 reels no hubo ninguno con clip y hay un fragmento bueno (nota 7+), este reel se arma con audio real.

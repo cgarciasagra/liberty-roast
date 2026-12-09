@@ -288,7 +288,10 @@ def procesar_tramo(r, ruta, n_tramo, c):
                 ind[cid] = dict(extra, **{"archivo": os.path.relpath(mp3, RAIZ), "quien": (elec.get("quien") or "").strip(),
                             "canal": canal, "bando": r.get("bando", "afin"), "titulo": "%s, en vivo %s" % (canal, cuando),
                             "url": "", "texto": texto, "tema": elec.get("tema", ""), "nota": elec.get("nota"),
-                            "dur": round(duracion(mp3), 1), "fecha": iso(), "licencia": "radio en vivo · fragmento con comentario"})
+                            "dur": round(duracion(mp3), 1), "fecha": iso(), "licencia": "radio en vivo · fragmento con comentario",
+                            # la charla alrededor del fragmento: el guion entiende la discusión y sale más rico
+                            "contexto_antes": " ".join(t for s, f, t in segs if s >= a - 150 and f <= a + 0.5)[-1200:],
+                            "contexto_despues": " ".join(t for s, f, t in segs if b - 0.5 <= s <= b + 120)[:1000]})
                 clips._guardar(ind)
                 _subir("Clip de radio: " + canal)
             log("Clip de radio listo (nota %s): %s → \"%s\"" % (elec.get("nota"), canal, texto[:100]))
