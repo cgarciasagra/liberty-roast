@@ -1760,7 +1760,7 @@
    "comparacion": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    },
    "titular": {
     "ok": 0.0,
@@ -2043,7 +2043,8 @@
   "1b4b9bd66a",
   "43bffb196a",
   "d931b38e35",
-  "fa79398468"
+  "fa79398468",
+  "dc1410a426"
  ],
  "placas": {
   "placa-20261207-022637-chuck-schumer-announces-": {
@@ -2296,6 +2297,106 @@
     },
     "t": "2026-12-09T06:58:55-03:00"
    }
+  },
+  "placa-20261209-101337-gas-prices-are-down-in-t": {
+   "id": "placa-20261209-101337-gas-prices-are-down-in-t",
+   "estado": "pendiente",
+   "creado": "2026-12-09T10:13:48-03:00",
+   "programado": "2026-12-09T11:00:00-03:00",
+   "hora": "11:00",
+   "tipo": "comparacion",
+   "motor": "gemini-3.5-flash",
+   "placa": {
+    "elegida": 0,
+    "tipo": "comparacion",
+    "contexto": "Gas prices keep dropping across America while legacy media stays silent",
+    "titulo": "Remember *five dollar* gas under Biden?",
+    "opcion_a": "",
+    "opcion_b": "",
+    "valor": "",
+    "etiqueta": "",
+    "izq": {
+     "titulo": "Biden Peak (June 2022)",
+     "valor": "$5.06"
+    },
+    "der": {
+     "titulo": "Trump Takeover (Jan 2025)",
+     "valor": "$3.21"
+    },
+    "titular": "",
+    "frase": "",
+    "pregunta": "Who handled energy prices better for working Americans?",
+    "buscar_imagen": "gas station price sign pump",
+    "caption": "Gas prices continue falling nationwide as inflation cools down. ⛽ Who handled energy prices better for working Americans?"
+   },
+   "caption": "Gas prices continue falling nationwide as inflation cools down. ⛽ Who handled energy prices better for working Americans?\n\n📰 Source: KELO-AM, The Real Economy Blog, Hagadone News Network\n\n#Trump #Politics #Democrats #News #RoastedByLiberty",
+   "prueba": false,
+   "noticia": {
+    "id": "dc1410a426",
+    "titulo": "Gas Prices are Down in the State",
+    "fuente": "KELO-AM",
+    "fuentes": [
+     "KELO-AM",
+     "The Real Economy Blog",
+     "Hagadone News Network",
+     "Limapagi",
+     "WAVY.com",
+     "Kelley Blue Book",
+     "KELOLAND.com",
+     "Yahoo",
+     "The Volante",
+     "Crude Oil Prices Today | OilPrice.com",
+     "EnergyNow.com",
+     "News On 6",
+     "New Britain Herald",
+     "Yahoo Finance",
+     "WCIA.com",
+     "FOX One",
+     "KOTA Territory News",
+     "globaloilshock.com",
+     "Natural Gas Intelligence",
+     "Overton County News",
+     "NBC 7 San Diego",
+     "TradingView",
+     "Morningstar",
+     "Twin Falls Times-News",
+     "KTVZ",
+     "News Letter Journal",
+     "Your Wyoming Link",
+     "nbc39.com",
+     "Dispatch Argus",
+     "Lehigh Valley Business",
+     "MyNewsLA.com",
+     "WTVB",
+     "MLive.com"
+    ],
+    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9fdktpT29JYl9XTXFWcy1UNjFlTmhwTXJ5eDE2S3AwZEdKeEdLNFl1aU0tczRjNUJ4dFp1Vm5BRmFUUGIxYm5JdjdRWjRxcEZfV0piT1JqUFh5Y1I5OEdWbWFPa0Q5QTQ3SEVDQktn?oc=5",
+    "tema": "economia"
+   },
+   "brazos": [
+    [
+     "placa_tipo",
+     "comparacion"
+    ],
+    [
+     "placa_fondo",
+     "foto"
+    ],
+    [
+     "placa_dia",
+     "semana"
+    ],
+    [
+     "tema",
+     "economia"
+    ],
+    [
+     "tema_visual",
+     "diario"
+    ]
+   ],
+   "fondo": "foto",
+   "issue": 22
   }
  },
  "fotos_pedidas": {
@@ -3219,11 +3320,11 @@
   "la IA decidió no responder (agresivo)": 1
  },
  "comentarios_ultimo": {
-  "publicaciones": 7,
+  "publicaciones": 2,
   "nuevos": 0,
   "respondidos": 0,
   "errores_lectura": 0,
-  "t": "2026-12-09T09:41:32-03:00"
+  "t": "2026-12-09T10:12:33-03:00"
  },
  "vistos_v4": true
 }
