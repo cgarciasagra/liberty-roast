@@ -521,7 +521,7 @@ def revisar_portada(ruta, texto, c):
                   "Respondé SOLO un JSON {\"ok\": true|false, \"motivo\": \"...\"}. ok=false si: muestra víctimas, desaparecidos, "
                   "carteles de derechos humanos o de 'Nunca Más', memoriales, fotos de gente fallecida, muerte, heridos, tragedias, "
                   "niños, desnudos o símbolos de odio; si puede resultar ofensiva o de mal gusto para un público general; si el texto "
-                  "tiene errores de ortografía en nombres conocidos; o si la cara marcada no corresponde a lo que dice el texto. "
+                  "tiene errores de ortografía en nombres conocidos; si alguna foto está espejada o al revés (carteles o letras invertidas); o si la cara marcada no corresponde a lo que dice el texto. "
                   "Una crítica política dura a un político con su foto real SÍ está bien." % texto)
         txt = _gemini_vision([{"inlineData": {"mimeType": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode()}},
                               {"text": pedido}], c)

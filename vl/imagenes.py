@@ -840,7 +840,7 @@ def _mirar(im, cat, texto, clave, c, memo, cuenta):
             partes.append({"inlineData": {"mimeType": "image/jpeg", "data": _b64(ref, 384)}})
         pedido = ("La PRIMERA foto se va a mostrar en un video mientras se habla de %s. %s"
                   "¿La primera foto muestra CLARAMENTE a %s (no a otra persona, no un homónimo, no un cartel ni un dibujo)? "
-                  "Además, ¿hay algo ofensivo o de mal gusto (víctimas, desaparecidos, memoriales, muerte, heridos, niños, desnudos)? "
+                  "Además, ¿hay algo ofensivo o de mal gusto (víctimas, desaparecidos, memoriales, muerte, heridos, niños, desnudos), o la foto está espejada o al revés (letras o carteles invertidos)? Si es así, ofensiva=true. "
                   "Respondé SOLO un JSON {\"es\": true|false, \"ofensiva\": true|false, \"motivo\": \"...\"}."
                   % (nombre, ("La SEGUNDA foto es una foto segura de %s: compará las caras. " % nombre) if ref else "", nombre))
     else:
@@ -849,7 +849,7 @@ def _mirar(im, cat, texto, clave, c, memo, cuenta):
                   "reconocible que no se nombra ni tiene que ver, es NO. Si el texto nombra a alguien y la foto muestra a una persona, "
                   "tiene que ser EXACTAMENTE esa persona: cuidado con los homónimos (el José López exfuncionario argentino NO es "
                   "José López Portillo). Si no estás seguro de quién es, es NO. ¿Hay algo ofensivo o de mal gusto (víctimas, desaparecidos, "
-                  "memoriales, muerte, heridos, niños, desnudos)? Respondé SOLO un JSON {\"es\": true|false, \"ofensiva\": true|false, "
+                  "memoriales, muerte, heridos, niños, desnudos) o la foto está espejada o al revés (letras o carteles invertidos)? Respondé SOLO un JSON {\"es\": true|false, \"ofensiva\": true|false, "
                   "\"motivo\": \"...\"}." % texto[:400])
     partes.append({"text": pedido})
     j, err = {}, ""

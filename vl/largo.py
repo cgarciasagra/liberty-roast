@@ -578,7 +578,7 @@ def _mini_html(layout, b, texto, cara, rival, dato):
     tam = lambda x, a, b: a if (x and x[1]) else b
     if layout == "versus":
         cuerpo = (img(cara, fo(cara), "left:10px;height:%s;width:%s;" % tam(cara, ("560px", "560px"), ("690px", "600px"))) +
-                  img(rival, fo(rival), "right:10px;height:%s;width:%s;transform:scaleX(-1);" % tam(rival, ("560px", "560px"), ("690px", "600px"))) +
+                  img(rival, fo(rival), "right:10px;height:%s;width:%s;" % tam(rival, ("560px", "560px"), ("690px", "600px"))) +
                   '<div id="vs">VS</div><div class="t" id="t" style="left:0;right:0;top:26px;text-align:center;font-size:110px">%s</div>' % txt)
     elif layout == "dato":
         cuerpo = (img(cara, fo(cara), "right:30px;height:%s;width:%s;" % tam(cara, ("600px", "540px"), ("720px", "620px"))) +
