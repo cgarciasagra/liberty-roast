@@ -265,10 +265,7 @@
         60
       ]
     },
-    "ventaja_inicial": {
-      "medio": 1.5,
-      "largo": 1.5
-    },
+    "ventaja_inicial": {"medio": 1.5, "largo": 1.5, "corto": 4.0},
     "_ventaja": "Sin ventaja: la primera prueba de 1:47 se hizo larga para tan poco movimiento. El aprendizaje decide entre corto, medio y largo (máx. 1 minuto).",
     "_duraciones": "segundos aproximados de cada tipo. 'largo' (más de 1 minuto) es el que suma para la monetización de TikTok y de YouTube."
   },
