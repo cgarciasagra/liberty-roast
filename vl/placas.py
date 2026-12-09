@@ -31,7 +31,10 @@ FOR GRAPHICS: the text is read in 3 seconds. Ultra-short lines. The question mus
 NEVER the neutral tone of a wire service ("according to reports", "sparks mixed reactions"): the graphic has a stance, irony and bite.
 The title doesn't describe the story: it states the irony or the contradiction (e.g. with a VERIFIED HISTORICAL FACT).
 A 'dato' only if the number lands on its own and makes sense without reading the story; otherwise use 'frase' or 'titular'.
-ALWAYS with context: someone who sees it for 3 seconds must understand what happened and why it's news (e.g. 'again', 'under Trump', 'after X days')."""
+ALWAYS with context: someone who sees it for 3 seconds must understand what happened and why it's news (e.g. 'again', 'under Trump', 'after X days').
+PLATES THAT WORK (the reference channels', 12/9): a BIG PHOTO of the person + ONE short line at the bottom + the logo. Nothing else.
+Nobody reads a plate with several text blocks: the image carries at most 12 words in total. The question goes in the post TEXT
+(caption), not in the image. The 'titulo' is that single line: with attitude, irony or the fact that hits, and it stands on its own."""
 
 FORMATO_P = """Return ONLY a JSON:
 {
@@ -43,7 +46,7 @@ FORMATO_P = """Return ONLY a JSON:
  "valor": "<dato only: the number exactly as in the story>", "etiqueta": "<dato only: 2 to 5 words>",
  "izq": {"titulo": "...", "valor": "..."}, "der": {"titulo": "...", "valor": "..."},
  "titular": "<titular only: the story in 8 to 14 words>",
- "frase": "<frase only: the page's OWN line, 6 to 16 words, sharp; mark 1 or 2 words with *asterisks*. Never in quotes or attributed to anyone>",
+ "frase": "<frase only: the page's OWN line, 5 to 12 words, sharp; mark 1 or 2 words with *asterisks*. Never in quotes or attributed to anyone>",
  "pregunta": "<4 to 12 words, the question that divides>",
  "buscar_imagen": "<2 to 6 words to search a free background photo showing the topic (person, place or scene), e.g. 'Gavin Newsom', 'United States Capitol'>",
  "caption": "<2 to 3 lines with emojis; ends repeating the question. No hashtags>"
@@ -61,12 +64,15 @@ def verificar(p, n, c):
     prob = [x for x in guion.verificar(g, n, "medio", c) if "palabras" not in x]
     if not p.get("pregunta"):
         prob.append("The question is missing.")
-    if len(str(p.get("contexto", "")).split()) < 5:
-        prob.append("Missing 'contexto': 6 to 12 words explaining what happened (who did what) for someone who didn't read the story.")
     todo = " ".join(str(p.get(k, "")) for k in ("titulo", "titular", "frase", "pregunta", "caption", "etiqueta")).lower()
     for tibio in ("according to reports", "mixed reactions", "sparks debate", "remains to be seen", "what impact will", "divided opinions"):
         if tibio in todo:
             prob.append("Neutral wire-service wording ('%s'): the graphic needs a stance and irony." % tibio)
+    _linea = str(p.get("frase") if p.get("tipo") == "frase" else (p.get("titulo") or p.get("titular") or "")).replace("*", "")
+    if p.get("tipo") in ("frase", "titular") and not (4 <= len(_linea.split()) <= 12):
+        prob.append("The plate carries ONE line of 4 to 12 words (this one has %d): cut it so it reads in 2 seconds." % len(_linea.split()))
+    if p.get("tipo") in ("dato", "comparacion", "versus") and len(str(p.get("titulo", "")).replace("*", "").split()) > 8:
+        prob.append("The plate title must be 8 words max.")
     t = p.get("tipo")
     if t == "versus" and not (p.get("opcion_a") and p.get("opcion_b")):
         prob.append("A 'versus' needs opcion_a and opcion_b.")

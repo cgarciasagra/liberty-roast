@@ -247,6 +247,14 @@ def verificar(g, noticia, dur_tipo, c):
     if noticia.get("de_radio") and any(b.get("visual") == "titular" for b in beats):
         prob.append("There is no news article on this topic: don't use the 'titular' block.")
     fuente += " " + " ".join(x[1] for x in (noticia.get("otro_lado") or []))     # lo dicho al aire por el otro lado (atribuido)
+    # 09/12 (regla fija): nada de poner palabras en boca de alguien aunque sea SIN comillas ("Cristina decía que…")
+    _fn = norm(fuente + " " + " ".join(x[1] for x in (noticia.get("otro_lado") or [])))
+    for _t in textos_del_guion(g):
+        for _m in re.finditer(r"\b(said|says|claimed|claims|promised|admitted|insisted|swore|argued|told \w+)\s+(?:that\s+)?([^.?!]{8,160})", norm(_t)):
+            _pal = [w for w in re.findall(r"[a-z]{5,}", _m.group(2))]
+            _fw = {w[:5] for w in re.findall(r"[a-z]{5,}", _fn)}
+            if len(_pal) >= 2 and sum(1 for w in _pal if w[:5] in _fw) < 0.7 * len(_pal):
+                prob.append("You attribute something to someone that isn't in the story or the audio: «%s». Drop it or use something that is in the source." % _m.group(0)[:90])
     hechos = " ".join(c["ia"].get("hechos_historicos", [])) + " " + calendario() + " " + _datos_hoy()
     nums_fuente = {_num_norm(n) for n in _numeros(_con_cifras(fuente + " " + hechos))}
     g0 = norm(str(beats[0].get("voz", "")) + " " + str(g.get("gancho_pantalla", "")))
@@ -627,6 +635,12 @@ def _calidad(g, n, elec, c):
             prob.append("The 'lista' block needs at least 2 items; if there aren't any, drop it.")
         if b.get("visual") == "comparacion" and not ((b.get("izq") or {}).get("valor") and (b.get("der") or {}).get("valor")):
             prob.append("The 'comparacion' block needs both values (izq and der); if there's no data, drop it.")
+    for b in beats[:2]:
+        _r = re.search(r"\b(so,|basically|today i'?m bringing you|as we all know|as we know|look what happened|let me tell you)", str(b.get("voz", "")).lower())
+        if _r:
+            prob.append('Filler that wastes seconds: «%s». Open straight on the punch.' % _r.group(0))
+    if beats and (str(beats[-1].get("voz", "")).count("?") > 1 or str(beats[-1].get("voz", "")).count("¿") > 1):
+        prob.append('The final question must be ONE question, easy to answer (yes/no or pick one).')
     if beats and len(str(beats[-1].get("voz", "")).split()) > 18:
         prob.append('The final question is too long: max 18 words, easy to answer (yes/no or pick one).')
     if prob:
