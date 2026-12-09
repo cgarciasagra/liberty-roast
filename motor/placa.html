@@ -43,6 +43,14 @@ html,body{width:1080px;height:1350px;overflow:hidden}
 .circ{position:absolute;left:50%;top:50%;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;background:var(--ac2);font-family:Anton;font-size:58px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(0,0,0,.35)}
 .preg{width:100%;background:var(--ac);color:var(--ink);border-radius:26px;padding:34px 40px;font-family:Anton;font-size:76px;line-height:1.05;text-transform:uppercase;box-shadow:0 14px 0 rgba(0,0,0,.35)}
 #cred{position:absolute;right:64px;bottom:118px;font-size:18px;font-weight:600;color:rgba(255,255,255,.7);background:rgba(0,0,0,.4);padding:4px 10px;border-radius:6px}
+#cuerpo.tl{gap:20px;justify-content:flex-start;padding:14px 0}
+.tiers{width:100%;display:flex;flex-direction:column;gap:12px}
+.fila{display:flex;gap:12px;height:124px;background:rgba(0,0,0,.38);border-radius:16px;padding:9px}
+.tk{width:168px;flex:none;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#111;text-align:center;padding:4px 6px}
+.tk b{font-family:Anton;font-size:68px;line-height:.95;font-weight:400}
+.tk span{font-weight:900;font-size:16px;line-height:1.1;text-transform:uppercase}
+.chips{flex:1;display:flex;gap:12px;min-width:0}
+.chip{flex:1 1 0;min-width:0;background:#fff;color:#111;border-radius:12px;padding:8px 14px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:38px;line-height:1.06;text-transform:uppercase;overflow:hidden}
 #pie{display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:700;opacity:.85}
 #pie .te{font-family:Anton;font-size:34px;letter-spacing:2px;background:#fff;color:var(--ink);padding:8px 26px;border-radius:40px;opacity:1}
 </style></head>
@@ -63,7 +71,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','
 const acento=s=>esc(s).replace(/\*([^*]+)\*/g,'<b>$1</b>');
 function h(cls,html){const e=document.createElement('div');e.className=cls;e.innerHTML=html;C.appendChild(e);return e}
 function aj(el,maxW,maxH,ini,min){let f=ini;el.style.fontSize=f+'px';while(f>min&&(el.scrollHeight>maxH||el.scrollWidth>maxW)){f-=3;el.style.fontSize=f+'px'}}
-const AJ=[];
+const AJ=[],AJ2=[];
 if(S.credito){const cr=document.createElement('div');cr.id='cred';cr.textContent=S.credito;document.getElementById('P').appendChild(cr)}
 if(S.contexto)AJ.push([h('ctx',acento(S.contexto)),950,170,44,30]);
 if(S.tipo==='versus'){
@@ -81,11 +89,18 @@ if(S.tipo==='versus'){
 } else if(S.tipo==='frase'){
   if(S.titulo)AJ.push([h('tit',acento(S.titulo)),950,200,64,40]);
   AJ.push([h('frase',acento(S.frase||S.titulo)),960,560,130,60]);
+} else if(S.tipo==='tierlist'){
+  C.classList.add('tl');
+  if(S.titulo){const ti=h('tit',acento(S.titulo));C.insertBefore(ti,C.firstChild);AJ.push([ti,950,130,86,46])}
+  const w=h('tiers',''),col={S:'#E63946',A:'#F77F00',B:'#FCBF49',C:'#8ECAE6'};
+  (S.filas||[]).forEach(f=>{const r=document.createElement('div');r.className='fila';
+    r.innerHTML='<div class="tk" style="background:'+(col[f.tier]||'#ccc')+'"><b>'+esc(f.letra||f.tier)+'</b><span>'+esc(f.nombre)+'</span></div><div class="chips">'+(f.items||[]).map(x=>'<div class="chip">'+esc(x)+'</div>').join('')+'</div>';
+    w.appendChild(r);r.querySelectorAll('.chip').forEach(ch=>AJ2.push(ch))});
 } else {
   const p=h('papel','<div class="cab">'+esc(S.medio||'News')+'<span>TODAY</span></div><div class="h"><mark>'+esc(S.titular||S.titulo)+'</mark></div>');
   AJ.push([p.querySelector('.h'),880,520,76,40]);
 }
 const q=h('preg',esc(S.pregunta));AJ.push([q,1000,260,84,40]);
-Promise.all([...document.images].map(im=>im.complete?1:new Promise(r=>{im.onload=im.onerror=r}))).then(()=>document.fonts.ready).then(()=>{AJ.forEach(a=>aj(...a));
+Promise.all([...document.images].map(im=>im.complete?1:new Promise(r=>{im.onload=im.onerror=r}))).then(()=>document.fonts.ready).then(()=>{AJ.forEach(a=>aj(...a));AJ2.forEach(ch=>{let f=38;while(f>18&&(ch.scrollHeight>ch.clientHeight+1||ch.scrollWidth>ch.clientWidth+1)){f-=2;ch.style.fontSize=f+'px'}});
     window.__ready=true});
 </script></body></html>

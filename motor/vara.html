@@ -152,7 +152,10 @@ html.h,html.h body{width:1920px;height:1080px}
 <div id="prog"></div><div id="capi"></div>
 <div id="top"><div id="marca"><img id="logo" src="logo.png" alt=""><span id="marcaT"></span></div><div id="fuente"></div></div><div id="credG"></div>
 <div id="brillo"></div><div class="onda" id="onda"></div><div id="flash"></div>
-<div id="resumen"></div>
+<div id="resumen"></div><div id="serie"></div>
+<style>#serie{position:absolute;right:30px;top:158px;z-index:31;display:none;font-family:Anton;font-size:28px;letter-spacing:2px;color:var(--ink);
+background:var(--ac);padding:5px 16px;border-radius:8px;box-shadow:0 6px 0 rgba(0,0,0,.35);white-space:nowrap}
+.h #serie{top:118px;right:36px;font-size:26px}</style>
 <style>#resumen{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:30;opacity:0;font-family:Anton;font-size:44px;letter-spacing:2px;
 color:#fff;background:rgba(0,0,0,.62);border-left:10px solid var(--ac);padding:10px 30px;white-space:nowrap}
 .serio #vin{opacity:.35}
@@ -192,6 +195,7 @@ const HZ = S.formato==='h'; if(HZ){document.documentElement.classList.add('h')}
 const ANCHO = HZ?1920:1080, ALTO = HZ?1080:1920;
 const CAPS = (S.capitulos||[]).map(x=>({t0:x.t0,titulo:x.titulo}));
 const capiEl=document.getElementById('capi'); const capiBars=CAPS.map(()=>{const i=document.createElement('i');i.appendChild(document.createElement('b'));capiEl.appendChild(i);return i.firstChild});
+if(S.serie){const se=document.getElementById('serie');se.textContent=S.serie;se.style.display='block'}
 document.getElementById('marcaT').textContent = S.usuario || 'Roasted by Liberty';
 document.getElementById('fuente').textContent = S.fuente ? 'Source: ' + S.fuente : '';
 const cl = (x,a,b)=>Math.max(a,Math.min(b,x));
