@@ -207,7 +207,31 @@ TRANSCRIPT:
             prompt = prompt[:k] + pista + prompt[k:] if k > 0 else prompt + pista
     except Exception:
         pass
+    k = prompt.rfind("\n\nTRANSCRIP")
+    multi = '\n\nIMPORTANT: if this segment has MORE than one good clip (rating 7 or more), do NOT pick only one: return {"fragmentos": [{...}, {...}]} with up to 3, best first, not overlapping, each with all the fields (inicio, fin, nota, texto, quien, entrevistador, tema, por_que). That way an almost-as-good clip is not lost.'
+    prompt = prompt[:k] + multi + prompt[k:] if k > 0 else prompt + multi
     return clips._gemini_json(prompt, c), prog
+
+
+MAX_POR_TRAMO = 3
+
+
+def _fragmentos(elec, minima):
+    """Todos los fragmentos buenos de un tramo, del mejor al peor, sin superponerse. Antes se guardaba solo EL mejor:
+    si había otro casi igual de bueno en el mismo tramo, se perdía para siempre (el audio del tramo se borra)."""
+    if not isinstance(elec, dict) or elec.get("nada"):
+        return []
+    lista = elec.get("fragmentos") if isinstance(elec.get("fragmentos"), list) else [elec]
+    ok = []
+    for f in sorted([f for f in lista if isinstance(f, dict)], key=lambda f: -float(f.get("nota") or 0)):
+        try:
+            a, b, n = float(f["inicio"]), float(f["fin"]), float(f.get("nota") or 0)
+        except Exception:
+            continue
+        if n < minima or any(a < y and b > x for x, y, _ in ok):
+            continue
+        ok.append((a, b, f))
+    return [f for _, _, f in ok][:MAX_POR_TRAMO]
 
 
 def procesar_tramo(r, ruta, n_tramo, c):
@@ -217,40 +241,46 @@ def procesar_tramo(r, ruta, n_tramo, c):
             log("Radio %s tramo %d: casi no hay palabras (música o tanda)" % (r["radio"], n_tramo)); return None
         cuando = hora_ar().strftime("%d/%m a las %H:%M")
         elec, prog = _elegir(r, segs, cuando, c)
-        if elec.get("nada") or float(elec.get("nota", 0)) < float(c.get("clips", {}).get("nota_minima_radio", 7)):
-            log("Radio %s tramo %d: nada que valga la pena (nota %s)" % (r["radio"], n_tramo, elec.get("nota", "—"))); return None
-        a, b = float(elec["inicio"]), float(elec["fin"])
-        # el fin se ajusta al final real de la frase según la transcripción
-        fin_frase = [f for s, f, _ in segs if s <= b <= f + 0.5]
-        if fin_frase:
-            b = max(b, fin_frase[0])
-        if not (5 <= b - a <= 65):
-            log("Radio %s tramo %d: fragmento de largo raro (%.0f s), descartado" % (r["radio"], n_tramo, b - a)); return None
-        cid = "clip-%s-%s" % (r["id"], hora_ar().strftime("%Y%m%d-%H%M"))
-        mp3 = os.path.join(clips.AUTO, cid + ".mp3")
-        os.makedirs(clips.AUTO, exist_ok=True)
-        largo_clip = (b + 0.5) - max(0, a - 0.25)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "%.2f" % max(0, a - 0.25), "-t", "%.2f" % largo_clip,
-                        "-i", ruta, "-ac", "1", "-b:a", "96k",
-                        # fundidos cortos: sin ellos el corte en medio de la transmisión suena como un golpe
-                        "-af", "afade=t=in:d=0.08,afade=t=out:st=%.2f:d=0.25" % max(0, largo_clip - 0.25), mp3], check=True)
-        texto = " ".join(t for s, f, t in segs if f > a and s < b) or elec.get("texto", "")
-        try:
-            texto = clips.transcribir(mp3, c) or texto      # versión prolija para los subtítulos
-        except Exception:
-            pass
-        canal = prog if r["radio"] in prog else "%s, %s" % (prog, r["radio"])
-        extra = datos_clip(mp3, texto, elec, r)
-        with _lock:
-            ind = clips.catalogo()
-            ind[cid] = dict(extra, **{"archivo": os.path.relpath(mp3, RAIZ), "quien": (elec.get("quien") or "").strip(),
-                        "canal": canal, "bando": r.get("bando", "afin"), "titulo": "%s, en vivo %s" % (canal, cuando),
-                        "url": "", "texto": texto, "tema": elec.get("tema", ""), "nota": elec.get("nota"),
-                        "dur": round(duracion(mp3), 1), "fecha": iso(), "licencia": "radio en vivo · fragmento con comentario"})
-            clips._guardar(ind)
-            _subir("Clip de radio: " + canal)
-        log("Clip de radio listo (nota %s): %s → \"%s\"" % (elec.get("nota"), canal, texto[:100]))
-        return cid
+        frags = _fragmentos(elec, float(c.get("clips", {}).get("nota_minima_radio", 7)))
+        if not frags:
+            log("Radio %s tramo %d: nada que valga la pena (nota %s)" % (r["radio"], n_tramo, elec.get("nota", "—") if isinstance(elec, dict) else "—")); return None
+        if len(frags) > 1:
+            log("Radio %s tramo %d: %d fragmentos buenos (notas %s): se guardan todos" % (r["radio"], n_tramo, len(frags), ", ".join(str(f.get("nota")) for f in frags)))
+        hechos = []
+        for j, elec in enumerate(frags):
+            a, b = float(elec["inicio"]), float(elec["fin"])
+            # el fin se ajusta al final real de la frase según la transcripción
+            fin_frase = [f for s, f, _ in segs if s <= b <= f + 0.5]
+            if fin_frase:
+                b = max(b, fin_frase[0])
+            if not (5 <= b - a <= 65):
+                log("Radio %s tramo %d: fragmento de largo raro (%.0f s), descartado" % (r["radio"], n_tramo, b - a)); continue
+            cid = "clip-%s-%s%s" % (r["id"], hora_ar().strftime("%Y%m%d-%H%M"), "-%d" % (j + 1) if j else "")
+            mp3 = os.path.join(clips.AUTO, cid + ".mp3")
+            os.makedirs(clips.AUTO, exist_ok=True)
+            largo_clip = (b + 0.5) - max(0, a - 0.25)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "%.2f" % max(0, a - 0.25), "-t", "%.2f" % largo_clip,
+                            "-i", ruta, "-ac", "1", "-b:a", "96k",
+                            # fundidos cortos: sin ellos el corte en medio de la transmisión suena como un golpe
+                            "-af", "afade=t=in:d=0.08,afade=t=out:st=%.2f:d=0.25" % max(0, largo_clip - 0.25), mp3], check=True)
+            texto = " ".join(t for s, f, t in segs if f > a and s < b) or elec.get("texto", "")
+            try:
+                texto = clips.transcribir(mp3, c) or texto      # versión prolija para los subtítulos
+            except Exception:
+                pass
+            canal = prog if r["radio"] in prog else "%s, %s" % (prog, r["radio"])
+            extra = datos_clip(mp3, texto, elec, r)
+            with _lock:
+                ind = clips.catalogo()
+                ind[cid] = dict(extra, **{"archivo": os.path.relpath(mp3, RAIZ), "quien": (elec.get("quien") or "").strip(),
+                            "canal": canal, "bando": r.get("bando", "afin"), "titulo": "%s, en vivo %s" % (canal, cuando),
+                            "url": "", "texto": texto, "tema": elec.get("tema", ""), "nota": elec.get("nota"),
+                            "dur": round(duracion(mp3), 1), "fecha": iso(), "licencia": "radio en vivo · fragmento con comentario"})
+                clips._guardar(ind)
+                _subir("Clip de radio: " + canal)
+            log("Clip de radio listo (nota %s): %s → \"%s\"" % (elec.get("nota"), canal, texto[:100]))
+            hechos.append(cid)
+        return hechos[0] if hechos else None
     except Exception as e:
         log("Radio %s tramo %d: falló el procesado (%s)" % (r["radio"], n_tramo, str(e)[:200]))
     finally:

@@ -402,7 +402,7 @@ def armar_spec(rid, g, noticia, tiempos, palabras, fin, tema, c):
             cl = clips.catalogo().get(b.get("clip"), {})
             x.update(quien=cl.get("quien", ""), canal=cl.get("canal", ""), texto=b.get("texto_parte") or cl.get("texto", ""),
                      entrevistador=cl.get("entrevistador", ""), _nombrados=b.get("_nombrados", []),
-                     credito="Audio: %s%s" % (cl.get("canal") or "own file", " (YouTube)" if cl.get("url") else ""))
+                     credito=clips.credito(cl) + (" (YouTube)" if cl.get("url") else ""))   # programa + fecha
         beats.append(x)
     # el bloque 0 empieza "antes" del video: para el motor usa t0 = -1 pero mostramos sus animaciones como ya hechas
     otros = len(noticia.get("fuentes", [])) - 1
@@ -629,7 +629,7 @@ def caption(g, noticia, c):
         for b in g.get("beats", []):
             if b.get("visual") == "clip" and b.get("clip") in cc:
                 x = cc[b["clip"]]
-                audios.append("🎧 Audio: %s%s" % (x.get("canal") or "file", (" · " + x["url"]) if x.get("url") else ""))
+                audios.append(clips.credito(x, "🎧 Audio: ") + ((" · " + x["url"]) if x.get("url") else ""))   # programa + fecha
     except Exception:
         pass
     return "\n".join([g.get("caption", "").strip()] + _promo_largo(noticia) + ["", "📰 Source: " + fuente] + audios + ([c["firma"]] if c.get("firma") else []) + ["", " ".join(tags[:5])])

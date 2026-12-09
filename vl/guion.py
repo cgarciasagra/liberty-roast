@@ -285,6 +285,15 @@ def verificar(g, noticia, dur_tipo, c):
         prob.append("The voiceover has %d words and a '%s' reel needs between %d and %d." % (palabras, dur_tipo, lo, hi))
     from . import clips as _clips
     _disp = _clips.catalogo()
+    try:   # siempre el MEJOR material: no se usa un clip mucho peor que el #1 del ranking
+        _rk = _clips.ranking()
+        _usados_ids = {b.get("clip") for b in beats if b.get("visual") == "clip"}
+        _pts = {k: p for k, _, p in _rk}
+        _mios = [_pts[x] for x in _usados_ids if x in _pts]
+        if _rk and _mios and _rk[0][2] - min(_mios) > 1.5:
+            prob.append("There is a much better clip available: #1 %s (score %.1f) vs. the one you used (%.1f). Use #1, or one within 1 point of it." % (_rk[0][0], _rk[0][2], min(_mios)))
+    except Exception:
+        pass
     for b in beats:
         if b.get("visual") == "clip":
             if b.get("clip") not in _disp:

@@ -90,24 +90,32 @@ def escuchar(p, ep, c, t_limite):
             segs = radio._transcribir_largo(tramo)
             if len(segs) >= 15:
                 elec, prog = radio._elegir(r, segs, cuando, c)
-                if not elec.get("nada") and float(elec.get("nota", 0)) >= minima:
-                    candidatos.append((float(elec["nota"]), k, elec, segs, prog))
-                    log("  tramo %d: candidato nota %s · %s" % (k + 1, elec.get("nota"), elec.get("tema", "")))
+                for f in radio._fragmentos(elec, minima):     # TODOS los buenos del tramo, no solo el mejor
+                    candidatos.append((float(f["nota"]), k, f, segs, prog))
+                    log("  tramo %d: candidato nota %s · %s" % (k + 1, f.get("nota"), f.get("tema", "")))
         except Exception as e:
             log("  tramo %d: falló (%s)" % (k + 1, str(e)[:150]))
         finally:
             if os.path.exists(tramo):
                 os.remove(tramo)
         k += 1
-    guardados = 0
-    for nota, k, elec, segs, prog in sorted(candidatos, key=lambda x: -x[0])[:int(c.get("clips", {}).get("por_episodio", 2))]:
+    guardados, tomados = 0, []
+    # del episodio se guardan los MEJORES (hasta clips.por_episodio, 4 por defecto; antes 2 y el 3º se perdía aunque fuera
+    # casi igual de bueno). Todos entran al ranking general con los de los demás programas: se usa siempre el mejor.
+    for j, (nota, k, elec, segs, prog) in enumerate(sorted(candidatos, key=lambda x: -x[0])):
+        if guardados >= int(c.get("clips", {}).get("por_episodio", 4)):
+            break
         a, b = float(elec["inicio"]), float(elec["fin"])
         fin_frase = [f for s, f, _ in segs if s <= b <= f + 0.5]
         if fin_frase:
             b = max(b, fin_frase[0])
         if not (5 <= b - a <= 65):
             continue
-        cid = "clip-%s-%s-%d" % (r["id"], ep["fecha"].strftime("%Y%m%d"), k)
+        ab = (k * TRAMO + a, k * TRAMO + b)               # los tramos se solapan 45 s: no guardar dos veces lo mismo
+        if any(ab[0] < y and ab[1] > x for x, y in tomados):
+            continue
+        tomados.append(ab)
+        cid = "clip-%s-%s-%d-%d" % (r["id"], ep["fecha"].strftime("%Y%m%d"), k, j)
         mp3 = os.path.join(clips.AUTO, cid + ".mp3")
         os.makedirs(clips.AUTO, exist_ok=True)
         _cortar(full, k * TRAMO + a - 0.25, k * TRAMO + b + 0.5, mp3)
@@ -120,6 +128,7 @@ def escuchar(p, ep, c, t_limite):
         clips.guardar_ficha(cid, dict(radio.datos_clip(mp3, texto, elec, r), **{"archivo": os.path.relpath(mp3, RAIZ), "quien": (elec.get("quien") or "").strip(), "canal": canal,
                                   "bando": r["bando"], "titulo": "%s · %s" % (canal, ep["titulo"][:90]), "url": "", "texto": texto,
                                   "tema": elec.get("tema", ""), "nota": nota, "dur": round(duracion(mp3), 1), "fecha": iso(),
+                                  "emitido": iso(ep["fecha"].astimezone(datetime.timezone(datetime.timedelta(hours=-3)))),
                                   "licencia": "podcast · fragmento con comentario"}))
         radio._subir("Clip de podcast: " + canal)
         guardados += 1
