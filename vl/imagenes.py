@@ -852,12 +852,19 @@ def _mirar(im, cat, texto, clave, c, memo, cuenta):
                   "memoriales, muerte, heridos, niños, desnudos)? Respondé SOLO un JSON {\"es\": true|false, \"ofensiva\": true|false, "
                   "\"motivo\": \"...\"}." % texto[:400])
     partes.append({"text": pedido})
-    try:
-        txt = _gemini_vision(partes, c)
-        m = re.search(r"\{.*\}", txt, re.S)
-        j = json.loads(m.group(0)) if m else {}
-    except Exception as e:
-        log("No pude mirar la foto %s: %s" % (im, str(e)[:100]))
+    j, err = {}, ""
+    for intento in range(3):      # si la IA está saturada o sin cupo un momento, se espera y se vuelve a mirar
+        try:
+            txt = _gemini_vision(partes, c)
+            m = re.search(r"\{.*\}", txt, re.S)
+            j = json.loads(m.group(0)) if m else {}
+            break
+        except Exception as e:
+            err = str(e)[:120]
+            import time
+            time.sleep(15 * (intento + 1))
+    else:
+        log("No pude mirar la foto %s: %s" % (im, err))
         return None
     if "es" not in j:
         return None
