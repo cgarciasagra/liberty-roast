@@ -819,8 +819,6 @@ def escribir(est, cands, elec, c=None, permitir_plantilla=True):
                 log("Variedad de fotos no disponible:", e)
         if g.get("es_humor") or elec.get("angulo") == "cuento":
             g["es_humor"] = True
-            if not str(g.get("caption", "")).startswith("😂"):
-                g["caption"] = "😂 Political humor · " + str(g.get("caption", ""))
         if not problemas and intento < 2 and not g.get("_plantilla"):
             problemas = _calidad(g, n, elec, c)
             if problemas:
