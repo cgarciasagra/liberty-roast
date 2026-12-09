@@ -31,8 +31,8 @@ on:
         description: "Para 'borrar': número de issue o id · Para 'autorizar-youtube-codigo': la dirección que dejó Google (oauthplayground/?code=...)"
         required: false
         default: ""
-# autorizar YouTube no hace fila detrás de un reel: el código de Google vence en minutos
-concurrency: { group: "${{ startsWith(github.event.inputs.tarea || '', 'autorizar') && 'liberty-autorizar' || 'liberty' }}", cancel-in-progress: false }
+# autorizar YouTube y el diagnóstico no hacen fila detrás de un reel (el código de Google vence en minutos)
+concurrency: { group: "${{ (startsWith(github.event.inputs.tarea || '', 'autorizar') || github.event.inputs.tarea == 'diagnostico') && 'liberty-autorizar' || 'liberty' }}", cancel-in-progress: false }
 jobs:
   tarea:
     runs-on: ubuntu-latest
