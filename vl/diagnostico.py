@@ -96,7 +96,15 @@ def _main():
     print("\n== YouTube ==")
     if c.get("youtube", {}).get("activo"):
         try:
-            youtube._token(); print("  ✓ conectado"); marca("youtube", "ok")
+            youtube._token(); print("  ✓ conectado")
+            canal = youtube.mi_canal()   # que el permiso sea del canal correcto, no de otra cuenta de Google
+            esperado = c.get("youtube", {}).get("canal_id")
+            if not canal:
+                ok = False; print("  ✗ el permiso no tiene ningún canal de YouTube")
+            elif esperado and canal != esperado:
+                ok = False; print("  ✗ el permiso es de OTRO canal (%s); el de la marca es %s" % (canal, esperado))
+            else:
+                print("  ✓ canal", canal); marca("youtube", "ok")
         except Exception as e:
             ok = False; print("  ✗", e); marca("youtube", "mal", e)
     else:
