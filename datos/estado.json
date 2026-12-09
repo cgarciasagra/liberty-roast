@@ -350,9 +350,9 @@
      "ig_reels_avg_watch_time": 8012,
      "reels_skip_rate": 49
     },
-    "t": "2026-12-09T17:04:29-03:00",
+    "t": "2026-12-09T20:45:26-03:00",
     "yt": {
-     "viewCount": 1193,
+     "viewCount": 1192,
      "likeCount": 21,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -553,7 +553,7 @@
      "ig_reels_avg_watch_time": 10205,
      "reels_skip_rate": 44.2
     },
-    "t": "2026-12-09T17:04:31-03:00",
+    "t": "2026-12-09T20:45:27-03:00",
     "yt": {
      "viewCount": 1063,
      "likeCount": 26,
@@ -750,7 +750,7 @@
      "ig_reels_avg_watch_time": 9196,
      "reels_skip_rate": 51.9
     },
-    "t": "2026-12-09T17:04:32-03:00",
+    "t": "2026-12-09T20:45:28-03:00",
     "yt": {
      "viewCount": 1189,
      "likeCount": 6,
@@ -987,10 +987,10 @@
      "ig_reels_avg_watch_time": 30747,
      "reels_skip_rate": 25
     },
-    "t": "2026-12-09T17:04:33-03:00",
+    "t": "2026-12-09T20:45:29-03:00",
     "yt": {
-     "viewCount": 110,
-     "likeCount": 3,
+     "viewCount": 117,
+     "likeCount": 4,
      "dislikeCount": 0,
      "favoriteCount": 0,
      "commentCount": 1
@@ -1297,7 +1297,7 @@
      "ig_reels_avg_watch_time": 20146,
      "reels_skip_rate": 41
     },
-    "t": "2026-12-09T17:04:35-03:00",
+    "t": "2026-12-09T20:45:29-03:00",
     "yt": {
      "viewCount": 1,
      "likeCount": 0,
@@ -1559,7 +1559,7 @@
      "ig_reels_avg_watch_time": 16504,
      "reels_skip_rate": 45
     },
-    "t": "2026-12-09T17:04:37-03:00",
+    "t": "2026-12-09T20:45:31-03:00",
     "fb": {
      "views": 3,
      "reach": 0,
@@ -1790,7 +1790,7 @@
      "ig_reels_avg_watch_time": 36653,
      "reels_skip_rate": 25.5
     },
-    "t": "2026-12-09T17:04:38-03:00",
+    "t": "2026-12-09T20:45:32-03:00",
     "yt": {
      "viewCount": 3,
      "likeCount": 1,
@@ -1799,16 +1799,50 @@
      "commentCount": 0
     },
     "fb": {
-     "views": 3,
+     "views": 5,
      "reach": 0,
      "likes": 0,
      "comments": 0,
      "shares": 0,
      "saved": 0,
-     "avg_ms": 34499,
+     "avg_ms": 21842,
      "_error": null
     }
-   }
+   },
+   "metricas_24h": {
+    "reach": 138,
+    "views": 148,
+    "saved": 0,
+    "shares": 0,
+    "comments": 0,
+    "likes": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 36653,
+    "reels_skip_rate": 25.5,
+    "respuestas_pagina": 0
+   },
+   "fb_24h": {
+    "views": 5,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "avg_ms": 21842,
+    "_error": null
+   },
+   "youtube_24h": {
+    "viewCount": 3,
+    "likeCount": 1,
+    "dislikeCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 0
+   },
+   "puntaje_24h": 0.4456,
+   "puntaje": 0.4456,
+   "acreditado": [
+    "24h"
+   ]
   }
  },
  "brazos": {
@@ -1861,15 +1895,15 @@
     "usos": 1
    },
    "alerta": {
-    "ok": 0.0,
-    "mal": 0.0,
+    "ok": 0.0891,
+    "mal": 0.1109,
     "usos": 2
    }
   },
   "duracion": {
    "largo": {
-    "ok": 3.4703999999999997,
-    "mal": 0.7296,
+    "ok": 3.6485999999999996,
+    "mal": 0.9514,
     "usos": 4,
     "sembrado": true
    },
@@ -1909,8 +1943,8 @@
     "usos": 1
    },
    "relato_suspenso": {
-    "ok": 0.1879,
-    "mal": 0.2121,
+    "ok": 0.3661,
+    "mal": 0.4339,
     "usos": 4
    },
    "cargada_futbolera": {
@@ -1926,8 +1960,8 @@
     "usos": 2
    },
    "dato_shock": {
-    "ok": 0.2041,
-    "mal": 0.1959,
+    "ok": 0.3823,
+    "mal": 0.41769999999999996,
     "usos": 2
    },
    "mientras_tanto": {
@@ -1958,8 +1992,8 @@
     "usos": 3
    },
    "desafio_dato": {
-    "ok": 0.0,
-    "mal": 0.0,
+    "ok": 0.1782,
+    "mal": 0.2218,
     "usos": 1
    },
    "dedicatoria": {
@@ -1970,8 +2004,8 @@
   },
   "voz": {
    "gemini:Fenrir": {
-    "ok": 0.1834,
-    "mal": 0.2166,
+    "ok": 0.36160000000000003,
+    "mal": 0.4384,
     "usos": 3
    },
    "gemini:Puck": {
@@ -1997,8 +2031,8 @@
     "usos": 6
    },
    "politica": {
-    "ok": 0.39680000000000004,
-    "mal": 0.4032,
+    "ok": 0.5750000000000001,
+    "mal": 0.625,
     "usos": 3
    }
   },
@@ -2034,8 +2068,8 @@
     "usos": 1
    },
    "20:00": {
-    "ok": 0.0,
-    "mal": 0.0,
+    "ok": 0.1782,
+    "mal": 0.2218,
     "usos": 1
    }
   },
@@ -2056,8 +2090,8 @@
     "usos": 1
    },
    "clip": {
-    "ok": 2.695,
-    "mal": 0.905,
+    "ok": 2.8731999999999998,
+    "mal": 1.1268,
     "usos": 6,
     "sembrado": true
    },
@@ -2074,8 +2108,8 @@
   },
   "imagenes": {
    "con": {
-    "ok": 1.087,
-    "mal": 1.3129999999999997,
+    "ok": 1.2651999999999999,
+    "mal": 1.5347999999999997,
     "usos": 9
    }
   }
@@ -2285,7 +2319,7 @@
      "likes": 0,
      "total_interactions": 0
     },
-    "t": "2026-12-09T17:04:41-03:00"
+    "t": "2026-12-09T20:45:34-03:00"
    },
    "metricas_24h": {
     "reach": 0,
@@ -2372,7 +2406,17 @@
      "likes": 0,
      "total_interactions": 0
     },
-    "t": "2026-12-09T17:04:43-03:00"
+    "t": "2026-12-09T20:45:36-03:00"
+   },
+   "metricas_24h": {
+    "reach": 0,
+    "views": 0,
+    "saved": 0,
+    "shares": 0,
+    "comments": 0,
+    "likes": 0,
+    "total_interactions": 0,
+    "fb_comments": 0
    }
   },
   "placa-20261209-101337-gas-prices-are-down-in-t": {
@@ -2489,7 +2533,7 @@
      "likes": 0,
      "total_interactions": 0
     },
-    "t": "2026-12-09T17:04:45-03:00"
+    "t": "2026-12-09T20:45:39-03:00"
    }
   }
  },
@@ -3570,7 +3614,7 @@
   "nuevos": 0,
   "respondidos": 0,
   "errores_lectura": 0,
-  "t": "2026-12-09T20:37:14-03:00"
+  "t": "2026-12-09T20:45:26-03:00"
  },
  "vistos_v4": true
 }
