@@ -958,6 +958,11 @@ def producir(prueba=False):
     os.makedirs(SALIDA, exist_ok=True)
     partes, palabras, tiempos, fin, voz_id = grabar(g, marcas, rid, c, sin_voz=prueba and not P._hay_tts())
     tema = os.environ.get("VL_TEMA") or aprender.elegir(est, "tema_visual", c["video"]["temas_visuales"])
+    if os.environ.get("GEMINI_API_KEY"):
+        try:   # último control: la IA mira cada foto (que sea la persona correcta y tenga que ver con lo que se dice)
+            cat = imagenes.verificar_fotos(g, cat, c, str(ep.get("titulo", "")), presupuesto=120)
+        except Exception as e:
+            log("Verificación de fotos no disponible:", str(e)[:150])
     spec = P.armar_spec(rid, g, pseudo, tiempos, palabras, fin, tema, c)
     spec["formato"] = "h"
     # cartel de apertura: "RESUMEN DEL DÍA · MARTES 8 DE DICIEMBRE" (los primeros segundos: el espectador sabe qué está viendo)

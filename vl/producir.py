@@ -685,6 +685,12 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
     voz_id = aprender.elegir(est, "voz", voces) if len(voces) > 1 else voces[0]
     tema = os.environ.get("VL_TEMA") or aprender.elegir(est, "tema_visual", c["video"]["temas_visuales"])
     partes, palabras, tiempos, fin = grabar(g, voz_id, rid, c, sin_voz=prueba and not _hay_tts())
+    if not prueba and not muestra and os.environ.get("GEMINI_API_KEY"):
+        try:   # último control: la IA mira cada foto (que sea la persona correcta y tenga que ver con lo que se dice)
+            from . import imagenes as _im
+            _im.verificar_fotos(g, _im.catalogo(), c, n.get("titulo", ""))
+        except Exception as e:
+            log("Verificación de fotos no disponible:", str(e)[:150])
     spec = armar_spec(rid, g, n, tiempos, palabras, fin, tema, c)
     cat = imagenes.catalogo()   # incluye las fotos de apoyo que se bajaron para este guion
     rutas = imagenes.copiar_al_motor(rid, g, cat) if cat else {}

@@ -130,6 +130,12 @@ def catalogo():
                 if os.path.exists(orig):
                     cat[k + "-foto"] = dict(v, tipo="fondo", archivo=os.path.relpath(orig, RAIZ))
                     break
+    try:   # fotos que la auditoría (vl/auditar.py) marcó como de otra persona o inapropiadas: nunca se usan
+        with open(os.path.join(RAIZ, "datos", "fotos_bloqueadas.json"), encoding="utf-8") as f:
+            for k in json.load(f):
+                cat.pop(k, None)
+    except (OSError, ValueError):
+        pass
     return cat
 
 
@@ -776,3 +782,174 @@ def cara(ruta):
         log("Detector de caras no disponible:", str(e)[:100])
     _CARAS[ruta] = res
     return res
+
+
+# ───────────── VERIFICACIÓN FINAL DE CADA FOTO (la IA la mira, varias veces si hace falta) ─────────────
+_VERIF = os.path.join(RAIZ, "datos", "fotos_verificadas.json")
+
+
+def _b64(ruta, lado=512):
+    import base64
+    from io import BytesIO
+    from PIL import Image
+    im = Image.open(ruta).convert("RGB"); im.thumbnail((lado, lado))
+    buf = BytesIO(); im.save(buf, "JPEG", quality=82)
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+def _base(k):
+    return k[:-5] if k.endswith("-foto") else k
+
+
+def _referencia(clave, cat, distinta):
+    """Una foto PROPIA (de la biblioteca fotos/, elegida a mano) de la persona, para comparar caras. Nunca una bajada sola,
+    y nunca la misma foto (ni su recorte)."""
+    otra = lambda k: _base(k) != _base(distinta)
+    fs = [k for k in _fotos_de(clave, cat) if otra(k) and not k.startswith("auto-") and cat[k].get("tipo") != "recorte"]
+    fs = fs or [k for k in _fotos_de(clave, cat) if otra(k) and not k.startswith("auto-")]
+    for k in fs:
+        ruta = os.path.join(RAIZ, cat[k]["archivo"])
+        if os.path.exists(ruta):
+            return ruta
+    return None
+
+
+def _nombre_de(clave):
+    from .fotos import PERSONAS
+    return next((n.split(" (")[0] for n, (k, _) in PERSONAS.items() if k == clave), clave.replace("-", " ").title())
+
+
+def _mirar(im, cat, texto, clave, c, memo, cuenta):
+    """¿La foto 'im' sirve para este momento del video? True / False / None (no se pudo mirar).
+    Si se espera una persona, la IA la compara con una foto propia de esa persona (o con lo que sabe de ella)."""
+    ruta = os.path.join(RAIZ, (cat.get(im) or {}).get("archivo", ""))
+    if not os.path.exists(ruta):
+        return False
+    llave = "%s|%s" % (im, clave or "")
+    if clave and llave in memo:             # que una foto ES tal persona no cambia: se recuerda
+        return memo[llave]
+    if cuenta[0] <= 0:
+        return None
+    cuenta[0] -= 1
+    from .portadas import _gemini_vision
+    partes = [{"inlineData": {"mimeType": "image/jpeg", "data": _b64(ruta)}}]
+    if clave:
+        nombre = _nombre_de(clave)
+        ref = _referencia(clave, cat, im)
+        if ref:
+            partes.append({"inlineData": {"mimeType": "image/jpeg", "data": _b64(ref, 384)}})
+        pedido = ("La PRIMERA foto se va a mostrar en un video mientras se habla de %s. %s"
+                  "¿La primera foto muestra CLARAMENTE a %s (no a otra persona, no un homónimo, no un cartel ni un dibujo)? "
+                  "Además, ¿hay algo ofensivo o de mal gusto (víctimas, desaparecidos, memoriales, muerte, heridos, niños, desnudos)? "
+                  "Respondé SOLO un JSON {\"es\": true|false, \"ofensiva\": true|false, \"motivo\": \"...\"}."
+                  % (nombre, ("La SEGUNDA foto es una foto segura de %s: compará las caras. " % nombre) if ref else "", nombre))
+    else:
+        pedido = ("Esta foto se va a mostrar en un video de humor político mientras la voz dice: «%s».\n"
+                  "¿La foto tiene que ver con lo que se dice (la persona, el lugar, el objeto o la situación)? Si muestra a una persona "
+                  "reconocible que no se nombra ni tiene que ver, es NO. Si el texto nombra a alguien y la foto muestra a una persona, "
+                  "tiene que ser EXACTAMENTE esa persona: cuidado con los homónimos (el José López exfuncionario argentino NO es "
+                  "José López Portillo). Si no estás seguro de quién es, es NO. ¿Hay algo ofensivo o de mal gusto (víctimas, desaparecidos, "
+                  "memoriales, muerte, heridos, niños, desnudos)? Respondé SOLO un JSON {\"es\": true|false, \"ofensiva\": true|false, "
+                  "\"motivo\": \"...\"}." % texto[:400])
+    partes.append({"text": pedido})
+    try:
+        txt = _gemini_vision(partes, c)
+        m = re.search(r"\{.*\}", txt, re.S)
+        j = json.loads(m.group(0)) if m else {}
+    except Exception as e:
+        log("No pude mirar la foto %s: %s" % (im, str(e)[:100]))
+        return None
+    if "es" not in j:
+        return None
+    ok = bool(j.get("es")) and not j.get("ofensiva")
+    if clave:
+        memo[llave] = ok
+    if not ok:
+        log("🔍 Foto rechazada %s (%s): %s" % (im, _nombre_de(clave) if clave else "escena", str(j.get("motivo", ""))[:120]))
+    return ok
+
+
+def verificar_fotos(g, cat, c, contexto="", presupuesto=40):
+    """ÚLTIMO CONTROL antes de armar el video: cada foto (la principal de cada bloque y las extra) la mira la IA.
+    - foto de una persona → se compara con una foto propia de esa persona: tiene que ser ella (no un homónimo);
+    - foto de un lugar u objeto → tiene que tener que ver con lo que se dice en ese momento;
+    - nada ofensivo.
+    Si no pasa, se prueba con OTRA foto de la misma persona (hasta 4 intentos) o se busca otra escena; si ninguna pasa,
+    el bloque queda sin esa foto. Mejor sin foto que con la equivocada. (09/12: salieron José López Portillo por José López
+    y un cartel de desaparecidos.)"""
+    from .comun import leer_json, guardar_json
+    memo = leer_json(_VERIF, {})
+    cuenta = [presupuesto]
+    usadas = set()
+    cambios = sacadas = 0
+
+    def reemplazo(im, b, clave, texto):
+        nonlocal cambios
+        probadas = {im}
+        if clave:
+            pool = [k for k in alternativas(clave, cat) if k not in usadas and cat.get(k, {}).get("tipo") != "recorte"
+                    and _base(k) != _base(im)]   # la misma foto en otro formato no cuenta como otra
+            pool.sort(key=lambda k: k.startswith("auto-"))      # primero las propias
+            for k in pool[:5]:
+                if k in probadas:
+                    continue
+                probadas.add(k)
+                if _mirar(k, cat, texto, clave, c, memo, cuenta):
+                    cambios += 1
+                    log("🔍 Cambié %s por %s (sí es %s)" % (im, k, _nombre_de(clave)))
+                    return k
+            return None
+        from . import escenas
+        esc = escenas.escena(texto)
+        if esc and not os.environ.get("VL_SIN_RED"):
+            try:
+                from . import bancos
+                for _ in range(3):
+                    k = bancos.buscar(esc["q"], evitar=usadas | probadas)
+                    if not k or k in probadas:
+                        break
+                    cat[k] = bancos.catalogo()[k]; probadas.add(k)
+                    if _mirar(k, cat, texto, None, c, memo, cuenta):
+                        cambios += 1
+                        return k
+            except Exception as e:
+                log("Escena de reemplazo no disponible: %s" % str(e)[:80])
+        return None
+
+    for b in g.get("beats", []):
+        if b.get("visual") == "clip":
+            continue
+        texto = _texto_beat(b) + " " + contexto[:200]
+        nombrados = personas_en(_texto_beat(b))
+        for campo in ("imagen", "extras"):
+            lista = [b.get("imagen")] if campo == "imagen" else list(b.get("extras") or [])
+            nuevas = []
+            for im in lista:
+                if not im or im not in cat or str(im).startswith("toma-"):
+                    nuevas.append(im); continue
+                clave = persona_de(im, cat)
+                ok = _mirar(im, cat, texto, clave, c, memo, cuenta)
+                if ok is False:
+                    nuevo = reemplazo(im, b, clave or (nombrados[0] if nombrados and im.startswith("auto-") and
+                                                         any(p in im for p in nombrados[0].split("-")) else None), texto)
+                    if nuevo:
+                        nuevas.append(nuevo); usadas.add(nuevo)
+                    else:
+                        sacadas += 1
+                        log("🔍 Sin foto correcta para: %s" % _texto_beat(b)[:80])
+                    continue
+                nuevas.append(im); usadas.add(im)
+            if campo == "imagen":
+                if nuevas and nuevas[0]:
+                    b["imagen"] = nuevas[0]
+                else:
+                    b.pop("imagen", None)
+            else:
+                nuevas = [x for x in nuevas if x]
+                if nuevas:
+                    b["extras"] = nuevas
+                else:
+                    b.pop("extras", None)
+    guardar_json(_VERIF, dict(list(memo.items())[-5000:]))
+    log("🔍 Fotos verificadas por la IA: %d revisiones, %d cambiadas, %d sacadas" % (presupuesto - cuenta[0], cambios, sacadas))
+    return cat
