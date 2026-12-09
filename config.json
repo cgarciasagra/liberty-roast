@@ -220,11 +220,11 @@
     "tono": "+0Hz",
     "gemini_tts": {
       "activo": true,
+      "_voces_elegidas": "The most expressive American voices of Google: Fenrir (excitable), Puck (upbeat), Sadachbia (lively). Every take is checked by two AIs: if it sounds robotic, flat or not native American, it is recorded again; if it never sounds natural, the reel is not published. Learning keeps the one that performs best.",
       "voces": [
         "Fenrir",
-        "Orus",
-        "Charon",
-        "Puck"
+        "Puck",
+        "Sadachbia"
       ],
       "modelos": [
         "gemini-3.8-flash-tts",
