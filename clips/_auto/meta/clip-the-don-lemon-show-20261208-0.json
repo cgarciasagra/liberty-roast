@@ -1,362 +1,182 @@
 {
  "palabras": [
   [
-   "the",
-   0.0,
-   0.1
+   "government",
+   0.14,
+   0.52
   ],
   [
-   "people",
-   0.1,
-   0.32
+   "keep",
+   0.52,
+   0.97
   ],
   [
-   "who",
-   0.32,
-   0.48
-  ],
-  [
-   "put",
-   0.48,
-   0.68
-  ],
-  [
-   "us",
-   0.68,
-   0.82
-  ],
-  [
-   "in",
-   0.82,
-   0.96
-  ],
-  [
-   "the",
-   0.96,
-   1.04
-  ],
-  [
-   "crappy",
-   1.04,
-   1.4
-  ],
-  [
-   "position",
-   1.4,
+   "telling",
+   1.46,
    1.84
   ],
   [
-   "we're",
+   "us",
    1.84,
-   2.1
+   2.18
   ],
   [
-   "in",
-   2.1,
+   "that",
+   2.18,
    2.4
   ],
   [
-   "are",
+   "New",
    2.4,
-   2.78
+   2.9
   ],
   [
-   "called",
-   2.78,
-   2.98
+   "York",
+   2.9,
+   3.14
   ],
   [
-   "Republicans.",
-   2.98,
-   3.6
-  ],
-  [
-   "Uh",
-   3.6,
-   3.93
-  ],
-  [
-   "they",
-   4.26,
-   4.4
-  ],
-  [
-   "are",
-   4.4,
-   4.48
-  ],
-  [
-   "not",
-   4.48,
-   4.7
-  ],
-  [
-   "called",
-   4.7,
-   4.96
-  ],
-  [
-   "Democrats,",
-   4.96,
-   5.4
-  ],
-  [
-   "so",
-   5.6,
-   5.66
-  ],
-  [
-   "for",
-   5.66,
-   5.82
-  ],
-  [
-   "whatever",
-   5.82,
-   6.18
-  ],
-  [
-   "the",
-   6.18,
-   6.42
-  ],
-  [
-   "ideological",
-   6.42,
-   6.94
-  ],
-  [
-   "differences",
-   6.94,
-   7.7
-  ],
-  [
-   "are",
-   7.7,
-   8.04
-  ],
-  [
-   "between",
-   8.04,
-   8.36
-  ],
-  [
-   "us,",
-   8.36,
-   8.74
-  ],
-  [
-   "the",
-   9.18,
-   9.26
-  ],
-  [
-   "fact",
-   9.26,
-   9.5
-  ],
-  [
-   "of",
-   9.5,
-   9.66
-  ],
-  [
-   "the",
-   9.66,
-   9.74
-  ],
-  [
-   "matter",
-   9.74,
-   9.96
+   "City",
+   3.14,
+   3.3
   ],
   [
    "is",
-   9.96,
-   10.12
+   3.3,
+   3.5
   ],
   [
-   "this,",
-   10.12,
-   10.32
+   "getting",
+   3.5,
+   3.74
   ],
   [
-   "Democrats",
-   10.76,
-   10.76
+   "better,",
+   3.74,
+   4.22
   ],
   [
-   "did",
-   10.76,
-   11.14
+   "getting",
+   4.46,
+   4.62
   ],
   [
-   "something",
-   11.14,
-   11.4
-  ],
-  [
-   "beautiful.",
-   11.4,
-   11.8
-  ],
-  [
-   "We",
-   12.4,
-   12.54
-  ],
-  [
-   "have",
-   12.54,
-   12.8
-  ],
-  [
-   "a",
-   12.8,
-   12.96
-  ],
-  [
-   "Muslim,",
-   12.96,
-   13.36
-  ],
-  [
-   "Jew,",
-   13.36,
-   13.78
-  ],
-  [
-   "Christian,",
-   13.78,
-   14.36
-  ],
-  [
-   "we",
-   14.94,
-   15.04
-  ],
-  [
-   "elected",
-   15.04,
-   15.52
-  ],
-  [
-   "black,",
-   15.52,
-   16.16
-  ],
-  [
-   "white,",
-   16.32,
-   16.62
-  ],
-  [
-   "Latina,",
-   16.74,
-   17.32
-  ],
-  [
-   "Native",
-   17.54,
-   17.7
-  ],
-  [
-   "American,",
-   17.7,
-   18.08
-  ],
-  [
-   "gay",
-   18.36,
-   18.58
-  ],
-  [
-   "straight,",
-   18.7,
-   18.98
-  ],
-  [
-   "um",
-   18.98,
-   18.98
+   "safer",
+   5.26,
+   5.52
   ],
   [
    "and",
-   18.98,
-   20.04
+   5.52,
+   5.74
   ],
   [
-   "disabled.",
-   20.04,
-   20.62
+   "safer.",
+   5.74,
+   6.08
   ],
   [
-   "They",
-   21.14,
-   21.24
+   "We",
+   6.64,
+   6.78
   ],
   [
-   "can't",
-   21.24,
-   21.56
+   "do",
+   6.78,
+   7.04
   ],
   [
-   "say",
-   21.56,
-   21.66
+   "not",
+   7.04,
+   7.26
   ],
   [
-   "they",
-   21.66,
-   21.82
-  ],
-  [
-   "did",
-   21.82,
-   22.02
-  ],
-  [
-   "any",
-   22.02,
-   22.28
-  ],
-  [
-   "of",
-   22.28,
-   22.4
+   "feel",
+   7.26,
+   7.62
   ],
   [
    "that.",
-   22.4,
-   22.52
+   7.62,
+   7.98
   ],
   [
-   "So",
-   22.52,
-   22.52
+   "A",
+   8.48,
+   8.5
   ],
   [
-   "the",
-   22.52,
-   22.52
+   "lot",
+   8.5,
+   8.66
   ],
   [
-   "Democrat",
-   22.32,
-   22.52
+   "of",
+   8.66,
+   8.82
+  ],
+  [
+   "people",
+   8.82,
+   9.12
+  ],
+  [
+   "who",
+   9.12,
+   9.4
+  ],
+  [
+   "don't",
+   9.4,
+   9.62
+  ],
+  [
+   "even",
+   9.62,
+   9.78
+  ],
+  [
+   "take",
+   9.78,
+   10.02
+  ],
+  [
+   "Subway",
+   10.02,
+   10.36
+  ],
+  [
+   "these",
+   10.36,
+   10.62
+  ],
+  [
+   "days",
+   10.62,
+   10.92
+  ],
+  [
+   "because",
+   10.92,
+   11.36
+  ],
+  [
+   "of",
+   11.36,
+   11.66
   ]
  ],
  "entrevistador": "Don Lemon",
  "archivo": "clips/_auto/clip-the-don-lemon-show-20261208-0.mp3",
- "quien": "Angela Alsobrooks",
+ "quien": "",
  "canal": "The Don Lemon Show (Don Lemon)",
  "bando": "opositor",
- "titulo": "The Don Lemon Show (Don Lemon) · LEMON DROP: Trump Made \"Tons of Money\" Off Nvidia, Senator Says. Now She Wants Lutnick Und",
+ "titulo": "The Don Lemon Show (Don Lemon) · LIVE AT 5: Deadly Subway Attack Sparks Protests - Don Confronts Black-Asian Racial Tension",
  "url": "",
- "texto": "the people who put us in the crappy position we're in are called Republicans. Uh they are not called Democrats, so for whatever the ideological differences are between us, the fact of the matter is this, Democrats did something beautiful. We have a Muslim, Jew, Christian, we elected black, white, Latina, Native American, gay straight, um and disabled. They can't say they did any of that. So the Democrat",
- "tema": "Democratic identity politics vs Republicans",
+ "texto": "government keep telling us that New York City is getting better, getting safer and safer. We do not feel that. A lot of people who don't even take Subway these days because of",
+ "tema": "Subway crime and feeling unsafe in NYC",
  "nota": 8.0,
- "dur": 23.1,
- "fecha": "2026-12-08T18:29:34-03:00",
+ "dur": 11.8,
+ "fecha": "2026-12-09T00:44:29-03:00",
  "licencia": "podcast · fragmento con comentario"
 }
