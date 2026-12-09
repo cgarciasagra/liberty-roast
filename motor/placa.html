@@ -53,6 +53,12 @@ html,body{width:1080px;height:1350px;overflow:hidden}
 .chip{flex:1 1 0;min-width:0;background:#fff;color:#111;border-radius:12px;padding:8px 14px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:38px;line-height:1.06;text-transform:uppercase;overflow:hidden}
 #pie{display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:700;opacity:.85}
 #pie .te{font-family:Anton;font-size:34px;letter-spacing:2px;background:#fff;color:var(--ink);padding:8px 26px;border-radius:40px;opacity:1}
+.min #tag,.min #pie .te{display:none}
+.min.confoto #cuerpo{justify-content:flex-end;padding-bottom:10px}
+.min.confoto #foto:after{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.78) 68%,rgba(0,0,0,.95))}
+.min .frase{font-size:110px;line-height:1.0}
+.min #pie{font-size:22px;opacity:.75}
+.min #cred{top:180px;bottom:auto;right:64px}
 </style></head>
 <body><div id="P"><div id="bg"></div><div id="foto"></div><div id="rayas"></div>
 <div id="top"><div id="marca"><img id="logo" src="logo.png" alt=""><span id="marcaT"></span></div><div id="tag"></div></div>
@@ -72,8 +78,10 @@ const acento=s=>esc(s).replace(/\*([^*]+)\*/g,'<b>$1</b>');
 function h(cls,html){const e=document.createElement('div');e.className=cls;e.innerHTML=html;C.appendChild(e);return e}
 function aj(el,maxW,maxH,ini,min){let f=ini;el.style.fontSize=f+'px';while(f>min&&(el.scrollHeight>maxH||el.scrollWidth>maxW)){f-=3;el.style.fontSize=f+'px'}}
 const AJ=[],AJ2=[];
+const MIN=S.tipo!=='tierlist'&&S.simple!==false;if(MIN){P.classList.add('min');if(S.foto)P.classList.add('confoto')}
+const HMAX=S.foto?470:720;
 if(S.credito){const cr=document.createElement('div');cr.id='cred';cr.textContent=S.credito;document.getElementById('P').appendChild(cr)}
-if(S.contexto)AJ.push([h('ctx',acento(S.contexto)),950,170,44,30]);
+if(S.contexto&&!MIN)AJ.push([h('ctx',acento(S.contexto)),950,170,44,30]);
 if(S.tipo==='versus'){
   if(S.titulo)AJ.push([h('tit',acento(S.titulo)),950,250,100,50]);
   const w=h('vs','');[['A',S.opcion_a,''],['B',S.opcion_b,' d']].forEach(([k,t,d])=>{const l=document.createElement('div');l.className='lado'+d;l.innerHTML='<div class="k">'+k+'</div><div class="lt">'+esc(t)+'</div>';w.appendChild(l);AJ.push([l.querySelector('.lt'),370,260,64,30])});
@@ -87,8 +95,8 @@ if(S.tipo==='versus'){
   const w=h('vs','');[[S.izq,''],[S.der,' d']].forEach(([x,d])=>{const l=document.createElement('div');l.className='lado'+d;l.innerHTML='<div class="lt">'+esc(x.titulo)+'</div><div class="lv">'+esc(x.valor)+'</div>';w.appendChild(l);AJ.push([l.querySelector('.lv'),380,170,110,50]);AJ.push([l.querySelector('.lt'),380,150,52,28])});
   const v=document.createElement('div');v.className='circ';v.textContent='VS';w.appendChild(v);
 } else if(S.tipo==='frase'){
-  if(S.titulo)AJ.push([h('tit',acento(S.titulo)),950,200,64,40]);
-  AJ.push([h('frase',acento(S.frase||S.titulo)),960,560,130,60]);
+  if(S.titulo&&!MIN)AJ.push([h('tit',acento(S.titulo)),950,200,64,40]);
+  AJ.push([h('frase',acento(S.frase||S.titulo)),960,MIN?HMAX:560,MIN?120:130,54]);
 } else if(S.tipo==='tierlist'){
   C.classList.add('tl');
   if(S.titulo){const ti=h('tit',acento(S.titulo));C.insertBefore(ti,C.firstChild);AJ.push([ti,950,130,86,46])}
@@ -96,11 +104,13 @@ if(S.tipo==='versus'){
   (S.filas||[]).forEach(f=>{const r=document.createElement('div');r.className='fila';
     r.innerHTML='<div class="tk" style="background:'+(col[f.tier]||'#ccc')+'"><b>'+esc(f.letra||f.tier)+'</b><span>'+esc(f.nombre)+'</span></div><div class="chips">'+(f.items||[]).map(x=>'<div class="chip">'+esc(x)+'</div>').join('')+'</div>';
     w.appendChild(r);r.querySelectorAll('.chip').forEach(ch=>AJ2.push(ch))});
+} else if(MIN){
+  AJ.push([h('frase',acento(S.titulo||S.titular)),960,HMAX,120,54]);
 } else {
   const p=h('papel','<div class="cab">'+esc(S.medio||'News')+'<span>TODAY</span></div><div class="h"><mark>'+esc(S.titular||S.titulo)+'</mark></div>');
   AJ.push([p.querySelector('.h'),880,520,76,40]);
 }
-const q=h('preg',esc(S.pregunta));AJ.push([q,1000,260,84,40]);
+if(!MIN){const q=h('preg',esc(S.pregunta));AJ.push([q,1000,260,84,40])}
 Promise.all([...document.images].map(im=>im.complete?1:new Promise(r=>{im.onload=im.onerror=r}))).then(()=>document.fonts.ready).then(()=>{AJ.forEach(a=>aj(...a));AJ2.forEach(ch=>{let f=38;while(f>18&&(ch.scrollHeight>ch.clientHeight+1||ch.scrollWidth>ch.clientWidth+1)){f-=2;ch.style.fontSize=f+'px'}});
     window.__ready=true});
 </script></body></html>
