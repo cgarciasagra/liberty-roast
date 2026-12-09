@@ -185,11 +185,13 @@ WHAT PERFORMS BEST (measured on reference channels from both sides): a well-know
 or saying something explosive (3x the views), and CLASHES between two people (one firing back at the other: almost 4x).
 If the audio has one of those moments, it goes first.
 Give a score from 1 to 10 for how good it is for the reel (7 or more = worth it; be demanding).
-If nothing reaches 7, return {"nada": true}.
+If nothing reaches 7, return {"nada": true, "temas_del_tramo": [...]}.
+ALWAYS add "temas_del_tramo": 2 to 6 political or economic topics discussed in this segment
+(3 to 8 words each, IN ENGLISH, with proper names; e.g. "Trump tariffs on Canadian lumber"). It tells us what the shows talk about today.
 Return ONLY JSON: {"inicio": <second>, "fin": <second>, "nota": <1-10>, "texto": "<what is said, verbatim>",
 "quien": "<name of the speaker ONLY if the audio itself makes it crystal clear (they introduce themselves or are named right before); else empty>",
 "entrevistador": "<if it's an interview: name of the person asking the questions, ONLY if crystal clear from the audio; else empty>",
-"tema": "<what it's about, IN ENGLISH, 3 to 8 words>", "por_que": "<why it works, 1 line>"}
+"tema": "<what it's about, IN ENGLISH, 3 to 8 words>", "por_que": "<why it works, 1 line>", "temas_del_tramo": ["...", "..."]}
 
 TRANSCRIPT:
 %s""" % (int((segs[-1][1] if segs else 0) / 60) or 1, prog, r["radio"], cuando, r.get("bando", "afin"), texto)
@@ -211,7 +213,7 @@ TRANSCRIPT:
     except Exception:
         pass
     k = prompt.rfind("\n\nTRANSCRIP")
-    multi = '\n\nIMPORTANT: if this segment has MORE than one good clip (rating 7 or more), do NOT pick only one: return {"fragmentos": [{...}, {...}]} with up to 3, best first, not overlapping, each with all the fields (inicio, fin, nota, texto, quien, entrevistador, tema, por_que). That way an almost-as-good clip is not lost.'
+    multi = '\n\nIMPORTANT: if this segment has MORE than one good clip (rating 7 or more), do NOT pick only one: return {"fragmentos": [{...}, {...}], "temas_del_tramo": [...]} with up to 3, best first, not overlapping, each with all the fields (inicio, fin, nota, texto, quien, entrevistador, tema, por_que). That way an almost-as-good clip is not lost.'
     prompt = prompt[:k] + multi + prompt[k:] if k > 0 else prompt + multi
     return clips._gemini_json(prompt, c), prog
 
@@ -244,6 +246,14 @@ def procesar_tramo(r, ruta, n_tramo, c):
             log("Radio %s tramo %d: casi no hay palabras (música o tanda)" % (r["radio"], n_tramo)); return None
         cuando = hora_ar().strftime("%d/%m a las %H:%M")
         elec, prog = _elegir(r, segs, cuando, c)
+        try:     # what was discussed in this segment, clip or not: feeds today's topic list
+            if isinstance(elec, dict) and elec.get("temas_del_tramo"):
+                from . import temario
+                with _lock:
+                    temario.guardar_temas("%s, %s" % (prog, r["radio"]), elec["temas_del_tramo"])
+                    _subir("Show topics: " + r["radio"])
+        except Exception as e:
+            log("Radio %s: temas del tramo no guardados (%s)" % (r["radio"], str(e)[:100]))
         frags = _fragmentos(elec, float(c.get("clips", {}).get("nota_minima_radio", 7)))
         if not frags:
             log("Radio %s tramo %d: nada que valga la pena (nota %s)" % (r["radio"], n_tramo, elec.get("nota", "—") if isinstance(elec, dict) else "—")); return None

@@ -302,7 +302,7 @@ def marcar_titular(g, n, c):
     from .voz import conf_titular
     from .comun import idioma_mal
     T = conf_titular(c)
-    if not T.get("activo") or g.get("es_humor") or not n.get("titulo") or n.get("id") in (None, "", "largo"):
+    if not T.get("activo") or g.get("es_humor") or not n.get("titulo") or n.get("id") in (None, "", "largo") or n.get("de_radio"):
         return
     real = re.sub(r"\s+[-|–]\s+[^-|–]{2,40}$", "", str(n["titulo"])).strip()      # "… - Infobae" → sin el medio
     np_ = len(real.split())
@@ -703,6 +703,11 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
         if not datos.get("actualizado") or (ahora() - desde_iso(datos["actualizado"])).total_seconds() > frescura:
             noticias.main()
         cands = noticias.candidatas(est)
+        try:     # what the shows/podcasts are talking about goes up; what was just used goes down
+            from . import temario
+            cands = temario.ajustar(cands, est, c)
+        except Exception as e:
+            log("Temario no aplicado:", str(e)[:150])
     from . import imagenes
     try:
         cat = imagenes.preparar()
@@ -716,6 +721,14 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
     except Exception as e:
         log("Clips no disponibles:", str(e)[:150])
     elec = guion.elegir_estilo(est, c)
+    if elec.get("angulo") == "clip" and not (forzar_cands or guion_dado or prueba):
+        try:     # real-audio reel: built AROUND the best clip (before, the topic was already chosen and the clip was left out)
+            from . import temario
+            cc = temario.con_clip(cands, c)
+            if cc:
+                cands = cc
+        except Exception as e:
+            log("Temario con clip no aplicado:", str(e)[:150])
     elec["imagenes"] = "con"   # decisión del dueño: siempre con imágenes de apoyo (propias o de bancos libres)
     # día flojo de noticias: en vez de un reel tibio, humor (cuentito o chiste sobre un condenado K)
     if not (forzar_cands or guion_dado) and (not cands or max(n.get("puntaje", 0) for n in cands) < c["noticias"].get("puntaje_minimo_noticia", 0.35)):

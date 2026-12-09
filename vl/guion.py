@@ -225,6 +225,10 @@ def verificar(g, noticia, dur_tipo, c):
         fuente += " " + " ".join(_cc[b["clip"]]["texto"] for b in beats if b.get("visual") == "clip" and b.get("clip") in _cc)
     except Exception:
         pass
+    if noticia.get("clip_obligatorio") and not any(b.get("visual") == "clip" and b.get("clip") == noticia["clip_obligatorio"] for b in beats):
+        prob.append("This is a REAL-AUDIO reel: it must use clip %s (block {\"visual\": \"clip\", \"clip\": \"%s\"}, with all its parts)." % (noticia["clip_obligatorio"], noticia["clip_obligatorio"]))
+    if noticia.get("de_radio") and any(b.get("visual") == "titular" for b in beats):
+        prob.append("There is no news article on this topic: don't use the 'titular' block.")
     hechos = " ".join(c["ia"].get("hechos_historicos", [])) + " " + calendario() + " " + _datos_hoy()
     nums_fuente = {_num_norm(n) for n in _numeros(_con_cifras(fuente + " " + hechos))}
     g0 = norm(str(beats[0].get("voz", "")) + " " + str(g.get("gancho_pantalla", "")))
@@ -413,12 +417,23 @@ def _prompt(cands, elec, est, problemas=None, previo=None):
         marca = " [OPPOSITION]" if any(f in opos for f in n["fuentes"]) else ""
         partes.append("[%d]%s POTENTIAL %.2f · %s · %s (%d outlets) · topic: %s\n    Summary: %s\n    Other headlines: %s" % (
             i, marca, n.get("puntaje", 0), n["titulo"], ", ".join(n["fuentes"][:4]), len(n["fuentes"]), n["tema"], n.get("resumen") or "-", " | ".join(n.get("otros_titulos", [])) or "-"))
+        if n.get("en_radio"):
+            partes.append("    BEING DISCUSSED ON SHOWS TODAY: " + ", ".join(n["en_radio"]) + " (people have this on their minds)")
         if n.get("pista_video"):
             partes.append("    VIRAL VIDEO ON THIS TOPIC (watched by our AI; use it ONLY to pick the angle and the hook, NOT as a source: "
                           "facts and quotes must come from the story): " + n["pista_video"][:900])
     if elec.get("angulo") == "clip":
         from . import clips
-        partes += ["", clips.para_el_guion(clips.disponibles())]
+        _ob = cands[0].get("clip_obligatorio") if cands else None
+        _cat_cl = clips.catalogo()
+        if _ob in _cat_cl:
+            partes += ["", clips.para_el_guion({_ob: _cat_cl[_ob]}),
+                       "MANDATORY: this reel is built AROUND this clip (%s): it must play, all its parts, and the rest of the script answers it." % _ob]
+            if cands[0].get("de_radio"):
+                partes += ["There is no news article about this: the only known facts are what was said on air (in the clip text). "
+                           "Don't make up facts that aren't there or in the FACTS/DATA below, and do NOT use the 'titular' block (there's no article to show)."]
+        else:
+            partes += ["", clips.para_el_guion(clips.disponibles())]
     partes += ["", "CALENDAR (don't do year math yourself; use this): " + calendario()]
     _dh = _datos_hoy(lista=True)
     if _dh:
