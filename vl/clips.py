@@ -252,6 +252,8 @@ def buscar_nuevos(c=None, maximo=1, presupuesto_seg=300):
             try:
                 meta = json.loads(_ytdlp(["-J", "--skip-download", url], 90))
                 vistos.add(vid)
+                if f.get("solo_canales") and meta.get("channel_id") not in f["solo_canales"]:
+                    continue      # source by search (a show): only the official channel, never third-party reuploads
                 fecha = meta.get("timestamp") or 0
                 if fecha and (time.time() - fecha) > C.get("horas", 48) * 3600:
                     continue

@@ -43,6 +43,8 @@ TXT = {
                   "NO es fuente de datos; nunca copies títulos ni frases; si algo no se puede respaldar con la noticia, no lo uses):",
         "temas": "- Temas que rinden", "ganchos": "- Ganchos que rinden", "indig": "- Lo que más indigna (genera comentarios)",
         "usar": "- Cómo usarlo a nuestro favor", "evitar": "- Evitar",
+        "rasgos": "- Rasgos de título MEDIDOS en %d videos de los referentes (vistas contra el promedio de su propio canal)",
+        "mas": "rinde %.0f%% más", "menos": "rinde %.0f%% menos",
     },
     "en": {
         "sistema": "You are a social media audience analyst for an American politics humor page run from Argentina. "
@@ -65,6 +67,8 @@ TXT = {
                   "never copy titles or phrases; if the news doesn't back something, don't use it):",
         "temas": "- Topics that perform", "ganchos": "- Hooks that perform", "indig": "- What angers people most (drives comments)",
         "usar": "- How to use it in our favor", "evitar": "- Avoid",
+        "rasgos": "- Title traits MEASURED on %d reference videos (views vs. each channel's own median)",
+        "mas": "performs %.0f%% better", "menos": "performs %.0f%% worse",
     },
 }
 
@@ -322,6 +326,59 @@ def instagram(c, estado):
     return out
 
 
+# ---------------------------------------------------------------- rasgos de título (estadística, sin IA)
+def _mayus(t):
+    l = re.sub(r"[^A-Za-zÁÉÍÓÚÑÜáéíóúñü]", "", t)
+    return bool(l) and sum(ch.isupper() for ch in l) / len(l) > 0.7
+
+
+RASGOS = {
+    "es": {
+        "nombra a Milei": lambda t: re.search(r"\bmilei\b", t, re.I),
+        "pregunta (¿...?)": lambda t: "?" in t,
+        "cifra o número": lambda t: re.search(r"\d", t),
+        "cita textual entre comillas": lambda t: re.search(r'["“”]', t),
+        "emoji o 🚨": lambda t: re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", t),
+        "casi todo en MAYÚSCULAS": _mayus,
+        "título corto (45 letras o menos)": lambda t: len(t) <= 45,
+        "verbo de choque (estalló, destrozó, humilló...)": lambda t: re.search(r"estall|destroz|humill|explot|liquid|aplast|bomba|furi", t, re.I),
+        "nombre propio de otra figura": lambda t: re.search(r"\b(kicillof|cristina|cfk|massa|macri|bullrich|caputo|adorni|villarruel|karina|grabois|moyano)\b", t, re.I),
+    },
+    "en": {
+        "names Trump": lambda t: re.search(r"\btrump\b", t, re.I),
+        "question (?)": lambda t: "?" in t,
+        "number or figure": lambda t: re.search(r"\d", t),
+        "direct quote in quotation marks": lambda t: re.search(r'["“”]', t),
+        "emoji": lambda t: re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", t),
+        "mostly ALL CAPS": _mayus,
+        "short title (45 chars or less)": lambda t: len(t) <= 45,
+        "clash verb (destroys, slams, wrecks...)": lambda t: re.search(r"destroy|slam|wreck|obliterat|humiliat|melts? down|epic|torch", t, re.I),
+        "names another figure": lambda t: re.search(r"\b(biden|harris|newsom|aoc|obama|pelosi|vance|musk|schumer|mamdani)\b", t, re.I),
+    },
+}
+
+
+def rasgos(todos, idioma="es", minimo=8):
+    """Qué rasgos de título acompañan a los videos que rinden por encima de SU canal (media geométrica de x_promedio).
+    Solo informa diferencias claras (≥20%) y con al menos `minimo` videos de cada lado: es medición, no opinión."""
+    vs = [v for v in todos if v.get("x_promedio") and v.get("titulo")]
+    if len(vs) < 3 * minimo:
+        return {"n": len(vs), "rasgos": []}
+    import math
+    gm = lambda a: math.exp(sum(math.log(max(v["x_promedio"], 0.01)) for v in a) / len(a))
+    out = []
+    for nombre, f in RASGOS.get(idioma, RASGOS["es"]).items():
+        con = [v for v in vs if f(v["titulo"])]
+        sin = [v for v in vs if not f(v["titulo"])]
+        if len(con) < minimo or len(sin) < minimo:
+            continue
+        lift = gm(con) / gm(sin)
+        if abs(lift - 1) >= 0.2:
+            out.append({"rasgo": nombre, "efecto": round(lift, 2), "con": len(con), "sin": len(sin)})
+    out.sort(key=lambda x: -abs(math.log(x["efecto"])))
+    return {"n": len(vs), "rasgos": out}
+
+
 # ---------------------------------------------------------------- análisis
 def _para_ia(items):
     lin = []
@@ -366,6 +423,10 @@ def estudiar(c=None, forzar=False):
     res = {"fecha": iso(), "fuentes": estado, "con_comentarios": con_comentarios,
            "destacados": [{k: v.get(k) for k in ("red", "canal", "bando", "titulo", "x_promedio", "x_debate", "vistas", "likes", "comentarios", "polemica", "url", "visto")}
                           for v in items[:30]]}
+    try:
+        res["titulos"] = rasgos(todos, _idioma(c))
+    except Exception as e:
+        log("Estudio: no se pudieron medir los rasgos de título:", str(e)[:150])
     if items and os.environ.get("GEMINI_API_KEY"):
         from . import guion
         t = TXT[_idioma(c)]
@@ -406,6 +467,11 @@ def para_el_guion(e=None, c=None):
         lin.append(t["usar"] + ": " + " | ".join(a["como_usarlo"][:5]))
     if a.get("evitar"):
         lin.append(t["evitar"] + ": " + " | ".join(a["evitar"][:4]))
+    r = e.get("titulos") or {}
+    if r.get("rasgos"):
+        lin.append((t["rasgos"] % r["n"]) + ": " + " | ".join(
+            "%s → %s" % (x["rasgo"], (t["mas"] if x["efecto"] > 1 else t["menos"]) % (abs(x["efecto"] - 1) * 100))
+            for x in r["rasgos"][:6]))
     return "\n".join(lin)
 
 
