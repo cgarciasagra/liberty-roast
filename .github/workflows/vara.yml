@@ -31,7 +31,8 @@ on:
         description: "Para 'borrar': número de issue o id · Para 'autorizar-youtube-codigo': la dirección que dejó Google (oauthplayground/?code=...)"
         required: false
         default: ""
-concurrency: { group: liberty, cancel-in-progress: false }
+# autorizar YouTube no hace fila detrás de un reel: el código de Google vence en minutos
+concurrency: { group: "${{ startsWith(github.event.inputs.tarea || '', 'autorizar') && 'liberty-autorizar' || 'liberty' }}", cancel-in-progress: false }
 jobs:
   tarea:
     runs-on: ubuntu-latest
