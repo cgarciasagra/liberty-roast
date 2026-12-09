@@ -233,6 +233,15 @@ def _fotos_clip(rid, b, cat):
                 (nom.split(" (")[0] for nom, (k, _) in PERSONAS.items() if k == clave), clave)
             nomb.append((seg, n, etiqueta))
             usar.append(n)
+    # las caras del clip se agregan después de la verificación del guion: se verifican acá (doble revisión, o no salen)
+    if not os.environ.get("VL_PRUEBA"):
+        ok_f = {}
+        for x in dict.fromkeys(usar):
+            ok_f[x] = imagenes.verificada(x, cat, imagenes.persona_de(x, cat), b.get("texto", "")[:300])
+        principal = [x for x in principal if ok_f.get(x)]
+        host = host if host and ok_f.get(host) else None
+        nomb = [(sg, x, et) for sg, x, et in nomb if ok_f.get(x)]
+        usar = [x for x in usar if ok_f.get(x)]
     r2 = imagenes.copiar_al_motor(rid, {"beats": [{"imagen": x} for x in usar]}, cat)
     b["imgs"] = [r2[x] for x in principal if x in r2]
     # el círculo fijo de quien habla: mejor una foto de cara (no un recorte de cuerpo entero)
@@ -538,8 +547,10 @@ const y=t.querySelector('.y');if(y){let g=86;y.style.whiteSpace='nowrap';while(g
     finally:
         os.remove(pag)
     ok, motivo = revisar_portada(destino, texto, c)
-    if ok is False:
-        log("🚫 Portada objetada por la IA (%s)%s" % (motivo, ": pruebo una más simple" if not _intento else ": va sin portada propia"))
+    if ok is True:      # doble verificación: una segunda revisión independiente (otro modelo) tiene que estar de acuerdo
+        ok, motivo = revisar_portada(destino, texto, c, salto=1)
+    if ok is not True:  # objetada o sin poder revisarse: no se publica una portada sin confirmar
+        log("🚫 Portada %s (%s)%s" % ("objetada por la IA" if ok is False else "sin confirmar", motivo, ": pruebo una más simple" if not _intento else ": va sin portada propia"))
         if not _intento:
             return portada_reel(rid, spec, g, c, destino, 1, set(_evitar) | {a, bb})
         try:
@@ -551,7 +562,7 @@ const y=t.querySelector('.y');if(y){let g=86;y.style.whiteSpace='nowrap';while(g
     return True
 
 
-def revisar_portada(ruta, texto, c):
+def revisar_portada(ruta, texto, c, salto=0):
     """La IA mira la portada terminada antes de publicarla (09/12: salió una con el cartel de desaparecidos de 'Nunca Más'
     y un homónimo en un reel de humor). (True|False|None, motivo)."""
     try:
@@ -568,7 +579,7 @@ def revisar_portada(ruta, texto, c):
                   "tiene errores de ortografía en nombres conocidos; si alguna foto está espejada o al revés (carteles o letras invertidas); o si la cara marcada no corresponde a lo que dice el texto. "
                   "Una crítica política dura a un político con su foto real SÍ está bien." % texto)
         txt = _gemini_vision([{"inlineData": {"mimeType": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode()}},
-                              {"text": pedido}], c)
+                              {"text": pedido}], c, salto=salto)
         m = re.search(r"\{.*\}", txt, re.S)
         j = json.loads(m.group(0)) if m else {}
         if "ok" not in j:
@@ -673,6 +684,10 @@ def noticia_prueba():
 
 def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_cands=None, guion_dado=None, extra=None):
     """forzar_cands: usar esas noticias (modo ola). guion_dado: (guion, noticia, info) ya escrito (resumen semanal)."""
+    if prueba or muestra:        # prueba/muestra no se publican: no gastan verificaciones de fotos de los clips
+        os.environ["VL_PRUEBA"] = "1"
+    else:
+        os.environ.pop("VL_PRUEBA", None)
     if forzar_cands or guion_dado:
         cands = list(forzar_cands or [guion_dado[1]])
     elif prueba:
@@ -729,12 +744,23 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
     if not guion_dado:
         marcar_titular(g, n, c)
     partes, palabras, tiempos, fin = grabar(g, voz_id, rid, c, sin_voz=prueba and not _hay_tts())
-    if not prueba and not muestra and os.environ.get("GEMINI_API_KEY"):
-        try:   # último control: la IA mira cada foto (que sea la persona correcta y tenga que ver con lo que se dice)
+    if not prueba and not muestra:
+        # último control: cada foto la confirman DOS revisiones independientes (que sea la persona correcta, que tenga que ver
+        # con lo que se dice, nada ofensivo). Regla del dueño: lo que no está corroborado NO se publica. Si la verificación
+        # no se puede hacer, el reel sale sin fotos (las tomas de video ya vienen aprobadas por la IA y por el dueño).
+        try:
             from . import imagenes as _im
+            if not os.environ.get("GEMINI_API_KEY"):
+                raise RuntimeError("sin clave de IA para verificar")
             _im.verificar_fotos(g, _im.catalogo(), c, n.get("titulo", ""))
         except Exception as e:
-            log("Verificación de fotos no disponible:", str(e)[:150])
+            log("🔍 Verificación de fotos no disponible (%s): el reel sale SIN fotos" % str(e)[:150])
+            for _b in g.get("beats", []):
+                if not str(_b.get("imagen", "")).startswith("toma-"):
+                    _b.pop("imagen", None)
+                _b["extras"] = [x for x in (_b.get("extras") or []) if str(x).startswith("toma-")] or None
+                if not _b["extras"]:
+                    _b.pop("extras")
     spec = armar_spec(rid, g, n, tiempos, palabras, fin, tema, c)
     cat = imagenes.catalogo()   # incluye las fotos de apoyo que se bajaron para este guion
     rutas = imagenes.copiar_al_motor(rid, g, cat) if cat else {}

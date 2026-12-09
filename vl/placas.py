@@ -159,8 +159,15 @@ def elegir_foto(est, n, p=None):
             log("Bancos de imágenes no disponibles:", e)
         if elegida:
             cat = imagenes.catalogo()
+    if elegida and not os.environ.get("VL_PRUEBA"):
+        # regla del dueño: ninguna foto sin corroborar. Doble revisión independiente; si no pasa, se prueban otras de la
+        # misma persona y si ninguna queda confirmada, la placa va sin foto.
+        cat = imagenes.catalogo()
+        clave = imagenes.persona_de(elegida, cat)
+        opciones = [elegida] + ([k for k in imagenes.alternativas(clave, cat) if k != elegida][:3] if clave else [])
+        elegida = next((k for k in opciones if k in cat and imagenes.verificada(k, cat, clave, textos[:300])), None)
     if not elegida:
-        log("Placa sin foto: ninguna foto corresponde a esta noticia")
+        log("Placa sin foto: ninguna foto corresponde a esta noticia o quedó confirmada por la doble verificación")
         return None, None
     import glob, shutil
     cat = imagenes.catalogo()
@@ -199,6 +206,10 @@ def render(pid, spec, destino):
 
 def producir(prueba=False, muestra=False):
     c, est = cfg(), leer_estado()
+    if prueba or muestra:
+        os.environ["VL_PRUEBA"] = "1"
+    else:
+        os.environ.pop("VL_PRUEBA", None)
     P = c.get("placas", {})
     if (c.get("pausado") or not P.get("activo", True)) and not (prueba or muestra):
         log("Placas desactivadas."); return None

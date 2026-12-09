@@ -102,14 +102,19 @@ Devolvé SOLO JSON: {"reglas": ["<6 a 8 reglas concretas y aplicables, la más i
 _MALAS = set()
 
 
-def _gemini_vision(partes, c):
-    """Gemini con imágenes. Prueba las 3 claves (si una no sirve o se quedó sin cupo, sigue con la otra)."""
+def _gemini_vision(partes, c, salto=0):
+    """Gemini con imágenes. Prueba las 3 claves (si una no sirve o se quedó sin cupo, sigue con la otra).
+    salto=1, 2…: empieza por OTRO modelo y otra clave. Así la segunda revisión de una foto la hace un modelo distinto
+    (dos opiniones independientes, no la misma IA dos veces)."""
     claves = [k for k in (os.environ.get(n, "").strip() for n in ("GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GEMINI_API_KEY")) if k and k not in _MALAS]
     if not claves:
         raise RuntimeError("sin claves de Gemini válidas")
+    claves = claves[salto % len(claves):] + claves[:salto % len(claves)]
+    modelos = list(c["ia"]["modelos_gemini"][:4])
+    modelos = (modelos[salto % len(modelos):] + modelos[:salto % len(modelos)])[:3] if modelos else []
     err = None
     for key in claves:
-        for modelo in c["ia"]["modelos_gemini"][:3]:
+        for modelo in modelos:
             try:
                 r = requests.post("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo,
                                   json={"contents": [{"parts": partes}], "generationConfig": {"temperature": 0.3}},

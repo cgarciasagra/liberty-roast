@@ -692,9 +692,15 @@ def miniatura(rid, ep, cat, tema, c, destino):
     m = ep.get("miniatura") or {}
     im = m.get("imagen") if m.get("imagen") in cat else None
     im = im or _foto_mini(m.get("quien"), cat)
+    _conf = lambda x: bool(x) and (bool(os.environ.get("VL_PRUEBA")) or
+                                   imagenes.verificada(x, cat, imagenes.persona_de(x, cat), str(ep.get("titulo", ""))[:300]))
+    if im and not _conf(im):      # doble verificación: si no queda confirmada, se usa una cara ya verificada del episodio
+        im = None
     if not im:   # cualquier cara del episodio antes que una miniatura sin cara
         im = next((x.get("imagen") for x in (ep.get("_beats") or []) if x.get("imagen") in cat and imagenes.persona_de(x["imagen"], cat)), None)
     riv = _foto_mini(m.get("rival"), cat, evitar=(im,)) if m.get("rival") else None
+    if riv and not _conf(riv):
+        riv = None
     rutas = imagenes.copiar_al_motor(rid, {"beats": [{"imagen": x} for x in (im, riv) if x]}, cat)
     cara = (rutas[im], cat[im].get("tipo") != "recorte") if im in rutas else None
     rival = (rutas[riv], cat[riv].get("tipo") != "recorte") if riv in rutas else None
@@ -758,15 +764,19 @@ def miniatura(rid, ep, cat, tema, c, destino):
     buenas = []
     for lay, ruta in hechas:
         ok, motivo = revisar_portada(ruta, texto, c)
-        if ok is False:
-            log("🚫 Miniatura '%s' objetada: %s" % (lay, motivo))
+        if ok is True:      # doble verificación: otra revisión independiente (otro modelo)
+            ok, motivo = revisar_portada(ruta, texto, c, salto=1)
+        if ok is not True:
+            log("🚫 Miniatura '%s' %s: %s" % (lay, "objetada" if ok is False else "sin confirmar", motivo))
         else:
             buenas.append((lay, ruta))
-    if buenas and len(buenas) < len(hechas):
-        for lay, ruta in hechas:
-            if (lay, ruta) not in buenas and os.path.exists(ruta):
-                os.remove(ruta)
-        hechas = buenas
+    for lay, ruta in hechas:
+        if (lay, ruta) not in buenas and os.path.exists(ruta):
+            os.remove(ruta)
+    if not buenas:   # antes, si TODAS eran objetadas, se usaban igual. Ahora: sin miniatura confirmada, no hay miniatura propia
+        log("🚫 Ninguna miniatura quedó confirmada: el episodio sale con el cuadro que elija la plataforma")
+        return None
+    hechas = buenas
     k = portadas.elegir([r for _, r in hechas], str(ep.get("titulo", "")), c) if len(hechas) > 1 else 0
     ep["_miniatura_layout"] = hechas[k][0]
     os.replace(hechas[k][1], destino)
@@ -910,6 +920,10 @@ def descripcion(ep, capitulos, items, marcas, c, idi):
 
 # ---------------------------------------------------------------------------
 def producir(prueba=False):
+    if prueba:
+        os.environ["VL_PRUEBA"] = "1"
+    else:
+        os.environ.pop("VL_PRUEBA", None)
     from . import producir as P, imagenes, aprender
     c, est = cfg(), leer_estado()
     L, idi = conf(c), estudio._idioma(c)
@@ -958,11 +972,20 @@ def producir(prueba=False):
     os.makedirs(SALIDA, exist_ok=True)
     partes, palabras, tiempos, fin, voz_id = grabar(g, marcas, rid, c, sin_voz=prueba and not P._hay_tts())
     tema = os.environ.get("VL_TEMA") or aprender.elegir(est, "tema_visual", c["video"]["temas_visuales"])
-    if os.environ.get("GEMINI_API_KEY"):
-        try:   # último control: la IA mira cada foto (que sea la persona correcta y tenga que ver con lo que se dice)
-            cat = imagenes.verificar_fotos(g, cat, c, str(ep.get("titulo", "")), presupuesto=120)
+    if not prueba:
+        # regla del dueño: ninguna foto sin corroborar (doble revisión independiente). Si no se puede verificar, sin fotos.
+        try:
+            if not os.environ.get("GEMINI_API_KEY"):
+                raise RuntimeError("sin clave de IA para verificar")
+            cat = imagenes.verificar_fotos(g, cat, c, str(ep.get("titulo", "")), presupuesto=240)
         except Exception as e:
-            log("Verificación de fotos no disponible:", str(e)[:150])
+            log("🔍 Verificación de fotos no disponible (%s): el episodio sale SIN fotos" % str(e)[:150])
+            for _b in g.get("beats", []):
+                if not str(_b.get("imagen", "")).startswith("toma-"):
+                    _b.pop("imagen", None)
+                _b["extras"] = [x for x in (_b.get("extras") or []) if str(x).startswith("toma-")] or None
+                if not _b["extras"]:
+                    _b.pop("extras")
     spec = P.armar_spec(rid, g, pseudo, tiempos, palabras, fin, tema, c)
     spec["formato"] = "h"
     # cartel de apertura: "RESUMEN DEL DÍA · MARTES 8 DE DICIEMBRE" (los primeros segundos: el espectador sabe qué está viendo)
@@ -1065,6 +1088,8 @@ def publicar(rid, video, mini):
                 log("No pude agregar el episodio a la lista (se reintenta en la próxima corrida):", str(e)[:160])
                 v["lista_pendiente"] = L.get("lista", "Daily Episodes")
             try:
+                if not mini:
+                    raise RuntimeError("no hay miniatura confirmada")
                 youtube.miniatura(vid, mini)
             except Exception as e:
                 log("No pude poner la miniatura (¿canal sin verificar por teléfono?):", str(e)[:200])
@@ -1104,7 +1129,9 @@ def publicar(rid, video, mini):
     # el archivo queda en GitHub para bajarlo (y subirlo a mano si YouTube todavía no lo acepta por la API)
     if github.activo():
         try:
-            a = github.subir_asset(video); github.subir_asset(mini)
+            a = github.subir_asset(video)
+            if mini:
+                github.subir_asset(mini)
             v["descarga"] = a["browser_download_url"]
             enlaces = (["🕑 Programado para salir: %s (hora Argentina)" % v["programado"][11:16]] if v.get("programado") else [])
             if v.get("youtube_id") and not v.get("youtube_privado"):
@@ -1117,13 +1144,13 @@ def publicar(rid, video, mini):
             github.avisar("🎬 Episodio largo · " + v["titulo"][:70],
                           "**Duración:** %s\n\n%s\n\n[⬇️ Video](%s) · [🖼️ Miniatura](%s)\n\n**Título:** %s\n\n**Descripción:**\n```\n%s\n```%s" % (
                               _mmss(v["duracion"]), "\n".join(enlaces) or "No se publicó en ninguna red (mirá el detalle en Actions).",
-                              a["browser_download_url"], a["browser_download_url"].replace(os.path.basename(video), os.path.basename(mini)),
+                              a["browser_download_url"], a["browser_download_url"].replace(os.path.basename(video), os.path.basename(mini)) if mini else "(sin miniatura confirmada)",
                               v["titulo"], v["descripcion"], nota))
         except Exception as e:
             log("No pude subir el episodio a GitHub:", str(e)[:200])
     guardar(d)
     for f in (video, mini, video.replace(".mp4", ".jpg")):
-        if os.path.exists(f):
+        if f and os.path.exists(f):
             os.remove(f)
 
 
@@ -1195,6 +1222,8 @@ def reintentar_miniaturas(c):
             ep["miniatura"]["quien"] = m.group(1) if m else ""
         try:
             jpg = miniatura(v["id"] + "-r", ep, cat, "leon", c, os.path.join(SALIDA, v["id"] + "-mini.jpg"))
+            if not jpg:
+                raise RuntimeError("ninguna miniatura quedó confirmada")
             youtube.miniatura(v["youtube_id"], jpg)
             v.pop("miniatura_pendiente", None)
             v["miniatura_layout"] = ep.get("_miniatura_layout", "")

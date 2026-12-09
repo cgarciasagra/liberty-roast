@@ -854,11 +854,12 @@ def _mirar(im, cat, texto, clave, c, memo, cuenta):
     if not os.path.exists(ruta):
         return False
     llave = "%s|%s" % (im, clave or "")
-    if clave and llave in memo:             # que una foto ES tal persona no cambia: se recuerda
-        return memo[llave]
+    if clave and memo.get(llave) is False:              # un rechazo no cambia: se recuerda
+        return False
+    if clave and memo.get(llave + "|v2") is True:       # ya la confirmaron DOS revisiones independientes
+        return True
     if cuenta[0] <= 0:
-        return None
-    cuenta[0] -= 1
+        return None                                    # sin revisar = no se publica (ver verificar_fotos)
     from .portadas import _gemini_vision
     partes = [{"inlineData": {"mimeType": "image/jpeg", "data": _b64(ruta)}}]
     if clave:
@@ -880,31 +881,62 @@ def _mirar(im, cat, texto, clave, c, memo, cuenta):
                   "memoriales, muerte, heridos, niños, desnudos) o la foto está espejada o al revés (letras o carteles invertidos)? Respondé SOLO un JSON {\"es\": true|false, \"ofensiva\": true|false, "
                   "\"motivo\": \"...\"}." % texto[:400])
     partes.append({"text": pedido})
-    j, err = {}, ""
-    for intento in range(3):      # si la IA está saturada o sin cupo un momento, se espera y se vuelve a mirar
-        try:
-            txt = _gemini_vision(partes, c)
-            m = re.search(r"\{.*\}", txt, re.S)
-            j = json.loads(m.group(0)) if m else {}
-            break
-        except Exception as e:
-            err = str(e)[:120]
-            import time
-            time.sleep(15 * (intento + 1))
-    else:
-        log("No pude mirar la foto %s: %s" % (im, err))
-        return None
-    if "es" not in j:
-        return None
-    ok = bool(j.get("es")) and not j.get("ofensiva")
+
+    def una(salto):
+        """Una revisión. salto 0 y 1 = modelos y claves distintos (opiniones independientes)."""
+        if cuenta[0] <= 0:
+            return None, "sin presupuesto"
+        cuenta[0] -= 1
+        err = ""
+        for intento in range(3):      # si la IA está saturada o sin cupo un momento, se espera y se vuelve a mirar
+            try:
+                txt = _gemini_vision(partes, c, salto=salto)
+                m = re.search(r"\{.*\}", txt, re.S)
+                j = json.loads(m.group(0)) if m else {}
+                if "es" not in j:
+                    return None, "sin respuesta clara"
+                return bool(j.get("es")) and not j.get("ofensiva"), str(j.get("motivo", ""))[:120]
+            except Exception as e:
+                err = str(e)[:120]
+                import time
+                time.sleep(15 * (intento + 1))
+        return None, err
+
+    # DOBLE VERIFICACIÓN (regla del dueño, 09/12): una foto sale solo si DOS revisiones independientes dicen que sí.
+    # Si cualquiera dice que no, se rechaza. Si alguna no se pudo hacer, queda sin confirmar y NO se publica.
+    n = max(2, int((c.get("verificacion") or {}).get("confirmaciones", 2)))
+    for k in range(n):
+        ok, motivo = una(k)
+        if ok is None:
+            log("🔍 Foto %s sin confirmar (revisión %d de %d: %s): no se usa" % (im, k + 1, n, motivo))
+            return None
+        if not ok:
+            if clave:
+                memo[llave] = False
+            log("🔍 Foto rechazada %s en la revisión %d de %d (%s): %s" % (im, k + 1, n, _nombre_de(clave) if clave else "escena", motivo))
+            return False
     if clave:
-        memo[llave] = ok
-    if not ok:
-        log("🔍 Foto rechazada %s (%s): %s" % (im, _nombre_de(clave) if clave else "escena", str(j.get("motivo", ""))[:120]))
-    return ok
+        memo[llave + "|v2"] = True
+    return True
 
 
-def verificar_fotos(g, cat, c, contexto="", presupuesto=40):
+def verificada(im, cat, clave=None, texto="", c=None, presupuesto=6):
+    """True solo si la foto quedó confirmada por las revisiones independientes (para los lugares fuera del guion:
+    caras de los clips de audio, fondo de las placas)."""
+    from .comun import leer_json, guardar_json, cfg
+    c = c or cfg()
+    memo = leer_json(_VERIF, {})
+    try:
+        ok = _mirar(im, cat, texto, clave, c, memo, [presupuesto])
+    except Exception as e:
+        log("🔍 No pude verificar %s: %s" % (im, str(e)[:100])); ok = None
+    guardar_json(_VERIF, dict(list(memo.items())[-5000:]))
+    return ok is True
+
+
+
+
+def verificar_fotos(g, cat, c, contexto="", presupuesto=120):   # 2 revisiones por foto
     """ÚLTIMO CONTROL antes de armar el video: cada foto (la principal de cada bloque y las extra) la mira la IA.
     - foto de una persona → se compara con una foto propia de esa persona: tiene que ser ella (no un homónimo);
     - foto de un lugar u objeto → tiene que tener que ver con lo que se dice en ese momento;
@@ -929,7 +961,7 @@ def verificar_fotos(g, cat, c, contexto="", presupuesto=40):
                 if k in probadas:
                     continue
                 probadas.add(k)
-                if _mirar(k, cat, texto, clave, c, memo, cuenta):
+                if _mirar(k, cat, texto, clave, c, memo, cuenta) is True:
                     cambios += 1
                     log("🔍 Cambié %s por %s (sí es %s)" % (im, k, _nombre_de(clave)))
                     return k
@@ -944,7 +976,7 @@ def verificar_fotos(g, cat, c, contexto="", presupuesto=40):
                     if not k or k in probadas:
                         break
                     cat[k] = bancos.catalogo()[k]; probadas.add(k)
-                    if _mirar(k, cat, texto, None, c, memo, cuenta):
+                    if _mirar(k, cat, texto, None, c, memo, cuenta) is True:
                         cambios += 1
                         return k
             except Exception as e:
@@ -964,7 +996,7 @@ def verificar_fotos(g, cat, c, contexto="", presupuesto=40):
                     nuevas.append(im); continue
                 clave = persona_de(im, cat)
                 ok = _mirar(im, cat, texto, clave, c, memo, cuenta)
-                if ok is False:
+                if ok is not True:      # rechazada O sin confirmar: se busca otra confirmada, y si no hay, va sin foto
                     nuevo = reemplazo(im, b, clave or (nombrados[0] if nombrados and im.startswith("auto-") and
                                                          any(p in im for p in nombrados[0].split("-")) else None), texto)
                     if nuevo:
@@ -986,5 +1018,5 @@ def verificar_fotos(g, cat, c, contexto="", presupuesto=40):
                 else:
                     b.pop("extras", None)
     guardar_json(_VERIF, dict(list(memo.items())[-5000:]))
-    log("🔍 Fotos verificadas por la IA: %d revisiones, %d cambiadas, %d sacadas" % (presupuesto - cuenta[0], cambios, sacadas))
+    log("🔍 Fotos con doble verificación: %d revisiones, %d cambiadas, %d sacadas (lo no confirmado no sale)" % (presupuesto - cuenta[0], cambios, sacadas))
     return cat
