@@ -207,3 +207,28 @@ def otro_lado(v, maximo=3, ventana=100.0):
         if len(out) >= maximo:
             break
     return out
+
+
+def _ultimos_titulos(est, n=3):
+    return [r.get("noticia", {}).get("titulo", "") for r in sorted(
+        (r for r in est.get("reels", {}).values() if r.get("estado") in ("pendiente", "aprobado", "publicado") and not r.get("prueba")),
+        key=lambda r: r.get("programado") or "")[-n:]]
+
+
+def repetido(n, est, ultimos=3):
+    """True si el tema (misma figura o mismas palabras clave) ya salió en 2 de los últimos 'ultimos' reels."""
+    pr, rt = _protagonistas(n.get("titulo", "")), _raices(n.get("titulo", ""))
+    veces = sum(1 for x in _ultimos_titulos(est, ultimos) if (pr & _protagonistas(x)) or len(rt & _raices(x)) >= 2)
+    return veces >= 2
+
+
+def clip_para(n, minimo=3):
+    """El mejor fragmento de radio/podcast sin usar que habla del MISMO tema que la noticia (o None)."""
+    from . import clips
+    rn = _raices("%s %s %s" % (n.get("titulo", ""), n.get("resumen", ""), " ".join(n.get("otros_titulos", [])[:3])))
+    mejor = None
+    for k, v, p in clips.ranking()[:20]:
+        coinc = len(rn & _raices("%s %s" % (v.get("tema", ""), v.get("texto", "")[:500])))
+        if coinc >= minimo and (mejor is None or (coinc, p) > (mejor[0], mejor[1])):
+            mejor = (coinc, p, k, v)
+    return mejor

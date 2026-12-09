@@ -98,6 +98,20 @@ def main():
         guardar_json(ARCHIVO, reg)
         log("Ola: ningún diario respalda todavía esos temas; no invento. Se revisa en la próxima vuelta."); return
     v, n = elegido
+    from . import temario
+    if temario.repetido(n, est):     # 09/12: la ola repitió el tema de los reels anteriores (riesgo país y Cristina otra vez)
+        reg["vistas"] = (reg.get("vistas", []) + [v["id"]])[-300:]
+        guardar_json(ARCHIVO, reg)
+        log('Ola: «%s» was already covered in recent reels; not repeating it.' % n["titulo"][:80]); return
+    try:     # la radio primero también en la ola: si hay un fragmento del mismo tema, el reel se arma alrededor de él
+        from . import fusionar
+        fusionar.recuperar()
+        cl = temario.clip_para(n)
+        if cl:
+            n = dict(n, clip_obligatorio=cl[2], otro_lado=temario.otro_lado(cl[3]))
+            log('Ola: real audio on the same topic → %s (%s)' % (cl[2], cl[3].get("canal", "")))
+    except Exception as e:
+        log("Ola: no pude buscar fragmento (%s)" % str(e)[:100])
     log("Ola: hago un reel YA sobre «%s» (disparado en %s, %s× lo normal) con la noticia «%s»" % (v["titulo"][:70], v["canal"], v["x"], n["titulo"][:70]))
     try:   # la IA mira el video que se disparó para entender qué se dijo y por qué pega (solo ángulo, no fuente)
         dur = 0
