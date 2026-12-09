@@ -245,6 +245,13 @@ def procesar_tramo(r, ruta, n_tramo, c):
         if len(segs) < 15:
             log("Radio %s tramo %d: casi no hay palabras (música o tanda)" % (r["radio"], n_tramo)); return None
         cuando = hora_ar().strftime("%d/%m a las %H:%M")
+        try:     # la media hora entera queda guardada 3 días: sirve para saber qué dijo el otro lado sobre cada tema
+            from . import temario
+            prog0 = ("%s (%s)" % (r["programa"], r["conductor"])) if r.get("conductor") else r["programa"]
+            with _lock:
+                temario.guardar_transcripcion("%s, %s" % (prog0, r["radio"]), r.get("bando", "afin"), r["id"], segs)
+        except Exception as e:
+            log("Radio %s: transcripción no guardada (%s)" % (r["radio"], str(e)[:100]))
         elec, prog = _elegir(r, segs, cuando, c)
         try:     # what was discussed in this segment, clip or not: feeds today's topic list
             if isinstance(elec, dict) and elec.get("temas_del_tramo"):
@@ -290,8 +297,8 @@ def procesar_tramo(r, ruta, n_tramo, c):
                             "url": "", "texto": texto, "tema": elec.get("tema", ""), "nota": elec.get("nota"),
                             "dur": round(duracion(mp3), 1), "fecha": iso(), "licencia": "radio en vivo · fragmento con comentario",
                             # la charla alrededor del fragmento: el guion entiende la discusión y sale más rico
-                            "contexto_antes": " ".join(t for s, f, t in segs if s >= a - 150 and f <= a + 0.5)[-1200:],
-                            "contexto_despues": " ".join(t for s, f, t in segs if b - 0.5 <= s <= b + 120)[:1000]})
+                            "contexto_antes": " ".join(t for s, f, t in segs if s >= a - 480 and f <= a + 0.5)[-4500:],
+                            "contexto_despues": " ".join(t for s, f, t in segs if b - 0.5 <= s <= b + 300)[:3000]})
                 clips._guardar(ind)
                 _subir("Clip de radio: " + canal)
             log("Clip de radio listo (nota %s): %s → \"%s\"" % (elec.get("nota"), canal, texto[:100]))
@@ -311,14 +318,17 @@ def _subir(msg):
     if not os.environ.get("GITHUB_ACTIONS"):
         return
     try:
-        subprocess.run(["git", "add", "clips/_auto/"], cwd=RAIZ, check=True, capture_output=True)
-        if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=RAIZ).returncode == 0:
-            return
-        subprocess.run(["git", "commit", "-m", msg], cwd=RAIZ, check=True, capture_output=True)
+        from . import fusionar
         for _ in range(4):
+            # antes de guardar se junta con lo que guardaron las otras radios (si no, la última pisaba a las demás)
+            fusionar.fusionar()
+            subprocess.run(["git", "add", "clips/_auto/"], cwd=RAIZ, check=True, capture_output=True)
+            if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=RAIZ).returncode != 0:
+                subprocess.run(["git", "commit", "-m", msg], cwd=RAIZ, check=True, capture_output=True)
             subprocess.run(["git", "pull", "--rebase", "-X", "theirs"], cwd=RAIZ, capture_output=True)
             if subprocess.run(["git", "push"], cwd=RAIZ, capture_output=True).returncode == 0:
                 return
+            subprocess.run(["git", "rebase", "--abort"], cwd=RAIZ, capture_output=True)
             time.sleep(8)
         log("No pude subir el clip al repositorio (se reintenta con el próximo)")
     except Exception as e:

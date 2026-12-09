@@ -708,6 +708,12 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
             cands = temario.ajustar(cands, est, c)
         except Exception as e:
             log("Temario no aplicado:", str(e)[:150])
+    if not prueba:
+        try:     # fragmentos cuya ficha se perdió por un guardado simultáneo: se reponen desde el historial
+            from . import fusionar
+            fusionar.recuperar()
+        except Exception as e:
+            log("Recuperación de fragmentos no aplicada:", str(e)[:120])
     from . import imagenes
     try:
         cat = imagenes.preparar()

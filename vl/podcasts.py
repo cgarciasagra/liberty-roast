@@ -90,6 +90,13 @@ def escuchar(p, ep, c, t_limite):
             segs = radio._transcribir_largo(tramo)
             if len(segs) >= 15:
                 elec, prog = radio._elegir(r, segs, cuando, c)
+                try:     # full transcript (3 days) + topics of this segment: what each side said about every topic
+                    from . import temario
+                    temario.guardar_transcripcion(prog if r["radio"] in prog else "%s, %s" % (prog, r["radio"]), r["bando"], "%s-%02d" % (r["id"], k), segs)
+                    if isinstance(elec, dict) and elec.get("temas_del_tramo"):
+                        temario.guardar_temas(prog, elec["temas_del_tramo"])
+                except Exception as e:
+                    log("  tramo %d: transcript not saved (%s)" % (k + 1, str(e)[:100]))
                 for f in radio._fragmentos(elec, minima):     # TODOS los buenos del tramo, no solo el mejor
                     candidatos.append((float(f["nota"]), k, f, segs, prog))
                     log("  tramo %d: candidato nota %s · %s" % (k + 1, f.get("nota"), f.get("tema", "")))
@@ -129,7 +136,10 @@ def escuchar(p, ep, c, t_limite):
                                   "bando": r["bando"], "titulo": "%s · %s" % (canal, ep["titulo"][:90]), "url": "", "texto": texto,
                                   "tema": elec.get("tema", ""), "nota": nota, "dur": round(duracion(mp3), 1), "fecha": iso(),
                                   "emitido": iso(ep["fecha"].astimezone(datetime.timezone(datetime.timedelta(hours=-3)))),
-                                  "licencia": "podcast · fragmento con comentario"}))
+                                  "licencia": "podcast · fragmento con comentario",
+                                  # the conversation around the clip: the script understands the argument
+                                  "contexto_antes": " ".join(t for s, f, t in segs if s >= a - 480 and f <= a + 0.5)[-4500:],
+                                  "contexto_despues": " ".join(t for s, f, t in segs if b - 0.5 <= s <= b + 300)[:3000]}))
         radio._subir("Clip de podcast: " + canal)
         guardados += 1
         log("Clip listo (nota %s): %s → \"%s\"" % (nota, canal, texto[:100]))

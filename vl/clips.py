@@ -262,6 +262,12 @@ def buscar_nuevos(c=None, maximo=1, presupuesto_seg=300):
                 segs = _subtitulos(meta)
                 if len(segs) < 5:
                     continue
+                try:     # the full transcript stays 3 days: what the other side said about each topic
+                    from . import temario
+                    temario.guardar_transcripcion(f["nombre"], f.get("bando", "afin"), "yt-" + re.sub(r"[^a-z0-9]+", "-", f["nombre"].lower())[:24],
+                                                  [(float(x[0]), float(x[1]) if len(x) > 2 else float(x[0]) + 4, str(x[-1])) for x in segs])
+                except Exception as e:
+                    log("Transcripción no guardada: %s" % str(e)[:100])
                 elec = _elegir_fragmento(meta, f, segs, c)
                 if elec.get("nada") or float(elec.get("nota") or 0) < float(C.get("nota_minima_radio", 7)):
                     continue      # mismo nivel de exigencia que la radio: solo material de 7 o más

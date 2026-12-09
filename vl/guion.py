@@ -112,6 +112,8 @@ RETENTION (current techniques of the most-watched reels; this is what separates 
 17. CONFLICT WITH NAMES: specific people clashing (who vs who), not abstract institutions. An on-air clash is gold.
 18. TALK TO ONE PERSON: "you", everyday examples (groceries, gas, rent, the paycheck).
 19. LOOP ENDING: the last line connects back to the first and leaves an easy either/or question.
+20. REBUT WITH TODAY'S REALITY: answer with current data (TODAY'S OFFICIAL DATA, numbers from today's stories, what the other
+   side said on air). HISTORICAL FACTS are a last resort: at most one per reel, and never the same one as recent reels.
 """
 
 FORMATO = """Return ONLY a JSON with this shape:
@@ -244,6 +246,7 @@ def verificar(g, noticia, dur_tipo, c):
         prob.append("This is a REAL-AUDIO reel: it must use clip %s (block {\"visual\": \"clip\", \"clip\": \"%s\"}, with all its parts)." % (noticia["clip_obligatorio"], noticia["clip_obligatorio"]))
     if noticia.get("de_radio") and any(b.get("visual") == "titular" for b in beats):
         prob.append("There is no news article on this topic: don't use the 'titular' block.")
+    fuente += " " + " ".join(x[1] for x in (noticia.get("otro_lado") or []))     # lo dicho al aire por el otro lado (atribuido)
     hechos = " ".join(c["ia"].get("hechos_historicos", [])) + " " + calendario() + " " + _datos_hoy()
     nums_fuente = {_num_norm(n) for n in _numeros(_con_cifras(fuente + " " + hechos))}
     g0 = norm(str(beats[0].get("voz", "")) + " " + str(g.get("gancho_pantalla", "")))
@@ -447,6 +450,8 @@ def _prompt(cands, elec, est, problemas=None, previo=None):
                 partes += ["", "ON-AIR CONTEXT (what was being said before and right after; use it to understand the argument and enrich the script: who was fighting whom, what was at stake. Attribute anything you take from here: 'they said on air that…'; verbatim quotes ONLY from the clip):", "Before: " + (_cx.get("contexto_antes") or "-"), "After: " + (_cx.get("contexto_despues") or "-")]
             partes += ["", clips.para_el_guion({_ob: _cat_cl[_ob]}),
                        "MANDATORY: this reel is built AROUND this clip (%s): it must play, all its parts, and the rest of the script answers it." % _ob]
+            if cands[0].get("otro_lado"):
+                partes += ["", "WHAT THE OTHER SIDE SAID ABOUT THIS SAME TOPIC (automatic transcript of other shows/podcasts; may contain recognition errors). Pick the strongest thing they said and REBUT IT with concrete facts from TODAY (TODAY'S OFFICIAL DATA and numbers from today's stories). Attribute it to the show ('on <show> they claimed…'); don't quote it verbatim unless it's exactly here:"] + ["- %s: %s" % (x[0], x[1]) for x in cands[0]["otro_lado"]]
             if cands[0].get("de_radio"):
                 partes += ["There is no news article about this: the only known facts are what was said on air (in the clip text). "
                            "Don't make up facts that aren't there or in the FACTS/DATA below, and do NOT use the 'titular' block (there's no article to show)."]

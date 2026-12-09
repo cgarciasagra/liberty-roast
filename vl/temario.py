@@ -122,6 +122,12 @@ def con_clip(cands, c=None):
              "fuentes": [v.get("canal", "")], "tema": "politics", "resumen": v.get("texto", "")[:700], "otros_titulos": [],
              "link": "", "puntaje": round(float(v.get("nota") or 7) / 10, 2), "de_radio": True}
     n["clip_obligatorio"] = k
+    try:
+        n["otro_lado"] = otro_lado(v)
+        if n["otro_lado"]:
+            log("Temario: lo que dijo el otro lado → " + ", ".join(x[0] for x in n["otro_lado"]))
+    except Exception as e:
+        log("Temario: no pude buscar el otro lado (%s)" % str(e)[:100])
     log("Temario: reel de audio real con %s (nota %s, %s) · %s" % (k, v.get("nota"), v.get("canal", ""),
         ("noticia: " + n["titulo"][:70]) if coinc >= 3 else "sin noticia de diario: se arma con lo dicho al aire"))
     return [n]
@@ -149,3 +155,55 @@ def _fecha_ord(x):
         return datetime.date.fromisoformat(str(x.get("fecha", ""))[:10]).toordinal()
     except Exception:
         return 0
+
+
+TRANS = os.path.join(RAIZ, "clips", "_auto", "transcripciones")
+
+
+def guardar_transcripcion(canal, bando, rid, segs, dias=3):
+    """Guarda la media hora completa (texto con segundos) y borra las de más de 'dias' días."""
+    import time, glob
+    os.makedirs(TRANS, exist_ok=True)
+    nombre = "%s-%s.json" % (rid, ahora().strftime("%Y%m%d-%H%M"))
+    json.dump({"canal": canal, "bando": bando, "fecha": iso(), "segs": [[round(a, 1), round(b, 1), t] for a, b, t in segs]},
+              open(os.path.join(TRANS, nombre), "w", encoding="utf-8"), ensure_ascii=False)
+    for f in glob.glob(os.path.join(TRANS, "*.json")):
+        if time.time() - os.path.getmtime(f) > dias * 86400:
+            os.remove(f)
+
+
+def otro_lado(v, maximo=3, ventana=100.0):
+    """Lo que dijeron sobre el MISMO tema los programas del bando contrario (si no hay, otros programas):
+    [(canal, texto)] con los pasajes que más coinciden con el tema del fragmento."""
+    import glob
+    clave = _raices("%s %s" % (v.get("tema", ""), v.get("texto", "")[:600]))
+    if len(clave) < 3:
+        return []
+    mio, bando = v.get("canal", ""), v.get("bando", "")
+    cands = []
+    for f in glob.glob(os.path.join(TRANS, "*.json")):
+        try:
+            d = json.load(open(f, encoding="utf-8"))
+        except Exception:
+            continue
+        if d.get("canal") == mio:
+            continue
+        segs = d.get("segs") or []
+        for i in range(0, len(segs)):
+            a0 = segs[i][0]
+            bloque = [x for x in segs[i:i + 60] if x[0] < a0 + ventana]
+            txt = " ".join(x[2] for x in bloque)
+            k = len(clave & _raices(txt))
+            if k >= 3:
+                contrario = 1 if (bando and d.get("bando") and d.get("bando") != bando) else 0
+                cands.append((contrario, k, d.get("canal", ""), txt[:1300], d.get("fecha", "")))
+    cands.sort(key=lambda x: (-x[0], -x[1]))
+    out, vistos = [], set()
+    for contrario, k, canal, txt, fecha in cands:
+        if canal in vistos:
+            continue
+        vistos.add(canal)
+        out.append((canal + (" (del otro bando)" if contrario else ""), txt))
+        if len(out) >= maximo:
+            break
+    return out
