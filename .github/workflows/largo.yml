@@ -57,10 +57,12 @@ jobs:
           git config user.email "vara-libertaria@users.noreply.github.com"
           for p in datos/largos.json datos/imagenes_uso.json; do [ -e "$p" ] && git add "$p" || true; done   # cada ruta por separado: si una no existe, las demás igual se guardan
           for p in fotos/_recortes/ fotos/_auto/; do [ -e "$p" ] && git add "$p" || true; done   # cada ruta por separado: si una no existe, las demás igual se guardan
+          python -m vl.fusionar || true; for p in clips/_auto/; do [ -e "$p" ] && git add "$p" || true; done
           git diff --cached --quiet && exit 0
           git commit -m "Episodio $(date -u '+%F %H:%M')"
           # varias tareas guardan a la vez (reels, radio, episodio largo): se reintenta hasta 6 veces antes de rendirse
           for i in 1 2 3 4 5 6; do
+            python -m vl.fusionar || true; git add clips/_auto/ 2>/dev/null || true; git diff --cached --quiet || git commit -q -m "Catálogo unido" || true
             if git pull --rebase --autostash -X theirs && git push; then exit 0; fi
             git rebase --abort 2>/dev/null || true
             sleep $((i * 8))
