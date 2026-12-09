@@ -122,7 +122,10 @@ jobs:
             semanal)        python -m vl.semanal ;;
             medir)          python -m vl.medir; python -m vl.placas medir ;;
             comentarios)    python -m vl.comentarios; python -m vl.medir; python -m vl.placas medir ;;
-            comentarios-rapido) VL_COMENT_HORAS=24 python -m vl.comentarios ;;
+            # GitHub cancela la tarea que estaba ESPERANDO turno cuando llega otra al mismo grupo: si esta pasada rápida
+            # canceló una publicación de las :32/:02, la hace ella misma (si no hay nada para publicar, tarda segundos)
+            comentarios-rapido) python -m vl.publicar publicar || true; python -m vl.placas publicar || true
+                            VL_COMENT_HORAS=24 python -m vl.comentarios ;;
             *)              python -m vl.diagnostico ;;
           esac
       - name: Avisar si algo falló
