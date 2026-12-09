@@ -98,6 +98,30 @@ def leer_respuestas(est):
                 log("Aprobado por silencio", r["id"])
 
 
+def _con_portada(video, jpg, seg=0.5):
+    """YouTube no deja poner portada propia a los Shorts por la API (elige un cuadro del video) y Facebook a veces la ignora:
+    por eso el video que va a YouTube y a Facebook ARRANCA con la portada diseñada (medio segundo, que además funciona como
+    cartel de gancho). Instagram usa la portada aparte y recibe el video original. Si algo falla, va el video original."""
+    if not (jpg and os.path.exists(jpg)):
+        return video
+    out = video.replace(".mp4", "-conportada.mp4")
+    if os.path.exists(out):
+        return out
+    import subprocess
+    fil = ("[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p[c];"
+           "[2:v]scale=1080:1920,setsar=1,fps=30,format=yuv420p[v];[1:a]aresample=48000[a0];[2:a]aresample=48000[a1];"
+           "[c][a0][v][a1]concat=n=2:v=1:a=1[ov][oa]")
+    try:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-t", str(seg), "-i", jpg, "-f", "lavfi", "-t", str(seg),
+                        "-i", "anullsrc=r=48000:cl=stereo", "-i", video, "-filter_complex", fil, "-map", "[ov]", "-map", "[oa]",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-c:a", "aac", "-b:a", "160k",
+                        "-movflags", "+faststart", out], check=True, timeout=600)
+        log("Video con la portada al principio (YouTube / Facebook)")
+        return out
+    except Exception as e:
+        log("No pude poner la portada al principio del video:", str(e)[:150])
+        return video
+
 def _toca_youtube(est, c):
     """YouTube no premia subir de más: con muchos Shorts por día cada uno recibe menos alcance, y un canal que sube muchos
     videos parecidos se parece a lo que YouTube llama contenido repetitivo (sin monetización). Por eso: como máximo
@@ -172,7 +196,7 @@ def publicar_listos():
         log("Publicado en Instagram:", res.get("permalink"))
         if c["meta"]["publicar_en_facebook"]:
             try:
-                r["facebook_id"] = meta.publicar_facebook(local, r["caption"], tok)["id"]
+                r["facebook_id"] = meta.publicar_facebook(_con_portada(local, portada) if r.get("portada") else local, r["caption"], tok)["id"]
                 if r.get("portada") and os.path.exists(portada):
                     try:
                         meta.portada_facebook(r["facebook_id"], portada, tok)
@@ -183,7 +207,8 @@ def publicar_listos():
         if youtube.activo() and not est.get("youtube_bloqueado") and _toca_youtube(est, c):
             try:
                 tags = re.findall(r"#\w+", r["caption"])
-                r["youtube_id"] = youtube.subir(local, r["titulo_youtube"], r["caption"], tags)
+                r["youtube_id"] = youtube.subir(_con_portada(local, portada) if r.get("portada") else local,
+                                                r["titulo_youtube"], r["caption"], tags)
                 r["youtube_t"] = iso()
                 if r.get("portada") and os.path.exists(portada):
                     try:
