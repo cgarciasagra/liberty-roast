@@ -86,6 +86,9 @@ jobs:
             producir*|placa|muestra|diagnostico|fotos|clips|semanal|tomas)
               sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
               pip install -q -r requirements.txt ;;
+            publicar|comentarios-rapido)   # publican: la portada al principio del video necesita ffmpeg
+              sudo apt-get install -y -qq ffmpeg > /dev/null || true
+              pip install -q requests cryptography pillow ;;
             *) pip install -q requests cryptography pillow ;;
           esac
       - name: Ejecutar
