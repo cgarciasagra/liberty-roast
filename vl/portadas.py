@@ -110,8 +110,10 @@ def _gemini_vision(partes, c, salto=0):
     if not claves:
         raise RuntimeError("sin claves de Gemini válidas")
     claves = claves[salto % len(claves):] + claves[:salto % len(claves)]
-    modelos = list(c["ia"]["modelos_gemini"][:4])
-    modelos = (modelos[salto % len(modelos):] + modelos[:salto % len(modelos)])[:3] if modelos else []
+    # TODOS los modelos, también los "lite" (tienen mucho más cupo gratis por día): antes se usaban 3 y el 09/12 se
+    # agotaron a media tarde, sin poder revisar fotos ni voces. Primero los grandes (más precisos), los lite de reserva.
+    modelos = list(c["ia"]["modelos_gemini"])
+    modelos = (modelos[salto % len(modelos):] + modelos[:salto % len(modelos)]) if modelos else []
     err = None
     for key in claves:
         for modelo in modelos:
