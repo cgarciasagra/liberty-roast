@@ -1,7 +1,15 @@
 {
- "actualizado": "2026-12-09T19:08:44-03:00",
+ "actualizado": "2026-12-09T19:43:52-03:00",
  "ids": {},
  "afines": [
+  {
+   "canal": "Fox News",
+   "titulo": "BRUTAL home invasion linked to Tren de Aragua #foxnews #news #crimenews #chicago"
+  },
+  {
+   "canal": "Fox News",
+   "titulo": "JD Vance addresses the big question about 2028"
+  },
   {
    "canal": "Fox News",
    "titulo": "Rubio sends BOLD message to Zelenskyy"
@@ -25,14 +33,6 @@
   {
    "canal": "Fox News",
    "titulo": "Rubio holds press conference, addresses Zelenskyy, Iran, 2028 plans"
-  },
-  {
-   "canal": "Fox News",
-   "titulo": "WATCH: Suspect throws FIREBOMB at Texas officers, leaps through window"
-  },
-  {
-   "canal": "Fox News",
-   "titulo": "BREAKING: House passes government funding bill"
   },
   {
    "canal": "Ben Shapiro",
@@ -86,6 +86,18 @@
  "opositores": [
   {
    "canal": "CNN",
+   "titulo": "UFC CEO Dana White reveals his apology to Barack Obama"
+  },
+  {
+   "canal": "CNN",
+   "titulo": "First witness testifies in trial of Maduro capture insider trading"
+  },
+  {
+   "canal": "CNN",
+   "titulo": "Rubio denounces Zelensky statement about Trump admin as ‘ungrateful’"
+  },
+  {
+   "canal": "CNN",
    "titulo": "Suspect ignites flammable liquid and escapes through window"
   },
   {
@@ -98,23 +110,31 @@
   },
   {
    "canal": "CNN",
-   "titulo": "Live: Rubio holds rare 2026 end-of-year news conference"
+   "titulo": "Rubio holds rare 2026 end-of-year news conference"
   },
   {
    "canal": "CNN",
    "titulo": "Forget bingo, these retirees are playing GTA VI"
   },
   {
-   "canal": "CNN",
-   "titulo": "ICE fatally shot a father 5 months ago. His son pleads for accountability"
+   "canal": "MSNBC",
+   "titulo": "Mitch McConnell SPEAKS on Senate floor for FIRST TIME since hospitalization"
   },
   {
-   "canal": "CNN",
-   "titulo": "Enten runs the numbers on how much NY really loves Mamdani"
+   "canal": "MSNBC",
+   "titulo": "Trump is weirdly slow to sign new Epstein Files bill"
   },
   {
-   "canal": "CNN",
-   "titulo": "Surfers brave XXL swells in Hawaii"
+   "canal": "MSNBC",
+   "titulo": "Fed Chairman DEFENDS calls with Trump after Fed RAISES interest rates | Full Presser"
+  },
+  {
+   "canal": "MSNBC",
+   "titulo": "'I’ll face ANYBODY': MS NOW asks AOC about bid to replace Schumer"
+  },
+  {
+   "canal": "MSNBC",
+   "titulo": "Marco Rubio on 2028: 'I love the job I’m doing'"
   },
   {
    "canal": "MSNBC",
@@ -127,39 +147,19 @@
   {
    "canal": "MSNBC",
    "titulo": "Where is Marco Rubio amid Nvidia SCANDAL?"
-  },
-  {
-   "canal": "MSNBC",
-   "titulo": "‘Planting that flag on an ISLAND’ Reshef on Trump’s DEFENSE of Huang"
-  },
-  {
-   "canal": "MSNBC",
-   "titulo": "‘IRRATIONAL’: Trump admin slaps Canada in the face with STARTLING new move"
-  },
-  {
-   "canal": "MSNBC",
-   "titulo": "Marco Rubio holds ALMOST 3-HOUR year-end press conference amid 2028 speculation"
-  },
-  {
-   "canal": "MSNBC",
-   "titulo": "BREAKING: Fed Reserve DEFIES TRUMP and raises interest rates"
-  },
-  {
-   "canal": "MSNBC",
-   "titulo": "BREAKING: Fed RAISES interest rates for the SECOND time this year"
   }
  ],
  "tendencias": [
-  "posiciones de champions league",
-  "ucl table",
-  "spotify layoffs",
-  "west virginia basketball",
-  "florian wirtz",
-  "trent alexander-arnold",
-  "pepê",
-  "pj 2.1 covid variant",
-  "nvda news",
-  "rutgers basketball"
+  "boomer esiason",
+  "nasdaq composite",
+  "sheriff country spinoff news",
+  "9th circuit venezuelan tps ruling",
+  "damian hurley",
+  "venezuela",
+  "peru vs panama",
+  "ricardo pepi",
+  "american bar association",
+  "usf"
  ],
  "estado": {
   "Fox News": 15,
@@ -170,37 +170,30 @@
   "Google Tendencias": 10
  },
  "calientes": {
-  "rubio": 5.4,
-  "trump": 3.8,
-  "breaking": 3.8,
-  "year": 3.8,
+  "rubio": 6.4,
+  "trump": 4.8,
+  "first": 4.6,
   "time": 3.6,
-  "conference": 2.8,
-  "holds": 2.8,
-  "first": 2.6,
-  "suspect": 2.6,
-  "basketball": 2.4,
-  "news": 2.2,
-  "end": 2.0,
-  "scandal": 2.0,
-  "nvidia": 2.0,
-  "trumps": 2.0,
+  "news": 3.0,
+  "speaks": 2.8,
+  "mcconnell": 2.8,
+  "senate": 2.8,
+  "floor": 2.8,
+  "2028": 2.6,
+  "american": 2.0,
+  "zelensky": 2.0,
+  "hospitalization": 2.0,
+  "since": 2.0,
   "marco": 2.0,
-  "raises": 2.0,
-  "interest": 2.0,
-  "rates": 2.0,
-  "fed": 2.0,
-  "mcconnell": 1.8,
-  "senate": 1.8,
-  "months": 1.8,
-  "speaks": 1.8,
-  "floor": 1.8,
-  "2028": 1.8,
-  "press": 1.8,
-  "window": 1.8,
-  "through": 1.8,
-  "mamdani": 1.8,
+  "nvidia": 2.0,
+  "scandal": 2.0,
+  "mitch": 1.8,
+  "holds": 1.8,
+  "conference": 1.8,
+  "year": 1.8,
+  "suspect": 1.8,
   "anything": 1.8,
+  "addresses": 1.6,
   "zelenskyy": 1.6,
   "get": 1.6,
   "photographer": 1.6,
