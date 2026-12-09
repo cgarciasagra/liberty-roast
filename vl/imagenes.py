@@ -369,11 +369,39 @@ def _uso():
         return {}
 
 
+_CAT_CAL = None
+
+
+def _cat_calidad():
+    global _CAT_CAL
+    if _CAT_CAL is None:
+        try:
+            _CAT_CAL = catalogo()
+        except Exception:
+            _CAT_CAL = {}
+    return _CAT_CAL
+
+
+MARGEN_CALIDAD = 15   # puntos (sobre 100) por debajo de la mejor foto que todavía se aceptan para variar
+
+
 def menos_usada(lista, uso=None):
-    """De varias fotos posibles, la que menos se vio últimamente (la usada hace más tiempo; desempata al azar)."""
+    """De varias fotos posibles, la que menos se vio últimamente, PERO solo entre las buenas: antes se elegía la menos usada
+    aunque fuera borrosa o chica, teniendo una excelente de la misma persona. Ahora la variedad se busca entre las que están
+    a 15 puntos o menos de la mejor (resolución, nitidez, contraste); las que no se pueden medir no se descartan."""
     lista = [x for x in dict.fromkeys(lista) if x]
     if not lista:
         return None
+    if len(lista) > 1:
+        try:
+            cat = _cat_calidad()
+            notas = {k: calidad(k, cat) for k in lista if k in cat}
+            notas = {k: v for k, v in notas.items() if v > 0}
+            if notas:
+                tope = max(notas.values())
+                lista = [k for k in lista if k not in notas or notas[k] >= tope - MARGEN_CALIDAD] or lista
+        except Exception:
+            pass
     uso = _uso() if uso is None else uso
     random.shuffle(lista)
     return min(lista, key=lambda k: ((uso.get(k) or {}).get("t", ""), (uso.get(k) or {}).get("n", 0)))

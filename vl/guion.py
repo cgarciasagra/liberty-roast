@@ -644,8 +644,20 @@ def escribir(est, cands, elec, c=None, permitir_plantilla=True):
             log("IA no disponible (%s): uso plantilla" % e)
             break
         idx = g.get("elegida", 0)
-        n = cands[idx] if isinstance(idx, int) and 0 <= idx < len(cands) else cands[0]
+        try:
+            idx = int(idx)          # la IA a veces devuelve "2" (texto): antes caía en la noticia [0] y el guion no coincidía
+        except (TypeError, ValueError):
+            idx = 0
+        g["elegida"] = idx
+        n = cands[idx] if 0 <= idx < len(cands) else cands[0]
         problemas = verificar(g, n, elec["duracion"], c)
+        try:   # LO MEJOR: no se elige una noticia mucho más floja que la de mayor potencial (menos del 75 % de la mejor)
+            _mejor = max(range(len(cands)), key=lambda i: cands[i].get("puntaje", 0))
+            _pm, _pe = cands[_mejor].get("puntaje", 0), n.get("puntaje", 0)
+            if intento < 2 and n is not cands[_mejor] and _pm > 0 and _pe < 0.75 * _pm:
+                problemas.append("You picked story [%d] (potential %.2f) but [%d] has much more potential (%.2f): pick [%d] or one close to it, unless it truly cannot make a good reel with facts." % (idx, _pe, _mejor, _pm, _mejor))
+        except Exception:
+            pass
         if not elec.get("argentina") and re.search(r"argentin|milei", " ".join(b.get("voz", "") for b in g.get("beats", [])), re.I):
             problemas.append("Don't mention Argentina, Milei or Argentines in this reel: stick to US politics.")
         from . import imagenes
