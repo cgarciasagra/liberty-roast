@@ -55,7 +55,7 @@ def _cuerpo(r, url_video):
     return "\n".join([
         "### 🎬 [Ver el video](%s)" % url_video, "",
         "**Sale:** %s a las %s · **Duración:** %.0f s · **Guion:** %s · **Tono:** %s · **Voz:** %s%s" % (
-            dt.strftime("%d/%m"), dt.strftime("%H:%M"), r["duracion"], r.get("motor_guion"), r["estilo"]["tono"],
+            dt.strftime("%d/%m"), dt.strftime("%H:%M"), r["duracion"], r.get("motor_guion"), (r.get("estilo") or {}).get("tono") or (r.get("estilo") or {}).get("formato") or "-",
             (r["voz"].split(":", 1)[1] + " (Google)") if r["voz"].startswith("gemini:") else r["voz"].split("-")[-1].replace("Neural", ""), " · **Trial reel**" if r.get("trial") else ""),
         "", "**📰 Noticia:** [%s](%s) — %s (%d diarios)" % (n["titulo"], n.get("link") or "#", n["fuente"], len(n.get("fuentes") or [1])),
         "", "**Guion:**", "```", guion, "```",
