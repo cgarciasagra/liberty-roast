@@ -1998,7 +1998,7 @@
   },
   "20261210-081429-fed-raises-interest-rates-desp": {
    "id": "20261210-081429-fed-raises-interest-rates-desp",
-   "estado": "pendiente",
+   "estado": "descartado",
    "creado": "2026-12-10T08:32:57-03:00",
    "programado": "2026-12-10T10:00:00-03:00",
    "hora": "10:00",
@@ -2164,7 +2164,8 @@
    ],
    "prueba": false,
    "portada": true,
-   "issue": 25
+   "issue": 25,
+   "motivo_descarte": "imagenes en un tercio de la pantalla\r\n\r\nEl jue, 10 dic 2026, 8:34, github-actions[bot] ***@***.***>\r\nescribió:\r\n\r\n> Assigned #25 <https://github.com/cgarciasagra/liberty-roast/issues/25> to\r\n> @cgarciasagra <https://github.com/cgarciasagra>.\r\n>\r\n> —\r\n> Reply to this email directly, view it on GitHub"
   }
  },
  "brazos": {
@@ -2225,7 +2226,7 @@
   "duracion": {
    "largo": {
     "ok": 3.6485999999999996,
-    "mal": 1.4514,
+    "mal": 1.9514,
     "usos": 6,
     "sembrado": true
    },
@@ -2251,7 +2252,7 @@
   "tono": {
    "ironia_seca": {
     "ok": 0.4911,
-    "mal": 0.7089,
+    "mal": 1.2088999999999999,
     "usos": 4
    },
    "burla_exagerada": {
@@ -2278,7 +2279,7 @@
   "gancho_tipo": {
    "pregunta_incomoda": {
     "ok": 0.4125,
-    "mal": 0.3875,
+    "mal": 0.8875,
     "usos": 3
    },
    "dato_shock": {
@@ -2315,7 +2316,7 @@
    },
    "desafio_dato": {
     "ok": 0.1782,
-    "mal": 0.2218,
+    "mal": 0.7218,
     "usos": 2
    },
    "dedicatoria": {
@@ -2369,7 +2370,7 @@
    },
    "economia": {
     "ok": 0.0,
-    "mal": 0.0,
+    "mal": 0.5,
     "usos": 1
    }
   },
@@ -2444,7 +2445,7 @@
    },
    "antes_ahora": {
     "ok": 0.0,
-    "mal": 0.0,
+    "mal": 0.5,
     "usos": 1
    },
    "cuento": {
@@ -2456,7 +2457,7 @@
   "imagenes": {
    "con": {
     "ok": 1.2651999999999999,
-    "mal": 2.0347999999999997,
+    "mal": 2.5347999999999997,
     "usos": 11
    }
   }
@@ -3979,11 +3980,11 @@
   "la IA decidió no responder (agresivo)": 1
  },
  "comentarios_ultimo": {
-  "publicaciones": 3,
+  "publicaciones": 4,
   "nuevos": 0,
   "respondidos": 0,
   "errores_lectura": 0,
-  "t": "2026-12-10T08:01:15-03:00"
+  "t": "2026-12-10T09:38:42-03:00"
  },
  "vistos_v4": true
 }
