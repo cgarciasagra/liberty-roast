@@ -89,7 +89,7 @@ def producir_uno(c, est, hora, programado, muestra=False):
         "id": rid, "estado": "muestra" if muestra else ("aprobado" if modo == "automatico" else "pendiente"),
         "creado": iso(), "programado": iso(programado), "hora": hora,
         "noticia": {k: n.get(k) for k in ("id", "titulo", "fuente", "fuentes", "link", "tema")},
-        "guion": g, "estilo": {"formato": g.get("formato"), "motor": "v2", "idea": info.get("idea"), "jefe": info.get("jefe")},
+        "guion": g, "estilo": {"formato": g.get("formato"), "tono": g.get("tono") or g.get("estructura") or g.get("formato") or "v2", "motor": "v2", "idea": info.get("idea"), "jefe": info.get("jefe")},
         "motor_guion": info.get("motor"), "voz": "gemini:" + voz_id, "tema_visual": "v2", "duracion": fin,
         "potencial": n.get("puntaje"), "caption": vp.caption(g, n, c),
         "titulo_youtube": (g.get("titulo_youtube") or n.get("titulo") or "")[:95],
