@@ -1,940 +1,620 @@
 {
  "palabras": [
   [
-   "It",
+   "don't",
    0.0,
-   0.64
+   0.34
   ],
   [
-   "is",
-   0.64,
-   0.9
+   "pay",
+   0.34,
+   1.06
   ],
   [
-   "a",
-   0.9,
-   1.08
+   "attention.",
+   1.06,
+   2.02
   ],
   [
-   "death",
-   1.08,
-   1.54
-  ],
-  [
-   "knell",
-   1.54,
-   1.84
-  ],
-  [
-   "for",
-   2.16,
-   2.56
-  ],
-  [
-   "the",
-   2.56,
-   2.74
-  ],
-  [
-   "state",
-   2.74,
-   3.04
-  ],
-  [
-   "of",
-   3.04,
-   3.18
+   "So",
+   2.92,
+   3.6
   ],
   [
    "New",
-   3.18,
-   3.3
+   3.6,
+   4.58
   ],
   [
-   "York.",
-   3.3,
-   3.7
+   "York",
+   4.58,
+   4.8
   ],
   [
-   "They",
-   3.7,
-   4.46
-  ],
-  [
-   "have",
-   4.46,
-   4.6
-  ],
-  [
-   "lost",
-   4.6,
-   4.88
-  ],
-  [
-   "$125",
-   4.88,
-   5.33
-  ],
-  [
-   "billion",
-   6.2,
-   6.66
+   "City",
+   4.8,
+   5.18
   ],
   [
    "in",
-   6.66,
-   6.88
-  ],
-  [
-   "income",
-   6.88,
-   7.42
-  ],
-  [
-   "over",
-   7.42,
-   8.32
+   5.18,
+   5.66
   ],
   [
    "the",
-   8.32,
-   8.48
+   5.66,
+   5.78
   ],
   [
-   "last",
-   8.48,
-   8.82
+   "past",
+   5.78,
+   6.14
   ],
   [
-   "12",
-   8.82,
-   9.08
+   "five",
+   6.14,
+   6.46
   ],
   [
    "years",
-   9.08,
-   9.5
-  ],
-  [
-   "because",
-   9.5,
-   9.8
-  ],
-  [
-   "of",
-   9.8,
-   10.02
-  ],
-  [
-   "people",
-   10.02,
-   10.3
-  ],
-  [
-   "moving",
-   10.3,
-   10.66
-  ],
-  [
-   "out.",
-   10.66,
-   11.02
-  ],
-  [
-   "Steve",
-   11.02,
-   11.84
-  ],
-  [
-   "Moore",
-   11.84,
-   12.18
-  ],
-  [
-   "gave",
-   12.18,
-   12.54
-  ],
-  [
-   "me",
-   12.54,
-   12.68
-  ],
-  [
-   "a",
-   12.68,
-   12.76
-  ],
-  [
-   "preview",
-   12.76,
-   13.04
-  ],
-  [
-   "of",
-   13.04,
-   13.3
-  ],
-  [
-   "a",
-   13.3,
-   13.4
-  ],
-  [
-   "piece",
-   13.4,
-   13.6
-  ],
-  [
-   "he's",
-   13.64,
-   13.76
-  ],
-  [
-   "going",
-   13.76,
-   13.8
-  ],
-  [
-   "to",
-   13.8,
-   13.84
-  ],
-  [
-   "publish",
-   13.88,
-   14.24
-  ],
-  [
-   "tomorrow.",
-   14.24,
-   14.7
-  ],
-  [
-   "It's",
-   14.8,
-   15.4
-  ],
-  [
-   "already",
-   15.4,
-   15.66
-  ],
-  [
-   "the",
-   15.66,
-   15.82
-  ],
-  [
-   "highest",
-   15.82,
-   16.14
-  ],
-  [
-   "tax",
-   16.14,
-   16.48
-  ],
-  [
-   "state",
-   16.48,
-   16.86
-  ],
-  [
-   "in",
-   16.86,
-   17.0
-  ],
-  [
-   "America.",
-   17.0,
-   17.32
-  ],
-  [
-   "You",
-   17.94,
-   18.54
-  ],
-  [
-   "know,",
-   18.54,
-   18.7
-  ],
-  [
-   "and",
-   18.7,
-   19.12
-  ],
-  [
-   "he's",
-   19.12,
-   19.5
-  ],
-  [
-   "now",
-   19.5,
-   19.72
-  ],
-  [
-   "proposing",
-   19.72,
-   20.3
-  ],
-  [
-   "another",
-   20.3,
-   20.92
-  ],
-  [
-   "massive",
-   20.92,
-   21.52
-  ],
-  [
-   "tax.",
-   21.52,
-   21.96
-  ],
-  [
-   "On",
-   21.96,
-   22.28
-  ],
-  [
-   "top",
-   22.28,
-   22.6
-  ],
-  [
-   "of",
-   22.6,
-   22.76
-  ],
-  [
-   "it,",
-   22.76,
-   22.98
-  ],
-  [
-   "you",
-   22.98,
-   23.5
-  ],
-  [
-   "pay",
-   23.5,
-   23.68
-  ],
-  [
-   "a",
-   23.68,
-   23.82
-  ],
-  [
-   "40%,",
-   23.82,
-   24.12
-  ],
-  [
-   "you",
-   24.6,
-   24.72
-  ],
-  [
-   "pay",
-   24.72,
-   24.92
-  ],
-  [
-   "taxes",
-   24.92,
-   25.38
-  ],
-  [
-   "on",
-   25.38,
-   26.3
-  ],
-  [
-   "money,",
-   26.3,
-   26.62
-  ],
-  [
-   "the",
-   26.62,
-   27.0
-  ],
-  [
-   "federal",
-   27.0,
-   27.3
-  ],
-  [
-   "government",
-   27.3,
-   27.58
+   6.46,
+   6.84
   ],
   [
    "has",
-   27.58,
-   27.82
+   6.84,
+   7.44
+  ],
+  [
+   "lost",
+   7.44,
+   7.96
+  ],
+  [
+   "almost",
+   7.96,
+   8.46
   ],
   [
    "a",
-   27.82,
-   27.96
+   8.46,
+   8.72
   ],
   [
-   "death",
-   27.96,
-   28.14
+   "million",
+   8.72,
+   9.32
   ],
   [
-   "tax.",
-   28.14,
-   28.38
+   "people.",
+   9.32,
+   10.06
   ],
   [
-   "You",
-   28.38,
-   28.52
+   "All",
+   11.22,
+   11.9
   ],
   [
-   "pay",
-   28.52,
-   28.72
+   "right?",
+   11.9,
+   12.12
   ],
   [
-   "money",
-   28.72,
-   29.0
+   "A",
+   12.58,
+   12.8
   ],
   [
-   "when",
-   29.0,
-   29.18
+   "million",
+   12.8,
+   13.2
   ],
   [
-   "you",
-   29.18,
-   29.3
+   "people.",
+   13.2,
+   13.74
   ],
   [
-   "die.",
-   29.3,
-   29.6
+   "It",
+   14.42,
+   14.44
   ],
   [
-   "You",
-   29.6,
-   29.82
+   "was",
+   14.44,
+   14.6
   ],
   [
-   "pay",
-   29.82,
-   30.04
+   "8",
+   14.6,
+   14.69
   ],
   [
-   "to",
-   30.04,
-   30.16
+   "and",
+   14.78,
+   14.96
   ],
   [
-   "die.",
-   30.16,
-   30.44
+   "a",
+   14.96,
+   15.02
   ],
   [
-   "40%",
-   31.04,
-   31.48
+   "half",
+   15.02,
+   15.24
   ],
   [
-   "of",
-   31.92,
-   32.3
+   "million",
+   15.24,
+   15.52
   ],
   [
-   "your",
-   32.3,
-   32.61
+   "five",
+   15.52,
+   15.92
   ],
   [
-   "already",
-   32.92,
-   33.38
+   "years",
+   15.92,
+   16.2
+  ],
+  [
+   "ago.",
+   16.2,
+   16.46
+  ],
+  [
+   "It's",
+   16.62,
+   16.72
+  ],
+  [
+   "down",
+   16.72,
+   16.96
+  ],
+  [
+   "about",
+   16.96,
+   17.26
+  ],
+  [
+   "7",
+   17.26,
+   17.55
+  ],
+  [
+   "and",
+   17.84,
+   18.08
+  ],
+  [
+   "a",
+   18.08,
+   18.22
+  ],
+  [
+   "half",
+   18.22,
+   18.46
+  ],
+  [
+   "million",
+   18.46,
+   18.76
+  ],
+  [
+   "now.",
+   18.76,
+   19.18
+  ],
+  [
+   "They're",
+   19.18,
+   19.63
+  ],
+  [
+   "the",
+   20.26,
+   21.02
   ],
   [
    "tax",
-   33.38,
-   33.72
+   21.02,
+   21.76
+  ],
+  [
+   "base",
+   21.76,
+   22.32
+  ],
+  [
+   "is",
+   22.32,
+   23.18
+  ],
+  [
+   "dissolving",
+   23.18,
+   24.52
+  ],
+  [
+   "in",
+   24.52,
+   24.88
+  ],
+  [
+   "New",
+   24.88,
+   25.02
+  ],
+  [
+   "York.",
+   25.02,
+   25.38
+  ],
+  [
+   "They",
+   25.84,
+   26.3
+  ],
+  [
+   "don't",
+   26.3,
+   26.76
+  ],
+  [
+   "have",
+   26.76,
+   27.1
+  ],
+  [
+   "the",
+   27.1,
+   27.36
   ],
   [
    "money",
-   33.72,
-   33.98
-  ],
-  [
-   "goes",
-   33.98,
-   34.24
+   27.36,
+   27.68
   ],
   [
    "to",
+   27.68,
+   28.2
+  ],
+  [
+   "pay",
+   28.2,
+   28.48
+  ],
+  [
+   "for",
+   28.48,
+   28.68
+  ],
+  [
+   "the",
+   28.68,
+   28.8
+  ],
+  [
+   "communist",
+   28.8,
+   29.26
+  ],
+  [
+   "projects",
+   29.26,
+   30.16
+  ],
+  [
+   "where",
+   30.16,
+   30.68
+  ],
+  [
+   "the",
+   30.68,
+   30.8
+  ],
+  [
+   "government",
+   30.8,
+   31.1
+  ],
+  [
+   "runs",
+   31.1,
+   31.72
+  ],
+  [
+   "everything.",
+   31.72,
+   32.76
+  ],
+  [
+   "So",
+   33.7,
+   34.02
+  ],
+  [
+   "what",
+   34.02,
+   34.24
+  ],
+  [
+   "they",
    34.24,
    34.44
   ],
   [
-   "the",
+   "have",
    34.44,
    34.54
   ],
   [
-   "federal",
+   "decided",
    34.54,
-   34.72
-  ],
-  [
-   "government.",
-   34.72,
-   35.06
-  ],
-  [
-   "All",
-   35.52,
-   35.96
-  ],
-  [
-   "right,",
-   35.96,
-   36.04
-  ],
-  [
-   "then",
-   36.08,
-   36.2
-  ],
-  [
-   "New",
-   36.2,
-   36.42
-  ],
-  [
-   "York",
-   36.42,
-   36.6
-  ],
-  [
-   "State",
-   36.6,
-   36.82
-  ],
-  [
-   "gets",
-   36.82,
-   37.1
-  ],
-  [
-   "10%.",
-   37.1,
-   37.34
-  ],
-  [
-   "Now,",
-   37.7,
-   37.84
-  ],
-  [
-   "Mamdani",
-   37.84,
-   38.16
-  ],
-  [
-   "wants",
-   38.48,
-   38.78
-  ],
-  [
-   "50%.",
-   38.78,
-   39.2
-  ],
-  [
-   "Well,",
-   39.6,
-   40.24
-  ],
-  [
-   "my",
-   40.24,
-   40.54
-  ],
-  [
-   "math,",
-   40.54,
-   40.74
-  ],
-  [
-   "40,",
-   40.74,
-   41.12
-  ],
-  [
-   "10,",
-   41.12,
-   41.29
-  ],
-  [
-   "50,",
-   41.46,
-   42.0
-  ],
-  [
-   "40",
-   42.0,
-   43.0
-  ],
-  [
-   "and",
-   43.0,
-   43.4
-  ],
-  [
-   "10,",
-   43.4,
-   43.72
-  ],
-  [
-   "that",
-   43.72,
-   43.94
-  ],
-  [
-   "would",
-   43.94,
-   44.04
-  ],
-  [
-   "be",
-   44.04,
-   44.18
-  ],
-  [
-   "100%.",
-   44.18,
-   44.58
-  ],
-  [
-   "And",
-   44.98,
-   45.62
-  ],
-  [
-   "he",
-   45.62,
-   45.68
-  ],
-  [
-   "wants",
-   45.68,
-   45.86
+   34.94
   ],
   [
    "to",
-   45.86,
-   46.06
+   34.94,
+   35.2
   ],
   [
-   "lower",
-   46.06,
-   46.26
-  ],
-  [
-   "the",
-   46.26,
-   46.42
-  ],
-  [
-   "threshold",
-   46.42,
-   46.86
-  ],
-  [
-   "for",
-   46.86,
-   47.7
-  ],
-  [
-   "the",
-   47.7,
-   47.8
-  ],
-  [
-   "death",
-   47.8,
-   48.02
-  ],
-  [
-   "tax",
-   48.02,
-   48.46
-  ],
-  [
-   "from",
-   48.46,
-   48.98
-  ],
-  [
-   "seven",
-   48.98,
-   49.26
-  ],
-  [
-   "and",
-   49.26,
-   49.44
-  ],
-  [
-   "a",
-   49.44,
-   49.48
-  ],
-  [
-   "half",
-   49.48,
-   49.68
-  ],
-  [
-   "million,",
-   49.68,
-   49.94
-  ],
-  [
-   "which",
-   49.94,
-   50.18
+   "do",
+   35.2,
+   35.48
   ],
   [
    "is",
-   50.18,
-   50.28
+   35.48,
+   35.86
   ],
   [
-   "not",
-   50.28,
-   50.42
-  ],
-  [
-   "a",
-   50.42,
-   50.52
-  ],
-  [
-   "lot",
-   50.52,
-   50.7
-  ],
-  [
-   "in",
-   50.7,
-   50.86
-  ],
-  [
-   "New",
-   50.86,
-   50.94
-  ],
-  [
-   "York,",
-   50.94,
-   51.18
-  ],
-  [
-   "you",
-   51.18,
-   51.38
-  ],
-  [
-   "get",
-   51.38,
-   51.76
+   "create",
+   35.86,
+   36.24
   ],
   [
    "a",
-   51.76,
-   51.88
+   36.24,
+   36.46
   ],
   [
-   "decent",
-   51.88,
-   52.32
+   "cletocracy,",
+   36.46,
+   36.91
   ],
   [
-   "apartment",
-   52.32,
-   52.72
+   "Hannity,",
+   38.36,
+   38.7
   ],
   [
-   "for",
-   52.72,
-   53.0
-  ],
-  [
-   "that",
-   53.0,
-   53.32
-  ],
-  [
-   "amount",
-   53.32,
-   53.52
+   "word",
+   39.26,
+   39.44
   ],
   [
    "of",
-   53.52,
-   53.64
-  ],
-  [
-   "money.",
-   53.64,
-   53.86
-  ],
-  [
-   "Not",
-   53.86,
-   54.58
+   39.44,
+   39.6
   ],
   [
    "the",
-   54.58,
-   54.76
+   39.6,
+   39.68
   ],
   [
-   "best",
-   54.76,
-   54.98
+   "day,",
+   39.68,
+   40.02
   ],
   [
-   "one.",
-   54.98,
-   55.28
+   "cletocracy",
+   40.02,
+   40.47
   ],
   [
-   "Uh,",
-   55.28,
-   55.59
+   "where",
+   42.56,
+   43.12
   ],
   [
-   "and",
-   55.9,
-   56.2
+   "they",
+   43.12,
+   43.32
+  ],
+  [
+   "are",
+   43.32,
+   43.46
+  ],
+  [
+   "going",
+   43.46,
+   43.82
+  ],
+  [
+   "to",
+   43.82,
+   44.08
+  ],
+  [
+   "steal,",
+   44.08,
+   44.7
+  ],
+  [
+   "literally",
+   45.16,
+   45.9
+  ],
+  [
+   "I'm",
+   45.9,
+   46.3
+  ],
+  [
+   "using",
+   46.3,
+   46.6
   ],
   [
    "that",
-   56.2,
-   57.32
+   46.6,
+   46.84
   ],
   [
-   "means",
-   57.32,
-   57.6
+   "word",
+   46.84,
+   47.22
+  ],
+  [
+   "from",
+   47.68,
+   47.94
+  ],
+  [
+   "the",
+   47.94,
+   48.12
+  ],
+  [
+   "residents",
+   48.12,
+   48.56
+  ],
+  [
+   "of",
+   48.56,
+   48.92
+  ],
+  [
+   "New",
+   48.92,
+   49.1
+  ],
+  [
+   "York.",
+   49.1,
+   49.46
+  ],
+  [
+   "And",
+   50.18,
+   50.84
+  ],
+  [
+   "they're",
+   50.84,
+   51.04
+  ],
+  [
+   "going",
+   51.04,
+   51.16
+  ],
+  [
+   "to",
+   51.16,
+   51.28
+  ],
+  [
+   "take",
+   51.28,
+   51.54
   ],
   [
    "everything",
-   57.6,
-   58.4
-  ],
-  [
-   "you",
-   58.4,
-   58.76
-  ],
-  [
-   "own",
-   58.76,
-   59.02
-  ],
-  [
-   "when",
-   59.02,
-   59.22
-  ],
-  [
-   "you",
-   59.22,
-   59.36
-  ],
-  [
-   "die,",
-   59.36,
-   59.64
+   51.54,
+   52.28
   ],
   [
    "they",
-   59.64,
-   59.86
+   52.28,
+   52.92
   ],
   [
-   "take,",
-   59.86,
-   60.24
+   "can",
+   52.92,
+   53.3
   ],
   [
-   "they",
-   60.24,
-   60.94
+   "take",
+   53.3,
+   53.88
   ],
   [
-   "confiscate.",
-   60.94,
-   61.66
+   "away",
+   53.88,
+   54.74
   ],
   [
-   "This",
-   61.66,
-   62.64
+   "from",
+   54.74,
+   55.22
   ],
   [
-   "is",
-   62.64,
-   62.8
+   "the",
+   55.22,
+   55.42
   ],
   [
-   "what's",
-   62.8,
-   63.08
+   "workers.",
+   55.42,
+   55.68
   ],
   [
-   "at",
-   63.08,
-   63.18
+   "And",
+   55.88,
+   55.9
   ],
   [
-   "stake",
-   63.18,
-   63.48
+   "I",
+   55.9,
+   56.02
   ],
   [
-   "here.",
-   63.48,
-   63.9
+   "say",
+   56.02,
+   56.06
+  ],
+  [
+   "no",
+   56.1,
+   56.3
+  ],
+  [
+   "no",
+   56.38,
+   56.46
+  ],
+  [
+   "no",
+   56.52,
+   56.56
   ]
  ],
- "entrevistador": "",
+ "entrevistador": "Sean Hannity",
  "archivo": "clips/_auto/clip-the-sean-hannity-sho-20261210-0-0.mp3",
- "quien": "Sean Hannity",
+ "quien": "Bill O'Reilly",
  "canal": "The Sean Hannity Show (Sean Hannity)",
  "bando": "afin",
- "titulo": "The Sean Hannity Show (Sean Hannity) · Capitalism At A Crossroads",
+ "titulo": "The Sean Hannity Show (Sean Hannity) · Bill O’Reilly: Can Washington Contain the Radical Left?",
  "url": "",
- "texto": "It is a death knell for the state of New York. They have lost $125 billion in income over the last 12 years because of people moving out. Steve Moore gave me a preview of a piece he's going to publish tomorrow. It's already the highest tax state in America. You know, and he's now proposing another massive tax. On top of it, you pay a 40%, you pay taxes on money, the federal government has a death tax. You pay money when you die. You pay to die. 40% of your already tax money goes to the federal government. All right, then New York State gets 10%. Now, Mamdani wants 50%. Well, my math, 40, 10, 50, 40 and 10, that would be 100%. And he wants to lower the threshold for the death tax from seven and a half million, which is not a lot in New York, you get a decent apartment for that amount of money. Not the best one. Uh, and that means everything you own when you die, they take, they confiscate. This is what's at stake here.",
- "tema": "New York tax hikes and death tax confiscation",
- "nota": 8.0,
- "dur": 64.8,
- "fecha": "2026-12-10T00:55:43-03:00",
- "emitido": "2026-12-09T22:55:22-03:00",
+ "texto": "don't pay attention. So New York City in the past five years has lost almost a million people. All right? A million people. It was 8 and a half million five years ago. It's down about 7 and a half million now. They're the tax base is dissolving in New York. \nThey don't have the money \nto pay for the communist projects where the government runs everything. So what they have decided to do is create a cletocracy, Hannity, word of the day, cletocracy where they are going to steal, literally I'm using that word from the residents of New York. \nAnd they're going to take everything they can take away from the workers. And I say no no no",
+ "tema": "New York tax hikes and population flight",
+ "nota": 9.0,
+ "dur": 56.6,
+ "fecha": "2026-12-10T00:57:09-03:00",
+ "emitido": "2026-12-09T22:56:06-03:00",
  "licencia": "podcast · fragmento con comentario",
- "contexto_antes": "uts, energy dominance, net exporter of energy. We don't have enough refineries in this country. That's being dealt with two separate and apart. But that's, you know, we should never care about energy from the rest of the world. We should produce all of our own. And that means we need more refining capacity. Add to that, you know, billions and billions of dollars in committed manufacturing investments money. No president has ever done that before. and those factories are now in the process of being built. Once those jobs get into the American bloodstream of the economy, it's going to be huge and it's going to work. And these are high-paying career jobs for great Americans and it will be successful. Now, the battle is those that want to tax the rich, hence the insane rally last night and some of your anger when I play an extended period of this later in the show. I want you to get angry because I want you to know what's at stake here because Mamdani is the canary in the coal mine. This is what, when this town that I'm in today, I'm in D.C., gets taken over by these radicals, this is what they want to do to the country. So you need to be aware of what is at stake here. and if like me you know that communism is going to fail and we'll end up with unfulfilled promises and more poverty and a loss of freedom in the process and all-powerful government that will control every aspect of your life uh yeah i i don't want to say we didn't do everything in our power to stop it you know i know people want to relitigate the election i can tell you a lot of things that went wrong i can go through it chapter and verse i can go through you know the the optics of gold in the in the oval office and ballrooms and arches okay in 24 we had the president serving mcdonald and in a garbage truck you know i could tell you that on for example i there not the president had the right policy on iran i stand by that to the day I die The Iranian mullahs that chant death to America can have a nuclear weapon However, it was the messaging after Epic Fury and Midnight Hammer, which was we're going to annihilate them. Well, we're very close to a deal. We're going to annihilate very close to a deal. And I think it just dragged on too long. That's my humble opinion. I'm entitled to my opinion. and then there's the disappointing part of the Republicans. What is that? They couldn't pass an 85% issue of the SAVE Act? Why not? Why did they fail us in that? They're not going to get everything done that they could get done in this lead-up to them giving up power, and that will frustrate and piss people off too, including yours truly. But I'm just warning you. By the way, it was an interesting side note, and this was in the New York Post. Kami Mamdani actually handed his staff nearly a million dollars in pay raises before announcing his tax the rich plan. I guess the way to get rich now in government is going to be work for the government. Pretty amazing, actually. You know, and then he just flat out lied and you'll hear it. You know, if you look at the money and what states gained the most as a result in terms of revenue and economic gain from New York, Steve Moore sent this over to me. It's the state of Florida, $1.62 billion. Texas, $458 billion. Arizona, $254 billion. dollars people are leaving with their feet this proposal is for a whopping 11 billion dollars in tax hikes in the in the highest tax state in the country this is madness i and you say oh this was a myth that people leave we have billionaires that we ever had before anyway and then you have Kathy Hochul, 123-26. I don't want to raise taxes on New Yorkers. Life is expensive enough. Well, this week she raised taxes $3 billion, and if she goes along with Marxist Kami Mamnani, it's going to be $11 billion that they're going to raise here, which is madness and insane. And just so you know, the federal income tax, state income tax, city income tax, I mean you talking about them right there without the death tax without all the hidden taxes the sin taxes property tax all of it you know it is you keeping like 30 cents of every dollar you make Nobody should, at that point, we're taking away incentive for people to do anything. Tax the rich, tax the rich, tax the rich. We did. What happened? The rich left. Kathy Hochul was saying, maybe we need to go to Palm Beach and get all these former New Yorkers back. Good luck with that. I know people in Palm Beach, they ain't moving back. That is not going to happen.",
- "contexto_despues": "This is insanity. All right, let's get to our phones. Let's say hi to Tom is in Ohio. What's up, Tom? How's the Buckeyes state? How are the Buckeyes doing this year? I hate the Buckeyes. He just made my day. What's going on? Yeah, they're fake. They don't play nobody. But anyways, Sean, I'm sitting here. Buddy, I've listened to you for a long time. And me and you had a conversation a few years ago, and you didn't play it, and you said you would. But I agree with Linda more than you do, Sean. Linda stands up. What she said a few weeks ago about John Thune and all these monsters and those rhinos and where you're sitting at right now, you know what? We did. You said something today like we ain't mad enough. We put Trump in in 16. We put him in in 20. He won. I don't care if you say it or not on this air. He won. He won in 2024. We gave him the House and the Senate. We did as everything possible as an American could do in this nation. I don't have the platform that you have. I had a platform on TikTok. I used to speak. I spoke at a school board meeting where I live in 2021 and the Secret Service came to my house So America needs to wake up because I told the school teachers you ain putting masks on our kids no more It done And Joe Biden sent the Secret Service to a hillbilly's house in Cincinnati, Ohio. Me. They came in and questioned me. They wanted to see if I went to January 6th. All right. If I want you to focus, let me ask you this. What do you think that the president and Republicans did well? And then we'll go through what they failed at okay what trump did well was he uh closed the border that's that was a very important thing all right he closed the big big big plus for the president he did that correct next next let me help let me help you out largest tax cuts in history check correct see it son we're not a million hold on hold on let's just we're going to go over this in a very, very systemic way here, systematic way here. All right, largest tax cuts in history. You're happy with that? Yeah, we see it. We do see it. The average family is taking on three grand more a year. So people see it, but they're still losing it because we're not out of inflation and there are other factors involved. High gas prices didn't help. Not ending the Iranian war didn't help. All right, now, next. Energy, net exporter of energy, energy dominance, good or bad? It's good if we would get our own oil on our own land. Trump told us. Okay, we're getting the oil on our own land and the gas on our own land and the coal on our own land. All right, check. All right, now we do need to build refineries. We haven't built them in 50-plus years. That's insane. That's nuts. Republicans could have gotten that done. Failure, we'll put that in the failure column. All right, next. the lowest murder rate, violent crime rate in the history of the country. They get credit for that, too? Yes, they should. Okay. So they did some good things, a few other good things, the greatest dere"
+ "contexto_antes": "your life it's been locked in a vault now since last year but they're bringing it back but only for a limited time now this plan was 65 bucks a month. They're top tier unlimited data plan, but right now you get it for $29.95 and you are saving over 50% a month every single month for life. Make the switch today. Go to puretalk.com slash Sean, S-E-A-N, for Pure Talk's best unlimited plan, $29.95 a month for life. Now this offer is extremely short-lived and will never come back pure talk.com slash sean to switch to my wireless company pure talk taxes and fees not included some restrictions apply see pure talk.com for details offer ends 12 13 26 nobody does it better than regent seven seas cruises enjoy all inclusive unrivaled luxury with unlimited shore excursions indulgent cuisine personalized service and more aboard spacious all-suit ships. Visit rssc.com to experience the unrivaled. All right, quick break. Right back more with all things self-proclaimed simple man. That means all things Bill O'Reilly, all things O'Reilly at BillOReilly.com. And your call's coming up also. An investigative report, John Solomon. He has two huge FBI stories today implicating James Comey's FBI yet again. More validation, more confirmation we were right. Quick break, right back, and your call is also coming up straight ahead. You can't always believe what the other side claims. That's why there's the Sean Hannity Show. Hi, 25 till the top of the hour, 800-941-SEAN. You want to be a part of the program. You know, my friends at Pure Talk, a veteran-owned company, my cell phone company, they give you the same exact service as the big carriers, AT&T, Verizon, T-Mobile, get the same service and the average family saves over a thousand dollars a year deanna writes us we've been with pure talk now for several years we love it great coverage great customer service great pricing um look in honor of providing this great coverage they have now extended the best deal they ever offered unlimited talk unlimited text unlimited data remember same cell tower same 5G network, same service, $29.95 a month. And the best, best part is you lock in that price for the rest of your life. Just dial pound 250, say the keyword, save now. It's simple, fast, easy. Pound 250, keyword, save now. Unlimited talk, text, data, same coverage, same service, locked in for the rest of your life from our friends from America's wireless company, Pure Talk. All right, let me play a quick cut of Zoran, Marxist, Kami, Mamdani, you know, shouting tax the rich, tax the rich, urging on the crowd in Brooklyn, New York last night. We are calling on Albany to do what New Yorkers have long demanded. Woo-hoo! Compel those with the most to contribute a little bit more, so that government can better serve those with the least. I want you to shout what this tax will accomplish. Cut our costs. We are going to tax the rich too. Louder now, we are going to tax the rich too. One more time all together, we are going to tax the rich too. So the highest tax state in the country already, they are proposing $11 billion in tax hikes. Just as a matter of fact, the top 10% pay over 75% of the tax bill. Bottom 50% of wage earners pay less than 3%. So the tax the rich thing is already in full gear. We want to get thoughts on this from all things self-proclaimed simple man Bill O'Reilly. I'm going to let you take the ball. You watch this insanity unfold, and you're telling me it's not as bad as I think. I mean, Mandami is Fidel Castro. It's the same rhetoric, and Castro played the same card in 1959. And now if you go to Cuba, yeah, there's no rich people in Cuba. It's the poorest country outside of Haiti in the hemisphere. So Mandami doesn't know what he's talking about. But even worse is Governor Hochul. So on October 27, just a few weeks ago, she said, quote, I will not raise taxes. I'm very clear on that. I'm very clear, unquote. What did she do yesterday? Three billion. Three billion dollars in new taxes, primarily to fund what they call universal child care, which is ripe for fraud like crazy because the government can't keep track of payments to these centers and indoctrination. And there'll be lawsuits because kids will get beat up in the centers. You're throwing a bunch of kids in together that are largely unsupervised. It's insanity. So Hochul lied. There's no debate about it. He said, I'm not raising taxes. and less than a month later she's gonna wants to raise taxes more than three billion dollars",
+ "contexto_despues": "no, no, no. Tax the rich. When you tax a corporation, who do you think pays that tax increase. The people who buy the products from the corporation pay it. Look what they're doing to Amazon. They want $5 per delivery in New York. Right. And they lowered the speed limit to 15 miles an hour. That's impossible. And if you and they have everywhere and if you go 18 miles an hour in the city, you're going to get a bill for $100. This is your city and state, not mine. I have all but, short of getting on my knees and begging you to come to the free state of Florida, you just stay there and you pay. I don't feel sorry for you anymore. That's why when you come to Florida, I have the money. I can afford to buy you breakfast. Well, I'm going to double up on that. Bill wants free breakfast. He sounds like Marxist Kami Mamdani. Look, Bill, you're not as freaked out by this. I'm telling you right now, New York is done. It is over. Game, set, match. Your last great best hope was Bruce Blakeman. That's it. Steve Hilton, same thing in California. It's over. you can't salvage that Adam Schiff hole you can I agree but I have family I agree so you stay where it done So you a smart guy and you admitting I making a dumb decision Well, financially, but I'm making a good humanitarian decision by rallying the troops and being one of the top dissenters in the state. Bill, you can't save New York. I know maybe you think you're all powerful and you do have a lot of influence and a lot of power, but you don't have that much power influence. You couldn't get elected dog catcher in New York. Maybe I'm 112 years old now. Yeah. 50 years younger, I could have. But what I can do is hold the villains accountable. Look, the problem is, and you said it yourself, they're not paying attention and they don't care and they're too busy, you know, working hard to pay that tax bill. But all right. All things Bill O'Reilly, Bill O'Reilly dot com, sir. I think we have one more show with you for the year and then we're done you're going to miss me I'll have a big picture of you in the foyer I think I'm going to invade O'Reilly's house just fly up for a day just to go to O'Reilly's house get some free food see what Bill does on Christmas alright my friend God bless you we appreciate it all things O'Reilly BillOReilly.com alright let's get to our busy phones 800-941-SHAWN our number if you want to be a part of the program jerry is uh in long island new york jerry hi how are you glad you called welcome to the swamp thanks thank you i had a couple things can you post can you list all the um socialists who have jerry i got a question are you on speakerphone or a sports illustrated sport uh football phone okay sorry can you post a list of all the socialists who have oodles and oodles of money and are not paying their share? Well, there's a ton of them. I mean, that's the great irony of it. Get a whole list. You've got Sanders. You've got Pocahontas. You've got all these people. You've got Nancy. You'"
 }
