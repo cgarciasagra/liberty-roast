@@ -27,4 +27,4 @@ jobs:
       - name: Revisar todo
         run: python -m vl.chequeo
       - name: Revisar el sistema v2 (guionista, voz, motor de video)
-        run: python -m playwright install chromium >/dev/null 2>&1 || true; python -m fx.chequeo
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; python -m playwright install chromium >/dev/null 2>&1 || true; python -m fx.chequeo
