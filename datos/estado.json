@@ -2624,6 +2624,228 @@
    "prueba": false,
    "portada": true,
    "issue": 32
+  },
+  "20261210-135928-paying-just-one-dollar-in-fede": {
+   "id": "20261210-135928-paying-just-one-dollar-in-fede",
+   "estado": "pendiente",
+   "creado": "2026-12-10T14:03:29-03:00",
+   "programado": "2026-12-10T14:30:00-03:00",
+   "hora": "14:30",
+   "noticia": {
+    "id": "fx-paying-just-one-dollar-in-federal-income",
+    "titulo": "Clay Travis Exposes Who Actually Pays Federal Income Tax",
+    "fuente": "The Clay Travis and Buck Sexton Show, podcast",
+    "fuentes": [
+     "The Clay Travis and Buck Sexton Show, podcast"
+    ],
+    "link": "",
+    "tema": "Half of Americans pay no federal income tax"
+   },
+   "guion": {
+    "formato": "pausa_rebate",
+    "estructura": "",
+    "fuente_id": "M4",
+    "noticia": null,
+    "tesis": "Paying just one dollar in federal income tax puts you ahead of nearly half of all Americans.",
+    "argumentos": [
+     "A huge percentage of Americans pay zero federal income tax.",
+     "The progressive fair share narrative ignores basic tax facts."
+    ],
+    "datos_usados": [
+     "If you pay $1 basically in federal income tax, you are paying more than nearly half of all Americans pay in federal income tax"
+    ],
+    "personas": [
+     "clay-travis"
+    ],
+    "beats": [
+     {
+      "visual": "gancho",
+      "voz": "Clay Travis exposes who actually pays federal income taxes.",
+      "pantalla": "Pay $1 in tax",
+      "acentos": [
+       "$1 in tax"
+      ],
+      "etiqueta": "THEIR OWN STAT",
+      "actuacion": "deadpan, disbelief, strong start",
+      "imagen": {
+       "persona": "clay-travis",
+       "escena": ""
+      }
+     },
+     {
+      "visual": "clip",
+      "clip": "clip-the-clay-travis-and--0-20261210-1300-1",
+      "frase": "If you pay $1 basically in federal income tax, you are paying more than nearly half of all Americans pay in federal income tax.",
+      "pantalla": "Listen to this",
+      "texto_parte": "If you pay $1 basically in federal income tax,",
+      "_nombrados": [],
+      "voz": "«Listen to this»"
+     },
+     {
+      "visual": "frase",
+      "voz": "That is the actual reality of our tax code while politicians constantly preach about fair shares.",
+      "pantalla": "The fair share myth",
+      "acentos": [
+       "fair shares"
+      ],
+      "actuacion": "smug, direct",
+      "imagen": {
+       "persona": "",
+       "escena": "us treasury building facade"
+      }
+     },
+     {
+      "visual": "dato",
+      "voz": "Nearly half of all households walk away paying zero federal income tax at the end of the year.",
+      "dato": {
+       "valor": "50%",
+       "label": "Pay zero federal income tax",
+       "fuente": "BLS"
+      },
+      "actuacion": "punchy delivery",
+      "imagen": {
+       "persona": "",
+       "escena": "modern tax forms on a desk"
+      }
+     },
+     {
+      "visual": "frase",
+      "voz": "They want you to fund everything while millions contribute absolutely nothing to the federal pot.",
+      "pantalla": "They fund nothing",
+      "acentos": [
+       "contribute nothing"
+      ],
+      "actuacion": "deadpan reality check",
+      "imagen": {
+       "persona": "",
+       "escena": "empty wallet close up"
+      }
+     },
+     {
+      "visual": "golpe",
+      "voz": "So when they demand you pay more, remember most people pay zero.",
+      "pantalla": "Most people pay zero",
+      "sello": "ROASTED",
+      "actuacion": "sharp drop in tone",
+      "imagen": {
+       "persona": "",
+       "escena": "empty wallet close up"
+      }
+     },
+     {
+      "visual": "cierre",
+      "voz": "Pay one dollar in tax and you beat half of America.",
+      "pantalla": "Beat half of America",
+      "actuacion": "smug final punch",
+      "imagen": {
+       "persona": "",
+       "escena": "american flag waving slowly"
+      }
+     }
+    ],
+    "caption": "The left loves to lecture about paying a fair share while half the country pays nothing at all.",
+    "hashtags": [
+     "#taxes",
+     "#economics",
+     "#podcast",
+     "#realitycheck"
+    ],
+    "titulo_youtube": "Clay Travis Exposes Who Actually Pays Federal Income Tax",
+    "_v2": true
+   },
+   "estilo": {
+    "formato": "pausa_rebate",
+    "tono": "pausa_rebate",
+    "motor": "v2",
+    "idea": {
+     "formato": "pausa_rebate",
+     "estructura": "",
+     "fuente": "M4",
+     "clip": "clip-the-clay-travis-and--0-20261210-1300-1",
+     "gancho_voz": "Pay one dollar in tax and you beat half of America.",
+     "gancho_pantalla": "Pay $1 in tax",
+     "conflicto": "Pay just one dollar in federal income tax, and you are paying more than nearly half of all Americans.",
+     "giro": "Most people do not pay federal income taxes at all.",
+     "remate": "zero",
+     "por_que_comentan_los_rivales": "The left will argue about the structure of payroll and consumption taxes.",
+     "por_que_comparten_los_propios": "Highlights the massive disconnect in the fair share debate.",
+     "datos": [
+      "If you pay $1 basically in federal income tax, you are paying more than nearly half of all Americans pay in federal income tax"
+     ]
+    },
+    "jefe": {
+     "puntajes": [
+      {
+       "i": 0,
+       "total": 31,
+       "motivo": "$43k per student is a shocking, highly shareable fiscal data point. Fully backed by the text."
+      },
+      {
+       "i": 1,
+       "total": 24,
+       "motivo": "A bit abstract. Novelty is moderate since political strategy talk doesn't convert as well as hard stats."
+      },
+      {
+       "i": 2,
+       "total": 32,
+       "motivo": "Extremely strong hook and massive share potential due to tax resentment. Fully backed."
+      },
+      {
+       "i": 3,
+       "total": 23,
+       "motivo": "Hypothetical poll numbers don't hit as hard as concrete fiscal or policy actions."
+      },
+      {
+       "i": 4,
+       "total": 29,
+       "motivo": "Great institutional conflict, highly divisive, fully backed by the ABA fact."
+      },
+      {
+       "i": 5,
+       "total": 26,
+       "motivo": "Strong deportation numbers, but tax and school spending hooks outperform on this channel."
+      }
+     ],
+     "elegida": 2,
+     "gancho_voz_mejorado": "Pay just one dollar in income tax, and you're paying more than half of America.",
+     "gancho_pantalla_mejorado": "Pay $1 in tax = Beat 50% of America",
+     "notas_para_el_guionista": "Drop the preamble. Cut straight from the hook to the $43,000 contrast or the tax stat immediately. Keep the pacing relentless. Do not waste the first 3 seconds."
+    }
+   },
+   "motor_guion": "gemini-3.5-flash-lite",
+   "voz": "gemini:Alnilam",
+   "tema_visual": "v2",
+   "duracion": 32.54,
+   "potencial": null,
+   "caption": "The left loves to lecture about paying a fair share while half the country pays nothing at all.\n\n📰 Source: The Clay Travis and Buck Sexton Show, podcast\n🎧 Audio: The Clay Travis and Buck Sexton Show, podcast · Dec 10, 2026\n🇦🇷 Roasted from Argentina · an outsider's take on American politics\n\n#taxes #economics #podcast #Trump #RoastedByLiberty",
+   "titulo_youtube": "Clay Travis Exposes Who Actually Pays Federal Income Tax",
+   "trial": true,
+   "musica": "downtown-day.mp3",
+   "brazos": [
+    [
+     "formato",
+     "pausa_rebate"
+    ],
+    [
+     "hora",
+     "14:30"
+    ],
+    [
+     "voz",
+     "gemini:Alnilam"
+    ],
+    [
+     "duracion",
+     "corto"
+    ],
+    [
+     "motor",
+     "v2"
+    ]
+   ],
+   "prueba": false,
+   "portada": true,
+   "issue": 33
   }
  },
  "brazos": {
@@ -2697,7 +2919,7 @@
    "corto": {
     "ok": 4.6166,
     "mal": 0.5834,
-    "usos": 6,
+    "usos": 7,
     "sembrado": true
    },
    "medio": {
@@ -2812,7 +3034,7 @@
    "gemini:Alnilam": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 2
+    "usos": 3
    }
   },
   "tema": {
@@ -2846,7 +3068,7 @@
    "14:30": {
     "ok": 0.2615,
     "mal": 0.5385,
-    "usos": 2
+    "usos": 3
    },
    "19:09": {
     "ok": 0.2041,
@@ -2938,7 +3160,7 @@
    "pausa_rebate": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    },
    "refuerzo": {
     "ok": 0.0,
@@ -2964,13 +3186,38 @@
     "ok": 0.0,
     "mal": 0.0,
     "usos": 1
+   },
+   "historia": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 0
+   },
+   "ironia": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 0
+   },
+   "pregunta_incomoda": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 0
+   },
+   "profecia": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 0
+   },
+   "detras": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 0
    }
   },
   "motor": {
    "v2": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 2
+    "usos": 3
    }
   }
  },
@@ -3023,7 +3270,8 @@
   "dc1410a426",
   "192ab9bf06",
   "d564b888b4",
-  "cfb545631a"
+  "cfb545631a",
+  "fx-paying-just-one-dollar-in-federal-income"
  ],
  "placas": {
   "placa-20261207-022637-chuck-schumer-announces-": {
@@ -4890,7 +5138,7 @@
   "nuevos": 0,
   "respondidos": 0,
   "errores_lectura": 0,
-  "t": "2026-12-10T13:44:01-03:00"
+  "t": "2026-12-10T13:57:28-03:00"
  },
  "vistos_v4": true
 }

@@ -42,6 +42,34 @@
    ],
    "formato": "dato_bomba",
    "fuente": "data"
+  },
+  {
+   "id": "20261210-135928-paying-just-one-dollar-in-fede",
+   "fecha": "2026-12-10T14:03:29-03:00",
+   "estado": "producido",
+   "gancho": "Clay Travis exposes who actually pays federal income taxes.",
+   "tesis": "Paying just one dollar in federal income tax puts you ahead of nearly half of all Americans.",
+   "argumentos": [
+    "A huge percentage of Americans pay zero federal income tax.",
+    "The progressive fair share narrative ignores basic tax facts."
+   ],
+   "datos": [
+    "If you pay $1 basically in federal income tax, you are paying more than nearly half of all Americans pay in federal income tax"
+   ],
+   "personas": [
+    "clay-travis"
+   ],
+   "formato": "pausa_rebate",
+   "fuente": "M4",
+   "tipos": [
+    "gancho",
+    "clip",
+    "frase",
+    "dato",
+    "frase",
+    "golpe",
+    "cierre"
+   ]
   }
  ]
 }
