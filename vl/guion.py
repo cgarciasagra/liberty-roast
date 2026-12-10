@@ -112,6 +112,10 @@ RETENTION (current techniques of the most-watched reels; this is what separates 
 19. LOOP ENDING: the last line connects back to the first and leaves an easy either/or question.
 20. REBUT WITH TODAY'S REALITY: answer with current data (TODAY'S OFFICIAL DATA, numbers from today's stories, what the other
    side said on air). HISTORICAL FACTS are a last resort: at most one per reel, and never the same one as recent reels.
+21. CONTEXT FIRST: the viewer knows nothing. The hook says WHAT HAPPENED and with whom WELL KNOWN (Trump, Biden, AOC, the
+   Democrats…). Never name a lesser-known person alone: say who they are ('an MSNBC host', 'a Harvard professor').
+22. PHOTOS: every block (except 'clip') gets 'imagen' or 'buscar_imagen' of the person or place THAT block is about. In the hook,
+   the well-known protagonist. Never a photo of something else.
 """
 
 FORMATO = """Return ONLY a JSON with this shape:
@@ -145,6 +149,8 @@ SUPPORT IMAGES (ideally every block has an image showing WHAT IS BEING SAID at t
   from other countries and viewers notice. 'dato', 'comparacion' and 'lista' blocks look better with NO photo (clean graphic).
 Use 4 to 8 beats; something new must happen on screen every 3 to 5 seconds (keep each beat short). The first is always 'gancho' and the last always 'pregunta'. 'dato' and 'comparacion' only if the story has the numbers.
 The last line should loop back to the first (so people watch it twice)."""
+
+MODELOS = 'MODEL SCRIPTS (12/9) — THIS is the bar. Copy the STRUCTURE, the rhythm and the way of thinking, NOT the data: the numbers and facts in\nthese examples are not from today; use only the stories, the audio and the DATA above.\nBefore writing, think in 5 lines (don\'t return them): 1) what happened and with whom WELL KNOWN · 2) who said what (the clash) ·\n3) the contradiction · 4) the ONE fact that breaks it (related to the topic) · 5) the final twist that turns their words around.\n\nMODEL 1 · show audio (built around what was said on air):\n gancho: "Trump cut the gas tax and an MSNBC host lost it on air."   ← WHAT HAPPENED + well-known name + clash. A lesser-known host\n          is introduced by the show (\'an MSNBC host\'), never by name alone.\n clip: (plays: "…this does nothing for the family that can\'t make rent…")\n ironia: "And she\'s right about one thing: a tax cut won\'t pay your rent."   ← unexpected twist: concede to flip the argument\n titular: "Gas averaged five dollars in June 2022."   (the dated news clipping backs it)\n dato: "Today it\'s under three."   ← ONE fact, on the SAME topic\n ironia: "Rent didn\'t spike because of the guy cutting taxes. It spiked under the guy printing money."   ← payoff with THEIR words\n pregunta: "Better now or under Biden: which one?"\n\nMODEL 2 · data punch (then vs now):\n gancho: "While Democrats prayed for a recession, inflation just hit a four-year low."\n titular: "Inflation cooled again this month."\n comparacion: "June 2022: 9.1%. Today: under 3%."\n ironia: "The people who caused it now explain the economy on cable news."\n pregunta: "Will they ever admit it: yes or no?"\n\nIn both: 4 to 12-word sentences, one fact not five, zero filler, every block\'s photo is the person or place THAT block is about\n(in the hook, the well-known protagonist).'
 
 # ---------------------------------------------------------------------------
 # VERIFICADOR
@@ -547,6 +553,7 @@ def _prompt(cands, elec, est, problemas=None, previo=None):
     ap = _aprendido_para_prompt(est)
     if ap:
         partes += [ap, ""]
+    partes.append(MODELOS)
     partes.append(FORMATO)
     if problemas:
         partes += ["", "YOUR PREVIOUS SCRIPT WAS REJECTED BY THE FACT-CHECKER. Fix this and return the full JSON:"] + ["- " + p for p in problemas]
@@ -687,6 +694,11 @@ def _calidad(g, n, elec, c):
             prob.append('Filler that wastes seconds: «%s». Open straight on the punch.' % _r.group(0))
     if beats and (str(beats[-1].get("voz", "")).count("?") > 1 or str(beats[-1].get("voz", "")).count("¿") > 1):
         prob.append('The final question must be ONE question, easy to answer (yes/no or pick one).')
+    _sin_foto = [b.get("visual") for b in beats if b.get("visual") not in ("clip",) and not b.get("imagen")]
+    if len(_sin_foto) > 1:
+        prob.append("Photos missing in %d blocks (%s): every block gets the photo of the person or place it's about." % (len(_sin_foto), ", ".join(_sin_foto[:4])))
+    if beats and not beats[0].get("imagen"):
+        prob.append("The hook has no photo: it must show the well-known protagonist being discussed.")
     if beats and len(str(beats[-1].get("voz", "")).split()) > 18:
         prob.append('The final question is too long: max 18 words, easy to answer (yes/no or pick one).')
     if prob:
