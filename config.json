@@ -209,7 +209,9 @@
       "Javier Milei, a libertarian, took office as president of Argentina on December 10, 2023, promising to cut government spending with a 'chainsaw'."
     ],
     "prob_argentina": 0.1,
-    "_prob_argentina": "Probabilidad de que un reel pueda nombrar a Argentina (1 línea, solo si la noticia es de economía). El sello argentino va en la bio y en la firma del texto."
+    "_prob_argentina": "Probabilidad de que un reel pueda nombrar a Argentina (1 línea, solo si la noticia es de economía). El sello argentino va en la bio y en la firma del texto.",
+    "nota_piso": 6,
+    "_nota_piso": "09/12: por debajo de esta nota (1 a 10) ningún reel se publica; se reintenta en la próxima pasada"
   },
   "voz": {
     "voces": [
