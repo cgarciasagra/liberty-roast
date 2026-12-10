@@ -1,0 +1,96 @@
+{
+ "tema": "enfrentamiento político sobre control de semiconductores",
+ "es_politico": true,
+ "gancho": {
+  "texto": "I'm sorry. Let me just make sure I understand here. The point I'm making is a factual question.",
+  "visual": "Senadora Elizabeth Warren hablando de pie ante el micrófono con expresión seria, con un gráfico de CNN sobrepuesto.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Inicia in media res con una confrontación directa y una disculpa irónica que genera tensión inmediata."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Warren arranca interrumpiendo y exigiendo precisión a Jensen Huang."
+  },
+  {
+   "seg": 6,
+   "funcion": "escalada",
+   "que_pasa": "Warren acusa a Huang de haber hecho declaraciones falsas ante el público sobre los chips."
+  },
+  {
+   "seg": 27,
+   "funcion": "prueba",
+   "que_pasa": "Huang intenta responder con calma pero es interrumpido constantemente."
+  },
+  {
+   "seg": 60,
+   "funcion": "giro",
+   "que_pasa": "Warren reitera la exigencia de un 'sí o no' y acusa contradicción bajo juramento."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 77,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "audio de archivo de audiencia en el Congreso con doblaje/texto integrado"
+ },
+ "recursos": [
+  "corte de pantalla dividida (split screen)",
+  "texto dinámico en pantalla resaltando frases clave",
+  "grafismo de CNN"
+ ],
+ "tono": "confrontativo",
+ "remate": "Warren insiste en que Huang afirmó saber exactamente dónde fueron los chips y le exige coherencia bajo juramento.",
+ "que_comentan": "Debate polarizado sobre la responsabilidad de las tecnológicas en la exportación de semiconductores a China.",
+ "formula": "enfrentamiento frontal en comisión + exigencia de 'sí o no' + presión por perjurio",
+ "por_que_funciono": "El choque de poder entre una figura política agresiva y un CEO de alta tecnología bajo juramento crea un drama de alta intensidad.",
+ "chicanas": [
+  {
+   "texto": "You are under oath, I remind you. Was that a true statement?",
+   "autor": "Elizabeth Warren",
+   "blanco": "Jensen Huang",
+   "minuto": "0:21",
+   "contexto": "Cuestionando declaraciones previas de Huang sobre el destino de los chips.",
+   "tipo": "dato_letal",
+   "por_que_funciona": "Invoca la amenaza directa de perjurio para acorralar al testigo."
+  }
+ ],
+ "transcripcion": "[0:00] I'm sorry. Let me just make sure I understand here. The point I'm making is a factual question. [0:06] You did not say, 'I think that's the right answer.' [0:11] You stood in front of Bloomberg, you stood in front of the American public, and you said, 'I counted every one of those chips, and I know where they went.' [0:21] You are under oath, I remind you. Was that a true statement? [0:30] MegaSpeed, we invested that— [0:33] Was that a true statement? There's just an easy yes or no here. [0:36] I made truth— I made statements that were truthful. [0:40] You think that was a true statement? I made statements that were— You are testifying today here under oath, that you had counted every chip, knew where they went, and know for a fact that they didn't get diverted to China? [0:53] You're testifying to that right now today under oath? [0:58] In the context of that article, the statements I made— I'm asking you about your testimony today. [1:04] In the context of your question, the statement I making is truthful. [1:09] Yeah, look, we we sent teams— I'll just say it again. [1:11] You didn't say, 'We sold a lot of chips and maybe some of them ended up in China.' You said, 'I know where they went.'",
+ "afirmaciones": [
+  {
+   "texto": "I counted every one of those chips, and I know where they went.",
+   "quien": "Jensen Huang",
+   "minuto": "0:16",
+   "dato": "conteo total de chips exportados",
+   "se_puede_contrastar": false,
+   "con_que": "registros de inventario y aduanas de exportación de NVIDIA"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "Huang aseguró públicamente tener control absoluto del destino de sus semiconductores, lo cual contradice la realidad de las exportaciones.",
+   "quien": "Elizabeth Warren",
+   "datos_citados": [
+    "declaraciones públicas ante Bloomberg y el público americano"
+   ]
+  }
+ ],
+ "id": "ZUsKmGbq9fY",
+ "canal": "CNN",
+ "canal_id": "UCupvZG-5ko_eiXAupbDfxWw",
+ "bando": "opositor",
+ "titulo": "Warren reminds Huang he’s under oath in testy exchange",
+ "fecha": "2026-12-03T16:45:42Z",
+ "vistas": 1557879,
+ "likes": 23115,
+ "comentarios": 3476,
+ "dur": 77,
+ "formato": "corto",
+ "x": 36.4,
+ "x_debate": 1.01,
+ "url": "https://www.youtube.com/watch?v=ZUsKmGbq9fY",
+ "analizado": "2026-12-10T15:06:30-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

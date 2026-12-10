@@ -1,0 +1,68 @@
+{
+ "tema": "Cine y entrevistas con figuras públicas",
+ "es_politico": false,
+ "gancho": {
+  "texto": "I get a text out of the blue one Sunday, and he's like, hey, it's Ben Shapiro.",
+  "visual": "Rob Lowe hablando a cámara con un rótulo que dice 'Rob Lowe ALEXEI' y texto superior 'movies like this never get made 👀'",
+  "tipo": "misterio",
+  "por_que_engancha": "Genera curiosidad inmediata al revelar una llamada o texto inesperado entre dos personajes mediáticos muy diferentes."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Rob Lowe cuenta cómo recibió un mensaje sorpresa de Ben Shapiro."
+  },
+  {
+   "seg": 2,
+   "funcion": "contexto",
+   "que_pasa": "Muestran a Ben Shapiro en el set de rodaje hablando con Rob Lowe."
+  },
+  {
+   "seg": 5,
+   "funcion": "prueba",
+   "que_pasa": "Rob Lowe explica la propuesta del guion y cómo reaccionó al leerlo."
+  },
+  {
+   "seg": 25,
+   "funcion": "remate",
+   "que_pasa": "Muestran escenas de la película destacando la calidad y exclusividad del material."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 38,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Entrevista y narración con voz de Rob Lowe"
+ },
+ "recursos": [
+  "Entrevista en set",
+  "Metraje de la película",
+  "Texto en pantalla dinámico",
+  "Subtitulos"
+ ],
+ "tono": "Cercano, intrigante y elogioso",
+ "remate": "this kind of material just doesn't get written and certainly doesn't get made.",
+ "que_comentan": "Sorpresa por la participación de Ben Shapiro en una película y la complicidad entre los protagonistas.",
+ "formula": "Curiosidad por contacto inesperado + revelación de proyecto secreto + validación por una estrella",
+ "por_que_funciono": "Combina la sorpresa de una colaboración inusual con la autoridad y carisma de Rob Lowe contando una anécdota exclusiva.",
+ "chicanas": [],
+ "transcripcion": "[0:00] I get a text out of the blue one Sunday, and he's like, hey, it's Ben Shapiro, it's been a long time. Question, [0:05] I've written a script. Do you know anybody, [0:10] buddy, actor, [0:12] 50-ish, leading man, [0:13] who would not be put off by the fact that I [0:17] wrote a script that would read it? And I was like, [0:20] bro, [0:23] send that thing over here. [0:25] And I read it and was blown, blown away. [0:29] Blown away. [0:31] Because [0:32] this kind of material [0:34] just [0:35] doesn't get written [0:36] and certainly doesn't get made.",
+ "id": "Obagc5v_pfE",
+ "canal": "Ben Shapiro",
+ "canal_id": "UCnQC_G5Xsjhp9fEJKuIcrSw",
+ "bando": "afin",
+ "titulo": "Rob Lowe's honest thoughts on 'Confession'",
+ "fecha": "2026-11-13T18:30:30Z",
+ "vistas": 473728,
+ "likes": 12955,
+ "comentarios": 418,
+ "dur": 39,
+ "formato": "corto",
+ "x": 8.32,
+ "x_debate": 0.47,
+ "url": "https://www.youtube.com/watch?v=Obagc5v_pfE",
+ "analizado": "2026-12-10T15:06:19-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

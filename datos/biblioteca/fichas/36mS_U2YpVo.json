@@ -1,0 +1,67 @@
+{
+ "tema": "Ejecución de un tirador militar",
+ "es_politico": true,
+ "gancho": {
+  "texto": "in Fort Hood, Texas, for us. Mike, you called it, you said that you were told ahead of time that this was going to happen on time.",
+  "visual": "Una presentadora de noticias en un estudio y un corresponsal en exteriores frente a una base militar.",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Presenta una primicia impactante de última hora sobre un evento de gran interés público y militar."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "La presentadora introduce al corresponsal para hablar sobre la ejecución del tirador de Fort Hood."
+  },
+  {
+   "seg": 7,
+   "funcion": "prueba",
+   "que_pasa": "El corresponsal detalla los datos precisos de la ejecución, hora, número de soldados involucrados y testigos."
+  },
+  {
+   "seg": 51,
+   "funcion": "contexto",
+   "que_pasa": "Se discuten las reacciones de las familias de las víctimas y la perspectiva de expertos sobre el uso del pelotón de fusilamiento."
+  },
+  {
+   "seg": 207,
+   "funcion": "cierre",
+   "que_pasa": "Pantalla final de YouTube invitando a suscribirse al canal de Fox News."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 215,
+  "cortes_por_10s": 1,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Seria y formal de informativos de televisión."
+ },
+ "recursos": [
+  "Pantalla dividida con corresponsal y presentadora",
+  "Zócalo de breaking news",
+  "Gráficos de la cadena"
+ ],
+ "tono": "Serio, informativo y urgente",
+ "remate": "Be sure to like and subscribe for all the Fox News latest on YouTube...",
+ "que_comentan": "Debates sobre la pena de muerte, la justicia militar y el caso específico del tirador de Fort Hood.",
+ "formula": "Noticia de última hora con corresponsal en directo + detalles técnicos de la ejecución + reacciones de los afectados",
+ "por_que_funciono": "Combina la cobertura en directo de un hecho histórico con detalles tácticos y testimonios que mantienen la tensión informativa.",
+ "chicanas": [],
+ "transcripcion": "[0:00] in Fort Hood, Texas, for us. Mike, you called it, you said that [0:05] you were told ahead of time that this was going to happen on [0:07] time. And it did happen on time. Nidal [0:10] Hasan was pronounced dead at 1:17 [0:13] Central Time, 2:17 [0:17] Eastern Standard Time. His execution was carried out [0:20] by some 14 soldiers, one of them female. [0:23] Five of the rifles had live fire [0:25] in them, nine of them had blanks. [0:28] There was one officer in charge [0:30] of the operation as well as the execution as well. [0:33] We know that Nidal Hasan was seated [0:37] throughout the execution, as you remember, he was paralyzed [0:41] on the day of his massacre when he was taken down [0:45] by gunfire. But again, he was pronounced dead [0:48] at 1:17 local time. There were some 55 [0:55] witnesses of family members and survivors [1:00] who would like to go in and watch the execution themselves [1:05] as they have told us to close a very painful chapter [1:10] in their lives. And one of the things we talked about just a short time ago [1:15] that none of them expect to feel better after this, none of them expect to feel a sense of justice [1:20] because what was done to them can never [1:25] be undone. So that is the situation [1:30] here in Fort Hood. Aisha, and one of the things I want to bring up as well, when you had Mr. You on, he talked about the failed execution in Tennessee. [1:38] The experts with whom I have been speaking talk about [1:44] the firing squad as actually a more effective [1:49] and more humane method of execution. [1:54] It rarely fails. In this case, you have five live rounds, all aimed by expert shooters at an individual's heart. [2:04] When the bullets impact the heart, there would be immediate drop in blood pressure and immediate loss of consciousness. [2:10] The idea of a failure from that point isn't really realistic, but there is protocol in the army regulations for the potential that he would have survived, and that is what is called a coup de grâce, or a mercy blow, which is essentially a pistol shot to the head to confirm that he is indeed dead. That happened without the coup de grâce at 1:17 local time. Again, he was pronounced dead. Aisha. Okay, Senior Correspondent Mike Tobin, live in Fort Hood.",
+ "id": "36mS_U2YpVo",
+ "canal": "Fox News",
+ "canal_id": "UCXIJgqnII2ZOINSWNOGFThA",
+ "bando": "afin",
+ "titulo": "BREAKING: Fort Hood gunman executed by firing squad",
+ "fecha": "2026-12-05T19:33:18Z",
+ "vistas": 2486449,
+ "likes": 27066,
+ "comentarios": 8536,
+ "dur": 135,
+ "formato": "corto",
+ "x": 42.91,
+ "x_debate": 1.08,
+ "url": "https://www.youtube.com/watch?v=36mS_U2YpVo",
+ "analizado": "2026-12-10T15:06:13-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,68 @@
+{
+ "tema": "Declaraciones de Elon Musk sobre MAGA y la política estadounidense",
+ "es_politico": true,
+ "gancho": {
+  "texto": "This just in, Elon Musk says that he is no longer MAGA.",
+  "visual": "Presentador hablando a la cámara con una imagen de Elon Musk y gorra MAGA de fondo, subtítulo grande 'BREAKING: ELON MUSK QUITS MAGA'",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Usa una noticia de última hora ('Breaking') sobre una figura extremadamente polarizante (Elon Musk) tomando una postura drástica e inesperada ('quits MAGA')."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Anuncio explosivo de que Elon Musk abandona el movimiento MAGA."
+  },
+  {
+   "seg": 14,
+   "funcion": "prueba",
+   "que_pasa": "Audio/video de Musk aclarando su postura sobre ambos partidos y el dinero gastado."
+  },
+  {
+   "seg": 110,
+   "funcion": "giro",
+   "que_pasa": "Nuevo cambio de opinión de Musk sobre la gobernadora electa Gina Hinaosa."
+  },
+  {
+   "seg": 150,
+   "funcion": "cierre",
+   "que_pasa": "Llamado a la acción para escuchar el podcast de MeidasTouch."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 156,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Narrador masculino con tono dinámico, rápido y enfático"
+ },
+ "recursos": [
+  "Pantalla dividida con el presentador en primer plano",
+  "Clip de video de Elon Musk en entrevista",
+  "Imágenes manipuladas/editadas de Musk con gorras rojas MAGA",
+  "Texto superpuesto en pantalla con estilo noticioso"
+ ],
+ "tono": "Irónico, periodístico, crítico y sensacionalista",
+ "remate": "Oh, how times have changed. Spread the word, listen to the MeidasTouch podcast for more.",
+ "que_comentan": "Debates sobre la postura política de Elon Musk, si realmente ha cambiado de bando y críticas u apoyo a los comentarios presentados.",
+ "formula": "Noticia bomba sobre figura pública + video de archivo de su declaración exacta + contraste con declaraciones pasadas para generar sorpresa.",
+ "por_que_funciono": "Aprovecha la fascinación pública por los giros políticos de multimillonarios, utilizando fragmentos reales de video para respaldar una narrativa sorprendente.",
+ "chicanas": [],
+ "transcripcion": "[0:00] This just in, Elon Musk says that he is no longer MAGA. You heard that right. Musk is denouncing the MAGA movement, and he is saying that he completely regrets spending all of that money during the 2026 election to try to get Republicans elected. And Musk wants everybody to know, hey, both parties have some good ideas and some bad ideas. Hey, what do I know? Donald Trump, Donald who? I don't even know who that is. I just sell cars and do rockets and stuff. I don't even know anything about that. [0:26] I'm not MAGA. Well, at least I'm not like I'm not sure what MAGA means, but I I I don't think I'm like if if that means sort of blind adherence to a set of policies by the Republican party, then I I certainly don't have that. I think there are uh there there are positives positives and negatives in both parties and and and and I mean but politics is very tribal um but obviously the Republicans were routed in this in this election and the money that spent was I think I feel I feel pretty foolish about having spent so much money and and not seeing much for it or or or maybe it it would have been much worse without that. Probably if I could re-unplug, I would have spent less money and uh [1:10] And that's not even the most telling thing that Elon Musk said. Musk was asked about the new governor elect Gina Hinaosa, and you would expect him to say that, oh, she's a far-left maniac, you know, the stuff that he was saying before the election. But now he says, you know what? She doesn't seem that far to the left. She just seems like a moderate. I think she's actually going to be a really good governor. [1:31] Well, I think first of all, the the new governor actually, I think is is going to be um I think I don't I don't think she's sort of a a far-left governor. Um and um and based on everything I've heard heard about her, I think I think things will be fine in Texas uh with Gina um [1:50] Oh, how times have changed. Spread the word. Listen to the Midastouch podcast for more.",
+ "id": "pD6HQ0r_WvA",
+ "canal": "MeidasTouch",
+ "canal_id": "UC9r9HYFxEQOBXSopFS61ZWg",
+ "bando": "",
+ "titulo": "🚨 BREAKING: MUSK QUITS MAGA",
+ "fecha": "2026-11-19T00:59:09Z",
+ "vistas": 641060,
+ "likes": 49319,
+ "comentarios": 10092,
+ "dur": 116,
+ "formato": "corto",
+ "x": 6.83,
+ "x_debate": 3.13,
+ "url": "https://www.youtube.com/watch?v=pD6HQ0r_WvA",
+ "analizado": "2026-12-10T15:07:43-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

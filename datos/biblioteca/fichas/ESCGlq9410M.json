@@ -1,0 +1,57 @@
+{
+ "tema": "Sátira geopolítica y cultural sobre propaganda nacional",
+ "es_politico": false,
+ "gancho": {
+  "texto": "other teams sad about losing the world cup",
+  "visual": "Futbolistas profesionales con expresión seria y triste en el campo de juego",
+  "tipo": "humor",
+  "por_que_engancha": "Establece un contraste humorístico inmediato entre la tristeza real en el deporte y una situación política absurda posterior."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Muestra deportistas tristes con el texto en pantalla sobre perder el mundial."
+  },
+  {
+   "seg": 4,
+   "funcion": "giro",
+   "que_pasa": "Cambia abruptamente a escenas de celebración exagerada con el texto sobre Kim Jong Un y Corea del Norte."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 12,
+  "cortes_por_10s": 5,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "musical"
+ },
+ "recursos": [
+  "meme visual",
+  "cambio drástico de contexto",
+  "música enérgica"
+ ],
+ "tono": "humorístico, satírico",
+ "remate": "Celebración masiva y eufórica fingida como victoria constante",
+ "que_comentan": "Usuarios riendo de la sátira y haciendo bromas sobre la propaganda norcoreana.",
+ "formula": "Contraste humorístico extremo entre una situación seria y una narrativa propagandística absurda usando memes de vídeo.",
+ "por_que_funciono": "Combina cultura pop, edición rápida y humor político autocrítico o satírico que capta la atención al instante mediante incongruencias.",
+ "chicanas": [],
+ "transcripcion": "[0:00] other teams sad about losing the world cup\n[0:04] kim jong un telling north koreans they've won for the 78th year in a row",
+ "id": "ESCGlq9410M",
+ "canal": "The Daily Wire",
+ "canal_id": "UCaeO5vkdj5xOQHp4UmIN6dw",
+ "bando": "afin",
+ "titulo": "He scored the winning goal himself too 🏅",
+ "fecha": "2026-07-14T13:50:31Z",
+ "vistas": 4085632,
+ "likes": 144358,
+ "comentarios": 380,
+ "dur": 12,
+ "formato": "corto",
+ "x": 105.61,
+ "x_debate": 0.06,
+ "url": "https://www.youtube.com/watch?v=ESCGlq9410M",
+ "analizado": "2026-12-10T15:06:23-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

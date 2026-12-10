@@ -1,0 +1,80 @@
+{
+ "tema": "Crítica sobre el físico y estilo de vida de una celebridad",
+ "es_politico": false,
+ "gancho": {
+  "texto": "Let's just take a look at Leon DiCaprio these days.",
+  "visual": "Aparece la presentadora hablando en su estudio con micrófono frente a un fondo rojo.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Atrae la atención de inmediato al prometer una crítica directa y jugosa sobre una figura muy conocida."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "La presentadora introduce el tema de Leonardo DiCaprio y su aspecto físico actual."
+  },
+  {
+   "seg": 3,
+   "funcion": "contexto",
+   "que_pasa": "Muestra una foto en la playa de Leonardo DiCaprio sin camisa y comenta su estado físico."
+  },
+  {
+   "seg": 50,
+   "funcion": "escalada",
+   "que_pasa": "La presentadora regresa a plano y profundiza en sus críticas, atacando su estilo de vida y comparándolo con otros."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 122,
+  "cortes_por_10s": 0,
+  "texto_en_pantalla": false,
+  "subtitulos": false,
+  "voz": "Firme, crítica, sarcástica y enérgica."
+ },
+ "recursos": [
+  "imagen estática de celebridad en la playa",
+  "estudio de podcast con micrófono"
+ ],
+ "tono": "Sarcástico, burlón y crítico",
+ "remate": "Lo que le ha pasado a sí mismo es producto de narcisismo que el sistema alimenta y recompensa.",
+ "que_comentan": "Usuarios discutiendo sobre el doble rasero en las críticas físicas a hombres versus mujeres en Hollywood.",
+ "formula": "Presentar una figura pública famosa, mostrar una imagen comprometedora y destruirla con sarcasmo extremo y juicios morales.",
+ "por_que_funciono": "El uso de insultos directos, un tono exageradamente crítico y la confrontación visual generan alta curiosidad y debate entre la audiencia.",
+ "chicanas": [
+  {
+   "texto": "He is a fat, bloated, slovenly, disgusting slob.",
+   "autor": "Megyn Kelly",
+   "blanco": "Leonardo DiCaprio",
+   "minuto": "0:13",
+   "contexto": "Comentando sobre su apariencia física en la playa.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Usa una seguidilla de adjetivos despectivos muy directos para impactar al espectador."
+  },
+  {
+   "texto": "I should call him Dick DiCaprio because that's how he looks.",
+   "autor": "Megyn Kelly",
+   "blanco": "Leonardo DiCaprio",
+   "minuto": "0:23",
+   "contexto": "Juego de palabras burlón con su apellido.",
+   "tipo": "apodo",
+   "por_que_funciona": "Crea un insulto directo y fácil de recordar basado en su nombre."
+  }
+ ],
+ "transcripcion": "[0:00] Let's just take a look at Leon DiCaprio these days. Let's check in with Leonardo DiCaprio and see how he's maintained his figure such that he might command the presence of these young ladies. He is a fat, bloated, slovenly, disgusting slob. That's how Leonardo DiCaprio looks now. Yes, Decap- I should call him Dick DiCaprio, because that's how he looks. His shorts are falling off of him, probably because his large stomach is too difficult to come over. He's showing his pelvic bones there. [0:39] This is at a wedding. This is at the wedding of Jennifer Meyer that Billy Bush attended and had that confrontation that he was talking to his folks about which we covered on the show. This is in front of like a who's who Hollywood. See, he's perfectly comfortable walking with his disgusting, blubbery gut hanging out, his triple chin. To me, he looks like he's on drugs. [1:00] I I don't have evidence that he's on drugs, but I'm telling you, that's what a drug a druggy looks like who can't control his eating, his drinking, his lifestyle, and he can parade that disgusting fat belly all over the beaches of Hawaii and be taken and photographs of. [1:21] He can can grace the pages of magazines. He's still one of our biggest movie stars. But no, if you're going to be arm candy at Leo's party, girls, it's a 0% body fat situation. Get your shit together so you can be ogled by the feminists like Justin Trudeau and the disgusting, slovenly former stars like Leonardo DiCaprio who- He's still a star, [1:44] but he used to be hot. He used to be absolutely beautiful and lusted after by virtually every woman in America. What he's allowed to happen to himself, I think is a product of narcissism which the entire system in your town, but it's not your fault, you've been fighting it, feeds, grows, allows to fester and ultimately rewards.",
+ "id": "JbpUemlqVLo",
+ "canal": "MegynKelly",
+ "canal_id": "UCzJXNzqz6VMHSNInQt_7q6w",
+ "bando": "",
+ "titulo": "\"Fat, Bloated, Slovenly, Disgusting, Slob\": Megyn Kelly Unloads on Hypocrite Leonardo DiCaprio",
+ "fecha": "2026-11-19T00:00:39Z",
+ "vistas": 2517272,
+ "likes": 34246,
+ "comentarios": 24920,
+ "dur": 122,
+ "formato": "corto",
+ "x": 41.99,
+ "x_debate": 3.48,
+ "url": "https://www.youtube.com/watch?v=JbpUemlqVLo",
+ "analizado": "2026-12-10T15:06:49-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

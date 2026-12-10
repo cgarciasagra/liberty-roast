@@ -1,0 +1,116 @@
+{
+ "tema": "Entrevista política sobre Elon Musk y el sector tecnológico",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Kara, I have to tell you, whenever I hear a tech billionaire speak,",
+  "visual": "Pantalla dividida con dos hombres, uno entrevistador de MSNBC y la periodista Kara Swisher abajo con auriculares.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Genera curiosidad inmediata al poner el foco de manera directa y crítica sobre los multimillonarios tecnológicos."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El presentador introduce a Kara Swisher cuestionando el discurso de los multimillonarios tecnológicos."
+  },
+  {
+   "seg": 11,
+   "funcion": "contexto",
+   "que_pasa": "Kara menciona su libro 'Burn Book' y alaba la labor de los periódicos cubriendo la crisis tecnológica."
+  },
+  {
+   "seg": 30,
+   "funcion": "escalada",
+   "que_pasa": "Define la situación actual de la industria como un incendio de 10 alarmas y critica la falta de escrutinio previo."
+  },
+  {
+   "seg": 51,
+   "funcion": "giro",
+   "que_pasa": "Se debate sobre si los magnates creían que eran intocables y la traición de Donald Trump."
+  },
+  {
+   "seg": 136,
+   "funcion": "remate",
+   "que_pasa": "Se anticipa que Elon Musk será el siguiente objetivo principal y se repasan controversias como Starlink y DOGE."
+  },
+  {
+   "seg": 156,
+   "funcion": "cierre",
+   "que_pasa": "Se cuestionan las decisiones unilaterales de Musk y el impacto de los recortes de DOGE en África."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 157,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Entrevista televisiva y de podcast en formato vertical"
+ },
+ "recursos": [
+  "Pantalla partida con dos interlocutores",
+  "Texto dinámico resaltando palabras clave",
+  "Rotulación de MSNBC NOW"
+ ],
+ "tono": "Crítico, analítico y periodístico",
+ "remate": "Y creo que Nick hizo un trabajo increíble en eso.",
+ "que_comentan": "Debate sobre el poder de los magnates tecnológicos y las críticas a Elon Musk en la política de EE. UU.",
+ "formula": "Entrevista a experto con gancho provocador + análisis crítico de figuras de poder + subtítulos dinámicos de alto impacto",
+ "por_que_funciono": "Combina una figura mediática reconocida (Kara Swisher) con un ataque directo a uno de los temas más candentes (Elon Musk y la regulación tecnológica), usando cortes limpios y subtítulos dinámicos que mantienen la atención.",
+ "chicanas": [
+  {
+   "texto": "who then quickly threw him under a bus pretty quickly in an interview with The New York Times tonight,",
+   "autor": "Kara Swisher",
+   "blanco": "Donald Trump / Elon Musk",
+   "minuto": "1:03",
+   "contexto": "Comentando cómo Trump le quitó su protección a Musk.",
+   "tipo": "comparacion",
+   "por_que_funciona": "Usa una metáfora popular y gráfica para ilustrar la traición política entre aliados."
+  }
+ ],
+ "transcripcion": "[0:00] Kara, I have to tell you, whenever I hear a tech billionaire speak, I just want to hear what you have to say immediately afterwards. Whatever- whatever crosses your mind as soon as they finish the show. Thank you.\n[0:11] It's only because I wrote \"Burn Book\" explaining how this was about to happen. But you know, the- let me just tell you, the reporters at The Wall Street Journal, The New York Times, The Washington Post, and all over- all over the media are doing an astonishing job covering this much- I don't do beat reporting anymore, but they are doing an amazing thing.\n[0:28] But that said, I do know a lot of what's going on. I know a lot of these people and it's- it was a 10-alarm fire for the tech industry, which I've been talking about for a long time, that people are tired of this. And this was the moment. This was that moment where its- one of its most popular figures has been, you know, brought to heel essentially by the U.S. Congress, which should have happened a long time ago.\n[0:51] So were we watching someone today who came to believe that what was happening to him could never possibly happen to him?\n[1:01] Yeah, I think he had the protection of Donald Trump, who then quickly threw him under a bus pretty quickly in an interview with The New York Times tonight, which he's going to do to all the rest of them if he needs to. This is- this is how he operates, which also, they should have understood when they were, you know, mobbing up with him. Um, and today it was really interesting. I went over to- to- to Twitter/X, and nothing from the people who were cheerleading the return of Jensen Huang or doing any to pressure. Not a word. They were everything. Everything else. Video games. The overpass for animals in LA. They were not talking about this topic at all.\n[1:36] So, uh, you predicted for us on social media that we're going to see more of this next year, including, including Elon Musk.\n[1:44] Yeah, well he's the obvious target, I think, for a lot of this stuff, especially two things- and it's very similar to Nvidia- is how did Starlink get used precisely by the Iranians? And it may have just been they stole it. Who knows? But it's going to be looked into. Same thing with Ukraine is what did it do and when did it do it to the Ukrainian military? And what precisely did it do and who made the decision? Was it a unilateral decision by Elon Musk? Was it with Donald Trump? Was the Defense Department involved? That's another area. And of course, DOGE, and what happened there. And right now he has been commenting about the Nick Kristof from The New York Times column about the- about the terrible price people in Africa paid, uh, for the DOGE cuts that were done so haphazardly and and casually, cruelly, and sloppily, that led to the deaths of a lot of people. And I thought Nick did an amazing job on that.",
+ "afirmaciones": [
+  {
+   "texto": "Trump threw him under a bus pretty quickly in an interview with The New York Times tonight",
+   "quien": "Kara Swisher",
+   "minuto": "1:03",
+   "dato": "Entrevista reciente de Donald Trump con The New York Times",
+   "se_puede_contrastar": true,
+   "con_que": "Transcripciones y publicaciones de The New York Times"
+  },
+  {
+   "texto": "the DOGE cuts that were done so haphazardly and and casually, cruelly, and sloppily, that led to the deaths of a lot of people",
+   "quien": "Kara Swisher",
+   "minuto": "2:12",
+   "dato": "Efectos de los recortes de DOGE en África según la columna de Nick Kristof",
+   "se_puede_contrastar": true,
+   "con_que": "Artículos de opinión y reportes humanitarios en África"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "La industria tecnológica y sus líderes se enfrentan a un punto de inflexión de mayor escrutinio y control gubernamental.",
+   "quien": "Kara Swisher",
+   "datos_citados": [
+    "Informes de medios como The Wall Street Journal, The New York Times y The Washington Post",
+    "El impacto de las decisiones sobre Starlink en Ucrania e Irán",
+    "Los recortes asociados a DOGE y sus consecuencias"
+   ]
+  }
+ ],
+ "id": "Kbz9iW0GYyY",
+ "canal": "MSNBC",
+ "canal_id": "UCaXkIU1QidjPwiAYu6GcHjg",
+ "bando": "opositor",
+ "titulo": "‘THE OBVIOUS TARGET’: Elon Musk is next after Nvidia CEO’s brutal Senate hearing, Kara Swisher says",
+ "fecha": "2026-12-05T00:12:58Z",
+ "vistas": 397967,
+ "likes": 17066,
+ "comentarios": 450,
+ "dur": 155,
+ "formato": "corto",
+ "x": 14.66,
+ "x_debate": 0.68,
+ "url": "https://www.youtube.com/watch?v=Kbz9iW0GYyY",
+ "analizado": "2026-12-10T15:06:41-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}
