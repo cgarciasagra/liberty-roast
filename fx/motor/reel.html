@@ -349,7 +349,7 @@ async function render(t) {
   if (m && m.tipo === 'video') await buscar(m, seg + (m.inicio || 0) * 0);
   if (m && m.fondo && m.fondo.tipo === 'video' && m.fondo.el) await buscar(m.fondo, seg);
   cx.clearRect(0, 0, W, H);
-  if (!m && (b.tipo === 'clip' || b.aire)) aire(t, (b.clip && b.clip.radio) || '', b.tipo === 'gancho' ? 1010 : 760, b.clip && b.clip.cara, b.clip && b.clip.quien);
+  if (!m && (b.tipo === 'clip' || b.aire)) aire(t, (b.clip && b.clip.radio) || '', b.tipo === 'gancho' ? 1010 : 760, b.clip && b.clip.cara, b.clip && b.clip.iniciales);
   else if (!m) fondoVivo(t, b.pantalla || ''); else dibujarMedio(m, seg, km, golpe);
   $('cred').textContent = m && m.credito ? m.credito : (b.credito || '');
   // capas de texto
