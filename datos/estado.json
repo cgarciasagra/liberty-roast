@@ -2132,6 +2132,11 @@
    "fecha": "2026-12-09T14:02:18-03:00",
    "tipo": "sin_ia",
    "detalle": "gemini-3.7-flash: cupo gratis agotado | gemini-3.5-flash: cupo gratis agotado | gemini-flash-latest: cupo gratis agotado | gemini-3.5-flash-lite: saturado (503), reintento | gemini-3.5-flash-lite: 503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/"
+  },
+  {
+   "fecha": "2026-12-09T21:29:43-03:00",
+   "tipo": "sin_ia",
+   "detalle": "el verificador rechazó todos los guiones de la IA (datos sin respaldo)"
   }
  ],
  "usadas": [
@@ -3610,11 +3615,11 @@
   "la IA decidió no responder (agresivo)": 1
  },
  "comentarios_ultimo": {
-  "publicaciones": 4,
+  "publicaciones": 3,
   "nuevos": 0,
   "respondidos": 0,
   "errores_lectura": 0,
-  "t": "2026-12-09T21:11:08-03:00"
+  "t": "2026-12-09T21:28:31-03:00"
  },
  "vistos_v4": true
 }
