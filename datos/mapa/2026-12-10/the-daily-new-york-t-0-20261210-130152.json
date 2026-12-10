@@ -1,0 +1,82 @@
+{
+"id": "the-daily-new-york-t-0-20261210-130152",
+"fecha": "2026-12-10T13:01:52-03:00",
+"programa": "The Daily (New York Times)",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "The Daily analyzes the political earthquakes inside the Democratic Party: Chuck Schumer's retirement announcement in 2028, Alexandria Ocasio-Cortez's decision to run for his Senate seat instead of the presidency, and the implications for the 2028 presidential race.",
+"hablantes": [
+"Michael Barbaro (the host)",
+"Shane Goldmacher (a guest)",
+"Michael Gold (a guest)",
+"Reid Epstein (a guest)"
+],
+"argumentos": [
+{
+"tesis": "Chuck Schumer stepped aside because he knew he would lose a primary election in New York to the progressive wing.",
+"quien": "Shane Goldmacher",
+"postura": "neutral",
+"datos_citados": [
+"56 seats",
+"2028"
+]
+},
+{
+"tesis": "AOC chose to run for Senate instead of president because of a realistic low chance of winning the presidency and a path to lead the progressive movement from Congress.",
+"quien": "Reid Epstein",
+"postura": "neutral",
+"datos_citados": [
+"15 to 20 percent"
+]
+}
+],
+"momentos": [
+{
+"inicio": "11:53",
+"fin": "13:04",
+"quien": "Michael Barbaro",
+"cita": "Do we think there was coordination here between event number one and event number two? Do we think Chuck Schumer gave Alexandria Ocasio-Cortez a heads up and said, you know, even though you're very liberal, even though you're for Medicare for all, even though you're very anti-Israel positions, I do not share. I can see the writing on the wall. you're the future of the Democratic Party in New York. I'm going to let you know that you're going to be the one and I'm going to be dropping out and you should be ready?",
+"tipo": "contradiction",
+"tema": "Schumer and AOC coordination",
+"por_que_explota": "It exposes how the establishment and the radical wing of the Democratic Party make backroom deals behind closed doors, despite pretending to have deep ideological clashes.",
+"respuesta_posible": "El establishment y la extrema izquierda del partido se reparten el poder a espaldas de los votantes moderados.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 713.0,
+"fin_s": 784.0,
+"clip": "clip-the-daily-new-york-t-0-20261210-1301-0"
+},
+{
+"inicio": "05:00",
+"fin": "05:51",
+"quien": "Michael Gold",
+"cita": "Our mayor... Well not my mayor... but I was in New York covering the mayoral campaign in 2025. And it was very clear that there was a groundswell of young voters, not just progressive voters, but young voters who were ready for a big change in politics. And shortly after Mamdani won, people in Schumer's orbit said he was starting to get the feeling that New York was moving in another political direction and that he might be left behind by that shift.",
+"tipo": "stat",
+"tema": "New York shifting radical left",
+"por_que_explota": "Shows how terrified traditional Democrat leaders are of being overtaken by the radical socialist base in New York.",
+"respuesta_posible": "El partido demócrata tradicional ya le teme a su propia base radical en Nueva York.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 300.0,
+"fin_s": 351.0,
+"clip": "clip-the-daily-new-york-t-0-20261210-1302-1"
+},
+{
+"inicio": "14:15",
+"fin": "15:00",
+"quien": "Reid Epstein",
+"cita": "And two, that she doesn't want to turn over her whole life for what's maybe a 15 to 20 percent chance at the most that she could win. Because, you know, nobody who runs for president at this stage has a probably a much better chance than that.",
+"tipo": "jab",
+"tema": "AOC's low presidential chances",
+"por_que_explota": "Admitting that even her own allies know she has almost no chance of winning a national presidential election.",
+"respuesta_posible": "Ni sus propios asesores confían en que pueda ganar una elección nacional.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 855.0,
+"fin_s": 900.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

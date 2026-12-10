@@ -1,0 +1,59 @@
+{
+"id": "the-daily-new-york-t-1-20261210-130310",
+"fecha": "2026-12-10T13:03:10-03:00",
+"programa": "The Daily (New York Times)",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "The Daily discusses the internal struggles of the Democratic Party looking toward 2028, highlighting clashes between governors like Pritzker and Beshear over how to fight Trump, alongside generational turnover.",
+"hablantes": [
+"Michael Barbaro (the host)",
+"Reid (a guest)",
+"Michael Gold (a guest)",
+"Shane (a guest)"
+],
+"argumentos": [
+{
+"tesis": "Democrats need a new positive vision and generational change instead of just running against Donald Trump.",
+"quien": "Shane",
+"postura": "anti_trump",
+"datos_citados": [
+"10 years"
+]
+}
+],
+"momentos": [
+{
+"inicio": "11:29",
+"fin": "12:13",
+"quien": "Shane",
+"cita": "For the last 10 years, the Democratic Party has been defined by not Trump. And everybody who has run for anything up to and including Joe Biden and Kamala Harris have run as we're not Trump. And they haven't had to articulate any real sort of message beyond that.",
+"tipo": "contradiction",
+"tema": "Democrats lacking any positive vision beyond anti-Trump",
+"por_que_explota": "Confirms what critics have said for years: Democrats have zero actual policies or vision, just endless Trump derangement syndrome.",
+"respuesta_posible": "Total admission: Democrats haven't stood for a single real idea in a decade except 'Orange Man Bad.'",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 689.0,
+"fin_s": 733.0,
+"clip": "clip-the-daily-new-york-t-1-20261210-1303-0"
+},
+{
+"inicio": "04:19",
+"fin": "05:06",
+"quien": "Reid",
+"cita": "Pritzker for much of the last two years has tried to create space for himself as the leading fighter against Trump. He has called out fellow Democrats as do-nothing Democrats if they weren't as sort of aggressive as he has been in fighting back against Trump.",
+"tipo": "fight",
+"tema": "Democratic governors clashing over fighting Trump",
+"por_que_explota": "Exposes deep hypocrisies and internal civil war within the Democratic party between safe blue-state bullies and red-state realists.",
+"respuesta_posible": "Even Democrats admit their party is completely fractured—safe blue-state governors attacking red-state Dems for not being radical enough!",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 259.0,
+"fin_s": 306.0,
+"clip": "clip-the-daily-new-york-t-1-20261210-1303-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
