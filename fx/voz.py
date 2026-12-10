@@ -106,7 +106,7 @@ def grabar(g, rid, c, sin_voz=False):
         t += d + gap
     if cortes is not None and os.path.exists(wav):
         os.remove(wav)
-    fin = round(t - gap + float((c.get("fx") or {}).get("final", 0.6)), 2)
+    fin = round(t - gap + float((c.get("fx") or {}).get("final", 1.7)), 2)   # 1,7 s de cierre de marca (antes se cortaba seco)
     return partes, palabras, tiempos, fin, voz_id
 
 

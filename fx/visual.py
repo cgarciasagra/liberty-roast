@@ -7,7 +7,7 @@ Nunca la misma imagen dos veces en un reel; entre reels, la menos usada.
 """
 import os, re, json, glob, random
 from vl.comun import RAIZ, norm, slug, log
-from . import canal
+from . import canal, nombres
 
 HD = os.path.join(RAIZ, "tomas_hd")
 MARCO_TV = [0.06, 0.10, 0.06, 0.21]      # se descartan bordes: logos de canal, zócalos y subtítulos quemados
@@ -55,6 +55,8 @@ class Elector:
         self.c = c
         self.usados = set()
         self.fallidas = set()
+        self.sin_cara = set()
+        self.idioma = canal.idioma(c)
         self.hd = tomas_hd()
         try:
             from vl import imagenes
@@ -137,6 +139,37 @@ class Elector:
         return self._tomar({"src": ruta, "tipo": "sprite", "cols": v.get("cols", 6), "n": v.get("n", 48), "fps": v.get("fps", 12),
                             "credito": v.get("credito", ""), "_k": k})
 
+    def foto_web(self, nombre):
+        """Cara de una persona con nombre y apellido que no está en el catálogo: foto principal de su artículo de
+        Wikipedia (o Commons con su apellido), con licencia libre y verificada por la IA (que sea esa persona).
+        Queda guardada en fotos/_auto, así la próxima vez sale del catálogo."""
+        nombre = nombres.corregir(nombre, self.idioma)
+        if not self.im or len(nombre.split()) < 2 or nombre in self.sin_cara:
+            return None
+        try:
+            from vl import bancos
+            k = bancos.foto_persona(nombre)
+            if not k:
+                self.sin_cara.add(nombre)
+                return None
+            v = bancos.catalogo().get(k) or {}
+            ruta = os.path.join(RAIZ, v.get("archivo", ""))
+            if not v or not os.path.exists(ruta):
+                return None
+            m = {"src": ruta, "tipo": "foto", "credito": v.get("credito", ""), "_k": k}
+            try:
+                cara = self.im.cara(ruta)
+                if cara:
+                    m["foco"] = [cara[0], cara[1]]
+            except Exception:
+                pass
+            log("🧑 Cara de %s: %s" % (nombre, v.get("credito", "")[:70]))
+            return m
+        except Exception as e:
+            log("Foto de %s: %s" % (nombre, str(e)[:100]))
+            self.sin_cara.add(nombre)
+            return None
+
     def banco(self, q):
         if not q or not self.im or q in self.fallidas:
             return None
@@ -176,7 +209,8 @@ class Elector:
             if persona:
                 quiere_recorte = tipo_bloque in ("gancho", "golpe", "cierre") and j == 0
                 m = (self.foto(persona, recorte=True) if quiere_recorte else None) or self.video_hd(persona=persona) \
-                    or self.foto(persona) or self.foto(persona, recorte=True) or self.vieja(persona=persona)
+                    or self.foto(persona) or self.foto(persona, recorte=True) or self.vieja(persona=persona) \
+                    or (self.foto_web(nombres.legible(persona)) if j == 0 else None)
                 if m and m["tipo"] == "recorte":
                     m["fondo"] = self.video_hd(escena=escena) or self.banco(escena) if escena else None
                     m["lado"] = random.choice([-1, 0, 1]) if tipo_bloque != "gancho" else 0
@@ -244,7 +278,7 @@ def armar_spec(rid, g, tiempos, palabras, fin, c, noticia=None):
         n = 1 if dur < 3.6 or x["tipo"] in ("dato", "comparacion", "titular") else (2 if dur < 7 else 3)
         if x["tipo"] == "clip":
             cl = cat.get(b.get("clip"), {})
-            quien = _clip_quien(cl)
+            quien = nombres.corregir(_clip_quien(cl), p["idioma"])
             medio = (cl.get("canal") or "").split(",")[-1].strip() or cl.get("canal", "")
             x["clip"] = {"medio": ("%s · %s" % (p["vivo"], medio)).upper(), "quien": quien or (cl.get("canal", "").split(",")[0]),
                          "programa": "%s · %s" % (cl.get("canal", "").split(",")[0], clips.fecha_emision(cl)) if quien else clips.fecha_emision(cl)}
@@ -254,7 +288,7 @@ def armar_spec(rid, g, tiempos, palabras, fin, c, noticia=None):
             # Si no se sabe con certeza (o no hay foto suya), micrófono: nunca la cara de otro.
             x["media"] = []
             if quien:
-                cara = el.foto(slug(quien, 40)) or el.foto(slug(quien, 40), recorte=True)
+                cara = el.foto(slug(quien, 40)) or el.foto(slug(quien, 40), recorte=True) or el.foto_web(quien)
                 if cara:
                     x["clip"]["cara"] = cara
             x["credito"] = clips.credito(cl, "Audio: " if p["idioma"] == "es" else "Audio: ")
@@ -284,7 +318,7 @@ def armar_spec(rid, g, tiempos, palabras, fin, c, noticia=None):
             beats[0]["media"] = [dict(sig)]
     usados = [m.get("_k") for b in beats for m in b.get("media", []) if m.get("_k")]
     words = [{"w": w["w"], "a": w["a"], "b": w["b"], "ajena": bool(w.get("ajena"))} for w in palabras]
-    spec = {"id": rid, "dur": fin, "words": words, "beats": beats,
+    spec = {"id": rid, "dur": fin, "outro": float((c.get("fx") or {}).get("final", 1.7)), "words": words, "beats": beats,
             "canal": {"marca": p["marca"], "logo": os.path.join(RAIZ, "motor", "logo.png"), "mayus": p.get("mayus", True), "tema": p["tema"],
                       "idioma": p["idioma"]}}
     return spec, usados

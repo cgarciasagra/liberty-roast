@@ -15,7 +15,7 @@ SALA DE GUIONISTAS · del material escuchado al guion que retiene
 import os, re, json, random, difflib
 from vl.comun import cfg, log, norm, ahora, RAIZ
 from vl import aprender as vl_aprender
-from . import ia, canal, memoria, aprender
+from . import ia, canal, memoria, aprender, nombres
 
 FORMATOS = {
     "es": {
@@ -55,7 +55,7 @@ def material(c, est):
     vistos = set()
     disp = clips.disponibles(horas=float((c.get("fx") or {}).get("vigencia_clips_horas", 36)), tope=14)
     for k, v in disp.items():
-        mats["momentos"].append({"id": k, "clip": k, "quien": v.get("quien", ""), "medio": v.get("canal", ""),
+        mats["momentos"].append({"id": k, "clip": k, "quien": nombres.corregir(v.get("quien", ""), p["idioma"]), "medio": v.get("canal", ""),
                                  "bando": v.get("bando", ""), "cita": v.get("texto", "")[:700], "tema": v.get("tema", ""),
                                  "tipo": v.get("tipo", ""), "por_que": v.get("por_que", ""), "respuesta": v.get("respuesta", ""),
                                  "nota": v.get("nota"), "dur": v.get("dur"), "cuando": clips.fecha_emision(v), "audio": True})
@@ -199,6 +199,15 @@ def _sistema(p, c):
 RETENCION_ES = """CÓMO SE GANA LA RETENCIÓN (esto es lo que separa 300 vistas de 300.000):
 - SEGUNDO 0: el primer cuadro ya plantea un CONFLICTO o una PROMESA concreta, con nombre propio o cifra. Nada de saludos, ni
   "hoy te cuento", ni contexto. El gancho hablado tiene como mucho 12 palabras; el texto en pantalla, como mucho 7.
+- CARA EN EL SEGUNDO 0: el gancho SIEMPRE se ve sobre la cara de un protagonista (imagen.persona), nunca solo letras ni
+  una escena genérica. Si el reel responde un audio, el protagonista es QUIEN HABLA en ese audio, y el gancho lo NOMBRA por su
+  apellido ("Duggan dice que...", "Lo que Kicillof no te cuenta..."). Si no hay audio, es el político central de la noticia.
+- FÓRMULAS DE GANCHO QUE FUNCIONAN (elegí una, nunca la misma dos veces seguidas):
+  · Cita + desmentida: "Duggan dijo 'tres años de desgracia'. Los números dicen otra cosa."
+  · Pregunta con nombre: "¿Por qué Kicillof no quiere que veas esto?"
+  · Cifra imposible: "1.920 puntos de riesgo país: eso dejaron."
+  · Contradicción: "Hace un año decía lo contrario."
+  · Acusación concreta y verdadera: "Te mintió en vivo y lo grabamos."
 - BUCLE ABIERTO: en los primeros 3 segundos abrí una pregunta que recién se cierra al final ("y lo mejor es lo que pasó después").
 - ESCALADA: cada bloque sube la apuesta (dato → contradicción → remate). Si un bloque no suma tensión, se borra.
 - PRUEBA: cuando hay audio real del rival, se escucha SU voz: eso da credibilidad y bronca. Después, la respuesta con UN dato.
@@ -212,6 +221,15 @@ RETENCION_ES = """CÓMO SE GANA LA RETENCIÓN (esto es lo que separa 300 vistas 
 RETENCION_EN = """HOW RETENTION IS WON (this is what separates 300 views from 300,000):
 - SECOND 0: the first frame already states a CONFLICT or a concrete PROMISE, with a name or a number. No greetings, no "today
   I'm going to", no context. Spoken hook max 12 words; on-screen text max 7.
+- A FACE AT SECOND 0: the hook ALWAYS plays over a protagonist's face (imagen.persona), never plain text or a generic scene.
+  If the reel answers an audio clip, the protagonist is WHO SPEAKS in it, and the hook NAMES them by last name
+  ("Favreau says...", "What Newsom won't tell you..."). With no clip, it's the central politician of the story.
+- HOOK FORMULAS THAT WORK (pick one, never the same twice in a row):
+  · Quote + rebuttal: "Favreau called it 'a booming economy.' The numbers disagree."
+  · Question with a name: "Why doesn't Newsom want you to see this?"
+  · Impossible number: "9.1% inflation. That was their record."
+  · Contradiction: "A year ago he said the exact opposite."
+  · Concrete, true accusation: "He said it live. We have the tape."
 - OPEN LOOP: in the first 3 seconds open a question that only closes at the end ("and it gets worse").
 - ESCALATION: every block raises the stakes (fact → hypocrisy → punchline). If a block adds no tension, cut it.
 - RECEIPTS: when we have the rival's real audio, let them hang themselves with their own voice. Then the answer with ONE fact.
@@ -431,6 +449,23 @@ def verificar(g, mats, c, p, dur):
         pr.append("the spoken hook is too long: max 12 words" if en else "el gancho hablado es largo: máximo 12 palabras")
     if len((beats[0].get("pantalla") or "").split()) > 8:
         pr.append("the on-screen hook is too long: max 7 words" if en else "el texto del gancho en pantalla es largo: máximo 7 palabras")
+    # el gancho va sobre una cara, y esa persona tiene que estar nombrada en el gancho
+    g0 = beats[0]
+    p0 = ((g0.get("imagen") or {}).get("persona") or "").strip()
+    hablantes = []
+    for b in beats:
+        if b.get("visual") == "clip":
+            q = (clips.catalogo().get(str(b.get("clip") or "").replace("clip:", "")) or {}).get("quien") or ""
+            if q and len(q.split()) >= 2:
+                hablantes.append(nombres.corregir(q, p["idioma"]))
+    from .visual import _nombrada
+    if not p0:
+        pr.append(("the hook has no face: set imagen.persona to the protagonist%s and name them in the hook" if en else
+                   "el gancho no tiene cara: poné en imagen.persona al protagonista%s y nombralo en el gancho") %
+                  ((" (" + hablantes[0] + ", who speaks in the clip)" if en else " (" + hablantes[0] + ", que habla en el clip)") if hablantes else ""))
+    elif not _nombrada(p0, g0):
+        pr.append(("the hook shows %s but doesn't name them: say their last name in the spoken hook or on screen" if en else
+                   "el gancho muestra a %s pero no lo nombra: decí su apellido en el gancho hablado o en pantalla") % p0)
     cat = clips.catalogo()
     for b in beats:
         if b.get("visual") == "clip":
