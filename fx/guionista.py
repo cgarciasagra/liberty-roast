@@ -134,8 +134,10 @@ def _bloque_material(m, idioma):
         L.append("WHAT WAS SAID ON AIR (listened by our AI; 'clip' = we have the real audio and can play it):" if en else
                  "LO QUE SE DIJO AL AIRE (lo escuchó nuestra IA; 'clip' = tenemos el audio real y se puede hacer sonar):")
         for i, x in enumerate(m["momentos"]):
+            etiqueta = (("CLIP id=%s" if not en else "CLIP id=%s") % x["clip"]) if x.get("clip") else \
+                ("SIN AUDIO: solo para citar o rebatir, NUNCA como bloque clip" if not en else "NO AUDIO: quote or rebut only, NEVER as a clip block")
             L.append('[M%d] %s · %s%s (%s · %s) · nota %s · %s%s\n     "%s"%s' % (
-                i, x["id"], (x["quien"] + " en ") if x["quien"] else "", x["medio"], x["bando"], x["cuando"], x.get("nota"),
+                i, etiqueta, (x["quien"] + " en ") if x["quien"] else "", x["medio"], x["bando"], x["cuando"], x.get("nota"),
                 x.get("tipo") or "", (" · %.0f s" % float(x["dur"])) if x.get("dur") else "", x["cita"][:420],
                 ("\n     why it explodes: " if en else "\n     por qué explota: ") + x["por_que"][:200] if x.get("por_que") else ""))
     if m["argumentos"]:
@@ -290,7 +292,7 @@ FORMATO_GUION_ES = """Escribí el guion COMPLETO de la idea elegida. Devolvé SO
   {"visual": "gancho", "voz": "<máx 12 palabras>", "pantalla": "<máx 7 palabras, MAYÚSCULAS no hace falta>", "acentos": ["<1 o 2 palabras de pantalla a resaltar>"],
    "etiqueta": "<cartelito de 1-3 palabras: ESCUCHÁ ESTO / LO DIJERON AL AIRE / OJO>", "actuacion": "<cómo se dice: ej. 'incrédulo, sobrador, arranca fuerte'>",
    "imagen": {"persona": "<slug de la persona que se tiene que ver, o vacío>", "escena": "<si no hay persona: qué se ve, en inglés para buscar en bancos de imágenes, ej. 'argentine pesos bills close up'>"}},
-  {"visual": "clip", "clip": "<id exacto del clip>", "frase": "<8-25 palabras TEXTUALES del clip: lo más fuerte que dijo; suenan solo ~10 s alrededor de esa frase>", "pantalla": "<opcional: 3-6 palabras que resumen lo que dice>"},
+  {"visual": "clip", "clip": "<el id que figura después de CLIP id= (solo momentos con audio)>", "frase": "<8-25 palabras TEXTUALES del clip: lo más fuerte que dijo; suenan solo ~10 s alrededor de esa frase>", "pantalla": "<opcional: 3-6 palabras que resumen lo que dice>"},
   {"visual": "frase", "voz": "...", "pantalla": "<opcional, máx 6 palabras>", "acentos": [], "actuacion": "...", "imagen": {...}},
   {"visual": "dato", "voz": "...", "dato": {"valor": "<la cifra EXACTA, ej. 25,5%>", "label": "<qué es, máx 6 palabras>", "fuente": "<INDEC, BCRA...>"}, "actuacion": "...", "imagen": {...}},
   {"visual": "comparacion", "voz": "...", "comparacion": {"izq": {"titulo": "...", "valor": "..."}, "der": {"titulo": "...", "valor": "..."}, "ganador": "izq|der"}, "actuacion": "...", "imagen": {...}},
@@ -313,7 +315,7 @@ FORMATO_GUION_EN = """Write the FULL script for the chosen idea. Return ONLY JSO
   {"visual": "gancho", "voz": "<max 12 words>", "pantalla": "<max 7 words>", "acentos": ["<1-2 on-screen words to highlight>"],
    "etiqueta": "<1-3 word tag: LISTEN TO THIS / THEY SAID IT LIVE / RECEIPTS>", "actuacion": "<delivery: e.g. 'deadpan, disbelief, strong start'>",
    "imagen": {"persona": "<slug of the person to show, or empty>", "escena": "<if no person: what we see, stock search query, e.g. 'capitol building at night'>"}},
-  {"visual": "clip", "clip": "<exact clip id>", "frase": "<8-25 VERBATIM words from the clip: the strongest line; only ~10 s around it will play>", "pantalla": "<optional 3-6 word summary>"},
+  {"visual": "clip", "clip": "<the id after CLIP id= (only moments with audio)>", "frase": "<8-25 VERBATIM words from the clip: the strongest line; only ~10 s around it will play>", "pantalla": "<optional 3-6 word summary>"},
   {"visual": "frase", "voz": "...", "pantalla": "<optional, max 6 words>", "acentos": [], "actuacion": "...", "imagen": {...}},
   {"visual": "dato", "voz": "...", "dato": {"valor": "<EXACT number>", "label": "<max 6 words>", "fuente": "<source>"}, "actuacion": "...", "imagen": {...}},
   {"visual": "comparacion", "voz": "...", "comparacion": {"izq": {"titulo": "...", "valor": "..."}, "der": {"titulo": "...", "valor": "..."}, "ganador": "izq|der"}, "actuacion": "...", "imagen": {...}},
@@ -436,6 +438,11 @@ def verificar(g, mats, c, p, dur):
             k = str(b.get("clip") or "").strip().strip("'\"` ")
             if k.lower().startswith("clip:"):
                 k = k[5:].strip()
+            if k.lower().startswith("id="):
+                k = k[3:].strip()
+            mm = re.match(r"^\[?M(\d+)\]?$", k, re.I)       # el modelo a veces pone el número de la lista ("M4")
+            if mm and int(mm.group(1)) < len(mats.get("momentos") or []):
+                k = mats["momentos"][int(mm.group(1))].get("clip") or k
             if k not in cat:
                 parecidos = [x for x in cat if x.startswith(k) or k.startswith(x)]
                 if len(parecidos) == 1:
