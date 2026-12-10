@@ -1,0 +1,247 @@
+# -*- coding: utf-8 -*-
+"""
+VISUAL · elige qué se ve en cada bloque y arma el "spec" para el motor.
+Prioridad de imagen para una persona: toma de video HD aprobada (tomas_hd/) → foto recortada grande → foto → toma vieja.
+Para una escena: toma HD por tema → toma vieja por tema → foto de banco libre (Pexels/Commons, buscada en el momento).
+Nunca la misma imagen dos veces en un reel; entre reels, la menos usada.
+"""
+import os, re, json, glob, random
+from vl.comun import RAIZ, norm, slug, log
+from . import canal
+
+HD = os.path.join(RAIZ, "tomas_hd")
+MARCO_TV = [0.06, 0.10, 0.06, 0.21]      # se descartan bordes: logos de canal, zócalos y subtítulos quemados
+
+
+def _toks(s):
+    return {t for t in re.findall(r"[a-z0-9]+", norm(s or "").replace("-", " ")) if len(t) > 2}
+
+
+def tomas_hd():
+    """Índice de tomas HD: se arma solo con los archivos de tomas_hd/ (el nombre dice quién o qué es).
+    tomas_hd/indice.json puede agregar crédito, marco, foco o 'bloqueada': true."""
+    extra = {}
+    try:
+        extra = json.load(open(os.path.join(HD, "indice.json"), encoding="utf-8"))
+    except Exception:
+        pass
+    out = {}
+    for f in sorted(glob.glob(os.path.join(HD, "*.mp4"))):
+        k = os.path.splitext(os.path.basename(f))[0]
+        # nombre "persona__detalle.mp4" (ej. javier-milei__cadena-nacional) o "tema.mp4" (ej. congreso-exterior, billetes)
+        persona = k.split("__")[0] if "__" in k else ""
+        v = {"archivo": f, "persona": persona, "toks": _toks(persona) if persona else _toks(k), "credito": "", "marco": MARCO_TV, "tv": True}
+        v.update(extra.get(k) or {})
+        if v.get("bloqueada"):
+            continue
+        out[k] = v
+    return out
+
+
+def _persona_toks(persona):
+    t = _toks(persona)
+    return {x for x in t if x not in ("de", "la", "del")}
+
+
+def _coincide(toks_persona, toks_archivo):
+    """Misma persona SOLO si están TODOS sus nombres (nombre y apellido). Antes alcanzaba con uno:
+    'sergio-massa' encontraba a Sergio Berni y 'cristina-kirchner' a Máximo Kirchner. Mostrar a la persona equivocada
+    junto a un dato o una frase es el peor error posible (y una denuncia)."""
+    return bool(toks_persona) and toks_persona <= toks_archivo
+
+
+class Elector:
+    def __init__(self, c):
+        self.c = c
+        self.usados = set()
+        self.fallidas = set()
+        self.hd = tomas_hd()
+        try:
+            from vl import imagenes
+            self.im = imagenes
+            self.cat = imagenes.catalogo()
+        except Exception:
+            self.im, self.cat = None, {}
+        try:
+            self.viejas = json.load(open(os.path.join(RAIZ, "tomas", "indice.json"), encoding="utf-8"))
+        except Exception:
+            self.viejas = {}
+
+    def _libre(self, ruta):
+        return ruta and ruta not in self.usados and os.path.exists(ruta)
+
+    def _tomar(self, m):
+        self.usados.add(m["src"])
+        return m
+
+    def video_hd(self, persona=None, escena=None):
+        tp, te = _persona_toks(persona or ""), _toks(escena or "")
+        cands = []
+        for k, v in self.hd.items():
+            if not self._libre(v["archivo"]):
+                continue
+            if tp and v["persona"] and _coincide(tp, v["toks"]):
+                cands.append(v)
+            elif not tp and not v["persona"] and te and len(te & v["toks"]) >= 1:   # una escena nunca muestra a una persona
+                cands.append(v)
+        if not cands:
+            return None
+        if tp and len({c["persona"] for c in cands}) > 1:      # nombre ambiguo (ej. 'milei'): no se adivina
+            return None
+        v = random.choice(cands)
+        return self._tomar({"src": v["archivo"], "tipo": "video", "marco": v.get("marco", MARCO_TV), "foco": v.get("foco", [.5, .42]),
+                            "credito": v.get("credito", ""), "inicio": round(random.uniform(0, 2.5), 2), "_k": "hd:" + os.path.basename(v["archivo"])})
+
+    def foto(self, persona, recorte=False):
+        if not self.im:
+            return None
+        claves = [k for k, v in self.cat.items() if (self.im.persona_de(k, self.cat) or "") == persona
+                  and (v.get("tipo") == "recorte") == recorte and self._libre(os.path.join(RAIZ, v["archivo"]))]
+        if not claves:
+            tp = _persona_toks(persona)
+            claves = [k for k, v in self.cat.items() if (v.get("tipo") == "recorte") == recorte and _coincide(tp, _toks(k))
+                      and self._libre(os.path.join(RAIZ, v["archivo"]))]
+            quienes = {self.im.persona_de(k, self.cat) or k for k in claves}
+            if len(quienes) > 1:
+                log("Nombre ambiguo '%s' (%s): no muestro a nadie" % (persona, ", ".join(sorted(quienes))[:120]))
+                return None
+        if not claves:
+            return None
+        k = self.im.menos_usada(claves)
+        v = self.cat[k]
+        ruta = os.path.join(RAIZ, v["archivo"])
+        m = {"src": ruta, "tipo": "recorte" if recorte else "foto", "credito": v.get("credito", ""), "_k": k}
+        if not recorte:
+            try:
+                cara = self.im.cara(ruta)
+                if cara:
+                    m["foco"] = [cara[0], cara[1]]
+            except Exception:
+                pass
+        return self._tomar(m)
+
+    def vieja(self, persona=None, escena=None):
+        tp, te = _persona_toks(persona or ""), _toks(escena or "")
+        cands = []
+        for k, v in self.viejas.items():
+            ruta = os.path.join(RAIZ, v.get("archivo", ""))
+            if not self._libre(ruta):
+                continue
+            if (tp and v.get("persona") and _coincide(tp, _toks(v.get("persona") or ""))) or (not tp and not v.get("persona") and te and v.get("tema") and v["tema"] in te):
+                cands.append((k, v, ruta))
+        if not cands:
+            return None
+        if tp and len({(x[1].get("persona") or "") for x in cands}) > 1:
+            return None
+        k, v, ruta = random.choice(cands)
+        return self._tomar({"src": ruta, "tipo": "sprite", "cols": v.get("cols", 6), "n": v.get("n", 48), "fps": v.get("fps", 12),
+                            "credito": v.get("credito", ""), "_k": k})
+
+    def banco(self, q):
+        if not q or not self.im or q in self.fallidas:
+            return None
+        try:
+            from vl import bancos
+            k = bancos.buscar(q, evitar=[m for m in self.usados])
+            if not k:
+                self.fallidas.add(q)
+                return None
+            v = bancos.catalogo()[k]
+            ruta = os.path.join(RAIZ, v["archivo"])
+            if not self._libre(ruta):
+                return None
+            return self._tomar({"src": ruta, "tipo": "foto", "credito": v.get("credito", ""), "_k": k})
+        except Exception as e:
+            log("Banco de imágenes:", str(e)[:100])
+            self.fallidas.add(q)
+            return None
+
+    def para(self, imagen, tipo_bloque, n=1):
+        imagen = imagen or {}
+        persona = slug(imagen.get("persona") or "", 40) if imagen.get("persona") else ""
+        escena = imagen.get("escena") or ""
+        out = []
+        for j in range(n):
+            m = None
+            if persona:
+                quiere_recorte = tipo_bloque in ("gancho", "golpe", "cierre") and j == 0
+                m = (self.foto(persona, recorte=True) if quiere_recorte else None) or self.video_hd(persona=persona) \
+                    or self.foto(persona) or self.foto(persona, recorte=True) or self.vieja(persona=persona)
+                if m and m["tipo"] == "recorte":
+                    m["fondo"] = self.video_hd(escena=escena) or self.banco(escena) if escena else None
+                    m["lado"] = random.choice([-1, 0, 1]) if tipo_bloque != "gancho" else 0
+            if not m and escena:
+                m = self.video_hd(escena=escena) or self.vieja(escena=escena) or self.banco(escena)
+            if m:
+                out.append(m)
+        return out
+
+
+def _clip_quien(cl):
+    q = (cl.get("quien") or "").strip()
+    if not q or re.search(r"\b(conductor|columnista|oyente|host|guest|caller|panelist|un |una |the |a )\b", norm(q)):
+        return ""
+    return q
+
+
+def armar_spec(rid, g, tiempos, palabras, fin, c, noticia=None):
+    from vl import clips
+    p = canal.persona(c)
+    el = Elector(c)
+    cat = clips.catalogo()
+    beats = []
+    for i, (b, (t0, d)) in enumerate(zip(g["beats"], tiempos)):
+        x = {"tipo": b.get("visual", "frase"), "t0": -1 if i == 0 else round(t0 - 0.05, 3),
+             "t1": round(tiempos[i + 1][0] - 0.05 if i + 1 < len(tiempos) else fin, 3)}
+        for k in ("pantalla", "acentos", "sello", "dato", "comparacion"):
+            if b.get(k):
+                x[k] = b[k]
+        if i == 0:
+            x["etiqueta"] = b.get("etiqueta") or random.choice(p["etiquetas"])
+            x["pantalla"] = b.get("pantalla") or b.get("voz")
+        if b.get("titular"):
+            x["titular"] = dict(b["titular"])
+            x["titular"].setdefault("medio", (noticia or {}).get("fuente", ""))
+            x["titular"].setdefault("fecha", "HOY" if p["idioma"] == "es" else "TODAY")
+        if x["tipo"] == "frase" and not b.get("pantalla"):
+            x["tipo"] = "frase"
+        dur = max(0.5, x["t1"] - max(0, x["t0"]))
+        n = 1 if dur < 3.6 or x["tipo"] in ("dato", "comparacion", "titular") else (2 if dur < 7 else 3)
+        if x["tipo"] == "clip":
+            cl = cat.get(b.get("clip"), {})
+            quien = _clip_quien(cl)
+            medio = (cl.get("canal") or "").split(",")[-1].strip() or cl.get("canal", "")
+            x["clip"] = {"medio": ("%s · %s" % (p["vivo"], medio)).upper(), "quien": quien or (cl.get("canal", "").split(",")[0]),
+                         "programa": "%s · %s" % (cl.get("canal", "").split(",")[0], clips.fecha_emision(cl)) if quien else clips.fecha_emision(cl)}
+            x["clip"]["radio"] = medio
+            # solo se muestra a una persona si es QUIEN HABLA (con nombre claro). Si no, escena propia de radio al aire.
+            # quien habla, con nombre claro y foto verificada de ESA persona → su cara dentro de la onda de radio.
+            # Si no se sabe con certeza (o no hay foto suya), micrófono: nunca la cara de otro.
+            x["media"] = []
+            if quien:
+                cara = el.foto(slug(quien, 40)) or el.foto(slug(quien, 40), recorte=True)
+                if cara:
+                    x["clip"]["cara"] = cara
+            x["credito"] = clips.credito(cl, "Audio: " if p["idioma"] == "es" else "Audio: ")
+        else:
+            x["media"] = el.para(b.get("imagen"), x["tipo"], n=n)
+        if not x["media"] and beats and x["tipo"] != "clip":   # sin imagen propia: sigue la anterior (NUNCA en un clip: parecería que lo dijo otro)
+            prev = [m for m in beats[-1].get("media", [])]
+            if prev:
+                m = dict(prev[-1]); m["inicio"] = (m.get("inicio") or 0) + 1.7; m["foco"] = [0.42, 0.38]
+                x["media"] = [m]
+        beats.append(x)
+    # el gancho sin imagen: si presenta un audio, escena de radio al aire; si no, la primera imagen que aparezca después
+    if not beats[0].get("media") and len(beats) > 1 and beats[1]["tipo"] == "clip":
+        beats[0]["aire"] = True
+        beats[0]["clip"] = {"radio": beats[1]["clip"].get("radio", "")}
+    elif not beats[0].get("media"):
+        sig = next((b["media"][0] for b in beats[1:] if b.get("media")), None)
+        if sig:
+            beats[0]["media"] = [dict(sig)]
+    usados = [m.get("_k") for b in beats for m in b.get("media", []) if m.get("_k")]
+    words = [{"w": w["w"], "a": w["a"], "b": w["b"], "ajena": bool(w.get("ajena"))} for w in palabras]
+    spec = {"id": rid, "dur": fin, "words": words, "beats": beats,
+            "canal": {"marca": p["marca"], "logo": os.path.join(RAIZ, "motor", "logo.png"), "mayus": p.get("mayus", True), "tema": p["tema"],
+                      "idioma": p["idioma"]}}
+    return spec, usados
