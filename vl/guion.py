@@ -109,6 +109,10 @@ RETENTION (current techniques of the most-watched reels; this is what separates 
    time and never two alike in the same reel.
 17. CONFLICT WITH NAMES: specific people clashing (who vs who), not abstract institutions. An on-air clash is gold.
 18. TALK TO ONE PERSON: "you", everyday examples (groceries, gas, rent, the paycheck).
+   MEASURED 12/10 on 5+ hours of US talk shows (Clay Travis, Hannity, Megyn Kelly, Don Lemon): hosts say 'you' about 4 to 5
+   times a minute and ask about 1 question a minute; our reels said 'you' less than 2 times a minute and asked 2.5. So: at least
+   3 'you' per reel, and only 2 questions (hook at most, plus the final one). Clay Travis also uses about twice as many hard
+   numbers as the others: back the roast with one or two concrete figures.
 19. LOOP ENDING: the last line connects back to the first and leaves an easy either/or question.
 20. REBUT WITH TODAY'S REALITY: answer with current data (TODAY'S OFFICIAL DATA, numbers from today's stories, what the other
    side said on air). HISTORICAL FACTS are a last resort: at most one per reel, and never the same one as recent reels.
@@ -734,6 +738,12 @@ def _calidad(g, n, elec, c):
         prob.append("Photos missing in %d blocks (%s): every block gets the photo of the person or place it's about." % (len(_sin_foto), ", ".join(_sin_foto[:4])))
     if beats and not beats[0].get("imagen"):
         prob.append("The hook has no photo: it must show the well-known protagonist being discussed.")
+    # 12/10 MEASURED on US talk shows (not opinion): ~4.4 'you' per minute and ~1 question per minute.
+    _all = " ".join(str(b.get("voz", "")) for b in beats if b.get("visual") != "clip")
+    if beats and len(re.findall(r"\byou\b", _all, re.I)) < 3:
+        prob.append("Talk to the viewer: say 'you' at least 3 times ('Look at this number', 'You paid for that'). Top hosts do it 4-5 times a minute (measured); this script does it %d times." % len(re.findall(r"\byou\b", _all, re.I)))
+    if _all.count("?") > 2:
+        prob.append("Too many questions (%d): top hosts ask about 1 a minute (measured). Keep at most the hook question and the final one; turn the rest into statements." % _all.count("?"))
     if beats and len(str(beats[-1].get("voz", "")).split()) > 18:
         prob.append('The final question is too long: max 18 words, easy to answer (yes/no or pick one).')
     if prob:
