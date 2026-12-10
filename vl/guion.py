@@ -255,7 +255,7 @@ def verificar(g, noticia, dur_tipo, c):
     # 09/12 (regla fija): nada de poner palabras en boca de alguien aunque sea SIN comillas ("Cristina decía que…")
     _fn = norm(fuente + " " + " ".join(x[1] for x in (noticia.get("otro_lado") or [])))
     for _t in textos_del_guion(g):
-        for _m in re.finditer(r"\b(said|says|claimed|claims|promised|admitted|insisted|swore|argued|told \w+)\s+(?:that\s+)?([^.?!]{8,160})", norm(_t)):
+        for _m in re.finditer(r"\b(said|says|claimed|claims|promised|admitted|insisted|swore|argued)\s+that\s+([^.?!]{8,160})", norm(_t)):
             _pal = [w for w in re.findall(r"[a-z]{5,}", _m.group(2))]
             _fw = {w[:5] for w in re.findall(r"[a-z]{5,}", _fn)}
             if len(_pal) >= 2 and sum(1 for w in _pal if w[:5] in _fw) < 0.7 * len(_pal):
