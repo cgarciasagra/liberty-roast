@@ -1,0 +1,56 @@
+{
+"id": "npr-politics-podcast-0-20261210-183430",
+"fecha": "2026-12-10T18:34:30-03:00",
+"programa": "NPR Politics Podcast",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "NPR journalists discuss the ongoing threat of a government shutdown, the internal Republican split between the House and Senate over mega-bills versus clean funding patches, and how Democrats are positioned as they prepare to take over the majority.",
+"hablantes": [
+"Miles Parks (the host)",
+"Sam Greenglass (a guest)",
+"Frank Ordonez (a guest)"
+],
+"argumentos": [
+{
+"tesis": "Government shutdowns have become a weaponized negotiation tactic used by both parties.",
+"quien": "Frank Ordonez",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "07:50",
+"fin": "08:19",
+"quien": "Sam Greenglass",
+"cita": "That's part of the reason why Thune's plan fell apart late last night. Democrats blocked the vote on that big mega bill proceeding in the Senate because they said Thune and House Speaker Mike Johnson need to get their act together.",
+"tipo": "fight",
+"tema": "Democrats blocking Senate Republican funding bill",
+"por_que_explota": "Exposes total Republican incompetence and how Democrats completely outmaneuvered them in Congress.",
+"respuesta_posible": "Even when Republicans hold the keys, they hand the steering wheel right over to the left.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 470.0,
+"fin_s": 499.0,
+"clip": "clip-npr-politics-podcast-0-20261210-1834-0"
+},
+{
+"inicio": "11:15",
+"fin": "11:44",
+"quien": "Sam Greenglass",
+"cita": "Well, so, Sam, if Congress does go down the more sort of limited scope here to just try to get a deal done so that the government does not shut down this week, that leaves a lot still to be done that will have to be taken up by a Democratic-controlled Congress.",
+"tipo": "announcement",
+"tema": "Handing legislative failures over to Democrats",
+"por_que_explota": "Highlights how the outgoing majority completely failed to govern and dumped all the heavy lifting on the incoming party.",
+"respuesta_posible": "Passing the buck is the only bipartisan consensus left in Washington.",
+"nota": 7,
+"se_entiende_solo": true,
+"inicio_s": 675.0,
+"fin_s": 704.0,
+"clip": "clip-npr-politics-podcast-0-20261210-1834-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
