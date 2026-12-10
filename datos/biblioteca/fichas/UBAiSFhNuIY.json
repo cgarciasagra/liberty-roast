@@ -1,0 +1,62 @@
+{
+ "tema": "Sátira humorística de figuras políticas/influencers caminando como modelos",
+ "es_politico": true,
+ "gancho": {
+  "texto": "not all angels can walk the runway, someone has to destroy the libs with facts and logic",
+  "visual": "Un hombre con traje caminando en un estudio de grabación con efectos brillantes alrededor simulando un desfile de moda.",
+  "tipo": "humor",
+  "por_que_engancha": "Combina la auto-referencia irónica con un tono humorístico y memes de internet sobre la cultura política."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El protagonista camina hacia la cámara imitando un desfile de moda con efectos visuales y texto superpuesto."
+  },
+  {
+   "seg": 4,
+   "funcion": "contexto",
+   "que_pasa": "Continúa recorriendo las instalaciones de los estudios mientras deambula."
+  },
+  {
+   "seg": 7,
+   "funcion": "remate",
+   "que_pasa": "Se voltea hacia la cámara y pregunta desconcertado 'what are you doing?'"
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 9,
+  "cortes_por_10s": 1,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Música pop enérgica de pasarela y voz hablada final."
+ },
+ "recursos": [
+  "Efectos visuales brillantes de desfile (sparkles)",
+  "Cámara en movimiento (seguimiento)",
+  "Texto estático en pantalla con subtítulos automáticos"
+ ],
+ "tono": "Sátira ligera, humorístico, autoparodia",
+ "remate": "what are you doing?",
+ "que_comentan": "Los usuarios se ríen de la auto-parodia, comparan la situación con sketches cómicos y aplauden el sentido del humor.",
+ "formula": "Parodia visual de pasarela + texto irónico + cierre sorpresa con pregunta directa a la cámara.",
+ "por_que_funciono": "La autoparodia humaniza a la figura política y conecta con el público joven a través del uso de memes y tendencias de TikTok.",
+ "chicanas": [],
+ "transcripcion": "[0:00] not all angels can walk the runway, someone has to destroy the libs with facts and logic\n[0:07] what are you doing?",
+ "id": "UBAiSFhNuIY",
+ "canal": "Ben Shapiro",
+ "canal_id": "UCnQC_G5Xsjhp9fEJKuIcrSw",
+ "bando": "afin",
+ "titulo": "Someone has to do it 🙂‍↕️",
+ "fecha": "2026-10-29T21:45:30Z",
+ "vistas": 242858,
+ "likes": 5719,
+ "comentarios": 209,
+ "dur": 10,
+ "formato": "corto",
+ "x": 4.26,
+ "x_debate": 0.46,
+ "url": "https://www.youtube.com/watch?v=UBAiSFhNuIY",
+ "analizado": "2026-12-10T20:50:45-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,61 @@
+{
+ "tema": "caos aéreo y teorías de conspiración",
+ "es_politico": true,
+ "gancho": {
+  "texto": "I Was In The Air During the Outage! What Happened?!",
+  "visual": "Primer plano del presentador en un aeropuerto con texto grande en la parte superior.",
+  "tipo": "pregunta",
+  "por_que_engancha": "Genera curiosidad inmediata sobre un evento caótico vivido en primera persona."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El presentador narra que volaba durante el apagón y no se enteró."
+  },
+  {
+   "seg": 30,
+   "funcion": "giro",
+   "que_pasa": "Bromea sobre la conexión del software con Israel y la administración Trump."
+  },
+  {
+   "seg": 50,
+   "funcion": "cierre",
+   "que_pasa": "Comenta que está a salvo en tierra y pide suerte para su próximo vuelo."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 124,
+  "cortes_por_10s": 1,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "dinámica y conversacional"
+ },
+ "recursos": [
+  "texto en pantalla grande estilo TikTok",
+  "cámara frontal en aeropuerto"
+ ],
+ "tono": "sarcástico e incrédulo",
+ "remate": "Estoy a salvo en la tierra, pero en la ciudad equivocada.",
+ "que_comentan": "Reacciones sobre el caos de los vuelos y las teorías de conspiración lanzadas en el vídeo.",
+ "formula": "Relato personal de un evento caótico combinando humor e ironía sobre teorías conspirativas.",
+ "por_que_funciono": "Combina una experiencia personal de alto impacto con comentarios irónicos sobre la actualidad política.",
+ "chicanas": [],
+ "transcripcion": "[0:00] I was in the air when the flight stoppages happened and I didn't even realize it, [0:06] so at the end of the flight, I feel a slight panic in the air, [0:11] and I asked someone. I assumed that the slightly panicked messages that they were doing throughout the flight had something to do with weather, and she's like, 'Oh no, there's a software problem.' [0:22] It's like, that is much more concerning. [0:25] And so then I went on Wi-Fi and found out it was Israel. [0:30] Okay, seriously? There is actually a little smidge to that. [0:34] Um, so I was weirdly Zen, and luckily it was okay. [0:43] And in terms of the flight overall, people were obviously a little worried, [0:46] but, but no panic or anything broke out, just a nervous energy buzz throughout the flight, [0:53] and then when I landed, I did find out that the company that runs the software is run by Israel. [1:01] Um, I mean, were they coming at... was that an elaborate plan? [1:06] I mean, if you go for the king of God knows what... [1:10] Jersey Mike's? I don't know. [1:12] You best not miss. [1:14] Um, anyway, seriously guys, uh, at least on our flight everybody's fine, [1:18] uh, and we might get back up in the air, so wish me luck, [1:22] uh, and this is wild and crazy. [1:26] And lastly, thing I'll weigh in on now that I read a couple of the articles is, [1:30] is it a coincidence as the Trump administration is claiming that they just launched a new AI... [1:35] I'm sorry, SI software, [1:38] and then we have a giant software problem? [1:42] If that's a coincidence, that would be a bit shocking, [1:46] improbable to say the least. [1:49] Cross your fingers that we don't have any more software problems once I go back in the air, [1:54] if I go back in the air. [1:56] But for the moment being, I'm safe, I'm on the ground, but just in the wrong city. [2:00] All right, much love, I'll see you guys soon, I'll report back later.",
+ "id": "DoJ76xtJ-WI",
+ "canal": "TheYoungTurks",
+ "canal_id": "UC1yBKRuGpC1tSM73A0ZjYjQ",
+ "bando": "",
+ "titulo": "I Was in the Air During the Grounding! What Happened on the Plane?!",
+ "fecha": "2026-11-14T01:55:41Z",
+ "vistas": 695592,
+ "likes": 29885,
+ "comentarios": 2002,
+ "dur": 125,
+ "formato": "corto",
+ "x": 16.22,
+ "x_debate": 0.63,
+ "url": "https://www.youtube.com/watch?v=DoJ76xtJ-WI",
+ "analizado": "2026-12-10T20:50:23-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

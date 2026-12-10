@@ -1,0 +1,62 @@
+{
+ "tema": "Sismo en directo durante una transmisión",
+ "es_politico": false,
+ "gancho": {
+  "texto": "fore this was an act of God. It would be a shame to have to use the appellate courts",
+  "visual": "Hombre con gafas y jersey gris hablando a cámara con un rótulo superior que indica 'EARTHQUAKE STRIKES LA DURING MEIDASTOUCH REPORT'",
+  "tipo": "conflicto",
+  "por_que_engancha": "Empieza en mitad de una frase que es interrumpida de repente por un terremoto real en directo, generando sorpresa inmediata."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El presentador está hablando y de repente empieza a temblar la cámara y se oyen ruidos de impacto por el sismo."
+  },
+  {
+   "seg": 9,
+   "funcion": "contexto",
+   "que_pasa": "El presentador se detiene, procesa lo ocurrido y anuncia a la audiencia que acaba de haber un terremoto."
+  },
+  {
+   "seg": 20,
+   "funcion": "giro",
+   "que_pasa": "Pregunta si todo el mundo está bien y decide levantarse e irse de la toma por precaución."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 36,
+  "cortes_por_10s": 1,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Voz en off seria y calmada en inglés."
+ },
+ "recursos": [
+  "Rótulo de texto superior llamativo",
+  "Subtitulos automáticos en pantalla",
+  "Efecto de sonido de temblor en directo"
+ ],
+ "tono": "Sorprendido y casual",
+ "remate": "El presentador se levanta y abandona la silla en directo.",
+ "que_comentan": "La reacción natural del presentador ante el temblor y el susto en directo.",
+ "formula": "Interrumpir el discurso inicial con un evento inesperado en vivo para retener al espectador por la sorpresa.",
+ "por_que_funciono": "El factor sorpresa de un evento natural en directo capturado accidentalmente en vídeo genera máxima curiosidad y tensión inmediata.",
+ "chicanas": [],
+ "transcripcion": "[0:00] fore this was an act of God. It would be a shame to have to use the appellate courts [0:04] *Earthquake strikes during recording [0:09] Earthquake. [0:11] There's an earthquake taking place right now. [0:20] There was an earthquake taking place during the video right now. [0:25] Everybody okay? [0:30] Hold on one second.",
+ "id": "IrhlxyrYAJg",
+ "canal": "MeidasTouch",
+ "canal_id": "UC9r9HYFxEQOBXSopFS61ZWg",
+ "bando": "",
+ "titulo": "🚨 EARTHQUAKE STRIKES DURING MEIDASTOUCH REPORT",
+ "fecha": "2026-11-28T18:16:04Z",
+ "vistas": 694060,
+ "likes": 40089,
+ "comentarios": 3239,
+ "dur": 37,
+ "formato": "corto",
+ "x": 7.39,
+ "x_debate": 0.93,
+ "url": "https://www.youtube.com/watch?v=IrhlxyrYAJg",
+ "analizado": "2026-12-10T20:50:04-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

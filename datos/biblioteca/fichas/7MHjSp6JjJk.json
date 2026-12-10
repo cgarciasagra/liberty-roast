@@ -1,0 +1,68 @@
+{
+ "tema": "Terremoto en Los Ángeles",
+ "es_politico": false,
+ "gancho": {
+  "texto": "Okay, we want to get to you some breaking news happening right now. Another earthquake just rocking southern California.",
+  "visual": "Animación 3D del logo de Fox News con la palabra 'ALERT' en grande y de fondo un mapa giratorio de Estados Unidos en rojo.",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Utiliza una alerta de última hora sobre un desastre natural para capturar la atención inmediata del espectador con urgencia."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Presentadora anuncia breaking news de un nuevo terremoto en California."
+  },
+  {
+   "seg": 9,
+   "funcion": "contexto",
+   "que_pasa": "Conexión en vivo con el corresponsal Jonathan Hunt en Los Ángeles."
+  },
+  {
+   "seg": 26,
+   "funcion": "prueba",
+   "que_pasa": "Muestran imágenes de archivo y tomas de la ciudad mientras explican la magnitud 3.7 y la ubicación."
+  },
+  {
+   "seg": 145,
+   "funcion": "cierre",
+   "que_pasa": "Despedida de la presentadora agradeciendo al corresponsal y cierre del segmento."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 117,
+  "cortes_por_10s": 1,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Voz profesional de noticiero de televisión."
+ },
+ "recursos": [
+  "Zócalos de breaking news",
+  "pantalla dividida con corresponsal",
+  "gráficos de mercados financieros",
+  "tomas aéreas de la ciudad"
+ ],
+ "tono": "Urgente, informativo y serio",
+ "remate": "Okay, we will stay on top of it Jonathan Hunt thank you very much.",
+ "que_comentan": "Espectadores discutiendo sobre temblores en California y la cobertura en vivo.",
+ "formula": "Alerta de última hora + corresponsal en vivo + datos sísmicos para mantener al espectador informado al instante.",
+ "por_que_funciono": "Aprovecha el formato clásico de breaking news televisivo con gráficos dinámicos y reporteros en directo para dar sensación de inmediatez.",
+ "chicanas": [],
+ "transcripcion": "[0:00] Okay we want to get to you some breaking news happening right now. [0:02] Another earthquake just rocking southern California. [0:05] So let's check in with Chief Correspondent Jonathan Hunt. [0:08] He is in LA now. [0:11] Hi Jonathan. [0:12] Hey hi should just about 12 minutes ago. [0:14] We here at the LA Bureau of Fox News felt a short sharp shock. [0:18] It was clear to us that it was an earthquake. [0:21] We're now hearing from the USGS that it was indeed a 3.7 magnitude earthquake took place off of Manhattan Beach. [0:30] Now Manhattan Beach is just south of Los Angeles International Airport. [0:35] That is the same location essentially that Saturday's much bigger 5.0 earthquake hit and we were told then obviously that we would experience a lot of aftershocks. [0:50] There are a couple of very big ones on Saturday following that 5.0 a 4.5 among them. [1:00] This it would seem and I'm not an expert on this, but it would seem that this is likely another in those in the series of aftershocks that we were told could last at least a week. [1:15] So Saturday was the big one now Thursday we would assume therefore that this is one of those aftershocks. [1:26] This was much shorter. [1:29] It was sharp as I say, but it was much shorter than what was felt in the LA area on Saturday. [1:39] So it seems that this was an aftershock. [1:42] We're not hearing any reports at this point of damage. [1:46] You'll remember on Saturday we saw a lot of video of things coming off of grocery store shelves, wine bottles falling, a couple of windows shattered at Los Angeles International Airport. [2:02] We're waiting to see whether there is any damage from this one, but this was much smaller 3.7 magnitude once again just off of Manhattan Beach.",
+ "id": "7MHjSp6JjJk",
+ "canal": "Fox News",
+ "canal_id": "UCXIJgqnII2ZOINSWNOGFThA",
+ "bando": "afin",
+ "titulo": "BREAKING: 3.7-magnitude earthquake strikes Los Angeles area",
+ "fecha": "2026-12-03T20:30:01Z",
+ "vistas": 905027,
+ "likes": 3215,
+ "comentarios": 1145,
+ "dur": 118,
+ "formato": "corto",
+ "x": 15.62,
+ "x_debate": 0.4,
+ "url": "https://www.youtube.com/watch?v=7MHjSp6JjJk",
+ "analizado": "2026-12-10T20:50:42-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

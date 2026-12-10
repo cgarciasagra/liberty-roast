@@ -1,0 +1,72 @@
+{
+ "tema": "Incompetencia política en historia militar básica",
+ "es_politico": true,
+ "gancho": {
+  "texto": "I'm going to go back a little bit in history.",
+  "visual": "Un congresista hablando frente al micrófono en una audiencia oficial, con texto superpuesto estilo meme político.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Genera curiosidad inmediata sobre un error histórico bochornoso de una figura pública."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El congresista plantea una pregunta trampa sobre historia de la Segunda Guerra Mundial."
+  },
+  {
+   "seg": 16,
+   "funcion": "prueba",
+   "que_pasa": "Pete Hegseth responde erróneamente 'A number of years'."
+  },
+  {
+   "seg": 18,
+   "funcion": "remate",
+   "que_pasa": "El congresista corrige con los datos reales, dejando en evidencia la ignorancia del invitado."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 25,
+  "cortes_por_10s": 1,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Voz institucional de audiencia congresional y voz del entrevistado."
+ },
+ "recursos": [
+  "texto en pantalla de alto contraste",
+  "marca de agua del creador",
+  "formato vertical de TikTok/Reels"
+ ],
+ "tono": "Burlón, crítico, expositivo",
+ "remate": "It was the turning point of World War II.",
+ "que_comentan": "La gente discute la falta de preparación de figuras políticas en temas básicos y cuestiona la credibilidad del implicado.",
+ "formula": "Pregunta trampa sobre datos básicos + respuesta errónea de la figura política + corrección lapidaria",
+ "por_que_funciono": "Combina la vergüenza ajena de un político expuesto en vivo con un formato dinámico de píldora informativa política.",
+ "chicanas": [
+  {
+   "texto": "A number of years.",
+   "autor": "Pete Hegseth",
+   "blanco": "Pete Hegseth",
+   "minuto": "0:16",
+   "contexto": "Ante la pregunta de cuánto tardó EE.UU. en tener su primera victoria importante en el Pacífico tras Pearl Harbor.",
+   "tipo": "otra",
+   "por_que_funciona": "Muestra una brecha abismal de conocimiento histórico básico en alguien del ámbito de defensa."
+  }
+ ],
+ "transcripcion": "[0:00] I'm going to go back a little bit in history. [0:02] We were bombed, Pearl Harbor was bombed on December 7, 1941. [0:09] Do you know how long it took for the United States to have its first major victory in World War II [0:14] in the Pacific Theater? [0:16] A number of years. [0:17] No. [0:18] It was actually six months. It was the Battle of Midway, alright. [0:21] It was the turning point of World War II.",
+ "id": "WeSkWxdAhoI",
+ "canal": "briantylercohen",
+ "canal_id": "UCQANb2YPwAtK-IQJrLaaUFw",
+ "bando": "",
+ "titulo": "WTF: Pete Hegseth DOES NOT KNOW basic American history of World War II",
+ "fecha": "2026-11-11T17:03:02Z",
+ "vistas": 1051605,
+ "likes": 19056,
+ "comentarios": 1579,
+ "dur": 25,
+ "formato": "corto",
+ "x": 12.73,
+ "x_debate": 0.39,
+ "url": "https://www.youtube.com/watch?v=WeSkWxdAhoI",
+ "analizado": "2026-12-10T20:50:08-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

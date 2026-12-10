@@ -1,0 +1,77 @@
+{
+ "tema": "Doble moral de figuras públicas progresistas en fiestas exclusivas",
+ "es_politico": true,
+ "gancho": {
+  "texto": "So he turns 52, he has this party, and it winds up in the news",
+  "visual": "Presentadora en estudio de noticias con micrófono frente a fondo rojo y patrón geométrico",
+  "tipo": "conflicto",
+  "por_que_engancha": "Introduce inmediatamente un escándalo de celebridades con tono de revelación o chisme jugoso"
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "La presentadora introduce la historia sobre el cumpleaños número 52 de una figura y su llegada a los medios."
+  },
+  {
+   "seg": 11,
+   "funcion": "contexto",
+   "que_pasa": "Se muestran imágenes de mujeres jóvenes bajando de un autobús de fiesta exclusivo."
+  },
+  {
+   "seg": 60,
+   "funcion": "prueba",
+   "que_pasa": "La presentadora regresa a cuadro para nombrar a varias figuras públicas masculinas con reputaciones cuestionables."
+  },
+  {
+   "seg": 147,
+   "funcion": "remate",
+   "que_pasa": "Se critica duramente a Justin Trudeau y otros líderes autodenominados feministas por su hipocresía."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 143,
+  "cortes_por_10s": 1,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Firme, crítica y sarcástica"
+ },
+ "recursos": [
+  "imágenes de archivo o video externo incrustado",
+  "plano medio de la presentadora",
+  "rótulo del show"
+ ],
+ "tono": "Indignado, sarcástico y acusatorio",
+ "remate": "Cuestiona la verdadera naturaleza de los líderes que presumen de feminismo mientras participan en este tipo de eventos.",
+ "que_comentan": "Debate sobre la doble moral de los políticos y la veracidad de las acusaciones.",
+ "formula": "Tomar un escándalo de celebridades/políticos y contraponer su discurso público con sus acciones privadas mediante sarcasmo y datos visuales.",
+ "por_que_funciono": "Conecta un evento visual llamativo (mujeres jóvenes saliendo de un bus en una fiesta) con la hipocresía de políticos de izquierda, generando indignación en la audiencia.",
+ "chicanas": [
+  {
+   "texto": "Justin Trudeau, who has spent most of his professional life trying to prove to us how woke and understanding and what a feminist he is",
+   "autor": "Megyn Kelly",
+   "blanco": "Justin Trudeau",
+   "minuto": "1:28",
+   "contexto": "Hablando de los asistentes a la fiesta y su supuesta postura feminista",
+   "tipo": "ironia",
+   "por_que_funciona": "Contrasta la imagen pública autoproclamada del político con la realidad del evento al que asiste"
+  }
+ ],
+ "transcripcion": "[0:00] So he turns 52, he has this party, and it winds up in the news because at this party, which had all these famous Hollywood celebrities there, [0:08] these young 20-something-year-old women in skirts that look more like belts, [0:16] got off of a bus, like a party bus, overly tan, zero body fat, [0:23] and paraded into this party before registering at some sort of a desk. [0:30] We don't know exactly what the story was here, [0:32] but obviously they were coming in like a harem [0:36] to be what I'm assuming is the decoration of the party. [0:40] Let's make it super hip by having a bunch of young, hot, scantily clad women parading around [0:47] just for the entertainment of the men who were there, [0:52] who included, according to the New York Post, [0:56] Toby Maguire, who's got a terrible reputation for his behavior in LA. [1:02] It's amazing to me. Toby Maguire is, in my opinion, objectively homely. [1:07] It's incredible what money and fame will do for a man when it comes to ladies. [1:11] Al Pacino, Jonah Hill, same, disgusting in my opinion. [1:16] 50 Cent, Casey Affleck, also very terrible reputation has been metooed on some serious accusations, [1:26] Orlando Bloom, [1:27] Justin Trudeau, [1:29] who has spent most of his professional life trying to prove to us how woke and understanding and what a feminist he is, [1:38] how how he wants to talk about her story, not history, Drew. [1:42] And yet he's totally fine sitting around during this massive exploitation of these young women. [1:48] Oh, Justin, Justin, sorry, [1:50] the feminine police, the feminista, would like a word. [1:53] Yeah, where's Katie? I don't think she was there. [1:57] Travis Barker, who brought his two children along with him, [2:01] and Victoria Siretti, [2:04] who is Leo's current girlfriend at the ripe old age of 28, also attended. [2:11] But all of these hypocrites like Trudeau, [2:17] who want us to believe he's all about female empowerment and looking out for the women, [2:24] was there, I'm sure, ogling every single one of these.",
+ "id": "3k1mIgfz1LI",
+ "canal": "MegynKelly",
+ "canal_id": "UCzJXNzqz6VMHSNInQt_7q6w",
+ "bando": "",
+ "titulo": "GROSS: Watch BUSLOAD of Young Women Get Dropped Off at Leonardo DiCaprio's 52nd Birthday Party",
+ "fecha": "2026-11-18T20:56:39Z",
+ "vistas": 1135703,
+ "likes": 19745,
+ "comentarios": 4293,
+ "dur": 144,
+ "formato": "corto",
+ "x": 18.94,
+ "x_debate": 1.33,
+ "url": "https://www.youtube.com/watch?v=3k1mIgfz1LI",
+ "analizado": "2026-12-10T20:49:42-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}
