@@ -154,6 +154,12 @@ class Elector:
             ruta = os.path.join(RAIZ, v["archivo"])
             if not self._libre(ruta):
                 return None
+            if _vieja_o_gris(ruta, v.get("credito", "")):
+                # fotos de archivo en blanco y negro (radios de los años 30, NBC, Seattle Archives): de fondo de una
+                # escena actual parecen de otro país y otra época. Mejor el fondo animado de la marca.
+                log("🚫 Foto de archivo descartada para «%s»: %s" % (q, v.get("credito", "")[:60]))
+                self.usados.add(ruta)
+                return None
             return self._tomar({"src": ruta, "tipo": "foto", "credito": v.get("credito", ""), "_k": k})
         except Exception as e:
             log("Banco de imágenes:", str(e)[:100])
@@ -179,6 +185,18 @@ class Elector:
             if m:
                 out.append(m)
         return out
+
+
+def _vieja_o_gris(ruta, credito=""):
+    if re.search(r"archive|archivo|library of congress|new york times|national archives|public domain|dominio p", credito or "", re.I):
+        if re.search(r"archive|archivo|library of congress|new york times|national archives", credito or "", re.I):
+            return True
+    try:
+        from PIL import Image, ImageStat
+        im = Image.open(ruta).convert("HSV").resize((96, 96))
+        return ImageStat.Stat(im.getchannel("S")).mean[0] < 22     # casi sin color = blanco y negro o sepia lavado
+    except Exception:
+        return False
 
 
 def _nombrada(persona, b):
