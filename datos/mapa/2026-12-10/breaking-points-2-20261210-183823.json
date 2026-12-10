@@ -1,0 +1,72 @@
+{
+"id": "breaking-points-2-20261210-183823",
+"fecha": "2026-12-10T18:38:23-03:00",
+"programa": "Breaking Points",
+"medio": "podcast",
+"bando": "neutral",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "Breaking Points features an interview with Arab Barghouti discussing the conditions in Gaza, the political situation in Israel under a new government, and the imprisonment and abuse of his father, Palestinian leader Marwan Barghouti.",
+"hablantes": [
+"the host",
+"Arab Barghouti"
+],
+"argumentos": [
+{
+"tesis": "Palestinian unity and prioritizing Gaza are essential because the international community has failed to protect humanity there.",
+"quien": "Arab Barghouti",
+"postura": "neutral",
+"datos_citados": [
+"80th year"
+]
+},
+{
+"tesis": "The issue of Palestinian political prisoners is a core pillar of the liberation movement, with nearly a million imprisoned since 1967.",
+"quien": "Arab Barghouti",
+"postura": "neutral",
+"datos_citados": [
+"25 years",
+"4 and a half years",
+"7 grandchildren",
+"9,500 families",
+"1 million Palestinians",
+"1967",
+"100 have been killed",
+"20th time"
+]
+}
+],
+"momentos": [
+{
+"inicio": "08:12",
+"fin": "08:37",
+"quien": "Arab Barghouti",
+"cita": "With my father specifically, they sent him to solitary confinement right after October 7. He has been assaulted multiple times. One of them, he got his ribs broken. Another time, he got a severe injury in his forehead. Other time, he was shot from point blank by an Israeli security guard, prison guard, in the leg by a rubber bullet.",
+"tipo": "outrage",
+"tema": "Assault on imprisoned Palestinian leader",
+"por_que_explota": "Details horrific physical abuse of a high-profile political prisoner, outraging human rights advocates and listeners.",
+"respuesta_posible": "Highlight the stark reality of political imprisonment and systemic abuse in the region.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 492.0,
+"fin_s": 517.0,
+"clip": "clip-breaking-points-2-20261210-1838-0"
+},
+{
+"inicio": "07:44",
+"fin": "08:09",
+"quien": "Arab Barghouti",
+"cita": "After October 7th, as part of the collective punishment policy of the Israeli government, And they went and started killing Palestinian prisoners inside prison. More than 100 have been killed. We saw the detailed report from the UN, New York Times, and many other credible media outlets talking about the systematic rape and sexual assault against Palestinian prisoners.",
+"tipo": "outrage",
+"tema": "Abuse and deaths of prisoners",
+"por_que_explota": "Cites major international outlets regarding severe abuses, driving strong reactions and debate online.",
+"respuesta_posible": "Call out international hypocrisy regarding institutional violence and lack of accountability.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 464.0,
+"fin_s": 489.0,
+"clip": "clip-breaking-points-2-20261210-1838-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

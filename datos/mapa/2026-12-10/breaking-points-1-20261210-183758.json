@@ -1,0 +1,96 @@
+{
+"id": "breaking-points-1-20261210-183758",
+"fecha": "2026-12-10T18:37:58-03:00",
+"programa": "Breaking Points",
+"medio": "podcast",
+"bando": "neutral",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "Breaking Points discusses Barack Obama's political strategy, a major community bank failure linked to commercial real estate, and the tech/AI security crisis in the banking sector, followed by an interview with Palestinian activist Arab Barghouti.",
+"hablantes": [
+"the host (Krystal Ball)",
+"a guest (Saagar Enjeti)",
+"Arab Barghouti (Palestinian activist and guest)"
+],
+"argumentos": [
+{
+"tesis": "AI frontier models and tech companies are profiting from creating cybersecurity vulnerabilities, forcing banks into massive defensive spending.",
+"quien": "a guest",
+"postura": "neutral",
+"datos_citados": []
+},
+{
+"tesis": "Commercial real estate apartment debt is triggering dangerous bank failures and driving inevitable financial consolidation.",
+"quien": "a guest",
+"postura": "neutral",
+"datos_citados": [
+"5.9 billion",
+"1.8 trillion",
+"757 billion",
+"287 billion",
+"13%"
+]
+}
+],
+"momentos": [
+{
+"inicio": "10:55",
+"fin": "11:15",
+"quien": "a guest",
+"cita": "Jamie Dimon has now, quote, likened using frontier AI models to defend against cybersecurity to buying a fire extinguisher from the arsonists as the bankers frustration mounts over the cost of protecting their systems from an attack.",
+"tipo": "jab",
+"tema": "AI companies profiting from cybersecurity threats",
+"por_que_explota": "It exposes the absurd, parasitic business model of AI tech giants creating and exploiting security flaws just to sell expensive solutions back to the victims.",
+"respuesta_posible": "Big Tech sets the house on fire and charges you for the hose. Classic crony capitalism.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 655.0,
+"fin_s": 675.0,
+"clip": "clip-breaking-points-1-20261210-1838-0"
+},
+{
+"inicio": "14:04",
+"fin": "14:48",
+"quien": "the host",
+"cita": "And it is galling that OpenAI and Anthropic, they're using their frontier models to crack these encryption codes to break them behind the scenes... And then they sell you the fire extinguisher after they set the fire. It is incredibly galling.",
+"tipo": "outrage",
+"tema": "Tech monopoly encryption vulnerabilities",
+"por_que_explota": "Directly attacks beloved AI darlings like OpenAI and Anthropic for unethical, profit-driven security destruction.",
+"respuesta_posible": "When the Silicon Valley bros break the system and pitch you the fix, remember who wrote the exploit.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 844.0,
+"fin_s": 888.0,
+"clip": "clip-breaking-points-1-20261210-1838-1"
+},
+{
+"inicio": "05:46",
+"fin": "06:15",
+"quien": "a guest",
+"cita": "From my perspective, I think it's all about his ego, and he always has to remain number one... And he wants to make his legacy be he wants to basically bridge the Trump era, make everybody forget it and kind of combine whatever comes next",
+"tipo": "jab",
+"tema": "Barack Obama's political legacy and ego",
+"por_que_explota": "Bluntly attacks Obama's personal motives and political relevance, which triggers both loyalists and critics.",
+"respuesta_posible": "Obama can't ride off into the sunset because his ego won't let anyone else take the steering wheel.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 346.0,
+"fin_s": 375.0
+},
+{
+"inicio": "19:46",
+"fin": "20:28",
+"quien": "Arab Barghouti",
+"cita": "I think that it's really interesting when will we get to the point where everyone has been already against this. And I promise you, we will get to this point. We will get to the point where everyone is ashamed for supporting The Israeli terrorism that we've seen in Gaza",
+"tipo": "outrage",
+"tema": "Humanitarian crisis in Gaza",
+"por_que_explota": "Brings intense moral condemnation of Western support for Israeli actions, highly polarizing for political audiences.",
+"respuesta_posible": "History will not look kindly on those who watched children live in mud and kept funding the bombs.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1186.0,
+"fin_s": 1228.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,77 @@
+{
+"id": "breaking-points-0-20261210-183723",
+"fecha": "2026-12-10T18:37:23-03:00",
+"programa": "Breaking Points",
+"medio": "podcast",
+"bando": "neutral",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "Breaking Points hosts discuss Barack Obama's recent comments on eliminating the filibuster, regulating AI, and why modern liberalism failed by relying on technocracy rather than community and identity.",
+"hablantes": [
+"the host",
+"Sagar"
+],
+"argumentos": [
+{
+"tesis": "The filibuster should be eliminated to allow the majority party to actually govern and pass laws.",
+"quien": "Barack Obama",
+"postura": "pro_trump",
+"datos_citados": [
+"10 percent"
+]
+},
+{
+"tesis": "Modern liberalism became too technocratic and secular, failing to build a shared national identity.",
+"quien": "Barack Obama",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "14:55",
+"fin": "15:25",
+"quien": "Sagar",
+"cita": "And so I do think what he trying to do in his more recent evolution is to stay ahead of the curve and to say to some of the more emerging parts of the coalition people like Abdul Al and others I with you",
+"tipo": "jab",
+"tema": "Obama trying to stay relevant",
+"por_que_explota": "Bluntly diagnoses Obama as an opportunist chasing the new youth wing of the party.",
+"respuesta_posible": "Obama is just a political weather vane trying to catch the latest progressive breeze.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 895.0,
+"fin_s": 925.0,
+"clip": "clip-breaking-points-0-20261210-1837-0"
+},
+{
+"inicio": "18:43",
+"fin": "19:01",
+"quien": "the host",
+"cita": "It became so antiseptic and material based that it neglected the identity building and affinity building functions of politics and left them to extreme nationalists.",
+"tipo": "confession",
+"tema": "Liberalism failing on national identity",
+"por_que_explota": "Admitting that technocratic liberalism abandoned patriotism and handed national identity to the right.",
+"respuesta_posible": "They built a soulless spreadsheet economy and act shocked when people want a nation.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1123.0,
+"fin_s": 1141.0,
+"clip": "clip-breaking-points-0-20261210-1837-1"
+},
+{
+"inicio": "04:38",
+"fin": "05:01",
+"quien": "Sagar",
+"cita": "I agree with him. I've long agreed with him that there needs to be an ability for the party in power to be able to legislate.",
+"tipo": "contradiction",
+"tema": "Filibuster and legislative power",
+"por_que_explota": "Puts a populist host in rare agreement with Obama on blowing up the Senate filibuster.",
+"respuesta_posible": "Even establishment icons like Obama admit the system is broken when they're out of power.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 278.0,
+"fin_s": 301.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
