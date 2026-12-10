@@ -67,7 +67,15 @@ def material(c, est):
     mats = {"momentos": [], "argumentos": [], "noticias": [], "datos": [], "hechos": []}
     vistos = set()
     disp = clips.disponibles(horas=float((c.get("fx") or {}).get("vigencia_clips_horas", 36)), tope=14)
+    usados = memoria.clips_usados(8)
+    try:   # también los de los reels ya guardados (los de antes de este cambio no estaban en la memoria)
+        for r in sorted((est.get("reels") or {}).values(), key=lambda r: r.get("creado", ""))[-8:]:
+            usados |= {b.get("clip") for b in (r.get("guion") or {}).get("beats", []) if b.get("visual") == "clip"}
+    except Exception:
+        pass
     for k, v in disp.items():
+        if k in usados:      # ese audio ya salió en un reel reciente
+            continue
         mats["momentos"].append({"id": k, "clip": k, "quien": nombres.corregir(v.get("quien", ""), p["idioma"]), "medio": v.get("canal", ""),
                                  "bando": v.get("bando", ""), "cita": v.get("texto", "")[:700], "tema": v.get("tema", ""),
                                  "tipo": v.get("tipo", ""), "por_que": v.get("por_que", ""), "respuesta": v.get("respuesta", ""),
@@ -700,7 +708,7 @@ def escribir(c, est, forzar_formato=None):
     formato = forzar_formato or vl_aprender.elegir(est, "formato", opciones, 0.15)
     mats["_evitar"] = {"formatos": usados, "comparacion": numerico_antes,
                        "ganchos": [r.get("gancho", "") for r in ult]}
-    dur = tuple(((c.get("fx") or {}).get("palabras") or {}).get(p["idioma"], [85, 140] if p["idioma"] == "es" else [80, 130]))
+    dur = tuple(((c.get("fx") or {}).get("palabras") or {}).get(p["idioma"], [70, 135] if p["idioma"] == "es" else [65, 125]))
     adn = aprender.adn_para_el_prompt(est, p["idioma"])
     mem = memoria.para_el_prompt(p["idioma"])
     estructura = None

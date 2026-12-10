@@ -38,7 +38,8 @@ def anotar(rid, g, estado="producido"):
                        "tesis": g.get("tesis", ""), "argumentos": g.get("argumentos", [])[:6],
                        "datos": g.get("datos_usados", [])[:8], "personas": g.get("personas", [])[:6],
                        "formato": g.get("formato", ""), "fuente": g.get("fuente_id", ""),
-                       "tipos": [b.get("visual", "") for b in g.get("beats", [])]})
+                       "tipos": [b.get("visual", "") for b in g.get("beats", [])],
+                       "clips": [b.get("clip") for b in g.get("beats", []) if b.get("visual") == "clip" and b.get("clip")]})
     m["reels"] = m["reels"][-200:]
     guardar_json(ARCH, m)
 
@@ -51,13 +52,19 @@ def marcar(rid, estado):
     guardar_json(ARCH, m)
 
 
+def clips_usados(n=8):
+    """Audios ya usados en los últimos n reels (muestras incluidas): no se repiten."""
+    return {c for r in leer()["reels"][-n:] for c in (r.get("clips") or [])}
+
+
 def ultimos(n=3):
     """Los últimos n reels hechos (muestras incluidas): para no repetir formato, gancho ni tipo de bloque."""
     return leer()["reels"][-n:]
 
 
 def recientes(n=40):
-    return [r for r in leer()["reels"] if r.get("estado") != "muestra"][-n:]
+    # las muestras también cuentan: si no, cada muestra repetía el mismo audio y el mismo ángulo
+    return leer()["reels"][-n:]
 
 
 def para_el_prompt(idioma="es", n=40):
