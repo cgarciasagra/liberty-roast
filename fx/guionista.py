@@ -26,6 +26,11 @@ FORMATOS = {
         "antes_ahora": "ANTES Y AHORA: comparación con datos oficiales del día (diciembre 2023 vs hoy), sin trampas.",
         "ranking": "RANKING: 'las 3 frases más insólitas de la semana en la radio K' (o del día), de menor a mayor, con remate.",
         "cuento": "HUMOR: un cuentito absurdo y exagerado (que nadie pueda tomar como real) atado a un hecho verificado.",
+        "historia": "HISTORIA: un personaje real y una escena concreta (quién, dónde, qué pasó), con tensión y un giro al final. Cero o una cifra.",
+        "ironia": "IRONÍA: el clip del rival y una respuesta corta, sobradora y graciosa. Nada de números: gana el que hace reír.",
+        "pregunta_incomoda": "LA PREGUNTA INCÓMODA: una sola pregunta que el rival no puede contestar sin quedar mal, y por qué la esquiva.",
+        "profecia": "PROFECÍA FALLIDA: lo que anunciaron que iba a pasar (con fecha y fuente) contra lo que pasó.",
+        "detras": "LO QUE NO TE CONTARON: el dato o el detalle que el clip o la noticia se calla, contado como un secreto.",
     },
     "en": {
         "pausa_rebate": "RIVAL CLIP + TAKEDOWN: play the real line from a left-wing host or politician, stop it ('hold on'), dismantle it with ONE fact and a punchline.",
@@ -34,6 +39,11 @@ FORMATOS = {
         "dato_bomba": "THE BOMB STAT: one number that flips the debate, told as a mystery revealed at the end.",
         "ranking": "COUNTDOWN: 'the 3 most unhinged things the left said on podcasts this week', building to the worst.",
         "cuento": "SATIRE: an absurd, obviously exaggerated mini-story (nobody could take it as real) tied to a verified fact.",
+        "historia": "STORY: a real character and a concrete scene (who, where, what happened), with tension and a twist at the end. Zero or one number.",
+        "ironia": "IRONY: the rival's clip and a short, smug, funny reply. No numbers: whoever gets the laugh wins.",
+        "pregunta_incomoda": "THE QUESTION THEY DODGE: one question the rival can't answer without looking bad, and why they avoid it.",
+        "profecia": "FAILED PROPHECY: what they said would happen (with date and source) vs what actually happened.",
+        "detras": "WHAT THEY LEFT OUT: the detail the clip or the story hides, told like a secret.",
     },
 }
 
@@ -41,6 +51,9 @@ CEBO = {
     "es": r"\b(coment[aá]|comentalo|compart[ií]|compartilo|dale like|dej[aá] tu like|seguime|suscrib|etiquet[aá]|mand[aá]selo|guard[aá] este|en (los )?comentarios|abajo en coment|avis[aá]me|contame (en|abajo|qu)|escrib[ií] (en|abajo))\w*",
     "en": r"\b(comment below|drop a comment|let me know in the comments|share this|smash|like and subscribe|follow for|subscribe|tag (a|someone|your)|send this to|in the comments|comments below|let (me|us) know|tell (me|us) (in|below|why|what)|sound off)\b",
 }
+NUMERICOS = {"dato_bomba", "antes_ahora"}       # formatos que viven de cifras: nunca dos seguidos
+CON_CLIP = {"pausa_rebate", "refuerzo", "ironia"}
+
 PROHIBIDAS_EN = ["retard", "faggot", "nigger", "kill", "shoot", "hang them", "vermin", "rat", "scum", "subhuman", "animals"]
 
 
@@ -209,7 +222,16 @@ RETENCION_ES = """CÓMO SE GANA LA RETENCIÓN (esto es lo que separa 300 vistas 
   · Contradicción: "Hace un año decía lo contrario."
   · Acusación concreta y verdadera: "Te mintió en vivo y lo grabamos."
 - BUCLE ABIERTO: en los primeros 3 segundos abrí una pregunta que recién se cierra al final ("y lo mejor es lo que pasó después").
-- ESCALADA: cada bloque sube la apuesta (dato → contradicción → remate). Si un bloque no suma tensión, se borra.
+- ESCALADA: cada bloque sube la apuesta (escena → choque → giro → remate). Si un bloque no suma tensión, se borra.
+PSICOLOGÍA (por qué alguien NO desliza):
+- CURIOSIDAD: el cerebro no tolera una pregunta abierta. Prometé algo concreto y pagalo recién al final.
+- HISTORIAS, NO ESTADÍSTICAS: una persona en una escena (un jubilado en la fila, Kicillof en un acto, Duggan al aire) pega
+  diez veces más que un porcentaje. Si usás una cifra, que sea UNA, y traducila a la vida real (tu sueldo, el alquiler, el asado).
+- EMOCIÓN QUE CAMBIA: bronca → risa → orgullo. Un reel en una sola nota se abandona. El humor es lo que más se comparte.
+- TRIBU: el que mira tiene que sentir "esto es lo que yo pienso y no me animaba a decir"; el rival, que lo están mirando a él.
+- CORTE DE PATRÓN: algo cambia cada 2-3 segundos (imagen, tono, una pausa, una pregunta). Lo previsible se desliza.
+- VOZ DE PERSONA: hablá como un amigo canchero que cuenta algo en un asado, no como un noticiero ni un economista.
+- NOVEDAD: lo que ya dijiste (mismo dato, misma frase, mismo formato) la gente lo reconoce y se va. Cada reel, un ángulo nuevo.
 - PRUEBA: cuando hay audio real del rival, se escucha SU voz: eso da credibilidad y bronca. Después, la respuesta con UN dato.
 - REMATE: la última frase es la más filosa; corta, con la palabra fuerte al final.
 - BUCLE DE REPETICIÓN: la última frase conecta con la primera, así el video se vuelve a ver.
@@ -237,7 +259,16 @@ RETENCION_EN = """HOW RETENTION IS WON (this is what separates 300 views from 30
 - LOOP: the last line connects back to the first one so people rewatch.
 - COMMENTS: never asked for. Provoked by a bold (true) claim the other side NEEDS to correct, or a dilemma that splits people.
 - SHARES: your side shares what makes them look smart ("sending this to my liberal brother-in-law").
-- Short sentences. One idea per block. No newsroom words."""
+- Short sentences. One idea per block. No newsroom words.
+PSYCHOLOGY (why someone does NOT swipe):
+- CURIOSITY: the brain can't stand an open question. Promise something concrete and pay it off only at the end.
+- STORIES, NOT STATISTICS: one person in one scene (a mom at the pump, Newsom at a podium, a host live on air) hits ten times
+  harder than a percentage. If you use a number, use ONE and translate it to real life (your paycheck, rent, groceries).
+- SHIFTING EMOTION: outrage → laughter → pride. One-note reels get abandoned. Humor is what gets shared most.
+- TRIBE: viewers must feel "that's exactly what I think"; the rival must feel they're being watched.
+- PATTERN INTERRUPT: something changes every 2-3 seconds (image, tone, a pause, a question). Predictable gets swiped.
+- HUMAN VOICE: talk like a sharp friend telling a story, not a news anchor or an economist.
+- NOVELTY: what you've already said (same stat, same line, same format) people recognize and leave. Every reel, a new angle."""
 
 
 # ---------------------------------------------------------------------------
@@ -247,6 +278,16 @@ def _pitch(c, p, mats, formato, adn, mem, estructura=None):
     en = p["idioma"] == "en"
     fm = FORMATOS["en" if en else "es"]
     txt = [RETENCION_EN if en else RETENCION_ES, ""]
+    ev = mats.get("_evitar") or {}
+    if ev:
+        txt += [("DO NOT REPEAT (the last reels already did this; the audience would notice):" if en else
+                 "NO REPITAS (los últimos reels ya hicieron esto y la gente se da cuenta):"),
+                ("- formats: " if en else "- formatos: ") + (", ".join(f for f in ev.get("formatos", []) if f) or "-"),
+                ("- hooks: " if en else "- ganchos: ") + " | ".join(g for g in ev.get("ganchos", []) if g)]
+        if ev.get("comparacion"):
+            txt.append("- NO comparisons or number-driven ideas today: story, irony, a question or a failed prophecy." if en else
+                       "- HOY NADA de comparaciones ni ideas basadas en cifras: historia, ironía, pregunta incómoda o profecía fallida.")
+        txt.append("")
     if mats.get("biblioteca"):
         txt += [mats["biblioteca"], ""]
         if estructura:
@@ -507,6 +548,22 @@ def verificar(g, mats, c, p, dur):
                 pr.append(("the comparison mixes different measures (%s vs %s): both sides must be the same indicator, then vs now" if en else
                            "la comparación mezcla medidas distintas (%s vs %s): los dos lados tienen que ser el MISMO indicador, antes vs ahora")
                           % (iz.get("valor"), de.get("valor")))
+    # LOS NÚMEROS CANSAN: como mucho UNA tarjeta de cifras (dato o comparación) y 3 cifras habladas en todo el reel
+    tarjetas_n = sum(1 for x in beats if x.get("visual") in ("dato", "comparacion"))
+    if tarjetas_n > 1:
+        pr.append("too many number cards (%d): max ONE dato/comparacion per reel; tell the rest as story, irony or a question" % tarjetas_n if en else
+                  "demasiadas tarjetas de cifras (%d): como mucho UNA (dato o comparación) por reel; lo demás contalo con historia, ironía o una pregunta" % tarjetas_n)
+    cifras = set()
+    for x in beats:
+        if x.get("visual") != "clip":
+            cifras |= {n for n in _nums(x.get("voz") or "") if not re.match(r"^(199\d|20[0-3]\d)$", n)}
+    if len(cifras) > 3:
+        pr.append("too many numbers spoken (%s): max 3 per reel; humans remember stories, not statistics" % ", ".join(sorted(cifras)) if en else
+                  "demasiadas cifras habladas (%s): como mucho 3 por reel; la gente recuerda historias, no estadísticas" % ", ".join(sorted(cifras)))
+    ev = mats.get("_evitar") or {}
+    if ev.get("comparacion") and any(x.get("visual") == "comparacion" for x in beats):
+        pr.append("the previous reel already had a comparison: no 'comparacion' block today" if en else
+                  "el reel anterior ya tuvo comparación: hoy nada de bloque 'comparacion'")
     hablados = [x for x in beats if x.get("visual") != "clip"]
     ult = ((hablados[-1].get("voz") if hablados else "") or "").strip()
     if ult.endswith(("...", "…")) or len(ult.split()) < 5:
@@ -633,8 +690,16 @@ def escribir(c, est, forzar_formato=None):
         raise RuntimeError("sin material (¿corrieron la radio/podcasts y el radar?)")
     hay_clip = any(m["audio"] for m in mats["momentos"])
     opciones = [f for f in FORMATOS["en" if p["idioma"] == "en" else "es"]
-                if (f not in ("pausa_rebate", "refuerzo") or hay_clip) and (f != "antes_ahora" or mats["datos"])]
+                if (f not in CON_CLIP or hay_clip) and (f != "antes_ahora" or mats["datos"])]
+    # VARIEDAD: ni el formato de los últimos 2 reels, ni un formato de cifras si el anterior ya fue de cifras o comparaciones
+    ult = memoria.ultimos(3)
+    usados = [r.get("formato") for r in ult[-2:]]
+    numerico_antes = any(r.get("formato") in NUMERICOS or "comparacion" in (r.get("tipos") or []) for r in ult[-1:])
+    variadas = [f for f in opciones if f not in usados and not (numerico_antes and f in NUMERICOS)]
+    opciones = variadas or opciones
     formato = forzar_formato or vl_aprender.elegir(est, "formato", opciones, 0.15)
+    mats["_evitar"] = {"formatos": usados, "comparacion": numerico_antes,
+                       "ganchos": [r.get("gancho", "") for r in ult]}
     dur = tuple(((c.get("fx") or {}).get("palabras") or {}).get(p["idioma"], [85, 140] if p["idioma"] == "es" else [80, 130]))
     adn = aprender.adn_para_el_prompt(est, p["idioma"])
     mem = memoria.para_el_prompt(p["idioma"])

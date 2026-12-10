@@ -66,6 +66,13 @@ def grabar(g, rid, c, sin_voz=False):
     from vl import voz as vv, producir as vp
     p = canal.persona(c)
     voz_id = ((c.get("fx") or {}).get("voz") or p["voz_tts"])
+    # ESTILO DE VOZ APROBADO (10/12, muestra 3 de Vara): Fenrir + gemini-3.8-flash-tts + la dirección del personaje.
+    # Se prueba primero ese modelo y, si una toma no pasa el control de naturalidad, se repite con EL MISMO modelo
+    # antes de caer a otro (otro modelo suena a otra persona).
+    fija = (c.get("fx") or {}).get("voz_modelo", "gemini-3.8-flash-tts")
+    gt = c.setdefault("voz", {}).setdefault("gemini_tts", {})
+    resto = [m for m in gt.get("modelos", ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]) if m != fija]
+    gt["modelos"] = [fija, fija] + resto
     t = float((c.get("fx") or {}).get("inicio", 0.05))
     gap = float((c.get("fx") or {}).get("pausa", 0.06))
     habla = [b for b in g["beats"] if b.get("visual") != "clip"]
@@ -106,6 +113,7 @@ def grabar(g, rid, c, sin_voz=False):
         t += d + gap
     if cortes is not None and os.path.exists(wav):
         os.remove(wav)
+    _igualar_clips(partes, g)
     fin = round(t - gap + float((c.get("fx") or {}).get("final", 1.7)), 2)   # 1,7 s de cierre de marca (antes se cortaba seco)
     return partes, palabras, tiempos, fin, voz_id
 
@@ -173,3 +181,36 @@ def _clip_corto(b, rid, i, t, c):
         pass
     log("✂️ Clip %s: %.1f s de %.1f s (%s…)" % (b["clip"], d, dt, b["texto_parte"][:60]))
     return mp3, d, [{"w": w, "a": round(t + max(0, x), 3), "b": round(t + min(d, y), 3)} for w, x, y in sel]
+
+
+def _lufs(mp3):
+    try:
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-i", mp3, "-af", "loudnorm=print_format=json", "-f", "null", "-"],
+                           capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)
+        return float(re.findall(r'"input_i"\s*:\s*"(-?[\d.]+)"', r.stderr)[-1])
+    except Exception:
+        return None
+
+
+def _igualar_clips(partes, g):
+    """El audio de la radio se escuchaba 6-9 dB más bajo que el locutor y la música lo tapaba (muestra 3).
+    Ahora cada clip queda al MISMO volumen percibido que la voz (+1 dB), con un filtro que realza la palabra
+    (corta graves y agudos de transmisión) y un compresor suave para que no haya sílabas perdidas."""
+    clips_mp3 = [mp3 for (mp3, _), b in zip(partes, g["beats"]) if b.get("visual") == "clip"]
+    voces = [mp3 for (mp3, _), b in zip(partes, g["beats"]) if b.get("visual") != "clip"]
+    if not clips_mp3 or not voces:
+        return
+    medidas = [x for x in (_lufs(v) for v in voces) if x is not None]
+    objetivo = (sum(medidas) / len(medidas) + 1.0) if medidas else -14.0
+    objetivo = max(-16.0, min(-10.0, objetivo))
+    for mp3 in clips_mp3:
+        tmp = mp3 + ".eq.mp3"
+        try:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-af",
+                            "highpass=f=110,lowpass=f=7800,acompressor=threshold=0.08:ratio=3:attack=8:release=120:makeup=1.6,"
+                            "loudnorm=I=%.1f:TP=-1.2:LRA=7" % objetivo, "-ar", "48000", tmp],
+                           check=True, timeout=120, stdin=subprocess.DEVNULL)
+            os.replace(tmp, mp3)
+            log("🔊 Clip al volumen de la voz (%.1f LUFS)" % objetivo)
+        except Exception as e:
+            log("No pude igualar el volumen del clip:", str(e)[:100])

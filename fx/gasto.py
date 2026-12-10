@@ -97,12 +97,20 @@ def _economia():
         return {}
 
 
+VOZ_FIJA = {"modelo": "gemini-3.8-flash-tts"}
+
+
 def reemplazo(modelo):
     """Modelo barato equivalente (o None si ya es barato o el modo económico está apagado)."""
     e = _economia()
     if not modo_pago() or e.get("activo") is False:
         return None
     m = (modelo or "").lower()
+    # la voz aprobada por el dueño (10/12: Fenrir con gemini-3.8-flash-tts) NO se cambia por una más barata:
+    # otro modelo de voz suena a otra persona. Para abaratar la voz hay que decidirlo a mano en presupuesto.json.
+    fija = (VOZ_FIJA.get("modelo") or "").lower()
+    if fija and m == fija and not e.get("abaratar_voz"):
+        return None
     mapa = dict(ECONOMICO, **(e.get("mapa") or {}))
     if m in mapa:                       # reemplazo explícito por nombre
         return mapa[m] if mapa[m] != m else None

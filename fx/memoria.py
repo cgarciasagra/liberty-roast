@@ -37,7 +37,8 @@ def anotar(rid, g, estado="producido"):
     m["reels"].append({"id": rid, "fecha": iso(), "estado": estado, "gancho": g.get("beats", [{}])[0].get("voz", ""),
                        "tesis": g.get("tesis", ""), "argumentos": g.get("argumentos", [])[:6],
                        "datos": g.get("datos_usados", [])[:8], "personas": g.get("personas", [])[:6],
-                       "formato": g.get("formato", ""), "fuente": g.get("fuente_id", "")})
+                       "formato": g.get("formato", ""), "fuente": g.get("fuente_id", ""),
+                       "tipos": [b.get("visual", "") for b in g.get("beats", [])]})
     m["reels"] = m["reels"][-200:]
     guardar_json(ARCH, m)
 
@@ -48,6 +49,11 @@ def marcar(rid, estado):
         if r.get("id") == rid:
             r["estado"] = estado
     guardar_json(ARCH, m)
+
+
+def ultimos(n=3):
+    """Los últimos n reels hechos (muestras incluidas): para no repetir formato, gancho ni tipo de bloque."""
+    return leer()["reels"][-n:]
 
 
 def recientes(n=40):

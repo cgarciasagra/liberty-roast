@@ -56,6 +56,7 @@ class Elector:
         self.usados = set()
         self.fallidas = set()
         self.sin_cara = set()
+        self.contexto = ""
         self.idioma = canal.idioma(c)
         self.hd = tomas_hd()
         try:
@@ -139,6 +140,19 @@ class Elector:
         return self._tomar({"src": ruta, "tipo": "sprite", "cols": v.get("cols", 6), "n": v.get("n", 48), "fps": v.get("fps", 12),
                             "credito": v.get("credito", ""), "_k": k})
 
+    def _pertinente(self, bancos, k, q):
+        """La IA mira la foto CON lo que dice el bloque: si no tiene que ver con el tema, no se usa (muestra 3: un afiche
+        de cine para hablar de emisión, un banco de otro país para el BCRA)."""
+        try:
+            from PIL import Image
+            ruta = os.path.join(RAIZ, bancos.catalogo()[k]["archivo"])
+            pedido = "%s. En ese momento el video dice: «%s». La foto tiene que ilustrar ESO de forma directa y " \
+                     "reconocible para un argentino (o un estadounidense en Liberty); si es genérica, de otro país sin motivo, " \
+                     "un afiche, una obra de arte o algo con texto que distraiga, NO es apta" % (q, (self.contexto or "")[:300])
+            return bancos.es_apta(Image.open(ruta), pedido) is not False
+        except Exception:
+            return True
+
     def lugar(self, texto):
         """Foto del lugar nombrado (Casa Rosada, Congreso, Banco Central...) del catálogo propio."""
         if not self.im:
@@ -219,6 +233,9 @@ class Elector:
             finally:
                 bancos._bajar = original
             if k and "pexels" not in (bancos.catalogo().get(k, {}).get("credito", "")).lower():
+                k = None
+            if k and not self._pertinente(bancos, k, q):
+                self.usados.add(os.path.join(RAIZ, bancos.catalogo()[k]["archivo"]))
                 k = None
             if not k:
                 self.fallidas.add(q)
@@ -340,6 +357,7 @@ def armar_spec(rid, g, tiempos, palabras, fin, c, noticia=None):
                 log("🙅 Sin cara de %s en el bloque %d: el texto no la nombra" % (im["persona"], i + 1))
                 im["persona"] = ""
             texto = " ".join(str(b.get(k) or "") for k in ("voz", "pantalla", "dato", "comparacion", "titular"))
+            el.contexto = texto
             if not im.get("persona") and el.im:
                 try:      # el bloque nombra a alguien con fotos propias → su cara (mejor que una escena genérica)
                     nombrados = [k for k in el.im.personas_en(texto) if _nombrada(k, b)]
