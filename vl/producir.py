@@ -825,6 +825,14 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
                 _b["extras"] = [x for x in (_b.get("extras") or []) if str(x).startswith("toma-")] or None
                 if not _b["extras"]:
                     _b.pop("extras")
+    if not prueba:
+        # 09/12 (pedido del dueño): un bloque sin foto buena recibe un dibujo profesional verificado (escenas y objetos,
+        # nunca caras de personas reales) en vez de repetir la foto del bloque anterior.
+        try:
+            from . import dibujos
+            dibujos.rellenar(g, c, n.get("titulo", ""))
+        except Exception as e:
+            log("🎨 Dibujos no disponibles:", str(e)[:150])
     spec = armar_spec(rid, g, n, tiempos, palabras, fin, tema, c)
     cat = imagenes.catalogo()   # incluye las fotos de apoyo que se bajaron para este guion
     rutas = imagenes.copiar_al_motor(rid, g, cat) if cat else {}
