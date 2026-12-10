@@ -74,6 +74,12 @@ canvas#cv{position:absolute;inset:0;width:1080px;height:1920px}
 .diario .tx mark{background:linear-gradient(180deg,transparent 55%,var(--ac) 55%);color:#111}
 /* sello del remate */
 .sello{position:absolute;left:50%;top:1010px;font-family:Anton;font-size:150px;letter-spacing:3px;color:var(--ac2);border:12px solid var(--ac2);border-radius:18px;padding:0 40px;background:rgba(0,0,0,.25);transform:translate(-50%,-50%) rotate(-9deg);opacity:0;white-space:nowrap;text-shadow:none}
+/* cierre de marca (último segundo y medio) */
+#fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;opacity:0;
+  background:radial-gradient(circle at 50% 46%,rgba(0,0,0,.55),rgba(0,0,0,.92));pointer-events:none}
+#fin img{width:300px;height:300px;border-radius:50%;box-shadow:0 0 0 10px var(--ac),0 0 80px rgba(0,0,0,.8)}
+#fin .n{font-family:Anton;font-size:96px;letter-spacing:3px;text-transform:uppercase;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.8)}
+#fin .l{width:0;height:10px;background:var(--ac);border-radius:6px}
 /* cierre */
 .cierre{position:absolute;left:60px;right:60px;top:330px;height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .cierre .q{max-width:940px;font-family:Anton;text-transform:uppercase;font-size:110px;line-height:1;background:var(--ac);color:var(--ink);padding:26px 34px 20px;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.5);transform:rotate(-1.5deg)}
@@ -86,6 +92,7 @@ canvas#cv{position:absolute;inset:0;width:1080px;height:1920px}
 <div id="subs"></div>
 <div id="marca"><img id="logo" src="logo.png" alt=""><span id="marcaT"></span></div>
 <div id="cred"></div>
+<div id="fin"><img id="finLogo" src="logo.png" alt=""><div class="n" id="finN"></div><div class="l" id="finL"></div></div>
 <div id="prog"></div><div id="flash"></div>
 </div>
 <script src="spec/__ID__.js"></script>
@@ -102,7 +109,8 @@ const T = S.canal.tema || {};
 for (const [k, v] of Object.entries({ac: T.ac || '#FFD400', ac2: T.ac2 || '#FF2D2D', ink: T.ink || '#0b0b0b', tinte: T.tinte || 'transparent'}))
   document.documentElement.style.setProperty('--' + k, v);
 $('marcaT').textContent = S.canal.marca || '';
-if (S.canal.logo) $('logo').src = S.canal.logo;
+$('finN').textContent = S.canal.marca || '';
+if (S.canal.logo) { $('logo').src = S.canal.logo; $('finLogo').src = S.canal.logo; }
 if (S.canal.mayus) $('subs').classList.add('mayus');
 
 /* ---------- MEDIOS ---------- */
@@ -363,6 +371,15 @@ async function render(t) {
   $('R').style.transform = fl > .2 ? 'translate(' + (Math.sin(t * 90) * 8) + 'px,' + (Math.cos(t * 77) * 6) + 'px)' : '';
   $('prog').style.width = (100 * cl(t / S.dur, 0, 1)) + '%';
   subtitulos(t);
+  // cierre de marca: entra cuando terminó la última palabra (S.outro segundos antes del final)
+  const to = S.dur - (S.outro || 0) + .1, qf = S.outro ? prog(t, to, .35) : 0;
+  $('fin').style.opacity = qf;
+  if (qf > 0) { const ql = back(prog(t, to + .05, .45));
+    $('finLogo').style.transform = 'scale(' + (.4 + .6 * ql) + ') rotate(' + (1 - ql) * -25 + 'deg)';
+    $('finN').style.transform = 'translateY(' + (1 - ease(prog(t, to + .25, .35))) * 60 + 'px)'; $('finN').style.opacity = prog(t, to + .25, .3);
+    $('finL').style.width = (520 * ease(prog(t, to + .4, .6))) + 'px';
+    $('subs').style.opacity = 1 - qf; $('marca').style.opacity = .95 * (1 - qf); $('capas').style.opacity = 1 - qf; }
+  else { $('subs').style.opacity = 1; $('marca').style.opacity = .95; $('capas').style.opacity = 1; }
   return true;
 }
 window.render = render;
