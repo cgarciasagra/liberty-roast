@@ -734,6 +734,17 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
     except Exception as e:
         log("Clips no disponibles:", str(e)[:150])
     elec = guion.elegir_estilo(est, c)
+    # 09/12: un formato fijo por horario (mañana = golpe de datos, mediodía = audio real) en vez de una sola fórmula para todo
+    _fmt = os.environ.get("VL_FORMATO") or ((c["video"].get("formato_por_horario") or {}).get(hora) if not (forzar_cands or guion_dado) else None)
+    if _fmt:
+        _ok = True
+        if _fmt == "clip" and not guion._hay_clips():
+            _ok = False
+        if _fmt == "antes_ahora" and not guion.datos_frescos(est)[0]:
+            _ok = False
+        if _ok:
+            elec["angulo"] = _fmt
+            log("Formato del horario %s: %s" % (hora, _fmt))
     if forzar_cands and not guion_dado:
         # modo ola: si trae fragmento del mismo tema, va con audio real; si no, nunca se marca como 'clip' (antes salía
         # marcado como audio real sin ningún fragmento)

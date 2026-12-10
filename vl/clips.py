@@ -344,7 +344,7 @@ def propios(c=None):
 def partes(cl):
     """En cuántas partes se corta un clip para el formato 'pausa y rebate' (una pausa cada ~14 s)."""
     d = float(cl.get("dur", 0) or 0)
-    return 1 if d < 14 else min(4, int(-(-d // 14)))
+    return 1 if d < 20 else 2      # 09/12: como mucho UNA interrupción ("Alto ahí… Pausa… Esperá" cuatro veces cansaba)
 
 
 def para_el_guion(disp):

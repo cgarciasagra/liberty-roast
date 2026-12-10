@@ -33,13 +33,11 @@ ANGULOS = {
              "and show in a 'cita' block a VERBATIM sentence that is in the story (copied exactly). Then answer it: "
              "if it's from a Democrat, take it apart with irony and facts (or their own contradiction); if it's from Trump or an ally, "
              "hammer home why it lands and who it hurts. Pick the sharpest line in today's news"),
-    "clip": ("REAL AUDIO: build the reel around one of the REAL AUDIO CLIPS AVAILABLE. Hook: 'Did you hear what X said?' "
-             "(or 'listen to what was said on <channel>' if it's unclear who is speaking). Then the 'clip' block (the real voice plays) and "
-             "your answer: if it's the other side, rebut it with irony and verified facts; if it's an ally, underline why it hits. "
-             "If the clip has 2 or more parts: 'PAUSE AND REBUT' → hook · clip part 1 · short block that stops it (stamp 'HOLD UP' or 'PAUSE') "
-             "with a fact or a jab · clip part 2 · another stop · … · payoff · question. "
-             "The system cuts the audio at its natural pauses, nothing said is lost. Someone else's audio can never run longer than "
-             "your answer: our take is the main course"),
+    "clip": ("REAL AUDIO: the reel revolves around ONE real show/podcast clip. Fixed structure: "
+             "1) a hook that says WHO said it and WHERE, with the clash ('Jen Psaki said it on MSNBC: …') · "
+             "2) the 'clip' block (the real voice plays) · 3) the Roasted answer: irony + ONE verified fact THAT RELATES to what was said · "
+             "4) if the clip has 2 parts, part 2 and a harder payoff (ONE interruption only, worded differently every time: no repeated 'hold up') · "
+             "5) a final either/or question. Someone else's audio never runs longer than our answer: our take is the main course"),
     "antes_ahora": ("THEN VS NOW: take a story where Democrats or a legacy outlet complain about the economy (or that mentions "
                     "inflation, prices, gas or jobs) and answer it with the Biden-vs-Trump comparison from TODAY'S OFFICIAL DATA, "
                     "using 'comparacion' blocks (left = 'Biden years', right = 'Trump now') or 'dato'. Numbers go EXACTLY as "
@@ -628,7 +626,7 @@ def elegir_estilo(est, c, forzar=None):
             from . import clips
             lim = (ahora() - __import__("datetime").timedelta(hours=6)).isoformat()[:19]
             disp = clips.disponibles().values()
-            if any(float(v.get("nota") or 0) >= 8 and str(v.get("fecha", ""))[:19] >= lim for v in disp):
+            if any(float(v.get("nota") or 0) >= float(c["video"].get("clip_nota_urgente", 9)) and str(v.get("fecha", ""))[:19] >= lim for v in disp):
                 e["angulo"] = "clip"
             # LA RADIO PRIMERO (decisión del dueño, 09/12): si hay un fragmento bueno sin usar, el reel se arma con él
             elif c["video"].get("radio_primero", True) and any(float(v.get("nota") or 0) >= float(c["video"].get("clip_nota_rotacion", 7)) for v in disp):
