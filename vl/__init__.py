@@ -34,7 +34,28 @@ def _modulo_llamador():
     return ""
 
 
+def _pago():
+    """Modo pago: VL_TOPE_USD o el archivo presupuesto.json del repositorio con un tope mayor a 0."""
+    try:
+        if float(_os.environ.get("VL_TOPE_USD") or 0) > 0:
+            return True
+        import json as _json
+        ruta = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "presupuesto.json")
+        return float(_json.load(open(ruta, encoding="utf-8")).get("tope_usd") or 0) > 0
+    except Exception:
+        return False
+
+
+def _estudio():
+    return {(_os.environ.get(n) or "").strip() for n in ("GEMINI_API_KEY_ESTUDIO", "GEMINI_API_KEY_ESTUDIO_2", "GEMINI_API_KEY_ESTUDIO_3")} - {""}
+
+
 def _claves(modulo):
+    if modulo == "estudio" and _estudio():   # v2 · el estudio de referentes va al proyecto del estudio (gratis, aparte)
+        return sorted(_estudio())[:1]
+    if _pago():                # v2 · modo pago: UNA sola clave de producción, sin rotar claves de otras cuentas
+        k = (_os.environ.get("GEMINI_API_KEY") or "").strip()
+        return [k] if k else []
     k1 = (_os.environ.get("GEMINI_API_KEY") or "").strip()
     k2 = (_os.environ.get("GEMINI_API_KEY_2") or "").strip()
     k3 = (_os.environ.get("GEMINI_API_KEY_3") or "").strip()   # opcional: tercera clave, de respaldo para todo (sobre todo la voz)
@@ -57,7 +78,22 @@ def _instalar():
     def request(self, method, url, *a, **kw):
         if _HOST not in str(url):
             return original(self, method, url, *a, **kw)
-        claves = _claves(_modulo_llamador())
+        h = kw.get("headers") or {}
+        if (h.get("x-goog-api-key") or h.get("X-Goog-Api-Key") or "").strip() in _estudio():
+            return original(self, method, url, *a, **kw)      # v2 · el estudio usa SOLO sus claves (proyecto aparte)
+        modulo = _modulo_llamador()
+        if modulo == "largo" and _pago():   # v2 · el episodio largo puede usar como mucho el 30 % del presupuesto: los reels primero
+            try:
+                from fx import gasto as _g
+                if _g.del_mes() >= 0.3 * _g.tope():
+                    return _g._Falsa()
+            except Exception:
+                pass
+        claves = _claves(modulo)
+        if len(claves) == 1:      # una sola clave elegida (modo pago o estudio): se usa esa, sin rotar
+            headers = {h: v for h, v in (kw.get("headers") or {}).items() if h.lower() != "x-goog-api-key"}
+            headers["x-goog-api-key"] = claves[0]
+            return original(self, method, url, *a, **dict(kw, headers=headers))
         if len(claves) < 2:
             return original(self, method, url, *a, **kw)
         resp = None
@@ -82,5 +118,13 @@ def _instalar():
     request._dos_claves = True
     _rs.Session.request = request
 
+
+# v2 · freno de gasto: cuenta lo que cuesta cada pedido y corta al llegar al tope mensual (VL_TOPE_USD).
+# Se instala ANTES que la rotación, así cuenta cada pedido real con la clave que de verdad se usó.
+try:
+    from fx import gasto as _gasto
+    _gasto.instalar()
+except Exception:
+    pass
 
 _instalar()
