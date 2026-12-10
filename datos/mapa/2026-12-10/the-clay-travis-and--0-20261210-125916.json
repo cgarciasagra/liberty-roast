@@ -1,0 +1,54 @@
+{
+"id": "the-clay-travis-and--0-20261210-125916",
+"fecha": "2026-12-10T12:59:16-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "Buck Sexton analyzes AOC's announced run for the US Senate in New York for 2028, her political evolution, the changing guard among Democrats, and potential 2028 landscape challenges for Republicans including internal corruption concerns.",
+"hablantes": [
+"Buck Sexton (The host)"
+],
+"argumentos": [
+{
+"tesis": "AOC is becoming a formidable, polished political player who could eventually become the first female president.",
+"quien": "Buck Sexton",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "10:57",
+"fin": "11:30",
+"quien": "the host",
+"cita": "I think AOC is going to be the first female president. I don't think it's going to be this, obviously, this election cycle, but I think she will be the first female president. I just, I have that feeling, and I've had that feeling for a while...",
+"tipo": "exaggeration",
+"tema": "AOC as future female president",
+"por_que_explota": "Predicting AOC will be the first female president infuriates conservative listeners who strongly dislike her policies.",
+"respuesta_posible": "Push back hard on the idea that socialist policies could ever win a national majority.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 657.0,
+"fin_s": 690.0,
+"clip": "clip-the-clay-travis-and--0-20261210-1259-0"
+},
+{
+"inicio": "00:54",
+"fin": "01:14",
+"quien": "the host",
+"cita": "oh aoc she is running for senate look at how quickly that got going she says she's running for the senate seat in new york that will be vacated by chuck schumer in 2028 it's still 2026 for a few more weeks so there's something going on here for sure",
+"tipo": "announcement",
+"tema": "AOC running for Senate in 2028",
+"por_que_explota": "It breaks the news of AOC's early 2028 Senate launch, triggering strong reactions from both left and right about her ambitions.",
+"respuesta_posible": "Highlight how the radical wing is aggressively taking over the Democratic Party establishment.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 54.0,
+"fin_s": 74.0,
+"clip": "clip-the-clay-travis-and--0-20261210-1259-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
