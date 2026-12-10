@@ -1,0 +1,70 @@
+{
+"id": "the-don-lemon-show-0-20261210-183849",
+"fecha": "2026-12-10T18:38:49-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 10, 2026",
+"resumen": "Don Lemon discusses recent aggressive ICE raids and immigration policies under the Trump administration, specifically targeting Stephen Miller. He highlights a clip of Barack Obama criticizing the insecurity behind such aggressive policies and interviews Mel Flores and Gabby Reyes, an Army veteran and his fiancée whose home was raided.",
+"hablantes": [
+"Don Lemon (the host)",
+"Mel Flores (a guest)",
+"Gabby Reyes (a guest)"
+],
+"argumentos": [
+{
+"tesis": "Mass immigration enforcement raids under the Trump administration and Stephen Miller are cruel, unconstitutional, and unnecessarily aggressive.",
+"quien": "Don Lemon",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "01:25",
+"fin": "01:50",
+"quien": "the host",
+"cita": "And that is when I saw this video of what happened to this couple with this battering ram and ice and agents going into their homes, it just really I'm just going to say it early in this morning. It just really fucking pissed me off. And we should all be angry about it.",
+"tipo": "outrage",
+"tema": "Aggressive ICE raids and government overreach",
+"por_que_explota": "It uses raw, unfiltered anger against federal immigration enforcement, outraging pro-enforcement viewers while rallying anti-Trump audiences.",
+"respuesta_posible": "Highlight the hypocrisy of screaming about due process while ignoring federal immigration laws.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 85.0,
+"fin_s": 110.0,
+"clip": "clip-the-don-lemon-show-0-20261210-1838-0"
+},
+{
+"inicio": "07:45",
+"fin": "08:31",
+"quien": "the host",
+"cita": "Sorry to bring him up. Stephen Miller is Donald Trump's new chief of staff, the man who helped design this horrific immigration crackdown that we're talking about. And I think Stephen Miller is a weak ass wannabe. Let me look at him. I mean He's no Riz He probably did not get a lot of play From the ladies",
+"tipo": "jab",
+"tema": "Personal attacks on Stephen Miller",
+"por_que_explota": "It crosses political critique into personal body-shaming and mockery, driving massive engagement and polarization.",
+"respuesta_posible": "Point out how personal insults replace actual policy debate on the left.",
+"nota": 9,
+"se_entiendos_solo": true,
+"inicio_s": 465.0,
+"fin_s": 511.0,
+"clip": "clip-the-don-lemon-show-0-20261210-1838-1"
+},
+{
+"inicio": "17:00",
+"fin": "17:45",
+"quien": "the host",
+"cita": "Anyone who authorizes this, and we were talking about Stephen Miller and Trump, you've got to be some sick bastards. You have to be a cruel and heartless because it doesn't have to – you don't have to conduct yourself this way in order to get people to comply with orders",
+"tipo": "outrage",
+"tema": "Cruelty of immigration enforcement",
+"por_que_explota": "Extremely aggressive language directed at administration officials will trigger intense reactions across the political spectrum.",
+"respuesta_posible": "Contrast this outrage with the reality of law enforcement duties and deportations under previous administrations.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1020.0,
+"fin_s": 1065.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,83 @@
+{
+"id": "the-don-lemon-show-2-20261210-183953",
+"fecha": "2026-12-10T18:39:53-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 10, 2026",
+"resumen": "Don Lemon discusses the tragic killing of 42-year-old Chinese chef Jackie Liang in Brooklyn by three teenagers, exploring the resulting racial tensions between Black and Asian communities, the controversy surrounding Judge Craig Walker's handling of the youth court case, and the nuances of New York's 'Raise the Age' laws with guests Judge Diane Kessel and activist Kirsten John Foy.",
+"hablantes": [
+"Don Lemon (the host)",
+"Judge Diane Kessel (a guest)",
+"Kirsten John Foy (a guest)"
+],
+"argumentos": [
+{
+"tesis": "The public outrage over youth crimes should be directed at individual behavior, not generalized to an entire racial community.",
+"quien": "Judge Diane Kessel",
+"postura": "neutral",
+"datos_citados": [
+"12 years old",
+"13",
+"five years"
+]
+},
+{
+"tesis": "Most perpetrators of anti-Asian hate crimes are white, meaning the media narrative and public reaction targeting Black youth in this specific incident reflects an attribution error.",
+"quien": "Don Lemon",
+"postura": "anti_trump",
+"datos_citados": [
+"three out of four",
+"nearly 20,000"
+]
+}
+],
+"momentos": [
+{
+"inicio": "04:53",
+"fin": "05:25",
+"quien": "the host",
+"cita": "Because the people who commit the most crimes against Asian are not black people If you look at the stats it not black people It actually white people... But to blame an entire community for the acts of a few, I think that only happens with minorities, that people do that.",
+"tipo": "stat",
+"tema": "Crime statistics and racial attribution",
+"por_que_explota": "It addresses racial narratives around crime statistics, which always triggers intense polarized reactions online about crime and demographics.",
+"respuesta_posible": "Call out cherry-picked statistics used to deflect from specific local tragedies in high-crime cities.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 293.0,
+"fin_s": 325.0,
+"clip": "clip-the-don-lemon-show-2-20261210-1839-0"
+},
+{
+"inicio": "18:49",
+"fin": "19:15",
+"quien": "a guest",
+"cita": "Well, that's absurd. I mean, the black, you know, every every time a person of color happens to be charged with a crime should not mean that the entire black race is indicted. That's outrageous. We all know it's outrageous. But unfortunately, it happens.",
+"tipo": "outrage",
+"tema": "Collective guilt vs individual responsibility",
+"por_que_explota": "Directly confronts the dangerous trap of collective racial guilt in high-profile criminal cases.",
+"respuesta_posible": "Agree that individuals must be held accountable without generalizing, while demanding tougher laws for violent youth.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1129.0,
+"fin_s": 1155.0,
+"clip": "clip-the-don-lemon-show-2-20261210-1840-1"
+},
+{
+"inicio": "07:34",
+"fin": "08:03",
+"quien": "a guest",
+"cita": "When you're charged with a crime, they're merely charges. They are not proven. And until they are proven, they are simply allegations. I think the problem here is a fundamental... New York has been very strange or schizophrenic... about how it prosecutes crime against kids.",
+"tipo": "confession",
+"tema": "Legal reality vs public perception of youth crime",
+"por_que_explota": "A former judge bluntly calls out New York's judicial system as 'schizophrenic' regarding youth crime.",
+"respuesta_posible": "Highlight how progressive legal frameworks frustrate victims demanding real accountability.",
+"nota": 7,
+"se_entiende_solo": true,
+"inicio_s": 454.0,
+"fin_s": 483.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

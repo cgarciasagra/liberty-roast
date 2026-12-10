@@ -1,0 +1,70 @@
+{
+"id": "the-don-lemon-show-1-20261210-183921",
+"fecha": "2026-12-10T18:39:21-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 10, 2026",
+"resumen": "Don Lemon interviews Mel and Gabby, a veteran and his fiancé who run a rapid response and community support group in Colorado, detailing a violent early-morning raid by ICE agents on their home.",
+"hablantes": [
+"Don Lemon (the host)",
+"Mel (a guest)",
+"Gabby (a guest)"
+],
+"argumentos": [
+{
+"tesis": "ICE operations under the Trump-Miller administration are being used to retaliate against political activists through intimidation and brutality.",
+"quien": "Mel",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "07:34",
+"fin": "08:02",
+"quien": "Gabby",
+"cita": "I woke up to loud bangs and commotion When I come up the stairs I see my front door wide open And Mel getting pulled out by three agents One of them have him in a choke hold And he is getting pulled out of our house",
+"tipo": "outrage",
+"tema": "Violent early morning ICE raid on veteran's home",
+"por_que_explota": "Visually shocking description of armed agents breaking down a door and putting a veteran in a chokehold, outraging viewers on both sides of the immigration debate.",
+"respuesta_posible": "Highlight the aggressive tactics used against American citizens and veterans under current immigration enforcement.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 454.0,
+"fin_s": 482.0,
+"clip": "clip-the-don-lemon-show-1-20261210-1839-0"
+},
+{
+"inicio": "14:06",
+"fin": "14:46",
+"quien": "Mel",
+"cita": "This could have happened to who? Crime mob bosses, drug lords, cartel members, actual criminals. I am a veteran that feeds immigrant families. Stephen Miller is running the White House now These were his policies That as an advisor to Donald Trump That he implemented or Donald Trump allowed to happen",
+"tipo": "outrage",
+"tema": "Blaming Stephen Miller and Trump administration policies for the raid",
+"por_que_explota": "Directly attacks top Trump officials, claiming political targeting and cruelty against a military veteran.",
+"respuesta_posible": "Contrast the guest's self-portrayal as a charitable veteran with federal immigration enforcement priorities.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 846.0,
+"fin_s": 886.0,
+"clip": "clip-the-don-lemon-show-1-20261210-1839-1"
+},
+{
+"inicio": "16:44",
+"fin": "17:10",
+"quien": "Gabby",
+"cita": "They turned two cameras towards the wall and about 35 minutes or so into them being in our house, one of the agents called all the other agents out and said, we need to turn our body cameras off at the same time.",
+"tipo": "confession",
+"tema": "Allegations of ICE agents turning off body cameras",
+"por_que_explota": "Accusations of law enforcement deliberately disabling body cameras during a raid spark intense debate over police accountability and cover-ups.",
+"respuesta_posible": "Raise questions about transparency and accountability in federal law enforcement operations.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1004.0,
+"fin_s": 1030.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

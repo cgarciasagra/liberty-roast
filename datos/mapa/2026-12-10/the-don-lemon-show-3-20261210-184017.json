@@ -1,0 +1,41 @@
+{
+"id": "the-don-lemon-show-3-20261210-184017",
+"fecha": "2026-12-10T18:40:17-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 10, 2026",
+"resumen": "Don Lemon discusses racial tensions and community relations following a violent incident in New York, comparing it to historical conflicts and promoting his show's merchandise.",
+"hablantes": [
+"Don Lemon (the host)",
+"Kirsten (a guest)",
+"A guest judge"
+],
+"argumentos": [
+{
+"tesis": "Discussions on community tensions between Black and Asian groups require careful nuance to avoid unfair blame.",
+"quien": "Don Lemon",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "05:28",
+"fin": "06:12",
+"quien": "the host",
+"cita": "And if you talk about the, the issue, that issue, and you talk about how black people feel about it and that people think that you are defending what the young people did when that's not necessarily so. And if you talk about it and you discuss how Asian people are feeling now, then you have folks in the black community saying, wait a minute, we shouldn't be blamed for all of this, the actions of a few. So it's and we need to figure out a way. I need to figure out a way to best handle this conversation. I'll tell you that. I'll just be honest about it. And it's very similar to me in trying to execute this as a journalist talking about Gaza and Israel, right?",
+"tipo": "confession",
+"tema": "Difficulty of discussing racial and polarizing issues",
+"por_que_explota": "Don Lemon compares the difficulty of discussing Black-Asian community tensions to the Israel-Gaza conflict, which will frustrate viewers who find false equivalencies in identity politics.",
+"respuesta_posible": "When your political analysis is so lost you compare local crimes to the Middle East, it's time to log off.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 328.0,
+"fin_s": 372.0,
+"clip": "clip-the-don-lemon-show-3-20261210-1840-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
