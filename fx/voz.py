@@ -111,9 +111,10 @@ def grabar(g, rid, c, sin_voz=False):
         palabras += [{"w": w, "a": round(t + x, 3), "b": round(t + y, 3)} for w, x, y in pal]
         tiempos.append((t, d))
         t += d + gap
+    ref = _lufs(wav) if (cortes is not None and os.path.exists(wav)) else None   # la voz se mide ENTERA (en pedacitos daba mal)
     if cortes is not None and os.path.exists(wav):
         os.remove(wav)
-    _igualar_clips(partes, g)
+    _igualar_clips(partes, g, ref)
     fin = round(t - gap + float((c.get("fx") or {}).get("final", 1.7)), 2)   # 1,7 s de cierre de marca (antes se cortaba seco)
     return partes, palabras, tiempos, fin, voz_id
 
@@ -192,7 +193,7 @@ def _lufs(mp3):
         return None
 
 
-def _igualar_clips(partes, g):
+def _igualar_clips(partes, g, ref=None):
     """El audio de la radio se escuchaba 6-9 dB más bajo que el locutor y la música lo tapaba (muestra 3).
     Ahora cada clip queda al MISMO volumen percibido que la voz (+1 dB), con un filtro que realza la palabra
     (corta graves y agudos de transmisión) y un compresor suave para que no haya sílabas perdidas."""
@@ -200,9 +201,12 @@ def _igualar_clips(partes, g):
     voces = [mp3 for (mp3, _), b in zip(partes, g["beats"]) if b.get("visual") != "clip"]
     if not clips_mp3 or not voces:
         return
-    medidas = [x for x in (_lufs(v) for v in voces) if x is not None]
-    objetivo = (sum(medidas) / len(medidas) + 1.0) if medidas else -14.0
-    objetivo = max(-16.0, min(-10.0, objetivo))
+    if ref is None:
+        medidas = [x for x in (_lufs(v) for v in voces if duracion(v) >= 3) if x is not None]
+        ref = (sum(medidas) / len(medidas)) if medidas else None
+    # el clip va 1,5 dB por ENCIMA de la voz: la radio tiene menos graves y, a igual medida, se percibe más baja
+    objetivo = (ref + 1.5) if ref is not None else -12.0
+    objetivo = max(-14.0, min(-7.0, objetivo))
     for mp3 in clips_mp3:
         tmp = mp3 + ".eq.mp3"
         try:

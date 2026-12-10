@@ -373,9 +373,13 @@ def armar_spec(rid, g, tiempos, palabras, fin, c, noticia=None):
             for m in x["media"]:
                 m["_persona"] = im.get("persona") or ""
         if not x["media"] and beats and x["tipo"] != "clip":   # sin imagen propia: sigue la anterior (NUNCA en un clip: parecería que lo dijo otro)
-            prev = [m for m in beats[-1].get("media", []) if not m.get("_persona") or _nombrada(m["_persona"], b)]
+            # se hereda UNA sola vez: la misma foto 15 segundos aburre (muestra 4: el supermercado en 6 bloques seguidos).
+            # Si el anterior ya era heredado, va el fondo animado de la marca, que cambia con la palabra en pantalla.
+            prev = [m for m in beats[-1].get("media", []) if not m.get("_heredada")
+                    and (not m.get("_persona") or _nombrada(m["_persona"], b))]
             if prev:
                 m = dict(prev[-1]); m["inicio"] = (m.get("inicio") or 0) + 1.7; m["foco"] = [0.42, 0.38]
+                m["_heredada"] = True
                 x["media"] = [m]
         beats.append(x)
     # el gancho sin imagen: si presenta un audio, escena de radio al aire; si no, la primera imagen que aparezca después
