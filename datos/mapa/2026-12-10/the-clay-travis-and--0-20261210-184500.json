@@ -1,0 +1,56 @@
+{
+"id": "the-clay-travis-and--0-20261210-184500",
+"fecha": "2026-12-10T18:45:00-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "Buck Sexton hosts solo, discussing the brutal murder of a Chinese chef on the New York subway by repeat offenders, criticizing soft-on-crime policies, progressive governance, and debating the reality of repeat juvenile criminals roaming free.",
+"hablantes": [
+"Buck Sexton (Host)"
+],
+"argumentos": [
+{
+"tesis": "Soft-on-crime policies and liberal prosecutors in cities like New York allow violent repeat offenders to roam free.",
+"quien": "Buck Sexton",
+"postura": "anti_trump",
+"datos_citados": [
+"half a dozen prior arrests dating back to 2024"
+]
+}
+],
+"momentos": [
+{
+"inicio": "11:13",
+"fin": "12:06",
+"quien": "the host",
+"cita": "This person attacks senior citizens. This person is a menace. And yet roaming the streets free. how is that okay how many you'd want to ask whatever prosecutor slash you know probation officer and and judge the judges play a huge role in this stuff in new york and elsewhere how many times does somebody have to violently uh maim a senior citizen who is obviously in no condition that's why the laws do rightfully you know attacking a child attacking a senior is treated more seriously",
+"tipo": "outrage",
+"tema": "Repeat violent offenders and soft judges",
+"por_que_explota": "Furious outrage at a system that releases violent juvenile criminals who attack vulnerable senior citizens.",
+"respuesta_posible": "Expose the judges and DAs who put violent criminals back on the street instead of locking them up.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 673.0,
+"fin_s": 726.0,
+"clip": "clip-the-clay-travis-and--0-20261210-1845-0"
+},
+{
+"inicio": "07:42",
+"fin": "08:21",
+"quien": "a guest",
+"cita": "They beat him to the ground. They pinned him down, punched the hell out of him, went for his head mostly, and started pushing his head into the concrete, stomping his face until his skull broke. He's a bad guy, bad guy. I don't care if he's 12 years old or if he's 100 years old. He's a sick, sick kid.",
+"tipo": "outrage",
+"tema": "Brutal subway murder graphic details",
+"por_que_explota": "Donald Trump's raw, unfiltered description of the horrific subway attack touches a nerve about urban lawlessness.",
+"respuesta_posible": "Play the raw audio of Trump calling out violent youth criminals terrorizing America's cities.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 462.0,
+"fin_s": 501.0,
+"clip": "clip-the-clay-travis-and--0-20261210-1845-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

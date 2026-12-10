@@ -1,0 +1,60 @@
+{
+"id": "the-clay-travis-and--1-20261210-184544",
+"fecha": "2026-12-10T18:45:44-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "Discussion on crime rates, policing models like broken windows, modern surveillance and tech in law enforcement, and property taxes taking away true homeownership.",
+"hablantes": [
+"the host",
+"Jim (Caller)"
+],
+"argumentos": [
+{
+"tesis": "Broken windows policing and modern technology drastically reduce crime and increase clearance rates.",
+"quien": "the host",
+"postura": "pro_trump",
+"datos_citados": [
+"562",
+"222",
+"1100",
+"15200"
+]
+}
+],
+"momentos": [
+{
+"inicio": "03:31",
+"fin": "04:00",
+"quien": "the host",
+"cita": "with the exception of Black Lives Matter, which is the worst homicide event enhancer for the country and for the black community in the 21st century. Congratulations, Black Lives Matter movement. More people, more black people particularly, died because of your foolish marches and your lies about police and white racism and all this other stuff.",
+"tipo": "outrage",
+"tema": "Black Lives Matter and crime rates",
+"por_que_explota": "Directly attacks BLM as a homicide enhancer, triggering intense debate on policing and racial politics.",
+"respuesta_posible": "Highlight the tragic human cost of the anti-police narrative in major American cities.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 211.0,
+"fin_s": 240.0,
+"clip": "clip-the-clay-travis-and--1-20261210-1845-0"
+},
+{
+"inicio": "16:54",
+"fin": "17:21",
+"quien": "the host",
+"cita": "I'll just say I'm still very bothered by the fact that you never really own your home, even if you don't owe it to the bank still. The state can take it at any time if you don't pay taxes... so they can give more welfare to illegals and welfare cheats and fraud and the whole mess.",
+"tipo": "outrage",
+"tema": "Property taxes and government property seizure",
+"por_que_explota": "Touches a nerve with homeowners frustrated by taxation, government overreach, and property rights.",
+"respuesta_posible": "Expose the absurdity of property taxes where you never truly own your land.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1014.0,
+"fin_s": 1041.0,
+"clip": "clip-the-clay-travis-and--1-20261210-1845-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
