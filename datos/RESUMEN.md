@@ -1,6 +1,6 @@
 # Lo que aprendió Roasted by Liberty
 
-_Actualizado: 10/12/2026 07:10_
+_Actualizado: 10/12/2026 13:25_
 
 **Reels publicados:** 7 · **Reels por día ahora:** 3
 
@@ -11,6 +11,7 @@ _Actualizado: 10/12/2026 07:10_
 | politica | 3 | 49% |
 | democratas | 6 | 47% |
 | inmigracion | 1 | 40% |
+| economia | 1 | 40% |
 
 ## Tono
 
@@ -19,17 +20,17 @@ _Actualizado: 10/12/2026 07:10_
 | burla_exagerada | 1 | 51% |
 | dato_frio | 1 | 49% |
 | relato_suspenso | 4 | 49% |
-| ironia_seca | 3 | 47% |
+| ironia_seca | 4 | 40% |
 | cargada_futbolera | 2 | 40% |
 
 ## Tipo de gancho
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| pregunta_incomoda | 2 | 50% |
 | mientras_tanto | 2 | 50% |
 | spoiler | 1 | 49% |
 | te_acordas | 3 | 46% |
+| pregunta_incomoda | 3 | 43% |
 | dato_shock | 3 | 42% |
 
 ## Cierre
@@ -37,18 +38,18 @@ _Actualizado: 10/12/2026 07:10_
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
 | pregunta_directa | 4 | 51% |
-| desafio_dato | 1 | 49% |
 | eleccion_binaria | 3 | 46% |
+| desafio_dato | 2 | 41% |
 | dedicatoria | 2 | 40% |
 
 ## Duración
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| corto | 4 | 78% |
+| corto | 6 | 78% |
 | extendido | 1 | 75% |
 | medio | 0 | 71% |
-| largo | 5 | 65% |
+| largo | 6 | 61% |
 
 ## Horarios
 
@@ -59,6 +60,9 @@ _Actualizado: 10/12/2026 07:10_
 | 19:09 | 1 | 50% |
 | 02:26 | 1 | 50% |
 | 22:11 | 1 | 50% |
+| 10:00 | 1 | 50% |
+| 11:32 | 1 | 50% |
+| 11:50 | 1 | 50% |
 | 01:00 | 1 | 49% |
 | 20:00 | 1 | 49% |
 | 14:30 | 2 | 45% |
@@ -67,9 +71,10 @@ _Actualizado: 10/12/2026 07:10_
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| gemini:Puck | 4 | 51% |
+| gemini:Puck | 5 | 51% |
 | gemini:Orus | 0 | 50% |
 | gemini:Sadachbia | 1 | 50% |
+| gemini:Alnilam | 2 | 50% |
 | gemini:Fenrir | 3 | 49% |
 | gemini:Charon | 3 | 46% |
 
@@ -82,7 +87,7 @@ _Actualizado: 10/12/2026 07:10_
 | pizarra | 1 | 50% |
 | neon | 1 | 50% |
 | alerta | 2 | 50% |
-| americana | 1 | 47% |
+| americana | 2 | 47% |
 
 ## Los 5 mejores reels
 
