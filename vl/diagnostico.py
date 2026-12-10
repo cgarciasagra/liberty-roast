@@ -100,6 +100,19 @@ def _main():
     except Exception as e:
         ok = False; print("  ✗", e); marca("voz", "mal", e)
 
+    print("\n== IA de apoyo gratis (Groq / Cloudflare) ==")
+    try:
+        from . import ia_aux
+        print("  GROQ_API_KEY", "OK" if os.environ.get("GROQ_API_KEY") else "FALTA")
+        t = ia_aux.texto("Reply only with the word OK.", max_tokens=5)
+        print("  %s texto de apoyo: %s" % ("✓" if t else "✗", (t or "sin respuesta")[:40]))
+        p = os.path.join(tempfile.gettempdir(), "prueba.mp3")
+        if os.environ.get("GROQ_API_KEY") and os.path.exists(p):
+            sg = ia_aux.transcribir(p, "en")
+            print("  %s Whisper grande: %s" % ("✓" if sg else "✗", " ".join(x[2] for x in (sg or []))[:80] or "sin respuesta"))
+    except Exception as e:
+        print("  ✗ IA de apoyo:", e)
+
     print("\n== Meta ==")
     for s in ("META_APP_SECRET", "META_USER_TOKEN"):
         print(" ", s, "OK" if os.environ.get(s) else "FALTA")
