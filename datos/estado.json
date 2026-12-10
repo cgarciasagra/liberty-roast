@@ -2940,7 +2940,7 @@
    "frase": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    }
   },
   "tema_visual": {
@@ -3343,7 +3343,8 @@
   "192ab9bf06",
   "d564b888b4",
   "cfb545631a",
-  "fx-paying-just-one-dollar-in-federal-income"
+  "fx-paying-just-one-dollar-in-federal-income",
+  "f6a6c1d317"
  ],
  "placas": {
   "placa-20261207-022637-chuck-schumer-announces-": {
@@ -4036,6 +4037,76 @@
    ],
    "fondo": "foto",
    "issue": 31
+  },
+  "placa-20261210-171610-trump-predicts-ocasio-co": {
+   "id": "placa-20261210-171610-trump-predicts-ocasio-co",
+   "estado": "pendiente",
+   "creado": "2026-12-10T17:16:18-03:00",
+   "programado": "2026-12-10T19:30:00-03:00",
+   "hora": "19:30",
+   "tipo": "frase",
+   "motor": "gemini-3.5-flash-lite",
+   "placa": {
+    "elegida": 1,
+    "tipo": "frase",
+    "contexto": "Donald Trump predicts Alexandria Ocasio-Cortez will easily win *Senators*' seat in 2028.",
+    "titulo": "Trump gives *AOC* a surprising pass for 2028",
+    "frase": "From bartender to the *Senate*, the establishment's favorite pivot.",
+    "pregunta": "Is she ready for the big stage or just another career politician?",
+    "buscar_imagen": "Alexandria Ocasio-Cortez speaking",
+    "caption": "President Trump is predicting a smooth path to the Senate for AOC in 2028.\n\nIs she ready for the upper chamber or just trading one title for another?\n\nDrop your thoughts below."
+   },
+   "caption": "President Trump is predicting a smooth path to the Senate for AOC in 2028.\n\nIs she ready for the upper chamber or just trading one title for another?\n\nDrop your thoughts below.\n\n📰 Source: Latin Times, Baltimore Sun, The Hill\n\n#Trump #Politics #Democrats #News #RoastedByLiberty",
+   "prueba": false,
+   "noticia": {
+    "id": "f6a6c1d317",
+    "titulo": "Trump Predicts Ocasio-Cortez Will \"Most Likely\" Become a Senator After She Announces 2028 Senate Bid",
+    "fuente": "Latin Times",
+    "fuentes": [
+     "Latin Times",
+     "Baltimore Sun",
+     "The Hill",
+     "KRCR",
+     "KMPH Fox 26",
+     "WPDE",
+     "KRCG",
+     "FOX One",
+     "Fox News",
+     "TRT World",
+     "The Mighty 790 KFGO",
+     "The Warwick Valley Dispatch",
+     "Howl.Link",
+     "Yahoo",
+     "KABB",
+     "Bee Group Newspapers"
+    ],
+    "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB6V1pSaUNNZ1NwNzhwZ1A2U3VXTlBRRkVval9TVms3b0FuNDdRNTI1QllwQjZ5ajk2RHRSVHBxU2p0bmozbkZ0WnFxeHpGcXJsMGlNYUV4Qnk3SHBmanVPaC1qVnY4WkpqZWlPMGlKZUl0cVlDZldLcA?oc=5",
+    "tema": "democratas"
+   },
+   "brazos": [
+    [
+     "placa_tipo",
+     "frase"
+    ],
+    [
+     "placa_fondo",
+     "foto"
+    ],
+    [
+     "placa_dia",
+     "semana"
+    ],
+    [
+     "tema",
+     "democratas"
+    ],
+    [
+     "tema_visual",
+     "leon"
+    ]
+   ],
+   "fondo": "foto",
+   "issue": 34
   }
  },
  "fotos_pedidas": {
@@ -5276,11 +5347,11 @@
   "la IA decidió no responder (agresivo)": 1
  },
  "comentarios_ultimo": {
-  "publicaciones": 14,
+  "publicaciones": 5,
   "nuevos": 0,
   "respondidos": 0,
   "errores_lectura": 0,
-  "t": "2026-12-10T17:14:08-03:00"
+  "t": "2026-12-10T17:15:20-03:00"
  },
  "vistos_v4": true
 }
