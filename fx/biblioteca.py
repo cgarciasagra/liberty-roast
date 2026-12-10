@@ -174,7 +174,7 @@ PEDIDO = {
 (%(vistas)s vistas, %(com)s comentarios). Sos un guionista y editor de reels políticos de primer nivel: DESARMALO para
 entender POR QUÉ funcionó y poder reutilizar la técnica (no el contenido).
 Devolvé SOLO este JSON:
-{"tema": "<de qué trata, 1 línea>",
+{"tema": "<de qué trata, 1 línea>", "es_politico": <true si trata de política, economía, gobierno, Estado o figuras políticas; false si es espectáculo, deporte, policiales u otro>,
  "gancho": {"texto": "<lo que se dice o se lee en los primeros 3 segundos, textual>", "visual": "<qué se ve en el primer cuadro>",
             "tipo": "pregunta|dato_shock|conflicto|cita_del_rival|promesa|misterio|humor|indignacion|otro", "por_que_engancha": "..."},
  "estructura": [{"seg": <segundo de inicio>, "funcion": "gancho|contexto|prueba|escalada|giro|remate|cierre|bucle",
@@ -194,7 +194,7 @@ Chicanas: todas las frases filosas que valgan la pena (0 a 6), textuales. No inv
 (%(vistas)s views, %(com)s comments). You are a top-tier political short-video writer and editor: TAKE IT APART to
 understand WHY it worked and reuse the technique (not the content). Write values in Spanish, but keep quotes verbatim in English.
 Return ONLY this JSON:
-{"tema": "...",
+{"tema": "...", "es_politico": <true if it is about politics, economy, government or political figures; false for entertainment, sports, crime or other>,
  "gancho": {"texto": "<verbatim first 3 seconds>", "visual": "<first frame>",
             "tipo": "pregunta|dato_shock|conflicto|cita_del_rival|promesa|misterio|humor|indignacion|otro", "por_que_engancha": "..."},
  "estructura": [{"seg": <start second>, "funcion": "gancho|contexto|prueba|escalada|giro|remate|cierre|bucle", "que_pasa": "..."}],
@@ -281,7 +281,7 @@ def desarmar(v, c):
                                                 "nota": 7 if a.get("se_puede_contrastar") else 6} for a in afs]})
         except Exception as e:
             log("Mapa (YouTube): %s" % str(e)[:100])
-    for i, ch in enumerate(f.get("chicanas") or []):
+    for i, ch in enumerate(f.get("chicanas") or [] if f.get("es_politico", True) is not False else []):
         if isinstance(ch, dict) and ch.get("texto"):
             guardar_chicana(dict(ch, fuente=v["canal"], url=f["url"], fecha=v.get("fecha", "")[:10], bando=v.get("bando", ""),
                                  fuerza=v.get("x"), origen="video"), "v-%s-%d" % (v["id"], i))
@@ -404,15 +404,18 @@ def sintetizar(c=None, forzar=False):
         return False
     p = canal.persona(c)
     compacto = []
-    for f in sorted(fs, key=lambda f: -float(f.get("x") or 0))[:160]:
+    # lo político primero (es el tema del canal); el entretenimiento solo aporta técnica de gancho y edición
+    for f in sorted(fs, key=lambda f: (f.get("es_politico", True) is False, -float(f.get("x") or 0)))[:160]:
         compacto.append({"id": f["id"], "canal": f.get("canal"), "bando": f.get("bando"), "formato": f.get("formato"), "x": f.get("x"),
+                         "politico": f.get("es_politico", True),
                          "x_debate": f.get("x_debate"), "dur": f.get("dur"), "gancho": f.get("gancho"), "formula": f.get("formula"),
                          "estructura": [e.get("funcion") for e in (f.get("estructura") or []) if isinstance(e, dict)][:12],
                          "recursos": (f.get("recursos") or [])[:6], "por_que": f.get("por_que_funciono"), "comentan": f.get("que_comentan")})
     pr = ("Sos el director creativo de %s (%s). Estas son %d fichas de videos de referentes que superaron con creces el promedio "
           "de su propio canal ('x' = cuántas veces). Sintetizá un MANUAL DE ESTRUCTURAS COMPROBADAS para reels de 25 a 60 segundos.\n"
           "Agrupá las fórmulas que se repiten entre canales distintos (una técnica que funciona en varios canales vale más que un "
-          "golpe de suerte de uno). Ponderá por 'x'. Devolvé SOLO JSON:\n"
+          "golpe de suerte de uno). Ponderá por 'x'. Las fichas con politico=false son espectáculo u otros temas: usalas SOLO para "
+          "técnica de gancho, ritmo y edición, nunca como modelo de tema. Devolvé SOLO JSON:\n"
           '{"estructuras": [{"id": "<slug corto>", "nombre": "...", "cuando_usar": "...", "pasos": ["<paso 1 con segundos aprox>", "..."], '
           '"gancho_modelo": "<cómo tiene que ser el gancho, con un ejemplo genérico>", "duracion_ideal": "<seg>", '
           '"recursos": ["..."], "ejemplos": ["<ids de video>"], "canales": <cuántos canales distintos la usan>, "fuerza": <x promedio>, '
