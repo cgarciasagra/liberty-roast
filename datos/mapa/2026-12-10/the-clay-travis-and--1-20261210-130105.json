@@ -1,0 +1,62 @@
+{
+"id": "the-clay-travis-and--1-20261210-130105",
+"fecha": "2026-12-10T13:01:05-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "The host discusses the failures of socialist economic policies, highlights massive government fraud cases, and addresses the breakdown of public safety and rising violent crime in cities like New York.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "Capitalism is the greatest economic system for creating wealth and raising living standards.",
+"quien": "the host",
+"postura": "pro_trump",
+"datos_citados": []
+},
+{
+"tesis": "Government policies and soft-on-crime approaches are failing to protect citizens and ensure basic safety.",
+"quien": "the host",
+"postura": "pro_trump",
+"datos_citados": [
+"9 prior arrests"
+]
+}
+],
+"momentos": [
+{
+"inicio": "17:00",
+"fin": "17:20",
+"quien": "the host",
+"cita": "August 11th, 2026. Gun arrest in the Bronx. April 13th, 2026. Robbery in the Bronx. January 28th, 2026, turnstile jumping in Brooklyn.",
+"tipo": "stat",
+"tema": "Criminal rap sheet and repeat offenders",
+"por_que_explota": "Outrages viewers regarding the revolving door of the justice system for violent criminals.",
+"respuesta_posible": "Nine prior arrests and still on the streets? The system is protecting criminals, not citizens.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1020.0,
+"fin_s": 1040.0,
+"clip": "clip-the-clay-travis-and--1-20261210-1301-0"
+},
+{
+"inicio": "07:34",
+"fin": "07:50",
+"quien": "the host",
+"cita": "I've made the point previously that back in the Eisenhower years, we used to tax at 70%. And we certainly didn't have a shortage of millionaires. We built an entire country, our entire interstate system and airports and infrastructure through that tax rate. And I think that's sustainable again.",
+"tipo": "stat",
+"tema": "Historical tax rates and infrastructure",
+"por_que_explota": "It challenges listeners with a surprising historical comparison about high past tax rates.",
+"respuesta_posible": "History shows high taxes built the country, but today's big government just wastes it.",
+"nota": 7,
+"se_entiende_solo": true,
+"inicio_s": 454.0,
+"fin_s": 470.0,
+"clip": "clip-the-clay-travis-and--1-20261210-1301-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

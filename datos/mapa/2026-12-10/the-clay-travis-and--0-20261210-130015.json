@@ -1,0 +1,59 @@
+{
+"id": "the-clay-travis-and--0-20261210-130015",
+"fecha": "2026-12-10T13:00:15-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "Clay Travis defends capitalism against socialist criticisms from New York politicians like Zoran Mamdani, arguing that government spending is inefficient, the rich already pay disproportionately more, and successful entrepreneurs like Elon Musk and Jeff Bezos create immense value and wealth compared to government programs.",
+"hablantes": [
+"Clay Travis (Host)"
+],
+"argumentos": [
+{
+"tesis": "Capitalism creates a growing pie and massive innovation, whereas socialism and high taxes destroy incentives and fail.",
+"quien": "Clay Travis",
+"postura": "pro_trump",
+"datos_citados": [
+"$7 trillion",
+"$5 trillion",
+"$2 trillion",
+"$43,000"
+]
+}
+],
+"momentos": [
+{
+"inicio": "18:50",
+"fin": "19:47",
+"quien": "the host",
+"cita": "Do you know that the average expenditure for a New York City public school student right now is $43,000 a year? Wherever you live, there is a very strong likelihood that the most expensive private school in your community is nowhere near $43,000 a year... and many of them can't read or do basic math.",
+"tipo": "stat",
+"tema": "New York City public school spending vs results",
+"por_que_explota": "Outrages taxpayers by showing massive government spending on failing public education systems.",
+"respuesta_posible": "Compare NYC school spending directly against elite private tuition to show government waste.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 1130.0,
+"fin_s": 1187.0,
+"clip": "clip-the-clay-travis-and--0-20261210-1300-0"
+},
+{
+"inicio": "05:31",
+"fin": "06:07",
+"quien": "the host",
+"cita": "If you pay $1 basically in federal income tax, you are paying more than nearly half of all Americans pay in federal income tax. Think about that for a minute. in order to be in the top half of taxpayers in the United States, you only have to pay about a dollar. OK, most people do not pay federal income taxes.",
+"tipo": "stat",
+"tema": "Half of Americans pay no federal income tax",
+"por_que_explota": "It challenges the progressive narrative about paying a 'fair share' by highlighting that a huge percentage of Americans pay zero federal income tax.",
+"respuesta_posible": "Highlight this staggering stat to push back against the 'tax the rich' narrative on reels.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 331.0,
+"fin_s": 367.0,
+"clip": "clip-the-clay-travis-and--0-20261210-1300-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
