@@ -55,7 +55,7 @@ def material(c, est):
     vistos = set()
     disp = clips.disponibles(horas=float((c.get("fx") or {}).get("vigencia_clips_horas", 36)), tope=14)
     for k, v in disp.items():
-        mats["momentos"].append({"id": "clip:" + k, "clip": k, "quien": v.get("quien", ""), "medio": v.get("canal", ""),
+        mats["momentos"].append({"id": k, "clip": k, "quien": v.get("quien", ""), "medio": v.get("canal", ""),
                                  "bando": v.get("bando", ""), "cita": v.get("texto", "")[:700], "tema": v.get("tema", ""),
                                  "tipo": v.get("tipo", ""), "por_que": v.get("por_que", ""), "respuesta": v.get("respuesta", ""),
                                  "nota": v.get("nota"), "dur": v.get("dur"), "cuando": clips.fecha_emision(v), "audio": True})
@@ -432,6 +432,15 @@ def verificar(g, mats, c, p, dur):
     cat = clips.catalogo()
     for b in beats:
         if b.get("visual") == "clip":
+            # el modelo a veces copia el id con prefijo ("clip:xxx") o con comillas: se normaliza en el mismo guion
+            k = str(b.get("clip") or "").strip().strip("'\"` ")
+            if k.lower().startswith("clip:"):
+                k = k[5:].strip()
+            if k not in cat:
+                parecidos = [x for x in cat if x.startswith(k) or k.startswith(x)]
+                if len(parecidos) == 1:
+                    k = parecidos[0]
+            b["clip"] = k
             if b.get("clip") not in cat or not os.path.exists(os.path.join(RAIZ, cat[b["clip"]]["archivo"])):
                 pr.append(("clip '%s' does not exist: use an exact id from the material" if en else
                            "el clip '%s' no existe: usá un id exacto del material") % b.get("clip"))
