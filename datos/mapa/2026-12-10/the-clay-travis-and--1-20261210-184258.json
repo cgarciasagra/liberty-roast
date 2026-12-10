@@ -1,0 +1,91 @@
+{
+"id": "the-clay-travis-and--1-20261210-184258",
+"fecha": "2026-12-10T18:42:58-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "Ann Coulter joins Clay and Buck to discuss her latest column on South Africa, focusing on the persecution and targeting of white Boer farmers, the broader pattern of agricultural and economic collapse in post-colonial African nations, and the double standards of Western media regarding national identity and immigration.",
+"hablantes": [
+"Ann Coulter (guest)",
+"Buck Sexton (the host)"
+],
+"argumentos": [
+{
+"tesis": "South African white farmers are facing targeted persecution and are legitimate refugees.",
+"quien": "Ann Coulter",
+"postura": "pro_trump",
+"datos_citados": []
+},
+{
+"tesis": "America's foundational identity was created by specific European groups and is distinct from being merely an 'idea' open to anyone.",
+"quien": "Ann Coulter",
+"postura": "pro_trump",
+"datos_citados": [
+"1790"
+]
+}
+],
+"momentos": [
+{
+"inicio": "13:58",
+"fin": "14:16",
+"quien": "Ann Coulter",
+"cita": "They regularly have audiences of 10,000 people singing a song, kill the boer, kill the boer. They go around with signs, kill the boer. They want to terrorize white farmers so that they'll leave and it can be taken over by the alleged indigenous who actually came after the boers.",
+"tipo": "outrage",
+"tema": "Kill the Boer chants in South Africa",
+"por_que_explota": "Directly exposes explicit chants calling for violence against a specific ethnic group, generating profound outrage and accusations of double standards in media coverage.",
+"respuesta_posible": "Play the audio quote to expose the chants and contrast it with Western media silence.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 838.0,
+"fin_s": 856.0,
+"clip": "clip-the-clay-travis-and--1-20261210-1843-0"
+},
+{
+"inicio": "11:51",
+"fin": "12:30",
+"quien": "Ann Coulter",
+"cita": "And the one, possibly the only true refugees on the entire globe right now are these South African farmers, the Boers. They're the farmers who are descendants of the Dutch, who, by the way, were in South Africa before the Zulus were.",
+"tipo": "stat",
+"tema": "South African farmers as true refugees",
+"por_que_explota": "It challenges mainstream refugee narratives by claiming white South African farmers are the world's only true refugees, which triggers intense debate on racial politics and history.",
+"respuesta_posible": "Highlight the historical claim of the Boers versus the Zulus to spark intense comment section debates.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 711.0,
+"fin_s": 750.0,
+"clip": "clip-the-clay-travis-and--1-20261210-1843-1"
+},
+{
+"inicio": "16:47",
+"fin": "17:31",
+"quien": "Ann Coulter",
+"cita": "No, this is why you see a lot of people getting a little testy about this on Twitter when people come along and say, America is an idea. Anyone can be an American. And, you know, I'm sorry, I can't help but notice that it tends to be recent immigrants telling us that it's a country of immigrants.",
+"tipo": "jab",
+"tema": "Who defines American identity",
+"por_que_explota": "Pushes back heavily against the 'America is just an idea' trope, provoking fierce identity politics debates on social media.",
+"respuesta_posible": "Use this soundbite to question modern immigration dogma and engage the audience on national heritage.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1007.0,
+"fin_s": 1051.0
+},
+{
+"inicio": "18:28",
+"fin": "19:02",
+"quien": "Buck Sexton",
+"cita": "It is fascinating that there is an acceptance in the West, or there's a demand, actually, it's not an acceptance, that there are ethnicities that have claimed to land, claimed to actual geography, at least on a primary basis, if not an exclusionary basis.",
+"tipo": "contradiction",
+"tema": "Double standards on national sovereignty",
+"por_que_explota": "Points out global hypocrisy regarding borders, ethnic states, and how different regions are judged by international standards.",
+"respuesta_posible": "Contrast how other nations protect their ethnic identity while the West is shamed for wanting borders.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1108.0,
+"fin_s": 1142.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

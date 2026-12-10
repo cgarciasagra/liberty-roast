@@ -1,0 +1,63 @@
+{
+"id": "the-clay-travis-and--0-20261210-184219",
+"fecha": "2026-12-10T18:42:19-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "Buck Sexton hosts solo, discussing Trump's criticism of the Federal Reserve on inflation, the public outcry over violent crime after a tragic subway attack in New York, and previews the upcoming G20 summit in Miami with guest Steve Yates.",
+"hablantes": [
+"Buck Sexton (Host)",
+"Steve Yates (Guest, Heritage Foundation senior fellow)"
+],
+"argumentos": [
+{
+"tesis": "Public spending by Democrats drives inflation, which is the most unfair tax on Americans.",
+"quien": "Buck Sexton",
+"postura": "pro_trump",
+"datos_citados": []
+},
+{
+"tesis": "Trump is uniquely effective at dealing with difficult foreign leaders at international summits like the G20.",
+"quien": "Steve Yates",
+"postura": "pro_trump",
+"datos_citados": [
+"fourth time the president will have met with his counterpart from China in 2026"
+]
+}
+],
+"momentos": [
+{
+"inicio": "07:41",
+"fin": "09:03",
+"quien": "Buck Sexton",
+"cita": "He's a bad guy, bad guy. I don't care if he's 12 years old or if he's 100 years old. He's a sick, sick kid. And then he's not going to change either. You think he's going to change, you're probably not in the right room.",
+"tipo": "outrage",
+"tema": "Trump reacting to subway attack",
+"por_que_explota": "It highlights violent juvenile crime and addresses progressive soft-on-crime policies directly.",
+"respuesta_posible": "Highlight the total failure of progressive catch-and-release justice systems in major cities.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 461.0,
+"fin_s": 543.0,
+"clip": "clip-the-clay-travis-and--0-20261210-1842-0"
+},
+{
+"inicio": "12:37",
+"fin": "13:25",
+"quien": "Buck Sexton",
+"cita": "how can you have a justice system that teenagers can laugh at after they do bloody violent harm to innocent people... how much more of this do we have to see before there is a desire for change",
+"tipo": "outrage",
+"tema": "Broken juvenile justice system",
+"por_que_explota": "Exposes the absurdity of repeat violent offenders roaming free and mocking the law.",
+"respuesta_posible": "Show the rap sheet of repeat offenders alongside smiling mugshots to infuriate viewers.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 757.0,
+"fin_s": 805.0,
+"clip": "clip-the-clay-travis-and--0-20261210-1842-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
