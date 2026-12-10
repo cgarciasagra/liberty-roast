@@ -139,6 +139,33 @@ class Elector:
         return self._tomar({"src": ruta, "tipo": "sprite", "cols": v.get("cols", 6), "n": v.get("n", 48), "fps": v.get("fps", 12),
                             "credito": v.get("credito", ""), "_k": k})
 
+    def lugar(self, texto):
+        """Foto del lugar nombrado (Casa Rosada, Congreso, Banco Central...) del catálogo propio."""
+        if not self.im:
+            return None
+        k = None
+        try:
+            from vl.fotos import LUGARES
+            t = norm(texto or "")
+            for _, (clave, pats) in LUGARES.items():
+                if clave == "marcha":      # "se paró la maquinita" no es un paro: solo con marcha/piquete/movilización explícitos
+                    pats = [x for x in pats if "paro" not in x]
+                if any(re.search(norm(x), t) for x in pats):
+                    fotos = [f for f in self.im._fotos_de(clave, self.cat)
+                             if self._libre(os.path.join(RAIZ, self.cat.get(f, {}).get("archivo", "")))]
+                    if fotos:
+                        k = self.im.menos_usada(fotos)
+                        break
+        except Exception:
+            return None
+        v = self.cat.get(k) if k else None
+        if not v:
+            return None
+        ruta = os.path.join(RAIZ, v["archivo"])
+        if not self._libre(ruta) or v.get("tipo") == "recorte":
+            return None
+        return self._tomar({"src": ruta, "tipo": "foto", "credito": v.get("credito", ""), "_k": k})
+
     def foto_web(self, nombre):
         """Cara de una persona con nombre y apellido que no está en el catálogo: foto principal de su artículo de
         Wikipedia (o Commons con su apellido), con licencia libre y verificada por la IA (que sea esa persona).
@@ -177,9 +204,22 @@ class Elector:
         # Para eso está la tarjeta de dato; de fondo va el fondo animado de la marca.
         if re.search(r"chart|graph|gr[aá]fic|stock market|bolsa|index|curve|statistic|estad[ií]stic", q, re.I):
             return None
+        # Commons para escenas genéricas trae cualquier cosa ("wind" → el afiche de Lo que el viento se llevó; "central bank"
+        # → el de India): para escenas solo Pexels (fotos de stock reales). Sin clave de Pexels, fondo animado de la marca.
+        if not os.environ.get("PEXELS_API_KEY"):
+            return None
         try:
             from vl import bancos
-            k = bancos.buscar(q, evitar=[m for m in self.usados])
+            original = bancos._bajar
+            bancos._bajar = lambda q_, ind, excluir=(), n_ya=0, motores=None, persona=None: \
+                original(q_, ind, excluir, n_ya, motores=motores or (bancos._pexels,), persona=persona)
+            try:
+                hechas = [x for x in bancos.variantes(q) if "pexels" in (bancos.catalogo().get(x, {}).get("credito", "")).lower()]
+                k = bancos.buscar(q, evitar=[m for m in self.usados]) if not hechas else self.im.menos_usada(hechas)
+            finally:
+                bancos._bajar = original
+            if k and "pexels" not in (bancos.catalogo().get(k, {}).get("credito", "")).lower():
+                k = None
             if not k:
                 self.fallidas.add(q)
                 return None
@@ -299,7 +339,19 @@ def armar_spec(rid, g, tiempos, palabras, fin, c, noticia=None):
                 # es atribuirle algo que no hizo (pasó en la primera muestra de Liberty)
                 log("🙅 Sin cara de %s en el bloque %d: el texto no la nombra" % (im["persona"], i + 1))
                 im["persona"] = ""
+            texto = " ".join(str(b.get(k) or "") for k in ("voz", "pantalla", "dato", "comparacion", "titular"))
+            if not im.get("persona") and el.im:
+                try:      # el bloque nombra a alguien con fotos propias → su cara (mejor que una escena genérica)
+                    nombrados = [k for k in el.im.personas_en(texto) if _nombrada(k, b)]
+                    if nombrados:
+                        im["persona"] = nombrados[0]
+                except Exception:
+                    pass
             x["media"] = el.para(im, x["tipo"], n=n)
+            if not x["media"]:
+                lg = el.lugar(texto)
+                if lg:
+                    x["media"] = [lg]
             for m in x["media"]:
                 m["_persona"] = im.get("persona") or ""
         if not x["media"] and beats and x["tipo"] != "clip":   # sin imagen propia: sigue la anterior (NUNCA en un clip: parecería que lo dijo otro)
