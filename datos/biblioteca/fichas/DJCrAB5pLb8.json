@@ -1,0 +1,77 @@
+{
+ "tema": "Discusión sobre la altura y confrontación pública",
+ "es_politico": true,
+ "gancho": {
+  "texto": "How come you claim to be 5'9 and you know you're like 5'5?",
+  "visual": "Ben Shapiro mirando al micrófono y un chico joven hablando con otro micrófono en un evento.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Ataca directamente la vanidad del oponente con un dato preciso sobre su altura, generando curiosidad inmediata sobre su reacción."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Un asistente cuestiona la altura real de Ben Shapiro."
+  },
+  {
+   "seg": 3,
+   "funcion": "escalada",
+   "que_pasa": "Ben Shapiro responde retándolo a subir al escenario para comprobarlo."
+  },
+  {
+   "seg": 8,
+   "funcion": "giro",
+   "que_pasa": "El chico sube y se colocan cara a cara para medir estaturas."
+  },
+  {
+   "seg": 15,
+   "funcion": "remate",
+   "que_pasa": "Se revela que son prácticamente de la misma altura y se ríen con un apretón de manos."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 20,
+  "cortes_por_10s": 4,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "multivoz"
+ },
+ "recursos": [
+  "interacción en directo",
+  "enfrentamiento físico en el escenario",
+  "humor y autocrítica"
+ ],
+ "tono": "humorístico",
+ "remate": "Apretón de manos y risas mutuas tras comprobar que ambos miden lo mismo.",
+ "que_comentan": "Los usuarios se ríen de la ocurrencia del chico y de cómo Ben Shapiro aceptó el reto con deportividad.",
+ "formula": "Desafiar al rival en un punto débil personal (como la altura) frente al público y resolverlo con humor cara a cara.",
+ "por_que_funciono": "Combina la tensión de un debate político con un momento cómico e inesperado de confrontación física ligera que humaniza a ambas figuras.",
+ "chicanas": [
+  {
+   "texto": "How come you claim to be 5'9 and you know you're like 5'5?",
+   "autor": "Asistente del público",
+   "blanco": "Ben Shapiro",
+   "minuto": "0:00",
+   "contexto": "Pregunta desde el micrófono del público sobre su estatura.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Usa una cifra exageradamente baja para provocar la reacción pública del ponente."
+  }
+ ],
+ "transcripcion": "[0:00] How come you claim to be 5'9 and you know you're like 5'5? [0:05] How tall are you? I'm actually 5'9. [0:07] Okay come over here let's see. [0:09] [Música/Aplausos] [0:15] [Risas] [0:18] [Aplausos]",
+ "id": "DJCrAB5pLb8",
+ "canal": "Ben Shapiro",
+ "canal_id": "UCnQC_G5Xsjhp9fEJKuIcrSw",
+ "bando": "afin",
+ "titulo": "DESTROYED with facts, logic, and height",
+ "fecha": "2026-10-02T17:15:31Z",
+ "vistas": 406121,
+ "likes": 7106,
+ "comentarios": 227,
+ "dur": 21,
+ "formato": "corto",
+ "x": 7.13,
+ "x_debate": 0.3,
+ "url": "https://www.youtube.com/watch?v=DJCrAB5pLb8",
+ "analizado": "2026-12-10T17:53:49-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

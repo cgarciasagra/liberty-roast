@@ -1,0 +1,77 @@
+{
+ "tema": "Noticias políticas y de seguridad nacional de EE. UU.",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Good evening, I'm Bill Melugin and this is your Fox News Report. Nvidia CEO Jensen Huang grilled over national security concerns after his affair with a suspected Chinese spy.",
+  "visual": "Logotipo de Fox News Report y presentador Bill Melugin en el estudio.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Presenta inmediatamente un conflicto de alto perfil que involucra a una figura tecnológica multimillonaria y espionaje internacional."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Presentación del titular sobre Jensen Huang y presunto espionaje chino."
+  },
+  {
+   "seg": 25,
+   "funcion": "contexto",
+   "que_pasa": "Advertencia de la NSA sobre cifrado post-cuántico y ciberseguridad."
+  },
+  {
+   "seg": 39,
+   "funcion": "escalada",
+   "que_pasa": "Actualización sobre el tirador de Fort Hood pidiendo retrasar su ejecución."
+  },
+  {
+   "seg": 58,
+   "funcion": "prueba",
+   "que_pasa": "Inundaciones en los campamentos de refugiados en la Franja de Gaza."
+  },
+  {
+   "seg": 112,
+   "funcion": "giro",
+   "que_pasa": "Propuesta de la administración Trump para reformar los almuerzos escolares."
+  },
+  {
+   "seg": 125,
+   "funcion": "cierre",
+   "que_pasa": "Despedida del presentador Bill Melugin."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 130,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Voz de locutor profesional, formal y directa."
+ },
+ "recursos": [
+  "Gráficos en pantalla",
+  "Banda inferior de noticias con fecha",
+  "Ventanas divididas con imágenes de archivo y testimonios del congreso"
+ ],
+ "tono": "Serio, urgente e informativo",
+ "remate": "Have a great night.",
+ "que_comentan": "Debates sobre seguridad nacional, tecnología y las decisiones del Congreso frente a empresas de IA.",
+ "formula": "Titular de alto impacto político + bloques rápidos de seguridad, justicia y sociedad + cierre institucional.",
+ "por_que_funciono": "Combina temas de máxima actualidad geopolítica (IA y China), seguridad nacional y asuntos internos con un formato de noticiero dinámico y directo al grano.",
+ "chicanas": [],
+ "transcripcion": "[0:03] Good evening, I'm Bill Melugin and this is your Fox News Report. [0:06] Nvidia CEO Jensen Huang grilled over national security concerns after his affair with a suspected Chinese spy. [0:13] Huang denied leaking sensitive information, adding he believes his company's AI chips are being smuggled to China because of a complex supply chain. [0:22] Most senators seemed unconvinced. [0:25] A serious warning from the National Security Agency urging a transition to post-quantum encryption and modernizing systems to help prevent more security breaches. [0:33] The move is backed by some tech giants and resulted in a surge in cybersecurity stocks today. [0:39] Fort Hood shooter Nidal Hasan asked the Supreme Court to delay his military execution now set for Saturday. [0:46] Hasan was supposed to die by firing squad today, but a federal judge paused the execution to allow his legal team to challenge his death sentence. [0:53] Hasan killed 13 people on the military base back in 2009. [0:57] Heavy rain flooded tent camps for displaced Palestinians in Gaza, worsening an already grim situation there. [1:04] The UN reports more than 1 million Palestinians are still living in tents or makeshift shelters a year after a ceasefire took effect. [1:12] America's school lunches could be getting a makeover. [1:15] A new proposal by the Trump administration is calling for more protein and whole foods on menus as well as tighter limits on added sugars and highly processed foods. [1:25] In Washington, I'm Bill Melugin. [1:27] Have a great night.",
+ "id": "A6p-lxI7hUw",
+ "canal": "Fox News",
+ "canal_id": "UCXIJgqnII2ZOINSWNOGFThA",
+ "bando": "afin",
+ "titulo": "JUST IN: NSA issues SERIOUS warning",
+ "fecha": "2026-12-03T23:55:36Z",
+ "vistas": 932537,
+ "likes": 5820,
+ "comentarios": 774,
+ "dur": 91,
+ "formato": "corto",
+ "x": 16.09,
+ "x_debate": 0.26,
+ "url": "https://www.youtube.com/watch?v=A6p-lxI7hUw",
+ "analizado": "2026-12-10T17:53:45-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

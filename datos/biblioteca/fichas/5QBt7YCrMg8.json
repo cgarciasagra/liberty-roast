@@ -1,0 +1,92 @@
+{
+ "tema": "Debate humorístico sobre dinastía política y matemáticas básicas",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Then why are you here?",
+  "visual": "Un entrevistador con chaqueta marrón y capucha mira inquisitivo a un hombre con gorra y playera roja en una concentración política.",
+  "tipo": "pregunta",
+  "por_que_engancha": "Ataca directamente la motivación del entrevistado generando conflicto inmediato y curiosidad sobre su respuesta."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El entrevistador cuestiona al manifestante por qué asiste al evento."
+  },
+  {
+   "seg": 1,
+   "funcion": "prueba",
+   "que_pasa": "El manifestante explica que tuvo un sueño profético donde vio la 'dinastía Trump'."
+  },
+  {
+   "seg": 5,
+   "funcion": "escalada",
+   "que_pasa": "Muestran la playera con la lista de presidentes familiares y sus periodos (2016-2060)."
+  },
+  {
+   "seg": 7,
+   "funcion": "giro",
+   "que_pasa": "El entrevistador empieza a leer las fechas y señala un error evidente de matemáticas en los años de mandato."
+  },
+  {
+   "seg": 20,
+   "funcion": "remate",
+   "que_pasa": "Discuten sobre si son mandatos de cuatro u ocho años, demostrando la confusión numérica del seguidor."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 58,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Entrevista de calle con dos interlocutores en tono de comedia documental."
+ },
+ "recursos": [
+  "texto en pantalla dinámico",
+  "primer plano de la playera con fechas",
+  "zoom in para resaltar el error lógico",
+  "entrevista callejera confrontativa"
+ ],
+ "tono": "Sarcástico, humorístico, incrédulo",
+ "remate": "El entrevistador deja en evidencia que el seguidor no sabe restar ni calcular periodos presidenciales.",
+ "que_comentan": "La pésima capacidad matemática del entrevistado y el absurdo de la 'dinastía' proyectada hasta 2060.",
+ "formula": "Entrevistar a un fanático con una teoría extravagante y usar su propio material visual para desarmarlo con lógica básica.",
+ "por_que_funciono": "Combina la incredulidad ante una postura política extrema con un gag cómico involuntario: el manifestante lleva impreso un error matemático grotesco en su propia playera.",
+ "chicanas": [
+  {
+   "texto": "You had a screen printing dream?",
+   "autor": "Entrevistador",
+   "blanco": "Manifestante",
+   "minuto": "0:07",
+   "contexto": "El hombre dice que su visión provino de un sueño.",
+   "tipo": "ironia",
+   "por_que_funciona": "Ridiculiza el origen místico de la teoría política sugiriendo que es meramente merchandising mal impreso."
+  },
+  {
+   "texto": "Your math is wrong.",
+   "autor": "Entrevistador",
+   "blanco": "Manifestante",
+   "minuto": "0:54",
+   "contexto": "Discuten si 2024 a 2028 son cuatro u ocho años.",
+   "tipo": "dato_letal",
+   "por_que_funciona": "Usa una verdad aritmética innegable para destrozar el argumento del entrevistado sin insultarlo directamente."
+  }
+ ],
+ "transcripcion": "[0:00] Then why are you here? [0:01] Well, because two weeks ago, I had a dream. [0:02] And in that dream, I was given this vision. [0:05] [0:07] You had a screen printing dream? [0:09] Your dream told you that Trump is gonna win, and then Ivanka, [0:11] and then Don, Jr., and Eric. [0:13] Tiffany is going to win in 2048, and then Barron. [0:17] Great. [0:18] All right. [0:19] But Barron only serves one term. [0:21] No, no, two terms. [0:22] No, that's only one term. That's four years. [0:24] Yeah, actually, these are mostly one-term presidents. [0:27] No, you're not reading it right, brother. [0:29] No, I'm like [0:30] no, this is '24 to '28. [0:31] That's four years. [0:33] And then another four. [0:34] No, no, no, that's these are one-term presidents. [0:37] No. [0:37] Ivanka, one term, Don, Jr., one term. [0:39] What does it say for Ivanka? [0:40] What's the date? [0:41] Ivanka is 2024 to 2028. [0:44] That's eight years. [0:45] That's four years. [0:46] No, you have a four-year period here where somebody else gets elected. [0:49] But doesn't say anything about reelected. [0:50] It does, it has her getting elected in 2024 and 2028. [0:54] Your math is wrong. [0:56] No, my math is not wrong.",
+ "id": "5QBt7YCrMg8",
+ "canal": "TheDailyShow",
+ "canal_id": "UCwWhs_6x42TyRM4Wstoq8HA",
+ "bando": "",
+ "titulo": "Someone get this Trumper a calculator #DailyShow #JordanKlepper #MAGA",
+ "fecha": "2026-10-17T18:00:15Z",
+ "vistas": 7705478,
+ "likes": 148610,
+ "comentarios": 10782,
+ "dur": 58,
+ "formato": "corto",
+ "x": 12.58,
+ "x_debate": 1.43,
+ "url": "https://www.youtube.com/watch?v=5QBt7YCrMg8",
+ "analizado": "2026-12-10T17:53:33-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,107 @@
+{
+ "tema": "Comparecencia de Jensen Huang ante el Congreso criticada por Elizabeth Warren",
+ "es_politico": true,
+ "gancho": {
+  "texto": "It's like The Wizard of Oz",
+  "visual": "Anderson Cooper hablando en plató con rótulo de CNN",
+  "tipo": "cita_del_rival",
+  "por_que_engancha": "Usa una analogía cultural muy conocida e insultante (el Mago de Oz tras la cortina) para abrir con intriga y descalificación directa."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Anderson Cooper introduce la metáfora del Mago de Oz sobre Jensen Huang."
+  },
+  {
+   "seg": 13,
+   "funcion": "contexto",
+   "que_pasa": "Imágenes de archivo de Huang llegando al Congreso en Washington DC el 3 de diciembre."
+  },
+  {
+   "seg": 32,
+   "funcion": "prueba",
+   "que_pasa": "La senadora Elizabeth Warren responde sobre el cambio de actitud de Huang."
+  },
+  {
+   "seg": 140,
+   "funcion": "remate",
+   "que_pasa": "Warren sentencia que esto es sólo el principio de una investigación bipartidista."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 138,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Entrevista televisiva de Anderson Cooper y Elizabeth Warren con imágenes de archivo"
+ },
+ "recursos": [
+  "entrevista en plató",
+  "multicam",
+  "imágenes de archivo del Congreso",
+  "subtítulos dinámicos palabra por palabra",
+  "rótulos identificativos de CNN y cargos políticos"
+ ],
+ "tono": "Crítico, incisivo y descalificador hacia el empresario",
+ "remate": "That's what's coming up.",
+ "que_comentan": "Usuarios discutiendo sobre el papel de Nvidia, la regulación tecnológica y las críticas de los senadores.",
+ "formula": "Metáfora pop inicial del presentador + contraste visual de archivo + pulla directa de una figura política relevante + advertencia de investigación futura",
+ "por_que_funciono": "Combina el formato de alta audiencia de CNN con una analogía cinematográfica memorable y un ataque directo y personal de una senadora de peso a un líder tecnológico de máxima actualidad.",
+ "chicanas": [
+  {
+   "texto": "'Turns into Bambi'",
+   "autor": "Elizabeth Warren",
+   "blanco": "Jensen Huang",
+   "minuto": "1:25",
+   "contexto": "Warren describe cómo el CEO pasa de fanfarrón a tímido e ignorante cuando comparece ante el Congreso.",
+   "tipo": "comparacion",
+   "por_que_funciona": "Usa la imagen tierna y vulnerable de un cervatillo para ridiculizar la repentina modestia defensiva de un magnate."
+  }
+ ],
+ "transcripcion": "[0:00] It's like 'The Wizard of Oz' at the end when they actually get to Oz and they see that the wizard is just this little, you know, schlemiel behind a curtain pulling levers. Did did you see that arrogance on display today? Because he seemed to not be trying to kind of-- he wasn't wearing the leather jacket, he wasn't sort of being that-- he was trying to put on a different demeanor now. [0:22] But do you think that the-- do you think he is actually a different person than he was a month ago or two months ago, or when he was having an affair with Alice Huang? [0:31] Look, my own view of this is he decided what persona he was going to adopt. And after 30 years of striding the earth, telling everyone how he knew everything about Nvidia, he had built it from the ground up. He had 60-- six zero direct reports because he wanted to know every single thing that happened in this company, because that's how big his brain is, and that's what he and he alone could absorb. [1:05] That has been his message over and over and over. [1:09] And I mean, as recently as a couple of months ago, and he said, I counted every single chip. Which really has to make you roll your eyes, right? I counted them, I know where they all ended up. [1:20] And then when it's time to answer to Congress out in public, he turns into Bambi. He's like, oh, I didn't know, we're checking into that, I'm not really sure, maybe in the context. [1:38] And to me, it's just another form of arrogance. [1:40] Well, I got news for Mr. Huang: This is not a one and done. This is not you get through the three hours and move on. This is just the opening of a bipartisan investigation into how thousands of chips that are US chips from Nvidia made it into China, made it potentially into the hands of the Chinese military, and what Mr. Huang's role was in that. That's a national security interest issue, and how much corruption was involved in that? That's what's coming up.",
+ "afirmaciones": [
+  {
+   "texto": "He had 60 direct reports",
+   "quien": "Elizabeth Warren",
+   "minuto": "0:50",
+   "dato": "60 direct reports",
+   "se_puede_contrastar": true,
+   "con_que": "Organigrama oficial y estructura corporativa de Nvidia"
+  },
+  {
+   "texto": "Thousands of chips that are US chips from Nvidia made it into China",
+   "quien": "Elizabeth Warren",
+   "minuto": "1:55",
+   "dato": "Miles de chips avanzados en China",
+   "se_puede_contrastar": true,
+   "con_que": "Informes de aduanas, regulaciones de exportación de EE. UU. e investigaciones del Departamento de Comercio"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "Jensen Huang adopta una falsa modestia ('Bambi') ante el Congreso tras años presumiendo de control total de Nvidia.",
+   "quien": "Elizabeth Warren",
+   "datos_citados": [
+    "Declaraciones previas de Huang sobre su control absoluto de la compañía y conteo de chips",
+    "Comportamiento dubitativo y evasivo en sus comparecencias públicas ante el Congreso"
+   ]
+  }
+ ],
+ "id": "ZTaRt2Cyrec",
+ "canal": "CNN",
+ "canal_id": "UCupvZG-5ko_eiXAupbDfxWw",
+ "bando": "opositor",
+ "titulo": "‘He turns into Bambi’: Warren contrasts Huang’s past claims with his answers to Congress",
+ "fecha": "2026-12-04T03:27:30Z",
+ "vistas": 962705,
+ "likes": 25995,
+ "comentarios": 2232,
+ "dur": 138,
+ "formato": "corto",
+ "x": 22.5,
+ "x_debate": 1.05,
+ "url": "https://www.youtube.com/watch?v=ZTaRt2Cyrec",
+ "analizado": "2026-12-10T17:54:13-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,126 @@
+{
+ "tema": "ataques de la derecha a AOC por su villancico favorito",
+ "es_politico": true,
+ "gancho": {
+  "texto": "It was a simple answer to a simple question,",
+  "visual": "Primer plano de la presentadora Alicia Menéndez hablando seria en el estudio de MSNBC",
+  "tipo": "conflicto",
+  "por_que_engancha": "Introduce inmediatamente un conflicto cultural/político sobre una figura polarizante."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Alicia Menéndez introduce la polémica con AOC y los ataques de la derecha."
+  },
+  {
+   "seg": 12,
+   "funcion": "prueba",
+   "que_pasa": "Se muestra el video original de AOC respondiendo a la pregunta sobre su villancico."
+  },
+  {
+   "seg": 20,
+   "funcion": "contexto",
+   "que_pasa": "La presentadora explica el origen del villancico 'El Burrito de Belén'."
+  },
+  {
+   "seg": 38,
+   "funcion": "escalada",
+   "que_pasa": "Se muestran los tuits críticos de figuras de derechas como Matt Walsh y Andrew Kolvet."
+  },
+  {
+   "seg": 59,
+   "funcion": "giro",
+   "que_pasa": "Menéndez rebate los errores de los críticos (origen venezolano y cristiano de la canción)."
+  },
+  {
+   "seg": 117,
+   "funcion": "prueba",
+   "que_pasa": "Cita a Vianca Rodriguez señalando la falacia de la crítica."
+  },
+  {
+   "seg": 133,
+   "funcion": "remate",
+   "que_pasa": "Defensa de la canción como parte del zeitgeist americano y burla final a los críticos."
+  },
+  {
+   "seg": 208,
+   "funcion": "cierre",
+   "que_pasa": "Pantalla final del programa 'On the Line with Alicia Menéndez'."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 229,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "femenina informativa y sarcástica"
+ },
+ "recursos": [
+  "pantalla verde con gráficos",
+  "fragmentos de video de redes sociales",
+  "tuits superpuestos"
+ ],
+ "tono": "sarcástico, defensivo, analítico",
+ "remate": "all her critics succeeded in doing is reminding us that they are not, in fact, wise men.",
+ "que_comentan": "Debate cultural sobre identidades, música navideña y la reacción desproporcionada de medios conservadores.",
+ "formula": "Presentar un ataque absurdo de la oposición, desmontarlo con datos culturales y cerrar con un chiste a costa del rival.",
+ "por_que_funciono": "Expone la hipocresía y el sesgo cultural de los comentaristas de derecha utilizando un tono irónico muy atractivo para la audiencia progresista.",
+ "chicanas": [
+  {
+   "texto": "If the intention of the critique was to argue that AOC is the one who is out of touch or to point out her otherness, all her critics succeeded in doing is reminding us that they are not, in fact, wise men.",
+   "autor": "Alicia Menéndez",
+   "blanco": "comentaristas conservadores",
+   "minuto": "3:16",
+   "contexto": "Cierre del monólogo sobre la polémica del villancico de AOC.",
+   "tipo": "ironia",
+   "por_que_funciona": "Juega con la figura bíblica de los Reyes Magos y la falta de sabiduría de los críticos."
+  }
+ ],
+ "transcripcion": "[0:00] It was a simple answer to a simple question, but right-wing media has somehow turned this response from Congresswoman Alexandria Ocasio-Cortez into a full-blown war on Christmas. [0:12] What's your favorite Christmas song? Ooh! El Burrito de Belén. [0:18] Thank you. [0:20] For the uninitiated, here is the song in question. [0:24] [Music playing] [0:28] Now, you have to admit it is a bop, plain and simple. [0:33] But that was lost on folks like the spokesperson for Turning Point USA, who responded, 'Watch AOC think real hard and make sure she doesn't pick an actual classic American Christmas favorite.' [0:46] And from right-wing commentator Matt Walsh, 'She's lying, of course. The only Mexican Christmas song that officially exists is Feliz Navidad, and that's the second worst Christmas song of all time, right behind Wonderful Christmastime.' [0:59] So for starters, 'El Burrito de Belén' was written by a Venezuelan, not a Mexican, not to mention that it's a Christian song about a boy taking his donkey to Bethlehem, using the light of the star for his journey. [1:13] So what is all the fake outrage really about? [1:17] As Vianca Rodriguez, former press secretary for none other than Health Secretary Robert F. Kennedy, explained, 'There is nothing 'woke' about this song. There's absolutely nothing controversial to say about it. Except that it's a Spanish song. Unless the problem, really, is that it's in Spanish?' [1:33] And that is in fact part of the problem for those who traffic in fake outrage and want to define American Christmas favorites by their own soggy standards. [1:42] 'El Burrito de Belén' has been in an American zeitgeist for more than 50 years. [1:46] It made Billboard's 2022 list of the Top 100 Christmas Songs of All Time. [1:51] And right now, it is probably being played on a loop on Miami's Power 96. [1:55] If the intention of the critique was to argue that AOC is the one who is out of touch or to point out her otherness, all her critics succeeded in doing is reminding us that they are not, in fact, wise men.",
+ "afirmaciones": [
+  {
+   "texto": "'El Burrito de Belén' was written by a Venezuelan, not a Mexican",
+   "quien": "Alicia Menéndez",
+   "minuto": "1:00",
+   "dato": "Origen del autor Hugo Blanco",
+   "se_puede_contrastar": true,
+   "con_que": "Registros de propiedad intelectual y biografía de Hugo Blanco"
+  },
+  {
+   "texto": "It made Billboard's 2022 list of the Top 100 Christmas Songs of All Time.",
+   "quien": "Alicia Menéndez",
+   "minuto": "1:46",
+   "dato": "Listado de Billboard",
+   "se_puede_contrastar": true,
+   "con_que": "Archivos y publicaciones de Billboard 2022"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "La crítica conservadora al villancico de AOC es absurda y está motivada por prejuicios culturales.",
+   "quien": "Alicia Menéndez",
+   "datos_citados": [
+    "El origen venezolano del villancico",
+    "Su inclusión en listas de Billboard",
+    "Su larga tradición en Estados Unidos"
+   ]
+  }
+ ],
+ "id": "aavaBiZM_Zc",
+ "canal": "MSNBC",
+ "canal_id": "UCaXkIU1QidjPwiAYu6GcHjg",
+ "bando": "opositor",
+ "titulo": "Right-wing attacks AOC over her Christmas song pick",
+ "fecha": "2026-12-04T21:10:02Z",
+ "vistas": 305041,
+ "likes": 16857,
+ "comentarios": 1465,
+ "dur": 151,
+ "formato": "corto",
+ "x": 11.24,
+ "x_debate": 2.87,
+ "url": "https://www.youtube.com/watch?v=aavaBiZM_Zc",
+ "analizado": "2026-12-10T17:54:33-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

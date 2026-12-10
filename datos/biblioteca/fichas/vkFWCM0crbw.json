@@ -1,0 +1,62 @@
+{
+ "tema": "Elecciones en Texas y derrota republicana",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Governor Greg Abbott said that he called his opponent Gina and Hinojosa to concede the race for governor.",
+  "visual": "Tres panelistas en plató de noticias con el texto grande 'TEXAS FLIPS BLUE!'",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Rompe con la expectativa general de que Texas es un bastión republicano inquebrantable, generando sorpresa inmediata."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El presentador anuncia que el gobernador Greg Abbott supuestamente ha concedido la derrota."
+  },
+  {
+   "seg": 8,
+   "funcion": "prueba",
+   "que_pasa": "Se muestra un titular de noticias corroborando la información sobre la concesión."
+  },
+  {
+   "seg": 13,
+   "funcion": "remate",
+   "que_pasa": "Los panelistas celebran efusivamente el giro político en Texas con comentarios eufóricos."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 21,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "dinámica y apasionada"
+ },
+ "recursos": [
+  "titulares de prensa en pantalla",
+  "texto central gigante",
+  "reacción exagerada de panelistas"
+ ],
+ "tono": "eufórico, triunfalista y partidista",
+ "remate": "Es un nuevo día en América.",
+ "que_comentan": "Sorpresa por el resultado electoral inesperado y celebración por la caída del Partido Republicano en Texas.",
+ "formula": "Presentar una sorpresa electoral impactante mediante titular de shock seguida de celebración desaforada del panel.",
+ "por_que_funciono": "Aprovecha la catarsis emocional de una victoria política inesperada en territorio enemigo ('flip'), generando alto enganche por la incredulidad y la euforia.",
+ "chicanas": [],
+ "transcripcion": "[0:00] Governor Greg Abbott said that he called his opponent Gina Hinojosa to concede the race for governor. [0:05] They lost the governor, they conceded Texas. [0:10] That's just Paxton now. [0:13] Wow. Down goes Paxton! Down goes Paxton! Down goes the Texas GOP! [0:19] It's a new day in America.",
+ "id": "vkFWCM0crbw",
+ "canal": "TheYoungTurks",
+ "canal_id": "UC1yBKRuGpC1tSM73A0ZjYjQ",
+ "bando": "",
+ "titulo": "TEXAS FLIPS BLUE!!!",
+ "fecha": "2026-11-04T05:44:54Z",
+ "vistas": 712617,
+ "likes": 25530,
+ "comentarios": 1480,
+ "dur": 21,
+ "formato": "corto",
+ "x": 16.62,
+ "x_debate": 0.46,
+ "url": "https://www.youtube.com/watch?v=vkFWCM0crbw",
+ "analizado": "2026-12-10T17:53:19-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

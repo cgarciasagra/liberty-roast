@@ -1,0 +1,106 @@
+{
+ "tema": "amenaza y defensa de la soberanía nacional frente a ataques ideológicos y físicos",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Your country is beneath contempt",
+  "visual": "Una ambulancia destruida y quemándose frente a un edificio universitario con grandes ventanales de cristal.",
+  "tipo": "indignacion",
+  "por_que_engancha": "Ataca directamente el orgullo nacional con una declaración desafiante y muestra caos visual desde el primer segundo."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Plano inicial de una ambulancia quemándose con una frase provocativa sobre el país."
+  },
+  {
+   "seg": 3,
+   "funcion": "contexto",
+   "que_pasa": "Imágenes de patrullas policiales tiroteadas y manifestantes con pancartas en el campus."
+  },
+  {
+   "seg": 17,
+   "funcion": "prueba",
+   "que_pasa": "Presentación del escenario universitario y del orador principal hablando a una multitud."
+  },
+  {
+   "seg": 41,
+   "funcion": "escalada",
+   "que_pasa": "Secuencia rápida de amenazas extranjeras, infiltración y ataques violentos en el campus."
+  },
+  {
+   "seg": 112,
+   "funcion": "giro",
+   "que_pasa": "La narrativa cambia hacia la resistencia activa, disparos y la defensa armada."
+  },
+  {
+   "seg": 154,
+   "funcion": "cierre",
+   "que_pasa": "Declaración final contundente con el título de la producción y fecha de estreno."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 128,
+  "cortes_por_10s": 7,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Voz en off profunda, seria y cinematográfica, complementada con diálogos dramáticos de actores."
+ },
+ "recursos": [
+  "efectos de sonido de disparos",
+  "música orquestal de suspense",
+  "títulos en pantalla con tipografía agresiva en rojo y blanco",
+  "metraje de acción rápida tipo tráiler de cine"
+ ],
+ "tono": "bélico, urgente, patriótico y amenazante",
+ "remate": "That's the American way. Run. Hide. Fight. Infidels. Premieres September 16",
+ "que_comentan": "Debates encendidos sobre la seguridad nacional, el patriotismo, la crítica a las ideologías extranjeras y comparaciones con la realidad geopolítica.",
+ "formula": "Abrir con ataque verbal al país + mostrar caos y violencia en instituciones locales + escalar hacia la necesidad de resistencia armada.",
+ "por_que_funciono": "Combina los códigos visuales de los tráilers cinematográficos de acción de Hollywood con temáticas políticas polarizadoras y de alto voltaje emocional.",
+ "chicanas": [
+  {
+   "texto": "Your country is beneath contempt",
+   "autor": "Narrador / Personaje en off",
+   "blanco": "Estados Unidos / Occidente",
+   "minuto": "0:01",
+   "contexto": "Inicio del tráiler cuestionando la dignidad y fortaleza del país.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Genera indignación inmediata en la audiencia patriótica al insultar directamente a la nación."
+  },
+  {
+   "texto": "He is the polar opposite of those brain-dead protesters",
+   "autor": "Personaje secundario",
+   "blanco": "Manifestantes universitarios",
+   "minuto": "0:27",
+   "contexto": "Despreciando a los activistas ideológicos locales en contraste con el protagonista.",
+   "tipo": "apodo",
+   "por_que_funciona": "Conecta con el resentimiento cultural hacia los movimientos de protesta juveniles."
+  },
+  {
+   "texto": "The great Satan America will fall",
+   "autor": "Líder terrorista",
+   "blanco": "Estados Unidos",
+   "minuto": "1:09",
+   "contexto": "Discurso radical dentro del campus tomado por asaltantes.",
+   "tipo": "dato_letal",
+   "por_que_funciona": "Evoca amenazas geopolíticas reales y extremas llevadas al terreno doméstico."
+  }
+ ],
+ "transcripcion": "[0:00] Your country is beneath contempt. [0:04] We who love and serve Allah fought back against the Americans and the Zionists from the scourge of secularism and the lands of unbelief. [0:18] [Laughton University] [0:20] Anyone going to listen to Captain Saunders tomorrow? [0:22] The retired Delta Force soldier with a new book out. [0:26] He's the polar opposite of those brain-dead protesters. [0:31] Given the current climate, should Clayton Saunders even be allowed on campus? [0:33] Mr. Saunders is a close personal friend of Chancellor Friedman. [0:36] This is a decision I cannot fight. [0:38] There are three ways Islam will conquer the West: through immigration, through the wombs of our women, and by using our nation's freedoms against us. [0:52] Are you paying attention? [1:02] In the name of Allah. [1:03] God is great. [1:08] The great Satan America will fall. [1:18] You are infidels. [1:19] The bodies of women are not pure and the men's souls are unclean. [1:24] What makes them so dangerous? [1:26] Their goals are not in this life, but the next. [1:38] In the name of Allah. [1:40] We cannot run or hide from what is coming. [1:43] We have to fight. [1:45] I will be rewarded 10,000 times in the next life. [1:49] When you die, you're nothing. [1:50] Well, one way to find out. [1:54] That's the American way. [1:56] Run. Hide. Fight: Infidels. Premieres September 16.",
+ "id": "sF4OZoLcCD0",
+ "canal": "The Daily Wire",
+ "canal_id": "UCaeO5vkdj5xOQHp4UmIN6dw",
+ "bando": "afin",
+ "titulo": "Run Hide Fight: Infidels | Official Trailer",
+ "fecha": "2026-08-06T14:01:29Z",
+ "vistas": 1448524,
+ "likes": 16625,
+ "comentarios": 3947,
+ "dur": 129,
+ "formato": "corto",
+ "x": 37.44,
+ "x_debate": 1.74,
+ "url": "https://www.youtube.com/watch?v=sF4OZoLcCD0",
+ "analizado": "2026-12-10T17:54:03-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}
