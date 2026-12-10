@@ -115,6 +115,9 @@ def grabar(g, rid, c, sin_voz=False):
     if cortes is not None and os.path.exists(wav):
         os.remove(wav)
     _igualar_clips(partes, g, ref)
+    for (mp3, _), b in zip(partes, g["beats"]):
+        if not sin_voz and mudo(mp3):
+            raise RuntimeError("audio mudo en el bloque '%s' (%s): no se arma el reel" % (b.get("visual"), os.path.basename(mp3)))
     fin = round(t - gap + float((c.get("fx") or {}).get("final", 1.7)), 2)   # 1,7 s de cierre de marca (antes se cortaba seco)
     return partes, palabras, tiempos, fin, voz_id
 
@@ -170,9 +173,15 @@ def _clip_corto(b, rid, i, t, c):
             break
     z = min(dt, pal[fin_idx][2] + 0.2)
     mp3 = os.path.join(SALIDA, "%s-b%02d.mp3" % (rid, i))
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", orig, "-ss", "%.3f" % a, "-to", "%.3f" % z,
+    # 10/12 13:50 — BUG que dejó mudo un reel publicado: con -ss DESPUÉS de -i, los filtros ven el tiempo del audio
+    # ORIGINAL, y el fundido de salida (pensado para el segundo ~10 del recorte) caía en el segundo ~10 del original:
+    # si el recorte arrancaba en el 21, salía todo en silencio. Ahora se busca ANTES de -i (el recorte empieza en 0).
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "%.3f" % a, "-t", "%.3f" % (z - a), "-i", orig,
                     "-af", "loudnorm=I=-15:TP=-1.5,afade=t=out:st=%.3f:d=0.15" % max(0, z - a - 0.15), "-ar", "48000", mp3],
                    check=True, stdin=subprocess.DEVNULL, timeout=120)
+    if mudo(mp3):
+        log("⚠️ El recorte del clip %s salió mudo: uso el corte clásico" % b["clip"])
+        return vp._parte_clip(b, rid, i, t)
     d = duracion(mp3)
     sel = [(w, x - a, y - a) for w, x, y in pal[ini:fin_idx + 1]]
     b["texto_parte"] = " ".join(w for w, _, _ in sel)
@@ -218,3 +227,14 @@ def _igualar_clips(partes, g, ref=None):
             log("🔊 Clip al volumen de la voz (%.1f LUFS)" % objetivo)
         except Exception as e:
             log("No pude igualar el volumen del clip:", str(e)[:100])
+
+
+def mudo(mp3, umbral=-45.0):
+    """True si el audio está en silencio (o casi): nunca puede salir un reel con un tramo mudo."""
+    try:
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-i", mp3, "-af", "volumedetect", "-f", "null", "-"],
+                           capture_output=True, text=True, timeout=120, stdin=subprocess.DEVNULL)
+        m = re.search(r"mean_volume:\s*(-?[\d.]+) dB", r.stderr)
+        return (float(m.group(1)) < umbral) if m else False
+    except Exception:
+        return False
