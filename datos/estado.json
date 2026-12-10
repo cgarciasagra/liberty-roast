@@ -1843,6 +1843,157 @@
    "acreditado": [
     "24h"
    ]
+  },
+  "20261209-221553-the-new-york-times-a-majority-": {
+   "id": "20261209-221553-the-new-york-times-a-majority-",
+   "estado": "pendiente",
+   "creado": "2026-12-09T22:20:15-03:00",
+   "programado": "2026-12-09T22:16:33-03:00",
+   "hora": "22:11",
+   "noticia": {
+    "id": "192ab9bf06",
+    "titulo": "The New York Times. . A majority of the Supreme Court appeared skeptical of the Trump administration’s process for deporting migrants to countries other than their own — but potentially uncertain and split over how courts could respond.",
+    "fuente": "Facebook",
+    "fuentes": [
+     "Facebook",
+     "SCOTUSblog",
+     "AP News",
+     "KXII",
+     "www.fox34.com",
+     "KEYE",
+     "The Washington Post"
+    ],
+    "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPZktmbndzQ1VHak1zd21QNWdRN0JkUnRpZkFPSVgtSDNOUVBJTUJaOUVlQ0JiTVBfWDdQR2R4NHVoNWs2RUVHVDEzN0RSOF9Yd3I4WWhpekpmeUY4emJqa1liQzRJU0Z5OHU5TGpvczg3SjI4eGtzVjRpeXQxTXotWlV1TkdDa01YTEZHUzBmdnJHS2ZPbEJxWWhBY3F1SW9fbEtMWF9nbG1qYmF6bE96VExEQlBnemdhTzBuVQ?oc=5",
+    "tema": "inmigracion"
+   },
+   "guion": {
+    "elegida": 0,
+    "gancho_pantalla": "SENATE RULES AND VOTING DEBATE",
+    "beats": [
+     {
+      "visual": "gancho",
+      "voz": "Democrats and Republicans are offering starkly contrasting views on the future of congressional procedures and voting laws.",
+      "imagen": "auto-states-senate"
+     },
+     {
+      "visual": "clip",
+      "clip": "clip-the-clay-travis-and--20261209-0-0",
+      "parte": 1,
+      "voz": "",
+      "texto_parte": "in 2028. The debate, what we must do, our primary goal as Republicans in Congress, everything we can do to defeat the socialist, to to educate the American public, the dangers of following that destructive ideology, to make sure that we elected Republican president in 2028,",
+      "_nombrados": []
+     },
+     {
+      "visual": "ironia",
+      "voz": "On The Clay Travis and Buck Sexton Show, Senator Ron Johnson stated his concern that potential Democratic majorities could end the filibuster and expand statehood.",
+      "pantalla": "DEBATE OVER SENATE PROCEDURES",
+      "sello": "PERSPECTIVE",
+      "imagen": "auto-united-states-capitol",
+      "extras": [
+       "auto-united-states-capitol-3"
+      ]
+     },
+     {
+      "visual": "clip",
+      "clip": "clip-the-clay-travis-and--20261209-0-0",
+      "parte": 2,
+      "voz": "",
+      "texto_parte": "not a Democrat, because if a Democrat president joins these majorities in the House and the Senate, they eliminate the filibuster, they pack the Supreme Court, turn the DC Puerto Rico into states, they nationalize elections with automatic registration, mail and balding, no ID, no citizen ship checks, game over. I mean that they accomplish their goal of turning America into one-party nation.",
+      "_nombrados": [
+       [
+        46.2,
+        "nombre:Puerto Rico"
+       ]
+      ]
+     },
+     {
+      "visual": "titular",
+      "voz": "Supporters of these legislative and voting reforms maintain that eliminating procedural hurdles and granting statehood to D.C. and Puerto Rico strengthens democratic representation.",
+      "titular": "Contrasting Perspectives on Institutional Reform and Voting Rights",
+      "imagen": "auto-voting-booth"
+     },
+     {
+      "visual": "pregunta",
+      "voz": "Should institutional norms like the Senate filibuster be preserved, or should voting and statehood access be expanded through reform?",
+      "pantalla": "PRESERVE PROCEDURAL NORMS OR EXPAND REFORM?"
+     }
+    ],
+    "caption": "During an appearance on The Clay Travis and Buck Sexton Show, Senator Ron Johnson voiced concerns regarding potential Democratic changes to Senate rules, court composition, and election laws. Proponents of these reforms contend that updating procedures and expanding statehood provides essential representation and access. How should Congress balance tradition with institutional reform?",
+    "hashtags": [
+     "#Congress",
+     "#SenateRules",
+     "#Filibuster",
+     "#VotingRights",
+     "#USPolitics"
+    ],
+    "titulo_youtube": "Debate Over Senate Procedures, Filibuster, and Voting Access",
+    "es_humor": false,
+    "foto_que_falta": "Senator Ron Johnson during a Senate hearing",
+    "_nota_calidad": 5.0
+   },
+   "estilo": {
+    "tono": "cargada_futbolera",
+    "gancho": "dato_shock",
+    "cierre": "dedicatoria",
+    "duracion": "corto",
+    "angulo": "clip",
+    "argentina": false,
+    "imagenes": "con"
+   },
+   "motor_guion": "gemini-3.7-flash",
+   "voz": "gemini:Sadachbia",
+   "tema_visual": "diario",
+   "duracion": 76.52,
+   "potencial": 0.811,
+   "caption": "During an appearance on The Clay Travis and Buck Sexton Show, Senator Ron Johnson voiced concerns regarding potential Democratic changes to Senate rules, court composition, and election laws. Proponents of these reforms contend that updating procedures and expanding statehood provides essential representation and access. How should Congress balance tradition with institutional reform?\n\n📰 Source: Facebook, SCOTUSblog, AP News\n🎧 Audio: The Clay Travis and Buck Sexton Show · Dec 9, 2026\n🎧 Audio: The Clay Travis and Buck Sexton Show · Dec 9, 2026\n🇦🇷 Roasted from Argentina · an outsider's take on American politics\n\n#Congress #SenateRules #Filibuster #Trump #RoastedByLiberty",
+   "titulo_youtube": "Debate Over Senate Procedures, Filibuster, and Voting Access",
+   "trial": false,
+   "musica": "slick.mp3",
+   "brazos": [
+    [
+     "tema",
+     "inmigracion"
+    ],
+    [
+     "tono",
+     "cargada_futbolera"
+    ],
+    [
+     "gancho_tipo",
+     "dato_shock"
+    ],
+    [
+     "cierre",
+     "dedicatoria"
+    ],
+    [
+     "duracion",
+     "largo"
+    ],
+    [
+     "hora",
+     "22:11"
+    ],
+    [
+     "voz",
+     "gemini:Sadachbia"
+    ],
+    [
+     "tema_visual",
+     "diario"
+    ],
+    [
+     "angulo",
+     "clip"
+    ],
+    [
+     "imagenes",
+     "con"
+    ]
+   ],
+   "prueba": false,
+   "portada": false,
+   "issue": 24
   }
  },
  "brazos": {
@@ -1877,7 +2028,7 @@
    "diario": {
     "ok": 0.20629999999999998,
     "mal": 0.19369999999999998,
-    "usos": 2
+    "usos": 3
    },
    "neon": {
     "ok": 0.0917,
@@ -1904,7 +2055,7 @@
    "largo": {
     "ok": 3.6485999999999996,
     "mal": 0.9514,
-    "usos": 4,
+    "usos": 5,
     "sembrado": true
    },
    "extendido": {
@@ -1950,7 +2101,7 @@
    "cargada_futbolera": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    }
   },
   "gancho_tipo": {
@@ -1962,7 +2113,7 @@
    "dato_shock": {
     "ok": 0.3823,
     "mal": 0.41769999999999996,
-    "usos": 2
+    "usos": 3
    },
    "mientras_tanto": {
     "ok": 0.0,
@@ -1999,7 +2150,7 @@
    "dedicatoria": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    }
   },
   "voz": {
@@ -2022,6 +2173,11 @@
     "ok": 0.0,
     "mal": 0.0,
     "usos": 0
+   },
+   "gemini:Sadachbia": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 1
    }
   },
   "tema": {
@@ -2034,6 +2190,11 @@
     "ok": 0.5750000000000001,
     "mal": 0.625,
     "usos": 3
+   },
+   "inmigracion": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 1
    }
   },
   "hora": {
@@ -2071,6 +2232,11 @@
     "ok": 0.1782,
     "mal": 0.2218,
     "usos": 1
+   },
+   "22:11": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 1
    }
   },
   "angulo": {
@@ -2092,7 +2258,7 @@
    "clip": {
     "ok": 2.8731999999999998,
     "mal": 1.1268,
-    "usos": 6,
+    "usos": 7,
     "sembrado": true
    },
    "antes_ahora": {
@@ -2110,7 +2276,7 @@
    "con": {
     "ok": 1.2651999999999999,
     "mal": 1.5347999999999997,
-    "usos": 9
+    "usos": 10
    }
   }
  },
@@ -2155,7 +2321,8 @@
   "43bffb196a",
   "d931b38e35",
   "fa79398468",
-  "dc1410a426"
+  "dc1410a426",
+  "192ab9bf06"
  ],
  "placas": {
   "placa-20261207-022637-chuck-schumer-announces-": {
@@ -2567,6 +2734,11 @@
    "texto": "Chuck Schumer looking nervous",
    "n": 1,
    "ultima": "2026-12-08T01:04:45-03:00"
+  },
+  "senator ron johnson during a senate hearing": {
+   "texto": "Senator Ron Johnson during a Senate hearing",
+   "n": 1,
+   "ultima": "2026-12-09T22:15:53-03:00"
   }
  },
  "fotos_demanda": {
