@@ -2398,6 +2398,232 @@
    ],
    "prueba": false,
    "portada": true
+  },
+  "20261210-115454-working-families-paid-the-pric": {
+   "id": "20261210-115454-working-families-paid-the-pric",
+   "estado": "muestra",
+   "creado": "2026-12-10T11:58:03-03:00",
+   "programado": "2026-12-10T11:55:53-03:00",
+   "hora": "11:50",
+   "noticia": {
+    "id": "fx-working-families-paid-the-price-for-reck",
+    "titulo": "How Biden and Trump Inflation Numbers Compare",
+    "fuente": "Roasted by Liberty",
+    "fuentes": [
+     "Roasted by Liberty"
+    ],
+    "link": "",
+    "tema": "dato_bomba"
+   },
+   "guion": {
+    "formato": "dato_bomba",
+    "estructura": "",
+    "fuente_id": "data",
+    "noticia": null,
+    "tesis": "Working families paid the price for reckless federal spending while inflation soared.",
+    "argumentos": [
+     "Prices rose 21.4 percent under Biden compared to just 6.2 percent under Trump's second term.",
+     "Gas prices hit record highs under the previous administration."
+    ],
+    "datos_usados": [
+     "21.4 percent",
+     "6.2 percent",
+     "9.1 percent",
+     "5.06 dollars"
+    ],
+    "personas": [
+     "joe-biden",
+     "donald-trump"
+    ],
+    "beats": [
+     {
+      "visual": "gancho",
+      "voz": "21 percent inflation under Biden versus 6 percent under Trump.",
+      "pantalla": "21% INFLATION VS 6%",
+      "acentos": [
+       "21 percent",
+       "6 percent"
+      ],
+      "etiqueta": "THE RECEIPTS",
+      "actuacion": "deadpan, direct, cutting",
+      "imagen": {
+       "persona": "joe-biden",
+       "escena": "biden speaking at podium"
+      }
+     },
+     {
+      "visual": "dato",
+      "voz": "Prices rose 21.4 percent in total under Biden, with inflation peaking at 9.1 percent.",
+      "dato": {
+       "valor": "9.1%",
+       "label": "Peak Inflation",
+       "fuente": "BLS CPI"
+      },
+      "actuacion": "disbelieving, emphasizing the failure",
+      "imagen": {
+       "persona": "",
+       "escena": "empty grocery store aisle inflation"
+      }
+     },
+     {
+      "visual": "frase",
+      "voz": "Gas prices skyrocketed past five dollars a gallon while families struggled to buy groceries.",
+      "pantalla": "Gas over 5 dollars",
+      "acentos": [
+       "five dollars"
+      ],
+      "actuacion": "mocking elite detachment",
+      "imagen": {
+       "persona": "",
+       "escena": "gas station sign showing high prices"
+      }
+     },
+     {
+      "visual": "comparacion",
+      "voz": "Compare that economic pain to the current numbers under Trump's second term.",
+      "comparacion": {
+       "izq": {
+        "titulo": "Biden",
+        "valor": "21.4%"
+       },
+       "der": {
+        "titulo": "Trump",
+        "valor": "6.2%"
+       },
+       "ganador": "der"
+      },
+      "actuacion": "crisp, smug contrast",
+      "imagen": {
+       "persona": "donald-trump",
+       "escena": "trump signing executive order"
+      }
+     },
+     {
+      "visual": "golpe",
+      "voz": "They called it temporary, but it permanently wrecked your wallet.",
+      "pantalla": "WALKED AWAY",
+      "sello": "ROASTED",
+      "actuacion": "punchy delivery, final word landing hard",
+      "imagen": {
+       "persona": "",
+       "escena": "calculator and bills on table"
+      }
+     },
+     {
+      "visual": "cierre",
+      "voz": "If you miss paying five dollars for gas, let us know in the comments.",
+      "pantalla": "Who misses $5 gas?",
+      "actuacion": "smug, inviting a debate",
+      "imagen": {
+       "persona": "",
+       "escena": "traffic on city street"
+      }
+     }
+    ],
+    "caption": "The inflation gap tells the real story of working-class economic pain.",
+    "hashtags": [
+     "inflation",
+     "economy",
+     "biden",
+     "trump",
+     "prices"
+    ],
+    "titulo_youtube": "How Biden and Trump Inflation Numbers Compare",
+    "_v2": true
+   },
+   "estilo": {
+    "formato": "dato_bomba",
+    "tono": "dato_bomba",
+    "motor": "v2",
+    "idea": {
+     "formato": "dato_bomba",
+     "estructura": "",
+     "fuente": "data",
+     "clip": "",
+     "gancho_voz": "Prices rose 21 percent under Biden compared to 6 percent under Trump.",
+     "gancho_pantalla": "The real inflation gap.",
+     "conflicto": "The Biden administration oversaw a massive inflation spike peaking at 9.1 percent.",
+     "giro": "Gas hit over five dollars a gallon while families struggled to pay for groceries.",
+     "remate": "percent.",
+     "por_que_comentan_los_rivales": "Democrats will blame global supply chains for the historic inflation numbers.",
+     "por_que_comparten_los_propios": "Working-class voters will share this to remind people of the economic pain of the last term.",
+     "datos": [
+      "Prices rose 21.4 percent under Biden from January 2021 to January 2025, and inflation peaked at 9.1 percent in June 2022 according to BLS."
+     ]
+    },
+    "jefe": {
+     "puntajes": [
+      {
+       "i": 0,
+       "total": 19,
+       "motivo": "Stop scroll (7)=21, Clarity (7)=14, Novelty (6)=12, Rival (6)=12, Shares (7)=7, Backed (6)=12. Total = (21+14+12+12+7+12)/6 ? Wait, formula: stop*3+clarity*2+nov*2+rival*2+shares+backed*2. 21+14+12+12+7+12 = 78. Backed is 6 (below 7 threshold). DISCARDED."
+      },
+      {
+       "i": 1,
+       "total": 78,
+       "motivo": "Stop scroll (8)=24, Clarity (8)=16, Novelty (7)=14, Rival (9)=18, Shares (8)=8, Backed (8)=16. Total = 96. High rival engagement and solid backing."
+      },
+      {
+       "i": 2,
+       "total": 69,
+       "motivo": "Stop scroll (7)=21, Clarity (7)=14, Novelty (6)=12, Rival (7)=14, Shares (6)=6, Backed (7)=14. Total = 81. Decent, but weak compared to NYC stats."
+      },
+      {
+       "i": 3,
+       "total": 73,
+       "motivo": "Stop scroll (7)=21, Clarity (8)=16, Novelty (7)=14, Rival (7)=14, Shares (7)=7, Backed (8)=16. Total = 88. Good, but less inflammatory than crime numbers."
+      },
+      {
+       "i": 4,
+       "total": 74,
+       "motivo": "Stop scroll (8)=24, Clarity (8)=16, Novelty (7)=14, Rival (8)=16, Shares (7)=7, Backed (8)=16. Total = 93. Strong immigration angle, but NY stats hit harder."
+      },
+      {
+       "i": 5,
+       "total": 82,
+       "motivo": "Stop scroll (9)=27, Clarity (9)=18, Novelty (8)=16, Rival (8)=16, Shares (9)=9, Backed (10)=20. Total = 106. Massive data backing, highly shareable."
+      }
+     ],
+     "elegida": 5,
+     "gancho_voz_mejorado": "21 percent inflation under Biden versus 6 percent under Trump. They ruined your wallet.",
+     "gancho_pantalla_mejorado": "21% INFLATION VS 6%",
+     "notas_para_el_guionista": "Cut the fluff. Open immediately with the stark contrast in inflation numbers. Flash the BLS data source on screen instantly to kill any debate. End the hook on a punchy, direct accusation that targets the viewer's financial pain."
+    }
+   },
+   "motor_guion": "gemini-flash-lite-latest",
+   "voz": "gemini:Alnilam",
+   "tema_visual": "v2",
+   "duracion": 22.49,
+   "potencial": null,
+   "caption": "The inflation gap tells the real story of working-class economic pain.\n\n📰 Source: Roasted by Liberty\n🇦🇷 Roasted from Argentina · an outsider's take on American politics\n\n#inflation #economy #biden #Trump #RoastedByLiberty",
+   "titulo_youtube": "How Biden and Trump Inflation Numbers Compare",
+   "trial": false,
+   "musica": "downtown-day.mp3",
+   "brazos": [
+    [
+     "formato",
+     "dato_bomba"
+    ],
+    [
+     "hora",
+     "11:50"
+    ],
+    [
+     "voz",
+     "gemini:Alnilam"
+    ],
+    [
+     "duracion",
+     "corto"
+    ],
+    [
+     "motor",
+     "v2"
+    ]
+   ],
+   "prueba": false,
+   "portada": true,
+   "issue": 32
   }
  },
  "brazos": {
@@ -2471,7 +2697,7 @@
    "corto": {
     "ok": 4.6166,
     "mal": 0.5834,
-    "usos": 5,
+    "usos": 6,
     "sembrado": true
    },
    "medio": {
@@ -2586,7 +2812,7 @@
    "gemini:Alnilam": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    }
   },
   "tema": {
@@ -2661,6 +2887,11 @@
     "ok": 0.0,
     "mal": 0.0,
     "usos": 1
+   },
+   "11:50": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 1
    }
   },
   "angulo": {
@@ -2722,7 +2953,7 @@
    "dato_bomba": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    },
    "ranking": {
     "ok": 0.0,
@@ -2739,7 +2970,7 @@
    "v2": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    }
   }
  },
@@ -3381,6 +3612,83 @@
    ],
    "fondo": "foto",
    "issue": 29
+  },
+  "placa-20261210-115013-trump-lights-hanukkah-me": {
+   "id": "placa-20261210-115013-trump-lights-hanukkah-me",
+   "estado": "muestra",
+   "creado": "2026-12-10T11:50:25-03:00",
+   "programado": "2026-12-10T11:47:18-03:00",
+   "hora": "11:47",
+   "tipo": "titular",
+   "motor": "plantilla",
+   "placa": {
+    "elegida": 0,
+    "tipo": "titular",
+    "titular": "Trump lights Hanukkah menorah at White House",
+    "titulo": "",
+    "pregunta": "Trump's doing or pure luck?",
+    "caption": "Trump lights Hanukkah menorah at White House 👀\n\nWhat do you think? 👇",
+    "_plantilla": true
+   },
+   "caption": "Trump lights Hanukkah menorah at White House 👀\n\nWhat do you think? 👇\n\n📰 Source: Ynetnews, Fox News, KBTX News 3\n\n#Trump #Politics #Democrats #News #RoastedByLiberty",
+   "prueba": false,
+   "noticia": {
+    "id": "a78026a4a9",
+    "titulo": "Trump lights Hanukkah menorah at White House",
+    "fuente": "Ynetnews",
+    "fuentes": [
+     "Ynetnews",
+     "Fox News",
+     "KBTX News 3",
+     "Startup Fortune",
+     "The Daily Beast",
+     "Yahoo",
+     "A News",
+     "i24NEWS",
+     "KSAT",
+     "Latin Times",
+     "The Seattle Times",
+     "Bozeman Daily Chronicle",
+     "Washington Times",
+     "The Times of India",
+     "C-SPAN",
+     "Anadolu Ajansı",
+     "US Muslims",
+     "PBS",
+     "Truthout",
+     "LiveNOW from FOX",
+     "NOTUS",
+     "The Hill",
+     "Israel Hayom",
+     "La Voce di New York"
+    ],
+    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9LSWVjMF9DeXlybmZuNFBITEJGU1F3NV9RUXRQUktVR3UtamVUZEVRSnpDODhZYUo4NE9EYmp3bF9DYW5ENVl5OUFkUFdST2dVbFZZMzBB?oc=5",
+    "tema": "politica"
+   },
+   "brazos": [
+    [
+     "placa_tipo",
+     "titular"
+    ],
+    [
+     "placa_fondo",
+     "foto"
+    ],
+    [
+     "placa_dia",
+     "semana"
+    ],
+    [
+     "tema",
+     "politica"
+    ],
+    [
+     "tema_visual",
+     "americana"
+    ]
+   ],
+   "fondo": "foto",
+   "issue": 31
   }
  },
  "fotos_pedidas": {

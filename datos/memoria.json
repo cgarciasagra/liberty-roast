@@ -19,6 +19,29 @@
    ],
    "formato": "cuento",
    "fuente": "N7"
+  },
+  {
+   "id": "20261210-115454-working-families-paid-the-pric",
+   "fecha": "2026-12-10T11:58:03-03:00",
+   "estado": "muestra",
+   "gancho": "21 percent inflation under Biden versus 6 percent under Trump.",
+   "tesis": "Working families paid the price for reckless federal spending while inflation soared.",
+   "argumentos": [
+    "Prices rose 21.4 percent under Biden compared to just 6.2 percent under Trump's second term.",
+    "Gas prices hit record highs under the previous administration."
+   ],
+   "datos": [
+    "21.4 percent",
+    "6.2 percent",
+    "9.1 percent",
+    "5.06 dollars"
+   ],
+   "personas": [
+    "joe-biden",
+    "donald-trump"
+   ],
+   "formato": "dato_bomba",
+   "fuente": "data"
   }
  ]
 }
