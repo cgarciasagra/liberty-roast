@@ -240,6 +240,11 @@ def verificar(g, noticia, dur_tipo, c):
         _cc = _cl.catalogo()
         fuente += " " + " ".join(" ".join([_cc[b["clip"]]["texto"], _cc[b["clip"]].get("contexto_antes", ""), _cc[b["clip"]].get("contexto_despues", "")])
                                  for b in beats if b.get("visual") == "clip" and b.get("clip") in _cc)
+        # 09/12: el nombre del programa y de la radio ("AM 750", "107.9") y todo lo dicho al aire del fragmento elegido cuentan
+        # como fuente: antes un número del nombre de la radio hacía rechazar el guion y el reel de las 21:30 no salió
+        _ids = {b.get("clip") for b in beats if b.get("visual") == "clip"} | {noticia.get("clip_obligatorio")}
+        fuente += " " + " ".join(" ".join(str(_cc[k].get(x, "")) for x in ("canal", "tema", "texto", "contexto_antes", "contexto_despues"))
+                                 for k in _ids if k in _cc)
     except Exception:
         pass
     if noticia.get("clip_obligatorio") and not any(b.get("visual") == "clip" and b.get("clip") == noticia["clip_obligatorio"] for b in beats):
@@ -311,6 +316,7 @@ def verificar(g, noticia, dur_tipo, c):
     lo, hi = DUR_PALABRAS[dur_tipo]
     if _usados:   # con audio real el reel se estira lo que haga falta: no se corta lo bueno
         hi = max(hi, int(_pal_clip * 1.3))
+        lo = max(int(lo * 0.45), lo - _pal_clip)     # el audio real ocupa tiempo: nuestra voz necesita menos palabras
     if palabras < lo * 0.75 or palabras > hi * 1.15:
         prob.append("The voiceover has %d words and a '%s' reel needs between %d and %d." % (palabras, dur_tipo, lo, hi))
     from . import clips as _clips
