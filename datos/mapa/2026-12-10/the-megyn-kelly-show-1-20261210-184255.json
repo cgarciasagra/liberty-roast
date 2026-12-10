@@ -1,0 +1,99 @@
+{
+"id": "the-megyn-kelly-show-1-20261210-184255",
+"fecha": "2026-12-10T18:42:55-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 10, 2026",
+"resumen": "Megyn Kelly criticizes government surveillance and tracking of American journalists who criticized the Iran war, specifically calling out NSC officials like Sebastian Gorka and discussing responses from Marco Rubio and Matt Taibbi.",
+"hablantes": [
+{
+"nombre": "Megyn Kelly",
+"rol": "Host"
+},
+{
+"nombre": "Matt Taibbi",
+"rol": "Guest"
+}
+],
+"argumentos": [
+{
+"tesis": "The U.S. government should not track or investigate American journalists and citizens for criticizing foreign wars.",
+"quien": "Megyn Kelly",
+"postura": "neutral",
+"datos_citados": [
+"nine Americans"
+]
+},
+{
+"tesis": "The NSC counterterrorism office is using methods similar to USAID and State Department disinformation projects against domestic critics.",
+"quien": "Matt Taibbi",
+"postura": "neutral",
+"datos_citados": [
+"1947"
+]
+}
+],
+"momentos": [
+{
+"inicio": "00:08",
+"fin": "00:23",
+"quien": "Megyn Kelly",
+"cita": "We're allowed in the United States of America to criticize our government. We're allowed to criticize a war we didn't want and were promised we weren't going to get. And we're allowed to do that without our government chastising us and launching full blown tasks for task forces on us to figure out how we're being amplified.",
+"tipo": "outrage",
+"tema": "Government surveillance of critics",
+"por_que_explota": "It targets government overreach and defends free speech against state surveillance, infuriating anti-censorship audiences.",
+"respuesta_posible": "Expose the deep state tracking journalists just for questioning foreign wars.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 8.0,
+"fin_s": 23.0,
+"clip": "clip-the-megyn-kelly-show-1-20261210-1842-0"
+},
+{
+"inicio": "06:36",
+"fin": "06:58",
+"quien": "Megyn Kelly",
+"cita": "Now, no one disputes that the nine Americans, Americans, I say, were tracked by their own government because of their criticisms of the Iran war. That's effed up. OK, that'll they've admitted that they're the ones obviously leaking it to the press.",
+"tipo": "outrage",
+"tema": "Government tracking American citizens",
+"por_que_explota": "Directly highlights the betrayal of citizens by their own administration over war dissent.",
+"respuesta_posible": "Call out the blatant weaponization of national security agencies against domestic dissidents.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 396.0,
+"fin_s": 418.0,
+"clip": "clip-the-megyn-kelly-show-1-20261210-1843-1"
+},
+{
+"inicio": "12:54",
+"fin": "13:16",
+"quien": "Megyn Kelly",
+"cita": "You do need to know, Mr. Secretary, that you've got a couple of rogue idiots working for you within the NSC. You know that. I don't have to tell you what a moron Sebastian Gorka is. He's become a caricature of himself. And, you know, he's running around such a bad guy, a badass, whatever. This is, okay, this is our current head of the Directorate of Counterterrorism within the NSC.",
+"tipo": "jab",
+"tema": "Criticism of Sebastian Gorka",
+"por_que_explota": "Calls out a prominent administration figure directly, creating high drama and political theater.",
+"respuesta_posible": "Highlight how incompetent personnel end up running crucial national security directorates.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 774.0,
+"fin_s": 796.0
+},
+{
+"inicio": "19:46",
+"fin": "20:17",
+"quien": "Megyn Kelly",
+"cita": "He's somebody who used to beg us to come on Fox News primetime. He used to beg. All he wanted was a little airtime and to be a star. And that's how Trump got to know him, obviously. And then everyone started moving away from him because he got crazy.",
+"tipo": "jab",
+"tema": "Exposing ego and media climbing",
+"por_que_explota": "Deconstructs a known political pundit turned official by exposing their past desperation for media attention.",
+"respuesta_posible": "Show how media clout-chasers end up in government positions abusing power.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1186.0,
+"fin_s": 1217.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

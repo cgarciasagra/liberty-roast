@@ -1,0 +1,92 @@
+{
+"id": "the-megyn-kelly-show-4-20261210-184438",
+"fecha": "2026-12-10T18:44:38-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 10, 2026",
+"resumen": "Megyn Kelly discusses two major stories: the leaked text messages and photos involving Anthony Fauci, and the massive bombshell development in the J.P. Morgan sexual harassment lawsuit where witnesses recanted their false affidavits.",
+"hablantes": [
+"Megyn Kelly (the host)",
+"Matt Taibbi (a guest)",
+"Dave Ehrenberg (a guest)"
+],
+"argumentos": [
+{
+"tesis": "Public officials like Anthony Fauci display extreme hubris and narcissism, believing their private actions and texts will never face public scrutiny.",
+"quien": "Megyn Kelly",
+"postura": "neutral",
+"datos_citados": []
+},
+{
+"tesis": "Chirayu Rana suborned perjury and filed false statements in his lawsuit against J.P. Morgan, which should result in severe criminal charges.",
+"quien": "Megyn Kelly",
+"postura": "neutral",
+"datos_citados": [
+"18 U.S. Code Section 1622"
+]
+}
+],
+"momentos": [
+{
+"inicio": "03:55",
+"fin": "04:14",
+"quien": "Megyn Kelly",
+"cita": "So to me, it is evidence of his narcissism, his hubris, thinking that he wouldn't have to comply with a FOIA.",
+"tipo": "outrage",
+"tema": "Hubris of public officials regarding FOIA",
+"por_que_explota": "Fires up anti-establishment audiences by portraying bureaucratic arrogance and entitlement.",
+"respuesta_posible": "Highlighting how elite bureaucrats operate above accountability and transparency rules.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 235.0,
+"fin_s": 254.0,
+"clip": "clip-the-megyn-kelly-show-4-20261210-1844-0"
+},
+{
+"inicio": "13:03",
+"fin": "13:18",
+"quien": "Megyn Kelly",
+"cita": "I mean, you never see something like this. Never. It's so unusual. And so at least two people have committed perjury and he has suborned perjury and made clearly false allegations in his complaint.",
+"tipo": "outrage",
+"tema": "Perjury in corporate sexual harassment lawsuit",
+"por_que_explota": "Exposes a corrupt, fabricated legal plot that ruins innocent lives, outraging people about judicial system manipulation.",
+"respuesta_posible": "Demanding immediate criminal prosecution for fabricated workplace allegations.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 783.0,
+"fin_s": 798.0,
+"clip": "clip-the-megyn-kelly-show-4-20261210-1844-1"
+},
+{
+"inicio": "18:40",
+"fin": "18:59",
+"quien": "Megyn Kelly",
+"cita": "This needs to be punished severely, given what he tried to put her through. I mean, he wanted her behind bars. I don't know what this woman did to set this guy off on such a rampage against her, But it certainly wasn't what he's alleging.",
+"tipo": "outrage",
+"tema": "Vicious retaliation and false legal accusations",
+"por_que_explota": "Highlights malicious abuse of the legal system to ruin a professional colleague.",
+"respuesta_posible": "Calling out bad-faith actors who weaponize false accusations for personal and financial destruction.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1120.0,
+"fin_s": 1139.0
+},
+{
+"inicio": "02:05",
+"fin": "02:18",
+"quien": "Megyn Kelly",
+"cita": "Matt Taibbi, what say you about the Fauci love affair, allegedly, reportedly?",
+"tipo": "jab",
+"tema": "Fauci leaked text messages and relationship",
+"por_que_explota": "Drags high-profile public figures into salacious gossip, outraging critics of COVID-era officials.",
+"respuesta_posible": "Exposing the hypocrisy and bizarre personal behavior of supposedly serious public health bureaucrats.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 125.0,
+"fin_s": 138.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

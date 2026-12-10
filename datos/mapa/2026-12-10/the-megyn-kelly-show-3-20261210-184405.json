@@ -1,0 +1,101 @@
+{
+"id": "the-megyn-kelly-show-3-20261210-184405",
+"fecha": "2026-12-10T18:44:05-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 10, 2026",
+"resumen": "Megyn Kelly and Matt Taibbi discuss newly leaked documents exposing government censorship programs, attacks on the media, and a bizarre Daily Caller report detailing Anthony Fauci's text messages and alleged affair with his assistant.",
+"hablantes": [
+"Megyn Kelly (host)",
+"Matt Taibbi (guest)"
+],
+"argumentos": [
+{
+"tesis": "The government and intelligence community have continuously operated backdoor censorship and information control regimes under different names.",
+"quien": "Matt Taibbi",
+"postura": "anti_trump",
+"datos_citados": [
+"Information Resilience Council",
+"Global Engagement Center",
+"Disinformation Governance Board"
+]
+}
+],
+"momentos": [
+{
+"inicio": "14:15",
+"fin": "15:05",
+"quien": "Megyn Kelly",
+"cita": "How many times when you come on the show have I introduced you as hello bello and you said greetings bellissima because you know that's what platonic colleagues do...",
+"tipo": "humor",
+"tema": "Fauci's leaked text messages and romantic nicknames",
+"por_que_explota": "Combines political scandal with absurd, cringe-worthy personal revelations that go viral instantly.",
+"respuesta_posible": "Fauci's taxpayer-funded romance is the cringe gift that keeps on giving.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 855.0,
+"fin_s": 905.0,
+"clip": "clip-the-megyn-kelly-show-3-20261210-1844-0"
+},
+{
+"inicio": "20:00",
+"fin": "20:22",
+"quien": "Megyn Kelly",
+"cita": "And of course, he responds, nice feet, which is the worst flirting ever, ever, ever, ever. It's terrible. This should be in the worst flirting hall of fame.",
+"tipo": "humor",
+"tema": "Fauci's caw-handed flirting and foot pictures",
+"por_que_explota": "Pure internet comedy material that mocks a previously untouchable pandemic czar.",
+"respuesta_posible": "Never forget Anthony Fauci entering the Worst Flirting Hall of Fame.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 1200.0,
+"fin_s": 1222.0,
+"clip": "clip-the-megyn-kelly-show-3-20261210-1844-1"
+},
+{
+"inicio": "01:33",
+"fin": "02:12",
+"quien": "Megyn Kelly",
+"cita": "This is so creepy. I mean, so the state has got this thing. Homeland Security tried to have that other thing. Now we've got the White House... This is very creepy and it really is. It's un-American.",
+"tipo": "outrage",
+"tema": "government censorship and cognitive advantage office",
+"por_que_explota": "Outrages anti-censorship viewers by highlighting government overreach and un-American speech policing.",
+"respuesta_posible": "Expose the deep state's endless appetite for controlling what you say and think.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 93.0,
+"fin_s": 132.0
+},
+{
+"inicio": "16:40",
+"fin": "17:15",
+"quien": "Megyn Kelly",
+"cita": "Meanwhile, the alleged affair partner got a $250 gift card to Barney's. What the F? And it goes on with all these weird selfies, Matt.",
+"tipo": "outrage",
+"tema": "Fauci's Christmas gifts vs wife's gift",
+"por_que_explota": "Highlights hypocrisy and bizarre personal behavior of a heavily scrutinized public figure.",
+"respuesta_posible": "Your tax dollars at work: buying designer gifts for the special assistant.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1000.0,
+"fin_s": 1035.0
+},
+{
+"inicio": "06:47",
+"fin": "07:05",
+"quien": "Megyn Kelly",
+"cita": "I guarantee you he knows Seb Gorka is a fool. And the last thing he's going to tolerate is to be humiliated by these two losers over there who think they're little James Bond characters.",
+"tipo": "fight",
+"tema": "criticism of NSC and government officials",
+"por_que_explota": "Attacks bureaucratic arrogance directly, making great fodder for anti-establishment commentary.",
+"respuesta_posible": "When unelected bureaucrats play James Bond with your free speech.",
+"nota": 8,
+"se_entiende_solo": false,
+"inicio_s": 407.0,
+"fin_s": 425.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,42 @@
+{
+"id": "the-megyn-kelly-show-5-20261210-184456",
+"fecha": "2026-12-10T18:44:56-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 10, 2026",
+"resumen": "Megyn Kelly and her guest discuss the legal fallout of a fabricated sexual harassment and workplace claim against a female executive, highlighting perjury, defamation countersuits, and the dangers of false accusations.",
+"hablantes": [
+"Megyn Kelly (the host)",
+"Dave (a guest)"
+],
+"argumentos": [
+{
+"tesis": "False accusers who fabricate workplace claims and suborn perjury should face severe legal and financial consequences through defamation countersuits.",
+"quien": "Megyn Kelly",
+"postura": "neutral",
+"datos_citados": [
+"22 million dollar payday"
+]
+}
+],
+"momentos": [
+{
+"inicio": "03:03",
+"fin": "03:46",
+"quien": "the host",
+"cita": "I remember when this first came out before these witnesses recanted they were talking about the oral sex and the crying and like that didn't really pass the smell test especially when you saw this guy who looks like you know, a nerd and someone who, you know, probably total nerd, right? Like he's all of a sudden this big stud who's getting just abused by this more powerful woman at work. It didn't really pass the smell test. And she's beautiful. She's beautiful. I would submit this guy had some sort of fixation with her. It was the opposite. He had the hots for her and she probably didn't pay him the time of day. And somehow he decided to ruin this poor woman and almost got away with it.",
+"tipo": "outrage",
+"tema": "Absurd false harassment claims and fixation",
+"por_que_explota": "It calls out the absurdity of a fraudulent MeToo-style claim and targets the bad faith actor attempting to ruin an innocent career.",
+"respuesta_posible": "Expose the weaponization of workplace harassment claims and demand accountability for false accusers.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 183.0,
+"fin_s": 226.0,
+"clip": "clip-the-megyn-kelly-show-5-20261210-1844-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

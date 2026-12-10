@@ -1,0 +1,91 @@
+{
+"id": "the-megyn-kelly-show-2-20261210-184330",
+"fecha": "2026-12-10T18:43:30-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 10, 2026",
+"resumen": "Megyn Kelly y Matt Taibbi exponen las operaciones de censura y control de información del gobierno a través de USAID, criticando las narrativas falsas sobre la financiación extranjera a podcasters y respondiendo a los ataques de Alan Dershowitz sobre la cobertura de Israel.",
+"hablantes": [
+"Megyn Kelly (the host)",
+"Matt Taibbi (a guest)"
+],
+"argumentos": [
+{
+"tesis": "Foreign governments or bots do not provide meaningful revenue or advertising income to major American independent podcasters.",
+"quien": "Megyn Kelly",
+"postura": "neutral",
+"datos_citados": [
+"80 percent Americans"
+]
+},
+{
+"tesis": "USAID covertly operated censorship and counter-disinformation programs domestically alongside the State Department and DHS.",
+"quien": "Matt Taibbi",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "10:10",
+"fin": "10:35",
+"quien": "the host",
+"cita": "shame on him because he knows very well I don't run around chasing clicks. And if I did, I certainly would have been pursuing would not have been pursuing criticism of Trump, the war and Israel, honestly, which has done nothing but rain a shitstorm down on me.",
+"tipo": "fight",
+"tema": "defending media integrity against false accusations",
+"por_que_explota": "Direct confrontation calling out industry peers for falsely accusing podcasters of selling out for clicks.",
+"respuesta_posible": "Defend true independent journalism against smear campaigns from mainstream establishment figures.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 610.0,
+"fin_s": 635.0,
+"clip": "clip-the-megyn-kelly-show-2-20261210-1843-0"
+},
+{
+"inicio": "07:05",
+"fin": "07:33",
+"quien": "the host",
+"cita": "what they've come up with is a cock-eyed, ridiculous, invented way of investigating American media personalities and media companies in a way that would be otherwise illegal. So they can't do this.",
+"tipo": "outrage",
+"tema": "illegal government surveillance of media",
+"por_que_explota": "Furious pushback against government overreach and unconstitutional surveillance of independent journalists.",
+"respuesta_posible": "Expose how federal agencies weaponize bogus investigations to silence dissenting voices.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 425.0,
+"fin_s": 453.0,
+"clip": "clip-the-megyn-kelly-show-2-20261210-1843-1"
+},
+{
+"inicio": "17:35",
+"fin": "17:53",
+"quien": "the host",
+"cita": "USAID, which, as most people know, is mostly shuttered in early 2025. This organization, we were told, is helping suffering children in Africa. Elon is terrible because under Doge, he shut it down. This is why they accuse him of being like a child murderer.",
+"tipo": "sarcasm",
+"tema": "USAID shutdown and media narrative",
+"por_que_explota": "Sarcastic takedown of the mainstream media narrative defending bloated foreign aid agencies.",
+"respuesta_posible": "Expose how the establishment defends corrupt foreign aid operations under the guise of charity.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1055.0,
+"fin_s": 1073.0
+},
+{
+"inicio": "01:45",
+"fin": "01:57",
+"quien": "the host",
+"cita": "I would submit to you this person is too dumb to work in government at all. And that's saying something.",
+"tipo": "jab",
+"tema": "government official competence and intelligence",
+"por_que_explota": "Outrages viewers by mocking the blatant incompetence of government officials running censorship operations.",
+"respuesta_posible": "Highlight the absurdity of bureaucrats trying to censor independent media while lacking basic logic.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 105.0,
+"fin_s": 117.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

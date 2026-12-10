@@ -1,0 +1,73 @@
+{
+"id": "the-megyn-kelly-show-0-20261210-184227",
+"fecha": "2026-12-10T18:42:27-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 10, 2026",
+"resumen": "Megyn Kelly reacts to a Free Press report revealing that a National Security Council unit tracked her, Tucker Carlson, and other media personalities for 18 months, accusing them of being amplified by foreign adversaries to profit off anti-war stances.",
+"hablantes": [
+"Megyn Kelly (The host)",
+"Ron Dermer (A guest/former Israeli ambassador)",
+"Sean Chenoweth (A guest/NSC official)"
+],
+"argumentos": [
+{
+"tesis": "The NSC tracking American podcasters critical of foreign wars is a violation of free speech and constitutional rights.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"9 media personalities tracked over an 18-month period",
+"23.5 million dollars a year estimated income for Tucker Carlson"
+]
+}
+],
+"momentos": [
+{
+"inicio": "09:50",
+"fin": "10:10",
+"quien": "the host",
+"cita": "Well fuck right off Because if you do a single fucking thing to interfere with my commentary or any of those others you have violated this thing that we happen to love called the First Amendment.",
+"tipo": "outrage",
+"tema": "First Amendment rights vs NSC surveillance",
+"por_que_explota": "Directly threatens and curses out government officials for violating free speech, hitting a major populist nerve.",
+"respuesta_posible": "The First Amendment isn't a suggestion, Seb. Keep your hands off independent media.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 590.0,
+"fin_s": 610.0,
+"clip": "clip-the-megyn-kelly-show-0-20261210-1842-0"
+},
+{
+"inicio": "06:30",
+"fin": "06:44",
+"quien": "the host",
+"cita": "OK, can I just say, like, who gives a shit? OK, so people here oppose war and adversaries around the world who don't like us then reuse those clips.",
+"tipo": "jab",
+"tema": "Government tracking anti-war commentators",
+"por_que_explota": "It dismisses government surveillance and narrative control with sharp humor, outraging state department bureaucrats.",
+"respuesta_posible": "Drop the badge, Chenoweth. Since when is criticizing foreign wars a national security threat?",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 390.0,
+"fin_s": 404.0,
+"clip": "clip-the-megyn-kelly-show-0-20261210-1842-1"
+},
+{
+"inicio": "19:53",
+"fin": "20:16",
+"quien": "the host",
+"cita": "Guess what? Here's a big shock for you, Mr. Chenoweth. That's our Right. As Americans, I think you need to go back to school and bone up on exactly what we're doing. We're allowed in the United States of America to criticize our government.",
+"tipo": "contradiction",
+"tema": "Right to criticize the US government",
+"por_que_explota": "Highlights the absurd overreach of intelligence officials targeting domestic critics under the guise of counter-propaganda.",
+"respuesta_posible": "Imagine working in the US government and forgetting what the Bill of Rights actually says.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1193.0,
+"fin_s": 1216.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
