@@ -47,8 +47,8 @@ def _cuerpo(r, url_video):
             "silencio": "Si no respondés en %d minutos, se publica solo." % c["aprobacion"]["minutos_silencio"],
             "automatico": "Modo automático: se publica solo."}[c["aprobacion"]["modo"]]
     n = r["noticia"]
-    guion = "\n".join("%d. [%s] %s" % (i + 1, b["visual"], b["voz"]) for i, b in enumerate(r["guion"]["beats"]))
-    _vs = [b["voz"] for b in r["guion"]["beats"]]
+    guion = "\n".join("%d. [%s] %s" % (i + 1, b.get("visual", ""), b.get("voz") or b.get("cita") or "") for i, b in enumerate(r["guion"]["beats"]))
+    _vs = [b.get("voz") or "" for b in r["guion"]["beats"]]
     _tr = en_castellano(_vs + [r["caption"]])
     es = (["", "**🇦🇷 En castellano (solo para vos, no se publica):**", "```"] +
           ["%d. %s" % (i + 1, t) for i, t in enumerate(_tr[:-1])] + ["", "Publicación: " + _tr[-1], "```"]) if _tr else []
