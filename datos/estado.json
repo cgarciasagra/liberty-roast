@@ -2166,6 +2166,238 @@
    "portada": true,
    "issue": 25,
    "motivo_descarte": "imagenes en un tercio de la pantalla\r\n\r\nEl jue, 10 dic 2026, 8:34, github-actions[bot] ***@***.***>\r\nescribió:\r\n\r\n> Assigned #25 <https://github.com/cgarciasagra/liberty-roast/issues/25> to\r\n> @cgarciasagra <https://github.com/cgarciasagra>.\r\n>\r\n> —\r\n> Reply to this email directly, view it on GitHub"
+  },
+  "20261210-113508-a-california-judge-appointed-b": {
+   "id": "20261210-113508-a-california-judge-appointed-b",
+   "estado": "muestra",
+   "creado": "2026-12-10T11:39:09-03:00",
+   "programado": "2026-12-10T11:37:35-03:00",
+   "hora": "11:32",
+   "noticia": {
+    "id": "94659ff71f",
+    "titulo": "An Open Letter to Gavin Newsom…",
+    "fuente": "Daily Kos",
+    "fuentes": [
+     "Daily Kos",
+     "The Seattle Times",
+     "Benzinga",
+     "New York Post",
+     "CalMatters",
+     "News From The States",
+     "We Got This Covered"
+    ],
+    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBBMVdWUHQxOURxcGRtd3dWNXFzc0VNVGlGWkNCTUs4VnprUDBpSU5qd2NLaXVqMGFFdWhhVktXR25BZ1M4U0d2TGlDWlFzdk14N3RNTTRQa1B5OGpPQXFwX3JxOUpJRTBiYWhwUlhMLWNLelE?oc=5",
+    "tema": "politica"
+   },
+   "guion": {
+    "formato": "cuento",
+    "estructura": "",
+    "fuente_id": "N7",
+    "noticia": 7,
+    "tesis": "A California judge appointed by Gavin Newsom kept his job despite driving drunk and slurring through DUI cases.",
+    "argumentos": [
+     "A California judge appointed by Gavin Newsom repeatedly called out sick and drove drunk.",
+     "He slurred his way through DUI cases and called people Mr. Booze while intoxicated on the bench.",
+     "Instead of being fired, he gets to keep his job."
+    ],
+    "datos_usados": [
+     "A California judge appointed by Gov. Gavin Newsom repeatedly called out sick, drove drunk, and slurred his way through DUI cases."
+    ],
+    "personas": [
+     "gavin-newsom"
+    ],
+    "beats": [
+     {
+      "visual": "gancho",
+      "voz": "This California judge drove completely drunk on the bench and kept his job.",
+      "pantalla": "Drunk judge keeps job.",
+      "acentos": [
+       "drunk",
+       "job"
+      ],
+      "etiqueta": "UNBELIEVABLE",
+      "actuacion": "deadpan, cold, aggressive",
+      "imagen": {
+       "persona": "gavin-newsom",
+       "escena": ""
+      }
+     },
+     {
+      "visual": "frase",
+      "voz": "A judge appointed by Governor Gavin Newsom repeatedly called out sick and drove drunk.",
+      "pantalla": "Appointed by Newsom",
+      "acentos": [
+       "drove drunk"
+      ],
+      "actuacion": "disbelief",
+      "imagen": {
+       "persona": "",
+       "escena": "california court room gavel"
+      }
+     },
+     {
+      "visual": "frase",
+      "voz": "While completely intoxicated during trials, he slurred his way through DUI cases and called people Mr. Booze.",
+      "pantalla": "Called people Mr. Booze",
+      "acentos": [
+       "Mr. Booze"
+      ],
+      "actuacion": "mocking",
+      "imagen": {
+       "persona": "",
+       "escena": "empty courtroom bench"
+      }
+     },
+     {
+      "visual": "dato",
+      "voz": "And what was the actual penalty for flagrantly violating the law while presiding over it?",
+      "dato": {
+       "valor": "0",
+       "label": "Days fired",
+       "fuente": "State records"
+      },
+      "actuacion": "sharp pause",
+      "imagen": {
+       "persona": "",
+       "escena": "law books gavel"
+      }
+     },
+     {
+      "visual": "frase",
+      "voz": "Regular citizens lose their licenses for a fraction of that reckless behavior.",
+      "pantalla": "Rules for thee",
+      "acentos": [
+       "reckless"
+      ],
+      "actuacion": "smug",
+      "imagen": {
+       "persona": "",
+       "escena": "highway traffic police"
+      }
+     },
+     {
+      "visual": "golpe",
+      "voz": "Tenure.",
+      "pantalla": "Just tenure.",
+      "sello": "ROASTED",
+      "actuacion": "dry, punchy final word",
+      "imagen": {
+       "persona": "",
+       "escena": "california state capitol"
+      }
+     },
+     {
+      "visual": "cierre",
+      "voz": "If you think state appointees should face actual accountability, tell me why he's still there.",
+      "pantalla": "Should he keep his job?",
+      "actuacion": "direct challenge",
+      "imagen": {
+       "persona": "",
+       "escena": "courthouse exterior"
+      }
+     }
+    ],
+    "caption": "A California judge appointed by Gavin Newsom drove drunk on the bench and gets to keep his job.",
+    "hashtags": [
+     "#california",
+     "#newsom",
+     "#politics",
+     "#accountability"
+    ],
+    "titulo_youtube": "Drunk California judge keeps his job after slurring through DUI cases",
+    "_v2": true
+   },
+   "estilo": {
+    "formato": "cuento",
+    "motor": "v2",
+    "idea": {
+     "formato": "cuento",
+     "estructura": "gancho-ironia-dato-remate",
+     "fuente": "N7",
+     "clip": "",
+     "gancho_voz": "A California judge called people Mr. Booze while completely drunk on the bench.",
+     "gancho_pantalla": "Drunk judge keeps job.",
+     "conflicto": "A judge appointed by Gavin Newsom repeatedly called out sick, drove drunk, and slurred through DUI cases.",
+     "giro": "And the punishment? He gets to keep his job.",
+     "remate": "Tenure.",
+     "por_que_comentan_los_rivales": "They will defend judicial independence while ignoring blatant intoxication.",
+     "por_que_comparten_los_propios": "It proves the absolute rot of accountability in state-appointed positions.",
+     "datos": [
+      "A California judge appointed by Gov. Gavin Newsom repeatedly called out sick, drove drunk, and slurred his way through DUI cases."
+     ]
+    },
+    "jefe": {
+     "puntajes": [
+      {
+       "i": 0,
+       "total": 19,
+       "motivo": "Strong stop_scroll and high engagement potential, backed well by the transcript statement."
+      },
+      {
+       "i": 1,
+       "total": 21,
+       "motivo": "Solid scores across the board. High outrage factor, clear narrative, fully backed by the source fact."
+      },
+      {
+       "i": 2,
+       "total": 18,
+       "motivo": "Good local news angle, strong rival and share potential, backed by the guest's testimony."
+      },
+      {
+       "i": 3,
+       "total": 14,
+       "motivo": "A bit abstract, but backed by the stated claim on MeidasTouch."
+      },
+      {
+       "i": 4,
+       "total": 12,
+       "motivo": "Too vague on specifics. Fails to generate strong differentiation from what we always say."
+      },
+      {
+       "i": 5,
+       "total": 17,
+       "motivo": "Solid factual base on the 29,000 removals, clear conflict with legacy media narratives."
+      }
+     ],
+     "elegida": 1,
+     "gancho_voz_mejorado": "This California judge drove completely drunk on the bench and kept his job.",
+     "gancho_pantalla_mejorado": "Drunk judge keeps job.",
+     "notas_para_el_guionista": "Cut straight to the hypocrisy of state-appointed accountability. Make the delivery ice cold and aggressive. Zero fluff, hammer the punchline."
+    }
+   },
+   "motor_guion": "gemini-3.5-flash-lite",
+   "voz": "gemini:Alnilam",
+   "tema_visual": "v2",
+   "duracion": 27.89,
+   "potencial": 0.7815,
+   "caption": "A California judge appointed by Gavin Newsom drove drunk on the bench and gets to keep his job.\n\n📰 Source: Daily Kos, The Seattle Times, Benzinga\n🇦🇷 Roasted from Argentina · an outsider's take on American politics\n\n#california #newsom #politics #Trump #RoastedByLiberty",
+   "titulo_youtube": "Drunk California judge keeps his job after slurring through DUI cases",
+   "trial": true,
+   "musica": "downtown-day.mp3",
+   "brazos": [
+    [
+     "formato",
+     "cuento"
+    ],
+    [
+     "hora",
+     "11:32"
+    ],
+    [
+     "voz",
+     "gemini:Alnilam"
+    ],
+    [
+     "duracion",
+     "corto"
+    ],
+    [
+     "motor",
+     "v2"
+    ]
+   ],
+   "prueba": false,
+   "portada": true
   }
  },
  "brazos": {
@@ -2239,7 +2471,7 @@
    "corto": {
     "ok": 4.6166,
     "mal": 0.5834,
-    "usos": 4,
+    "usos": 5,
     "sembrado": true
    },
    "medio": {
@@ -2350,6 +2582,11 @@
     "ok": 0.0,
     "mal": 0.0,
     "usos": 1
+   },
+   "gemini:Alnilam": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 1
    }
   },
   "tema": {
@@ -2416,6 +2653,11 @@
     "usos": 1
    },
    "10:00": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 1
+   },
+   "11:32": {
     "ok": 0.0,
     "mal": 0.0,
     "usos": 1
@@ -2490,7 +2732,14 @@
    "cuento": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
+   }
+  },
+  "motor": {
+   "v2": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 1
    }
   }
  },
@@ -3055,6 +3304,83 @@
    ],
    "fondo": "foto",
    "issue": 28
+  },
+  "placa-20261210-113221-trump-lights-hanukkah-me": {
+   "id": "placa-20261210-113221-trump-lights-hanukkah-me",
+   "estado": "muestra",
+   "creado": "2026-12-10T11:32:27-03:00",
+   "programado": "2026-12-10T11:32:07-03:00",
+   "hora": "11:32",
+   "tipo": "titular",
+   "motor": "plantilla",
+   "placa": {
+    "elegida": 0,
+    "tipo": "titular",
+    "titular": "Trump lights Hanukkah menorah at White House",
+    "titulo": "",
+    "pregunta": "Trump's doing or pure luck?",
+    "caption": "Trump lights Hanukkah menorah at White House 👀\n\nWhat do you think? 👇",
+    "_plantilla": true
+   },
+   "caption": "Trump lights Hanukkah menorah at White House 👀\n\nWhat do you think? 👇\n\n📰 Source: Ynetnews, Fox News, KBTX News 3\n\n#Trump #Politics #Democrats #News #RoastedByLiberty",
+   "prueba": false,
+   "noticia": {
+    "id": "a78026a4a9",
+    "titulo": "Trump lights Hanukkah menorah at White House",
+    "fuente": "Ynetnews",
+    "fuentes": [
+     "Ynetnews",
+     "Fox News",
+     "KBTX News 3",
+     "Startup Fortune",
+     "The Daily Beast",
+     "Yahoo",
+     "A News",
+     "i24NEWS",
+     "KSAT",
+     "Latin Times",
+     "The Seattle Times",
+     "Bozeman Daily Chronicle",
+     "Washington Times",
+     "The Times of India",
+     "C-SPAN",
+     "Anadolu Ajansı",
+     "US Muslims",
+     "PBS",
+     "Truthout",
+     "LiveNOW from FOX",
+     "NOTUS",
+     "The Hill",
+     "Israel Hayom",
+     "La Voce di New York"
+    ],
+    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9LSWVjMF9DeXlybmZuNFBITEJGU1F3NV9RUXRQUktVR3UtamVUZEVRSnpDODhZYUo4NE9EYmp3bF9DYW5ENVl5OUFkUFdST2dVbFZZMzBB?oc=5",
+    "tema": "politica"
+   },
+   "brazos": [
+    [
+     "placa_tipo",
+     "titular"
+    ],
+    [
+     "placa_fondo",
+     "foto"
+    ],
+    [
+     "placa_dia",
+     "semana"
+    ],
+    [
+     "tema",
+     "politica"
+    ],
+    [
+     "tema_visual",
+     "diario"
+    ]
+   ],
+   "fondo": "foto",
+   "issue": 29
   }
  },
  "fotos_pedidas": {
