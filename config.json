@@ -271,7 +271,14 @@
       "corto": 4.0
     },
     "_ventaja": "Sin ventaja: la primera prueba de 1:47 se hizo larga para tan poco movimiento. El aprendizaje decide entre corto, medio y largo (máx. 1 minuto).",
-    "_duraciones": "segundos aproximados de cada tipo. 'largo' (más de 1 minuto) es el que suma para la monetización de TikTok y de YouTube."
+    "_duraciones": "segundos aproximados de cada tipo. 'largo' (más de 1 minuto) es el que suma para la monetización de TikTok y de YouTube.",
+    "radio_primero": false,
+    "clip_nota_urgente": 9,
+    "formato_por_horario": {
+      "10:00": "antes_ahora",
+      "14:30": "clip"
+    },
+    "_formato_por_horario": "09/12: mañana = golpe de datos (herencia contra hoy, el formato que más rindió), mediodía = fragmento de radio comentado; el resto de los horarios los elige el aprendizaje. Para sacarlo: borrar 'formato_por_horario'."
   },
   "meta": {
     "version": "v27.0",
