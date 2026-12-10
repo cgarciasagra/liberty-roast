@@ -2627,7 +2627,7 @@
   },
   "20261210-135928-paying-just-one-dollar-in-fede": {
    "id": "20261210-135928-paying-just-one-dollar-in-fede",
-   "estado": "pendiente",
+   "estado": "publicado",
    "creado": "2026-12-10T14:03:29-03:00",
    "programado": "2026-12-10T14:30:00-03:00",
    "hora": "14:30",
@@ -2819,7 +2819,7 @@
    "potencial": null,
    "caption": "The left loves to lecture about paying a fair share while half the country pays nothing at all.\n\n📰 Source: The Clay Travis and Buck Sexton Show, podcast\n🎧 Audio: The Clay Travis and Buck Sexton Show, podcast · Dec 10, 2026\n🇦🇷 Roasted from Argentina · an outsider's take on American politics\n\n#taxes #economics #podcast #Trump #RoastedByLiberty",
    "titulo_youtube": "Clay Travis Exposes Who Actually Pays Federal Income Tax",
-   "trial": true,
+   "trial": false,
    "musica": "downtown-day.mp3",
    "brazos": [
     [
@@ -2845,7 +2845,16 @@
    ],
    "prueba": false,
    "portada": true,
-   "issue": 33
+   "issue": 33,
+   "aprobado_por_silencio": true,
+   "media_id": "18121299440120069",
+   "permalink": "https://www.instagram.com/reel/DgxzbRlTjFp/",
+   "facebook_id": "1463160145883579",
+   "facebook_post_id": "1397537823453235_122099548971578426",
+   "youtube_id": "sfV-EAgGjkA",
+   "youtube_t": "2026-12-10T15:32:11-03:00",
+   "publicado": "2026-12-10T15:32:13-03:00",
+   "respuestas": 0
   }
  },
  "brazos": {
@@ -5204,11 +5213,11 @@
   "la IA decidió no responder (agresivo)": 1
  },
  "comentarios_ultimo": {
-  "publicaciones": 4,
+  "publicaciones": 5,
   "nuevos": 0,
   "respondidos": 0,
-  "errores_lectura": 0,
-  "t": "2026-12-10T13:57:28-03:00"
+  "errores_lectura": 1,
+  "t": "2026-12-10T15:32:20-03:00"
  },
  "vistos_v4": true
 }
