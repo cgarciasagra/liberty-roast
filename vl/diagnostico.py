@@ -68,6 +68,27 @@ def _main():
         else:
             print("  — sin %s (opcional: más cupo gratis)" % _k)
 
+    print("\n== Dibujos (Cloudflare) ==")
+    try:
+        from . import dibujos
+        if not dibujos.activo():
+            print("  — sin CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN: los bloques sin foto usan la del bloque anterior")
+        else:
+            d = dibujos.escena_en_ingles('Congress passed another spending bill while grocery prices keep climbing')
+            print("  ✓ escena:", d)
+            k = dibujos.dibujar(d) if d else None
+            if k:
+                from . import bancos, github
+                ruta = os.path.join(bancos.RAIZ, bancos.catalogo()[k]["archivo"])
+                print("  ✓ dibujo generado:", k)
+                if github.activo():
+                    a = github.subir_asset(ruta)
+                    github.avisar("🎨 Prueba de dibujo (no se publica)", "![dibujo](%s)\n\nEscena: %s" % (a["browser_download_url"], d))
+            else:
+                print("  ✗ no se pudo generar el dibujo")
+    except Exception as e:
+        print("  ✗ dibujos:", e)
+
     print("\n== Voz ==")
     try:
         from . import voz
