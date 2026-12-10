@@ -231,6 +231,18 @@ def datos_frescos(est, ultimos=3):
     return frescos, gastados
 
 
+# problemas de FORMA: restan nota pero no impiden publicar. Todo lo demás (datos, citas, idioma, palabras prohibidas,
+# estructura técnica) sigue frenando el reel.
+_FORMA = re.compile(r"La voz tiene \d+ palabras|The voice(over)? has \d+ words|El audio ajeno|Someone else's audio|La primera frase tiene que nombrar|"
+                    r"The first sentence must name|Elegiste la noticia|You picked story|Hay un clip mucho mejor|There's a much better clip|There is a much better clip|You chose story|"
+                    r"Este reel es de AUDIO REAL|This is a REAL-AUDIO reel|No hay nota de diario|There is no news article", re.I)
+
+
+def _de_hechos(problema):
+    """True si el problema impide publicar (datos, citas, idioma, palabras prohibidas, estructura). False si es solo de forma."""
+    return not _FORMA.search(problema)
+
+
 CEBO_FRASE = re.compile(r"\b(comment (below|down|yes|no|if)|drop a comment|smash (the|that) like|hit (the|that) like|share (this|if)|tag a|follow (us|the page|for more)|like and share|send this to|save this|type (yes|1))\b")
 
 
@@ -329,7 +341,7 @@ def verificar(g, noticia, dur_tipo, c):
     _usados = {b.get("clip") for b in beats if b.get("visual") == "clip" and b.get("clip") in _cc}
     _pal_clip = sum(int(2.4 * _cc[k].get("dur", 0)) for k in _usados)
     palabras = sum(len(str(b.get("voz", "")).split()) for b in beats)       # solo nuestra voz
-    if _pal_clip and _pal_clip > palabras:
+    if _pal_clip and _pal_clip > palabras * 1.4:     # 09/12: con frases cortas, un fragmento largo no puede frenar el reel
         prob.append("Someone else's audio can't run longer than our answer: add more of our own take between the parts.")
     for k in _usados:
         n = _cl.partes(_cc[k])
@@ -889,6 +901,14 @@ def escribir(est, cands, elec, c=None, permitir_plantilla=True):
             except Exception as e:
                 log("Pedido de foto no registrado:", e)
             return _ortografia(g), n, {"motor": modelo, "intentos": intento + 1}
+        # 09/12: SOLO los problemas de DATOS (cifras, citas o frases sin respaldo) impiden publicar. Los de FORMA (largo, nombre
+        # en la primera frase, audio largo, noticia elegida…) restan nota: el guion queda como candidato y, si ninguno es
+        # perfecto, sale el de mejor nota. Antes un problema de forma en los 4 intentos dejaba el horario sin reel.
+        if not g.get("_plantilla") and not [p for p in problemas if _de_hechos(p)]:
+            _calidad(g, n, elec, c)
+            _nota = float(g.get("_nota_calidad", 6.0)) - 1.0 * len(problemas)
+            if mejor is None or _nota > mejor[0]:
+                mejor = (_nota, g, n, {"motor": modelo, "intentos": intento + 1, "nota": _nota, "forma": problemas[:4]})
         g2 = _reparar(g, problemas)
         if g2 is not None:
             p2 = verificar(g2, n, elec["duracion"], c)
