@@ -4,7 +4,8 @@ Orden de búsqueda (todas libres para reutilizar con crédito):
   1. fotos/ propias del repo (las que pone el dueño, p. ej. fotos/pablo-duggan.jpg)
   2. Wikidata: la foto oficial de la persona (propiedad P18), si la entidad es un periodista/político
   3. Commons: la categoría con su nombre ("Category:Pablo Duggan")
-  4. Wikipedia y búsqueda en Commons (lo que ya hacía vl.bancos.foto_persona)
+  4. Openverse: fotos libres de Flickr (organismos públicos, fotógrafos), Wikimedia y otros, en una sola búsqueda
+  5. Wikipedia y búsqueda en Commons (lo que ya hacía vl.bancos.foto_persona)
 Cada candidata la mira la IA y tiene que confirmar que es ESA persona; si no confirma, no se usa.
 
 NO se sacan fotos de Instagram, X, Facebook ni LinkedIn: tienen derechos de autor del fotógrafo o del medio, y
@@ -41,6 +42,11 @@ OFICIOS = re.compile(r"periodist|journalist|presentador|conductor|locutor|column
                      r"congress|representative|governor|mayor|secretary|anchor", re.I)
 
 
+def _limpio(q):
+    """vl.bancos busca primero "Nombre Argentina": el país no es parte del nombre."""
+    return re.sub(r"\s+argentina$", "", (q or "").strip(), flags=re.I)
+
+
 def _info_archivo(nombre_archivo, bancos):
     """URL, página y crédito de un archivo de Commons, solo si la licencia es libre."""
     j = requests.get("https://commons.wikimedia.org/w/api.php", headers=bancos.UA, timeout=30,
@@ -59,6 +65,7 @@ def _info_archivo(nombre_archivo, bancos):
 
 def motor_wikidata(bancos):
     def _wikidata(q):
+        q = _limpio(q)
         for lang in ("es", "en"):
             r = requests.get("https://www.wikidata.org/w/api.php", headers=bancos.UA, timeout=30,
                              params={"action": "wbsearchentities", "search": q, "language": lang, "format": "json", "limit": 4}).json()
@@ -78,6 +85,7 @@ def motor_wikidata(bancos):
 
 def motor_categoria(bancos):
     def _categoria(q):
+        q = _limpio(q)
         r = requests.get("https://commons.wikimedia.org/w/api.php", headers=bancos.UA, timeout=30,
                          params={"action": "query", "list": "categorymembers", "cmtitle": "Category:" + q.strip(),
                                  "cmtype": "file", "cmlimit": 12, "format": "json"}).json()
@@ -90,6 +98,34 @@ def motor_categoria(bancos):
                 break
         return out or None
     return _categoria
+
+
+def motor_openverse(bancos):
+    """Openverse (Creative Commons / WordPress): fotos libres de Flickr, Wikimedia y otros sitios en una sola búsqueda.
+    Solo licencias que permiten uso comercial y modificación (el canal monetiza y el video recorta la foto):
+    CC0, dominio público, CC BY y CC BY-SA. El apellido tiene que estar en el título o las etiquetas de la foto."""
+    def _openverse(q):
+        q = _limpio(q)
+        r = requests.get("https://api.openverse.org/v1/images/", headers=bancos.UA, timeout=30,
+                         params={"q": q, "license_type": "commercial,modification", "page_size": 20, "mature": "false"})
+        if r.status_code != 200:
+            return None
+        apellido = norm(q).split()[-1]
+        out = []
+        for x in r.json().get("results", []):
+            texto = norm(" ".join([x.get("title") or ""] + [t.get("name", "") for t in (x.get("tags") or []) if isinstance(t, dict)]))
+            if apellido not in texto or min(x.get("width") or 0, x.get("height") or 0) < 500:
+                continue
+            lic = ("%s %s" % ((x.get("license") or "").upper(), x.get("license_version") or "")).strip()
+            if not re.match(r"^(CC0|PDM|BY|BY-SA)\b", lic):
+                continue
+            autor = bancos._limpiar(x.get("creator") or "", 40) or "autor desconocido"
+            out.append({"url": x.get("url"), "pagina": x.get("foreign_landing_url"),
+                        "credito": "Foto: %s · %s vía Openverse (CC %s)" % (autor, (x.get("provider") or "").capitalize(), lic)})
+            if len(out) >= 4:
+                break
+        return out or None
+    return _openverse
 
 
 def buscar(nombre):
@@ -108,7 +144,7 @@ def buscar(nombre):
             pass
         from vl.imagenes import menos_usada
         return menos_usada(hechas)
-    for motores in ((motor_wikidata(bancos), motor_categoria(bancos)), None):
+    for motores in ((motor_wikidata(bancos), motor_categoria(bancos), motor_openverse(bancos)), None):
         try:
             if motores:
                 k = bancos._bajar(nombre, bancos.catalogo(), motores=motores, persona=nombre)
