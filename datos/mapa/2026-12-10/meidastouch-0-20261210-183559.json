@@ -1,0 +1,78 @@
+{
+"id": "meidastouch-0-20261210-183559",
+"fecha": "2026-12-10T18:35:59-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "The host discusses Donald Trump's bizarre speech at the FBI National Academy in Quantico, where he was given an honorary badge, ranted about genetics, architecture, walls, and wheels, and downplayed the Epstein transparency bill. The episode also covers J.D. Vance defending Trump after midterm losses and Jamie Raskin demanding Kash Patel testify over cyber attacks.",
+"hablantes": [
+"the host (MeidasTouch host)"
+],
+"argumentos": [
+{
+"tesis": "Donald Trump's interference in the NVIDIA board and markets caused severe economic instability and a stock drop.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"Dow dropped 1,000 points today",
+"Trump Media down over 90 percent",
+"World Liberty Financial down 90 percent"
+]
+},
+{
+"tesis": "J.D. Vance claims that midterm losses are the fault of congressional members, not Donald Trump, because Trump won a popular vote majority.",
+"quien": "J.D. Vance",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "14:42",
+"fin": "15:14",
+"quien": "Donald Trump",
+"cita": "A wall is never obsolete and a wheel is never obsolete. They might be the only two things that will never get obsolete.",
+"tipo": "outrage",
+"tema": "Trump's absurd claim about walls and wheels",
+"por_que_explota": "It is completely incoherent and detached from modern technological reality, making it prime mockery material for anti-Trump reels.",
+"respuesta_posible": "Next he'll tell us the wheel is woke and the ancient Egyptians invented the border wall.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 882.0,
+"fin_s": 914.0,
+"clip": "clip-meidastouch-0-20261210-1836-0"
+},
+{
+"inicio": "02:19",
+"fin": "02:32",
+"quien": "Donald Trump",
+"cita": "He was shot. Well, the reason he was shot, you know, a lot of the a lot of the pharmaceutical products don't work. They don't work very well. The bullet works very well.",
+"tipo": "outrage",
+"tema": "Trump's bizarre logic on pharmaceuticals and bullets",
+"por_que_explota": "It's a shocking and darkly absurd statement coming from a former president, equating medical drugs with getting shot.",
+"respuesta_posible": "Leave it to Trump to endorse getting shot over taking medicine.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 139.0,
+"fin_s": 152.0,
+"clip": "clip-meidastouch-0-20261210-1836-1"
+},
+{
+"inicio": "07:51",
+"fin": "08:16",
+"quien": "Donald Trump",
+"cita": "The 296 newest graduates of the FBI National Academy. Now I'm one of you, I guess. I don't know. Do I have the same status?",
+"tipo": "humor",
+"tema": "Trump getting an honorary FBI agent badge",
+"por_que_explota": "It highlights the sycophancy of Kash Patel making Trump an 'honorary agent' and Trump playing dress-up at a tiny desk.",
+"respuesta_posible": "Participation trophies for felons is a new low for the FBI.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 471.0,
+"fin_s": 496.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
