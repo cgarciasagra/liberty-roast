@@ -254,7 +254,7 @@ const B = S.beats.map((b,i)=>{
     aj(g,940,b.img&&b.img_tipo==='recorte'?290:640,190,70);
   } else if(v==='titular'){
     const p=h('div','papel');
-    p.appendChild(h('div','cab',esc(b.medio||S.fuente_corta||'Diario')+'<span>TODAY</span>'));
+    p.appendChild(h('div','cab',esc(b.medio||S.fuente_corta||'Diario')+'<span>'+esc(b.fecha_nota||'TODAY')+'</span>'));
     const t=h('div','tit','<mark>'+esc(b.titular||b.voz)+'</mark>'); p.appendChild(t);
     if(b.pie) p.appendChild(h('div','pie',esc(b.pie)));
     c.appendChild(p); o.p=p; o.mark=t.querySelector('mark'); aj(t,800,520,68,40);
