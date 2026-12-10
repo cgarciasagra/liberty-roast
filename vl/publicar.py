@@ -6,12 +6,28 @@ modo "subir":     sube el reel recién producido a GitHub y te abre un aviso (Is
 modo "publicar":  lee tus respuestas y publica en Instagram, Facebook (y YouTube Shorts si está activo) los aprobados cuya hora llegó.
 Respuestas en el Issue:  publicar · ahora · descartar: motivo  (el motivo se le pasa a la IA para que no lo repita)
 """
-import os, sys, re, datetime, traceback
+import os, sys, re, json, datetime, traceback
 from .comun import SALIDA, cfg, leer_estado, guardar_estado, ahora, iso, desde_iso, log
 from . import github, meta, youtube
 
 APROBAR = re.compile(r"^\s*(publicar|publicalo|ok|okey|si|sí|dale|aprobado|aprobar|ahora)\b", re.I)
 DESCARTAR = re.compile(r"^\s*(descartar|descartalo|no|rechazar|borrar)\b", re.I)
+
+
+def en_castellano(textos):
+    """Solo para el aviso al dueño (que no domina el inglés): traducción al castellano de lo que se va a publicar.
+    Nunca se publica: el video, la placa y el texto de la publicación siguen 100% en inglés. Si la IA no responde, el aviso
+    sale igual sin la traducción."""
+    try:
+        from . import guion
+        r, _m = guion._gemini("Traducí al castellano rioplatense, claro y fiel, cada texto de esta lista. Respondé solo JSON "
+                              '{"t": ["...", ...]} con la misma cantidad y el mismo orden.\n' + json.dumps(textos, ensure_ascii=False),
+                              cfg(), sistema="Sos traductor del inglés al castellano. Respondés solo JSON.")
+        t = r.get("t") or []
+        return t if len(t) == len(textos) else []
+    except Exception as e:
+        log("Sin traducción para el aviso:", str(e)[:120])
+        return []
 
 
 def _cuerpo(r, url_video):
@@ -22,6 +38,10 @@ def _cuerpo(r, url_video):
             "automatico": "Modo automático: se publica solo."}[c["aprobacion"]["modo"]]
     n = r["noticia"]
     guion = "\n".join("%d. [%s] %s" % (i + 1, b["visual"], b["voz"]) for i, b in enumerate(r["guion"]["beats"]))
+    _vs = [b["voz"] for b in r["guion"]["beats"]]
+    _tr = en_castellano(_vs + [r["caption"]])
+    es = (["", "**🇦🇷 En castellano (solo para vos, no se publica):**", "```"] +
+          ["%d. %s" % (i + 1, t) for i, t in enumerate(_tr[:-1])] + ["", "Publicación: " + _tr[-1], "```"]) if _tr else []
     return "\n".join([
         "### 🎬 [Ver el video](%s)" % url_video, "",
         "**Sale:** %s a las %s · **Duración:** %.0f s · **Guion:** %s · **Tono:** %s · **Voz:** %s%s" % (
@@ -29,7 +49,7 @@ def _cuerpo(r, url_video):
             (r["voz"].split(":", 1)[1] + " (Google)") if r["voz"].startswith("gemini:") else r["voz"].split("-")[-1].replace("Neural", ""), " · **Trial reel**" if r.get("trial") else ""),
         "", "**📰 Noticia:** [%s](%s) — %s (%d diarios)" % (n["titulo"], n.get("link") or "#", n["fuente"], len(n.get("fuentes") or [1])),
         "", "**Guion:**", "```", guion, "```",
-        "**Texto de la publicación:**", "```", r["caption"], "```", "---",
+        "**Texto de la publicación:**", "```", r["caption"], "```"] + es + ["---",
         "Revisá que el dato sea correcto antes de que salga. Respondé: `publicar` · `ahora` · `descartar: motivo`", "", "_%s_" % nota])
 
 

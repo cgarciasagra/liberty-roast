@@ -302,6 +302,15 @@ def producir(prueba=False, muestra=False):
     return pid
 
 
+def _es_placa(x):
+    """La placa traducida al castellano, solo en el aviso al dueño (nunca se publica)."""
+    from .publicar import en_castellano
+    txt = " · ".join(str(v) for k, v in (x.get("placa") or {}).items() if isinstance(v, str) and v.strip() and k in
+                     ("titulo", "frase", "titular", "opcion_a", "opcion_b", "etiqueta"))
+    tr = en_castellano([t for t in (txt, x["caption"]) if t])
+    return ["", "**🇦🇷 En castellano (solo para vos, no se publica):**", "```"] + tr + ["```"] if tr else []
+
+
 def subir():
     est = leer_estado()
     if not github.activo():
@@ -321,7 +330,7 @@ def subir():
         cuerpo = "\n".join(["![placa](%s)" % a["browser_download_url"], "",
                             "**Sale:** %s · **Tipo:** %s · **Noticia:** [%s](%s)" % (desde_iso(x["programado"]).strftime("%d/%m %H:%M"), x["tipo"],
                                                                               x["noticia"]["titulo"], x["noticia"].get("link") or "#"),
-                            "", "**Texto:**", "```", x["caption"], "```"] + ([] if es_muestra else ["Respondé: `publicar` · `ahora` · `descartar: motivo`"]) + ["", "_%s_" % nota])
+                            "", "**Texto:**", "```", x["caption"], "```"] + _es_placa(x) + ([] if es_muestra else ["Respondé: `publicar` · `ahora` · `descartar: motivo`"]) + ["", "_%s_" % nota])
         titulo = ("🧪 MUESTRA placa (no se publica) · %s" % x["noticia"]["titulo"][:60]) if es_muestra else \
                  ("🖼️ Placa %s · %s" % (desde_iso(x["programado"]).strftime("%d/%m %H:%M"), x["noticia"]["titulo"][:60]))
         iss = github.crear_issue(titulo, cuerpo, ["aviso"] if es_muestra else ["pendiente"])
