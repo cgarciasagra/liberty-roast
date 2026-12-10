@@ -1,0 +1,39 @@
+{
+"id": "meidastouch-1-20261210-183453",
+"fecha": "2026-12-10T18:34:53-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "The host criticizes Benjamin Netanyahu's political rants and compares his rhetoric to Donald Trump's, while also promoting their new book WTF America.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "Netanyahu and Trump share the same whining political playbook.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "00:00",
+"fin": "00:05",
+"quien": "the host",
+"cita": "the prime minister now, Netanyahu whining, just like Trump, my brothers and sisters, stand still.",
+"tipo": "jab",
+"tema": "Comparing Netanyahu and Trump's whining",
+"por_que_explota": "It directly attacks international and domestic political figures by comparing them, which triggers strong reactions from both supporters and critics.",
+"respuesta_posible": "Exposing the endless complaints of populist leaders when they lose absolute power.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 0.0,
+"fin_s": 5.0,
+"clip": "clip-meidastouch-1-20261210-1834-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,57 @@
+{
+"id": "meidastouch-0-20261210-183434",
+"fecha": "2026-12-10T18:34:34-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "The host analyzes clips from Senate confirmation hearings where Trump administration military nominees and officials evade questions, contradict each other regarding the war in Iran and the Strait of Hormuz, and face bipartisan criticism over stock trading and cover-ups.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "The Trump administration is covering up casualties and failures from the war in Iran while promoting evasive officials.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"six American service members",
+"38 days of major combat operations"
+]
+}
+],
+"momentos": [
+{
+"inicio": "19:09",
+"fin": "19:46",
+"quien": "a guest",
+"cita": "Can you understand how this does look like a conflict of interest? I can understand that the fake news media trying to have any piece of news they possibly can would take that and blow it out of proportion.",
+"tipo": "contradiction",
+"tema": "Pentagon official dismissing stock trading conflict",
+"por_que_explota": "Outrages viewers by deflecting clear corruption and stock trading concerns onto the media.",
+"respuesta_posible": "They're caught red-handed trading defense stocks and instantly blame the 'fake news'!",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1149.0,
+"fin_s": 1186.0,
+"clip": "clip-meidastouch-0-20261210-1834-0"
+},
+{
+"inicio": "09:07",
+"fin": "09:39",
+"quien": "a guest",
+"cita": "Senator, the colonel was a disinterested officer. ... Chairman, the general officers were engaged in combat operations at the time. The colonel, also a very seasoned operational officer, was prepared to conduct the investigation.",
+"tipo": "evasion",
+"tema": "Evasive answers on military cover-up investigation",
+"por_que_explota": "Exposes how the administration dodges accountability for military blunders and investigations.",
+"respuesta_posible": "Dodging and weaving: when caught covering up casualties, just blame 'combat operations'.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 547.0,
+"fin_s": 579.0,
+"clip": "clip-meidastouch-0-20261210-1834-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
