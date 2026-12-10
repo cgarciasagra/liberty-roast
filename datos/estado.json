@@ -1995,6 +1995,176 @@
    "portada": false,
    "issue": 24,
    "motivo_descarte": "neutral, mezcla la noticia de la Corte con el audio del Senado, nota 3"
+  },
+  "20261210-081429-fed-raises-interest-rates-desp": {
+   "id": "20261210-081429-fed-raises-interest-rates-desp",
+   "estado": "pendiente",
+   "creado": "2026-12-10T08:32:57-03:00",
+   "programado": "2026-12-10T10:00:00-03:00",
+   "hora": "10:00",
+   "noticia": {
+    "id": "d564b888b4",
+    "titulo": "Fed raises interest rates despite pressure from Trump",
+    "fuente": "MS NOW",
+    "fuentes": [
+     "MS NOW",
+     "The Washington Post",
+     "The New York Times",
+     "CNN",
+     "DW.com",
+     "NBC News",
+     "Time Magazine",
+     "NPR"
+    ],
+    "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOay1QZHJsVy1jaXphNFZjM0VtbmFFTWV0VnNKVktJZnhpdjR4TlZZY0NWUkF0NXc3c19BZ0xhLUJEaWZIcWJORUNQNks5ZnNFTG45YzJUT2NPUml6S042ZjVZTGFiYk1fWFVSaUtTVGxzbHhpUlRjY2NSQnQ2dENPckdOLWVNT04zWC1TRmNKWEVFVDAwZUlKdkM5dDQ0cVNhbzktbA?oc=5",
+    "tema": "economia"
+   },
+   "guion": {
+    "elegida": 0,
+    "gancho_pantalla": "DEMOCRATS PANIC OVER ECONOMY AGAIN",
+    "beats": [
+     {
+      "visual": "gancho",
+      "voz": "Why are Democrats and legacy media outlets suddenly panicking about the economy under Donald Trump?",
+      "imagen": "auto-white-house",
+      "extras": [
+       "auto-donald-trump-2"
+      ]
+     },
+     {
+      "visual": "titular",
+      "voz": "The Federal Reserve just raised interest rates again defying pressure from Trump, and suddenly reporters are screaming about inflation.",
+      "titular": "Fed raises interest rates despite pressure from Trump",
+      "imagen": "auto-united-states-capitol",
+      "extras": [
+       "auto-price-tags-supermarket-shelf-3",
+       "auto-donald-trump-3"
+      ],
+      "lee_titular": true
+     },
+     {
+      "visual": "ironia",
+      "voz": "It is truly amazing how fast journalists remembered high prices exist after sleeping through four whole years of record grocery bills.",
+      "pantalla": "SELECTIVE ECONOMIC MEMORY",
+      "sello": "BUSTED",
+      "imagen": "auto-price-tags-supermarket-shelf",
+      "extras": [
+       "auto-price-tags-supermarket-shelf-4",
+       "auto-price-tags-supermarket-shelf"
+      ]
+     },
+     {
+      "visual": "comparacion",
+      "voz": "Let's look at official BLS data. The US unemployment rate was 6.4% back in January 2021, compared to 4.0% right now.",
+      "izq": {
+       "titulo": "Jan 2021",
+       "valor": "6.4%"
+      },
+      "der": {
+       "titulo": "Nov 2026",
+       "valor": "4.0%"
+      }
+     },
+     {
+      "visual": "dato",
+      "voz": "And official BLS CPI data shows annual inflation under Trump's second term is averaging 3.5% per year.",
+      "valor": "3.5%",
+      "etiqueta": "Trump term avg annual inflation",
+      "direccion": "baja"
+     },
+     {
+      "visual": "ironia",
+      "voz": "Now the best part: the very same economic experts lecturing us today completely ignored family budgets when Joe Biden was running things.",
+      "pantalla": "WHERE WAS THIS CONCERN BEFORE?",
+      "sello": "SHOCKER",
+      "imagen": "auto-joe-biden"
+     },
+     {
+      "visual": "pregunta",
+      "voz": "Are Democrats actually worried about inflation, or just mad that Trump is in office?",
+      "pantalla": "Worried about inflation or mad at Trump?",
+      "imagen": "auto-white-house",
+      "extras": [
+       "auto-price-tags-supermarket-shelf-5"
+      ]
+     }
+    ],
+    "caption": "The Fed raises interest rates and legacy media suddenly remembers inflation exists after four quiet years. Official BLS numbers show unemployment down to 4.0% and inflation averaging 3.5% annually. Are Democrats actually worried about inflation, or just mad that Trump is in office?",
+    "hashtags": [
+     "#Economy",
+     "#Inflation",
+     "#FederalReserve",
+     "#Trump2026",
+     "#MediaHypocrisy"
+    ],
+    "titulo_youtube": "Fed Defies Trump as Legacy Media Panics Over Economy",
+    "es_humor": false,
+    "foto_que_falta": "Jerome Powell speaking at Federal Reserve press conference",
+    "_nota_calidad": 6.0
+   },
+   "estilo": {
+    "tono": "ironia_seca",
+    "gancho": "pregunta_incomoda",
+    "cierre": "desafio_dato",
+    "duracion": "largo",
+    "angulo": "antes_ahora",
+    "argentina": false,
+    "imagenes": "con"
+   },
+   "motor_guion": "gemini-3.5-flash",
+   "voz": "gemini:Puck",
+   "tema_visual": "americana",
+   "duracion": 53.97,
+   "potencial": 0.879,
+   "caption": "The Fed raises interest rates and legacy media suddenly remembers inflation exists after four quiet years. Official BLS numbers show unemployment down to 4.0% and inflation averaging 3.5% annually. Are Democrats actually worried about inflation, or just mad that Trump is in office?\n\n📰 Source: MS NOW, The Washington Post, The New York Times\n🇦🇷 Roasted from Argentina · an outsider's take on American politics\n\n#Economy #Inflation #FederalReserve #Trump #RoastedByLiberty",
+   "titulo_youtube": "Fed Defies Trump as Legacy Media Panics Over Economy",
+   "trial": false,
+   "musica": "slick.mp3",
+   "brazos": [
+    [
+     "tema",
+     "economia"
+    ],
+    [
+     "tono",
+     "ironia_seca"
+    ],
+    [
+     "gancho_tipo",
+     "pregunta_incomoda"
+    ],
+    [
+     "cierre",
+     "desafio_dato"
+    ],
+    [
+     "duracion",
+     "largo"
+    ],
+    [
+     "hora",
+     "10:00"
+    ],
+    [
+     "voz",
+     "gemini:Puck"
+    ],
+    [
+     "tema_visual",
+     "americana"
+    ],
+    [
+     "angulo",
+     "antes_ahora"
+    ],
+    [
+     "imagenes",
+     "con"
+    ]
+   ],
+   "prueba": false,
+   "portada": true,
+   "issue": 25
   }
  },
  "brazos": {
@@ -2044,7 +2214,7 @@
    "americana": {
     "ok": 0.0368,
     "mal": 0.1632,
-    "usos": 1
+    "usos": 2
    },
    "alerta": {
     "ok": 0.0891,
@@ -2056,7 +2226,7 @@
    "largo": {
     "ok": 3.6485999999999996,
     "mal": 1.4514,
-    "usos": 5,
+    "usos": 6,
     "sembrado": true
    },
    "extendido": {
@@ -2082,7 +2252,7 @@
    "ironia_seca": {
     "ok": 0.4911,
     "mal": 0.7089,
-    "usos": 3
+    "usos": 4
    },
    "burla_exagerada": {
     "ok": 0.2246,
@@ -2109,7 +2279,7 @@
    "pregunta_incomoda": {
     "ok": 0.4125,
     "mal": 0.3875,
-    "usos": 2
+    "usos": 3
    },
    "dato_shock": {
     "ok": 0.3823,
@@ -2146,7 +2316,7 @@
    "desafio_dato": {
     "ok": 0.1782,
     "mal": 0.2218,
-    "usos": 1
+    "usos": 2
    },
    "dedicatoria": {
     "ok": 0.0,
@@ -2163,7 +2333,7 @@
    "gemini:Puck": {
     "ok": 0.6166,
     "mal": 0.5834,
-    "usos": 4
+    "usos": 5
    },
    "gemini:Charon": {
     "ok": 0.28700000000000003,
@@ -2195,6 +2365,11 @@
    "inmigracion": {
     "ok": 0.0,
     "mal": 0.5,
+    "usos": 1
+   },
+   "economia": {
+    "ok": 0.0,
+    "mal": 0.0,
     "usos": 1
    }
   },
@@ -2238,6 +2413,11 @@
     "ok": 0.0,
     "mal": 0.0,
     "usos": 1
+   },
+   "10:00": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 1
    }
   },
   "angulo": {
@@ -2265,7 +2445,7 @@
    "antes_ahora": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    },
    "cuento": {
     "ok": 0.0,
@@ -2277,7 +2457,7 @@
    "con": {
     "ok": 1.2651999999999999,
     "mal": 2.0347999999999997,
-    "usos": 10
+    "usos": 11
    }
   }
  },
@@ -2323,7 +2503,8 @@
   "d931b38e35",
   "fa79398468",
   "dc1410a426",
-  "192ab9bf06"
+  "192ab9bf06",
+  "d564b888b4"
  ],
  "placas": {
   "placa-20261207-022637-chuck-schumer-announces-": {
@@ -2740,6 +2921,11 @@
    "texto": "Senator Ron Johnson during a Senate hearing",
    "n": 1,
    "ultima": "2026-12-09T22:15:53-03:00"
+  },
+  "jerome powell speaking at federal reserve press conference": {
+   "texto": "Jerome Powell speaking at Federal Reserve press conference",
+   "n": 1,
+   "ultima": "2026-12-10T08:14:29-03:00"
   }
  },
  "fotos_demanda": {
@@ -3793,11 +3979,11 @@
   "la IA decidió no responder (agresivo)": 1
  },
  "comentarios_ultimo": {
-  "publicaciones": 4,
+  "publicaciones": 3,
   "nuevos": 0,
   "respondidos": 0,
   "errores_lectura": 0,
-  "t": "2026-12-10T07:49:56-03:00"
+  "t": "2026-12-10T08:01:15-03:00"
  },
  "vistos_v4": true
 }
