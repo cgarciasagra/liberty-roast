@@ -1,6 +1,6 @@
 # Lo que aprendió Roasted by Liberty
 
-_Actualizado: 10/12/2026 17:14_
+_Actualizado: 10/12/2026 20:55_
 
 **Reels publicados:** 8 · **Reels por día ahora:** 3
 
@@ -93,6 +93,6 @@ _Actualizado: 10/12/2026 17:14_
 
 - **0.56** · "Did you hear what New York City Mayor Zohran Mamdani just announced about President Trump?" · alcance 106 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/Dgq5hx4MjQ7/)
 - **0.53** · "Did you hear what the Democrats just admitted on Pod Save America about voters?" · alcance 111 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgsnialBUEI/)
-- **0.51** · "Daniel Penny just called out AOC for hiding like a rat." · alcance 100 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgqeL5dNapc/)
 - **0.50** · "Did you hear what Donald Trump just said to New York?" · alcance 51 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgqAGS8ofoN/)
+- **0.50** · "Daniel Penny just called out AOC for hiding like a rat." · alcance 101 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgqeL5dNapc/)
 - **0.46** · "Spoiler alert: Democrats are definitely not going to like how this succession battle starts." · alcance 4 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgrHOaqBhf2/)
