@@ -44,6 +44,7 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
       GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+      GEMINI_API_KEY_ESTUDIO: ${{ secrets.GEMINI_API_KEY_ESTUDIO }}   # v2: el estudio de referentes usa su propio proyecto
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -106,9 +107,9 @@ jobs:
             tomas)          python -m vl.tomas buscar ;;
             auditar-fotos)  VL_AUDITAR_MAX=400 python -m vl.auditar ;;
             termometro)     python -m vl.termometro ;;
-            producir)       python -m vl.producir && python -m vl.publicar subir ;;
-            producir-ahora) python -m vl.producir ahora && python -m vl.publicar subir ;;
-            muestra)        python -m vl.placas muestra; python -m vl.producir muestra && python -m vl.publicar subir ;;
+            producir)       (python -m fx.producir || python -m vl.producir) && python -m vl.publicar subir ;;
+            producir-ahora) (python -m fx.producir ahora || python -m vl.producir ahora) && python -m vl.publicar subir ;;
+            muestra)        python -m vl.placas muestra; python -m fx.producir muestra && python -m vl.publicar subir ;;
             borrar)         VL_OBJETIVO="${{ github.event.inputs.objetivo }}" python -m vl.borrar ;;
             autorizar-youtube)        python -m vl.autorizar ;;
             autorizar-youtube-codigo) echo "::add-mask::$OBJ"; VL_OBJETIVO="$OBJ" python -m vl.autorizar codigo ;;
@@ -120,7 +121,7 @@ jobs:
                             VL_COMENT_HORAS=8 python -m vl.comentarios || true
                             if python -m vl.agenda; then
                               sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
-                              pip install -q -r requirements.txt && python -m vl.producir && python -m vl.publicar subir
+                              pip install -q -r requirements.txt && (python -m fx.producir || python -m vl.producir) && python -m vl.publicar subir
                             fi
                             if python -m vl.agenda placa; then
                               sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null

@@ -39,6 +39,7 @@ jobs:
         run: |
           git config user.name "vara-libertaria"
           git config user.email "vara-libertaria@users.noreply.github.com"
+          [ -e datos/gasto/ ] && git add datos/gasto/ || true   # v2: lo que gastó la IA en esta corrida (freno de presupuesto)
           for p in tomas/; do [ -e "$p" ] && git add "$p" || true; done
           python -m vl.fusionar || true; for p in clips/_auto/; do [ -e "$p" ] && git add "$p" || true; done
           git diff --cached --quiet && exit 0

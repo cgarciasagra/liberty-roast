@@ -5,7 +5,7 @@ name: Chequeo automático
 on:
   push:
     branches: [main]
-    paths: ["vl/**", "motor/**", "config.json", ".github/workflows/**", "requirements.txt"]
+    paths: ["vl/**", "fx/**", "tomas_hd/**", "motor/**", "config.json", ".github/workflows/**", "requirements.txt"]
   workflow_dispatch:
 jobs:
   chequeo:
@@ -26,3 +26,5 @@ jobs:
         run: pip install -q -r requirements.txt pyyaml
       - name: Revisar todo
         run: python -m vl.chequeo
+      - name: Revisar el sistema v2 (guionista, voz, motor de video)
+        run: python -m playwright install chromium >/dev/null 2>&1 || true; python -m fx.chequeo

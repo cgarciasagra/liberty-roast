@@ -1,0 +1,56 @@
+name: Biblioteca de éxitos
+# Estudia los videos de los referentes que superaron su propio promedio, los desarma (gancho, estructura, chicanas)
+# y arma el manual de estructuras comprobadas. Los lunes, además, te manda el informe semanal. Va de a poco y retoma donde quedó; nunca frena la producción.
+on:
+  schedule:
+    - cron: "35 1,4,7,10,13,16,19,22 * * *"   # cada 3 horas
+  workflow_dispatch:
+    inputs:
+      tarea:
+        description: "¿Qué hacer?"
+        type: choice
+        options: [auto, catalogar, manual, estado]
+        default: auto
+concurrency: { group: "biblioteca", cancel-in-progress: false }
+jobs:
+  biblioteca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      issues: write
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+      GEMINI_API_KEY_ESTUDIO: ${{ secrets.GEMINI_API_KEY_ESTUDIO }}
+      GEMINI_API_KEY_ESTUDIO_2: ${{ secrets.GEMINI_API_KEY_ESTUDIO_2 }}
+      GEMINI_API_KEY_ESTUDIO_3: ${{ secrets.GEMINI_API_KEY_ESTUDIO_3 }}
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      VL_BIB_VIDEOS: ${{ vars.VL_BIB_VIDEOS || '8' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar
+        run: |
+          pip install -q requests cryptography
+          git config user.name "biblioteca"
+          git config user.email "biblioteca@users.noreply.github.com"
+      - name: Estudiar
+        run: python -m fx.biblioteca ${{ github.event.inputs.tarea || 'auto' }}
+      - name: Guardar
+        if: always()
+        run: |
+          for p in datos/biblioteca/ datos/mapa/ datos/INFORME.md; do [ -e "$p" ] && git add "$p" || true; done
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Biblioteca $(date -u '+%F %H:%M')"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash -X theirs && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 8))
+          done
+          exit 1
