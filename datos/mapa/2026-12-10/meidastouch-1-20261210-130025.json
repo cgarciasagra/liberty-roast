@@ -1,0 +1,39 @@
+{
+"id": "meidastouch-1-20261210-130025",
+"fecha": "2026-12-10T13:00:25-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "The host calls for public investigations and testimony of Trump family members, tech oligarchs, and political nominees, followed by a promotional segment for their new book.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "There must be robust public investigations and cross-examinations of Trump family members, tech oligarchs, and nominees.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "00:07",
+"fin": "00:38",
+"quien": "the host",
+"cita": "We all should be seeing in public Don Jr., Eric, Melania. We should be seeing all of these oligarchs, the Musks and the Zuckerbergs and all these people. More Jensen want – we should be seeing all these people testify publicly. We should be seeing more Lutnick and Hegseth and Admiral Brad Cooper. All these people should be cross-examined and we should be able to get the information out.",
+"tipo": "outrage",
+"tema": "Demands for public congressional investigations and testimony",
+"por_que_explota": "It targets high-profile figures and tech leaders, appealing to anti-Trump audiences while provoking outrage from supporters who see it as political witch hunts.",
+"respuesta_posible": "Expose the hypocrisy of demanding public trials while dodging accountability on their own side.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 7.0,
+"fin_s": 38.0,
+"clip": "clip-meidastouch-1-20261210-1300-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

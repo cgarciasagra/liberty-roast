@@ -1,0 +1,95 @@
+{
+"id": "meidastouch-0-20261210-130006",
+"fecha": "2026-12-10T13:00:06-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "The host analyzes the impending government shutdown caused by infighting among MAGA Republicans in the Senate and House, Democrats blocking funding for the Iran war, and outgoing Senator Bill Cassidy defending his vote to impeach Donald Trump.",
+"hablantes": [
+"the host",
+"Bill Cassidy (outgoing US Senator)",
+"Don Bacon (US Representative)",
+"Whitehouse (US Senator)",
+"John Thune (US Senator)",
+"Marco Rubio (Secretary of State)"
+],
+"argumentos": [
+{
+"tesis": "The impending government shutdown is entirely due to Republican civil war and the refusal to fund an offensive war in Iran.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"45 to 50"
+]
+},
+{
+"tesis": "Impeaching Donald Trump and defending the Constitution was the most important vote of my career.",
+"quien": "Bill Cassidy",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "04:16",
+"fin": "05:23",
+"quien": "Bill Cassidy",
+"cita": "Well, the vote on best will be the vote. I will be best known for was my vote to support the Constitution after the impeachment trial related to January 6th.",
+"tipo": "confession",
+"tema": "Cassidy's proudest vote impeaching Trump",
+"por_que_explota": "It enrages MAGA loyalists because an outgoing Republican senator proudly owns his vote to impeach Trump as his legacy.",
+"respuesta_posible": "Play the clip to highlight fractures inside the GOP and let conservatives rage against establishment defectors.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 256.0,
+"fin_s": 323.0,
+"clip": "clip-meidastouch-0-20261210-1300-0"
+},
+{
+"inicio": "05:51",
+"fin": "06:22",
+"quien": "Don Bacon",
+"cita": "The president says that if there is a shutdown, that he's going to get rid of aid to Ukraine and move these troops out of Europe and Asia. What do you think of that threat? It doesn't make sense. He says he wants to harm our alliances, harm freedom. It sounds like a junior high talk to me.",
+"tipo": "fight",
+"tema": "Bacon calls Trump's shutdown threats junior high talk",
+"por_que_explota": "A Republican congressman openly attacks Trump's negotiation tactics as childish, driving a wedge between defense hawks and MAGA populists.",
+"respuesta_posible": "Use this clip to show that even within the party, leaders are calling out the administration's high-stakes brinkmanship.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 351.0,
+"fin_s": 382.0,
+"clip": "clip-meidastouch-0-20261210-1300-1"
+},
+{
+"inicio": "10:42",
+"fin": "11:21",
+"quien": "Whitehouse",
+"cita": "If there ends up being a shutdown, it will be the result of Republican on Republican conflict and disagreement.",
+"tipo": "stat",
+"tema": "Blaming Republican civil war for shutdown",
+"por_que_explota": "It pins the blame directly on Republican dysfunction while they control both houses of Congress.",
+"respuesta_posible": "Highlight the admission of absolute chaos in Republican congressional leadership.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 642.0,
+"fin_s": 681.0
+},
+{
+"inicio": "14:28",
+"fin": "15:21",
+"quien": "John Thune",
+"cita": "And what we're talking about right here, right now, is simply a motion to proceed to a bill that has the following components in it. Funding the government into next year with the continuing resolution.",
+"tipo": "outrage",
+"tema": "Thune defends the mega spending package",
+"por_que_explota": "It shows leadership scrambling to push a massive bundled bill while their own caucus fractures and revolts.",
+"respuesta_posible": "Mock the attempt to force through an omnibus bill full of unrelated items.",
+"nota": 7,
+"se_entiende_solo": false,
+"inicio_s": 868.0,
+"fin_s": 921.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
