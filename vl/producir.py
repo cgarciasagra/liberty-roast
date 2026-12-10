@@ -275,6 +275,9 @@ def _parte_clip(b, rid, i, t):
         lim = [0.0] + _cortes_clip(orig, n, pal) + [dt]
         k = max(1, min(n, int(b["parte"])))
         a, z = lim[k - 1], lim[k]
+    _en = [(x, y) for w, x, y in pal if (x + y) / 2 >= a and (x + y) / 2 < z]
+    if _en:     # 09/12: sin el silencio de la pausa natural al principio y al final (se notaba un hueco de 2-3 segundos)
+        a, z = max(a, _en[0][0] - 0.12), min(z, _en[-1][1] + 0.2)
     mp3 = os.path.join(SALIDA, "%s-b%02d.mp3" % (rid, i))
     rango = (["-ss", "%.3f" % a] if a > 0 else []) + (["-to", "%.3f" % z] if z < dt - 0.05 else [])
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", orig] + rango + [   # recorte después de -i: con loudnorm, antes cuelga
@@ -838,6 +841,16 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
             b["img_cara"] = imagenes.cara(os.path.join(MOTOR, b["img"])) if b["img_persona"] else None   # encuadre centrado en la cara
             if cat[b["imagen"]].get("credito"):
                 b["credito"] = cat[b["imagen"]]["credito"]
+    # 09/12: ningún bloque queda con el fondo vacío: si no tiene foto propia, sigue la del bloque anterior (o la del siguiente)
+    _conf = [b for b in spec["beats"] if b.get("visual") != "clip"]
+    _campos = ("img", "img_tipo", "img_persona", "img_cara", "credito")
+    for k, b in enumerate(_conf):
+        if not b.get("img"):
+            src = next((x for x in reversed(_conf[:k]) if x.get("img")), None) or next((x for x in _conf[k + 1:] if x.get("img")), None)
+            if src:
+                for f in _campos:
+                    if src.get(f) is not None:
+                        b[f] = src[f]
     for b in spec["beats"]:
         if b.get("visual") != "clip":
             continue

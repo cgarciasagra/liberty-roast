@@ -688,8 +688,8 @@ def _calidad(g, n, elec, c):
             prob.append("The 'lista' block needs at least 2 items; if there aren't any, drop it.")
         if b.get("visual") == "comparacion" and not ((b.get("izq") or {}).get("valor") and (b.get("der") or {}).get("valor")):
             prob.append("The 'comparacion' block needs both values (izq and der); if there's no data, drop it.")
-    for b in beats[:2]:
-        _r = re.search(r"\b(so,|basically|today i'?m bringing you|as we all know|as we know|look what happened|let me tell you)", str(b.get("voz", "")).lower())
+    for b in beats:
+        _r = re.search(r"\b(so,|basically|today i'?m bringing you|as we all know|as we know|look what happened|let me tell you|hold up|hold on a second|wait a second|^pause\b)", str(b.get("voz", "")).lower())
         if _r:
             prob.append('Filler that wastes seconds: «%s». Open straight on the punch.' % _r.group(0))
     if beats and (str(beats[-1].get("voz", "")).count("?") > 1 or str(beats[-1].get("voz", "")).count("¿") > 1):

@@ -309,6 +309,10 @@ def completar_guion(g, cat):
         q = b.pop("buscar_imagen", None)
         if b.get("imagen") or not q or b.get("visual") in ("dato", "comparacion", "lista"):
             continue
+        if not re.search(r"\b[A-Z][a-z]+", str(q)):
+            # 12/9: generic stock searches ("supermarket aisle", "stock market screen") brought stock photos with unrelated
+            # signs. Without a proper name we don't search: the block keeps the previous photo.
+            continue
         usadas = {x.get("imagen") for x in g.get("beats", []) if x.get("imagen")}
         n = buscar(str(q), evitar=usadas)
         if n:
