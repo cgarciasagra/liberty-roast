@@ -38,8 +38,8 @@ FORMATOS = {
 }
 
 CEBO = {
-    "es": r"\b(coment[aá]|comentalo|compart[ií]|compartilo|dale like|dej[aá] tu like|seguime|suscrib|etiquet[aá]|mand[aá]selo|guard[aá] este)\w*",
-    "en": r"\b(comment below|drop a comment|let me know in the comments|share this|smash|like and subscribe|follow for|subscribe|tag (a|someone|your)|send this to)\b",
+    "es": r"\b(coment[aá]|comentalo|compart[ií]|compartilo|dale like|dej[aá] tu like|seguime|suscrib|etiquet[aá]|mand[aá]selo|guard[aá] este|en (los )?comentarios|abajo en coment|avis[aá]me|contame (en|abajo|qu)|escrib[ií] (en|abajo))\w*",
+    "en": r"\b(comment below|drop a comment|let me know in the comments|share this|smash|like and subscribe|follow for|subscribe|tag (a|someone|your)|send this to|in the comments|comments below|let (me|us) know|tell (me|us) (in|below|why|what)|sound off)\b",
 }
 PROHIBIDAS_EN = ["retard", "faggot", "nigger", "kill", "shoot", "hang them", "vermin", "rat", "scum", "subhuman", "animals"]
 
