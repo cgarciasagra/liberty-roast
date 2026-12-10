@@ -644,6 +644,7 @@ def _calidad(g, n, elec, c):
     if beats and len(str(beats[-1].get("voz", "")).split()) > 18:
         prob.append('The final question is too long: max 18 words, easy to answer (yes/no or pick one).')
     if prob:
+        g["_nota_calidad"] = max(3.0, 6.5 - 0.5 * len(prob))     # aproximada: no llega a 7 mientras tenga estas fallas
         return prob[:5]
     if not c["ia"].get("control_calidad", True):
         return []
@@ -780,7 +781,9 @@ def escribir(est, cands, elec, c=None, permitir_plantilla=True):
     if not cands:
         raise RuntimeError("No hay noticias candidatas (¿corrió el radar?)")
     problemas, previo = None, None
-    for intento in range(3):
+    mejor = None      # (nota, guion, noticia, info): el mejor guion VERIFICADO de todos los intentos
+    _n_int = int(c["ia"].get("intentos_guion", 4))
+    for intento in range(_n_int):
         try:
             g, modelo = _gemini(_prompt(cands, elec, est, problemas, previo), c)
         except RuntimeError as e:
@@ -799,7 +802,7 @@ def escribir(est, cands, elec, c=None, permitir_plantilla=True):
         try:   # LO MEJOR: no se elige una noticia mucho más floja que la de mayor potencial (menos del 75 % de la mejor)
             _mejor = max(range(len(cands)), key=lambda i: cands[i].get("puntaje", 0))
             _pm, _pe = cands[_mejor].get("puntaje", 0), n.get("puntaje", 0)
-            if intento < 2 and n is not cands[_mejor] and _pm > 0 and _pe < 0.75 * _pm:
+            if intento < _n_int - 1 and n is not cands[_mejor] and _pm > 0 and _pe < 0.75 * _pm:
                 problemas.append("You picked story [%d] (potential %.2f) but [%d] has much more potential (%.2f): pick [%d] or one close to it, unless it truly cannot make a good reel with facts." % (idx, _pe, _mejor, _pm, _mejor))
         except Exception:
             pass
@@ -833,8 +836,13 @@ def escribir(est, cands, elec, c=None, permitir_plantilla=True):
                 log("Variedad de fotos no disponible:", e)
         if g.get("es_humor") or elec.get("angulo") == "cuento":
             g["es_humor"] = True
-        if not problemas and intento < 2 and not g.get("_plantilla"):
+        if not problemas and not g.get("_plantilla"):
+            # 09/12: no se publica "el que pasó el verificador en el último intento", sino el de MEJOR nota; y se sigue
+            # optimizando mientras no llegue a la mínima (nunca se deja de publicar por la nota: solo por datos falsos)
             problemas = _calidad(g, n, elec, c)
+            _nota = g.get("_nota_calidad", 10.0 if not problemas else 0.0)
+            if mejor is None or _nota > mejor[0]:
+                mejor = (_nota, g, n, {"motor": modelo, "intentos": intento + 1, "nota": _nota})
             if problemas:
                 log('Quality check asks for a rewrite: ' + "; ".join(problemas)[:300])
                 previo = g
@@ -855,8 +863,16 @@ def escribir(est, cands, elec, c=None, permitir_plantilla=True):
                 return _ortografia(g2), n, {"motor": modelo, "intentos": intento + 1, "reparado": True}
         log("Verificador rechazó el guion (intento %d): %s" % (intento + 1, "; ".join(problemas[:4])))
         previo = g
+    if mejor is not None:
+        log('None reached the minimum score: publishing the BEST verified script (%.1f/10, attempt %d)' % (mejor[0], mejor[3]["intentos"]))
+        try:
+            from . import fotos
+            fotos.registrar_pedido(est, mejor[1].get("foto_que_falta"))
+        except Exception:
+            pass
+        return _ortografia(mejor[1]), mejor[2], mejor[3]
     if not permitir_plantilla:
-        raise SinIA("el verificador rechazó los 3 guiones de la IA")
+        raise SinIA("el verificador rechazó todos los guiones de la IA (datos sin respaldo)")
     n = cands[0]
     g = plantilla(n, elec)
     pr = [p for p in verificar(g, n, elec["duracion"], c) if "palabras" not in p]

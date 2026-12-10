@@ -408,6 +408,13 @@ def armar_spec(rid, g, noticia, tiempos, palabras, fin, tema, c):
             x["tag"] = b.get("tag") or ("" if g.get("es_humor") else random.choice(TAGS))   # humor: sin recuadro (pedido del dueño)
         if x["visual"] == "titular":
             x["medio"] = noticia["fuente"]
+            try:     # la fecha de la nota en el recorte del diario: más creíble (pedido del dueño, 09/12)
+                from .comun import desde_iso as _di
+                _f = _di(noticia["fecha"]) if noticia.get("fecha") else ahora()
+            except Exception:
+                _f = ahora()
+            _M = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+            x["fecha_nota"] = "%s %d, %d" % (_M[_f.month - 1], _f.day, _f.year)
         if x["visual"] == "clip":
             from . import clips
             cl = clips.catalogo().get(b.get("clip"), {})
