@@ -18,6 +18,16 @@ def en_castellano(textos):
     """Solo para el aviso al dueño (que no domina el inglés): traducción al castellano de lo que se va a publicar.
     Nunca se publica: el video, la placa y el texto de la publicación siguen 100% en inglés. Si la IA no responde, el aviso
     sale igual sin la traducción."""
+    try:   # primero la IA de apoyo gratis (no gasta el cupo de Gemini, que queda para los guiones)
+        from . import ia_aux
+        t = ia_aux.texto("Traducí al castellano rioplatense, claro y fiel, cada texto de esta lista. Respondé SOLO un JSON "
+                         '{"t": ["...", ...]} con la misma cantidad y el mismo orden.\n' + json.dumps(textos, ensure_ascii=False))
+        m = re.search(r"\{.*\}", t or "", re.S)
+        t = (json.loads(m.group(0)).get("t") or []) if m else []
+        if len(t) == len(textos):
+            return [str(x) for x in t]
+    except Exception:
+        pass
     try:
         from . import guion
         r, _m = guion._gemini("Traducí al castellano rioplatense, claro y fiel, cada texto de esta lista. Respondé solo JSON "

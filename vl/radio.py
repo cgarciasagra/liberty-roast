@@ -125,7 +125,15 @@ def grabar_tramo(r, seg, destino, urls):
 
 
 def _transcribir_largo(ruta):
-    """Texto con marcas de tiempo, en el servidor (sin gastar cuota de IA): [(inicio, fin, texto)]."""
+    """Texto con marcas de tiempo: [(inicio, fin, texto)]. Primero Whisper GRANDE gratis (Groq, mucho más exacto en las citas);
+    si no hay clave o se acabó el cupo, el Whisper del servidor (sin gastar cuota de IA)."""
+    try:
+        from . import ia_aux
+        g = ia_aux.transcribir(ruta, "en")
+        if g:
+            return g
+    except Exception as e:
+        log("Whisper grande no disponible:", str(e)[:100])
     global _modelo
     with _lock_modelo:
         if _modelo is None:

@@ -16,12 +16,12 @@ from .comun import RAIZ, log, slug
 
 CREDITO = "Illustration"
 MODELO_IMG = "@cf/black-forest-labs/flux-1-schnell"
-MODELOS_TXT = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"]
 ESTILO = ("professional editorial illustration for a news video, clean modern digital painting, cinematic dramatic lighting, "
           "rich saturated colors, strong depth, high detail, vertical composition, single clear subject. "
           "Absolutely no text, no letters, no words, no numbers, no signs with writing, no logos, no watermark. "
           "No recognizable real people and no faces: people only as anonymous silhouettes seen from behind or far away.")
-POR_VIDEO = 2
+POR_VIDEO = 3
+NOTA_SUCIA = 45      # fotos de banco por debajo de esta nota (borrosas, oscuras, chicas) se cambian por un dibujo
 
 
 def activo():
@@ -44,16 +44,13 @@ def escena_en_ingles(texto):
               "video. Only objects, places or situations (e.g. 'a central bank building at dusk with an empty frame on the wall'). "
               "Never a real person's face or name, never text or signs with writing, nothing gory or tragic. "
               "Reply with the description only.\nSentence: " + texto[:500])
-    for m in MODELOS_TXT:
-        try:
-            r = requests.post(_url(m), headers=_h(), json={"messages": [{"role": "user", "content": pedido}], "max_tokens": 80},
-                              timeout=60)
-            r.raise_for_status()
-            d = (r.json().get("result") or {}).get("response", "").strip().strip('"').splitlines()[0][:200]
-            if len(d.split()) >= 4:
-                return d
-        except Exception as e:
-            log("Dibujo: el modelo de texto %s no respondió (%s)" % (m, str(e)[:100]))
+    try:
+        from . import ia_aux
+        d = (ia_aux.texto(pedido, max_tokens=80) or "").strip().strip('"').splitlines()
+        if d and len(d[0].split()) >= 4:
+            return d[0][:200]
+    except Exception as e:
+        log("Dibujo: sin descripción de la IA de apoyo (%s)" % str(e)[:100])
     return esc["q"] if esc else None
 
 
@@ -85,13 +82,22 @@ def dibujar(descripcion):
 
 
 def rellenar(g, c, contexto="", verificar=True):
-    """Los bloques (que no son audio) que quedaron sin foto reciben un dibujo verificado. Hasta POR_VIDEO por reel,
+    """Los bloques (que no son audio) que quedaron sin foto, o con una foto de banco sucia, reciben un dibujo verificado. Hasta POR_VIDEO por reel,
     empezando por el gancho (los primeros segundos deciden si la gente se queda)."""
     if not activo() or os.environ.get("VL_SIN_RED"):
         return 0
     from . import imagenes
-    beats = [b for b in g.get("beats", []) if b.get("visual") != "clip" and not b.get("imagen")]
-    beats.sort(key=lambda b: b.get("visual") != "gancho")
+    cat0 = imagenes.catalogo()
+
+    def sucia(b):
+        """Foto de banco (no propia, no de una persona, no toma de video) de mala calidad."""
+        k = b.get("imagen")
+        if not k or not str(k).startswith("auto-") or k not in cat0 or imagenes.persona_de(k, cat0):
+            return False
+        return imagenes.calidad(k, cat0) < NOTA_SUCIA
+
+    beats = [b for b in g.get("beats", []) if b.get("visual") != "clip" and (not b.get("imagen") or sucia(b))]
+    beats.sort(key=lambda b: (bool(b.get("imagen")), b.get("visual") != "gancho"))   # primero los que no tienen nada
     hechos = 0
     for b in beats:
         if hechos >= POR_VIDEO:
