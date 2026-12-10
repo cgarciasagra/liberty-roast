@@ -350,7 +350,7 @@
      "ig_reels_avg_watch_time": 8012,
      "reels_skip_rate": 49
     },
-    "t": "2026-12-10T13:24:52-03:00",
+    "t": "2026-12-10T17:14:10-03:00",
     "yt": {
      "viewCount": 1192,
      "likeCount": 21,
@@ -399,11 +399,43 @@
     "commentCount": 3
    },
    "puntaje_24h": 0.4698,
-   "puntaje": 0.4698,
-   "pendiente_acreditar": [],
+   "puntaje": 0.5,
+   "pendiente_acreditar": [
+    "72h"
+   ],
    "acreditado": [
     "24h"
-   ]
+   ],
+   "metricas_72h": {
+    "reach": 51,
+    "views": 62,
+    "saved": 0,
+    "shares": 0,
+    "comments": 0,
+    "likes": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 8012,
+    "reels_skip_rate": 49,
+    "respuestas_pagina": 2
+   },
+   "fb_72h": {
+    "views": 1,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "avg_ms": 30096,
+    "_error": null
+   },
+   "youtube_72h": {
+    "viewCount": 1192,
+    "likeCount": 21,
+    "dislikeCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 4
+   },
+   "puntaje_72h": 0.5
   },
   "20261207-190935-hiding-like-a-rat-daniel-penny": {
    "id": "20261207-190935-hiding-like-a-rat-daniel-penny",
@@ -553,9 +585,9 @@
      "ig_reels_avg_watch_time": 10205,
      "reels_skip_rate": 44.2
     },
-    "t": "2026-12-10T13:24:54-03:00",
+    "t": "2026-12-10T17:14:10-03:00",
     "yt": {
-     "viewCount": 1064,
+     "viewCount": 1065,
      "likeCount": 26,
      "dislikeCount": 0,
      "favoriteCount": 0,
@@ -750,7 +782,7 @@
      "ig_reels_avg_watch_time": 9196,
      "reels_skip_rate": 51.9
     },
-    "t": "2026-12-10T13:24:55-03:00",
+    "t": "2026-12-10T17:14:12-03:00",
     "yt": {
      "viewCount": 1192,
      "likeCount": 6,
@@ -987,7 +1019,7 @@
      "ig_reels_avg_watch_time": 30747,
      "reels_skip_rate": 25
     },
-    "t": "2026-12-10T13:24:56-03:00",
+    "t": "2026-12-10T17:14:13-03:00",
     "yt": {
      "viewCount": 134,
      "likeCount": 4,
@@ -1288,16 +1320,16 @@
    "vivo": {
     "ig": {
      "reach": 137,
-     "views": 164,
+     "views": 165,
      "saved": 0,
      "shares": 0,
      "comments": 0,
-     "likes": 2,
-     "total_interactions": 2,
-     "ig_reels_avg_watch_time": 20146,
-     "reels_skip_rate": 41
+     "likes": 1,
+     "total_interactions": 1,
+     "ig_reels_avg_watch_time": 20015,
+     "reels_skip_rate": 41.4
     },
-    "t": "2026-12-10T13:24:57-03:00",
+    "t": "2026-12-10T17:14:14-03:00",
     "yt": {
      "viewCount": 1,
      "likeCount": 0,
@@ -1559,7 +1591,7 @@
      "ig_reels_avg_watch_time": 16504,
      "reels_skip_rate": 45
     },
-    "t": "2026-12-10T13:25:00-03:00",
+    "t": "2026-12-10T17:14:15-03:00",
     "fb": {
      "views": 4,
      "reach": 0,
@@ -1790,7 +1822,7 @@
      "ig_reels_avg_watch_time": 36653,
      "reels_skip_rate": 25.5
     },
-    "t": "2026-12-10T13:25:01-03:00",
+    "t": "2026-12-10T17:14:16-03:00",
     "yt": {
      "viewCount": 3,
      "likeCount": 1,
@@ -2854,7 +2886,38 @@
    "youtube_id": "sfV-EAgGjkA",
    "youtube_t": "2026-12-10T15:32:11-03:00",
    "publicado": "2026-12-10T15:32:13-03:00",
-   "respuestas": 0
+   "respuestas": 0,
+   "vivo": {
+    "ig": {
+     "reach": 10,
+     "views": 22,
+     "saved": 0,
+     "shares": 0,
+     "comments": 0,
+     "likes": 0,
+     "total_interactions": 0,
+     "ig_reels_avg_watch_time": 7439,
+     "reels_skip_rate": 26.3
+    },
+    "t": "2026-12-10T17:14:17-03:00",
+    "yt": {
+     "viewCount": 10,
+     "likeCount": 1,
+     "dislikeCount": 0,
+     "favoriteCount": 0,
+     "commentCount": 0
+    },
+    "fb": {
+     "views": 209,
+     "reach": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saved": 0,
+     "avg_ms": 3971,
+     "_error": null
+    }
+   }
   }
  },
  "brazos": {
@@ -3454,7 +3517,7 @@
      "likes": 0,
      "total_interactions": 0
     },
-    "t": "2026-12-10T13:25:05-03:00"
+    "t": "2026-12-10T17:14:20-03:00"
    },
    "metricas_24h": {
     "reach": 0,
@@ -3541,7 +3604,7 @@
      "likes": 0,
      "total_interactions": 0
     },
-    "t": "2026-12-10T13:25:07-03:00"
+    "t": "2026-12-10T17:14:22-03:00"
    },
    "metricas_24h": {
     "reach": 0,
@@ -3668,7 +3731,7 @@
      "likes": 0,
      "total_interactions": 0
     },
-    "t": "2026-12-10T13:25:10-03:00"
+    "t": "2026-12-10T17:14:24-03:00"
    },
    "metricas_24h": {
     "reach": 0,
@@ -3756,7 +3819,7 @@
      "likes": 0,
      "total_interactions": 0
     },
-    "t": "2026-12-10T13:25:15-03:00"
+    "t": "2026-12-10T17:14:26-03:00"
    }
   },
   "placa-20261210-112610-an-open-letter-to-gavin-": {
@@ -5213,11 +5276,11 @@
   "la IA decidió no responder (agresivo)": 1
  },
  "comentarios_ultimo": {
-  "publicaciones": 5,
+  "publicaciones": 14,
   "nuevos": 0,
   "respondidos": 0,
   "errores_lectura": 0,
-  "t": "2026-12-10T17:05:52-03:00"
+  "t": "2026-12-10T17:14:08-03:00"
  },
  "vistos_v4": true
 }

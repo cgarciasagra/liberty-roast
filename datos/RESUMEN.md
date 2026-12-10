@@ -1,8 +1,8 @@
 # Lo que aprendió Roasted by Liberty
 
-_Actualizado: 10/12/2026 13:25_
+_Actualizado: 10/12/2026 17:14_
 
-**Reels publicados:** 7 · **Reels por día ahora:** 3
+**Reels publicados:** 8 · **Reels por día ahora:** 3
 
 ## Temas de noticia
 
@@ -46,7 +46,7 @@ _Actualizado: 10/12/2026 13:25_
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| corto | 6 | 78% |
+| corto | 7 | 78% |
 | extendido | 1 | 75% |
 | medio | 0 | 71% |
 | largo | 6 | 61% |
@@ -65,7 +65,7 @@ _Actualizado: 10/12/2026 13:25_
 | 11:50 | 1 | 50% |
 | 01:00 | 1 | 49% |
 | 20:00 | 1 | 49% |
-| 14:30 | 2 | 45% |
+| 14:30 | 3 | 45% |
 
 ## Voz
 
@@ -74,7 +74,7 @@ _Actualizado: 10/12/2026 13:25_
 | gemini:Puck | 5 | 51% |
 | gemini:Orus | 0 | 50% |
 | gemini:Sadachbia | 1 | 50% |
-| gemini:Alnilam | 2 | 50% |
+| gemini:Alnilam | 3 | 50% |
 | gemini:Fenrir | 3 | 49% |
 | gemini:Charon | 3 | 46% |
 
@@ -94,5 +94,5 @@ _Actualizado: 10/12/2026 13:25_
 - **0.56** · "Did you hear what New York City Mayor Zohran Mamdani just announced about President Trump?" · alcance 106 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/Dgq5hx4MjQ7/)
 - **0.53** · "Did you hear what the Democrats just admitted on Pod Save America about voters?" · alcance 111 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgsnialBUEI/)
 - **0.51** · "Daniel Penny just called out AOC for hiding like a rat." · alcance 100 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgqeL5dNapc/)
-- **0.47** · "Did you hear what Donald Trump just said to New York?" · alcance 51 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgqAGS8ofoN/)
+- **0.50** · "Did you hear what Donald Trump just said to New York?" · alcance 51 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgqAGS8ofoN/)
 - **0.46** · "Spoiler alert: Democrats are definitely not going to like how this succession battle starts." · alcance 4 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgrHOaqBhf2/)
