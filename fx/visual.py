@@ -339,6 +339,7 @@ def armar_spec(rid, g, tiempos, palabras, fin, c, noticia=None):
             x["clip"] = {"medio": ("%s · %s" % (p["vivo"], medio)).upper(), "quien": quien or (cl.get("canal", "").split(",")[0]),
                          "programa": "%s · %s" % (cl.get("canal", "").split(",")[0], clips.fecha_emision(cl)) if quien else clips.fecha_emision(cl)}
             x["clip"]["radio"] = medio
+            x["clip"]["iniciales"] = quien or ""      # monograma SOLO con el nombre de una persona, nunca el del programa
             # solo se muestra a una persona si es QUIEN HABLA (con nombre claro). Si no, escena propia de radio al aire.
             # quien habla, con nombre claro y foto verificada de ESA persona → su cara dentro de la onda de radio.
             # Si no se sabe con certeza (o no hay foto suya), micrófono: nunca la cara de otro.
@@ -385,6 +386,7 @@ def armar_spec(rid, g, tiempos, palabras, fin, c, noticia=None):
     if not beats[0].get("media") and len(beats) > 1 and beats[1]["tipo"] == "clip":
         beats[0]["aire"] = True
         beats[0]["clip"] = {"radio": beats[1]["clip"].get("radio", ""), "quien": beats[1]["clip"].get("quien", ""),
+                            "iniciales": beats[1]["clip"].get("iniciales", ""),
                             "cara": beats[1]["clip"].get("cara")}
     elif not beats[0].get("media"):
         sig = next((b["media"][0] for b in beats[1:] if b.get("media")), None)

@@ -48,7 +48,7 @@ FORMATOS = {
 }
 
 CEBO = {
-    "es": r"\b(coment[aá]|comentalo|compart[ií]|compartilo|dale like|dej[aá] tu like|seguime|suscrib|etiquet[aá]|mand[aá]selo|guard[aá] este|en (los )?comentarios|abajo en coment|avis[aá]me|contame (en|abajo|qu)|escrib[ií] (en|abajo))\w*",
+    "es": r"\b(coment[aá]|comentalo|compart[ií]|compartilo|dale like|dej[aá] tu like|seguime|suscrib|etiquet[aá]|mand[aá]selo|guard[aá] este|en (los )?comentarios|abajo en coment|avis[aá]me|contame (en|abajo|qu)|escrib[ií] (en|abajo)|te leo|los leo|leo tus|dej[aá] tu opini)\w*",
     "en": r"\b(comment below|drop a comment|let me know in the comments|share this|smash|like and subscribe|follow for|subscribe|tag (a|someone|your)|send this to|in the comments|comments below|let (me|us) know|tell (me|us) (in|below|why|what)|sound off)\b",
 }
 NUMERICOS = {"dato_bomba", "antes_ahora"}       # formatos que viven de cifras: nunca dos seguidos
@@ -512,6 +512,9 @@ def verificar(g, mats, c, p, dur):
         pr.append(("the hook has no face: set imagen.persona to the protagonist%s and name them in the hook" if en else
                    "el gancho no tiene cara: poné en imagen.persona al protagonista%s y nombralo en el gancho") %
                   ((" (" + hablantes[0] + ", who speaks in the clip)" if en else " (" + hablantes[0] + ", que habla en el clip)") if hablantes else ""))
+    elif re.search(r"(^|-)(conductor|conductora|periodista|presentador|locutor|panelista|columnista|oyente|host|anchor|radio|programa)(-|$)", p0):
+        pr.append(("the hook's face must be a real person's name (first and last name), not '%s'" if en else
+                   "la cara del gancho tiene que ser una persona con nombre y apellido, no '%s'") % p0)
     elif not _nombrada(p0, g0):
         pr.append(("the hook shows %s but doesn't name them: say their last name in the spoken hook or on screen" if en else
                    "el gancho muestra a %s pero no lo nombra: decí su apellido en el gancho hablado o en pantalla") % p0)
