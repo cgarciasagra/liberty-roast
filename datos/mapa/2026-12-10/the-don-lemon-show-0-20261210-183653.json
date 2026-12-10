@@ -1,0 +1,57 @@
+{
+"id": "the-don-lemon-show-0-20261210-183653",
+"fecha": "2026-12-10T18:36:53-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 10, 2026",
+"resumen": "Don Lemon discusses Mitch McConnell's recent speech and physical condition with body language expert Tracy Brown, analyzing signs of cognitive decline and questioning why he is still being put out to vote.",
+"hablantes": [
+"Don Lemon (the host)",
+"Tracy Brown (a guest)"
+],
+"argumentos": [
+{
+"tesis": "Mitch McConnell is experiencing noticeable cognitive decline and should step down rather than being used for party voting majorities.",
+"quien": "Don Lemon",
+"postura": "anti_trump",
+"datos_citados": [
+"84 years old"
+]
+}
+],
+"momentos": [
+{
+"inicio": "16:08",
+"fin": "16:33",
+"quien": "Don Lemon",
+"cita": "And then someone has just said in the comments right now, Don, he's being used. That's what it's giving to me from his colleagues, like he's being used. Oh, absolutely. Do we want to classify it as elder abuse? I don't know.",
+"tipo": "fight",
+"tema": "Accusations of elder abuse in politics",
+"por_que_explota": "Raising the term 'elder abuse' regarding a sitting U.S. Senator creates a massive viral hook for social media reels.",
+"respuesta_posible": "When the host and guest openly discuss 'elder abuse' in the Senate, you know the establishment has lost all shame.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 968.0,
+"fin_s": 993.0,
+"clip": "clip-the-don-lemon-show-0-20261210-1836-0"
+},
+{
+"inicio": "07:10",
+"fin": "07:43",
+"quien": "Tracy Brown",
+"cita": "well what we're seeing here is late stage cognitive decline and there there's a lot of reasons that cognition can decline it can be a stroke it can be cell damage in the brain the the net effect is very similar in that you can lose the ability to respond to your environment and when he first started this speech i was like wow he had he's having a good day for someone in his condition, but it doesn't take too long for him to start to go downhill.",
+"tipo": "outrage",
+"tema": "Mitch McConnell cognitive decline analysis",
+"por_que_explota": "It directly accuses a major political figure of late-stage cognitive decline, which will outrage both supporters and critics who debate aging in politics.",
+"respuesta_posible": "Even experts are pointing out what everyone sees—why are party leaders keeping him as a voting pawn?",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 430.0,
+"fin_s": 463.0,
+"clip": "clip-the-don-lemon-show-0-20261210-1837-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

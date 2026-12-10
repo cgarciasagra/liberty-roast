@@ -1,0 +1,55 @@
+{
+"id": "the-don-lemon-show-1-20261210-183712",
+"fecha": "2026-12-10T18:37:12-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 10, 2026",
+"resumen": "The host and a guest discuss aging political figures, the lack of age and term limits, and specifically criticize Mitch McConnell's capability to continue serving.",
+"hablantes": [
+"Don Lemon (the host)",
+"Tracy Brown (a guest)"
+],
+"argumentos": [
+{
+"tesis": "There should be age or term limits for politicians to prevent impaired individuals from holding office.",
+"quien": "Don Lemon",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "02:08",
+"fin": "02:23",
+"quien": "the host",
+"cita": "And here, someone is behind the scenes either allowing this or pulling the strings with Mitch McConnell. Tracy, if you could say one thing to the people around him after watching this, what would that be?",
+"tipo": "outrage",
+"tema": "Mitch McConnell aging and handlers",
+"por_que_explota": "It questions the ethics of handlers allowing an visibly impaired politician to stay in power.",
+"respuesta_posible": "Expose the hypocrisy of political machines keeping elderly politicians in office.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 128.0,
+"fin_s": 143.0,
+"clip": "clip-the-don-lemon-show-1-20261210-1837-0"
+},
+{
+"inicio": "02:23",
+"fin": "02:35",
+"quien": "a guest",
+"cita": "I hope you're proud of yourself because what is being shown here is difficult to watch. It is not a benefit to the people of Kentucky or the people of the United States.",
+"tipo": "jab",
+"tema": "Criticism of Mitch McConnell's staff",
+"por_que_explota": "Directly attacks the people enabling politicians to hold onto power despite health issues.",
+"respuesta_posible": "Highlight how career politicians put personal power above public service.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 143.0,
+"fin_s": 155.0,
+"clip": "clip-the-don-lemon-show-1-20261210-1837-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
