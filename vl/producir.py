@@ -886,6 +886,7 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
               ["angulo", elec.get("angulo", "noticia")]]
     if cat:
         brazos.append(["imagenes", "con" if rutas else "sin"])
+    brazos += [["tecnica", t] for t in (g.get("_tecnicas") or [])]     # 09/12: qué técnica rinde (aprender → aplicar → medir)
     if guion_dado:   # el resumen semanal no ensucia el aprendizaje de los reels comunes
         brazos = [["angulo", elec["angulo"]]]
     for gr, k in brazos:

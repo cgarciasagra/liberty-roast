@@ -188,6 +188,8 @@ Give a score from 1 to 10 for how good it is for the reel (7 or more = worth it;
 If nothing reaches 7, return {"nada": true, "temas_del_tramo": [...]}.
 ALWAYS add "temas_del_tramo": 2 to 6 political or economic topics discussed in this segment
 (3 to 8 words each, IN ENGLISH, with proper names; e.g. "Trump tariffs on Canadian lumber"). It tells us what the shows talk about today.
+And "humor_del_tramo": 0 to 3 political jokes, jabs or ironic lines said on air that got laughs (max 20 words each, as said, IN ENGLISH).
+It teaches us what makes people laugh. If none, an empty list.
 Return ONLY JSON: {"inicio": <second>, "fin": <second>, "nota": <1-10>, "texto": "<what is said, verbatim>",
 "quien": "<name of the speaker ONLY if the audio itself makes it crystal clear (they introduce themselves or are named right before); else empty>",
 "entrevistador": "<if it's an interview: name of the person asking the questions, ONLY if crystal clear from the audio; else empty>",
@@ -254,10 +256,10 @@ def procesar_tramo(r, ruta, n_tramo, c):
             log("Radio %s: transcripción no guardada (%s)" % (r["radio"], str(e)[:100]))
         elec, prog = _elegir(r, segs, cuando, c)
         try:     # what was discussed in this segment, clip or not: feeds today's topic list
-            if isinstance(elec, dict) and elec.get("temas_del_tramo"):
+            if isinstance(elec, dict) and (elec.get("temas_del_tramo") or elec.get("humor_del_tramo")):
                 from . import temario
                 with _lock:
-                    temario.guardar_temas("%s, %s" % (prog, r["radio"]), elec["temas_del_tramo"])
+                    temario.guardar_temas("%s, %s" % (prog, r["radio"]), elec.get("temas_del_tramo") or [], humor=elec.get("humor_del_tramo"))
                     _subir("Show topics: " + r["radio"])
         except Exception as e:
             log("Radio %s: temas del tramo no guardados (%s)" % (r["radio"], str(e)[:100]))

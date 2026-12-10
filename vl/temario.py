@@ -133,10 +133,11 @@ def con_clip(cands, c=None):
     return [n]
 
 
-def guardar_temas(canal, temas):
+def guardar_temas(canal, temas, humor=None):
     """Lo que se habló en un tramo de radio (aunque no haya fragmento para recortar): suma al temario del día."""
     temas = [str(x).strip()[:80] for x in (temas or []) if str(x).strip()][:6]
-    if not temas:
+    humor = [str(x).strip()[:160] for x in (humor or []) if str(x).strip()][:3]
+    if not temas and not humor:
         return
     try:
         lista = json.load(open(AGENDA, encoding="utf-8"))
@@ -144,7 +145,7 @@ def guardar_temas(canal, temas):
         lista = []
     lim = (ahora().date().toordinal() - 2)
     lista = [x for x in lista if _fecha_ord(x) >= lim]
-    lista.append({"fecha": iso(), "canal": canal, "temas": temas})
+    lista.append({"fecha": iso(), "canal": canal, "temas": temas, "humor": humor})
     os.makedirs(os.path.dirname(AGENDA), exist_ok=True)
     json.dump(lista[-400:], open(AGENDA, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 

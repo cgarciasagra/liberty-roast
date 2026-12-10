@@ -93,8 +93,8 @@ def escuchar(p, ep, c, t_limite):
                 try:     # full transcript (3 days) + topics of this segment: what each side said about every topic
                     from . import temario
                     temario.guardar_transcripcion(prog if r["radio"] in prog else "%s, %s" % (prog, r["radio"]), r["bando"], "%s-%02d" % (r["id"], k), segs)
-                    if isinstance(elec, dict) and elec.get("temas_del_tramo"):
-                        temario.guardar_temas(prog, elec["temas_del_tramo"])
+                    if isinstance(elec, dict) and (elec.get("temas_del_tramo") or elec.get("humor_del_tramo")):
+                        temario.guardar_temas(prog, elec.get("temas_del_tramo") or [], humor=elec.get("humor_del_tramo"))
                 except Exception as e:
                     log("  tramo %d: transcript not saved (%s)" % (k + 1, str(e)[:100]))
                 for f in radio._fragmentos(elec, minima):     # TODOS los buenos del tramo, no solo el mejor

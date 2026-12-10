@@ -249,6 +249,35 @@ def _de_hechos(problema):
     return not _FORMA.search(problema)
 
 
+def aprendido(est, minimo_usos=3):
+    """Qué técnicas rinden en NUESTRA página (medido con vistas, retención y comentarios de cada reel)."""
+    b = (est.get("brazos") or {}).get("tecnica") or {}
+    filas = [(k, v["ok"] / max(0.01, v["ok"] + v["mal"]), int(v.get("usos", 0))) for k, v in b.items() if v.get("usos", 0) >= minimo_usos and (v["ok"] + v["mal"]) > 0]
+    if len(filas) < 2:
+        return ""
+    filas.sort(key=lambda x: -x[1])
+    mej = ", ".join("%s (%d%%)" % (k, round(100 * t)) for k, t, _ in filas[:3])
+    peo = ", ".join("%s (%d%%)" % (k, round(100 * t)) for k, t, _ in filas[3:][-2:]) or "-"
+    return 'WHAT PERFORMS BEST ON OUR PAGE (measured on our reels; use it more): %s. WHAT PERFORMS WORST (avoid it): %s.' % (mej, peo)
+
+
+def humor_al_aire(horas=30, maximo=6):
+    """Ironías y chistes que hicieron reír hoy en las radios/podcasts (para aprender el mecanismo, no para copiarlos)."""
+    try:
+        from . import temario
+        import datetime
+        lim = (ahora() - datetime.timedelta(hours=horas)).isoformat()[:19]
+        out = []
+        for x in reversed(json.load(open(temario.AGENDA, encoding="utf-8"))):
+            if str(x.get("fecha", ""))[:19] >= lim:
+                out += ["%s (%s)" % (h, x.get("canal", "")) for h in x.get("humor", [])]
+            if len(out) >= maximo:
+                break
+        return out[:maximo]
+    except Exception:
+        return []
+
+
 CEBO_FRASE = re.compile(r"\b(comment (below|down|yes|no|if)|drop a comment|smash (the|that) like|hit (the|that) like|share (this|if)|tag a|follow (us|the page|for more)|like and share|send this to|save this|type (yes|1))\b")
 
 
@@ -553,6 +582,12 @@ def _prompt(cands, elec, est, problemas=None, previo=None):
     ap = _aprendido_para_prompt(est)
     if ap:
         partes += [ap, ""]
+    _ap = aprendido(est)
+    if _ap:
+        partes += ["", _ap]
+    _hu = humor_al_aire()
+    if _hu:
+        partes += ["", 'IRONIES AND JOKES THAT GOT LAUGHS ON AIR TODAY (learn the MECHANISM: exaggeration, absurd comparison, flipping their words; do NOT copy or attribute them):'] + ["- " + x for x in _hu]
     partes.append(MODELOS)
     partes.append(FORMATO)
     if problemas:
@@ -668,7 +703,7 @@ def elegir_estilo(est, c, forzar=None):
 # ---------------------------------------------------------------------------
 # CONTROL DE CALIDAD (09/12): el guion se pone nota antes de publicarse; si saca menos de 7, se reescribe
 # ---------------------------------------------------------------------------
-JUEZ = 'You are the toughest editor of political short-form video in America. Here\'s the script of a 30-90 second vertical reel.\nScore it from 1 to 10 with this rubric (10 = impossible to stop watching, like the best channels):\n1. HOOK (0-2): max 14 words, names someone well known, sets up a clash and opens a question that pays off at the end.\n2. SPINE (0-2): built around what was said on air or a named conflict; NOT a news-article summary.\n3. PACE (0-2): one idea per block, short sentences, zero filler, no empty or repeated block; each block raises the stakes.\n4. COMEBACK (0-2): rebuts or lands with concrete, current facts (not the same old story), with irony that\'s actually funny.\n5. ENDING (0-2): the strongest beat near the end, the last line loops back to the first, and the question is easy to answer on a phone.\nBe harsh: a correct but flat script is a 5. Return ONLY JSON:\n{"nota": <number>, "fallas": ["<specific flaw>", ...], "arreglos": ["<how to fix it, concretely: which line to change and why>", ...]}'
+JUEZ = 'You are the toughest editor of political short-form video in America. Here\'s the script of a 30-90 second vertical reel.\nScore it from 1 to 10 with this rubric (10 = impossible to stop watching, like the best channels):\n1. HOOK (0-2): max 14 words, names someone well known, sets up a clash and opens a question that pays off at the end.\n2. SPINE (0-2): built around what was said on air or a named conflict; NOT a news-article summary.\n3. PACE (0-2): one idea per block, short sentences, zero filler, no empty or repeated block; each block raises the stakes.\n4. COMEBACK (0-2): rebuts or lands with concrete, current facts (not the same old story), with irony that\'s actually funny.\n5. ENDING (0-2): the strongest beat near the end, the last line loops back to the first, and the question is easy to answer on a phone.\nBe harsh: a correct but flat script is a 5. Return ONLY JSON:\n{"nota": <number>, "fallas": ["<specific flaw>", ...], "arreglos": ["<how to fix it, concretely: which line to change and why>", ...], "tecnicas": [<from this list, the ones the script REALLY uses: curiosidad, sentencia, directo, repeticion, chicana, giro, audio_respuesta, cierre_sentencia, comparacion_datos, humor_absurdo>]}'
 
 
 def _calidad(g, n, elec, c):
@@ -714,6 +749,7 @@ def _calidad(g, n, elec, c):
         r, _m = _gemini(txt, c, sistema=JUEZ)
         nota = float(r.get("nota") or 0)
         g["_nota_calidad"] = nota
+        g["_tecnicas"] = [t for t in (r.get("tecnicas") or []) if t in ['curiosidad', 'sentencia', 'directo', 'repeticion', 'chicana', 'giro', 'audio_respuesta', 'cierre_sentencia', 'comparacion_datos', 'humor_absurdo']][:6]     # para medir qué técnica rinde
         log('Script quality check: %.1f/10 · %s' % (nota, "; ".join(r.get("fallas") or [])[:300]))
         if nota >= minima:
             return []
