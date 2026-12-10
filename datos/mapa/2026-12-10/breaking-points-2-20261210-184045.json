@@ -1,0 +1,55 @@
+{
+"id": "breaking-points-2-20261210-184045",
+"fecha": "2026-12-10T18:40:45-03:00",
+"programa": "Breaking Points",
+"medio": "podcast",
+"bando": "neutral",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "The hosts and guest Julian discuss the new continuing resolution, war funding deals in Congress, FISA spying provisions, and the decline of aging politicians like Mitch McConnell.",
+"hablantes": [
+"the host",
+"Julian (guest from Dropsite)"
+],
+"argumentos": [
+{
+"tesis": "The new freshman class in Congress will bring real pushback against endless war and corporate corruption.",
+"quien": "Julian (guest from Dropsite)",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "07:15",
+"fin": "07:30",
+"quien": "the host",
+"cita": "No, people should keep in mind, Julian, we were told this man suffered a minor fall, that that's it. And then he contracted pneumonia. It feels like the time when pet owners start to decide whether they want to put their dog down.",
+"tipo": "outrage",
+"tema": "Mitch McConnell's health and decline",
+"por_que_explota": "It crosses the line into dark, brutal humor about a powerful politician's physical decline, which drives heavy engagement and shock.",
+"respuesta_posible": "When the establishment won't let go until the wheels literally fall off.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 435.0,
+"fin_s": 450.0,
+"clip": "clip-breaking-points-2-20261210-1840-0"
+},
+{
+"inicio": "01:35",
+"fin": "02:00",
+"quien": "Julian (guest from Dropsite)",
+"cita": "And by the way, not just House Republicans, House Democrats who got on board with the MAGA agenda and helped House Republicans pass this. Rosa DeLauro, Hakeem Jeffries, all of these Warhawk Democrats...",
+"tipo": "contradiction",
+"tema": "Democrats voting with MAGA for war funding",
+"por_que_explota": "It calls out prominent establishment Democrats by name for hypocrisy, angering party loyalists.",
+"respuesta_posible": "Exposing the unholy bipartisan alliance for endless wars.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 95.0,
+"fin_s": 120.0,
+"clip": "clip-breaking-points-2-20261210-1840-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

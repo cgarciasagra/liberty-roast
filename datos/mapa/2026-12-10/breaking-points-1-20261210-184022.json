@@ -1,0 +1,89 @@
+{
+"id": "breaking-points-1-20261210-184022",
+"fecha": "2026-12-10T18:40:22-03:00",
+"programa": "Breaking Points",
+"medio": "podcast",
+"bando": "neutral",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "Breaking Points discusses the economic impacts of AI on high-skilled labor, wealth inequality, and lobbying against wealth taxes. They also interview Julian Andreoni about Capitol Hill dynamics, the NDAA, and funding fights.",
+"hablantes": [
+"the host",
+"Julian Andreoni"
+],
+"argumentos": [
+{
+"tesis": "The current tax system exacerbates wealth inequality because it fails to tax capital and wealth compared to income.",
+"quien": "the host",
+"postura": "neutral",
+"datos_citados": []
+},
+{
+"tesis": "AI tools are rapidly eroding the premium for high-skilled technical labor like coding and general medical diagnostics.",
+"quien": "the host",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "03:12",
+"fin": "03:25",
+"quien": "the host",
+"cita": "That's their goal. That's what justifies their trillion dollar valuations. It's not because they're curing cancer. No, it's because they are going to try to take your job.",
+"tipo": "outrage",
+"tema": "AI and job loss",
+"por_que_explota": "It directly attacks tech giants and validates working-class fears about AI replacing human labor for corporate greed.",
+"respuesta_posible": "Big Tech is building a dystopia while politicians watch. Time to tax the robots.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 192.0,
+"fin_s": 205.0,
+"clip": "clip-breaking-points-1-20261210-1840-0"
+},
+{
+"inicio": "16:18",
+"fin": "16:35",
+"quien": "Julian Andreoni",
+"cita": "I was talking to Jared Moskowitz before the vote. I said, are you going to vote for this CR? And he goes, yeah, I am. I am going to vote because we don't want a government shutdown. I said, even if that means the war keeps going and he goes, well, it's really only three weeks.",
+"tipo": "fight",
+"tema": "Democratic complicity in war funding",
+"por_que_explota": "Exposes politicians brushing off war funding continuation with flimsy excuses, outraging anti-war voters.",
+"respuesta_posible": "Another day, another politician voting to fund endless wars under the table.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 978.0,
+"fin_s": 995.0,
+"clip": "clip-breaking-points-1-20261210-1840-1"
+},
+{
+"inicio": "05:27",
+"fin": "05:38",
+"quien": "the host",
+"cita": "I don't even know why I need a doctor, man. I'm like, I'm looking at the only thing I need the doctor for is to write the script. I'm like, I'm getting better information, better explication and more from this.",
+"tipo": "exaggeration",
+"tema": "AI replacing doctors",
+"por_que_explota": "It is a provocative and controversial take on the medical profession and AI capabilities that will trigger fierce debate.",
+"respuesta_posible": "Even the hosts are diagnosing themselves with ChatGPT now.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 327.0,
+"fin_s": 338.0
+},
+{
+"inicio": "19:20",
+"fin": "19:33",
+"quien": "Julian Andreoni",
+"cita": "First of all, the things you flashed up on screen is just like classic corporate media garbage where they're telling you that the Pentagon and military doesn't already have enough money and it's existential.",
+"tipo": "jab",
+"tema": "Pentagon budget and media bias",
+"por_que_explota": "Directly attacks corporate media and defense spending propaganda, appealing to anti-establishment viewers.",
+"respuesta_posible": "Call out the media for acting as the PR department of the military-industrial complex.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1160.0,
+"fin_s": 1173.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,81 @@
+{
+"id": "breaking-points-0-20261210-183951",
+"fecha": "2026-12-10T18:39:51-03:00",
+"programa": "Breaking Points",
+"medio": "podcast",
+"bando": "neutral",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "The hosts discuss the Federal Reserve raising interest rates despite Trump's protests, the deep freeze in the housing market, corporate profits versus worker compensation, and how the tax code and AI are driving wealth inequality.",
+"hablantes": [
+"Crystal (host)",
+"Sagar (host)"
+],
+"argumentos": [
+{
+"tesis": "The Federal Reserve's rate hikes and broader economic policies are necessary to combat stubborn inflation, regardless of presidential pressure.",
+"quien": "Kevin Warsh",
+"postura": "neutral",
+"datos_citados": [
+"0.25 percentage points",
+"4 to 4.25 percent"
+]
+},
+{
+"tesis": "High mortgage rates and Federal Reserve policies have completely frozen the housing market and crushed affordability.",
+"quien": "Sagar",
+"postura": "neutral",
+"datos_citados": [
+"3.49 million",
+"6.2 percent"
+]
+}
+],
+"momentos": [
+{
+"inicio": "07:56",
+"fin": "08:26",
+"quien": "Sagar",
+"cita": "So that's a little bit of a word salad there from the Fed chairman. But basically, he disagreed with the president, despite the fact that the president literally put him in this job to try and lower rates.",
+"tipo": "contradiction",
+"tema": "Fed chair defies Trump on rates",
+"por_que_explota": "It mocks Trump's appointment strategy and highlights how establishment institutions continue policies regardless of who is in the White House.",
+"respuesta_posible": "Trump thought he could control the Fed, but he just got another establishment figure to crush the economy.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 476.0,
+"fin_s": 506.0,
+"clip": "clip-breaking-points-0-20261210-1839-0"
+},
+{
+"inicio": "16:20",
+"fin": "16:53",
+"quien": "Crystal",
+"cita": "So AI is beginning to make workers more productive. Is that being captured by the workers themselves with increased pay? Not at all. Instead, it is being captured in increased corporate profit margins.",
+"tipo": "stat",
+"tema": "AI productivity and corporate profits",
+"por_que_explota": "It touches on the growing public anxiety about AI replacing workers while corporations hoard all the economic gains.",
+"respuesta_posible": "AI isn't helping workers; it's just padding corporate profit margins while wages stay flat.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 980.0,
+"fin_s": 1013.0,
+"clip": "clip-breaking-points-0-20261210-1839-1"
+},
+{
+"inicio": "13:52",
+"fin": "14:20",
+"quien": "Crystal",
+"cita": "The other thing that I would say to President Trump is, yes, you wanted the rates to be low. Guess what? You should have started the war in Iran because your rights are to point out. If you look at the trend of inflation, it was coming down dramatically when Trump took office.",
+"tipo": "fight",
+"tema": "Trump policies driving inflation",
+"por_que_explota": "It directly criticizes Trump's foreign policy and trade decisions for fueling the exact inflation he complains about.",
+"respuesta_posible": "Even when Trump gets back in, endless wars and bad trade policies keep inflation high.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 832.0,
+"fin_s": 860.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
