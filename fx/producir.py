@@ -78,6 +78,13 @@ def producir_uno(c, est, hora, programado, muestra=False):
         va.marcar_uso(est, gr, k)
     modo = c["aprobacion"]["modo"]
     g["_v2"] = True
+    # el publicador viejo (vl.publicar) lee b["visual"] y b["voz"] de cada bloque: los clips no tienen voz propia,
+    # se deja la cita real entre comillas para que el aviso muestre qué se escucha en ese momento
+    for b in g.get("beats") or []:
+        b.setdefault("visual", "frase")
+        if not b.get("voz"):
+            cita = (b.get("cita") or b.get("texto") or b.get("pantalla") or "").strip()
+            b["voz"] = ("«%s»" % cita) if (b.get("visual") == "clip" and cita) else (cita or "(clip %s)" % b.get("clip", ""))
     est["reels"][rid] = {
         "id": rid, "estado": "muestra" if muestra else ("aprobado" if modo == "automatico" else "pendiente"),
         "creado": iso(), "programado": iso(programado), "hora": hora,
