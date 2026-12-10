@@ -2460,6 +2460,38 @@
     "mal": 2.5347999999999997,
     "usos": 11
    }
+  },
+  "formato": {
+   "pausa_rebate": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 0
+   },
+   "refuerzo": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 0
+   },
+   "contradiccion": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 0
+   },
+   "dato_bomba": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 0
+   },
+   "ranking": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 0
+   },
+   "cuento": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 0
+   }
   }
  },
  "frecuencia": {
@@ -2490,6 +2522,11 @@
    "fecha": "2026-12-09T21:46:27-03:00",
    "tipo": "sin_ia",
    "detalle": "el verificador rechazó todos los guiones de la IA (datos sin respaldo)"
+  },
+  {
+   "fecha": "2026-12-10T11:27:52-03:00",
+   "tipo": "v2_sin_guion",
+   "detalle": "el verificador rechazó 3 guiones: clip 'clip:clip-the-charlie-kirk-sho-20261209-1-3' does not exist: use an exact id from the material"
   }
  ],
  "usadas": [
@@ -2957,6 +2994,67 @@
    ],
    "fondo": "foto",
    "issue": 26
+  },
+  "placa-20261210-112610-an-open-letter-to-gavin-": {
+   "id": "placa-20261210-112610-an-open-letter-to-gavin-",
+   "estado": "muestra",
+   "creado": "2026-12-10T11:26:12-03:00",
+   "programado": "2026-12-10T11:25:42-03:00",
+   "hora": "11:25",
+   "tipo": "frase",
+   "motor": "gemini-3.5-flash-lite",
+   "placa": {
+    "elegida": 7,
+    "tipo": "frase",
+    "contexto": "Gavin Newsom's appointee stays on the bench despite showing up drunk to DUI hearings.",
+    "titulo": "Drinking on the *job* with *Gavin Newsom*",
+    "frase": "Accountability is for *you*, never for *their* judges.",
+    "pregunta": "Would your boss let you keep your job if you showed up drunk?",
+    "buscar_imagen": "Gavin Newsom",
+    "caption": "A California judge appointed by Gavin Newsom called people names and showed up drunk to DUI cases, but gets to keep his job.\n\nWould your boss let you keep your job if you showed up drunk?"
+   },
+   "caption": "A California judge appointed by Gavin Newsom called people names and showed up drunk to DUI cases, but gets to keep his job.\n\nWould your boss let you keep your job if you showed up drunk?\n\n📰 Source: Daily Kos, The Seattle Times, Benzinga\n\n#Trump #Politics #Democrats #News #RoastedByLiberty",
+   "prueba": false,
+   "noticia": {
+    "id": "94659ff71f",
+    "titulo": "An Open Letter to Gavin Newsom…",
+    "fuente": "Daily Kos",
+    "fuentes": [
+     "Daily Kos",
+     "The Seattle Times",
+     "Benzinga",
+     "New York Post",
+     "CalMatters",
+     "News From The States",
+     "We Got This Covered"
+    ],
+    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBBMVdWUHQxOURxcGRtd3dWNXFzc0VNVGlGWkNCTUs4VnprUDBpSU5qd2NLaXVqMGFFdWhhVktXR25BZ1M4U0d2TGlDWlFzdk14N3RNTTRQa1B5OGpPQXFwX3JxOUpJRTBiYWhwUlhMLWNLelE?oc=5",
+    "tema": "politica"
+   },
+   "brazos": [
+    [
+     "placa_tipo",
+     "frase"
+    ],
+    [
+     "placa_fondo",
+     "foto"
+    ],
+    [
+     "placa_dia",
+     "semana"
+    ],
+    [
+     "tema",
+     "politica"
+    ],
+    [
+     "tema_visual",
+     "americana"
+    ]
+   ],
+   "fondo": "foto",
+   "issue": 28
   }
  },
  "fotos_pedidas": {
