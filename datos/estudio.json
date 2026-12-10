@@ -1,25 +1,25 @@
 {
- "fecha": "2026-12-09T10:07:33-03:00",
+ "fecha": "2026-12-10T10:15:33-03:00",
  "fuentes": {
   "Fox News": "pocos videos",
   "Ben Shapiro": "15 videos, 4 destacados",
-  "The Daily Wire": "15 videos, 5 destacados",
-  "Megyn Kelly": "12 videos, 4 destacados",
-  "Tucker Carlson": "15 videos, 3 destacados",
+  "The Daily Wire": "15 videos, 3 destacados",
+  "Megyn Kelly": "12 videos, 3 destacados",
+  "Tucker Carlson": "14 videos, 5 destacados",
   "CNN": "pocos videos",
   "MSNBC": "pocos videos",
-  "MeidasTouch": "8 videos, 0 destacados",
-  "Brian Tyler Cohen": "13 videos, 5 destacados",
-  "The Young Turks": "6 videos, 1 destacados",
-  "The Daily Show": "12 videos, 2 destacados",
-  "@foxnews": "12628694 seguidores, 8 destacados",
-  "@megynkelly": "1980641 seguidores, 0 destacados",
-  "@tuckercarlson": "6470926 seguidores, 10 destacados",
-  "@whitehouse": "12740653 seguidores, 3 destacados",
-  "@cnn": "24316995 seguidores, 5 destacados",
-  "@meidastouch": "1866068 seguidores, 7 destacados",
-  "@briantylercohen": "929104 seguidores, 6 destacados",
-  "@gavinnewsom": "4137226 seguidores, 1 destacados"
+  "MeidasTouch": "9 videos, 0 destacados",
+  "Brian Tyler Cohen": "13 videos, 3 destacados",
+  "The Young Turks": "7 videos, 2 destacados",
+  "The Daily Show": "12 videos, 4 destacados",
+  "@foxnews": "12623934 seguidores, 7 destacados",
+  "@megynkelly": "1980498 seguidores, 0 destacados",
+  "@tuckercarlson": "6470930 seguidores, 8 destacados",
+  "@whitehouse": "12739062 seguidores, 6 destacados",
+  "@cnn": "24317211 seguidores, 6 destacados",
+  "@meidastouch": "1866393 seguidores, 5 destacados",
+  "@briantylercohen": "929364 seguidores, 8 destacados",
+  "@gavinnewsom": "4136915 seguidores, 1 destacados"
  },
  "con_comentarios": true,
  "destacados": [
@@ -28,13 +28,27 @@
    "canal": "Tucker Carlson",
    "bando": "afines",
    "titulo": "Tucker Carlson Interviews Iran’s Foreign Minister Abbas Araghchi",
-   "x_promedio": 20.7,
-   "x_debate": 2.0,
-   "vistas": 3003251,
-   "likes": 100081,
-   "comentarios": 19475,
-   "polemica": 0.195,
+   "x_promedio": 38.0,
+   "x_debate": 2.1,
+   "vistas": 3484252,
+   "likes": 111881,
+   "comentarios": 21487,
+   "polemica": 0.192,
    "url": "https://youtu.be/ZNk047sMs04",
+   "visto": null
+  },
+  {
+   "red": "instagram",
+   "canal": "@briantylercohen",
+   "bando": "opositores",
+   "titulo": "WTF",
+   "x_promedio": 29.1,
+   "x_debate": null,
+   "vistas": null,
+   "likes": 26576,
+   "comentarios": 6281,
+   "polemica": 0.236,
+   "url": "https://www.instagram.com/reel/DgvC2iNAO80/",
    "visto": null
   },
   {
@@ -42,12 +56,12 @@
    "canal": "The Daily Show",
    "bando": "opositores",
    "titulo": "Jon Stewart on Jensen Huang's Evasive Testimony & Chuck Schumer’s Teary Farewell | The Daily Show",
-   "x_promedio": 28.5,
+   "x_promedio": 21.7,
    "x_debate": 1.0,
-   "vistas": 5403591,
-   "likes": 106840,
-   "comentarios": 5292,
-   "polemica": 0.05,
+   "vistas": 6373470,
+   "likes": 119976,
+   "comentarios": 5776,
+   "polemica": 0.048,
    "url": "https://youtu.be/Nrv88V8p9XQ",
    "visto": null
   },
@@ -56,170 +70,114 @@
    "canal": "@meidastouch",
    "bando": "opositores",
    "titulo": "Trump: I’ll tell you what. We don’t win that election — November 3 — we don’t have a country any longer. And you people know it because I know the thought process. I know your policies almost better than you do. We would",
-   "x_promedio": 15.6,
+   "x_promedio": 13.7,
    "x_debate": null,
    "vistas": null,
-   "likes": 102949,
-   "comentarios": 12315,
+   "likes": 103046,
+   "comentarios": 12323,
    "polemica": 0.12,
    "url": "https://www.instagram.com/reel/Dgjkwf4hGsv/",
    "visto": null
   },
   {
-   "red": "youtube",
-   "canal": "The Young Turks",
-   "bando": "opositores",
-   "titulo": "BREAKING: We Will NOT be Merging Military with Israel! Sec. 219 is Dead!",
-   "x_promedio": 12.1,
-   "x_debate": 1.5,
-   "vistas": 391129,
-   "likes": 18073,
-   "comentarios": 2387,
-   "polemica": 0.132,
-   "url": "https://youtu.be/NEkrAiL8X58",
-   "visto": null
-  },
-  {
-   "red": "instagram",
-   "canal": "@cnn",
-   "bando": "opositores",
-   "titulo": "New York City Mayor Zohran Mamdani outlined a sweeping proposal to hike taxes on wealthy New Yorkers and big businesses, casting the proposal as a way to raise billions of dollars to help pay for free childcare, free bus",
-   "x_promedio": 17.2,
-   "x_debate": null,
-   "vistas": null,
-   "likes": 73475,
-   "comentarios": 4370,
-   "polemica": 0.059,
-   "url": "https://www.instagram.com/reel/Dgtk94RNeL2/",
-   "visto": null
-  },
-  {
-   "red": "instagram",
-   "canal": "@cnn",
-   "bando": "opositores",
-   "titulo": "New York City Mayor Zohran Mamdani argues that higher taxes won’t drive wealthy residents away, that affordable childcare and transit can help businesses, and that decades of federal tax cuts undercut the claim that top ",
-   "x_promedio": 21.8,
-   "x_debate": null,
-   "vistas": null,
-   "likes": 102415,
-   "comentarios": 2340,
-   "polemica": 0.023,
-   "url": "https://www.instagram.com/reel/Dgt3Ah4qjsc/",
-   "visto": null
-  },
-  {
    "red": "instagram",
    "canal": "@briantylercohen",
    "bando": "opositores",
-   "titulo": "",
-   "x_promedio": 10.5,
+   "titulo": "🎻",
+   "x_promedio": 7.4,
    "x_debate": null,
    "vistas": null,
-   "likes": 8616,
-   "comentarios": 3288,
-   "polemica": 0.382,
-   "url": "https://www.instagram.com/reel/DgqwbbFmfg3/",
+   "likes": 5644,
+   "comentarios": 1975,
+   "polemica": 0.35,
+   "url": "https://www.instagram.com/reel/DgvmEF9jlUy/",
    "visto": null
   },
   {
    "red": "youtube",
    "canal": "Ben Shapiro",
    "bando": "afines",
-   "titulo": "This Clip of Communists vs. Konstantin Kisin Is Unreal",
-   "x_promedio": 8.5,
-   "x_debate": 1.0,
-   "vistas": 527430,
-   "likes": 7146,
-   "comentarios": 1334,
-   "polemica": 0.187,
-   "url": "https://youtu.be/yttszTTv5-c",
+   "titulo": "Mother of a Murder Suspect Punched a Photographer. If You Criticize Her Culture, You GET FIRED.",
+   "x_promedio": 6.0,
+   "x_debate": 2.1,
+   "vistas": 293882,
+   "likes": 7486,
+   "comentarios": 1338,
+   "polemica": 0.179,
+   "url": "https://youtu.be/ObyaTizgmTk",
+   "visto": null
+  },
+  {
+   "red": "youtube",
+   "canal": "The Daily Show",
+   "bando": "opositores",
+   "titulo": "AOC Wants a Senate Seat, Trump Wants a Nobel & Paul Anka Wants His Song Title Back | The Daily Show",
+   "x_promedio": 9.0,
+   "x_debate": 0.6,
+   "vistas": 2631758,
+   "likes": 39638,
+   "comentarios": 1531,
+   "polemica": 0.039,
+   "url": "https://youtu.be/_Z7bidue5QM",
    "visto": {
-    "resumen": "Ben Shapiro reacciona a un debate del canal Jubilee en el que su amigo Konstantin Kisin confronta a varios jóvenes comunistas. A lo largo del vídeo, Kisin desmonta las justificaciones sobre la escasez soviética, la censura china y las fallas económicas con hechos y vivencias reales.",
+    "resumen": "El segmento analiza de forma satírica los comentarios de Donald Trump durante los Premios del Centro Kennedy y las reacciones de los medios conservadores al anuncio de candidatura al Senado de Alexandria Ocasio-Cortez. A través de parodias y clips de noticias, Desi Lydic y Jordan Klepper exponen el egocentrismo de Trump y la fijación del ala conservadora en el físico de sus oponentes.",
     "momentos": [
      {
-      "minuto": "0:37",
-      "quien": "Debatiente comunista y Konstantin Kisin",
-      "frase": "You were 8 years old, you don't know anything! / I was there! I watched the bread lines.",
-      "por_que_pega": "Muestra la absurda audacia de negarle a Kisin su experiencia directa en la URSS argumentando que era demasiado joven para recordarlo."
+      "minuto": "0:46",
+      "quien": "Donald Trump",
+      "frase": "I can't even get one Nobel Prize.",
+      "por_que_pega": "Resulta cómico cómo interrumpe un elogio a un galardonado para lamentarse públicamente de no haber recibido jamás un Premio Nobel."
      },
      {
-      "minuto": "2:40",
-      "quien": "Konstantin Kisin",
-      "frase": "There's nothing stopping you from starting your own business... Except your own victimhood mindset.",
-      "por_que_pega": "Es una frase contundente que destruye el argumento anticapitalista señalando la complacencia en el victimismo."
+      "minuto": "1:56",
+      "quien": "Donald Trump",
+      "frase": "Put your hand on my shoulder...",
+      "por_que_pega": "Desata risas al equivocar por completo el título del célebre tema de Paul Anka 'Put Your Head on My Shoulder'."
      },
      {
-      "minuto": "4:04",
-      "quien": "Comunista residente en China",
-      "frase": "It would probably get suppressed because it's untrue.",
-      "por_que_pega": "Genera hilaridad e indignación por justificar la censura estatal china alegando que solo se censuran mentiras."
+      "minuto": "4:18",
+      "quien": "Presentadora de Fox & Friends",
+      "frase": "She wants affordable housing, the Green New Deal, health care for all...",
+      "por_que_pega": "El intento de los comentaristas de presentar estas propuestas políticas como algo aterrador resulta irónicamente atractivo para la audiencia."
      },
      {
-      "minuto": "8:06",
-      "quien": "Debatiente comunista",
-      "frase": "No, they were pushed off the skyscraper by Western countries.",
-      "por_que_pega": "Es la metáfora perfecta de la incapacidad de los comunistas para asumir la responsabilidad del colapso de sus propios sistemas."
+      "minuto": "6:05",
+      "quien": "Jordan Klepper",
+      "frase": "Yes, she's attractive, but she's also fiscally undisciplined, and attractive, and inexperienced, and attractive, and attractive...",
+      "por_que_pega": "Ridiculiza la incapacidad de los comentaristas de derecha para criticar a AOC sin terminar enfocándose repetidamente en su apariencia física."
      }
     ],
-    "tono": "Sarcástico, irónico e incrédulo.",
-    "gancho": "Ben Shapiro arranca catalogando el debate de Jubilee como una de las piezas más divertidas e incómodas jamás grabadas.",
+    "tono": "Sarcástico, satírico y burlón.",
+    "gancho": "Entrada dinámica de estilo noticiero cómico en la que Desi Lydic da la bienvenida al programa e introduce los temas principales con entusiasmo satírico.",
     "modelo": "gemini-3.5-flash"
    }
   },
   {
-   "red": "youtube",
-   "canal": "Ben Shapiro",
-   "bando": "afines",
-   "titulo": "The NYC Subway Killing: What Everyone Knows and Nobody Will Say",
-   "x_promedio": 7.2,
-   "x_debate": 2.4,
-   "vistas": 445650,
-   "likes": 12581,
-   "comentarios": 2661,
-   "polemica": 0.212,
-   "url": "https://youtu.be/pT6_yUtsC-A",
-   "visto": null
-  },
-  {
    "red": "instagram",
    "canal": "@foxnews",
    "bando": "afines",
-   "titulo": "Hollywood stars are rallying around the grieving family of a Brooklyn chef who lost his life following a brutal New York City subway attack.\n\nOscar-winning actress Michelle Yeoh donates $25,000, while actor Ken Jeong con",
-   "x_promedio": 15.3,
+   "titulo": "WATCH: President Trump lights the menorah at the White House as guests come together to celebrate the Jewish Festival of Lights.\n\nThe candle-lighting ceremony takes place during Trump’s second Hanukkah reception at the W",
+   "x_promedio": 5.5,
    "x_debate": null,
    "vistas": null,
-   "likes": 103630,
-   "comentarios": 2397,
-   "polemica": 0.023,
-   "url": "https://www.instagram.com/p/DgtgxGehaEH/",
+   "likes": 21284,
+   "comentarios": 3473,
+   "polemica": 0.163,
+   "url": "https://www.instagram.com/reel/DgwJ5Jpm_Pl/",
    "visto": null
   },
   {
    "red": "instagram",
    "canal": "@briantylercohen",
    "bando": "opositores",
-   "titulo": "Exactly!",
-   "x_promedio": 11.6,
+   "titulo": "🤣",
+   "x_promedio": 5.5,
    "x_debate": null,
    "vistas": null,
-   "likes": 18179,
-   "comentarios": 765,
-   "polemica": 0.042,
-   "url": "https://www.instagram.com/p/DgqhhbgDm7J/",
-   "visto": null
-  },
-  {
-   "red": "instagram",
-   "canal": "@foxnews",
-   "bando": "afines",
-   "titulo": "Storytime turns into a sweet exchange between First Lady Melania Trump and a little girl at Children’s National Hospital.\n\n“Oh, wow. So glamorous!”\n\nThe moment unfolds as a passage about Santa Mouse’s shoes prompts the y",
-   "x_promedio": 12.7,
-   "x_debate": null,
-   "vistas": null,
-   "likes": 85473,
-   "comentarios": 2146,
-   "polemica": 0.025,
-   "url": "https://www.instagram.com/reel/DgtIo-9jCFv/",
+   "likes": 4056,
+   "comentarios": 1507,
+   "polemica": 0.372,
+   "url": "https://www.instagram.com/reel/DgvmhnniZFb/",
    "visto": null
   },
   {
@@ -227,83 +185,156 @@
    "canal": "@tuckercarlson",
    "bando": "afines",
    "titulo": "Why are Israeli terrorists burning Christian churches? It’s a question worth thinking about.",
-   "x_promedio": 8.7,
+   "x_promedio": 7.7,
    "x_debate": null,
    "vistas": null,
-   "likes": 63838,
-   "comentarios": 3376,
+   "likes": 64368,
+   "comentarios": 3415,
    "polemica": 0.053,
    "url": "https://www.instagram.com/reel/Dgd8dMsqgK3/",
    "visto": null
   },
   {
-   "red": "instagram",
-   "canal": "@foxnews",
+   "red": "youtube",
+   "canal": "The Daily Wire",
    "bando": "afines",
-   "titulo": "“He should pay a much bigger price.”\n\nPresident Trump is demanding tougher punishment for the teenage suspects accused in the deadly subway beating of Brooklyn chef Jacky Liang.\n\nThe youngest suspect, now 13, faces upgra",
-   "x_promedio": 7.4,
-   "x_debate": null,
-   "vistas": null,
-   "likes": 48446,
-   "comentarios": 1721,
-   "polemica": 0.036,
-   "url": "https://www.instagram.com/p/DgtS37dnsui/",
+   "titulo": "JD Vance Has a Plan. Knowles Loves It. Shapiro Despises It.",
+   "x_promedio": 2.9,
+   "x_debate": 6.3,
+   "vistas": 126583,
+   "likes": 1696,
+   "comentarios": 1179,
+   "polemica": 0.695,
+   "url": "https://youtu.be/344IbovyCUA",
    "visto": null
   },
   {
    "red": "instagram",
-   "canal": "@meidastouch",
+   "canal": "@cnn",
    "bando": "opositores",
-   "titulo": "NEW: WH COMMS DIRECTOR STEVEN CHEUNG ANNOUNCES RESIGNATION",
-   "x_promedio": 4.2,
+   "titulo": "Newly released body camera footage shows a man igniting a flammable liquid before fleeing the scene through a bedroom window, resulting in a large-scale manhunt in Texas.",
+   "x_promedio": 6.4,
    "x_debate": null,
    "vistas": null,
-   "likes": 23887,
-   "comentarios": 4641,
-   "polemica": 0.194,
-   "url": "https://www.instagram.com/reel/Dgs0l2tzYmR/",
+   "likes": 58566,
+   "comentarios": 3082,
+   "polemica": 0.053,
+   "url": "https://www.instagram.com/reel/DgvkopjRBqz/",
    "visto": null
   },
   {
    "red": "youtube",
    "canal": "Megyn Kelly",
    "bando": "afines",
-   "titulo": "Alex Jones THROWS DOWN with AI Avatar Chatbot",
-   "x_promedio": 3.7,
-   "x_debate": 0.9,
-   "vistas": 106245,
-   "likes": 1034,
-   "comentarios": 200,
-   "polemica": 0.193,
-   "url": "https://youtu.be/sMeFt5c13ig",
+   "titulo": "Nicky Hilton Rothschild Complains About Her Nanny's Lunch Order",
+   "x_promedio": 3.8,
+   "x_debate": 1.2,
+   "vistas": 138872,
+   "likes": 1735,
+   "comentarios": 480,
+   "polemica": 0.277,
+   "url": "https://youtu.be/8P82ZTn-1B4",
+   "visto": null
+  },
+  {
+   "red": "instagram",
+   "canal": "@foxnews",
+   "bando": "afines",
+   "titulo": "TRUMP: “Getting them the hell out”\n\nPresident Trump draws cheers and applause at his second White House Hanukkah reception as he touts his first-term actions on Israel and vows to deport foreign terrorist supporters.\n\n“W",
+   "x_promedio": 4.7,
+   "x_debate": null,
+   "vistas": null,
+   "likes": 21755,
+   "comentarios": 1742,
+   "polemica": 0.08,
+   "url": "https://www.instagram.com/reel/DgwNW8iiBHc/",
+   "visto": null
+  },
+  {
+   "red": "youtube",
+   "canal": "Ben Shapiro",
+   "bando": "afines",
+   "titulo": "What AOC Just Announced Should Scare You",
+   "x_promedio": 3.1,
+   "x_debate": 2.5,
+   "vistas": 149686,
+   "likes": 3260,
+   "comentarios": 820,
+   "polemica": 0.252,
+   "url": "https://youtu.be/Cs891BMSMFg",
    "visto": null
   },
   {
    "red": "instagram",
    "canal": "@tuckercarlson",
    "bando": "afines",
-   "titulo": "What’s a path to peace look like with Iran? Iran’s foreign minister explains. Watch the interview tomorrow at 8 AM ET on TuckerCarlson.com.",
-   "x_promedio": 5.4,
+   "titulo": "Iran’s Foreign Minister Abbas Araghchi on Donald Trump, Benjamin Netanyahu and the assassination of Ayatollah Ali Khamenei.",
+   "x_promedio": 4.4,
    "x_debate": null,
    "vistas": null,
-   "likes": 38705,
-   "comentarios": 2358,
-   "polemica": 0.061,
-   "url": "https://www.instagram.com/p/DgniSdIKfbc/",
+   "likes": 34387,
+   "comentarios": 2889,
+   "polemica": 0.084,
+   "url": "https://www.instagram.com/reel/DgtBXJ1Kb55/",
    "visto": null
   },
   {
    "red": "youtube",
    "canal": "Tucker Carlson",
    "bando": "afines",
-   "titulo": "Journalist’s Reporting on Zelensky’s Corruption Gets Him Censored and His Family Debanked",
-   "x_promedio": 3.3,
-   "x_debate": 1.9,
-   "vistas": 482340,
-   "likes": 15350,
-   "comentarios": 3069,
-   "polemica": 0.2,
-   "url": "https://youtu.be/3mEXNAklL8g",
+   "titulo": "Iran's Foreign Minister: We Never Speak to Marco Rubio",
+   "x_promedio": 3.8,
+   "x_debate": 0.8,
+   "vistas": 346229,
+   "likes": 10438,
+   "comentarios": 830,
+   "polemica": 0.08,
+   "url": "https://youtu.be/qUog3DizlNU",
+   "visto": {
+    "resumen": "El Ministro de Relaciones Exteriores de Irán explica a Tucker Carlson por qué su gobierno rechazó el contacto directo con el Secretario de Estado Marco Rubio. Afirma que EE. UU. utilizaba cualquier acercamiento con fines de propaganda diplomática para simular que Irán estaba suplicando negociar.",
+    "momentos": [
+     {
+      "minuto": "0:08",
+      "quien": "Tucker Carlson y Ministro de Exteriores de Irán",
+      "frase": "Do you have a regular conversation, a dialogue with the American Secretary of State Marco Rubio? - No.",
+      "por_que_pega": "Evidencia de forma tajante la nula relación directa entre los máximos diplomáticos de ambas naciones."
+     },
+     {
+      "minuto": "0:14",
+      "quien": "Ministro de Exteriores de Irán",
+      "frase": "President Trump decided not to introduce his own foreign secretary for this purpose. Steve Witkoff was introduced to us as an interlocutor.",
+      "por_que_pega": "Revela cómo la administración estadounidense recurrió a enviados especiales en lugar de los canales diplomáticos habituales."
+     },
+     {
+      "minuto": "0:27",
+      "quien": "Tucker Carlson",
+      "frase": "That seems unusual. Why do you think that is?",
+      "por_que_pega": "Subraya la extrañeza de que dos países manejen sus crisis sin contacto entre secretarios de Estado."
+     },
+     {
+      "minuto": "0:31",
+      "quien": "Ministro de Exteriores de Irán",
+      "frase": "Every time we communicated, they interpret it in another way, they use it as a kind of propaganda against us, that Iranians are begging for negotiations.",
+      "por_que_pega": "Justifica el fin del diálogo directo acusando a Washington de manipular las conversaciones para mostrar debilidad iraní."
+     }
+    ],
+    "tono": "Serio, diplomático y crítico",
+    "gancho": "Tucker Carlson abre preguntando directamente si existe una línea de diálogo con Marco Rubio.",
+    "modelo": "gemini-3.5-flash"
+   }
+  },
+  {
+   "red": "instagram",
+   "canal": "@tuckercarlson",
+   "bando": "afines",
+   "titulo": "What’s a path to peace look like with Iran? Iran’s foreign minister explains. Watch the interview tomorrow at 8 AM ET on TuckerCarlson.com.",
+   "x_promedio": 4.7,
+   "x_debate": null,
+   "vistas": null,
+   "likes": 39003,
+   "comentarios": 2393,
+   "polemica": 0.061,
+   "url": "https://www.instagram.com/p/DgniSdIKfbc/",
    "visto": null
   },
   {
@@ -311,206 +342,58 @@
    "canal": "The Daily Show",
    "bando": "opositores",
    "titulo": "Meredith Whittaker on Privacy & Challenging the Inevitability of AI | The Daily Show",
-   "x_promedio": 3.9,
-   "x_debate": 1.5,
-   "vistas": 744520,
-   "likes": 12740,
-   "comentarios": 1051,
-   "polemica": 0.082,
+   "x_promedio": 3.5,
+   "x_debate": 1.3,
+   "vistas": 1033859,
+   "likes": 16375,
+   "comentarios": 1286,
+   "polemica": 0.079,
    "url": "https://youtu.be/YUJCuBx9g94",
    "visto": {
-    "resumen": "Meredith Whittaker, presidenta de Signal, charla con Jon Stewart sobre la importancia del cifrado de extremo a extremo frente a la voracidad de las grandes tecnológicas por recopilar datos personales. Además, desmantela la supuesta inevitabilidad del desarrollo de la inteligencia artificial, exponiendo los enormes intereses financieros y la falta de regulación y responsabilidad tras esta narrativa.",
+    "resumen": "Meredith Whittaker conversa con Jon Stewart en The Daily Show sobre el cifrado de extremo a extremo, las fallas éticas de la IA y cómo los gigantes tecnológicos manipulan la narrativa del progreso.",
     "momentos": [
      {
-      "minuto": "03:33",
-      "quien": "Meredith Whittaker",
-      "frase": "now Meta turns over DMs between Jessica Burgess and her daughter that show Jessica trying to help her daughter obtain and deal with the aftermath of reproductive care. Jessica to spend two years in prison.",
-      "por_que_pega": "Ilustra con un caso real y alarmante las consecuencias directas de la falta de privacidad y cómo las tecnológicas colaboran con el Estado entregando mensajes privados."
-     },
-     {
-      "minuto": "13:00",
-      "quien": "Meredith Whittaker",
-      "frase": "You have seen these companies spend about 2.4 trillion dollars on AI infrastructure... They have reaped about 1.5... trillion, trillion, with a T... That's a massive gap... 2.5 trillion is more than the budget of the Pentagon.",
-      "por_que_pega": "Deja al descubierto el delirio financiero y la burbuja económica de la inteligencia artificial, comparando el gasto desmedido con el presupuesto del Pentágono frente a ingresos mucho menores."
-     },
-     {
-      "minuto": "14:51",
-      "quien": "Meredith Whittaker / Jon Stewart",
-      "frase": "The issue is that we have completely erased decades of experience and knowledge about how to responsibly implement complex technical systems. / Somebody write that down! That is everything!",
-      "por_que_pega": "Sintetiza la crítica central al descontrol tecnológico; la reacción efusiva de Stewart levantándose y gritando que tomen nota subraya la contundencia de la frase."
-     },
-     {
-      "minuto": "15:24",
+      "minuto": "0:09",
       "quien": "Jon Stewart",
-      "frase": "How many times has f***ing Zuckerberg had to go to Capitol Hill and go, 'Hey man, I'm sorry it talked your kid into killing itself. Here's $14 billion.'",
-      "por_que_pega": "Denuncia con brutal sarcasmo la impunidad de los magnates tecnológicos ante tragedias humanas provocadas por sus plataformas a cambio de simples multas o disculpas vacías."
+      "frase": "Explain to people who are 64 years old.",
+      "por_que_pega": "Utiliza un tono humorístico y cercano a la audiencia mayor para simplificar un concepto tecnológico complejo."
+     },
+     {
+      "minuto": "1:58",
+      "quien": "Meredith Whittaker",
+      "frase": "We cannot turn over data. We don't have it.",
+      "por_que_pega": "Deja claro el principio fundamental de Signal: la privacidad absoluta mediante diseño, sin puertas traseras."
+     },
+     {
+      "minuto": "4:46",
+      "quien": "Meredith Whittaker",
+      "frase": "AI does math really well and it has a lot of computational power.",
+      "por_que_pega": "Desmitifica la IA hiperbólica recordando que solo es cálculo y no conciencia general."
+     },
+     {
+      "minuto": "13:16",
+      "quien": "Meredith Whittaker",
+      "frase": "2.4 trillion is more than the budget of the Pentagon.",
+      "por_que_pega": "Pone en perspectiva el desproporcionado poder financiero de las tecnológicas frente a los estados."
      }
     ],
-    "tono": "Sarcástico, combativo, crítico y pedagógico.",
-    "gancho": "Jon Stewart abre la conversación preguntando de forma directa y humorística qué es Signal para personas de más de 60 años, comparándolo con las apps que usan los jóvenes para ocultar cosas.",
-    "modelo": "gemini-flash-latest"
+    "tono": "Burlón, crítico e informativo",
+    "gancho": "Empieza con una presentación cómica sobre la incomprensión tecnológica de las generaciones mayores frente a herramientas como Signal.",
+    "modelo": "gemini-3.5-flash-lite"
    }
   },
   {
    "red": "instagram",
    "canal": "@cnn",
    "bando": "opositores",
-   "titulo": "CNN’s manu_raju asked Rep. Alexandria Ocasio-Cortez (D-NY) about her decision to run for senate instead of the White House.",
-   "x_promedio": 7.0,
+   "titulo": "Residents at a retirement home in a Paris suburb have found an unlikely new pastime: Grand Theft Auto VI. Despite its reputation for violence and crime, the virtual world has given the retirees a new way to connect, have",
+   "x_promedio": 7.8,
    "x_debate": null,
    "vistas": null,
-   "likes": 32468,
-   "comentarios": 870,
-   "polemica": 0.027,
-   "url": "https://www.instagram.com/reel/DgtkKtTu6E6/",
-   "visto": null
-  },
-  {
-   "red": "instagram",
-   "canal": "@tuckercarlson",
-   "bando": "afines",
-   "titulo": "Iranian Foreign Minister Abbas Araghchi says he has no communications with his US counterpart, Secretary of State Marco Rubio. Why is that?",
-   "x_promedio": 4.4,
-   "x_debate": null,
-   "vistas": null,
-   "likes": 30980,
-   "comentarios": 2045,
-   "polemica": 0.066,
-   "url": "https://www.instagram.com/reel/DgqlhIwKgwM/",
-   "visto": null
-  },
-  {
-   "red": "youtube",
-   "canal": "Ben Shapiro",
-   "bando": "afines",
-   "titulo": "Israel's Election Just Took a Wild Turn",
-   "x_promedio": 2.9,
-   "x_debate": 1.3,
-   "vistas": 182930,
-   "likes": 3979,
-   "comentarios": 589,
-   "polemica": 0.148,
-   "url": "https://youtu.be/XaBkfHVw4-o",
-   "visto": {
-    "resumen": "Ben Shapiro analiza la compleja y volátil situación política tras las elecciones en Israel y la dificultad de formar una coalición de gobierno estable. Explica las matemáticas parlamentarias de la Knesset y señala cómo la oposición corre el riesgo de romper sus promesas electorales por temor al cálculo político de Benjamin Netanyahu.",
-    "momentos": [
-     {
-      "minuto": "0:35",
-      "quien": "Ben Shapiro",
-      "frase": "Normally, if no one abstains, that means you have to have 61 votes in your coalition in order to form a government.",
-      "por_que_pega": "Detalla las reglas del sistema parlamentario israelí para mostrar lo inusual y frágil del escenario político actual."
-     },
-     {
-      "minuto": "3:44",
-      "quien": "Ben Shapiro",
-      "frase": "He announced yesterday that he was going to try to form a government on the basis of 47 seats, which is inherently incredibly unstable.",
-      "por_que_pega": "Cuestiona duramente la viabilidad de la propuesta de la oposición al calificarla de numéricamente insostenible."
-     },
-     {
-      "minuto": "6:18",
-      "quien": "Ben Shapiro",
-      "frase": "So, his new coalition is basically on the verge of breaking two of those three promises.",
-      "por_que_pega": "Acusa a la oposición de incoherencia al demostrar que su plan viola sus compromisos de campaña centrales."
-     },
-     {
-      "minuto": "6:48",
-      "quien": "Ben Shapiro",
-      "frase": "The thing he is afraid of is that Bibi is a master chess player...",
-      "por_que_pega": "Destaca la habilidad táctica de Netanyahu como el principal factor de intimidación para sus rivales políticos."
-     }
-    ],
-    "tono": "Analítico, crítico y escéptico",
-    "gancho": "Abre directamente informando sobre los últimos movimientos políticos en Israel y la incertidumbre en torno a la formación del nuevo gobierno.",
-    "modelo": "gemini-3.5-flash"
-   }
-  },
-  {
-   "red": "instagram",
-   "canal": "@whitehouse",
-   "bando": "afines",
-   "titulo": "Coming soon to a town near you. 🇺🇸 AMERICA'S NEXT BIG BUILD STARTS NOW. \n\nLower costs, more jobs, more energy, and an America that builds again, all thanks to the Bipartisan American Affordability and Jobs Act!",
-   "x_promedio": 4.8,
-   "x_debate": null,
-   "vistas": null,
-   "likes": 83992,
-   "comentarios": 4573,
-   "polemica": 0.054,
-   "url": "https://www.instagram.com/reel/DgkgDI0AI89/",
-   "visto": null
-  },
-  {
-   "red": "youtube",
-   "canal": "The Daily Wire",
-   "bando": "afines",
-   "titulo": "Your freedom comes from your Christian heritage.",
-   "x_promedio": 4.4,
-   "x_debate": 1.1,
-   "vistas": 271382,
-   "likes": 9993,
-   "comentarios": 485,
-   "polemica": 0.049,
-   "url": "https://youtu.be/l40GbFZqLZE",
-   "visto": {
-    "resumen": "El video contrapone un tuit que atribuye las libertades occidentales de las mujeres a la 'suerte geográfica' frente a la situación en Afganistán. Mediante una secuencia de imágenes religiosas e históricas, argumenta que esa supuesta suerte es en realidad el fruto del legado histórico y la tradición cristiana de Occidente.",
-    "momentos": [
-     {
-      "minuto": "0:00",
-      "quien": "Tuit de @myapricityybts",
-      "frase": "the only difference btw me and the women in afganistan is geographical luck",
-      "por_que_pega": "Abre el debate provocando indignación al simplificar las libertades y derechos de Occidente como un mero azar geográfico."
-     },
-     {
-      "minuto": "0:04",
-      "quien": "Texto en pantalla",
-      "frase": "the ‘luck’:",
-      "por_que_pega": "Introduce una respuesta irónica que atribuye la libertad occidental a la fe cristiana, cruzados, figuras históricas y valores tradicionales en lugar de la suerte."
-     }
-    ],
-    "tono": "Irónico, provocador y de confrontación ideológica.",
-    "gancho": "Aparece un tuit controvertido sobre Afganistán sobrepuesto a imágenes de mujeres bajo el régimen talibán para generar impacto inmediato.",
-    "modelo": "gemini-3.5-flash"
-   }
-  },
-  {
-   "red": "instagram",
-   "canal": "@gavinnewsom",
-   "bando": "opositores",
-   "titulo": "Sorry, Donald.",
-   "x_promedio": 5.8,
-   "x_debate": null,
-   "vistas": null,
-   "likes": 77381,
-   "comentarios": 2527,
-   "polemica": 0.033,
-   "url": "https://www.instagram.com/p/DggnEc4MA8C/",
-   "visto": null
-  },
-  {
-   "red": "youtube",
-   "canal": "Brian Tyler Cohen",
-   "bando": "opositores",
-   "titulo": "Kaitlan Collins CATCHES Trump with DEVASTATING question",
-   "x_promedio": 2.2,
-   "x_debate": 1.9,
-   "vistas": 641545,
-   "likes": 21292,
-   "comentarios": 1921,
-   "polemica": 0.09,
-   "url": "https://youtu.be/wguARun9drw",
-   "visto": null
-  },
-  {
-   "red": "youtube",
-   "canal": "Brian Tyler Cohen",
-   "bando": "opositores",
-   "titulo": "BREAKING: TRUMP NAMES NEW PRESS SECRETARY",
-   "x_promedio": 2.9,
-   "x_debate": 0.9,
-   "vistas": 853213,
-   "likes": 18056,
-   "comentarios": 1210,
-   "polemica": 0.067,
-   "url": "https://youtu.be/XIdRX4Rk_Y4",
+   "likes": 79809,
+   "comentarios": 809,
+   "polemica": 0.01,
+   "url": "https://www.instagram.com/reel/DgvZ74rvhkV/",
    "visto": null
   },
   {
@@ -518,27 +401,13 @@
    "canal": "@whitehouse",
    "bando": "afines",
    "titulo": "85 years ago, a surprise attack on Pearl Harbor claimed more than 2,400 lives. \n\nOn National Pearl Harbor Remembrance Day, we honor those who fought and fell on that “date which will live in infamy” & salute the courage ",
-   "x_promedio": 6.7,
+   "x_promedio": 8.2,
    "x_debate": null,
    "vistas": null,
-   "likes": 134483,
-   "comentarios": 676,
+   "likes": 136499,
+   "comentarios": 687,
    "polemica": 0.005,
    "url": "https://www.instagram.com/p/DgpilWDuMMG/",
-   "visto": null
-  },
-  {
-   "red": "youtube",
-   "canal": "Brian Tyler Cohen",
-   "bando": "opositores",
-   "titulo": "BREAKING: Trump sets HIMSELF up for PROSECUTION",
-   "x_promedio": 2.9,
-   "x_debate": 1.0,
-   "vistas": 850036,
-   "likes": 25944,
-   "comentarios": 1316,
-   "polemica": 0.051,
-   "url": "https://youtu.be/Cec2I2mpJWg",
    "visto": null
   },
   {
@@ -546,108 +415,284 @@
    "canal": "The Daily Wire",
    "bando": "afines",
    "titulo": "Yeah I’m still calling it John Wayne Airport",
-   "x_promedio": 3.1,
-   "x_debate": 0.9,
-   "vistas": 191733,
-   "likes": 7029,
+   "x_promedio": 4.4,
+   "x_debate": 1.0,
+   "vistas": 192502,
+   "likes": 7059,
    "comentarios": 279,
    "polemica": 0.04,
    "url": "https://youtu.be/jB961vIsMXY",
+   "visto": {
+    "resumen": "El video combina imágenes de películas del actor John Wayne con un fragmento de una entrevista de 1975 en la que reflexiona sobre su etiqueta política. Wayne critica cómo los nuevos grupos progresistas controlan la narrativa mediática y deciden lo que piensan los demás sin escuchar otros puntos de vista.",
+    "momentos": [
+     {
+      "minuto": "0:00",
+      "quien": "John Wayne (audio de entrevista de 1975)",
+      "frase": "Well, I always thought I was a liberal. I came up terribly surprised one time when I found that I was a right-wing, conservative extremist...",
+      "por_que_pega": "Causa impacto al retratar la sorpresa de ser etiquetado como 'extremista de derecha' a pesar de considerar que tenía ideas abiertas."
+     },
+     {
+      "minuto": "0:09",
+      "quien": "John Wayne (audio de entrevista de 1975)",
+      "frase": "...when I have listened to everybody's point of view that I ever met.",
+      "por_que_pega": "Defiende la disposición a escuchar el punto de vista de los demás como el verdadero espíritu de tolerancia."
+     },
+     {
+      "minuto": "0:15",
+      "quien": "John Wayne (audio de entrevista de 1975)",
+      "frase": "But this so-called new liberal group, they are articulate enough and in control enough of the press...",
+      "por_que_pega": "Conecta directamente con el debate contemporáneo sobre el control mediático y la hegemonía del discurso progresista."
+     },
+     {
+      "minuto": "0:22",
+      "quien": "John Wayne (audio de entrevista de 1975)",
+      "frase": "...they never listen to your point of view and they make a decision as to what you think.",
+      "por_que_pega": "Resuena con las críticas modernas hacia el dogmatismo ideológico y la imposición del pensamiento único."
+     }
+    ],
+    "tono": "Nostálgico, reflexivo y crítico hacia la polarización mediática e ideológica.",
+    "gancho": "Abre con la imagen de un vaquero cabalgando y un texto superior que insinúa que las palabras de John Wayne en 1975 describen a la perfección el clima político actual.",
+    "modelo": "gemini-3.5-flash"
+   }
+  },
+  {
+   "red": "instagram",
+   "canal": "@whitehouse",
+   "bando": "afines",
+   "titulo": "At this holy time of year, Christians around the globe celebrate the greatest miracle of all.\n\nToday, 2 billion Christians still rejoice in the love and light of Christmas, proclaiming the glorious truth that our SAVIOR ",
+   "x_promedio": 4.2,
+   "x_debate": null,
+   "vistas": null,
+   "likes": 62527,
+   "comentarios": 2947,
+   "polemica": 0.047,
+   "url": "https://www.instagram.com/reel/Dgn-4SnmbLn/",
+   "visto": null
+  },
+  {
+   "red": "instagram",
+   "canal": "@cnn",
+   "bando": "opositores",
+   "titulo": "In a Senate floor speech departing GOP Sen. Bill Cassidy of Louisiana said his vote to convict President Donald Trump in his second impeachment trial was “the best vote I ever took in my life.”",
+   "x_promedio": 5.4,
+   "x_debate": null,
+   "vistas": null,
+   "likes": 52925,
+   "comentarios": 1271,
+   "polemica": 0.024,
+   "url": "https://www.instagram.com/reel/Dgv3MhKz1mA/",
+   "visto": null
+  },
+  {
+   "red": "youtube",
+   "canal": "The Young Turks",
+   "bando": "opositores",
+   "titulo": "Boebert & Stevens' BIZARRE Announcement Raises Eyebrows",
+   "x_promedio": 2.3,
+   "x_debate": 1.0,
+   "vistas": 43442,
+   "likes": 521,
+   "comentarios": 148,
+   "polemica": 0.284,
+   "url": "https://youtu.be/lf3Uq31iaAA",
+   "visto": null
+  },
+  {
+   "red": "instagram",
+   "canal": "@briantylercohen",
+   "bando": "opositores",
+   "titulo": "👏👏",
+   "x_promedio": 5.6,
+   "x_debate": null,
+   "vistas": null,
+   "likes": 8277,
+   "comentarios": 151,
+   "polemica": 0.018,
+   "url": "https://www.instagram.com/reel/Dgu248xjOX8/",
+   "visto": null
+  },
+  {
+   "red": "youtube",
+   "canal": "The Young Turks",
+   "bando": "opositores",
+   "titulo": "Did Congress LIE About Removing Section 219?",
+   "x_promedio": 3.2,
+   "x_debate": 0.4,
+   "vistas": 60097,
+   "likes": 1637,
+   "comentarios": 90,
+   "polemica": 0.055,
+   "url": "https://youtu.be/a3Jtx0mrbh4",
+   "visto": null
+  },
+  {
+   "red": "instagram",
+   "canal": "@foxnews",
+   "bando": "afines",
+   "titulo": "“I think Catholicism in our country deserves a lot of credit. Our first hospitals, our first universities in this country were all founded through the Catholic faith.”\n\nSecretary of State Marco Rubio breaks down where Am",
+   "x_promedio": 4.4,
+   "x_debate": null,
+   "vistas": null,
+   "likes": 23593,
+   "comentarios": 691,
+   "polemica": 0.029,
+   "url": "https://www.instagram.com/p/DgvtX9mhQTM/",
+   "visto": null
+  },
+  {
+   "red": "youtube",
+   "canal": "The Daily Wire",
+   "bando": "afines",
+   "titulo": "Funniest Senator and it's not close 😂",
+   "x_promedio": 2.7,
+   "x_debate": 1.0,
+   "vistas": 118814,
+   "likes": 3164,
+   "comentarios": 175,
+   "polemica": 0.055,
+   "url": "https://youtu.be/gqnram-nORg",
+   "visto": null
+  },
+  {
+   "red": "youtube",
+   "canal": "Brian Tyler Cohen",
+   "bando": "opositores",
+   "titulo": "FINALLY: Prosecutor demands IMPEACHMENT for Todd Blanche",
+   "x_promedio": 2.0,
+   "x_debate": 1.1,
+   "vistas": 627410,
+   "likes": 22986,
+   "comentarios": 1730,
+   "polemica": 0.075,
+   "url": "https://youtu.be/1deKOJWenT4",
    "visto": null
   }
  ],
+ "convergencias": [
+  {
+   "tema": "trump",
+   "canales": 3,
+   "x": 1.6,
+   "quienes": [
+    "Brian Tyler Cohen",
+    "MeidasTouch",
+    "The Daily Show"
+   ]
+  },
+  {
+   "tema": "finally",
+   "canales": 2,
+   "x": 1.7,
+   "quienes": [
+    "Brian Tyler Cohen",
+    "Megyn Kelly"
+   ]
+  },
+  {
+   "tema": "vance",
+   "canales": 2,
+   "x": 1.3,
+   "quienes": [
+    "Ben Shapiro",
+    "The Daily Wire"
+   ]
+  }
+ ],
+ "titulos": {
+  "n": 97,
+  "rasgos": [
+   {
+    "rasgo": "mostly ALL CAPS",
+    "efecto": 0.67,
+    "con": 8,
+    "sin": 89
+   },
+   {
+    "rasgo": "direct quote in quotation marks",
+    "efecto": 0.75,
+    "con": 16,
+    "sin": 81
+   },
+   {
+    "rasgo": "names Trump",
+    "efecto": 0.77,
+    "con": 19,
+    "sin": 78
+   },
+   {
+    "rasgo": "short title (45 chars or less)",
+    "efecto": 0.78,
+    "con": 37,
+    "sin": 60
+   },
+   {
+    "rasgo": "names another figure",
+    "efecto": 1.26,
+    "con": 16,
+    "sin": 81
+   }
+  ]
+ },
  "analisis": {
   "temas_que_funcionan": [
    {
-    "tema": "Crimen urbano e impunidad judicial (Soft-on-crime)",
+    "tema": "Entrevistas internacionales y diplomacia de figuras conservadoras (Tucker con Irán)",
     "bando": "afines",
-    "por_que": "Genera una indignación masiva ver delincuentes juveniles multireincidentes liberados tras crímenes graves (caso del subte de NYC), combinándolo con la crítica a la prensa tradicional por silenciarlo."
+    "por_que": "Genera debate masivo y rompe el molde habitual al mostrar a líderes extranjeros dialogando con calma, atrayendo tanto a críticos como a seguidores en busca de posturas contra la guerra."
    },
    {
-    "tema": "Peligros del control digital: Censura, Debanking y Sociedad sin efectivo",
-    "bando": "afines",
-    "por_que": "El cierre de cuentas bancarias a periodistas que investigan corrupción (caso Ucrania/Zelensky) toca el miedo visceral a la tiranía corporativa y gubernamental."
-   },
-   {
-    "tema": "Abusos e impunidad de las Big Tech y la burbuja de la IA",
-    "bando": "opositores",
-    "por_que": "Exponer el gasto multimillonario descontrolado en IA y la entrega de datos privados genera fuerte rechazo hacia los magnates tecnológicos que no pagan consecuencias."
-   },
-   {
-    "tema": "Desmontando el comunismo / Jóvenes de izquierda vs. Realidad histórica",
-    "bando": "afines",
-    "por_que": "Los debates donde refugiados o personas que vivieron en la URSS destruyen la retórica de jóvenes anticapitalistas funcionan excepcionalmente bien para el formato de burla y sátira."
-   },
-   {
-    "tema": "Diplomacia antibélica y cuestionamiento al financiamiento militar externo",
+    "tema": "Críticas a la hipocresía de las élites tecnológicas, políticas y corporativas (Jon Stewart y Ben Shapiro sobre AOC o ejecutivos)",
     "bando": "ambos",
-    "por_que": "Tanto la derecha antibélica como la izquierda anti-intervencionista reaccionan masivamente contra el gasto en defensa y el envío de fondos a guerras extranjeras (Israel/Ucrania)."
+    "por_que": "Tanto la izquierda como la derecha conectan profundamente cuando se expone el enriquecimiento rápido de políticos o la desconexión de los multimillonarios y CEOs."
+   },
+   {
+    "tema": "Nostalgia y libertad de expresión vs. cultura de cancelación (John Wayne)",
+    "bando": "afines",
+    "por_que": "Resuena fuertemente con la audiencia conservadora al demostrar que los debates actuales sobre la censura y el sesgo mediático llevan décadas vigentes."
    }
   ],
   "ganchos_que_funcionan": [
-   "Formatos de revelación o 'lo que nadie se atreve a decir' sobre casos de crimen o corrupción.",
-   "Debates o confrontaciones cara a cara entre personas con experiencia real y jóvenes ideologizados ('X vs. Y').",
-   "Preguntas directas y provocadoras en el título sobre decisiones de política exterior o guerras.",
-   "Citas reales indignantes de líderes o ejecutivos corporativos puestas en evidencia."
+   "Tucker Carlson Interviews [Líder extranjero o figura polémica]",
+   "Jon Stewart on [Político o magnate] & [Situación absurda del Congreso]",
+   "Yeah I'm still calling it [Nombre tradicional antes de cambiarlo por presión política]",
+   "Mother of a [Caso criminal] Punched a Photographer. If You Criticize Her Culture, You GET FIRED."
   ],
   "indignacion": [
    {
-    "tema": "Crimen en el subte de NYC y jueces laxos",
-    "nivel": 10,
+    "tema": "Contradicciones y falta de claridad en planes políticos internos (como el discurso de JD Vance analizado en Daily Wire)",
+    "nivel": 8,
     "quien_se_enoja": "afines",
-    "que_los_enoja": "Que menores con decenas de arrestos previos sigan en libertad y maten inocentes, y que los políticos califiquen homicidios como 'agresiones'.",
+    "que_los_enoja": "La división interna sobre si ciertas propuestas económicas conservadoras rozan el populismo o el socialismo estatal.",
     "palabras_del_publico": [
-     "We aren’t tough enough on crime",
-     "charged as an Adult",
-     "catch and release offenders",
-     "Animals"
+     "Do not trust JD Vance!",
+     "Are we even the same party anymore",
+     "Sad to see National Conservatives turn into National Socialists"
     ]
    },
    {
-    "tema": "Debanking y censura financiera a periodistas",
+    "tema": "Preocupación por la delincuencia juvenil y la falta de consecuencias legales reales",
     "nivel": 9,
     "quien_se_enoja": "afines",
-    "que_los_enoja": "Que los bancos congelen cuentas a ciudadanos por investigar corrupción gubernamental o expresar opiniones disidentes.",
+    "que_los_enoja": "Que menores con múltiples arrestos previos queden libres y que las políticas públicas se enfoquen en el control de armas en lugar de la responsabilidad individual.",
     "palabras_del_publico": [
-     "exposing a crime is treated as committing a crime",
-     "cashless society is evil",
-     "money laundering agenda"
-    ]
-   },
-   {
-    "tema": "Impunidad de los multimillonarios de las Big Tech",
-    "nivel": 8,
-    "quien_se_enoja": "opositores",
-    "que_los_enoja": "Que ejecutivos como Zuckerberg o Huang mientan o salgan impunes ante el Congreso mientras lucran destruyendo la privacidad de la gente.",
-    "palabras_del_publico": [
-     "powerful people never face consequences",
-     "sickness of greed",
-     "turns over DMs"
-    ]
-   },
-   {
-    "tema": "Jóvenes occidentales defendiendo el comunismo",
-    "nivel": 8,
-    "quien_se_enoja": "afines",
-    "que_los_enoja": "La ignorancia de jóvenes criados en el capitalismo que le niegan la experiencia vivida a inmigrantes que sufrieron escasez en sistemas socialistas.",
-    "palabras_del_publico": [
-     "eyewitness account is meaningless",
-     "have no clue what communism is",
-     "product of the public education system"
+     "Statistics don’t lie, the fatigue is real",
+     "A 12 year old has no idea what they are doing",
+     "The fact that someone can be 12 years old and already been in and out of jail 15 times should horrify you"
     ]
    }
   ],
   "como_usarlo": [
-   "Crear memes/reels contrastando los discursos de 'justicia social' de alcaldes progresistas con hechos reales de delincuencia juvenil no castigada en el transporte público.",
-   "Usar el concepto de 'Debanking' para hacer sátira sobre el peligro de las monedas digitales de bancos centrales (CBDC) mostrando casos reales de periodistas cancelados en Europa.",
-   "Hacer piezas cortas donde se expongan las contradicciones de jóvenes comunistas de TikTok frente a testimonios reales de venezolanos o cubanos sobre la escasez.",
-   "Armar sátira visual sobre la burbuja financiera de la IA, mostrando los billones gastados por Big Tech comparados con sus excusas vacías cuando son citados al Congreso."
+   "Contrastar declaraciones históricas (como la entrevista de John Wayne en 1975) con la intolerancia mediática actual usando hechos verificables.",
+   "Enfocar los contenidos en la desconexión económica de las élites (tanto demócratas como republicanas) para captar comentarios de ambos bandos.",
+   "Utilizar fragmentos de entrevistas internacionales para debatir sobre la paz y la diplomacia sin insultar a las personas.",
+   "Plantear preguntas directas en los ganchos sobre el costo de vida y la falta de consecuencias para la delincuencia.",
+   "Destacar la ironía cuando los políticos cambian de discurso al llegar al poder o al ser cuestionados por el Congreso."
   ],
   "evitar": [
-   "Evitar análisis parlamentarios israelíes complejos o numéricos (baja tracción de debate y aburre a la audiencia).",
-   "Evitar defender ciegamente a cualquier gobierno extranjero; la audiencia responde mejor a la postura de neutralidad antibélica y reducción de gasto gubernamental.",
-   "Evitar publicaciones puramente abstractas sin un caso real o un hecho trágico concreto detrás que sostenga la crítica."
+   "Ataques personales directos o insultos a figuras públicas o grupos demográficos.",
+   "Tópicos quemados sobre elecciones pasadas que ya no generan debate fresco.",
+   "Inventar datos o exagerar declaraciones fuera de contexto que puedan ser refutadas fácilmente."
   ]
  },
- "modelo": "gemini-3.5-flash"
+ "modelo": "gemini-flash-lite-latest"
 }
