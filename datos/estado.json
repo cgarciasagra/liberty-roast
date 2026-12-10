@@ -1846,7 +1846,7 @@
   },
   "20261209-221553-the-new-york-times-a-majority-": {
    "id": "20261209-221553-the-new-york-times-a-majority-",
-   "estado": "pendiente",
+   "estado": "descartado",
    "creado": "2026-12-09T22:20:15-03:00",
    "programado": "2026-12-09T22:16:33-03:00",
    "hora": "22:11",
@@ -1993,7 +1993,8 @@
    ],
    "prueba": false,
    "portada": false,
-   "issue": 24
+   "issue": 24,
+   "motivo_descarte": "neutral, mezcla la noticia de la Corte con el audio del Senado, nota 3"
   }
  },
  "brazos": {
@@ -2054,7 +2055,7 @@
   "duracion": {
    "largo": {
     "ok": 3.6485999999999996,
-    "mal": 0.9514,
+    "mal": 1.4514,
     "usos": 5,
     "sembrado": true
    },
@@ -2100,7 +2101,7 @@
    },
    "cargada_futbolera": {
     "ok": 0.0,
-    "mal": 0.0,
+    "mal": 0.5,
     "usos": 2
    }
   },
@@ -2112,7 +2113,7 @@
    },
    "dato_shock": {
     "ok": 0.3823,
-    "mal": 0.41769999999999996,
+    "mal": 0.9177,
     "usos": 3
    },
    "mientras_tanto": {
@@ -2149,7 +2150,7 @@
    },
    "dedicatoria": {
     "ok": 0.0,
-    "mal": 0.0,
+    "mal": 0.5,
     "usos": 2
    }
   },
@@ -2193,7 +2194,7 @@
    },
    "inmigracion": {
     "ok": 0.0,
-    "mal": 0.0,
+    "mal": 0.5,
     "usos": 1
    }
   },
@@ -2257,7 +2258,7 @@
    },
    "clip": {
     "ok": 2.8731999999999998,
-    "mal": 1.1268,
+    "mal": 1.6268,
     "usos": 7,
     "sembrado": true
    },
@@ -2275,7 +2276,7 @@
   "imagenes": {
    "con": {
     "ok": 1.2651999999999999,
-    "mal": 1.5347999999999997,
+    "mal": 2.0347999999999997,
     "usos": 10
    }
   }
@@ -3792,11 +3793,11 @@
   "la IA decidió no responder (agresivo)": 1
  },
  "comentarios_ultimo": {
-  "publicaciones": 13,
+  "publicaciones": 4,
   "nuevos": 0,
   "respondidos": 0,
   "errores_lectura": 0,
-  "t": "2026-12-09T21:36:25-03:00"
+  "t": "2026-12-09T23:29:15-03:00"
  },
  "vistos_v4": true
 }
