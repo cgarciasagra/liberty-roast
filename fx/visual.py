@@ -189,7 +189,8 @@ class Elector:
             return None
         try:
             from vl import bancos
-            k = bancos.foto_persona(nombre)
+            from . import caras
+            k = caras.buscar(nombre)
             if not k:
                 self.sin_cara.add(nombre)
                 return None
@@ -385,7 +386,8 @@ def armar_spec(rid, g, tiempos, palabras, fin, c, noticia=None):
     # el gancho sin imagen: si presenta un audio, escena de radio al aire; si no, la primera imagen que aparezca después
     if not beats[0].get("media") and len(beats) > 1 and beats[1]["tipo"] == "clip":
         beats[0]["aire"] = True
-        beats[0]["clip"] = {"radio": beats[1]["clip"].get("radio", "")}
+        beats[0]["clip"] = {"radio": beats[1]["clip"].get("radio", ""), "quien": beats[1]["clip"].get("quien", ""),
+                            "cara": beats[1]["clip"].get("cara")}
     elif not beats[0].get("media"):
         sig = next((b["media"][0] for b in beats[1:] if b.get("media")), None)
         if sig:

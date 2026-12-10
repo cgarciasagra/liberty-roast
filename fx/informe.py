@@ -100,6 +100,16 @@ def armar(c=None):
     rk = _ranking_brazos(est, "hora", 2)
     if len(rk) >= 3:
         rec.append("Tu mejor horario por ahora es las **%s**." % rk[0][0])
+    try:
+        from . import caras
+        fl = caras.faltantes(1)[:10]
+        if fl:
+            rec.append("Voces que sonaron y no tienen foto libre (salen con sus iniciales): " +
+                       ", ".join("**%s** (%d)" % (k, v["veces"]) for k, v in fl) +
+                       ". Si conseguís una foto que puedas usar, subila a `fotos/` con el nombre en minúsculas y guiones "
+                       "(ej. `pablo-duggan.jpg`) y el sistema la usa sola.")
+    except Exception:
+        pass
     if rec:
         L += ["", "## Qué conviene hacer esta semana", ""] + ["- " + x for x in rec]
     return "\n".join(L)
