@@ -140,6 +140,10 @@ class Elector:
     def banco(self, q):
         if not q or not self.im or q in self.fallidas:
             return None
+        # gráficos de banco = curvas de otro país/otro dato con texto en inglés: parecen datos y no lo son.
+        # Para eso está la tarjeta de dato; de fondo va el fondo animado de la marca.
+        if re.search(r"chart|graph|gr[aá]fic|stock market|bolsa|index|curve|statistic|estad[ií]stic", q, re.I):
+            return None
         try:
             from vl import bancos
             k = bancos.buscar(q, evitar=[m for m in self.usados])

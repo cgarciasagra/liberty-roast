@@ -84,7 +84,7 @@ def grabar(g, rid, c, sin_voz=False):
         cortes = iter(vv.cortar_en_bloques(wav, habla))
     for i, b in enumerate(g["beats"]):
         if b.get("visual") == "clip":
-            mp3, d, pw = vp._parte_clip(b, rid, i, t)
+            mp3, d, pw = _clip_corto(b, rid, i, t, c)
             partes.append((mp3, t))
             palabras += [dict(w, ajena=True) for w in pw]
             tiempos.append((t, d))
@@ -108,3 +108,68 @@ def grabar(g, rid, c, sin_voz=False):
         os.remove(wav)
     fin = round(t - gap + float((c.get("fx") or {}).get("final", 0.6)), 2)
     return partes, palabras, tiempos, fin, voz_id
+
+
+def _clip_corto(b, rid, i, t, c):
+    """Un clip del rival se escucha como mucho ~11 s (antes sonaban 20-50 s y la gente se iba).
+    Si el guion trae 'frase' (las palabras textuales que tienen que sonar), la ventana se centra ahí; si no,
+    se toma desde el principio y se corta en la pausa más natural antes del máximo."""
+    import difflib
+    from vl import clips
+    from vl import producir as vp
+    from vl.comun import norm
+    maximo = float((c.get("fx") or {}).get("clip_max_s", 11))
+    cl = clips.catalogo()[b["clip"]]
+    orig = os.path.join(RAIZ, cl["archivo"])
+    dt = duracion(orig)
+    pal = clips.palabras_de(b["clip"]) or []
+    if dt <= maximo + 2 or len(pal) < 6:
+        return vp._parte_clip(b, rid, i, t)
+    ws = [norm(w).strip(" .,;:¿?¡!\"'") for w, _, _ in pal]
+    ini = 0
+    frase = [norm(x).strip(" .,;:¿?¡!\"'") for x in (b.get("frase") or "").split() if x.strip()]
+    if len(frase) >= 3:
+        mejor, k = 0.0, 0
+        for j in range(0, max(1, len(ws) - len(frase) + 1)):
+            r = difflib.SequenceMatcher(None, frase, ws[j:j + len(frase)]).ratio()
+            if r > mejor:
+                mejor, k = r, j
+        if mejor >= 0.5:
+            ini = k
+            # arrancar en el comienzo de la oración (pausa o punto antes), sin irse más de 3 s para atrás
+            for j in range(k, 0, -1):
+                if pal[k][1] - pal[j][1] > 3:
+                    break
+                if pal[j][1] - pal[j - 1][2] > 0.35 or pal[j - 1][0].rstrip().endswith((".", "?", "!")):
+                    ini = j
+                    break
+    a = max(0.0, pal[ini][1] - 0.12)
+    fin_idx = ini
+    candidatos = []
+    for j in range(ini, len(pal)):
+        if pal[j][2] - a > maximo:
+            break
+        fin_idx = j
+        pausa = (pal[j + 1][1] - pal[j][2]) if j + 1 < len(pal) else 1.0
+        if pausa > 0.3 or pal[j][0].rstrip().endswith((".", "?", "!", ",", ";")):
+            candidatos.append((pal[j][2] - a, pal[j][0].rstrip().endswith((".", "?", "!")), j))
+    # preferir: cierre de oración después de ~4.5 s > cualquier pausa después de ~4.5 s > cierre de oración después de 3 s
+    for filtro in (lambda x: x[0] >= maximo * 0.4 and x[1], lambda x: x[0] >= maximo * 0.4, lambda x: x[0] >= 3 and x[1]):
+        ok = [x for x in candidatos if filtro(x)]
+        if ok:
+            fin_idx = ok[-1][2]
+            break
+    z = min(dt, pal[fin_idx][2] + 0.2)
+    mp3 = os.path.join(SALIDA, "%s-b%02d.mp3" % (rid, i))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", orig, "-ss", "%.3f" % a, "-to", "%.3f" % z,
+                    "-af", "loudnorm=I=-15:TP=-1.5,afade=t=out:st=%.3f:d=0.15" % max(0, z - a - 0.15), "-ar", "48000", mp3],
+                   check=True, stdin=subprocess.DEVNULL, timeout=120)
+    d = duracion(mp3)
+    sel = [(w, x - a, y - a) for w, x, y in pal[ini:fin_idx + 1]]
+    b["texto_parte"] = " ".join(w for w, _, _ in sel)
+    try:
+        b["_nombrados"] = vp._nombrados(sel, t, d, cl.get("quien", ""))
+    except Exception:
+        pass
+    log("✂️ Clip %s: %.1f s de %.1f s (%s…)" % (b["clip"], d, dt, b["texto_parte"][:60]))
+    return mp3, d, [{"w": w, "a": round(t + max(0, x), 3), "b": round(t + min(d, y), 3)} for w, x, y in sel]

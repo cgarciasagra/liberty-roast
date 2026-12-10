@@ -290,7 +290,7 @@ FORMATO_GUION_ES = """Escribí el guion COMPLETO de la idea elegida. Devolvé SO
   {"visual": "gancho", "voz": "<máx 12 palabras>", "pantalla": "<máx 7 palabras, MAYÚSCULAS no hace falta>", "acentos": ["<1 o 2 palabras de pantalla a resaltar>"],
    "etiqueta": "<cartelito de 1-3 palabras: ESCUCHÁ ESTO / LO DIJERON AL AIRE / OJO>", "actuacion": "<cómo se dice: ej. 'incrédulo, sobrador, arranca fuerte'>",
    "imagen": {"persona": "<slug de la persona que se tiene que ver, o vacío>", "escena": "<si no hay persona: qué se ve, en inglés para buscar en bancos de imágenes, ej. 'argentine pesos bills close up'>"}},
-  {"visual": "clip", "clip": "<id exacto del clip>", "parte": <1 o 2 si el clip dura más de 20 s; si no, omitir>, "pantalla": "<opcional: 3-6 palabras que resumen lo que dice>"},
+  {"visual": "clip", "clip": "<id exacto del clip>", "frase": "<8-25 palabras TEXTUALES del clip: lo más fuerte que dijo; suenan solo ~10 s alrededor de esa frase>", "pantalla": "<opcional: 3-6 palabras que resumen lo que dice>"},
   {"visual": "frase", "voz": "...", "pantalla": "<opcional, máx 6 palabras>", "acentos": [], "actuacion": "...", "imagen": {...}},
   {"visual": "dato", "voz": "...", "dato": {"valor": "<la cifra EXACTA, ej. 25,5%>", "label": "<qué es, máx 6 palabras>", "fuente": "<INDEC, BCRA...>"}, "actuacion": "...", "imagen": {...}},
   {"visual": "comparacion", "voz": "...", "comparacion": {"izq": {"titulo": "...", "valor": "..."}, "der": {"titulo": "...", "valor": "..."}, "ganador": "izq|der"}, "actuacion": "...", "imagen": {...}},
@@ -313,7 +313,7 @@ FORMATO_GUION_EN = """Write the FULL script for the chosen idea. Return ONLY JSO
   {"visual": "gancho", "voz": "<max 12 words>", "pantalla": "<max 7 words>", "acentos": ["<1-2 on-screen words to highlight>"],
    "etiqueta": "<1-3 word tag: LISTEN TO THIS / THEY SAID IT LIVE / RECEIPTS>", "actuacion": "<delivery: e.g. 'deadpan, disbelief, strong start'>",
    "imagen": {"persona": "<slug of the person to show, or empty>", "escena": "<if no person: what we see, stock search query, e.g. 'capitol building at night'>"}},
-  {"visual": "clip", "clip": "<exact clip id>", "parte": <1 or 2 if the clip is longer than 20 s; otherwise omit>, "pantalla": "<optional 3-6 word summary>"},
+  {"visual": "clip", "clip": "<exact clip id>", "frase": "<8-25 VERBATIM words from the clip: the strongest line; only ~10 s around it will play>", "pantalla": "<optional 3-6 word summary>"},
   {"visual": "frase", "voz": "...", "pantalla": "<optional, max 6 words>", "acentos": [], "actuacion": "...", "imagen": {...}},
   {"visual": "dato", "voz": "...", "dato": {"valor": "<EXACT number>", "label": "<max 6 words>", "fuente": "<source>"}, "actuacion": "...", "imagen": {...}},
   {"visual": "comparacion", "voz": "...", "comparacion": {"izq": {"titulo": "...", "valor": "..."}, "der": {"titulo": "...", "valor": "..."}, "ganador": "izq|der"}, "actuacion": "...", "imagen": {...}},
@@ -446,6 +446,30 @@ def verificar(g, mats, c, p, dur):
                            "el clip '%s' no existe: usá un id exacto del material") % b.get("clip"))
         elif not (b.get("voz") or "").strip():
             pr.append(("a '%s' block has no voice line" if en else "hay un bloque '%s' sin texto de voz") % b.get("visual"))
+    # comparaciones: los dos lados tienen que medir LO MISMO (no "dólar $990 vs inflación 2,2%")
+    def _unidad(v):
+        v = str(v or "").lower()
+        if "%" in v or "por ciento" in v or "percent" in v:
+            return "%"
+        if re.search(r"\bpts?\b|punto|point|bps", v):
+            return "pts"
+        if "$" in v or "us$" in v or "usd" in v or "peso" in v or "dólar" in v or "dolar" in v:
+            return "$"
+        return "n"
+    for b in beats:
+        cp = b.get("comparacion") or {}
+        if b.get("visual") == "comparacion" and cp:
+            iz, de = cp.get("izq") or {}, cp.get("der") or {}
+            ui, ud = _unidad(iz.get("valor")), _unidad(de.get("valor"))
+            if ui != ud and "n" not in (ui, ud):
+                pr.append(("the comparison mixes different measures (%s vs %s): both sides must be the same indicator, then vs now" if en else
+                           "la comparación mezcla medidas distintas (%s vs %s): los dos lados tienen que ser el MISMO indicador, antes vs ahora")
+                          % (iz.get("valor"), de.get("valor")))
+    hablados = [x for x in beats if x.get("visual") != "clip"]
+    ult = ((hablados[-1].get("voz") if hablados else "") or "").strip()
+    if ult.endswith(("...", "…")) or len(ult.split()) < 5:
+        pr.append("the last line is cut off or empty: close with a complete punchline" if en else
+                  "la última frase quedó cortada o vacía: cerrá con un remate completo")
     palabras = sum(len((b.get("voz") or "").split()) for b in beats if b.get("visual") != "clip")
     lo, hi = dur
     if palabras < lo * 0.8 or palabras > hi * 1.2:
