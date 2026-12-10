@@ -482,6 +482,25 @@ def verificar(g, mats, c, p, dur):
             if n not in permitidos:
                 pr.append(("the number %s does not appear in the material: remove it or use an exact one" if en else
                            "el número %s no está en el material: sacalo o usá uno exacto") % n)
+    # tarjetas de dato/comparación: la cifra grande tiene que salir del material (no alcanza con "0" o "3", que
+    # el verificador general deja pasar para frases comunes: "0 DAYS FIRED · Source: state records" era inventado)
+    solo_material = _nums(base)
+    for b in beats:
+        tarjetas = []
+        if b.get("visual") == "dato" and isinstance(b.get("dato"), dict):
+            tarjetas.append(b["dato"].get("valor"))
+        elif b.get("visual") == "dato":
+            tarjetas.append(b.get("dato"))
+        if b.get("visual") == "comparacion" and isinstance(b.get("comparacion"), dict):
+            tarjetas += [(b["comparacion"].get(k) or {}).get("valor") for k in ("izq", "der")]
+        for v in tarjetas:
+            ns = _nums(str(v or ""))
+            if b.get("visual") == "dato" and not ns:
+                pr.append("a 'dato' block needs a real number from the material (or use 'frase')" if en else
+                          "un bloque 'dato' necesita una cifra real del material (si no hay, usá 'frase')")
+            for n in ns:
+                if n not in solo_material:
+                    pr.append(("the card number %s is not in the material" if en else "la cifra %s de la tarjeta no está en el material") % n)
     # citas textuales
     nb = norm(base)
     for t in textos(g):

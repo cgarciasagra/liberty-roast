@@ -181,6 +181,19 @@ class Elector:
         return out
 
 
+def _nombrada(persona, b):
+    """¿El bloque nombra a la persona? Basta el apellido (o cualquier parte del nombre de 4+ letras)."""
+    partes = [t for t in re.split(r"[-_ ]+", norm(persona)) if len(t) >= 4 and not t.isdigit() and t not in ("auto", "foto")]
+    if not partes:
+        return False
+    texto = norm(" ".join(str(b.get(k) or "") for k in ("voz", "pantalla", "dato", "comparacion", "titular", "sello")))
+    alias = {"milei": ("presidente", "gobierno", "libertario"), "trump": ("president", "white house", "administration"),
+             "kirchner": ("cfk", "cristina"), "caputo": ("ministro de economia", "economia")}
+    for t in list(partes):
+        partes += list(alias.get(t, ()))
+    return any(re.search(r"\b%s\b" % re.escape(t), texto) for t in partes)
+
+
 def _clip_quien(cl):
     q = (cl.get("quien") or "").strip()
     if not q or re.search(r"\b(conductor|columnista|oyente|host|guest|caller|panelist|un |una |the |a )\b", norm(q)):
@@ -228,9 +241,17 @@ def armar_spec(rid, g, tiempos, palabras, fin, c, noticia=None):
                     x["clip"]["cara"] = cara
             x["credito"] = clips.credito(cl, "Audio: " if p["idioma"] == "es" else "Audio: ")
         else:
-            x["media"] = el.para(b.get("imagen"), x["tipo"], n=n)
+            im = dict(b.get("imagen") or {})
+            if im.get("persona") and not _nombrada(im["persona"], b):
+                # la cara de alguien SOLO en el bloque que habla de esa persona: "Juez borracho" con la cara de Newsom
+                # es atribuirle algo que no hizo (pasó en la primera muestra de Liberty)
+                log("🙅 Sin cara de %s en el bloque %d: el texto no la nombra" % (im["persona"], i + 1))
+                im["persona"] = ""
+            x["media"] = el.para(im, x["tipo"], n=n)
+            for m in x["media"]:
+                m["_persona"] = im.get("persona") or ""
         if not x["media"] and beats and x["tipo"] != "clip":   # sin imagen propia: sigue la anterior (NUNCA en un clip: parecería que lo dijo otro)
-            prev = [m for m in beats[-1].get("media", [])]
+            prev = [m for m in beats[-1].get("media", []) if not m.get("_persona") or _nombrada(m["_persona"], b)]
             if prev:
                 m = dict(prev[-1]); m["inicio"] = (m.get("inicio") or 0) + 1.7; m["foco"] = [0.42, 0.38]
                 x["media"] = [m]
