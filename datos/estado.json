@@ -2188,7 +2188,7 @@
    "frase": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    }
   },
   "tema_visual": {
@@ -2505,7 +2505,8 @@
   "fa79398468",
   "dc1410a426",
   "192ab9bf06",
-  "d564b888b4"
+  "d564b888b4",
+  "cfb545631a"
  ],
  "placas": {
   "placa-20261207-022637-chuck-schumer-announces-": {
@@ -2895,6 +2896,67 @@
     },
     "t": "2026-12-10T07:10:15-03:00"
    }
+  },
+  "placa-20261210-095813-rubio-says-zelenskyy-ung": {
+   "id": "placa-20261210-095813-rubio-says-zelenskyy-ung",
+   "estado": "pendiente",
+   "creado": "2026-12-10T09:58:21-03:00",
+   "programado": "2026-12-10T11:00:00-03:00",
+   "hora": "11:00",
+   "tipo": "frase",
+   "motor": "gemini-3.5-flash-lite",
+   "placa": {
+    "elegida": 0,
+    "tipo": "frase",
+    "contexto": "Marco Rubio called Volodymyr Zelenskyy ungrateful for criticizing Trump's Russia strategy",
+    "titulo": "Zelenskyy calls *Trump* the problem",
+    "frase": "Calling US help *ungrateful* is the wake-up call Washington needed",
+    "pregunta": "Should US taxpayers keep writing blank checks with zero gratitude?",
+    "buscar_imagen": "Marco Rubio Volodymyr Zelenskyy",
+    "caption": "Marco Rubio just called out Volodymyr Zelenskyy for being ungrateful after attacks on Trump's peace strategy.\n\nShould US taxpayers keep writing blank checks with zero gratitude?"
+   },
+   "caption": "Marco Rubio just called out Volodymyr Zelenskyy for being ungrateful after attacks on Trump's peace strategy.\n\nShould US taxpayers keep writing blank checks with zero gratitude?\n\n📰 Source: CNBC, The Guardian, Radio Free Europe/Radio Liberty\n\n#Trump #Politics #Democrats #News #RoastedByLiberty",
+   "prueba": false,
+   "noticia": {
+    "id": "cfb545631a",
+    "titulo": "Rubio says Zelenskyy ‘ungrateful’ to Trump, offers grim view of talks to end Russia-Ukraine war",
+    "fuente": "CNBC",
+    "fuentes": [
+     "CNBC",
+     "The Guardian",
+     "Radio Free Europe/Radio Liberty",
+     "The Washington Post",
+     "Politico",
+     "Fox News",
+     "BBC"
+    ],
+    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNRHNyYmFIcVQxcXJHbXRKT3dnV1FDUG1nbTRxajJ1RGtpVUVzRmp6djdjZlc4YTJJdHJBc19FSHVzWE0xQ2E5RHVEREUzeGltc3VMYWVxbENkLVp2QmVMRm5TTnBQbTEtVVJkMVdLR3IwazRzblc1YVRUYVRqcWRKSy130gGHAUFVX3lxTE1JbU9KVXpCZHJSYnZYbmtnR1RPSGVKdTJ6d0NEMjdPakN4dWpJRXZfV0tQbnh2T1lOaVQ1bVlGM2RTMFZNUmctczBIOTBKVVRHNTgyNTZDN3BnV2lCUFRkOUd3NVZFT3JqUWlfbnNkSUwxdGdhZUU5QUEwUTdrT1NYZ0U0UjRMcw?oc=5",
+    "tema": "politica"
+   },
+   "brazos": [
+    [
+     "placa_tipo",
+     "frase"
+    ],
+    [
+     "placa_fondo",
+     "foto"
+    ],
+    [
+     "placa_dia",
+     "semana"
+    ],
+    [
+     "tema",
+     "politica"
+    ],
+    [
+     "tema_visual",
+     "americana"
+    ]
+   ],
+   "fondo": "foto",
+   "issue": 26
   }
  },
  "fotos_pedidas": {
@@ -3980,11 +4042,11 @@
   "la IA decidió no responder (agresivo)": 1
  },
  "comentarios_ultimo": {
-  "publicaciones": 4,
+  "publicaciones": 3,
   "nuevos": 0,
   "respondidos": 0,
   "errores_lectura": 0,
-  "t": "2026-12-10T09:38:42-03:00"
+  "t": "2026-12-10T09:55:27-03:00"
  },
  "vistos_v4": true
 }
