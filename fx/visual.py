@@ -221,20 +221,18 @@ class Elector:
             return None
         # Commons para escenas genéricas trae cualquier cosa ("wind" → el afiche de Lo que el viento se llevó; "central bank"
         # → el de India): para escenas solo Pexels (fotos de stock reales). Sin clave de Pexels, fondo animado de la marca.
-        if not os.environ.get("PEXELS_API_KEY"):
-            return None
+        # Pexels primero (fotos de stock reales); Commons también, pero SIEMPRE con el control de la IA de abajo
+        # (_pertinente), que descarta lo que no ilustra lo que se dice. Sin ninguna foto el video queda estático.
         try:
             from vl import bancos
             original = bancos._bajar
+            motores_escena = ((bancos._pexels,) if os.environ.get("PEXELS_API_KEY") else ()) + (bancos._commons,)
             bancos._bajar = lambda q_, ind, excluir=(), n_ya=0, motores=None, persona=None: \
-                original(q_, ind, excluir, n_ya, motores=motores or (bancos._pexels,), persona=persona)
+                original(q_, ind, excluir, n_ya, motores=motores or motores_escena, persona=persona)
             try:
-                hechas = [x for x in bancos.variantes(q) if "pexels" in (bancos.catalogo().get(x, {}).get("credito", "")).lower()]
-                k = bancos.buscar(q, evitar=[m for m in self.usados]) if not hechas else self.im.menos_usada(hechas)
+                k = bancos.buscar(q, evitar=[m for m in self.usados])
             finally:
                 bancos._bajar = original
-            if k and "pexels" not in (bancos.catalogo().get(k, {}).get("credito", "")).lower():
-                k = None
             if k and not self._pertinente(bancos, k, q):
                 self.usados.add(os.path.join(RAIZ, bancos.catalogo()[k]["archivo"]))
                 k = None
