@@ -27,10 +27,21 @@ def activo():
 
 
 def _req(m, ruta, **kw):
-    r = requests.request(m, API + ruta, headers=_h(), timeout=120, **kw)
-    if r.status_code >= 400:
-        raise RuntimeError("GitHub %s %s: %s" % (m, ruta, r.text[:300]))
-    return r.json() if r.content else {}
+    # 10/12: una caída de GitHub ("no healthy upstream", 502/503) tiraba abajo la corrida entera.
+    # Ahora se reintenta hasta 4 veces con espera creciente antes de rendirse (solo errores del servidor o de red).
+    import time
+    for intento in range(4):
+        try:
+            r = requests.request(m, API + ruta, headers=_h(), timeout=120, **kw)
+        except requests.RequestException as e:
+            if intento == 3:
+                raise RuntimeError("GitHub %s %s: %s" % (m, ruta, str(e)[:300]))
+            time.sleep(5 * (intento + 1)); continue
+        if (r.status_code >= 500 or "no healthy upstream" in r.text[:200]) and intento < 3:
+            time.sleep(5 * (intento + 1)); continue
+        if r.status_code >= 400:
+            raise RuntimeError("GitHub %s %s: %s" % (m, ruta, r.text[:300]))
+        return r.json() if r.content else {}
 
 
 def asegurar_etiquetas():
@@ -44,7 +55,9 @@ def asegurar_etiquetas():
 def release_videos():
     try:
         return _req("GET", "/repos/%s/releases/tags/videos" % repo())
-    except RuntimeError:
+    except RuntimeError as e:
+        if "Not Found" not in str(e):      # solo se crea si de verdad no existe (no por una caída momentánea)
+            raise
         return _req("POST", "/repos/%s/releases" % repo(), json={"tag_name": "videos", "name": "Videos de Roasted by Liberty",
                     "body": "Videos generados por el sistema. Se borran solos después de publicarse.", "prerelease": True})
 
