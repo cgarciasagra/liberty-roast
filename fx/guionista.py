@@ -513,7 +513,12 @@ def revision_legal(c, p, g, mats):
     plano = "\n".join("[%s] %s" % (b.get("visual"), b.get("voz") or ("CLIP " + str(b.get("clip")))) for b in g.get("beats", []))
     plano += "\n" + " · ".join(textos(g)) + "\nTESIS: " + g.get("tesis", "")
     try:
-        r, _ = ia.json_(c, REVISION["en" if en else "es"] % (_bloque_material(mats, p["idioma"])[:14000], plano), tipo="rapido", temperatura=0.1)
+        # los datos oficiales, los hechos verificados y las trampas van PRIMERO y completos: antes el material se recortaba
+        # a 14.000 caracteres y se perdían justo los hechos históricos (la revisión frenaba datos verdaderos)
+        base = "\n".join(["DATOS OFICIALES:"] + list(mats.get("datos") or []) + ["HECHOS VERIFICADOS:"] + list(mats.get("hechos") or []) +
+                         ["TRAMPAS CONOCIDAS:"] + list(mats.get("trampas") or []))
+        resto = _bloque_material(dict(mats, datos=[], hechos=[], trampas=[]), p["idioma"])
+        r, _ = ia.json_(c, REVISION["en" if en else "es"] % (base + "\n\n" + resto[:16000], plano), tipo="rapido", temperatura=0.1)
     except Exception as e:
         log("Revisión legal no disponible (%s): queda el verificador automático" % str(e)[:100])
         return []
