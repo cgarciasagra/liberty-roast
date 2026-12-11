@@ -1,7 +1,31 @@
 {
- "actualizado": "2026-12-10T23:49:48-03:00",
+ "actualizado": "2026-12-11T01:39:25-03:00",
  "ids": {},
  "afines": [
+  {
+   "canal": "Fox News",
+   "titulo": "Gutfeld: This is a big deal because you made it one"
+  },
+  {
+   "canal": "Fox News",
+   "titulo": "‘THE BEST IN HISTORY’: Trump praises Marco Rubio"
+  },
+  {
+   "canal": "Fox News",
+   "titulo": "Kayleigh McEnany: This is a BLUNT warning"
+  },
+  {
+   "canal": "Fox News",
+   "titulo": "NEW ERA: Gadi Eisenkot unseats longtime Israeli Prime Minister Benjamin Netanyahu"
+  },
+  {
+   "canal": "Fox News",
+   "titulo": "Watters: People never change without consequences"
+  },
+  {
+   "canal": "Fox News",
+   "titulo": "Rubio: This is the ‘SINGLE GREATEST NATION’ in the history of the world"
+  },
   {
    "canal": "Fox News",
    "titulo": "Jesse Watters: Just wait until Mamdani closes down Rikers"
@@ -9,30 +33,6 @@
   {
    "canal": "Fox News",
    "titulo": "Socialism ALWAYS FAILS: Marco Rubio"
-  },
-  {
-   "canal": "Fox News",
-   "titulo": "President Trump makes SURPRISE appearance at Fox Nation Patriot Awards"
-  },
-  {
-   "canal": "Fox News",
-   "titulo": "Trump: Washington DC is BOOMING"
-  },
-  {
-   "canal": "Fox News",
-   "titulo": "Jesse Watters: This is actually creating more crime"
-  },
-  {
-   "canal": "Fox News",
-   "titulo": "MORE EPSTEIN FILES? Trump weighs potential release"
-  },
-  {
-   "canal": "Fox News",
-   "titulo": "The 17-year-old suspect in the deadly subway beating of NYC chef had seven prior arrests"
-  },
-  {
-   "canal": "Fox News",
-   "titulo": "Political newcomer Gadi Eisenkot ousts Netanyahu, becomes Israeli PM"
   },
   {
    "canal": "Ben Shapiro",
@@ -94,11 +94,23 @@
  "opositores": [
   {
    "canal": "CNN",
+   "titulo": "FBI told not to document national database hack probe: Rep. Raskin"
+  },
+  {
+   "canal": "CNN",
+   "titulo": "Inside Kyiv’s night of intense Russian barrages"
+  },
+  {
+   "canal": "CNN",
    "titulo": "Netanyahu out, Huang’s change in tone & more | CNN Primetime Roundup"
   },
   {
    "canal": "CNN",
    "titulo": "Inside Rep. Tim Burchett’s 15-minute Christmas party on Capitol Hill"
+  },
+  {
+   "canal": "CNN",
+   "titulo": "Lawmaker Who Grilled Huang: “Nothing in There Made Me Feel Better”"
   },
   {
    "canal": "CNN",
@@ -113,16 +125,24 @@
    "titulo": "NBC News’ Richard Engel and wife Mary on the death of their 6-year-old son Henry"
   },
   {
-   "canal": "CNN",
-   "titulo": "Huang has to go: Top Republican after latest Nvidia hearing"
+   "canal": "MSNBC",
+   "titulo": "Lawrence: Jensen Huang's 'counterintelligence catastrophe' is a problem for Special Agent Trump"
   },
   {
-   "canal": "CNN",
-   "titulo": "Trump’s pick for national cyber director dodges questions on Jan. 6"
+   "canal": "MSNBC",
+   "titulo": "A senator’s mining empire was under investigation. Trump’s DOJ shut the case down."
   },
   {
-   "canal": "CNN",
-   "titulo": "Richard & Mary Engel talk to Anderson Cooper about grieving their son Henry: ‘All he knew was love'"
+   "canal": "MSNBC",
+   "titulo": "What the HELL is going on at Kash Patel’s FBI?"
+  },
+  {
+   "canal": "MSNBC",
+   "titulo": "'SICK TO MY STOMACH': Lawmakers SLAM Nvidia CEO after closed-door hearing"
+  },
+  {
+   "canal": "MSNBC",
+   "titulo": "Trump’s honorary badge makes him a real 'big kid FBI agent'"
   },
   {
    "canal": "MSNBC",
@@ -135,83 +155,65 @@
   {
    "canal": "MSNBC",
    "titulo": "Trump wants to know who’s cashing in on his pardon factory: report"
-  },
-  {
-   "canal": "MSNBC",
-   "titulo": "Participation trophy? The Weeknight hosts BASH Kash Patel for naming Trump honorary special agent"
-  },
-  {
-   "canal": "MSNBC",
-   "titulo": "MAJOR Dem win: Jeffries on the deal to delay Trump’s cuts"
-  },
-  {
-   "canal": "MSNBC",
-   "titulo": "IT GETS WORSE! Crashing stocks inflame 'sorry' CEO's spy-sex scandal as Trump talks 'limits'"
-  },
-  {
-   "canal": "MSNBC",
-   "titulo": "WINNING: Obama's VICTORY LAP includes DEEP TALK on ethical politics"
-  },
-  {
-   "canal": "MSNBC",
-   "titulo": "Outgoing GOP Senator takes parting shot at Trump"
   }
  ],
  "tendencias": [
-  "timberwolves vs kings",
-  "dylan rourke",
-  "walter payton",
-  "richard sherman",
-  "hit and run",
-  "michael weatherly on tony kiss",
-  "goldie hawn",
-  "big walk game awards",
-  "resident evil requiem dlc",
-  "michael j fox"
+  "warriors game",
+  "nfc north",
+  "fraud",
+  "keyonte george",
+  "timberwolves game",
+  "gta 6 pc release date",
+  "monster hunter wilds ascendance open beta",
+  "anthony mackie",
+  "portland trail blazers vs dallas mavericks",
+  "byron murphy"
  ],
  "estado": {
   "Fox News": 15,
-  "Ben Shapiro": 13,
+  "Ben Shapiro": 12,
   "The Daily Wire": 6,
   "CNN": 15,
   "MSNBC": 15,
   "Google Tendencias": 10
  },
  "calientes": {
-  "trump": 7.4,
-  "dem": 4.0,
-  "richard": 3.2,
+  "huang": 4.0,
+  "trump": 3.8,
+  "rubio": 3.2,
+  "fbi": 3.0,
+  "dem": 3.0,
   "hearing": 3.0,
-  "huang": 3.0,
+  "jensen": 3.0,
+  "what": 2.6,
+  "marco": 2.4,
   "socialism": 2.4,
-  "michael": 2.4,
-  "run": 2.2,
-  "fox": 2.0,
-  "awards": 2.0,
+  "game": 2.4,
+  "rep": 2.0,
+  "inside": 2.0,
+  "grilled": 2.0,
+  "who": 2.0,
+  "door": 2.0,
+  "closed": 2.0,
   "nvidia": 2.0,
-  "scandal": 2.0,
   "ceo": 2.0,
-  "engel": 2.0,
-  "mary": 2.0,
-  "henry": 2.0,
-  "son": 2.0,
+  "agent": 2.0,
   "trumps": 2.0,
-  "talk": 2.0,
+  "blithering": 2.0,
   "idiot": 2.0,
   "intel": 2.0,
-  "blithering": 2.0,
-  "jensen": 2.0,
-  "old": 1.8,
-  "year": 1.8,
+  "made": 1.8,
+  "big": 1.8,
+  "praises": 1.8,
   "netanyahu": 1.8,
+  "change": 1.8,
+  "down": 1.8,
+  "problem": 1.8,
+  "there": 1.8,
+  "one": 1.6,
+  "history": 1.6,
   "watters": 1.6,
-  "jesse": 1.6,
-  "marco": 1.6,
-  "rubio": 1.6,
-  "actually": 1.6,
-  "nyc": 1.6,
   "watch": 1.6,
-  "see": 1.6,
-  "what": 1.6
+  "see": 1.6
  }
 }
