@@ -1,0 +1,40 @@
+{
+"id": "the-don-lemon-show-3-20261211-182847",
+"fecha": "2026-12-11T18:28:47-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 11, 2026",
+"resumen": "Don Lemon and therapist guest Elliot Connie discuss a violent teen assault, media framing of black crime vs. white crime, and how political opportunism exploits racial divisions.",
+"hablantes": [
+"Don Lemon (the host)",
+"Elliot Connie (a guest)"
+],
+"argumentos": [
+{
+"tesis": "Political systems opportunistically use crimes committed by people of color to tighten control while treating white offenders like heroes.",
+"quien": "Elliot Connie",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "09:44",
+"fin": "10:19",
+"quien": "Elliot Connie",
+"cita": "Donald Trump literally uses this as an example to say we need to strengthen. We need to strengthen youth crime punishments.",
+"tipo": "jab",
+"tema": "Political exploitation of crime",
+"por_que_explota": "Compares political reactions to minority crimes versus Kyle Rittenhouse, triggering partisan debate on justice and bias.",
+"respuesta_posible": "Highlight the double standard in how media and politicians weaponize crime narratives.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 584.0,
+"fin_s": 619.0,
+"clip": "clip-the-don-lemon-show-3-20261211-1828-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

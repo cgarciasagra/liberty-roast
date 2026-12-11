@@ -1,0 +1,59 @@
+{
+"id": "the-don-lemon-show-1-20261211-182752",
+"fecha": "2026-12-11T18:27:52-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 11, 2026",
+"resumen": "Don Lemon discusses Donald Trump's marriage to Melania and his public remarks about her, bringing on psychotherapist Elliot Connie to psychoanalyze Trump's behavior and diagnose him with narcissistic personality disorder.",
+"hablantes": [
+"Don Lemon (the host)",
+"Elliot Connie (a guest / psychotherapist)"
+],
+"argumentos": [
+{
+"tesis": "Donald Trump exhibits textbook traits of narcissistic personality disorder and manipulates the public through gaslighting.",
+"quien": "Elliot Connie",
+"postura": "anti_trump",
+"datos_citados": [
+"$75 million",
+"$16 million",
+"$59 million"
+]
+}
+],
+"momentos": [
+{
+"inicio": "14:41",
+"fin": "15:11",
+"quien": "Elliot Connie",
+"cita": "I can't say I don't have enough information to like make a diagnosis but I can't say he is frequently an asshole to her and um so much so and i've said this very frequently I strongly suspect he is someone that would make the diagnosis of narcissistic personality disorder",
+"tipo": "outrage",
+"tema": "Trump's narcissistic personality disorder diagnosis",
+"por_que_explota": "It directly attacks Donald Trump's psychological stability and brands him as an abusive partner, outraging Trump supporters while thrilling anti-Trump critics.",
+"respuesta_posible": "Play the clip to highlight how the left relies on amateur psychological attacks to demonize Trump.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 881.0,
+"fin_s": 911.0,
+"clip": "clip-the-don-lemon-show-1-20261211-1827-0"
+},
+{
+"inicio": "16:44",
+"fin": "17:34",
+"quien": "Elliot Connie",
+"cita": "A narcissist will often lie about easily verifiable things. but in their mind they're not lying they have the belief that i look at it with this perspective so thus i can give you that perspective",
+"tipo": "contradiction",
+"tema": "Trump lying and gaslighting the public",
+"por_que_explota": "It frames Trump's entire political narrative as a psychological delusion, infuriating conservatives who see it as biased media gaslighting.",
+"respuesta_posible": "Expose the hypocrisy of therapists diagnosing political figures they have never personally evaluated.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1004.0,
+"fin_s": 1054.0,
+"clip": "clip-the-don-lemon-show-1-20261211-1828-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

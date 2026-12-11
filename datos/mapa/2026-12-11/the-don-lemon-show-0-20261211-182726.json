@@ -1,0 +1,58 @@
+{
+"id": "the-don-lemon-show-0-20261211-182726",
+"fecha": "2026-12-11T18:27:26-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 11, 2026",
+"resumen": "Don Lemon discusses Donald Trump's awkward introduction of Melania Trump at a White House congressional ball, mocking Trump's claim that her vanity project movie was a massive hit and highlighting his backhanded compliment calling her 'very difficult'.",
+"hablantes": [
+"Don Lemon (the host)"
+],
+"argumentos": [
+{
+"tesis": "Donald Trump undermines his wife publicly and lies about the success of her movie.",
+"quien": "Don Lemon",
+"postura": "anti_trump",
+"datos_citados": [
+"7.5 million",
+"16 million",
+"59 million loss"
+]
+}
+],
+"momentos": [
+{
+"inicio": "15:52",
+"fin": "16:16",
+"quien": "the host",
+"cita": "Melania is going to say a few words, and she can say them better than anybody. She's a very difficult woman, but a brilliant woman and a wonderful woman. Now she's, she, they love, everybody loves her. Everybody. In fact, you know, you can't have two stars in one family. This is not a good situation. This is not a good situation.",
+"tipo": "jab",
+"tema": "Trump calls Melania difficult at White House ball",
+"por_que_explota": "It mocks Donald Trump publicly insulting his own wife on stage at a formal event, driving outrage and amusement from critics.",
+"respuesta_posible": "Play the exact clip of Trump calling his wife difficult while she stands right there smiling through the pain.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 952.0,
+"fin_s": 976.0,
+"clip": "clip-the-don-lemon-show-0-20261211-1827-0"
+},
+{
+"inicio": "19:00",
+"fin": "19:33",
+"quien": "the host",
+"cita": "Amazon spent about $75 million... $7.5 million to buy her movie and to market it. Worldwide. Worldwide, it made about $16 million. Now, look, I'm not great at the math. I'm good at the words. I'm not great at the math. Worldwide, it made about $16 million. That's a $59 million loss. And a flop.",
+"tipo": "stat",
+"tema": "Financial failure of Melania's movie",
+"por_que_explota": "It debunks Trump's exaggerated claims about box office success with hard financial facts about a massive flop.",
+"respuesta_posible": "Highlight the catastrophic box office numbers to expose the Trump family grift.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1140.0,
+"fin_s": 1173.0,
+"clip": "clip-the-don-lemon-show-0-20261211-1827-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,55 @@
+{
+"id": "the-don-lemon-show-2-20261211-182820",
+"fecha": "2026-12-11T18:28:20-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 11, 2026",
+"resumen": "Don Lemon and guest Elliot Connie discuss the tragic killing of New York chef Jackie Liang by teenagers on the subway, exploring how the incident sparked intense debates over race, collective blame, and the lack of individualism for Black communities.",
+"hablantes": [
+"Don Lemon (the host)",
+"Elliot Connie (a guest, psychotherapist)"
+],
+"argumentos": [
+{
+"tesis": "Black communities face collective blame for crimes committed by individuals, unlike white communities which are granted individualism.",
+"quien": "Elliot Connie",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "17:21",
+"fin": "18:18",
+"quien": "Elliot Connie",
+"cita": "the black community is not allowed the very simple privilege of individualism... when it's a black person, the entire culture is held accountable for the conduct of that one person.",
+"tipo": "contradiction",
+"tema": "Individualism and collective blame based on race",
+"por_que_explota": "It directly challenges listeners on double standards in how different racial groups are judged for crimes, igniting heavy debate across political lines.",
+"respuesta_posible": "Highlight how accountability must lie with the individual perpetrators regardless of race, while acknowledging cultural discussions.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1041.0,
+"fin_s": 1098.0,
+"clip": "clip-the-don-lemon-show-2-20261211-1828-0"
+},
+{
+"inicio": "07:43",
+"fin": "08:37",
+"quien": "a guest",
+"cita": "Where was the outrage when Daniel Penny choked Jordan Neely? Where was the outrage?",
+"tipo": "outrage",
+"tema": "Double standards in public outrage over subway violence",
+"por_que_explota": "Brings up the divisive Daniel Penny case, forcing comparisons that infuriate defenders of law and order while rallying civil rights advocates.",
+"respuesta_posible": "Point out the legal verdicts in each case to separate political outrage from the justice system.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 463.0,
+"fin_s": 517.0,
+"clip": "clip-the-don-lemon-show-2-20261211-1828-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
