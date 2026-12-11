@@ -1,0 +1,100 @@
+{
+"id": "meidastouch-0-20261211-005616",
+"fecha": "2026-12-11T00:56:16-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "Ben Meiselas discusses international conflicts involving Russia and Ukraine, critical hacking incidents affecting U.S. agencies, allegations against Kash Patel, and Canada's new foreign policy stance under Prime Minister Carney.",
+"hablantes": [
+"Ben Meiselas (Host)"
+],
+"argumentos": [
+{
+"tesis": "The current administration's foreign and domestic policies are empowering adversaries like Russia and alienating allies like Canada.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"50,000",
+"25 basis points",
+"3 million"
+]
+}
+],
+"momentos": [
+{
+"inicio": "02:34",
+"fin": "03:00",
+"quien": "the host",
+"cita": "We also learned that Kash Patel has been trading semiconductor stocks and they've been coincidentally, And I put that in quotes, timed around Donald Trump kind of crashing the market, then pumping the market, then crashing the market. He's literally made, it seems that we know of hundreds of thousands of dollars on very risky semiconductor ETF exchange traded funds.",
+"tipo": "outrage",
+"tema": "Insider trading allegations against Kash Patel",
+"por_que_explota": "Alleges blatant insider trading and corruption by a top administration official while regular citizens suffer market crashes.",
+"respuesta_posible": "Call for an immediate investigation into government officials trading stocks based on market-moving announcements.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 154.0,
+"fin_s": 180.0,
+"clip": "clip-meidastouch-0-20261211-0056-0"
+},
+{
+"inicio": "01:24",
+"fin": "01:42",
+"quien": "the host",
+"cita": "That follows the CIA being hacked, the FBI being hacked multiple times, while FBI Director Kash Patel, though it pains me to call him that, was in Moscow coordinating and cooperating and showing yet again that Trump is yet a junior partner, a bootlicker to Russia and Putin and Putin's foreign intelligence service.",
+"tipo": "outrage",
+"tema": "FBI director in Moscow during hacks",
+"por_que_explota": "Accuses the FBI Director of collaborating with Russia while U.S. intelligence agencies are being hacked, outraging national security hawks and anti-Trump audiences.",
+"respuesta_posible": "Highlight the absurdity of the FBI director visiting Moscow while domestic agencies face cyber attacks.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 84.0,
+"fin_s": 102.0,
+"clip": "clip-meidastouch-0-20261211-0056-1"
+},
+{
+"inicio": "05:06",
+"fin": "05:24",
+"quien": "the host",
+"cita": "Over the weekend, the U.S. has F-16 shooting other F-16s down. Apparently, the F-16 didn't even shoot the other F-16 down. One F-16 thought the other F-16 was either a new Iranian-Russian plane.",
+"tipo": "outrage",
+"tema": "Friendly fire incident with F-16s",
+"por_que_explota": "Highlights a major military incompetence story involving friendly fire and confusion in combat zones.",
+"respuesta_posible": "Mock the readiness and command structure of the military under current leadership.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 306.0,
+"fin_s": 324.0
+},
+{
+"inicio": "04:13",
+"fin": "04:34",
+"quien": "the host",
+"cita": "And now they say we can't be a part of this because the Trump regime, they're Putin bootlickers. They're working for Putin right now. We need to take sovereignty into our own hands. That means building up an army, building up our own version of the CIA. We in Canada recognize the Trump regime as an enemy, as a combatant, as someone who's hostile to us.",
+"tipo": "exaggeration",
+"tema": "Canada shifting away from US alliance",
+"por_que_explota": "Portrays long-standing allies viewing the U.S. government as a hostile enemy, alarming foreign policy observers.",
+"respuesta_posible": "Emphasize how the current administration has alienated core democratic allies like Canada.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 253.0,
+"fin_s": 274.0
+},
+{
+"inicio": "17:33",
+"fin": "17:54",
+"quien": "the host",
+"cita": "You can't do a deal with Donald Trump. There's zero chance you get a deal with him. He's a bad faith actor. He's a bad person. He's a sex predator. He's a felon. You can't do a deal with him.",
+"tipo": "jab",
+"tema": "Impossibility of negotiating with Trump",
+"por_que_explota": "Directly attacks Donald Trump's character and legal record to argue against any political bipartisan compromise.",
+"respuesta_posible": "Agree that normalization with a convicted felon and bad faith actor is a trap.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1053.0,
+"fin_s": 1074.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

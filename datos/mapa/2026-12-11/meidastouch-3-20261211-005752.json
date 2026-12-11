@@ -1,0 +1,76 @@
+{
+"id": "meidastouch-3-20261211-005752",
+"fecha": "2026-12-11T00:57:52-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "The host criticizes Donald Trump for being made an honorary FBI agent while purging top agents, dismisses the Epstein file cover-up, and lambasts the administration's foreign policy and conflicting casualty numbers regarding Iran.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "The Trump regime's handling of the FBI, foreign policy, and domestic intelligence is chaotic, contradictory, and entirely built on lies.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"three million pages",
+"12,000 dead",
+"30,000 dead",
+"55,000",
+"75,000",
+"83,000 dead",
+"92 million Iranians"
+]
+}
+],
+"momentos": [
+{
+"inicio": "00:13",
+"fin": "00:29",
+"quien": "the host",
+"cita": "They give him a badge to be an honorary FBI agent. Did you see this? He comes out. They put him at his little baby table. But he comes out and he gets his badge as like a honorary FBI agent and steals their valor after purging some of the top FBI agents.",
+"tipo": "outrage",
+"tema": "Trump receiving an honorary FBI badge",
+"por_que_explota": "It mocks Trump receiving an honorary badge right after purging the FBI, outraging critics with its absurdity.",
+"respuesta_posible": "Highlight the sheer embarrassment of a president giving himself an honorary badge from an agency he's actively dismantling.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 13.0,
+"fin_s": 29.0,
+"clip": "clip-meidastouch-3-20261211-0057-0"
+},
+{
+"inicio": "02:32",
+"fin": "03:00",
+"quien": "a guest",
+"cita": "Members of Congress are asking when you plan to sign the last Epstein bill. the Epstein bill. We're looking at it. I guess it's going to be sent to us. Maybe we got it. It's going to be a lot of work, a lot of time wasted. We've already seen three million pages. I really think Congress has better things to do.",
+"tipo": "outrage",
+"tema": "Trump dismissing the Epstein bill",
+"por_que_explota": "Exposes Trump brushing off the Epstein files as a waste of time, fueling suspicions about what is being covered up.",
+"respuesta_posible": "Play Trump calling child sex trafficking investigations 'a lot of time wasted' side-by-side.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 152.0,
+"fin_s": 180.0,
+"clip": "clip-meidastouch-3-20261211-0057-1"
+},
+{
+"inicio": "08:11",
+"fin": "08:25",
+"quien": "the host",
+"cita": "When you say first it's 12,000 dead, then 30,000 dead, then 55,000, then 75,000 and 83,000 dead, and you just make up all of these numbers, then I believe you're probably lying about all of it.",
+"tipo": "contradiction",
+"tema": "Inflated and changing casualty numbers",
+"por_que_explota": "Points out wild, escalating fabrications of death tolls, undermining any credibility in official narratives.",
+"respuesta_posible": "List the rapidly growing numbers back-to-back to show how transparently made-up they are.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 491.0,
+"fin_s": 505.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

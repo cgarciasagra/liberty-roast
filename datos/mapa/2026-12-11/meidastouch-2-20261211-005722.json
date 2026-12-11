@@ -1,0 +1,72 @@
+{
+"id": "meidastouch-2-20261211-005722",
+"fecha": "2026-12-11T00:57:22-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "The host unpacks the disastrous foreign policy and ongoing wars under the Trump administration, criticizing the chaotic handling of conflicts in Iran and Ukraine, and mocking the administration's authoritarian narratives and cozy relationship with Vladimir Putin.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "The Trump administration's foreign interventions in Iran and Ukraine are reckless, unplanned catastrophes driven by authoritarian lies.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"168 girls, other children and teachers hit as well",
+"30,000 to 50,000 deaths every freaking month",
+"Consumer Reports named Casper's The One Mattress their top-rated all-foam mattress of 2026"
+]
+}
+],
+"momentos": [
+{
+"inicio": "07:35",
+"fin": "08:15",
+"quien": "the host",
+"cita": "So what Trump posted last night, we're in the process of winning the war with Iran and the Democrats are demanding that we bring home the troops and quit. But we can't do that because Iran can never have a nuclear weapon and they won't. So now we're in the process of winning. Is this like the concept of a win? Is this the concept of a deal, the process of a win? No. Back in March, you said we won. In April, you said we won.",
+"tipo": "contradiction",
+"tema": "Trump shifting goalposts on winning the war",
+"por_que_explota": "Exposes Trump's contradictory statements about winning a catastrophic war, frustrating viewers who see it as a reality show.",
+"respuesta_posible": "Highlight Trump's moving goalposts while service members suffer.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 455.0,
+"fin_s": 495.0,
+"clip": "clip-meidastouch-2-20261211-0057-0"
+},
+{
+"inicio": "16:10",
+"fin": "17:02",
+"quien": "the host",
+"cita": "Director Clayton, great to have you with us. I want to ask you about this story from Reuters that says that the Department of Justice jet, one of their jets, made multiple stops in Russia over the weekend. Are negotiations back underway with Vladimir Putin? Martha, this is the first time I've heard that. So I'm not in a position to comment. So thanks.",
+"tipo": "fight",
+"tema": "DNI caught off guard by DOJ jets in Russia",
+"por_que_explota": "Shows the top intelligence official completely blindsided by suspicious administration activity with Russia.",
+"respuesta_posible": "Play the clip of the deer-in-headlights response on secret flights to Moscow.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 970.0,
+"fin_s": 1022.0,
+"clip": "clip-meidastouch-2-20261211-0057-1"
+},
+{
+"inicio": "19:07",
+"fin": "19:50",
+"quien": "the host",
+"cita": "All we've seen is Donald Trump say Putin is my friend. Helsinki looks like the minor leagues compared to what we've seen now in terms of minor league bootlicking versus Hall of Fame bootlicking of Putin right now. It's in plain view.",
+"tipo": "outrage",
+"tema": "Trump's extreme deference to Putin",
+"por_que_explota": "Uses sharp sarcasm (\"Hall of Fame bootlicking\") to condemn Trump's subservience to Vladimir Putin.",
+"respuesta_posible": "Contrast Trump's tough talk on America First with his actual capitulation to Moscow.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1147.0,
+"fin_s": 1190.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

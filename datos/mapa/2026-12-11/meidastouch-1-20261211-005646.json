@@ -1,0 +1,84 @@
+{
+"id": "meidastouch-1-20261211-005646",
+"fecha": "2026-12-11T00:56:46-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "The host discusses the Trump regime's handling of the war, covering Senate hearings where generals are promoted despite cover-ups of wounded soldiers and suicides, and highlights false claims about controlling the Strait of Hormuz.",
+"hablantes": [
+"the host",
+"Pat Ryan (Democratic Congress member)",
+"Lieutenant General Frank",
+"Senator King",
+"Senator Slotkin"
+],
+"argumentos": [
+{
+"tesis": "The Trump regime is covering up the true scale of casualties, injuries, and suicides resulting from their catastrophic military engagements.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"11 suicides within Cyber Command",
+"14 suicides and 124 attempts on aircraft carrier strike groups",
+"101 medevac flights"
+]
+},
+{
+"tesis": "Top military leadership under Trump is lying or completely delusional about operational realities in the Middle East, specifically regarding the Strait of Hormuz.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"20% of all world's petroleum products go through the Strait of Hormuz"
+]
+}
+],
+"momentos": [
+{
+"inicio": "16:35",
+"fin": "17:28",
+"quien": "Senator Slotkin",
+"cita": "Today, who controls the Strait of Hormuz and who has a veto on what ships go through it? The United States Navy controls the Strait of Hormuz. Can a commercial ship transit the Strait of Hormuz in normal business without a military escort and be safe?",
+"tipo": "fight",
+"tema": "Control of the Strait of Hormuz",
+"por_que_explota": "It highlights a senior military official making blatantly absurd claims about maritime security while tank attacks and threats continue.",
+"respuesta_posible": "Play side-by-side with reality checks showing how dangerous the Strait of Hormuz actually is for commercial vessels.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 995.0,
+"fin_s": 1048.0,
+"clip": "clip-meidastouch-1-20261211-0056-0"
+},
+{
+"inicio": "06:56",
+"fin": "07:35",
+"quien": "Senator King",
+"cita": "How many soldiers were wounded at Port Swaba? Senator, I believe that was provided in the classified setting. And why should that not be public? Senator, I am uncertain as to who provided the redaction in the memo.",
+"tipo": "contradiction",
+"tema": "Cover-up of wounded soldiers at Port Swaba",
+"por_que_explota": "It outrages the public by showing a top military general dodging basic accountability about wounded service members under a flimsy 'classified' excuse.",
+"respuesta_posible": "Expose the military brass for hiding the true human cost of Trump's foreign policy.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 416.0,
+"fin_s": 455.0,
+"clip": "clip-meidastouch-1-20261211-0056-1"
+},
+{
+"inicio": "00:34",
+"fin": "01:03",
+"quien": "Pat Ryan",
+"cita": "They have blood on their hands. And I'm telling you, come the new Congress, we are we are coming at them incredibly aggressively. This is more evidence, more ammunition, not for some vengeance campaign, but on behalf of these soldiers and their families that have been betrayed over and over and over.",
+"tipo": "announcement",
+"tema": "Upcoming congressional investigations into military leadership",
+"por_que_explota": "Fires up the base by promising aggressive oversight and accountability against Trump's military appointments.",
+"respuesta_posible": "Highlight the coming congressional push to hold Trump's top generals accountable.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 34.0,
+"fin_s": 63.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
