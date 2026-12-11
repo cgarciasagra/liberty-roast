@@ -1,0 +1,87 @@
+{
+"id": "the-clay-travis-and--0-20261211-125206",
+"fecha": "2026-12-11T12:52:06-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "Clay Travis and Buck Sexton interview Ann Coulter about her column on white South African farmers, immigration policies in the West, and New York City politics.",
+"hablantes": [
+{
+"rol": "the host",
+"nombre": "Clay Travis"
+},
+{
+"rol": "the host",
+"nombre": "Buck Sexton"
+},
+{
+"rol": "guest",
+"nombre": "Ann Coulter"
+}
+],
+"argumentos": [
+{
+"tesis": "South African white farmers are facing targeted violence and are true refugees deserving of asylum.",
+"quien": "Ann Coulter",
+"postura": "pro_trump",
+"datos_citados": []
+},
+{
+"tesis": "Western countries face a double standard where other nations preserve ethnic cohesion, but the West is forced to accept mass immigration.",
+"quien": "Ann Coulter",
+"postura": "pro_trump",
+"datos_citados": [
+"1790"
+]
+}
+],
+"momentos": [
+{
+"inicio": "06:53",
+"fin": "07:34",
+"quien": "Clay Travis",
+"cita": "Europe and America are for everybody, right? Everybody. if you ever say that there is even, like if you were to say America is mostly for the people who came here as the colonial era and the descendants of black slaves, like we built this America, and then other people have come here, but that would be considered horribly racist and terribly not to say that.",
+"tipo": "outrage",
+"tema": "National identity and immigration double standards",
+"por_que_explota": "Directly tackles touchy cultural and demographic nerves about who 'owns' Western countries.",
+"respuesta_posible": "Examine how globalist double standards apply different rules to Western nations versus others.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 413.0,
+"fin_s": 454.0,
+"clip": "clip-the-clay-travis-and--0-20261211-1252-0"
+},
+{
+"inicio": "02:56",
+"fin": "03:51",
+"quien": "Ann Coulter",
+"cita": "Well, it's become a bit of an issue because, as you know, Trump has mostly shut down all the, quote, refugee and asylum cases, all of which are fake, and they should have been shut down from the beginning. These people aren't fleeing Hitler. They're coming for a better life. That is not grounds for refugees. status. And the one, possibly the only true refugees on the entire globe right now are these South African farmers, the Boers.",
+"tipo": "stat",
+"tema": "South African farmers as refugees",
+"por_que_explota": "It challenges mainstream refugee narratives and immigration debates, sparking fierce partisan reactions.",
+"respuesta_posible": "Highlight the double standards in global refugee policies and media coverage.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 176.0,
+"fin_s": 231.0,
+"clip": "clip-the-clay-travis-and--0-20261211-1252-1"
+},
+{
+"inicio": "07:50",
+"fin": "08:34",
+"quien": "Ann Coulter",
+"cita": "No, this is why you see a lot of people getting a little testy about this on Twitter when people come along and say, America is an idea. Anyone can be an American. And, you know, I'm sorry, I can't help but notice that it tends to be recent immigrants telling us that it's a country of immigrants. Well, no, you got here after, you know, 1790. I consider you a very recent immigrant.",
+"tipo": "jab",
+"tema": "Criticism of 'America is an idea' concept",
+"por_que_explota": "Provokes intense debate online about national identity, assimilation, and historical demographics.",
+"respuesta_posible": "Push back against empty slogans about citizenship and heritage.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 470.0,
+"fin_s": 514.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

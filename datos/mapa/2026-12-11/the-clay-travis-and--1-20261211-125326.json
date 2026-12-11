@@ -1,0 +1,41 @@
+{
+"id": "the-clay-travis-and--1-20261211-125326",
+"fecha": "2026-12-11T12:53:26-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "Buck Sexton interviews Jay Jackson, CEO of Abacus Global Management, about the challenging economic outlook for 2027, including Federal Reserve rate hikes, the impact of AI and debt on tech, and Elon Musk's DOGE efficiency efforts.",
+"hablantes": [
+"Buck Sexton (Host)",
+"Jay Jackson (Chairman and CEO of Abacus Global Management)",
+"Vicki in Massachusetts (Caller)"
+],
+"argumentos": [
+{
+"tesis": "The US government and people are spending at unsustainable levels, and entitlements prevent necessary fiscal fixes.",
+"quien": "Buck Sexton",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "06:52",
+"fin": "07:16",
+"quien": "Buck Sexton",
+"cita": "What do you make of the Elon thesis? I discussed it earlier in the show because my little sad place that I have to take people is, Elon ran Doge. Doge looked at the books and said, guys, this is unsustainable. We've got to stop. We've got to cut a lot of fraud, but also we can't keep spending as a government, as a people at these levels. And everyone's like, eh, I like entitlement, sorry, and I want to win the next election, so it's not going to happen.",
+"tipo": "outrage",
+"tema": "Elon Musk, DOGE, and government spending",
+"por_que_explota": "It calls out government overspending and highlights how voters' addiction to entitlements blocks real fiscal reform, angering both big spenders and reform advocates.",
+"respuesta_posible": "Highlight how nobody in Washington actually wants to cut spending because they care more about winning elections than fixing the debt.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 412.0,
+"fin_s": 436.0,
+"clip": "clip-the-clay-travis-and--1-20261211-1253-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
