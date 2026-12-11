@@ -1,0 +1,58 @@
+{
+"id": "meidastouch-0-20261211-070532",
+"fecha": "2026-12-11T07:05:32-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "MeidasTouch discusses leaked emails showing CENTCOM Commander Admiral Brad Cooper warned Donald Trump about a lack of planning in the Iran war. The host criticizes the Trump administration's handling of the conflict, pointing out military embarrassments, friendly fire renaming, and bizarre statements from Trump.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "The war in Iran was launched without adequate planning or strategy, resulting in a quagmire.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"13 days before the war began",
+"14 suicides, 124 suicide attempts",
+"60 U.S. MQ-9s"
+]
+}
+],
+"momentos": [
+{
+"inicio": "16:41",
+"fin": "17:05",
+"quien": "the host",
+"cita": "You should let the world know for years I've been eating your french fries. The secret is now out. When I retire at some point, I am going to be a professional free throw shooter. And separate from those, I'll also tell you, people that I admire. I'd say first and foremost, Jerry Rice. He wasn't the fastest guy. He wasn't the biggest guy. But darn if he wasn't the hardest working. Well, I'm a fan. Oh, I'm definitely a fan.",
+"tipo": "humor",
+"tema": "CENTCOM Commander podcast about french fries",
+"por_que_explota": "It mocks a top military official for launching a frivolous podcast during a disastrous war, outraging anyone looking for serious military leadership.",
+"respuesta_posible": "Highlight the absurdity of a wartime commander podcasting about french fries while operations crumble.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1001.0,
+"fin_s": 1025.0,
+"clip": "clip-meidastouch-0-20261211-0705-0"
+},
+{
+"inicio": "19:54",
+"fin": "20:17",
+"quien": "the host",
+"cita": "Their weapons, we did sites that nobody thought were accessible and they were They're gone, and we perhaps have another one to do. Pickaxe. Pickaxe Mountain. Pickaxe Mountain. But I am guaranteeing you now as president, Iran will not have a nuclear weapon.",
+"tipo": "exaggeration",
+"tema": "Trump bizarre speech about Pickaxe Mountain",
+"por_que_explota": "Exposes Trump's incoherent ramblings on national security, alarming critics and baffling viewers.",
+"respuesta_posible": "Play Trump's bizarre speech side by side with reality checks on the Iran conflict.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1194.0,
+"fin_s": 1217.0,
+"clip": "clip-meidastouch-0-20261211-0705-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
