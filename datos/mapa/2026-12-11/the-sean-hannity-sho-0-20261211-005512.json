@@ -1,0 +1,72 @@
+{
+"id": "the-sean-hannity-sho-0-20261211-005512",
+"fecha": "2026-12-11T00:55:12-03:00",
+"programa": "The Sean Hannity Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Sean Hannity",
+"cuando": "December 11, 2026",
+"resumen": "The hosts discuss Alexandria Ocasio-Cortez's announcement to run for the Senate, mocking her past as a bartender, her gaffes on international policy and geography, and the broader rise of the socialist movement in New York.",
+"hablantes": [
+"the host",
+"Eric Eggers"
+],
+"argumentos": [
+{
+"tesis": "AOC is entirely unqualified and performative, lacking basic knowledge of policy and history.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"12 years",
+"below the equator"
+]
+}
+],
+"momentos": [
+{
+"inicio": "19:00",
+"fin": "19:59",
+"quien": "the host",
+"cita": "Would and should the U.S. actually commit U.S. troops to defend Taiwan if China were to move? You know, I think that this is such a, you know, I think that this is a, this is, of course, a very longstanding policy of the United States. and engage in acts of war just because the nation is below the equator. And. You can't. What nation is below the equator? Alexandria. What are we talking about?",
+"tipo": "contradiction",
+"tema": "AOC completely losing her train of thought on Taiwan",
+"por_que_explota": "Exposes an elected official floundering on major foreign policy, driving massive engagement over competence concerns.",
+"respuesta_posible": "Taiwan is now below the equator according to the next Senate hopeful. Geography is hard.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 1140.0,
+"fin_s": 1199.0,
+"clip": "clip-the-sean-hannity-sho-0-20261211-0055-0"
+},
+{
+"inicio": "14:06",
+"fin": "14:23",
+"quien": "the host",
+"cita": "The world is going to end in 12 years if we don't address climate change. Capitalism isn't to me is it's an ideology of capital. The American Revolution was against the billionaires of their time.",
+"tipo": "exaggeration",
+"tema": "AOC's absurd historical and economic claims",
+"por_que_explota": "It mocks AOC's economically illiterate statements, enraging her supporters and delighting critics who love calling out progressive gaffes.",
+"respuesta_posible": "Even a middle school history textbook puts up more fight than AOC against basic facts.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 846.0,
+"fin_s": 863.0,
+"clip": "clip-the-sean-hannity-sho-0-20261211-0055-1"
+},
+{
+"inicio": "07:44",
+"fin": "08:30",
+"quien": "the host",
+"cita": "Empire State Senator Excelsior Ocasio-Cortez. First of all, she doesn't even know that that's the slogan of New York. She would have to look on a dang license plate to know that it was Excelsior, this moron.",
+"tipo": "jab",
+"tema": "Mocking AOC's potential Senate run in New York",
+"por_que_explota": "Attacks her intellectual qualifications directly, appealing to conservative audiences who love a sharp political takedown.",
+"respuesta_posible": "License plates do the heavy lifting for progressive lawmakers.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 464.0,
+"fin_s": 510.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
