@@ -1,0 +1,78 @@
+{
+ "tema": "Ejecución de Nidal Hasan",
+ "es_politico": true,
+ "gancho": {
+  "texto": "\"Un appeals court has overturned the lower court's decision to delay the execution of Fort Hood killer Nidal Hasan.\"",
+  "visual": "\"FOX NEWS ALERT logo on a rotating 3D studio graphic with a picture of Nidal Hasan in an orange prison jumpsuit.\"",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Usa una alerta judicial de última hora sobre un caso notorio con un título impactante de la corte."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Alerta judicial de Fox News sobre la ejecución de Nidal Hasan."
+  },
+  {
+   "seg": 11,
+   "funcion": "contexto",
+   "que_pasa": "Presentación de Mike Tobin desde Fort Hood, Texas."
+  },
+  {
+   "seg": 18,
+   "funcion": "prueba",
+   "que_pasa": "Explicación de las reglas del pelotón de fusilamiento según el manual del ejército de 1959."
+  },
+  {
+   "seg": 52,
+   "funcion": "escalada",
+   "que_pasa": "Declaración experta sobre el proceso violento y gráfico de la ejecución."
+  },
+  {
+   "seg": 156,
+   "funcion": "giro",
+   "que_pasa": "Análisis legal sobre la rapidez del fusilamiento frente a la inyección letal."
+  },
+  {
+   "seg": 226,
+   "funcion": "cierre",
+   "que_pasa": "Despedida de la presentadora invitando a suscribirse."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 236,
+  "cortes_por_10s": 1,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Narración periodística formal de Fox News"
+ },
+ "recursos": [
+  "Zócalos informativos",
+  "Documentos históricos del ejército",
+  "Pantalla dividida con corresponsales",
+  "Imágenes de archivo de Fort Hood"
+ ],
+ "tono": "Serio, investigativo y de cobertura de noticias de última hora",
+ "remate": "Be sure to like and subscribe for all the Fox News latest on YouTube.",
+ "que_comentan": "Debates sobre la pena de muerte militar, los derechos del asesino y la validez de los protocolos antiguos.",
+ "formula": "Noticia de última hora judicial + detalles macabros de protocolo histórico + análisis de expertos para generar indignación y asombro",
+ "por_que_funciono": "Combina una noticia de gran impacto mediático con detalles técnicos oscuros y fascinantes (un pelotón de fusilamiento en la era moderna), manteniendo alta tensión dramática.",
+ "chicanas": [],
+ "transcripcion": "[0:01] An appeals court has overturned the lower court's decision to delay the execution of Fort Hood killer Nidal Hasan. [0:08] Its execution now set for this Saturday. [0:11] See the correspondent Mike Tobin. [0:12] He is live in Fort Hood and has the latest for us. [0:16] Hi, Mike. [0:17] And John, the army rules for execution by firing squad are so old that the manner of execution is referred to as musketry. [0:26] The only rule we found for how a soldier is chosen to be part of the execution party is that he or she must be trained with the weapon used. [0:35] For a firing squad execution now scheduled for Saturday at Fort Hood, Texas, the army has established meticulous protocol. [0:40] However, since a firing squad has not been used since World War II, the written instruction of record goes back to the army manual published in 1959. [0:52] What we have is a very outdated manual and no updated information. [0:55] The rules outlined then establish a firing squad is to be assembled with eight soldiers. [1:00] Eight rifles will be loaded in the presence of the officer charged with carrying out the execution. [1:06] One to three rifles will be loaded with a blank round of ammunition. [1:10] Therefore, none of the soldiers on the firing squad knows if he or she fired the fatal round. [1:15] The prisoner must be secured in an upright position with his wrists bound. [1:20] He will be given an opportunity for a final statement. [1:23] A black hood will be placed over his head, and a 4-inch target will be hung over his heart. [1:28] The officer charged with the execution will give verbal commands: ready, aim, fire. [1:34] A medical officer is to examine the prisoner. [1:36] If he is still alive, a coup de grace or blow of mercy is to be executed with a pistol 2 inches above the ear and a foot from the head of the condemned man. [1:46] He will be killed by hail of bullets. [1:48] It's going to be violent, it's going to be graphic, it's likely to be bloody. [1:51] I think this is going to be a very different experience for the American public. [1:56] Brenner Fissell, a professor at Villanova and an expert at military law, says death by firing squad will actually be much quicker than death by lethal injection. [2:07] When a condemned man is shot in the heart, he says the loss of blood pressure and loss of consciousness is immediate. [2:13] John. [2:13] So a fascinating look at the process. [2:16] Although this idea of upright position, they'll probably have to modify that because Hasan is in a wheelchair. [2:21] So we'll see what they do about that. [2:23] Thank you for the update. [2:24] Thank you for the inside look. [2:25] Appreciate it, Xander. [2:26] All right, Fox [2:27] Be sure to like and subscribe for all the Fox News latest on YouTube and catch full shows streaming now on Fox One.",
+ "id": "WT0JSI8h_nw",
+ "canal": "Fox News",
+ "canal_id": "UCXIJgqnII2ZOINSWNOGFThA",
+ "bando": "afin",
+ "titulo": "FIRING SQUAD: Fort Hood shooter faces execution under historic military rules",
+ "fecha": "2026-12-04T01:45:29Z",
+ "vistas": 750338,
+ "likes": 3807,
+ "comentarios": 1891,
+ "dur": 155,
+ "formato": "corto",
+ "x": 12.95,
+ "x_debate": 0.79,
+ "url": "https://www.youtube.com/watch?v=WT0JSI8h_nw",
+ "analizado": "2026-12-11T03:14:34-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

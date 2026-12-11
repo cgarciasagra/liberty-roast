@@ -1,0 +1,67 @@
+{
+ "tema": "Represión ideológica y régimen soviético",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Father, I used to feel Christ. I cannot feel anything here.",
+  "visual": "Un sacerdote anciano con sotana y cruz en una celda oscura mirando fijamente a cámara.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Introduce inmediatamente una atmósfera de desesperanza y aislamiento espiritual en un entorno hostil."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El sacerdote expresa que ya no puede sentir la fe en ese lugar oscuro."
+  },
+  {
+   "seg": 13,
+   "funcion": "contexto",
+   "que_pasa": "Se sitúa la escena en Moscú, Lubyanka, 1938, con el protagonista interrogado y amenazado."
+  },
+  {
+   "seg": 30,
+   "funcion": "escalada",
+   "que_pasa": "Se muestran escenas de violencia psicológica, interrogatorios y el peso del sistema soviético sobre los detenidos."
+  },
+  {
+   "seg": 115,
+   "funcion": "cierre",
+   "que_pasa": "Título de la película ('Confession') y fecha de estreno (11 de noviembre)."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 142,
+  "cortes_por_10s": 7,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Dramática y cinematográfica con múltiples voces de actores."
+ },
+ "recursos": [
+  "Uso de música tétrica y efectos de sonido de golpes",
+  "Estética cinematográfica en blanco y negro/oscuro",
+  "Títulos de reparto con tipografía elegante"
+ ],
+ "tono": "Dramático, oscuro, tenso e histórico",
+ "remate": "They all break.",
+ "que_comentan": "Los usuarios discuten sobre las actuaciones, la atmósfera histórica y la crudeza del régimen soviético mostrada en el tráiler.",
+ "formula": "Contexto histórico opresivo + dilema existencial del protagonista + escalada de tensión psicológica.",
+ "por_que_funciono": "El tráiler apela al thriller psicológico histórico con una alta carga de tensión dramática, excelente fotografía y actuaciones de primer nivel que generan curiosidad inmediata.",
+ "chicanas": [],
+ "transcripcion": "[0:01] Father, I used to feel Christ. [0:05] I cannot feel anything here. [0:13] Moscow: Lubyanka 1938 [0:19] They take me out of my bed, and they brought me here, and they tell me nothing. [0:23] What have I done? [0:24] Article 58, counter-revolutionary activity. [0:28] That is all I know. [0:29] They have to deal with so many enemies of the state, [0:33] all of whom claim their innocence, [0:35] who protest, who cry. [0:44] There are no answers here, [0:48] other than the ones they put in your mouth. [0:50] They will break. [0:52] Today is your opportunity to demonstrate your loyalty to the people. [0:55] You'd like to know why I'm here, of course. [1:03] But you already know, don't you? [1:07] Must believe in something greater than the party. [1:12] You will remember your duty. [1:14] I've told you I don't know. [1:15] They growl like a feral animal. [1:19] You stink of failure. [1:21] You weren't eaten alive. [1:22] Still a drunk. [1:23] Damn you! [1:26] They all break. [1:31] Confession",
+ "id": "IH5e1E3XXF4",
+ "canal": "The Daily Wire",
+ "canal_id": "UCaeO5vkdj5xOQHp4UmIN6dw",
+ "bando": "afin",
+ "titulo": "Confession | Official Trailer",
+ "fecha": "2026-10-29T15:00:26Z",
+ "vistas": 840016,
+ "likes": 2193,
+ "comentarios": 333,
+ "dur": 104,
+ "formato": "corto",
+ "x": 21.71,
+ "x_debate": 0.25,
+ "url": "https://www.youtube.com/watch?v=IH5e1E3XXF4",
+ "analizado": "2026-12-11T03:14:45-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

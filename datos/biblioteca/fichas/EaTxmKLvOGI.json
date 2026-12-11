@@ -1,0 +1,73 @@
+{
+ "tema": "Violencia en Sudáfrica y la narrativa de los medios sobre los granjeros blancos",
+ "es_politico": true,
+ "gancho": {
+  "texto": "We warn you before you watch this that this is one of the most wrenching conversations we've ever had.",
+  "visual": "Primer plano de Tucker Carlson hablando directamente a la cámara con micrófono de estudio y escenografía de libros.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Genera advertencia y anticipación emocional inmediata, apelando a la gravedad y el dolor extremo de lo que se va a contar."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Tucker advierte al espectador sobre la dureza extrema de la entrevista."
+  },
+  {
+   "seg": 5,
+   "funcion": "contexto",
+   "que_pasa": "Tucker plantea la narrativa oficial en EE. UU. sobre los crímenes de granjeros blancos en África y cuestiona si es real."
+  },
+  {
+   "seg": 14,
+   "funcion": "prueba",
+   "que_pasa": "El invitado relata los brutales asesinatos y agresiones sufridas por su familia y vecinos."
+  },
+  {
+   "seg": 34,
+   "funcion": "escalada",
+   "que_pasa": "El invitado describe con crudeza extrema los actos de tortura y violencia infligidos a las víctimas."
+  },
+  {
+   "seg": 42,
+   "funcion": "cierre",
+   "que_pasa": "Tucker y el invitado cierran cuestionando el negacionismo institucional de estos hechos."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 53,
+  "cortes_por_10s": 7,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Entrevista profunda con voz seria y pausada de Tucker alternando con el testimonio desgarrador del invitado."
+ },
+ "recursos": [
+  "Testimonio en primera persona",
+  "Advertencia inicial de contenido",
+  "Primeros planos cerrados",
+  "Subtítulos dinámicos palabra por palabra"
+ ],
+ "tono": "Trágico, solemne, indignado y crudo",
+ "remate": "Y luego Roelof Meyer dirá que esto no está pasando.",
+ "que_comentan": "Debate intenso sobre la cobertura mediática internacional, condena a la violencia y polarización racial.",
+ "formula": "Advertencia inicial de alto impacto + Testimonio brutal en primera persona + Cuestionamiento directo a la narrativa oficial.",
+ "por_que_funciono": "Combina la autoridad del entrevistador con un relato en primera persona de extrema crudeza que rompe el tabú informativo sobre un tema geopolítico sensible.",
+ "chicanas": [],
+ "transcripcion": "[0:00] We warn you before you watch this that this is one of the most wrenching conversations we've ever had. [0:05] In the United States, we are told that people who talk about the murder of white farmers in South Africa are both delusional, they're making it up and they're racist. Is it real? [0:14] My father-in-law was shot and killed in front of my wife and my kids. My wife was raped at the same time and then the one next door neighbour got murdered. His wife made it, they shot her twice. I bought a farm from a lady, her parents got executed on the knee, shot behind the heads. The guy that rented the farm, they slit his throat like an animal. I have got one year as well, I survived. In a civil society, how can you do things like this? How can you heat up an iron and when you rape a woman, burn her with that iron on the inside of her thighs? I know of people that they've taken off the pipes off the washing machine, push the pipe down his throat, cook the kettle and pour the boil water down his throat. And then Roelof Meyer will say this is not happening.",
+ "id": "EaTxmKLvOGI",
+ "canal": "TuckerCarlson",
+ "canal_id": "UCGttrUON87gWfU6dMWm1fcA",
+ "bando": "",
+ "titulo": "Our Most Wrenching Conversation…",
+ "fecha": "2026-10-08T21:41:56Z",
+ "vistas": 1817732,
+ "likes": 51583,
+ "comentarios": 5939,
+ "dur": 53,
+ "formato": "corto",
+ "x": 8.33,
+ "x_debate": 1.09,
+ "url": "https://www.youtube.com/watch?v=EaTxmKLvOGI",
+ "analizado": "2026-12-11T03:15:28-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

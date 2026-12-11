@@ -1,0 +1,82 @@
+{
+ "tema": "Manipulación mediática y dramatización en documentales",
+ "es_politico": false,
+ "gancho": {
+  "texto": "This is what a farce we're witnessing, people. What the F?",
+  "visual": "Apresentadora Megyn Kelly hablando con gesto indignado en su estudio.",
+  "tipo": "indignacion",
+  "por_que_engancha": "Utiliza un lenguaje fuerte y una pregunta retórica directa que genera indignación inmediata en la audiencia."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Megyn Kelly denuncia un documental de Netflix por usar actrices y dramatizaciones falsas."
+  },
+  {
+   "seg": 16,
+   "funcion": "prueba",
+   "que_pasa": "Se muestra un clip del documental donde una actriz relata una agresión de forma muy emotiva."
+  },
+  {
+   "seg": 139,
+   "funcion": "escalada",
+   "que_pasa": "Megyn califica esto de 'mala praxis periodística' y expone el engaño al espectador."
+  },
+  {
+   "seg": 210,
+   "funcion": "giro",
+   "que_pasa": "La actriz del documental explica por qué decidió hablar y romper el silencio."
+  },
+  {
+   "seg": 247,
+   "funcion": "remate",
+   "que_pasa": "Megyn concluye que si buscas teatro y manipulación emocional, es tu elección, pero no es periodismo real."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 298,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Firme, crítica y de tono periodístico incisivo"
+ },
+ "recursos": [
+  "clips de archivo de Netflix",
+  "pantalla dividida",
+  "citas textuales en pantalla"
+ ],
+ "tono": "Crítico, indignado y analítico",
+ "remate": "Si buscas teatro y conclusiones basadas en este tipo de teatro, vete por ello, pero eres un votante de baja información.",
+ "que_comentan": "Debates sobre la ética en los documentales de true crime y dramatizaciones con actores.",
+ "formula": "Denuncia de manipulación mediática + fragmento de prueba + análisis crítico de la presentadora",
+ "por_que_funciono": "Combina la indignación ante una mala práctica periodística con la revelación visual de cómo Netflix utiliza actrices fingiendo lágrimas para engañar al público.",
+ "chicanas": [
+  {
+   "texto": "This is journalistic malpractice to present this woman and have her act out emotions like the tearful 'I can't get through the rest of this testimony' moment.",
+   "autor": "Megyn Kelly",
+   "blanco": "Netflix / Documental",
+   "minuto": "2:20",
+   "contexto": "Criticando la dramatización de testimonios con actores en un documental.",
+   "tipo": "ironia",
+   "por_que_funciona": "Expone con dureza la falta de ética al disfrazar una actuación actoral como testimonio real."
+  }
+ ],
+ "transcripcion": "[0:00] This is what a farce we're witnessing, people. What the F? And like you get the little disclaimer like an actress is portraying the part of Emily, but it's it's there and then it's gone and then you forget that this is not an actual woman who's ever even met Russell Brand. We had woken up in the morning and I understood that he wanted to have sex. [0:17] He said to him, please just get a condom. [0:20] And he was being all playful saying to me that he wants to feel close to me. And I said to him, you can still feel close to me, but please, you have to use protection, especially knowing his encounters with prostitutes and all the things he'd gone up to. [0:35] And I said to him, no, Russell, please, let's just use protection. [0:41] I kept saying no. I kept saying no. I said, stop, Russell, stop. Please don't, please. I I begged him. I literally begged him. [0:52] I tried to kick him off. I tried to draw my knees back to kick him in his belly, but he was too strong for me. [0:58] And he just pinned my hands back behind my head and he just forced himself into me. [1:10] Oh, my God. She's fake crying. [1:14] This is so fucked up. [1:17] And all I could think of for these horrific graphic stories about the prostitutes. [1:31] And all I could think of was was, oh, my God, this guy's going to infect me with something, you know? [1:38] This is journalistic malpractice to present this woman and have her act out emotions like the tearful I can't get through the rest of this testimony moment. What in the actual? This is from the Netflix documentary that's on right now. [1:56] And then they try to lionize her. Watch the next clip, um, side eight in which she talks about feeling brave enough to finally come forward. It's not Emily. Watch. [2:10] I thought that if these women are brave enough to come forward, then so should I. [2:14] I'm speaking now because I no longer feel that I should have to carry this in silence. [2:20] No one should feel afraid because of something that happened a long time ago. [2:24] It doesn't matter, it still happened. [2:28] I still said no. [2:31] He should have listened to me. [2:33] I believe Russell needs to take accountability for his actions and recognize that what he understood or experienced as consensual from my side was not consent. [2:41] I think every woman's voice should be heard. [2:44] The more of us who get together and stand up for ourselves, the better. [2:47] If you if you want theater and you like theater and you want to draw factual conclusions from this kind of theater, go for it. [2:55] You you are what we would call a low information voter.",
+ "id": "gPHHXmuOSbQ",
+ "canal": "MegynKelly",
+ "canal_id": "UCzJXNzqz6VMHSNInQt_7q6w",
+ "bando": "",
+ "titulo": "\"This Is SO F*cked Up\": Megyn Reacts to Actress Playing Russell Brand Victim Crying in Netflix Doc",
+ "fecha": "2026-11-16T21:18:53Z",
+ "vistas": 666278,
+ "likes": 16399,
+ "comentarios": 2979,
+ "dur": 179,
+ "formato": "corto",
+ "x": 11.11,
+ "x_debate": 1.57,
+ "url": "https://www.youtube.com/watch?v=gPHHXmuOSbQ",
+ "analizado": "2026-12-11T03:15:18-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

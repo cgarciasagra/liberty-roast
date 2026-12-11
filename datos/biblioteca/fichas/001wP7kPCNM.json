@@ -1,0 +1,115 @@
+{
+ "tema": "Llamado a los demócratas para impulsar una ley federal de derechos de aborto y obligar a Trump a vetarla",
+ "es_politico": true,
+ "gancho": {
+  "texto": "We're seeing a couple different things happen at the at the same time.",
+  "visual": "Primer plano de Rachel Maddow hablando directamente a la cámara con expresión seria en el estudio de MSNBC.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Introduce inmediatamente un análisis político de actualidad nacional con un tono de urgencia y confrontación."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Maddow introduce el cambio político tras la toma de control demócrata en el Congreso."
+  },
+  {
+   "seg": 15,
+   "funcion": "contexto",
+   "que_pasa": "Repasa las prioridades legislativas y explica el contexto post-Roe v. Wade."
+  },
+  {
+   "seg": 30,
+   "funcion": "prueba",
+   "que_pasa": "Muestra imágenes de la Corte Suprema y protestas ciudadanas por el derecho al aborto."
+  },
+  {
+   "seg": 103,
+   "funcion": "escalada",
+   "que_pasa": "Explica la situación legal en Texas y la reacción de los demócratas."
+  },
+  {
+   "seg": 137,
+   "funcion": "giro",
+   "que_pasa": "Plantea la estrategia: aprobar leyes federales aunque Trump las vete."
+  },
+  {
+   "seg": 142,
+   "funcion": "remate",
+   "que_pasa": "Concluye con el llamado contundente a 'hacerlo' y exponer sus posturas."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 128,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Voz en off de Rachel Maddow con tono analítico, firme y persuasivo."
+ },
+ "recursos": [
+  "Capturas de titulares de prensa",
+  "Fotografías de archivo de la Corte Suprema",
+  "Videos de protestas y manifestaciones con pancartas",
+  "Primer plano de la presentadora"
+ ],
+ "tono": "Analítico, movilizador y confrontativo",
+ "remate": "Make him do it. Make him admit that what he wants is abortion banned.",
+ "que_comentan": "Debates sobre la estrategia legislativa demócrata, el derecho al aborto y la postura de Donald Trump.",
+ "formula": "Analizar un cambio de poder institucional + contrastarlo con la presión ciudadana + proponer una jugada legislativa de confrontación directa.",
+ "por_que_funciono": "Combina una narrativa clara de estrategia política con llamados a la acción muy directos y un cierre memorable.",
+ "chicanas": [],
+ "transcripcion": "[0:00] We're seeing a couple different things happen at the at the same time. [0:03] In the states and in the Congress, where Democrats have just taken over, [0:08] you're really seeing all this pent up energy, right? [0:11] All this pent up intention to try to get stuff done. [0:16] Making it easier to vote, going after costs, and also corporate corruption, [0:19] especially where those two things are linked. [0:22] Reinstating our rights. [0:24] Right? Yes, voting rights. [0:25] But also, like, take abortion rights as an example. [0:29] Now Trump obviously got his judges under the U.S. Supreme Court [0:33] so they could overturn Roe v. Wade. [0:35] And then Republican-controlled states all over the country banned abortion. [0:40] Americans then organized everywhere all over the country to get propositions [0:44] and constitutional amendments on the ballot in a lot of those states. [0:47] In almost all of those states, when the people got a chance to vote on whether they wanted an abortion ban, [0:52] the people said no. [0:53] Even in very red states. [0:55] Well, now, right now, as we speak, [0:57] you've got Democrats preparing to take office all over the country, [1:01] in many cases with a chance to do something about it. [1:03] Texas' attorney general is about to be a Democrat. [1:05] And Texas' attorney general's office is no longer going to be suing out-of-state abortion providers [1:12] as a backdoor way to try to get the U.S. Supreme Court to effectively ban most abortions nationwide. [1:18] Those cases are not going to go forward. [1:20] Less than a week after the midterms, Texas Democrats introduced their first bill [1:25] to repeal the super draconian state abortion ban in Texas. [1:29] Democrats in Washington, D.C. are also going to move legislation to make it federal law [1:34] that women everywhere have a right to an abortion in this country. [1:37] And yes, President Donald Trump will then have the opportunity to veto that. [1:42] But make him. [1:44] Make him do it. [1:46] Make him admit that what he wants is abortion banned [1:50] and American women, incidentally, dying because of it [1:54] from complications like ectopic pregnancies, [1:58] dying at rates never seen before in the era of modern medicine in this country. [2:02] So we're expecting Democrats in Washington, D.C. to try to restore abortion rights federally.",
+ "afirmaciones": [
+  {
+   "texto": "In almost all of those states, when the people got a chance to vote on whether they wanted an abortion ban, the people said no.",
+   "quien": "Rachel Maddow",
+   "minuto": "0:47",
+   "dato": "Casi todos los estados con referéndum",
+   "se_puede_contrastar": true,
+   "con_que": "Resultados electorales de enmiendas estatales sobre aborto (Kansas, Ohio, Kentucky, etc.)"
+  },
+  {
+   "texto": "Texas' attorney general's office is no longer going to be suing out-of-state abortion providers",
+   "quien": "Rachel Maddow",
+   "minuto": "1:06",
+   "dato": "Cambio en la fiscalía general de Texas",
+   "se_puede_contrastar": true,
+   "con_que": "Registros oficiales de la fiscalía general de Texas y casos judiciales"
+  },
+  {
+   "texto": "Ectopic Pregnancy Deaths Have Nearly Doubled. It's Worse in States With Abortion Bans.",
+   "quien": "ProPublica (titular citado)",
+   "minuto": "1:54",
+   "dato": "Duplicación de muertes por embarazos ectópicos",
+   "se_puede_contrastar": true,
+   "con_que": "Estudios epidemiológicos y registros de salud pública"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "Los demócratas deben impulsar legislación federal para el aborto y obligar a Trump a vetarla para exponer su postura pública.",
+   "quien": "Rachel Maddow",
+   "datos_citados": [
+    "Victorias en referéndums estatales sobre el aborto",
+    "Propuestas legislativas en Texas y Washington D.C.",
+    "Aumento de complicaciones médicas por prohibiciones"
+   ]
+  }
+ ],
+ "id": "001wP7kPCNM",
+ "canal": "MSNBC",
+ "canal_id": "UCaXkIU1QidjPwiAYu6GcHjg",
+ "bando": "opositor",
+ "titulo": "‘MAKE HIM DO IT’: Maddow calls on Dems to make Trump veto abortion rights bill",
+ "fecha": "2026-12-06T23:24:03Z",
+ "vistas": 258177,
+ "likes": 13611,
+ "comentarios": 400,
+ "dur": 127,
+ "formato": "corto",
+ "x": 9.51,
+ "x_debate": 0.93,
+ "url": "https://www.youtube.com/watch?v=001wP7kPCNM",
+ "analizado": "2026-12-11T03:15:06-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

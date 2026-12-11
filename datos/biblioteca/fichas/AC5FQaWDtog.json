@@ -1,0 +1,62 @@
+{
+ "tema": "Midterm elections analysis and conservative perspective",
+ "es_politico": true,
+ "gancho": {
+  "texto": "\"Give me something. How are you feeling right now?\"",
+  "visual": "Ben Shapiro looking at the camera with a serious and conversational expression in a studio setting",
+  "tipo": "pregunta",
+  "por_que_engancha": "Directly asks a question about an emotionally charged political event, sparking instant curiosity."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Interviewer asks Ben how he is feeling about the midterms."
+  },
+  {
+   "seg": 2,
+   "funcion": "prueba",
+   "que_pasa": "Ben Shapiro analyzes the Republican chances in the House and Senate."
+  },
+  {
+   "seg": 20,
+   "funcion": "remate",
+   "que_pasa": "Ben outlines the best-case scenario for Republicans based on early returns."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 28,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Ben Shapiro's recognizable voice, fast and articulate"
+ },
+ "recursos": [
+  "Studio setting",
+  "Lower-third graphics showing election results",
+  "Bold caption overlay"
+ ],
+ "tono": "Analytical, pragmatic, candid",
+ "remate": "I think that that is the the best case scenario for Republicans given sort of early returns and what we're hearing out out of the various states at this point.",
+ "que_comentan": "Users debate election outcomes, Ben Shapiro's predictions, and political strategy.",
+ "formula": "Start with a direct question about a high-stakes event, deliver rapid expert analysis, and close with a realistic outlook.",
+ "por_que_funciono": "Leverages real-time political anxiety, authoritative commentary from a known political figure, and fast pacing to maintain attention.",
+ "chicanas": [],
+ "transcripcion": "[0:00] Give me something. How are you feeling right now?\n[0:01] Uh not I mean not not incredible. I mean,\n[0:03] I think that the the question for Republicans is, is this going to be a bad night or a worse night?\n[0:08] I don't think that there's a shot that Republicans maintain the House. That's pretty much a foregone conclusion.\n[0:12] The only question is how bad it gets in the Senate.\n[0:14] My hope is that Republicans retain the Senate realistically speaking with a 50-50, JD Vance breaking the tie split.\n[0:20] I think that that is the the best case scenario for Republicans given sort of early returns and what we're hearing out out of the various states at this point.",
+ "id": "AC5FQaWDtog",
+ "canal": "Ben Shapiro",
+ "canal_id": "UCnQC_G5Xsjhp9fEJKuIcrSw",
+ "bando": "afin",
+ "titulo": "Can't say I'm the most optimistic...",
+ "fecha": "2026-11-04T02:15:18Z",
+ "vistas": 189905,
+ "likes": 2844,
+ "comentarios": 705,
+ "dur": 29,
+ "formato": "corto",
+ "x": 3.33,
+ "x_debate": 1.97,
+ "url": "https://www.youtube.com/watch?v=AC5FQaWDtog",
+ "analizado": "2026-12-11T03:14:38-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

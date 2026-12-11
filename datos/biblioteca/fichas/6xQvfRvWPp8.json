@@ -1,0 +1,88 @@
+{
+ "tema": "Reacción a la retirada de Chuck Schumer y futuro político del Partido Demócrata",
+ "es_politico": true,
+ "gancho": {
+  "texto": "What does Schumer's decision to step aside in 2028 mean for your caucus?",
+  "visual": "Primer plano del presentador de CNN Jake Tapper en un plató con fondo del Capitolio y subtítulos grandes con el título del tema.",
+  "tipo": "pregunta",
+  "por_que_engancha": "Plantea de inmediato un escenario de sucesión de gran relevancia nacional e institucional, enganchando al espectador interesado en el futuro del poder político en Washington."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Jake Tapper pregunta a Abdul El-Sayed por las implicaciones de la retirada de Schumer."
+  },
+  {
+   "seg": 9,
+   "funcion": "contexto",
+   "que_pasa": "El-Sayed elogia la trayectoria de Schumer y su legado legislativo de 30 años."
+  },
+  {
+   "seg": 50,
+   "funcion": "giro",
+   "que_pasa": "Tapper introduce la especulación sobre Alexandria Ocasio-Cortez y su posible salto al Senado o la presidencia."
+  },
+  {
+   "seg": 110,
+   "funcion": "cierre",
+   "que_pasa": "El-Sayed descarta ambiciones presidenciales y subraya su compromiso con su nuevo mandato en el Senado de Michigan."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 93,
+  "cortes_por_10s": 1,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Entrevista televisiva profesional en estudio con dos interlocutores (Jake Tapper y Abdul El-Sayed)."
+ },
+ "recursos": [
+  "pantalla dividida (split screen)",
+  "rótulos identificativos de CNN y cargos políticos",
+  "fondo virtual del Capitolio"
+ ],
+ "tono": "Analítico, respetuoso, institucional y estratégico",
+ "remate": "El-Sayed afirma que no tiene interés en la presidencia y que se centra en aprender a ser senador por Michigan.",
+ "que_comentan": "Debates sobre la sucesión demócrata, el papel de AOC y la valoración de la carrera de Chuck Schumer.",
+ "formula": "Pregunta de actualidad sobre retirada de un peso pesado + elogio institucional + especulación sobre figuras emergentes + respuesta centrada en la base.",
+ "por_que_funciono": "Combina una noticia de alto impacto nacional (la retirada de Schumer) con el análisis de los relevos generacionales y las aspiraciones de figuras populares del partido.",
+ "chicanas": [],
+ "transcripcion": "[0:00] What does Schumer's decision to step aside in 2028 mean for your caucus and have you had any conversations with Schumer about this decision to retire? [0:09] First of all, you got to congratulate Leader Schumer for a career well done. You think about the hope, the aspiration of any of us who step into public life is to be able to leave an impact. When he's through, he'll have spent 30 years as a United States senator, 12 of which he served as leader of his caucus. And you look at some of the most important pieces of legislation he helped to usher them in or voted on them. And whatever our differences are, there's no question that he leaves a legacy in this chamber and a lot of big shoes to fill. And we have an opportunity. I hope to make the next two years of his leadership the most productive when it comes to leading on the values on which we got elected. [0:50] Who would you like to see make a bid for his Senate seat? I wonder if you're encouraging your supporter, friend, colleague, congresswoman Alexandria Alexandria Ocasio-Cortez, would you like her to join you in the Senate? [1:01] You know, look, I think she'd be an amazing colleague, but she's got a number of choices to make. [1:05] If AOC runs for Senate, would that make it more likely that you potentially run for president? [1:10] I have no interest in running for president. I'm focused on serving the people of the state of Michigan who just elected me to a six-year term in the United States Senate. I've got a lot to learn about how to be a good United States senator, learning from folks like Chuck Schumer, like Senator Van Hollen, like Senator Warren and Senator Sanders. So I'm looking forward to carving a path, hopefully to have some impact in the United States Senate for right now.",
+ "afirmaciones": [
+  {
+   "texto": "He'll have spent 30 years as a United States senator, 12 of which he served as leader of his caucus.",
+   "quien": "Abdul El-Sayed",
+   "minuto": "0:22",
+   "dato": "30 años en el Senado y 12 como líder",
+   "se_puede_contrastar": true,
+   "con_que": "Biografía oficial del Senado de EE. UU. y registros históricos de liderazgo."
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "Chuck Schumer deja un legado legislativo histórico y grandes zapatos que llenar en el liderazgo demócrata.",
+   "quien": "Abdul El-Sayed",
+   "datos_citados": [
+    "30 años de servicio en el Senado",
+    "12 años como líder de caucus",
+    "Leyes importantes impulsadas"
+   ]
+  }
+ ],
+ "id": "6xQvfRvWPp8",
+ "canal": "CNN",
+ "canal_id": "UCupvZG-5ko_eiXAupbDfxWw",
+ "bando": "opositor",
+ "titulo": "El-Sayed reacts to Schumer decision to retire in 2028",
+ "fecha": "2026-12-06T15:48:39Z",
+ "vistas": 524141,
+ "likes": 11227,
+ "comentarios": 1144,
+ "dur": 93,
+ "formato": "corto",
+ "x": 12.25,
+ "x_debate": 0.99,
+ "url": "https://www.youtube.com/watch?v=6xQvfRvWPp8",
+ "analizado": "2026-12-11T03:14:53-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}
