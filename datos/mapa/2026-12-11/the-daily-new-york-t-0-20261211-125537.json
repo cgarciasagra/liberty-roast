@@ -1,0 +1,59 @@
+{
+"id": "the-daily-new-york-t-0-20261211-125537",
+"fecha": "2026-12-11T12:55:37-03:00",
+"programa": "The Daily (New York Times)",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "The Daily analyzes oral arguments at the Supreme Court regarding the Trump administration's third-country deportation policy, where conservative and liberal justices alike expressed skepticism over the 24-hour or zero-notice due process limits.",
+"hablantes": [
+"Rachel Abrams (The host)",
+"Anne Maramo (Supreme Court reporter)",
+"John Sauer (Solicitor General)",
+"Matthew Adams (Attorney for the immigrants)"
+],
+"argumentos": [
+{
+"tesis": "The Trump administration's third-country deportation policy violates due process by giving detainees little to no time to raise torture or persecution concerns.",
+"quien": "Anne Maramo",
+"postura": "neutral",
+"datos_citados": [
+"24 hours"
+]
+}
+],
+"momentos": [
+{
+"inicio": "09:51",
+"fin": "09:55",
+"quien": "a guest",
+"cita": "It is given by grace. It has to the assurance countries It just by grace that they don have to do it legally and that 24 hours is plenty of time",
+"tipo": "confession",
+"tema": "Government admits rights are granted by grace, not law",
+"por_que_explota": "Outrages anyone who believes constitutional due process is a right, not a government handout.",
+"respuesta_posible": "Remind listeners that under big government, your basic rights are treated as temporary favors from bureaucrats.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 591.0,
+"fin_s": 595.0,
+"clip": "clip-the-daily-new-york-t-0-20261211-1255-0"
+},
+{
+"inicio": "05:57",
+"fin": "06:36",
+"quien": "a guest",
+"cita": "24 hours, what person in incarceration in 24 hours can find a lawyer, find the information necessary to know whether their prison is or the place they're being sent to will treat them fairly or not, or not torture them, and then filed a lawsuit?",
+"tipo": "outrage",
+"tema": "24-hour notice is completely impossible for detainees",
+"por_que_explota": "Exposes the absurdity of expecting imprisoned migrants to fight deportation to foreign prisons in one day, outraging civil rights advocates.",
+"respuesta_posible": "Highlight how the administrative state expects miracles from people locked in cells while stripping away fundamental rights.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 357.0,
+"fin_s": 396.0,
+"clip": "clip-the-daily-new-york-t-0-20261211-1255-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

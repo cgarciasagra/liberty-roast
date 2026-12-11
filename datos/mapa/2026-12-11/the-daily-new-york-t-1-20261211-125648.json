@@ -1,0 +1,71 @@
+{
+"id": "the-daily-new-york-t-1-20261211-125648",
+"fecha": "2026-12-11T12:56:48-03:00",
+"programa": "The Daily (New York Times)",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "The podcast discusses Supreme Court arguments regarding the Trump administration's deportation policy, questioning the legality of previous emergency orders, followed by a segment on Israeli politics where Netanyahu is ousted and replaced.",
+"hablantes": [
+"Rachel Abrams (the host)",
+"Anne Marimo (guest)"
+],
+"argumentos": [
+{
+"tesis": "The Supreme Court's frequent use of emergency orders has enabled controversial immigration policies without proper legal justification.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"over 25,000 people be deported"
+]
+}
+],
+"momentos": [
+{
+"inicio": "02:51",
+"fin": "03:16",
+"quien": "a guest",
+"cita": "it will be kind of awkward if they've let this program go on. They've let over 25,000 people be deported to third countries. If they all of a sudden, when this opinion comes out in June or July, say, actually, the program wasn't legal and here's what the administration should have been doing. And then what happens to all those people who've already been deported?",
+"tipo": "contradiction",
+"tema": "Consequences of delayed judicial reviews",
+"por_que_explota": "Exposes the catastrophic real-world human cost of administrative delays and judicial backtracking.",
+"respuesta_posible": "Thousands deported based on rubber-stamped orders only for courts to admit it was illegal later? Unbelievable.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 171.0,
+"fin_s": 196.0,
+"clip": "clip-the-daily-new-york-t-1-20261211-1256-0"
+},
+{
+"inicio": "01:52",
+"fin": "02:19",
+"quien": "the host",
+"cita": "particularly the fact that the Supreme Court under this administration has issued a flurry of emergency orders more than we seen from previous courts or previous administrations that have seemed to effectively bless the program and the actions of the administration And my understanding is that when it comes to emergency decisions the court is basically saying look we do not have time to explain our reasoning but you should trust us that our reasoning is sound",
+"tipo": "outrage",
+"tema": "Supreme Court emergency orders favor Trump",
+"por_que_explota": "Highlights institutional bias and lack of transparency in judicial decisions favoring the administration, sparking debate on checks and balances.",
+"respuesta_posible": "When the courts bypass transparency to back executive power, accountability goes out the window.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 112.0,
+"fin_s": 139.0,
+"clip": "clip-the-daily-new-york-t-1-20261211-1256-1"
+},
+{
+"inicio": "07:23",
+"fin": "07:35",
+"quien": "a guest",
+"cita": "Netanyahu, not known for going off quietly into the night, vowed on Thursday to lead his supporters in, quote, a daily struggle against the leftist, evil and dangerous government in order to topple it",
+"tipo": "fight",
+"tema": "Netanyahu vows to topple new government",
+"por_que_explota": "Combative rhetoric from ousted leadership warning of internal political warfare appeals to populist outrage.",
+"respuesta_posible": "Political survival at all costs: Netanyahu refuses to accept defeat quietly.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 443.0,
+"fin_s": 455.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
