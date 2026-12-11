@@ -1,20 +1,20 @@
 {
- "actualizado": "2026-12-10T19:53:10-03:00",
+ "actualizado": "2026-12-10T21:08:03-03:00",
  "fuentes": {
   "Google: Trump": 100,
   "Google: White House": 100,
-  "Google: Democrats": 100,
-  "Google: Kamala Harris": 36,
-  "Google: Gavin Newsom": 91,
+  "Google: Democrats": 99,
+  "Google: Kamala Harris": 42,
+  "Google: Gavin Newsom": 98,
   "Google: AOC Ocasio-Cortez": 100,
   "Google: Chuck Schumer": 100,
   "Google: JD Vance": 100,
-  "Google: tariffs economy": 80,
+  "Google: tariffs economy": 82,
   "Google: inflation CPI": 100,
   "Google: gas prices": 100,
-  "Google: border immigration ICE": 46,
+  "Google: border immigration ICE": 43,
   "Google: Mamdani New York": 100,
-  "Google: Pritzker Illinois": 43,
+  "Google: Pritzker Illinois": 42,
   "Google: government shutdown": 100,
   "Google: Supreme Court ruling": 100,
   "Google: site:cnn.com Trump": 100,
@@ -26,50 +26,82 @@
   "Politico": 29,
   "The Hill": 15,
   "NPR": 10,
-  "The New York Times": 22,
+  "The New York Times": 20,
   "Washington Examiner": 10,
   "Breitbart": 50
  },
  "items": [
   {
-   "titulo": "Stocks tank after Fed hikes rates again",
-   "resumen": "Stocks nosedived on Thursday, as investors expressed persistent concerns about stubborn inflation and mounting AI-related debt. The Dow Jones Industrial Average dropped by 1,586.58 points, suffering its worst day since Nov. 5, CNBC reported. The Nasdaq Composite and S&P 500 also respectively fell by roughly 729 and 211.5 points. The former index closed at its...",
-   "fuente": "The Hill",
-   "link": "https://thehill.com/business/6273145-stocks-nosedive-inflation-ai-debt/",
-   "fecha": "2026-12-10T18:52:01-03:00",
+   "titulo": "Four Republicans join Democrats in House vote to rebuke Trump’s war in Iran",
+   "resumen": "",
+   "fuente": "CNN",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBMNURtVnpaaklENFdRclQ2VmVjc1BpQ0FxSkQxUUVjVUdtRV9HNTZVeVM3OU4wMEFtVWJWUk14ZlgzLXl2Rkk2eFZ1R0JKZjdkZ3VNaDVyTzNqeHAxZmVNYmFTbWExbFpNU3ZwSlFZWnJvWEcwUVo0OQ?oc=5",
+   "fecha": "2026-12-10T20:09:29-03:00",
    "fuentes": [
-    "The Hill",
-    "Briefs Finance",
-    "DW.com",
-    "Quartz",
-    "The New York Times",
+    "CNN",
+    "Al-Monitor",
+    "CBS News",
+    "Legis1",
+    "MS NOW"
+   ],
+   "otros_titulos": [
+    "US House demands end to Iran war in fresh rebuke to Trump",
+    "Another measure to end Iran war clears the House after 4 Republicans vote to constrain Trump",
+    "House Democrats Join Republicans to Sideline Trump Impeachment",
+    "Trump’s “inadequate planning” for Iran war exposed"
+   ],
+   "id": "6d796e1233",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.9254
+  },
+  {
+   "titulo": "Trump congratulates Israel's new PM Eisenkot",
+   "resumen": "",
+   "fuente": "Al-Monitor",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNVG9PMWlsay1rbnlzN1lmRUI2U1JaTzhqekUxTVRURUs1c1c4bHVCVDM1U0g3b2gxNVYxWk44RGgtelBHRm90OXhQdU5SdVhwLTBxQXpsbDhzN2JEdmV3V3JTdWp5ZGpCWGlYbF95RHVDVF93V0dJUGhwRWg1TkoyTlpuMHZyTzJucmNsWmxGMnRfUQ?oc=5",
+   "fecha": "2026-12-10T20:38:28-03:00",
+   "fuentes": [
+    "Al-Monitor",
+    "Breakingthenews.net",
+    "Axios",
+    "The Times of Israel",
+    "Israel Hayom",
+    "Delco Times",
+    "Al Jazeera",
+    "Politico",
+    "The Vacaville Reporter",
+    "The Press Democrat",
     "The Washington Post"
    ],
    "otros_titulos": [
-    "Fed Raises Rates as Cramer Warns Hikes Won't Fix Tariff and Oil Inflation",
-    "Trump says the Fed is hurting the US economy after it raises rates and signals more hikes",
-    "Inflation edges lower, barely, as energy costs fall and the Fed hikes interest rates",
-    "Fed Raises Rates Again and Plans for More"
+    "Trump invites Israel's Eisenkot to White House",
+    "Trump invites Eisenkot to White House, he tells Axios",
+    "Eisenkot, Trump commit to strengthen bilateral ties; no invitation to White House yet",
+    "Could Trump's 'winter White House' host his first meeting with Eisenkot?"
    ],
-   "id": "37dca56b4c",
-   "tema": "economia",
-   "calor": 0.5,
-   "puntaje": 0.8137
+   "id": "3ac522ecc0",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.8788
   },
   {
    "titulo": "Trump on AOC's Senate campaign announcement: 'I give her a lot of credit'",
    "resumen": "President Donald Trump predicted Thursday that Alexandria Ocasio-Cortez will \"most likely\" win the Senate seat Chuck Schumer is vacating in 2028.",
-   "fuente": "Bergen Record",
-   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQMmZvRVhmM1d6UmtGNUdETkRuNHRSeGY5UmlVcUw4UmZTUjZwLUg4dEVkaEM4UjMzM183eUoxTFgyUldJaWlTdzQ3dV9Nckk3cUp5alVqV2hzSGRmOFRpZ2p6WkllTnVqZlEyWUlBcnNBaWhzQ0JCa3cwUElCSFotSHowX3hOS0FZcjVURFlBTTI2NE1fbEhpaVR2dUhYRXQ1UTFGYXRqMVM4YklsWmx0dEtHeVE1TFVFQ1E?oc=5",
-   "fecha": "2026-12-10T19:30:54-03:00",
+   "fuente": "Milwaukee Journal Sentinel",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaENMVUZJelpVc1Jvc0xxU1ZKMVlsMXhKN210TjVCSm56LTctcDRTZmZMUlZPUDNDRlNyQ1NZaXg0NzNFYVRZVWtQbGlvVUhnYVFDTm1qanBFVWdmdzE2RERsOTFscmpyQklBUklDN3pSUGZYSDVrcGV0Z2MtNmR5Z3BXVGpieHN6TG15aEJOcWxiWUVaVUhYb2Z0bnZRMVpSZ2VzdUVXRlVqSW1NSEJxRFVPNkdWdw?oc=5",
+   "fecha": "2026-12-10T20:27:51-03:00",
    "fuentes": [
-    "Bergen Record",
+    "Milwaukee Journal Sentinel",
+    "USA Today",
+    "azcentral.com and The Arizona Republic",
+    "The Palm Beach Post",
+    "LehighValleyLive.com",
+    "MassLive.com",
     "NJ.com",
     "Yahoo News Canada",
     "AOL.com",
     "Soap Central",
-    "Milwaukee Journal Sentinel",
-    "The Hill",
     "JFeed",
     "Fox News",
     "Breitbart",
@@ -80,299 +112,128 @@
     "CBS News"
    ],
    "otros_titulos": [
-    "Trump praises AOC after 2028 announcement: ‘Give her a lot of credit’",
-    "Trump gives AOC 'a lot of credit,' predicts she'll win Senate bid",
-    "“I give her a lot of credit”: President Donald Trump praises AOC’s bid for Senate",
-    "“I give her a lot of credit”: President Donald Trump praises AOC’s bid for Senate"
+    "Trump likes AOC's odds to win Senate race: 'I give her a lot of credit'",
+    "Trump on AOC's Senate campaign announcement: 'I give her a lot of credit'",
+    "Trump on AOC's Senate campaign announcement: 'I give her a lot of credit'",
+    "Trump praises AOC after 2028 announcement: ‘Give her a lot of credit’"
    ],
    "id": "3ae59f3736",
    "tema": "democratas",
-   "calor": 0.397,
-   "puntaje": 0.8105
+   "calor": 0.74,
+   "puntaje": 0.875
   },
   {
-   "titulo": "Report: Kamala Harris to Endorse, Fundraise for Alexandria Ocasio-Cortez’s 2028 Senate Bid",
-   "resumen": "",
-   "fuente": "Breitbart News",
-   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNVmIxWHJsOE1jZ2k1TWN3U2ZuZFhpMG5fb2ZOZ0hCb1ZXdmlxRm5WN3ZWNXNqMk9OR1NsbzJhb240LVdJTG14ZGtxUkJmUW02U3VKb016LXlScXJESUxSLTJoWXVsYkt6VktvV0wtWmJlSzA5RGUtaWx0MHh3bFN6ckFCTHZCM3FvUUpaY1hwVVBVeFpITUx5TFhfZVpKcnJFVmJ3UTR6NlNNTGNWQnpYVzdmM3R0cnY2TFBvSk9Oc3ltTHZUM2Q0N1UyT25Ua28?oc=5",
-   "fecha": "2026-12-10T18:58:41-03:00",
+   "titulo": "House passes Iran war powers resolution for fourth time",
+   "resumen": "The House on Thursday passed a war powers resolution aimed at limiting President Trump’s military actions against Iran for the fourth time. The lower chamber passed the measure, championed by Reps. Thomas Massie (R-Ky.) and Ro Khanna (D-Calif.), by a vote of 213-208. Four Republicans — Reps. Warren Davidson (Ohio), Brian Fitzpatrick (Pa.), Massie and...",
+   "fuente": "The Hill",
+   "link": "https://thehill.com/homenews/house/6273476-house-passes-fourth-iran-war-powers-resolution/",
+   "fecha": "2026-12-10T20:20:38-03:00",
    "fuentes": [
+    "The Hill",
+    "Washington Examiner",
+    "The New York Times",
+    "Fox News",
+    "New York Post"
+   ],
+   "otros_titulos": [
+    "House passes latest Iran war powers resolution in rebuke to Trump",
+    "House Passes Measure to Limit Trump’s Power to Continue War With Iran",
+    "House passes fourth Iran war powers resolution in effort to limit Trump's authority",
+    "House adopts war powers resolution directing Trump to pull out of Iran"
+   ],
+   "id": "a192634fb4",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.8747
+  },
+  {
+   "titulo": "Trump, now an honorary FBI special agent, seeks broader federal role in policing U.S. cities",
+   "resumen": "Director Kash Patel named President Donald Trump an honorary special agent of the FBI during a graduation ceremony at the FBI Academy. The post Kash Patel Names Donald Trump Honorary Special Agent of the FBI appeared first on Breitbart .",
+   "fuente": "The Washington Post",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNQUJzU1pxT202RjZOTUZ0QnZSaWJDQWtfOG1pbDhFRTdkMUlxY2lQUnJLWDZJRUJMN01yNmpkT3RVT25RTGIza20wcnk4ZDhBd0F3cks0T05QQ1NXeXVrNmd1NDZxS21MdFNTSmgyYVJwLWdtNmdWUXVsMDZlNTRuZkZUZ2drQlN1MjN4UDExN09SZmlqN283enRaLWE2MElGcXR0NHRUcHdfN3dteFNXcC1meFp6TFRfaUwxcXlfNTFlVElXZkZPQTh5aXVLOWJUaGxZ?oc=5",
+   "fecha": "2026-12-10T20:21:33-03:00",
+   "fuentes": [
+    "The Washington Post",
+    "BBC",
+    "MS NOW",
+    "Breitbart",
+    "C-SPAN"
+   ],
+   "otros_titulos": [
+    "President Trump is now an FBI Special Agent. What does that mean?",
+    "Trump is named FBI honorary special agent, excoriates Democrats in FBI academy address",
+    "Kash Patel Names Donald Trump Honorary Special Agent of the FBI",
+    "FBI Director Kash Patel Names President Trump Honorary FBI Special Agent"
+   ],
+   "id": "415521d02e",
+   "tema": "democratas",
+   "calor": 1.0,
+   "puntaje": 0.8722
+  },
+  {
+   "titulo": "Kamala Harris To Endorse Alexandria Ocasio-Cortez For Senate & Help Raise Money For Her 2028 Campaign",
+   "resumen": "",
+   "fuente": "theJasmineBRAND",
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNOHdXZFFwT3FwaEhzdy1uRVRnZE1peUVMMXJobV9NMkhjclpEZ3B5Mnh6S2llYXNWM0oxcXlFUk5aSzc5WlY2Wll6UG84UkRRUURQNkpMNzJqUGZBT2RfSzR4SmlQYUNtME9kMklnZ1lJbV9jTlRuMmNRV0tlSHN1dmg5Sll0WnlEcUZKd1FyeE5BM3lWcDhnRmh4R1g1OWVZZmhmckFDVWUwVXRnTGh2UGZSR2d4alY5YzZkVDcwOUNjV0NtcnBXZWR5Zmx0cXJ6QTM5eEFB?oc=5",
+   "fecha": "2026-12-10T20:51:57-03:00",
+   "fuentes": [
+    "theJasmineBRAND",
     "Breitbart News",
+    "Fox 28",
+    "KBAK",
     "Baltimore Sun",
+    "KTUL",
     "WPDE",
-    "KRCG",
-    "The National News Desk",
+    "NewsCord",
     "Substack",
     "The Warwick Valley Dispatch",
     "FlipItMoney",
-    "The Times of India",
-    "Tori News",
-    "Political Wire",
     "ABC News - Breaking News, Latest News and Videos"
    ],
    "otros_titulos": [
-    "Trump praises Alexandria Ocasio-Cortez after her Senate bid announcement",
+    "Report: Kamala Harris to Endorse, Fundraise for Alexandria Ocasio-Cortez’s 2028 Senate Bid",
     "Trump praises Alexandria Ocasio-Cortez following her bid for Senate",
     "Trump praises Alexandria Ocasio-Cortez following her bid for Senate",
-    "Trump praises Alexandria Ocasio-Cortez following her bid for Senate"
+    "Trump praises Alexandria Ocasio-Cortez after her Senate bid announcement"
    ],
-   "id": "5189625c50",
+   "id": "3a3c78a6f5",
    "tema": "democratas",
-   "calor": 0.397,
-   "puntaje": 0.803
+   "calor": 0.635,
+   "puntaje": 0.8596
   },
   {
-   "titulo": "Trump Predicts Ocasio-Cortez Will \"Most Likely\" Become a Senator After She Announces 2028 Senate Bid",
-   "resumen": "",
-   "fuente": "Latin Times",
-   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB6V1pSaUNNZ1NwNzhwZ1A2U3VXTlBRRkVval9TVms3b0FuNDdRNTI1QllwQjZ5ajk2RHRSVHBxU2p0bmozbkZ0WnFxeHpGcXJsMGlNYUV4Qnk3SHBmanVPaC1qVnY4WkpqZWlPMGlKZUl0cVlDZldLcA?oc=5",
-   "fecha": "2026-12-10T16:22:09-03:00",
-   "fuentes": [
-    "Latin Times",
-    "FOX One",
-    "TRT World",
-    "Yahoo",
-    "The Mighty 790 KFGO",
-    "Howl.Link"
-   ],
-   "otros_titulos": [
-    "Watch Trump predicts AOC will ‘most likely’ become senator in New York - FNC",
-    "Trump praises Ocasio-Cortez for rise from waitress to possible US senator",
-    "Trump praises Ocasio-Cortez for rise from bartender to possible US senator",
-    "Trump praises Ocasio-Cortez for rise from bartender to possible US senator"
-   ],
-   "id": "f6a6c1d317",
-   "tema": "democratas",
-   "calor": 0.766,
-   "puntaje": 0.787
-  },
-  {
-   "titulo": "Former Gavin Newsom aide is sentenced on fraud charges",
-   "resumen": "",
-   "fuente": "The Washington Post",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQMXlvT1ZEWks4cjFhNjFiT01YeklxckV0dEw0Q3R2cHlUbXhpRy16Q1pKNHhiRktOOXJCWm1OYXNZbjFhZ3FIemlJWklwV21rRGZxbTVxbWhFSVNEaG9sOTV3RmZENVF0Nllsbk43RWI0MDA1T0gxc25aWW5SZlVOSmdxOU11VE8tNXpQYTJkXzB6UTJ2UjF2b2s0R2xjbHdWT2xF?oc=5",
-   "fecha": "2026-12-10T19:47:40-03:00",
-   "fuentes": [
-    "The Washington Post",
-    "GV Wire",
-    "SFGATE",
-    "WXLV",
-    "Courthouse News",
-    "Peradaban.id",
-    "Politico",
-    "San Francisco Chronicle",
-    "The New York Times",
-    "inkl",
-    "The Guardian",
-    "Wisevoter"
-   ],
-   "otros_titulos": [
-    "Former Aide to Newsom and Becerra Is Sentenced to 2 Years in Prison",
-    "Former top Democratic political aide Dana Williamson sentenced for fraud scheme",
-    "Ex-Newsom aide sentenced after pleading guilty to fraud, tax charges, and lying to FBI",
-    "Former Gavin Newsom chief of staff gets two years in fraud scheme"
-   ],
-   "id": "10b1d57625",
-   "tema": "democratas",
-   "calor": 0.208,
-   "puntaje": 0.7767
-  },
-  {
-   "titulo": "Trump says Congress ‘has better things to do’ than Epstein bill",
-   "resumen": "",
-   "fuente": "CNN",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNVHJkUVZhWkpVbng5TG0yMnZzY0VGV1J4OUJraVV0Ym5YS1ZWYzZINkJIa1Ntd1l4ODZYWWdEanJ3T3JfS1I0R1NaOWhQMC1TekJGeVZEb2lEX19JX3loMnJETno0dzFuM2lJOXFHMktZd0ZtRkx4TnhZdWhhQ3RQLVFEeTF5UTdzTG95aDdB?oc=5",
-   "fecha": "2026-12-10T19:47:00-03:00",
-   "fuentes": [
-    "CNN",
-    "PBS",
-    "Forbes",
-    "Reuters"
-   ],
-   "otros_titulos": [
-    "WATCH: Trump weighs in on Fed rate hike, Epstein files bill, AOC's Senate bid",
-    "Trump Says He Might Not Sign Bill To Release More Epstein Files",
-    "Trump says he is looking at Epstein files enforcement bill"
-   ],
-   "id": "46cbb929c9",
-   "tema": "politica",
-   "calor": 0.751,
-   "puntaje": 0.7745
-  },
-  {
-   "titulo": "Trump predicts AOC ‘most likely’ will fill Schumer’s vacant seat in 2028 election",
-   "resumen": "",
-   "fuente": "Washington Times",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWVJ3aURVYUJpSmVmd3A3QkN2QTBsZVFHUVFCV1VjcjdnUEFJTEdrY2NLdkNYbFRodjdoT0VSY2d5bDctekRQYVEtVFdKNUxDaVQyb1RBZGtUX1I1dDIyUGpSU09CUy1MVE4tUDRHNTVjWm9yWERjMzBiTW4xM1UwMFJuaHVzZEluRDF6ajFfMzFGWkxoQ0tlWS1GcXNkTUJ4MldoVDhvYzhCdGlMWlVQMkJMcW1SQQ?oc=5",
-   "fecha": "2026-12-10T16:52:56-03:00",
-   "fuentes": [
-    "Washington Times",
-    "Tampa Free Press",
-    "AP News",
-    "New York Daily News",
-    "Yahoo",
-    "Fox News"
-   ],
-   "otros_titulos": [
-    "Trump Predicts AOC Will 'Most Likely' Win New York Senate Seat, Praises Her Rise From Bartender",
-    "Trump says AOC ‘most likely’ will become a senator",
-    "Trump praises AOC, predicts she’ll win Schumer’s Senate seat",
-    "Trump predicts AOC 'MOST LIKELY' wins Senate seat, offers unexpected praise"
-   ],
-   "id": "67e90ca7a6",
-   "tema": "politica",
-   "calor": 0.563,
-   "puntaje": 0.7563
-  },
-  {
-   "titulo": "Government shutdown standoff moves to Senate",
+   "titulo": "Critical Senate vote to avoid federal government shutdown",
    "resumen": "",
    "fuente": "firstcoastnews.com",
    "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQd3htWEtlWHcxdFJQUnJLeTZrdjh3QWM3aVZYOWZGXzQtelhxMlRFU1huc0dfRTJodEZJU3FoTXU0ZG9kYWFNSTA2SmpKczlUV1R2ZS1zNEc2ZHh4REpZVWRNcm4xQm5tV0dGcUl4SWs4OGFQNmJiUm0taGZXZFkydjJwQXFIYXBkcDI5VUNVVk5leEszbUJveWhMcW5OeTRCb056bHVKdXlIMWhSOXQ4YThOejF1LTg4VVJKSXZheTVtMS0yNU9VSjZCcVV2aHE1bzJpZERLTUFkelNGbzJZclhRR0s2M1RkTTNNajRDTkgwNFB1SHR0QXNETGwtdS1OTDhiMFNiN1RDa2ZTZmNWUmNn?oc=5",
-   "fecha": "2026-12-10T19:29:00-03:00",
+   "fecha": "2026-12-10T20:56:02-03:00",
    "fuentes": [
     "firstcoastnews.com",
+    "NBC News",
+    "WFAA",
+    "WQAD",
+    "kcentv.com",
+    "Howl.Link",
     "CBS News",
-    "Reuters",
     "MS NOW",
-    "KREM",
     "WTOP News",
-    "ABC News - Breaking News, Latest News and Videos",
     "News Channel 3-12",
+    "9News",
     "cbs19.tv",
-    "KFXL",
     "CNN",
-    "WJR-AM",
-    "Just The News",
-    "FOX 5 DC",
-    "The Washington Post"
+    "WBUR",
+    "13newsnow.com"
    ],
    "otros_titulos": [
-    "As government shutdown clock ticks, Senate lawmakers shift focus to narrow spending bill",
-    "A Government shutdown looms: what will the Senate do?",
-    "Showdown over potential government shutdown as Senate debates short-term spending bill",
-    "House and Senate race to avoid government shutdown"
+    "Senate poised to pass bill to avoid government shutdown",
+    "Senate set to vote on funding bill to avoid government shutdown by Friday deadline",
+    "Senate works to avoid government shutdown before Friday deadline",
+    "Chuck Schumer: ‘Senate Democrats Have Been Clear from the Start’; We Want to Avoid ‘Devastating, Unnecessary Government Shutdown’"
    ],
-   "id": "245dc61540",
+   "id": "50b971fca5",
    "tema": "politica",
-   "calor": 0.355,
-   "puntaje": 0.7511
-  },
-  {
-   "titulo": "The New York Times. . President Trump was made an honorary special agent at the FBI National Academy graduation ceremony on Thursday, roughly four years after the agency searched his Mar-a-Lago estate as part of an investigation into classified documents. https://nytimes.visitlink.me/-mhrTV",
-   "resumen": "In remarks to F.B.I. agents, President Trump received an honorary badge, said violent criminals are born that way and brushed off the results of the midterm elections.",
-   "fuente": "Facebook",
-   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPX0F2aERZVTdMTkFLOC1OdU1kM2lvcXpfS2JabXlhMzU2WlltYkg3Q0VIWEVtMFcxczhpdTMtSUY3SDN2V3lXOXZyZ3YyUF9ITWgtYXA5OHNEemtOT3FHeU9TenFqTEdYMnhlRkU3anhGUmZUODQwMEF6VGJoRnctZjVzc1FwWDFZUkM3TGhQS010WjNMbkNfaUVsRVdRWW05YjdUcGgzYjdKSVRXaTJ3aS12S09MeTNLMjBydnZ4SE91VEVNWWJob2pHWjJGWVdWNEgyRg?oc=5",
-   "fecha": "2026-12-10T19:30:02-03:00",
-   "fuentes": [
-    "Facebook",
-    "ABC News - Breaking News, Latest News and Videos",
-    "USA Today",
-    "The New York Times",
-    "KBTX News 3",
-    "BBC",
-    "The Guardian",
-    "BorderReport",
-    "MS NOW",
-    "CNN",
-    "Breitbart",
-    "The Hill",
-    "C-SPAN",
-    "Forbes",
-    "CBS News"
-   ],
-   "otros_titulos": [
-    "Trump made honorary FBI agent as he visits Quantico - ABC News",
-    "Special Agent Trump: President given honorary title by FBI. 'Now I'm one of you'",
-    "Special Agent Trump: At F.B.I., a President Eager for Titles Gains Another",
-    "Trump named an honorary FBI special agent"
-   ],
-   "id": "32414a147e",
-   "tema": "politica",
-   "calor": 0.292,
-   "puntaje": 0.7387
-  },
-  {
-   "titulo": "Newsom's former chief of staff sentenced to prison, reports say",
-   "resumen": "Dana Williamson, former chief of staff to California Gov. Gavin Newsom (D), was sentenced in federal court to two years for participating in a scheme to steal campaign funds. Chief U.S. District Judge Troy Nunley handed her 36 months of supervised release following Williamson, 53, serving 24 months in prison. The ruling reportedly was a...",
-   "fuente": "The Desert Sun",
-   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQS1JSRTkwTFl3SjU0M2hsa2p0ODhBdDctcmd1ZUo3VUU2WFdQYm1mNUp2VHV4Wml0WGRXUk1kbzNxa2ZzVXhkbGNwYldqV0FaMDIxRElQV1hJeWM2NTRueTFpOGZCM3Bac01qYWhmVXZCOUxxb0dxclNkeHhmYkdHVTJJdU00OXB3dTM0QUZBQVpQX3ZfQzUzLWVSY1YtMkZoT0JiRWc3aUFhRkN3ZDZOeUljbnVWWWtNSlVwX1hodjh2dVN1Zmx1M3Jza3I?oc=5",
-   "fecha": "2026-12-10T19:00:00-03:00",
-   "fuentes": [
-    "The Desert Sun",
-    "Victorville Daily Press",
-    "Los Angeles Times",
-    "The Hill",
-    "LAmag",
-    "cwibc.co.id",
-    "Limapagi",
-    "SuaraGarut.ID",
-    "The Federalist"
-   ],
-   "otros_titulos": [
-    "Newsom's former chief of staff sentenced to prison, reports say",
-    "Newsom's former chief of staff sentenced to two years for stealing campaign funds, lying to FBI",
-    "Newsom's former chief of staff sentenced to 2 years for stealing campaign funds",
-    "Gov. Newsom’s Former Chief of Staff Hit With 2 Years In Federal Prison"
-   ],
-   "id": "07de72e78c",
-   "tema": "democratas",
-   "calor": 0.562,
-   "puntaje": 0.7297
-  },
-  {
-   "titulo": "Trump says he will extend U.S.-China trade truce",
-   "resumen": "",
-   "fuente": "Gray TV",
-   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOU29Nb1VKbGpicmNkVW8yZFZmajc4TFl4cXFnckV0WWxRbUg2RHo4OFVHVEY4UmpIb29IQXp3S25nWUNPbDRMNzBQTDdHX1YwZmdVeld3aFh3eHI2aFZXUHhMY194cUVxa3lhRTFHTldyU0lDeVZXNHBZeldQbWZnWUR1WGdYSEt5ZE9CQ21qWWFmZw?oc=5",
-   "fecha": "2026-12-10T19:23:00-03:00",
-   "fuentes": [
-    "Gray TV",
-    "The Washington Post",
-    "Reuters",
-    "Bloomberg",
-    "Farm Progress",
-    "SuaraGarut.ID",
-    "The Korea Times",
-    "Al Jazeera",
-    "Politico",
-    "Business Day",
-    "Fox 59"
-   ],
-   "otros_titulos": [
-    "Tracking Trump: U.S., China to extend trade truce; Trump remakes war memorial; inflation remains high; and more",
-    "China says it will aim for more balanced trade, as another Trump-Xi meet looms",
-    "Trump Says US Will Extend Its Trade Truce With China",
-    "Trump says U.S. will extend its trade truce with China"
-   ],
-   "id": "732d1f502a",
-   "tema": "economia",
-   "calor": 0.292,
-   "puntaje": 0.726
-  },
-  {
-   "titulo": "Zohran Mamdani Addresses Delayed Response to Fatal Subway Beating of Chinese Immigrant Chef",
-   "resumen": "",
-   "fuente": "People.com",
-   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPc29OMld3R2p5OUR3VWdwUVBqcWQ5UV92UzZuVmRGdF9jVVRnX3VNX1JPQVZyWEl5bkVKbjFyTjVaT3pMblE5b2hYY2NPeF9HSlFxZlFqSnpSbWRFYm9KWFdrZldYbk9PQnNMWVVBaEFGWFI4SzZ1TXU1N0FNY3VqSDFFYWpFMVNEOGlVWkE3MUV1NlpHc2VqX21sNXU1N3kySzRHMHZlWUdtNS1TM2tVNmR5b1d4MlNuN3M4Qnp3eFZ0MWgydEZBQUl3?oc=5",
-   "fecha": "2026-12-10T18:31:08-03:00",
-   "fuentes": [
-    "People.com",
-    "Al Jazeera",
-    "Reuters",
-    "Gothamist",
-    "Resonate Voices"
-   ],
-   "otros_titulos": [
-    "Trump signs new US crime orders after fatal beating of Chinese immigrant",
-    "Trump says he spoke to Xi about killing of Chinese immigrant chef",
-    "Mamdani apologizes for slow response to fatal beating of immigrant chef",
-    "New York Mayor Zohran Mamdani Apologises For Slow Response To Fatal Subway Attack On Chef Jacky Liang"
-   ],
-   "id": "93fd7688a2",
-   "tema": "democratas",
-   "calor": 0.292,
-   "puntaje": 0.7223
+   "calor": 0.794,
+   "puntaje": 0.8417
   },
   {
    "titulo": "Deported… Where? The Supreme Court Weighs Third-Country Deportations",
@@ -395,73 +256,215 @@
    ],
    "id": "4b47e42d0b",
    "tema": "politica",
-   "calor": 0.292,
-   "puntaje": 0.7171
+   "calor": 0.952,
+   "puntaje": 0.8316
   },
   {
-   "titulo": "Trump invites two Democrats who bucked their party over Israel to White House Hanukkah receptions",
+   "titulo": "Trump praises Alexandria Ocasio-Cortez, predicts she’ll win Schumer’s Senate seat",
    "resumen": "",
-   "fuente": "Delco Times",
-   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4zYXpjeHpFaXdGSTdyQ1FHQkxpSnZhNUJBNHJoRlpBb3lmbXN4VEd6ZDhyU3NYNEI2ejZUX2VDdmd4OWhZTW1CNXVRS2gwelR3aENuLTgtRUI1akZmUlJFTS1NWUo4aS0wV2Q0bVFfeXM3WUpmRG1ENjRqV3dKMTA?oc=5",
-   "fecha": "2026-12-10T15:26:36-03:00",
+   "fuente": "niagara-gazette.com",
+   "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPMDlUS0xWbHNaa19RSUZOXzdidzVPYlBHRkt2QzhtSFVMZ0RjSFZBNzgtTHZmOXRtSUxfbm9oYVcxblp5eTZla0p2SGNCRHptTXVKMTN6aXgwVmw3UFZFTjF5aE5zbWZRb0s2WmtNaG52NlR5TUt3V0pWV0V6ZkpkcHJSWk5NZV8xeTJwaVZIUE9xUk82dlBlZTZRQ3dWLXp6Q0tDTkxXOFVYSlE1X0hSUEd2ZjBCLU82MUhVY0FhS3pQNVR3UmpOSFpYb1ZlWTNFa0R5MFhDbHdWNThtV1BPVDB0THlKQkF4YUN6M0tyQmZBdkV3c0J6Zm4wdDRydElNNndxbEVIamtUZw?oc=5",
+   "fecha": "2026-12-10T20:49:00-03:00",
    "fuentes": [
-    "Delco Times",
-    "WOODTV.com",
+    "niagara-gazette.com",
+    "Tampa Free Press",
+    "The Hill",
+    "TRT World",
     "Yahoo",
-    "The Vacaville Reporter",
-    "Newser"
+    "New York Daily News",
+    "The Mighty 790 KFGO"
    ],
    "otros_titulos": [
-    "Rep. Stevens attends White House Hanukkah party",
-    "Rep. Stevens attends White House Hanukkah party",
-    "Trump invites two Democrats who bucked their party over Israel to White House Hanukkah receptions",
-    "Democrats Who Bucked Their Party Over Israel Visit White House"
+    "Trump Predicts AOC Will 'Most Likely' Win New York Senate Seat, Praises Her Rise From Bartender",
+    "Trump gives Ocasio-Cortez ‘a lot of credit’ amid Senate run",
+    "Trump praises Ocasio-Cortez for rise from waitress to possible US senator",
+    "Trump praises Ocasio-Cortez for rise from bartender to possible US senator"
    ],
-   "id": "237109f985",
-   "tema": "politica",
-   "calor": 0.458,
-   "puntaje": 0.7151
+   "id": "ce7d0e4fa1",
+   "tema": "democratas",
+   "calor": 0.74,
+   "puntaje": 0.8266
   },
   {
-   "titulo": "US inflation stays high despite lower gasoline prices in November",
+   "titulo": "Trump awarded honorary FBI agent title despite felony convictions",
    "resumen": "",
-   "fuente": "ColoradoBiz",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOWGtJSEVxOVNWaXhSeWlfWUNOa25sdGFvcFBKQkd0SXlpUHprang1d0lTaGJRajk5ZWdYVlhXQUhDU05icTNlOTFmOWwzX2ZZSjNGbldqOHh5VlVNUU9zZTd2MC1fVVNXSUFoUGwzOFJKRU8tcGt2cGRHWG1uSmI1ZENKTlpCNk5F?oc=5",
-   "fecha": "2026-12-10T18:56:15-03:00",
+   "fuente": "Al Jazeera",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOR3lwTEdJLWx5VWlHN3NjREhRbjVYWGRjZG9ZeHp4d1doYVktSXdpU0x3T0pJUF9oemZZbVB3ZzVvRnNURXFVRHdIbEw2OXBTS2xhOVg1NXVvX1FRRVhRQ1JFZEFLZmJMVWFIT3pwWTNtM3cwNHhSRWZXVFlwcERpNC1KZWpDaWFTVl9Lcy01bGp1WURhbV91dDJDVXZ6cnY0STl6cFV3VURFY2s00gGyAUFVX3lxTE4wTlZlc0R5Qk1lcTI0RXRLaXFmM0FXWm14REJIdGkzanh3NTV0MUIyNENENmgyQ2JtdFdHYXRYb2FqNVZZQjdDNWU3VUg0QWxpcXBLQktDcXJFQ1NCUTBkUDlpMXpiS1dVRWhyVHhDbFg0eGp2eHdVb1NsVzNLU0h4WDBZdTZIYzlTcTd3bG9BemNDMWtudVNwdmdaQ3p6dm1WYUgyWkRQeVc1SWhkWHJrcVE?oc=5",
+   "fecha": "2026-12-10T21:00:00-03:00",
    "fuentes": [
-    "ColoradoBiz",
-    "Reuters",
-    "The Iola Register",
-    "NewsCord",
-    "Castanet",
-    "News-Press NOW",
-    "KSAT",
-    "The Killeen Daily Herald",
-    "Oskaloosa Herald",
-    "WGAU Radio | Athens, GA",
-    "Goshen News",
-    "The Times of India",
-    "HousingWire",
-    "Seeking Alpha",
-    "NewsNation",
-    "Axios",
-    "NBC4 Washington",
-    "NPR",
-    "The State",
-    "KCLU",
-    "Spectrum News",
-    "WJBF"
+    "Al Jazeera",
+    "USA Today",
+    "The Guardian",
+    "BorderReport",
+    "CNN",
+    "The Hill",
+    "Forbes",
+    "CBS News",
+    "Firstpost"
    ],
    "otros_titulos": [
-    "US inflation remains high, but lower gasoline prices offer some relief",
-    "Inflation remained high despite retreating gas prices, challenger consumers and the Fed",
-    "U.S. CPI Rises 3.7% in November as Prices Fall 0.1% Monthly, Fed Warns Inflation Too High: 24 outlets compared",
-    "Inflation remained high last month despite retreating gas prices, challenging consumers and the Fed"
+    "Special Agent Trump: President given honorary title by FBI. 'Now I'm one of you'",
+    "FBI names Trump an ‘honorary special agent’ despite his 34 felony convictions",
+    "Trump named honorary special agent at FBI graduation",
+    "Patel makes Trump honorary FBI special agent"
    ],
-   "id": "f56d70cd0b",
+   "id": "6dc57c901e",
+   "tema": "democratas",
+   "calor": 0.635,
+   "puntaje": 0.8081
+  },
+  {
+   "titulo": "Ex-Newsom, Becerra aide sentenced to prison",
+   "resumen": "",
+   "fuente": "The San Joaquin Valley Sun",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQNDR4QmJlYm1Nd1BGYnJ6OWJmcndCbnkzbHo2eE1GT2NuN3dNZzFXNF9ZQllVQU54UjJPTXRQYlVMdlMyWlg3NjBGYTNzZ1ljRVR1b0NZNF9wYVRzYkd1LWQ0Tl9XcFZNZ01xXzlFZHFYa0hxMTFHaUN6cFQ2c0FzSmNn?oc=5",
+   "fecha": "2026-12-10T20:50:59-03:00",
+   "fuentes": [
+    "The San Joaquin Valley Sun",
+    "The New York Times",
+    "The Washington Post",
+    "Ventura County Star",
+    "Victorville Daily Press",
+    "GV Wire",
+    "WXLV",
+    "Politico",
+    "San Francisco Chronicle",
+    "NewsBreak: Local News & Alerts",
+    "CBS News",
+    "Sacramento Bee",
+    "inkl",
+    "The Guardian"
+   ],
+   "otros_titulos": [
+    "Former Aide to Newsom and Becerra Is Sentenced to 2 Years in Prison",
+    "Former Gavin Newsom aide is sentenced on fraud charges",
+    "Newsom's former chief of staff sentenced to prison, reports say",
+    "Newsom's former chief of staff sentenced to prison, reports say"
+   ],
+   "id": "bd24a31701",
+   "tema": "democratas",
+   "calor": 0.317,
+   "puntaje": 0.7958
+  },
+  {
+   "titulo": "Chuck Schumer Vows Democrats Will “Stop at Nothing” to Lower Housing, Health Care, Grocery and Energy Costs While Investigating “Corruption” Benefiting Trump and Billionaire Allies",
+   "resumen": "The New York congresswoman Alexandria Ocasio-Cortez declared her intent to run for the Senate less than two days after Senator Chuck Schumer announced his retirement.",
+   "fuente": "NewsBreak: Local News & Alerts",
+   "link": "https://news.google.com/rss/articles/CBMi2AJBVV95cUxQVXpYUmlrQ3pPR1FFTkZkTnM5bzdYX0NkRXhIRkh2QzBDY2lNdEg1YlUzSHNtRFFYVGI5Nkw3elV1SXdncG5McTFKTWJRZWM1bktBU0hVT1QxSGYzY0hjR0lvUl9ibWtRVTh0eUF5TjdETDNQOWN1bEpHVG1ESElGWmdLMEU2dUdNcWlGTUtrWm5uVGVCajhhQ1U3QTRKelhpZFgtQ3BLTzQ3RDVnNVBBdFJhbnZOcHFiU0ZkbWJXMkJ3S01qczFCS3p1V2dDUHNaSHYyeTRLSkZxd1Nhb1J0Z2JFeHNyLV9lQ2JsS0Z4QkdHMUhZZ0V6WDRnbFN4Qkt0cFJYOVNQOWtUdHJtSDRyMnZCLWNEcU1XX2duYlE3UjhrN1hFb05VdzlFdnFqdWRrVXotN3Z4XzBWdk1rZHV4V1FTdkNldmhSbjhKSmhWOFVJS2tDY2d0Rg?oc=5",
+   "fecha": "2026-12-10T20:04:30-03:00",
+   "fuentes": [
+    "NewsBreak: Local News & Alerts",
+    "texasinsider.org",
+    "The New York Times",
+    "Times Argus"
+   ],
+   "otros_titulos": [
+    "Will Chuck Schumer Nuke the Filibuster?",
+    "From Schumer to A.O.C.: The Democrats’ Generational Shift",
+    "Schumer Retirement"
+   ],
+   "id": "7c017058fd",
+   "tema": "democratas",
+   "calor": 0.635,
+   "puntaje": 0.7885
+  },
+  {
+   "titulo": "Trump says US will extend its trade truce with China",
+   "resumen": "",
+   "fuente": "The Business Times",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZEtIZUM5aVdsOEVGZE5TRkZtT05GRUtmY0JBWElmR1VCeXBEcTJhaE02ZUljVW1VX2RnS3V1MUh6OHBOZmo0dHlEVlc0RU1yTWJqVnZuN2lsc0hFQkRvV2oyaURBUUJWU3ppamFkajFOSTZJeDNVcFdrQWZLMDMweVd4V3NqTHFJSXVhM1dlRVZjeXNpS29rd0tHd204UDRqWU1J?oc=5",
+   "fecha": "2026-12-10T20:02:00-03:00",
+   "fuentes": [
+    "The Business Times",
+    "The Washington Post",
+    "Reuters",
+    "Bloomberg",
+    "SuaraGarut.ID",
+    "The Korea Times",
+    "Al Jazeera",
+    "Politico",
+    "Business Day",
+    "Fox 59"
+   ],
+   "otros_titulos": [
+    "Tracking Trump: U.S., China to extend trade truce; Trump remakes war memorial; inflation remains high; and more",
+    "China says it will aim for more balanced trade, as another Trump-Xi meet looms",
+    "Trump Says US Will Extend Its Trade Truce With China",
+    "Trump Extends US China Trade Truce Ahead of Xi Meeting"
+   ],
+   "id": "5972b80f9d",
    "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.7147
+   "calor": 0.635,
+   "puntaje": 0.7863
+  },
+  {
+   "titulo": "Trump predicts AOC ‘most likely’ will fill Schumer’s vacant seat in 2028 election",
+   "resumen": "",
+   "fuente": "Washington Times",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWVJ3aURVYUJpSmVmd3A3QkN2QTBsZVFHUVFCV1VjcjdnUEFJTEdrY2NLdkNYbFRodjdoT0VSY2d5bDctekRQYVEtVFdKNUxDaVQyb1RBZGtUX1I1dDIyUGpSU09CUy1MVE4tUDRHNTVjWm9yWERjMzBiTW4xM1UwMFJuaHVzZEluRDF6ajFfMzFGWkxoQ0tlWS1GcXNkTUJ4MldoVDhvYzhCdGlMWlVQMkJMcW1SQQ?oc=5",
+   "fecha": "2026-12-10T16:52:56-03:00",
+   "fuentes": [
+    "Washington Times",
+    "AP News",
+    "Yahoo",
+    "Fox News"
+   ],
+   "otros_titulos": [
+    "Trump says AOC ‘most likely’ will become a senator",
+    "Trump predicts AOC 'MOST LIKELY' wins Senate seat, offers unexpected praise",
+    "Trump predicts AOC will ‘most likely’ become senator in New York"
+   ],
+   "id": "67e90ca7a6",
+   "tema": "politica",
+   "calor": 0.994,
+   "puntaje": 0.765
+  },
+  {
+   "titulo": "Newsom's former chief of staff sentenced to two years for stealing campaign funds, lying to FBI",
+   "resumen": "",
+   "fuente": "Los Angeles Times",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQT1doSk10T2JLS0g5ZGUyRGF0NDgtSmc0MGpIbnBDUnhfLWpfcTBuVHp2UGxmVURaRFc3N1VXR1Q0cVk1ZDdMcTNoTm5scE5Ic2JVRWI2OGhDTEZvNHVXU1dkbkktTmNGdXVOQzdINEVQOXF1NFBaUjBnS0NrRHpLZVpYUVR1OVFpWmxPWXFXQl82aUM4TjRZNUdhZjlFM2lDUEtOdTE2UDRha2VHRmlEYTlLaVU5LVhwSk04SUVUeG9kNER6Zm9UQ3BVZUxMX05xMzM4N3lNRHMwN210S2c?oc=5",
+   "fecha": "2026-12-10T20:11:00-03:00",
+   "fuentes": [
+    "Los Angeles Times",
+    "Courthouse News",
+    "MLQ.ai",
+    "The Hill",
+    "cwibc.co.id",
+    "Limapagi",
+    "SuaraGarut.ID",
+    "The Federalist"
+   ],
+   "otros_titulos": [
+    "Former Gavin Newsom chief of staff gets two years in fraud scheme",
+    "Newsom's former chief of staff Dana Williamson gets two years in prison",
+    "Newsom’s former chief of staff sentenced to 2 years for stealing campaign funds",
+    "Newsom's Former Chief of Staff Gets Two Years in Prison"
+   ],
+   "id": "dc30205cb2",
+   "tema": "democratas",
+   "calor": 0.444,
+   "puntaje": 0.7585
+  },
+  {
+   "titulo": "Trump Praises AOC's Path From Bartender to Senate Bid",
+   "resumen": "",
+   "fuente": "Yahoo",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQWk5SV3E3dUVyNURrYzVxcWZmNVNreHQ2enRUbTVxUVhFM0d6bmRDWGJfenotYnZncExDZmhKVjZfQ1ZJcGotM0ctMFcwLVlPdlBvYmRGNS1NdVBGb3RXeXdCcGFxNkZsaDZmT3FOV0o5cGNEQWpBOFBzUmVMa0NOVXh1TmJKREMtbEZIVTl5bThTbno1d1lrVg?oc=5",
+   "fecha": "2026-12-10T20:01:06-03:00",
+   "fuentes": [
+    "Yahoo",
+    "PBS",
+    "WWLP"
+   ],
+   "otros_titulos": [
+    "WATCH: Trump weighs in on Fed rate hike, Epstein files bill, AOC's Senate bid",
+    "AOC raises $2.6M in day 1 of Senate bid"
+   ],
+   "id": "8a7a37f8ea",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.7501
   },
   {
    "titulo": "Republicans hit Vance with troubling new 2028 warning signs: ‘Disloyal’ to Trump",
@@ -482,8 +485,8 @@
    ],
    "id": "a5b9dccfdd",
    "tema": "politica",
-   "calor": 0.412,
-   "puntaje": 0.6909
+   "calor": 0.755,
+   "puntaje": 0.7421
   },
   {
    "titulo": "U.S. inflation drops to 3.7% in November, driven by falling gas prices",
@@ -496,180 +499,89 @@
     "Competitive Enterprise Institute",
     "Daily Courier",
     "Barron's",
-    "Briefs Finance",
-    "Modern Ghana",
     "Hindustan Times",
-    "Central Oregon Daily",
     "Investopedia",
     "Washington Times",
-    "The Center Square",
-    "North Penn Now"
+    "The Center Square"
    ],
    "otros_titulos": [
     "Inflation decreases in November, falling gas prices primary cause: CEI analysis",
     "U.S. inflation drops to 3.7% in November, driven by falling gas prices",
     "November CPI Inflation Steadies at 3.7% as Gas Prices Ease. What It Means for Fed.",
-    "November CPI Falls 0.1% as Gas Prices Drop; Core Inflation Holds at 2.9%"
+    "US inflation falls 0.1% in November as gas prices ease, but annual rate remains at 3.7% | Hindustan Times"
    ],
    "id": "c6aa4e9579",
    "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.6696
+   "calor": 0.413,
+   "puntaje": 0.7347
   },
   {
-   "titulo": "Video Inflation stayed elevated in November, CPI report shows & other stories - ABC News",
+   "titulo": "Trump's 23-day Florida stay during holidays will bring White House business to Mar-a-Lago",
    "resumen": "",
-   "fuente": "ABC News - Breaking News, Latest News and Videos",
-   "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9lajk2TndRLURuREJIdFlHSXc4WTBaQ2hmTHVud0JaTXpjSUpueG5xVkNHWjVadDhCRm9sUmQ3b09GT21DeFh4Y3JGNDU?oc=5",
-   "fecha": "2026-12-10T19:29:02-03:00",
+   "fuente": "WBMA",
+   "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPTDVsUTd2YkRZbzUxUW40aVlUOXlIemw3dEtKUDVLel84RGZmdS1UUjZaUVBnRjJEOGlmSTBGMk9lS2lUUUF6WXFZcENpbXl0a1h6WUo5Q3NSdm52Vjk2a2dRbWU2ZnBnaE92amcxcmRrc1hFeWtNWGNVRkx6NTF6TG5GMzRsV0tQQWplc1UtX0pKOU9OQ3FqZWVaSE5pdFo5UVVOdjdnUlp6WGtxcjdEbEZIOFRMX2I3ZlhNMUxtVm5raktTNzk1NTNidE1IUXNuTTYtYVRCZHhCVXBzRjVRUFBDRGtibUJyY1lDdTgzQVhjZGNm?oc=5",
+   "fecha": "2026-12-10T19:05:38-03:00",
    "fuentes": [
-    "ABC News - Breaking News, Latest News and Videos",
-    "Eye On Housing",
-    "The Real Economy Blog",
-    "Morningstar",
-    "Yahoo Finance",
-    "Fox Business",
-    "TradingView"
-   ],
-   "otros_titulos": [
-    "Inflation Holds Steady in November",
-    "Inflation eased in November, but not everywhere",
-    "November CPI Report Shows Inflation at a 3.7% Annual Rate",
-    "November CPI report shows mixed inflation picture"
-   ],
-   "id": "7d08e520ad",
-   "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.669
-  },
-  {
-   "titulo": "White House touts economic growth, lower gas prices, cooling inflation",
-   "resumen": "",
-   "fuente": "The National News Desk",
-   "link": "https://news.google.com/rss/articles/CBMirAJBVV95cUxNdFJtdlN1TWVwSm12a01vZndYSk8xdVJsT0JNVHJnbVBkTVpBR3BiT1pfTG1jQUNxZVVBUXpRV3BQLUJMUHhscFZYNVI4VWdkYkhQTmg4SGRXRFZPUWpkTHhFNkY3RGpMTlFwTVZESU1Rb2MwZnN5NWxiVGdIXzJwMGlHeDJsRFRrYmliZ3V6d1RIcm9NOHNrQmRsX3FMXzVEenJXSTV1M04zYUJsZVUxaVRyZEdIY0o4VlBqMVZYdFI2NzhvZXo4SzVBcHpwLWwxR1B5anUtUjR0amNweEdOaGpMV3p1MmhQRTczcWVkZXY3RFpTMFRONWNvbDF4aHVYUGdpLTFlY2U0V1F5ZzRZMVNFWGNKV3BPbDJEM1lrWEhPZGZqZUZLeFQ2b2g?oc=5",
-   "fecha": "2026-12-10T19:09:03-03:00",
-   "fuentes": [
+    "WBMA",
+    "WCHS",
+    "WJAR",
     "The National News Desk",
-    "WSJ",
-    "Inspenet",
-    "Moomoo"
+    "C-SPAN"
    ],
    "otros_titulos": [
-    "Inflation Was 3.7% in November, Helped by Falling Gas Prices",
-    "U.S. Inflation Falls 0.1% Due to Lower Gas Prices",
-    "Inflation Was 3.7% in November, Helped by Falling Gas Prices"
+    "Trump's 23-day Florida stay during holidays will bring White House business to Mar-a-Lago",
+    "Trump's 23-day Florida stay during holidays will bring White House business to Mar-a-Lago",
+    "Trump's 23-day Florida stay during holidays will bring White House business to Mar-a-Lago",
+    "President Trump Speaks to Reporters at the White House"
    ],
-   "id": "d2ac77e0ec",
-   "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.6577
-  },
-  {
-   "titulo": "Watch Rahm Emanuel Slams Trump White House on Nvidia Scandal, Corruption",
-   "resumen": "",
-   "fuente": "Bloomberg",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOMm14RzZVZXgtSkRncmJwdGhfdGlFeDhxMGtFWlNSN3gtWDRUWmlVemJ5NHVGMS0wd3M2c2NhVkdRSDk3QjktdFAxbDNWVlJKVHkwZWFoZkVOQ2U5U0xFYTdZWWdILU1xMXg3Q2NvZlg0TlU2aDAtWmRKcmhzVWRaTHcwU244ZlBFR1hmekJZbG1DamtPR1dGTEw0YjFZYnh5dmJpTnVyTmpfQQ?oc=5",
-   "fecha": "2026-12-10T17:05:31-03:00",
-   "fuentes": [
-    "Bloomberg",
-    "Fox News"
-   ],
-   "otros_titulos": [
-    "WATCH LIVE: Trump speaks to reporters as he departs the White House"
-   ],
-   "id": "659240a860",
+   "id": "af0cebe094",
    "tema": "politica",
-   "calor": 0.646,
-   "puntaje": 0.6491
+   "calor": 0.635,
+   "puntaje": 0.7308
   },
   {
-   "titulo": "Rational tariff cuts can boost revenue, GDP growth: minister",
-   "resumen": "",
-   "fuente": "New Age BD",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQbVF2UF9yLU1KRWNDaEp1MGRWeXhvNzBDaFEwVG1RYS04SXNMM0g5R3JmSk5KRW1NN2VfTWprWXo4MlRTbDdxNFZiSzJmbmozUFVZVUdtYWowM3JRSFNNd01QUTI1R1hYdERfMnhjNnE5T0J6R0haM1RYSTZUdkVrVW40NjBXNjF4V3NNVFhzTDAyNDJvQUdydjE4enZpQ3ltdnBxRjdR?oc=5",
-   "fecha": "2026-12-10T15:00:00-03:00",
+   "titulo": "Consumer Prices Fall in November as Core Inflation Rises",
+   "resumen": "Consumer prices dipped in November, pulled down by a steep fall in gasoline prices. The consumer price index, the government’s primary measure of inflation, declined 0.1 percent in November compared with a month earlier, the Department of Labor said Thursday. The post Deflation: Consumer Prices Fell in November appeared first on Breitbart .",
+   "fuente": "Hardware Retailing",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQM0RRUDdqQlVVbDdnVUNndkdEOGt2N3huaTIwUklaQUREdmI5V2tuTTEzQW1taTJ2amVOWGNRa1JZM3pTSTFkdjBxYWh5SGN5YmlZb3M4VzZ1T3dlQWk4LVJGQ1JLaXFXcGRDQjRHNUIxblpGbDE1Zzd5emgzakx1VW95SHItTGxiNDlZRks4M3g?oc=5",
+   "fecha": "2026-12-10T20:03:45-03:00",
    "fuentes": [
-    "New Age BD",
-    "Daily Times Of Bangladesh",
-    "bdnews24.com",
-    "The Business Standard",
-    "Jagonews24"
-   ],
-   "otros_titulos": [
-    "Tariff cuts could lift GDP growth",
-    "Rational tariff cuts could raise revenue, GDP growth: commerce minister",
-    "Reducing tariffs to reasonable levels could boost revenue, GDP growth: Commerce minister",
-    "Rational tariff cuts can boost revenue, GDP growth: Muktadir"
-   ],
-   "id": "5a6502ab8d",
-   "tema": "economia",
-   "calor": 0.479,
-   "puntaje": 0.6487
-  },
-  {
-   "titulo": "Consumer price index eases, providing first inflation relief in five months",
-   "resumen": "",
-   "fuente": "Scotsman Guide",
-   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQQkY2ekFPNFJxTUZXem9ybzJSbUNsTW5acjRGdHF1eWR6ZzIyWkhlVm5BS3N3bEFlR3E5Sm9JaFpyUzJmTFpkNndOTVpUeWtqMFdhakxDM2NpNDVrbnpoRkhUTlNxY0VsZGVPdnlpUVo5RDFlMXhRREc5VGwwVG9Gd0R0Q2wyRmtROXplVDV6akZ3ZGRSQjRxbldzU1Yxcks0M2swV08wOTFkVWVHMndv?oc=5",
-   "fecha": "2026-12-10T18:04:13-03:00",
-   "fuentes": [
-    "Scotsman Guide",
-    "American Journal of Transportation",
+    "Hardware Retailing",
+    "New Jersey Business & Industry Association",
+    "WSJ",
+    "NewsCord",
+    "ConstructConnect News",
+    "Bloomberg",
     "Advisor Perspectives",
+    "The Times of India",
+    "Moomoo",
+    "Briefs Finance",
+    "Modern Ghana",
+    "Central Oregon Daily",
+    "NewsNation",
+    "Breitbart",
+    "NPR",
+    "The State",
+    "Fox Business",
     "CNN"
    ],
    "otros_titulos": [
-    "Transportation Consumer Price Index – November 2026",
-    "Inside the Consumer Price Index: November 2026",
-    "Consumer prices fell in November for first time in five months, but inflation isn’t going away"
+    "Inflation Eases in November as Gasoline Prices Dip",
+    "Inflation Was 3.7% in November, Helped by Falling Gas Prices",
+    "U.S. CPI Rises 3.7% in November as Prices Fall 0.1% Monthly, Fed Warns Inflation Too High: 24 outlets compared",
+    "November CPI Falls as Energy Prices Drop, but Core Inflation Persists"
    ],
-   "id": "37c6fde143",
+   "id": "21ec09287f",
    "tema": "economia",
    "calor": 0.0,
-   "puntaje": 0.6426
-  },
-  {
-   "titulo": "Inflation remained high last month even as gas prices fell, presenting a challenge for Fed",
-   "resumen": "",
-   "fuente": "The Frederick News-Post",
-   "link": "https://news.google.com/rss/articles/CBMipgJBVV95cUxQZENRdVBRYU93aHBOdUg0Ti1SV0VrcWJMdFJ3aXdhSl9HVlRVWE15S1FWYTdiQzdZQVVaWEpmUFlhVzlmekdCOGI3cVBvYXVJREJ1OURqZkFrcDg4R1Z4VUJuV1g3cHZUTE9DR3BlRFhxTXRhMmhEb1VkOXhaWFh2VXFEcEgyUXZEZk4tWktISWJ5R21PVnZ6MG1GTlE3d3NkUUd3aGpDWnBWV21nMVIyMVp1YjRrNGg0UWxvQXBNT0dKelFfb1diUUlTbTFQbkJxWGhucFVOMHo2TnFIQ2lnVDhfZ3hxSE1rcl9uMEZSYklGaC1ha2FOb3VpS2tpVjVfR2I2QldEbmNIcEFNWDhnc0g0ai1rOURzSHNFUXBFcXVSUGI0a3c?oc=5",
-   "fecha": "2026-12-10T13:30:00-03:00",
-   "fuentes": [
-    "The Frederick News-Post",
-    "RiverBender.com",
-    "PBS",
-    "Global News",
-    "Transport Topics",
-    "niagara-gazette.com",
-    "WSOC TV",
-    "BNN Bloomberg",
-    "NewsNation",
-    "Boulder Daily Camera",
-    "The Morning Call",
-    "Scranton Times-Tribune",
-    "Hartford Courant",
-    "Reading Eagle",
-    "WV News",
-    "Inquirer.com",
-    "Toledo Blade"
-   ],
-   "otros_titulos": [
-    "Inflation remained high last month even as gas prices fell, presenting a challenge for Fed",
-    "Inflation stayed high last month even as gas prices eased, keeping the Federal Reserve on alert",
-    "U.S. inflation remained high last month even as gas prices fell",
-    "Inflation remains high even as gas prices fall"
-   ],
-   "id": "6ffd7f1554",
-   "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.6386
+   "puntaje": 0.713
   },
   {
    "titulo": "What to know if lawmakers can’t avert a government shutdown",
    "resumen": "",
    "fuente": "The Washington Post",
    "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQeTZQWDhrZl84cXR5SEN2TTNlUzF2SXhpd1gtbEdXUWhnVGp4aHRmakZXa1NWSV8tNjJNRXJ1WENwbFItSm1CSUNRSzJMRHpnZG1DcmppUXZHb0FrSGhtbldaMVMxWXJaeWg5ZlQ2UFdHVGg0MjNqZnlFN2c1X0gxNkJUenkzckxhZWFSVms3MDFpWTVaNTAxSWZERXdEWHhuX1BKY245Ylc?oc=5",
-   "fecha": "2026-12-10T19:21:50-03:00",
+   "fecha": "2026-12-10T20:51:50-03:00",
    "fuentes": [
     "The Washington Post",
     "Fast Company",
@@ -687,32 +599,103 @@
    ],
    "id": "d3509256f5",
    "tema": "politica",
-   "calor": 0.0,
-   "puntaje": 0.6251
+   "calor": 0.413,
+   "puntaje": 0.7112
   },
   {
-   "titulo": "Senate poised to pass bill to avoid shutdown before midnight Friday deadline",
+   "titulo": "Congress races to avert government shutdown as Friday deadline looms",
    "resumen": "",
-   "fuente": "firstcoastnews.com",
-   "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPVzdGVDVCMGNZXzVwN3dIZHc1NHZXYlBIYzVvblFxeklURDVpZWFxaW44cG92Q1F1bVUzQmZwUkRJb0s2d2ZCQm94bHgtS3JzNlJWeFE4bC1hNG1va1BtWjdobTZrVnJPZUJQc3BBQlVScE5SZVN3QkxSMy02VzNYYjJjd1YycGtMZWk4ZzJweEpPZlZISDFkdV9XX2FfTEFiVXNTZVpFU0hVR29CaE5YMlczV1pXcGZKcG1UdUM4WThQX09KcHRHdWYtUThpRkYyYnlaOV9ickxINDdqMW9INHNwNUNIb1ZYcTRGb1dacENkQlNwZUcwMWFaS3lJOEpGY09GOWdZdnA?oc=5",
-   "fecha": "2026-12-10T19:19:09-03:00",
+   "fuente": "cbs19.tv",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPYUhTS1d4SHMxLUY1c2ZhbzR3MW80djR4SGIxSmFBU0xmaTYtcF8ydE5LSy1fMW00dy1KNC1PdlBlbmg4eTF4bzhLMm1uMllvelktUmxpU1BPbHIwVkg4bXZCMlVJTm5aWlQ3WkN2UnlDbmEzajQxT253eUVZcF9RanJmYm1qUzNyQjg3RmRybFJKbHZ2NnJZa0Vzc2czNWlvOHc?oc=5",
+   "fecha": "2026-12-10T20:07:46-03:00",
    "fuentes": [
-    "firstcoastnews.com",
-    "The Washington Post",
-    "KGW",
-    "East Bay Times",
-    "WSLS"
+    "cbs19.tv",
+    "TribLIVE.com",
+    "Maine AFL-CIO",
+    "WITF",
+    "Fox News",
+    "WUSA9"
    ],
    "otros_titulos": [
-    "Senate poised to pass bill to avoid shutdown before midnight Friday deadline",
-    "Lawmakers scramble to pass funding bill to avoid government shutdown",
-    "Senate poised to pass bill to avoid shutdown before midnight Friday deadline",
-    "Senate poised to pass bill to avoid shutdown before midnight Friday deadline"
+    "McCormick backs House stopgap bill to avert Friday government shutdown",
+    "AFGE Urges Congress to Avert Government Shutdown, Overturn Federal Worker Pay Freeze",
+    "Sen. McCormick ‘will never support’ a government shutdown as deadline looms",
+    "WATCH: Lawmakers downplay government shutdown fears as funding deadline looms"
    ],
-   "id": "6187cf3ac4",
+   "id": "8d8a3983c2",
    "tema": "politica",
+   "calor": 0.444,
+   "puntaje": 0.7071
+  },
+  {
+   "titulo": "White House touts economic growth, lower gas prices, cooling inflation",
+   "resumen": "",
+   "fuente": "KSNV",
+   "link": "https://news.google.com/rss/articles/CBMipgJBVV95cUxPQl92LUd1U2gtQ3BDdldHNEZ3cWx3RWJ3NDdiN3IyUi1rNndtanFHSG5maE5tZ0tSSlZOaTJmdHNySW1lOXJ5VVpLNzY1YUltYXVUMk4yRGNIZ0JJQS1MVEVYc0RGNnk0a0Q5eHR5eHhtekhNQ1NrNmdZbEJLU3d3WGE3MEw1QW9GRWtSS3lqb1VXTXhxTVhwaTA0ZjczLXRDRV9tVzNkM2ExR0tCMjdkTTNjOE4zbnhHTmtSa3BVMEttS1VtMmFfSGpKY2wtMkR0WXExZE5HNUNfUE80MnlxNHRaU0dBQXJOby1qTFJFY1NJcEJpNFdVM1hVWS1JUjV0ZUNGdFUwWDV4UFhieXBYSXZsV1Z4aGJCZzhLNEQ5SWFsUW05UGc?oc=5",
+   "fecha": "2026-12-10T19:17:36-03:00",
+   "fuentes": [
+    "KSNV",
+    "KVAL",
+    "KTUL",
+    "WLOS",
+    "WCYB",
+    "The National News Desk",
+    "Inspenet"
+   ],
+   "otros_titulos": [
+    "White House touts economic growth, lower gas prices, cooling inflation",
+    "White House touts economic growth, lower gas prices, cooling inflation",
+    "White House touts economic growth, lower gas prices, cooling inflation",
+    "White House touts economic growth, lower gas prices, cooling inflation"
+   ],
+   "id": "d2ac77e0ec",
+   "tema": "economia",
    "calor": 0.0,
-   "puntaje": 0.6245
+   "puntaje": 0.7022
+  },
+  {
+   "titulo": "Dana Perino: AOC is much more self-aware than Kamala Harris",
+   "resumen": "",
+   "fuente": "Fox News",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1SQzFGXy1EZGZjQm9tbkpHY29Ha09kbDZxYzdQM19tYVJoODFHYkhNcXB2cU1zYXNrbU9XSHVlV3R4R0tCcGhyeGNpcmZoOE40TEx2RGV3?oc=5",
+   "fecha": "2026-12-10T21:04:19-03:00",
+   "fuentes": [
+    "Fox News",
+    "Political Wire",
+    "Tori News",
+    "Townhall"
+   ],
+   "otros_titulos": [
+    "The Case for Kamala Harris in 2028",
+    "Kamala Harris Backs AOC for U.S. Senate Seat",
+    "AOC: No Surprise"
+   ],
+   "id": "d6c2a18e1e",
+   "tema": "democratas",
+   "calor": 0.105,
+   "puntaje": 0.6965
+  },
+  {
+   "titulo": "Trump Administration Returns to the Supreme Court Over TPS for Venezuelans",
+   "resumen": "The Trump administration urged the Supreme Court on Thursday to halt a federal appeals court’s ruling earlier this week that would force them to revive temporary protected status for Venezuela, despite the high court ruling earlier this year that the administration’s termination of TPS is largely unreviewable by courts. The U.S. Court of Appeals for […]",
+   "fuente": "NOTUS",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1QQmJaa3V3ZlRhWkdLcGc0X0ZDLUV0eHA2a2JXQ215WXhEUXR1eGFMek1KWmZHb3QtSDBHcVpaMG5HOTRmU29QMWQ2ekZYUVdJcF9aOXFMTmhTcFkyZmRVMkZoZzV1MGZtazZEdmxSenUxcHc?oc=5",
+   "fecha": "2026-12-10T20:16:13-03:00",
+   "fuentes": [
+    "NOTUS",
+    "Washington Examiner",
+    "CNN",
+    "CUToday"
+   ],
+   "otros_titulos": [
+    "Trump administration asks Supreme Court to strike federal court’s revival of TPS for Venezuela",
+    "Trump urges Supreme Court to halt humanitarian protections for Venezuelans",
+    "Trump Administration Asks Supreme Court To Exempt National Banks From State Escrow Interest Laws"
+   ],
+   "id": "08bb6fa934",
+   "tema": "politica",
+   "calor": 0.635,
+   "puntaje": 0.6873
   },
   {
    "titulo": "Trump administration seeks to bar children of some immigrants from Head Start programs",
@@ -736,51 +719,601 @@
    ],
    "id": "f7c965f725",
    "tema": "inmigracion",
-   "calor": 0.292,
-   "puntaje": 0.6229
+   "calor": 0.635,
+   "puntaje": 0.674
   },
   {
-   "titulo": "Gas Prices Plunge Under Trump Energy Agenda",
+   "titulo": "Inflation remained high despite retreating gas prices, challenger consumers and the Fed",
    "resumen": "",
-   "fuente": "Mirage News",
-   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxORms1YV9uczU3M0QwY1pWcEN3dTJtS0Vnd1dWelBScUp1Y0kweE4yUjFLZklFbXprLXhUNzhIUTQ2azZTV2JKcVZMRkZZX3lLYVBXejd2LW13MlpEZy0xTTVvd2FoYlEwN2hMdHJxWGpWSVBfUEVocVEyZVpPbWh0TG9sWXpFdw?oc=5",
-   "fecha": "2026-12-10T17:52:00-03:00",
+   "fuente": "The Iola Register",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOSnh4WXE0YlN6c1JqYXdVUVNrTHIyOEozSTg1aWNwNXh6T3RZX045aVJ6WXJtejR6Q3VQT0hyZ1JFNWFRS3NjUlZ4b2V0SmU0QWNrTXZRMUktRXdUb2RWT2VXX3Q0N3JjQXAzZkR5S0x0M05wNGxOVk1Ud2FtdG5sT0RtblhIMzBIVGlvc1UwN2ppNHViMy0zdUF3eUR4bzVsQjBxcmNtNTNkdTVZX295OWhQbmFrT29qSlJwZnlhRXpyTDhSZ3ZnOExpNG9FdGM?oc=5",
+   "fecha": "2026-12-10T17:07:19-03:00",
    "fuentes": [
-    "Mirage News",
-    "The White House (.gov)"
+    "The Iola Register",
+    "Castanet",
+    "News-Press NOW",
+    "The Killeen Daily Herald",
+    "Oskaloosa Herald",
+    "KSAT",
+    "WGAU Radio | Athens, GA",
+    "Goshen News",
+    "The Frederick News-Post",
+    "RiverBender.com",
+    "The Journal Gazette",
+    "Global News",
+    "niagara-gazette.com",
+    "WSOC TV",
+    "BNN Bloomberg",
+    "NewsNation",
+    "WTKR",
+    "News Channel 5 Nashville",
+    "NBC26",
+    "FOX 13 News Utah",
+    "The Morning Call",
+    "Scranton Times-Tribune",
+    "Hartford Courant",
+    "NBC4 Washington",
+    "Spectrum News",
+    "WJBF"
    ],
    "otros_titulos": [
-    "Gas Prices Plunge as President Trump’s Energy Dominance Agenda Delivers Real Relief"
+    "Inflation remained high last month despite retreating gas prices, challenging consumers and the Fed",
+    "Inflation remained high last month despite retreating gas prices, challenging consumers and the Fed",
+    "Inflation remained high last month despite retreating gas prices, challenging consumers and the Fed",
+    "Inflation remained high last month despite retreating gas prices, challenging consumers and the Fed"
    ],
-   "id": "6bb824beaf",
+   "id": "930f412aac",
    "tema": "economia",
-   "calor": 0.5,
-   "puntaje": 0.6197
+   "calor": 0.0,
+   "puntaje": 0.6718
   },
   {
-   "titulo": "AFGE Urges Congress to Avert Government Shutdown, Overturn Federal Worker Pay Freeze",
+   "titulo": "Trump Impeachment Vote Fails as Jeffries, Democratic Leaders Vote “Present”",
    "resumen": "",
-   "fuente": "Maine AFL-CIO",
-   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQWC1EZXZfblNYcGZLNjQ3bXdmVG4tclVYVlNsMzN0Q1E2RjlJdFJINFRhX2dDV3IyeEFwRDJjaWVLaGltRmJ4b0g0M0tPR0hLdGtUVEFaMXhLNmVxc0lSLVY5aWk3Zmg4WUZuamxvM2FWd09nVGN3OXRRb3RFb1NpT25GRE85ZF82cE5WSmNBVXZBRkU1MzFXLWRHTkJvdDA0OEdnZVpNZUdQWGhPUGc?oc=5",
-   "fecha": "2026-12-10T18:57:49-03:00",
+   "fuente": "Truthout",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQUldkT3FmeHZzc18wczI1RmxqQnVCOE8yVnpOU1pxaXhVRGZYV1RoRG54XzQ3UzZ4em9DVU1aMVFoX0MzQ0UzWTZxU2xQMzdvbU9hd1IwelVibFJkSTBaMU11YUJTR3FWSHQwYTFINV9FWW5vME9PVUlGZHhXa0h0Mlk2ajcxdXdXSkJsRFFKZnVhR1ZZZjVtZjR3c0JlbC11eS1nSGNR?oc=5",
+   "fecha": "2026-12-10T18:34:39-03:00",
    "fuentes": [
-    "Maine AFL-CIO",
-    "9News",
-    "Sacramento Bee",
-    "13newsnow.com",
-    "FOX 5 DC",
-    "CBS News"
+    "Truthout"
+   ],
+   "otros_titulos": [],
+   "id": "8982708c3d",
+   "tema": "democratas",
+   "calor": 1.0,
+   "puntaje": 0.6605
+  },
+  {
+   "titulo": "Inflation stayed elevated in November, CPI report shows & other stories | Searched",
+   "resumen": "",
+   "fuente": "Modern Ghana",
+   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE12Ung2dVBYOFhacFV4THI0bC1UUkdtYjVEWEVVMk0wSWdzUjBkSEM3aTlIb1VEbndaa2xQeTNCbjc2UEppeDZvLVN6TW1SWG9rcndzSU1UNGhLOC1fRm9V0gFcQVVfeXFMT1RQb1BzREc3Q0RLTjBvaGpOSTUtWExTYmtEb0NoUlQ4RDJnNFE4T3RYZG9zbE9panhSQ1hRbGxaazkxV1NHdWhGdWRjd0xKVXd5YzFTZmFEbnVEYnA?oc=5",
+   "fecha": "2026-12-10T19:50:00-03:00",
+   "fuentes": [
+    "Modern Ghana",
+    "ABC News - Breaking News, Latest News and Videos",
+    "Fox Business",
+    "Morningstar",
+    "Yahoo Finance"
    ],
    "otros_titulos": [
-    "Congress races to avoid government shutdown",
-    "Divided US Congress eyes temporary funding to avert government shutdown",
-    "Congress works to avoid government shutdown",
-    "Government shutdown 2026: Congress scrambles to avert Friday deadline"
+    "Video Inflation stayed elevated in November, CPI report shows & other stories - ABC News",
+    "Consumer prices dip in November but remain elevated over the last year, CPI report shows",
+    "November CPI Report Shows Inflation at a 3.7% Annual Rate",
+    "November CPI report shows mixed inflation picture"
    ],
-   "id": "872937dc27",
+   "id": "601253d2ce",
+   "tema": "economia",
+   "calor": 0.0,
+   "puntaje": 0.6565
+  },
+  {
+   "titulo": "Maxine Waters elected chair of House Financial Services Committee",
+   "resumen": "",
+   "fuente": "CNN",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPSFNYNkdTSk5FeThQdVBOQWFQNjBUZ0puTkgyX2FwQXIzYlhPZFhZRklZM0VKYWFzbUQzbnBHU2RSQjdWOEwwQzFFOVI3RFJyY2QySG5UckN6c1czM25fbU1samljWFNHS1ZmQzR6Tjl4SWpmS19GajhNbmVmX3NBY3N0MHR3T1U3U0E?oc=5",
+   "fecha": "2026-12-10T19:02:06-03:00",
+   "fuentes": [
+    "CNN",
+    "Bitcoin Magazine"
+   ],
+   "otros_titulos": [
+    "Maxine Waters Wins House Financial Services Gavel 153-107 as Democrats Target Trump Crypto Deals"
+   ],
+   "id": "45f11dc89d",
+   "tema": "politica",
+   "calor": 0.889,
+   "puntaje": 0.6541
+  },
+  {
+   "titulo": "CT Supreme Court hears arguments on charter school special ed costs",
+   "resumen": "",
+   "fuente": "CT Mirror",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPVmVSVDE5Q253TjdjaE1vcUQyaV9LbnBhdE12ZGE3VEdvcHIwOU5vUDNLQ01ZUS1ia2pUYm5FWkJINU9ueGVjbEthQVhqQnZOOFNGYnFpRVZxV0Q5aTcyREpXa1M3YjZPY1dMWE1wdnd3X2laT0UyUlZkUXBBb2I2ckk5SzQzXzYzaFlRTmhvYXotcEs4azk1UFZWOGxGTWVjMWR2T29B?oc=5",
+   "fecha": "2026-12-10T19:59:21-03:00",
+   "fuentes": [
+    "CT Mirror",
+    "CT Insider",
+    "New Haven Register",
+    "Davis Vanguard",
+    "Hartford Courant"
+   ],
+   "otros_titulos": [
+    "Connecticut Supreme Court hears special education funding fight today",
+    "Connecticut Supreme Court hears special education funding fight today",
+    "Tennessee Supreme Court Hears Arguments on Media Access to Executions",
+    "What constitutes ‘reasonable costs’? CT Supreme Court to hear special education funding case"
+   ],
+   "id": "f5d3f1fbfc",
+   "tema": "cultura",
+   "calor": 0.413,
+   "puntaje": 0.6466
+  },
+  {
+   "titulo": "Mamdani, City Council strike deal on NYC Amazon delivery rules",
+   "resumen": "",
+   "fuente": "ABC7 New York",
+   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1SbkVRaUJnQ2RmU1MxTmdodmVTNlJGaVI0dnJJRzlVRTgzRHFfZGZpbUxaWVpHY0pCdi1oRFhwcGc1Ni1wUU1nME9rdndaY0U?oc=5",
+   "fecha": "2026-12-10T20:30:17-03:00",
+   "fuentes": [
+    "ABC7 New York",
+    "amNewYork",
+    "PoliticsNY",
+    "WSJ",
+    "Investing.com",
+    "ABC News - Breaking News, Latest News and Videos",
+    "New York Daily News",
+    "Fox Business",
+    "Yahoo! Finance Canada",
+    "The New York Times",
+    "Benzinga",
+    "The City Reporter"
+   ],
+   "otros_titulos": [
+    "Delivery Protection Act: Amazon faces new rules on NYC deliveries as Council sets vote on Mamdani-backed bill",
+    "Delivery Protection Act: Amazon faces new rules on NYC deliveries as Council sets vote on Mamdani-backed bill",
+    "Mamdani and NYC Council Agree on Bill Set to Upend Amazon Delivery Business",
+    "Mamdani, council strike deal to reshape Amazon’s New York deliveries"
+   ],
+   "id": "e7a105ed1f",
+   "tema": "democratas",
+   "calor": 0.381,
+   "puntaje": 0.6437
+  },
+  {
+   "titulo": "Watch Rahm Emanuel Slams Trump White House on Nvidia Scandal, Corruption",
+   "resumen": "",
+   "fuente": "Bloomberg",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOMm14RzZVZXgtSkRncmJwdGhfdGlFeDhxMGtFWlNSN3gtWDRUWmlVemJ5NHVGMS0wd3M2c2NhVkdRSDk3QjktdFAxbDNWVlJKVHkwZWFoZkVOQ2U5U0xFYTdZWWdILU1xMXg3Q2NvZlg0TlU2aDAtWmRKcmhzVWRaTHcwU244ZlBFR1hmekJZbG1DamtPR1dGTEw0YjFZYnh5dmJpTnVyTmpfQQ?oc=5",
+   "fecha": "2026-12-10T17:05:31-03:00",
+   "fuentes": [
+    "Bloomberg"
+   ],
+   "otros_titulos": [],
+   "id": "659240a860",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.6425
+  },
+  {
+   "titulo": "Fed's Warsh doesn't want to take on his board, Trump says",
+   "resumen": "",
+   "fuente": "Reuters",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOS0VCVVNCdWtJdTE2VlBwVmF1c1dxMjJWSGY4NkVuLUVSMkw0N3lNVEYzSGdzUExwaU5QZDVFOVdXOUVJcktZVXVfQWtkTXVsaHlOem1nV1JjeGhrWGtLRThYV2hsRFh0Q1lnazh4NzRaMEZGYnZYdUdleEZjQWJvSUROX2xsRFFFeGxqNTl2UUQ3NXVNbktucQ?oc=5",
+   "fecha": "2026-12-10T17:39:01-03:00",
+   "fuentes": [
+    "Reuters",
+    "Fox Business",
+    "CNN",
+    "CNBC"
+   ],
+   "otros_titulos": [
+    "Trump chastises Fed chair after interest rate hike: 'He doesn't want to take on the board'",
+    "Trump implies Warsh doesn’t have the ‘courage’ to stand up to the Fed board",
+    "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’"
+   ],
+   "id": "35d4493958",
+   "tema": "economia",
+   "calor": 0.635,
+   "puntaje": 0.6396
+  },
+  {
+   "titulo": "Fed Raises Rates as Cramer Warns Hikes Won't Fix Tariff and Oil Inflation",
+   "resumen": "",
+   "fuente": "Briefs Finance",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNQXluUFRoWnFYcWVwanFESGZEU0s4QjN0QldWRGhaR0RIU3hGb3RDVjFLVXVHOEpRQzhQeG4xemhwSnhMSGpLX3ZSQm15VElBVVBCLVFJZjZiRlBnNTFvelllZS1kVHRJencxcmxVby01eHZUZjg0QWp3WkdYVVdFY0hMdElsZFcwdGozaDgxa0xQdw?oc=5",
+   "fecha": "2026-12-10T18:33:00-03:00",
+   "fuentes": [
+    "Briefs Finance",
+    "DW.com"
+   ],
+   "otros_titulos": [
+    "Trump says the Fed is hurting the US economy after it raises rates and signals more hikes"
+   ],
+   "id": "8b9a26b2ee",
+   "tema": "economia",
+   "calor": 0.635,
+   "puntaje": 0.6388
+  },
+  {
+   "titulo": "Race to Replace Schumer: Trump says 'Bartender' AOC Could Win",
+   "resumen": "",
+   "fuente": "The South Shore Press",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQOWUyc2QweEV0MmhDcnIzYlRnVmF1Z0tyU01zNTBzX3FFcWhtdU1waF9Ibm9TcWhzSlMxWThid0U1ajhtUXNmcFVJZzV6LWdZOHk3M1FfdElqOTRCdlNCQk9HRGw2VDVXZTcxYzE5RnVSWW5iMzFENUc0TGdyY3ZTQ1cyamVMeVRtc1VzWVBBNEJzNEpjZE9MS2JVc3hmNl95Y2RaX0JFRlk?oc=5",
+   "fecha": "2026-12-10T16:30:27-03:00",
+   "fuentes": [
+    "The South Shore Press",
+    "Silver Bulletin"
+   ],
+   "otros_titulos": [
+    "The B team can’t replace AOC"
+   ],
+   "id": "a573c6ba60",
+   "tema": "democratas",
+   "calor": 0.994,
+   "puntaje": 0.637
+  },
+  {
+   "titulo": "Trump says he wants to change ICE's name to 'NICE'",
+   "resumen": "",
+   "fuente": "WSBT",
+   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPQWVUSmlYSXhOOVBFRXpBVGFVQlhrOWlvQzlaX0hieGZwWDZWeDlLRmZyYXFCb08ydno1QnVnQXlSbE5uMlZ0VnlPUUxuTmF1NXY3RDFNekRiSkFvc0dfNklpZ3cyTk41LTQ1N1Z0MG84QXQ5OVBKbnNKQlpvMmRPNzdoXzZDUXVUa2RzandDbkZlN0I1TS1BU21WRXZZeHhjWlBGLS1XXzh6UUFpSjI2UndNRWtUdmQ4d2dsRkZBeVV5cWpxWkU3YWVjMmJnbUNWbjVwMQ?oc=5",
+   "fecha": "2026-12-10T17:54:18-03:00",
+   "fuentes": [
+    "WSBT",
+    "KTVE – myarklamiss.com – Your ArkLaMiss News Source",
+    "The Hill"
+   ],
+   "otros_titulos": [
+    "Trump floats renaming ICE to ‘NICE’",
+    "Trump floats renaming ICE to ‘NICE’"
+   ],
+   "id": "2483318035",
+   "tema": "inmigracion",
+   "calor": 0.635,
+   "puntaje": 0.6365
+  },
+  {
+   "titulo": "House sends permitting bill changes to Trump's desk",
+   "resumen": "{beacon} Energy & Environment Energy & Environment The Big Story House sends permitting bill changes to Trump's desk The House has passed a bill that would tweak a major new bipartisan permitting law in an attempt to mitigate tribal concerns. © Jacqueline Martin, Associated Press The passage by voice vote sends the matter to...",
+   "fuente": "The Hill",
+   "link": "https://thehill.com/newsletters/energy-environment/6273477-house-sends-permitting-bill-changes-to-trumps-desk/",
+   "fecha": "2026-12-10T20:23:30-03:00",
+   "fuentes": [
+    "The Hill"
+   ],
+   "otros_titulos": [],
+   "id": "ea3a925ea0",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.6353
+  },
+  {
+   "titulo": "November Inflation Dipped Slightly, Annual Inflation Still Running Hot",
+   "resumen": "",
+   "fuente": "The American Conservative",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQMmVJOTVlSlZ6aTNwZTZHQjR3VkFPTFpNVmtQeXhsTnJXY1dJRElmWTRGYnRVcU10OWZrXzJGOU5RWmJaaW9adm42Ykg5ak56TEhSR3VLWUlRYW5iUjdKd3B4NE9BMlNwWnNENzhEWWtKT2tOcXlYTU9IUWJ5Z1dTeXZuOFFOWDhvTEc3ZjF4cGZXZ0M2VVNKX3pyNG44dXNlY1FLVXd2SlU3TVV1M25v?oc=5",
+   "fecha": "2026-12-10T18:25:00-03:00",
+   "fuentes": [
+    "The American Conservative",
+    "Yahoo Finance",
+    "Seeking Alpha",
+    "The Hill"
+   ],
+   "otros_titulos": [
+    "Inflation Dipped Slightly in November All Thanks to “Cheaper” Gas Prices",
+    "November CPI: Headline Inflation Still Hot Despite Lower Energy Prices (DJI)",
+    "Inflation dipped slightly to 3.7 percent in November, in line with expectations"
+   ],
+   "id": "1af2e73eca",
+   "tema": "economia",
+   "calor": 0.0,
+   "puntaje": 0.63
+  },
+  {
+   "titulo": "Dem who questioned Jensen Huang: Trump admin is not taking Nvidia scandal seriously",
+   "resumen": "",
+   "fuente": "CNN",
+   "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNOEN1aTJHcU5xbHlNRE9yWF9wNWlaZXBINWlhY3hleEZ5NVcwaDVSX3FuUmx5NHZPcmxKNHM4VDBCWWRtSjBUX2pVSW9mdWJYSG5WQnI4SmdTRXRvUDZkdzdVR3NQRXR1YUdYRU5CZlJhODI4eUJxMzYzc0JGWnZCazBaTlJBbGp0eDlGZmdNTHMtdDZKbDBZWXpYWkpTOUdJOU81b0NMNWlPZXpXMTB5bFItV3ByRVlsQU1zN1gwbmc0d0lDRC1PRS1qZzlkdFJjci11N1djZzM4MDZoNHFaU2RzUQ?oc=5",
+   "fecha": "2026-12-10T19:55:20-03:00",
+   "fuentes": [
+    "CNN"
+   ],
+   "otros_titulos": [],
+   "id": "02cdef5752",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.6288
+  },
+  {
+   "titulo": "Republicans Opposed to Nvidia’s Jensen Huang Mark a New Divide Within the Party",
+   "resumen": "The scrutiny of Nvidia and the Trump administration by Republicans marks a break in the party.",
+   "fuente": "The New York Times",
+   "link": "https://www.nytimes.com/2026/12/10/us/politics/nvidia-huang-republicans-trump-rubio.html",
+   "fecha": "2026-12-10T20:01:44-03:00",
+   "fuentes": [
+    "The New York Times"
+   ],
+   "otros_titulos": [],
+   "id": "a840ab3ef7",
+   "tema": "politica",
+   "calor": 0.952,
+   "puntaje": 0.6207
+  },
+  {
+   "titulo": "Trump ally Larry Ellison battered by lawmakers' fraud allegations over VA health records work",
+   "resumen": "",
+   "fuente": "Politico",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQWjlqbXo2WWZUWWNZQ01uN1FERUFrSnNiWDFRUkE3YVNkd0pxdWRTY2ZLeTAwYjlRY1NyTHh5RGtneDlsZEpyS1dSTm5pUHBmMmJJS2ZnLTBYVFIyelRoWURleDFvS2ZaMFVxQ0p1SVd5aGw4N3F5dGZ5LUdfWVhTeVlhTUx5clZJd3Z0Y0pSZi1OSXY0ZGI5VHBodmJDX2dyLTlIUjh4eXZjUmNfZmlWUThNeE1Vb28zUTg5YW8yNTA3MnpGcjNaRGZnS0xfdnluQTBBV1V6Q0JLZw?oc=5",
+   "fecha": "2026-12-10T20:33:00-03:00",
+   "fuentes": [
+    "Politico"
+   ],
+   "otros_titulos": [],
+   "id": "109316b5de",
+   "tema": "politica",
+   "calor": 0.635,
+   "puntaje": 0.6179
+  },
+  {
+   "titulo": "Holiday travel at Seattle airport faces uncertainty amid looming government shutdown",
+   "resumen": "",
+   "fuente": "FOX 13 Seattle",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPQW1uUVdLTGtvNHdBMm9lNGQycERCMndWLUVJYzRjY3RNdEJrZWM3SHFldnhUX3h4WldTMWVsNGoxclpGQWxqbTdpRDZxenViUU5EcE5JOTNXS0RYUjVOelU5V0ZQZmhUUF94Y3B0TmFQY3NZamlxVk9zTnQyaEc0T3pZMnEza1RBc204amJOWFhvRFQ4UGRCX055LS1zMjExckg2OF9EdUVOMUtxVHItMEI0Q3lPZ9IBuwFBVV95cUxOZ1R1Z1ExcnlKclVjLVprUDd6RDJaLUZrSm9YckVPZXZ2N1ZGa05Ma1d3ZXlqYTZBb1N2TEpHME1DV1hVUk1HQ3ZHVGdiNDJIaE1tOElyQWJPa0hGMTlKeWVReGdZMHNVNFV5Zlo2R19pQXkzaXctdVRzb2MwVFUwSHljWFk5M3VDWWl5a2FmeWhCVnJGZmVCaEpEVXo3R3pEblQxRWRod2lieU9hRG91bmlvU002NDJHdWNr?oc=5",
+   "fecha": "2026-12-10T20:00:50-03:00",
+   "fuentes": [
+    "FOX 13 Seattle",
+    "WBNG",
+    "Independent Voter News",
+    "Yahoo",
+    "Hotel Dive",
+    "Atlanta News First"
+   ],
+   "otros_titulos": [
+    "Potential government shutdown raises concerns over holiday travel",
+    "Will a Government Shutdown Affect Holiday Travel?",
+    "How a government shutdown could affect holiday travel",
+    "Looming government shutdown could impact holiday travel"
+   ],
+   "id": "8a486b9b2d",
    "tema": "politica",
    "calor": 0.0,
-   "puntaje": 0.6195
+   "puntaje": 0.6167
+  },
+  {
+   "titulo": "The New York Times. . President Trump was made an honorary special agent at the FBI National Academy graduation ceremony on Thursday, roughly four years after the agency searched his Mar-a-Lago estate as part of an investigation into classified documents. https://nytimes.visitlink.me/-mhrTV",
+   "resumen": "In remarks to F.B.I. agents, President Trump received an honorary badge, said violent criminals are born that way and brushed off the results of the midterm elections.",
+   "fuente": "Facebook",
+   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPX0F2aERZVTdMTkFLOC1OdU1kM2lvcXpfS2JabXlhMzU2WlltYkg3Q0VIWEVtMFcxczhpdTMtSUY3SDN2V3lXOXZyZ3YyUF9ITWgtYXA5OHNEemtOT3FHeU9TenFqTEdYMnhlRkU3anhGUmZUODQwMEF6VGJoRnctZjVzc1FwWDFZUkM3TGhQS010WjNMbkNfaUVsRVdRWW05YjdUcGgzYjdKSVRXaTJ3aS12S09MeTNLMjBydnZ4SE91VEVNWWJob2pHWjJGWVdWNEgyRg?oc=5",
+   "fecha": "2026-12-10T19:30:02-03:00",
+   "fuentes": [
+    "Facebook",
+    "ABC News - Breaking News, Latest News and Videos",
+    "The New York Times"
+   ],
+   "otros_titulos": [
+    "Trump made honorary FBI agent as he visits Quantico - ABC News",
+    "Special Agent Trump: At F.B.I., a President Eager for Titles Gains Another"
+   ],
+   "id": "32414a147e",
+   "tema": "politica",
+   "calor": 0.635,
+   "puntaje": 0.6165
+  },
+  {
+   "titulo": "The Latest: Trump's plan to fund DC projects with TikTok settlement outrages critics",
+   "resumen": "",
+   "fuente": "The Washington Post",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOR0l3YnRmeDNmUEh4WFEzbXlUMXlKUlZyaXZMS3Q1dDNPSUFmTDFLTkVzTnM0c0RjYllQcTJlU3I0blllQ01GRWJXbXl2Vjd4NDVodkY3Z1JEV1B1emx5eWdkY2xMdklqQ1o0TjZMY0NFWkEtTzlMODRmcVdZQ2tWU1U4YkV0SER3TmRzV2thZGNOZkRqZVdiMkhrVlRIa1BoSkZtUmhzcGxOZ1Q0WWdOS0xpbTBlU21YMTk0MzREV185dEs0bGo4b1ROdC1rdnVPSmpxQk1BOA?oc=5",
+   "fecha": "2026-12-10T19:19:09-03:00",
+   "fuentes": [
+    "The Washington Post",
+    "CNN",
+    "KTSM 9 News"
+   ],
+   "otros_titulos": [
+    "\"That's painful\": Mother responds to Trump administration's move to fund DC projects with TikTok settlement money",
+    "The Latest: Trump’s plan to fund DC projects with TikTok settlement outrages critics"
+   ],
+   "id": "caf1542480",
+   "tema": "politica",
+   "calor": 0.635,
+   "puntaje": 0.614
+  },
+  {
+   "titulo": "Beyond the CPI: The complete inflation story - November 2026",
+   "resumen": "",
+   "fuente": "FXStreet",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPVHlKM1o3TTdFdWpOTUR1cmRDbllSbnZVRGZ3d2UxNU9PZmZkdmZyWEpsY2VCdElqVllYX3FfZ1RubW9lVDllTS1xZ3RlVDR1UmRzaDhTNFJfM2E1UXlLX1V1NlE1WlhMTTQ3VkJzV2NZLUx1ZlBWcnJJSzY2N1BHa25VbXl3dU4xQ2kzUUVJcWhJajdZczBPU3F3czZOVjI4QnZuTXg2TQ?oc=5",
+   "fecha": "2026-12-10T20:31:56-03:00",
+   "fuentes": [
+    "FXStreet",
+    "Howl.Link",
+    "Eye On Housing",
+    "Kiplinger",
+    "The Real Economy Blog",
+    "Yahoo Finance",
+    "TradingView"
+   ],
+   "otros_titulos": [
+    "Inflation Guy’s CPI Summary (November 2026) - TalkMarkets",
+    "Inflation Holds Steady in November",
+    "November CPI Shows Inflation Remains Elevated",
+    "Inflation eased in November, but not everywhere"
+   ],
+   "id": "93cb555dc5",
+   "tema": "economia",
+   "calor": 0.0,
+   "puntaje": 0.6129
+  },
+  {
+   "titulo": "House passes stock trading ban over 2 Arizona Democrats’ votes",
+   "resumen": "Sen. Josh Hawley will force a vote on his PELOSI Act banning Congress stock trading, a day after the House passed the Stop Insider Trading Act.",
+   "fuente": "AZ Family",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSUVoYmF1VEsxUnlYTDRpWUM5WmtBQ2R3b1V2MGpaWUVDNVhQeGFLeEw4UDlON3hLek02eFc0ODAybHR5VllMU2ZqWmdFemJLci02YUgtclYta0cwT016MU56akdLUS1vdk1rU2RXcDRscThNWnpSOVBNOGpkcGlYZTZXMFRrZjhDRmxVb2huYlNPaXkxdmJSNUpvMW8taHM?oc=5",
+   "fecha": "2026-12-10T18:33:00-03:00",
+   "fuentes": [
+    "AZ Family",
+    "Legis1",
+    "Fox News",
+    "The New York Times"
+   ],
+   "otros_titulos": [
+    "Democrats Call GOP Stock Trading Ban Weak as Senate Passage Uncertain",
+    "Hawley to force vote on stock trading ban as House passes similar bill",
+    "House Votes to Ban Sales of Chinese Cars in the U.S."
+   ],
+   "id": "86790e41e1",
+   "tema": "politica",
+   "calor": 0.381,
+   "puntaje": 0.6124
+  },
+  {
+   "titulo": "Rubio and Vance Diverge on Nvidia, Iran and the Future of ‘America First’",
+   "resumen": "The Nvidia scandal has exposed the differences between two men widely seen as the leading Republican presidential contenders for 2028.",
+   "fuente": "The New York Times",
+   "link": "https://www.nytimes.com/2026/12/10/us/politics/rubio-vance-nvidia.html",
+   "fecha": "2026-12-10T18:33:20-03:00",
+   "fuentes": [
+    "The New York Times"
+   ],
+   "otros_titulos": [],
+   "id": "94c5d38430",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.6096
+  },
+  {
+   "titulo": "Watch Trump predicts AOC will ‘most likely’ become senator in New York - FNC",
+   "resumen": "",
+   "fuente": "FOX One",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRDN3czU4eVlQMEphbDZWR2xqQS02ZUU5ZjA5bTktWmdCTGEwU2lKNlN1OEZuYkIzME4yeGc3WS0wNG52eWk4bXdHem5HNjYzeG5kSHQ4Sm5MblZzTEt0eUtodm5DWHdIelV1QnF2QWRBRlhhY1ZzNWJtbzlwYVVDazdJWFVxVGVlMW1EbXVJSDZGNVd4Q3NrY3ljOGl5RWRUbVktdWszT3RDZXM?oc=5",
+   "fecha": "2026-12-10T14:24:07-03:00",
+   "fuentes": [
+    "FOX One",
+    "Washington Examiner"
+   ],
+   "otros_titulos": [
+    "Trump gives AOC ‘credit’ for rise from bartender to ‘likely’ New York senator"
+   ],
+   "id": "06a9131a96",
+   "tema": "democratas",
+   "calor": 1.0,
+   "puntaje": 0.6088
+  },
+  {
+   "titulo": "Inflation stayed high last month even as gas prices eased, keeping the Federal Reserve on alert",
+   "resumen": "",
+   "fuente": "PBS",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOdW1jWEtwRldyQ01rM1B4bmROa216SFkyZHdGMHUtbkhGZmRfQVhyWm05SWNGUU1ad2lHYWFmUlVwbFZXTXFUd3dSNnd2dGhOSnI4UmZmWnhzQ25jRkFGQlVvYkhZUV9Db0gzVEJXWm5WYVZDdnJpdTlUR1lMY3c3YTF4MXJQbmNJS0ROczZRMTJmZmZJeWdjUjdKNkhFSm1vQmF4alR3Unc1REMtWVQ0bXJ4QTRzbjE0U1Q2NFpXajdxLXNFajltbE5BTQ?oc=5",
+   "fecha": "2026-12-10T12:30:33-03:00",
+   "fuentes": [
+    "PBS",
+    "WLOX",
+    "WV News",
+    "Inquirer.com",
+    "Toledo Blade"
+   ],
+   "otros_titulos": [
+    "Inflation stayed high last month even as gas prices eased, keeping the Federal Reserve on alert",
+    "Inflation stayed high last month even as gas prices eased, keeping the Federal Reserve on alert",
+    "Inflation likely stayed high last month even as gas prices fell",
+    "Inflation likely stayed high last month even as gas prices fell"
+   ],
+   "id": "e31f998283",
+   "tema": "economia",
+   "calor": 0.0,
+   "puntaje": 0.6072
+  },
+  {
+   "titulo": "Senate poised to pass bill to avoid shutdown before midnight Friday deadline",
+   "resumen": "",
+   "fuente": "WTNH.com",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQQ21uRE9zWDg5NlFOZVlObW12ZVRVTnV5U0V2MDF5cVBrYVQzOXR6ZVNfTkJkbHcwRTBYUkVfa2gtam10eTBmdkZtZXFCR2poQy1veGRQamRGU3o3U3NUakItam5yQlFSUG9Pb0xxbWhqR00wLXAtdEZqOGcxX2dhWWpFUFpDZVhsWkJnR3B1VW45MVRaVFNGeWlxYmVzZjh3aXIydXRhWXg3YXh4NVEwRkZZek1KdS1kb0VV0gG7AUFVX3lxTFBDbW5ET3NYODk2UU5lWU5tbXZlVFVOdXlTRXYwMXlxUGthVDM5dHplU19OQmRsdzBFMFhSRV9raC1qbXR5MGZ2Rm1lcUJHamhDLW94ZFBqZEZTejdTc1RqQi1qbnJCUVJQb09vTHFtaGpHTTAtcC10Rmo4ZzFfZ2FZakVQWkNlWGxaQmdHcHVVbjkxVFpUU0Z5aXFiZXNmOHdpcjJ1dGFZeDdheHg1UTBGRll6TUp1LWRvRVU?oc=5",
+   "fecha": "2026-12-10T19:19:09-03:00",
+   "fuentes": [
+    "WTNH.com",
+    "The Washington Post",
+    "San Gabriel Valley Tribune",
+    "Reading Eagle",
+    "WSLS",
+    "AP News"
+   ],
+   "otros_titulos": [
+    "Senate poised to pass bill to avoid shutdown before midnight Friday deadline",
+    "Senate poised to pass bill to avoid shutdown before midnight Friday deadline",
+    "Senate poised to pass bill to avoid shutdown before midnight Friday deadline",
+    "Senate poised to pass bill to avoid shutdown before midnight Friday deadline"
+   ],
+   "id": "6187cf3ac4",
+   "tema": "politica",
+   "calor": 0.0,
+   "puntaje": 0.607
+  },
+  {
+   "titulo": "AG Todd Blanche and Commerce Secretary Howard Lutnick Speak to Reporters Outside the White House",
+   "resumen": "",
+   "fuente": "C-SPAN",
+   "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQS1hFQmJBYjYxRzZCSDdISjExWkdXeDVhU3pSaEczbnEwcURjVmdEYlc4WnFTNld3dUVpYjNjak5rdDlxMmluMXp5X2JVNm4wVE5rMHlRV3V1cXBpTEtHZ2wwS3lWNEJZX294dzN6c0Jua21lRmt4bmk0a1Z6TkNjUEo4ZHJYbDQ2TWhGbkRqX2JSU2ZTT3NrQndiWGU4WFFWYjRMM3hhWVlfRUdzWk12TVBuQkQzM0xXUmlVbVFzN1FvUTVINEk1LXVRejk0S0lDMjNWSFY3alFXWWs5MlVNNXEzazZ3U2c?oc=5",
+   "fecha": "2026-12-10T17:44:19-03:00",
+   "fuentes": [
+    "C-SPAN",
+    "LiveNOW from FOX"
+   ],
+   "otros_titulos": [
+    "President Trump talks to reporters outside White House"
+   ],
+   "id": "d1a8c53737",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.6049
+  },
+  {
+   "titulo": "Trump administration seeks to seize land for contentious border construction in Texas's Big Bend region",
+   "resumen": "The Trump administration has filed eminent domain lawsuits aiming to seize land from people living in Texas’s Big Bend region in order to facilitate border construction, a controversial topic in the area. Between last week and this week, the federal government has filed at least eight such cases, representing about 5,715 acres of land, The...",
+   "fuente": "The Hill",
+   "link": "https://thehill.com/policy/energy-environment/6273416-texas-big-bend-border-construction-eminent-domain/",
+   "fecha": "2026-12-10T19:55:46-03:00",
+   "fuentes": [
+    "The Hill"
+   ],
+   "otros_titulos": [],
+   "id": "0dc20858ac",
+   "tema": "inmigracion",
+   "calor": 0.921,
+   "puntaje": 0.602
+  },
+  {
+   "titulo": "Newsom's Office Rebukes Trump Over Claims About 2025 Los Angeles Riots",
+   "resumen": "",
+   "fuente": "Wisevoter",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNdmVjcWh5d0tlZTRCMTRNWktuY2ZJbXJIRzZqc2NRaXN5LURxY1UxYUc5alJmYU4wUjVtNWx3SEhwQWRPYmpqT0RNblZSRmFiZGU5V1VzYjd3YThRejBSMEZBS0RKaEFTWTJibmxDQUNpQUtIMlQ4ZlNEVmxfdWM0UDVuQUVfaENzbGVTdW9ISXA?oc=5",
+   "fecha": "2026-12-10T19:28:00-03:00",
+   "fuentes": [
+    "Wisevoter"
+   ],
+   "otros_titulos": [],
+   "id": "845053d2b8",
+   "tema": "democratas",
+   "calor": 0.635,
+   "puntaje": 0.6
+  },
+  {
+   "titulo": "‘Your Coastal Commission Is Corrupt’: California Gov. Gavin Newsom Slammed by Residents After Claiming Trump Is Selling Out America’s Coasts for Oil Development",
+   "resumen": "",
+   "fuente": "NewsBreak: Local News & Alerts",
+   "link": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxQUTIxZC1sM2c4U3hSSUgzQk1raG11V3AxaXBGUHFrQ3RHV0VTck41cVRQXzNOVGllZFE2dVNZQzFjWDhsblFyOTg5aEhjZ0JjeXdFaEU3cjJhNG9iRU9TcjB4UWNWTzFTSnk5UWUtVkZlUmhuYW5qTFZoWEdxWFhBaExZdXhiREozZnQ4OGhENG1UY3NxdmVJRDVzbEl3NDUwVWhUWW9RRWxoZnRPa0l6eXFYaGRja0d6c19QS1F3bE5QNHZPYW5WdVg0VUtiMGJlWHNtSGxLZ0dnaWpRMS1LOXdLTXd3dTRoVDJoYjByRmFVOTViSlVVU3dZcDNGejFUanRrbHdNVkJHUDNGc0oyendwWjVDRHRFUnNsUGRWU3VYczNkaGl4Ug?oc=5",
+   "fecha": "2026-12-10T15:09:36-03:00",
+   "fuentes": [
+    "NewsBreak: Local News & Alerts",
+    "The Nerd Stash"
+   ],
+   "otros_titulos": [
+    "‘Your Coastal Commission Is Corrupt’: California Gov. Gavin Newsom Slammed by Residents After Claiming Trump Is Selling Out America’s Coasts for Oil Development"
+   ],
+   "id": "45e64785ae",
+   "tema": "democratas",
+   "calor": 0.635,
+   "puntaje": 0.5997
   },
   {
    "titulo": "College Sports Bill Falters in the House, Likely Sealing Its Fate",
@@ -802,71 +1335,55 @@
    "id": "23df27b2e7",
    "tema": "politica",
    "calor": 0.0,
-   "puntaje": 0.6157
+   "puntaje": 0.5983
   },
   {
-   "titulo": "Delivery Protection Act: Amazon faces new rules on NYC deliveries as Council sets vote on Mamdani-backed bill",
+   "titulo": "Panetta: Trump admin’s handling of Nvidia scandal is ‘weakening’ U.S. in AI war",
    "resumen": "",
-   "fuente": "amNewYork",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNVkRiSG8tdTl4V3NCY09Iei1EaGVKRXlhbFZKTU1NU1lpa09MLUxMZnNSaGRTQTZGY1hsM2NqNllRSGFZUVlvWFQ2UU1aVElHbFZ2UWJfeGtaalFwaDJZLVd6OFNOUWhQSkloUERnNlZLVW9xaFVMeGo0bzRUVUZSYw?oc=5",
-   "fecha": "2026-12-10T19:00:26-03:00",
+   "fuente": "MS NOW",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNUWZ6QjhXNmlvdWl2Y1FWWllqcUwzc1pHN2lFaWNpZ0N2TVd0SVBsNFhsemdqRzRxTFB6TGJFUm9oSGxaVGUzR2djdHpWYjJlbW51cGYzVmh6RlBXQU5LOF84TWxwVTM0Rm1wb3BZa0tXTm03cjhtN3M5bWM5YldDYnJjQzdXNmY5SkFQSndINTB0eDZpRmdvSmMzc2RFLUVvYjQ2aGRpVjFsMEpIZFpDOW05WHByNzdzUmxuNlcxZGw?oc=5",
+   "fecha": "2026-12-10T17:42:31-03:00",
    "fuentes": [
-    "amNewYork",
-    "PoliticsNY",
-    "Yahoo Finance",
-    "WWD",
-    "New York Daily News",
-    "Fox Business",
-    "Yahoo! Finance Canada",
-    "The New York Times",
-    "ABC7 New York",
-    "WSJ",
-    "The City Reporter",
-    "CNBC"
+    "MS NOW"
    ],
-   "otros_titulos": [
-    "Delivery Protection Act: Amazon faces new rules on NYC deliveries as Council sets vote on Mamdani-backed bill",
-    "Amazon is losing the fight against Mamdani-backed delivery worker bill",
-    "Amended Version of Mamdani-Backed NYC Delivery Legislation Heads to Dec 17 Vote",
-    "NYC Mayor Mamdani, City Council reach deal on regulating Amazon deliveries"
-   ],
-   "id": "5bf345399f",
-   "tema": "democratas",
-   "calor": 0.25,
-   "puntaje": 0.614
-  },
-  {
-   "titulo": "The Latest: Trump's plan to fund DC projects with TikTok settlement outrages critics",
-   "resumen": "",
-   "fuente": "The Washington Post",
-   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOR0l3YnRmeDNmUEh4WFEzbXlUMXlKUlZyaXZMS3Q1dDNPSUFmTDFLTkVzTnM0c0RjYllQcTJlU3I0blllQ01GRWJXbXl2Vjd4NDVodkY3Z1JEV1B1emx5eWdkY2xMdklqQ1o0TjZMY0NFWkEtTzlMODRmcVdZQ2tWU1U4YkV0SER3TmRzV2thZGNOZkRqZVdiMkhrVlRIa1BoSkZtUmhzcGxOZ1Q0WWdOS0xpbTBlU21YMTk0MzREV185dEs0bGo4b1ROdC1rdnVPSmpxQk1BOA?oc=5",
-   "fecha": "2026-12-10T19:19:09-03:00",
-   "fuentes": [
-    "The Washington Post",
-    "CNN",
-    "KTSM 9 News"
-   ],
-   "otros_titulos": [
-    "\"That's painful\": Mother responds to Trump administration's move to fund DC projects with TikTok settlement money",
-    "The Latest: Trump’s plan to fund DC projects with TikTok settlement outrages critics"
-   ],
-   "id": "caf1542480",
+   "otros_titulos": [],
+   "id": "37d0652366",
    "tema": "politica",
-   "calor": 0.5,
-   "puntaje": 0.6045
+   "calor": 1.0,
+   "puntaje": 0.5978
+  },
+  {
+   "titulo": "Trump orders White House lawyers to review pardon industry",
+   "resumen": "",
+   "fuente": "CBS News",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9ZZUdUS1JVRTktc21vVGJiNDh2R3dyX2VVOXJSZ3p6aTdSV2JBYkM1ZkFMVFh6R0diaTE4UjhjV0Nvb1lFaTNxcWN1SXdiTFhJVTJ2WGdYNHFRcVhDQmxHcUhoNVdQWElfaGc?oc=5",
+   "fecha": "2026-12-10T17:49:00-03:00",
+   "fuentes": [
+    "CBS News",
+    "The Guardian",
+    "The New York Times"
+   ],
+   "otros_titulos": [
+    "Trump asks White House lawyers to review presidential pardon industry",
+    "Trump Orders Review of Pardon Industry He Helped Create"
+   ],
+   "id": "c3325d9e68",
+   "tema": "politica",
+   "calor": 0.635,
+   "puntaje": 0.593
   },
   {
    "titulo": "Senate Democrats can scrap the filibuster when they take power. Will they?",
    "resumen": "",
-   "fuente": "kmph.com",
-   "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOb21HWVIxb1l6c3pNczlldnVUT0N4NGpKODJycXpnSlRQVW1XNFhVYmV5X2JtTFF4bEpTbkdwVDhVdXdURXpRUXNSa2Nremk5ZFgyMW1LVkZBSVp4UHc3UWU4YWxBUXlXVEpHTHBQZHJSWElnOHNPNk1rWFFjVUN5cE4yM1BKa2lPdVlKSEFyc180bDJ2V2k5Z19TbEY4dHFPMHZjRndUTWsxOXpabjRuTWFCazAtS0lEdTc5ZHRWUkhUNlJUUVl0RjNuaFpPeEg4R2lHQjFMM2pseEhkUUNVbnhUSm5saWpPRTZyT25XTzF1SHRlOF9Sa1dfeU54TVU?oc=5",
-   "fecha": "2026-12-10T14:52:18-03:00",
+   "fuente": "KATU",
+   "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQWEJEal9vdldzaWpjN24zMWUxMGJfbGJ2bDBaLUpURFc5MGhlQmNUT3JjRmF1UFVYMGFtU3djRmRLemhJN1pYSjlIQ1RNbkU1UElBMURrTEZrZzlyMkxOTmhjSmp1YTNZZG13Z0I5OG5Kd0ZXTXlFUTNqR2Ffb0FVTHBfWWY3Y05DMlhFTEpGekVlRVpNZFBza29ycnd0c2xPV05SNlNvMDI2YzdsdUpMT3BYN1pVNDU0RlNDMjU5Q185cW8wZmRwVEw0VkRhN3NlcmhWR3ltSkx1Q0FZWVJRdGF3?oc=5",
+   "fecha": "2026-12-10T14:52:44-03:00",
    "fuentes": [
+    "KATU",
     "kmph.com",
     "NBC Montana",
-    "KRCG",
-    "WJAC",
-    "13WHAM-TV"
+    "13WHAM-TV",
+    "The National News Desk"
    ],
    "otros_titulos": [
     "Senate Democrats can scrap the filibuster when they take power. Will they?",
@@ -876,83 +1393,224 @@
    ],
    "id": "6203c94f5a",
    "tema": "democratas",
-   "calor": 0.208,
-   "puntaje": 0.6011
+   "calor": 0.254,
+   "puntaje": 0.5929
   },
   {
-   "titulo": "Inflation eases as grocery prices keep pressure on Fed",
+   "titulo": "Watch JD Vance warns GOP is losing young voters to socialism - FNC",
    "resumen": "",
-   "fuente": "Finance & Commerce",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQblExcS15V0RJUXNYTVFUNjV0WTBLeEc0cGctR1JmemJBOHhyMzhRVzVLZjZvTHlBcm9lSm9BQ19yUDlkMXFvOFRlX3lnQVJwV1RBYmo0TU9MZGYzQ0xhSTE2aUcxM0x1S3Q0VWJmWTEyaFlEUDJJOUtZTkNQYzdVSGlPdnVVZlFJdXN5clo0TVlQRGE1ZHFZ?oc=5",
-   "fecha": "2026-12-10T19:12:23-03:00",
+   "fuente": "FOX One",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQWl9qalF0Yl93SkNMSjl0V0NEQzNQa1J2cWstOVQxV080dU9RbjdaTWdfWV9UNzVOaWRRMm9qRjZ1UGN4OE5QUndKc0UxTzFnbVNqUHJzMFdKTE9zQWFuQi0yWlg2YkdZUFNLN0pLMGViQkFEQzF6VXZOaVdyUm51RHNHUXotNmxSQ2llMDhPNHJWYzk3N01HWlNJcHcxZUNT?oc=5",
+   "fecha": "2026-12-10T17:26:53-03:00",
    "fuentes": [
-    "Finance & Commerce",
-    "New Jersey Business & Industry Association",
-    "TradingView"
+    "FOX One",
+    "Fox News"
    ],
    "otros_titulos": [
-    "Inflation Eases in November as Gasoline Prices Dip",
-    "US CPI eases but broad inflation pressures likely to keep Fed on rate-hike path"
+    "Vance warns Republicans risk losing young Americans to socialism, details El-Sayed meeting"
    ],
-   "id": "d67c598eda",
-   "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.5985
-  },
-  {
-   "titulo": "Aviation leaders warn another government shutdown could affect air traffic control recruitment",
-   "resumen": "",
-   "fuente": "WUSA9",
-   "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQdER6QnFPcUFlUE95VnVRc0M3QmdwZEktNjN1anZzOG9ILVhiLTBhVmdxNEc1S1pJczdIbl92SC1mX2REWklpclBBZy1xdGtWR2Z2U0txU2dmSGVMOGZpeUxCRGZ0QXBZVzNJQmo1U3djXzhnNzhTUWR3RDVwb3RhU2oyVDFTTjcwQThvc09lbHRfNG91MFdsaTM3MDhrYW5SNUZkVzVZQzFmcHFsQjRNU1hscl9ER05rdzJCY2E1NHVGWTRsWTFPNU8tQTdZU2dOdVMyQ1VseF9jeVA3eFQ3Uldxam5HS0JjLThkZGhPRW5VakdQUUlEaUF0Vzh1cElmdGktTmxR?oc=5",
-   "fecha": "2026-12-10T19:41:00-03:00",
-   "fuentes": [
-    "WUSA9",
-    "WBUR",
-    "Independent Voter News",
-    "Yahoo"
-   ],
-   "otros_titulos": [
-    "Will Congress avoid another government shutdown?",
-    "Will a Government Shutdown Affect Holiday Travel?",
-    "How a government shutdown could affect holiday travel"
-   ],
-   "id": "8e482049f3",
+   "id": "49060ef52c",
    "tema": "politica",
-   "calor": 0.135,
-   "puntaje": 0.5966
+   "calor": 0.945,
+   "puntaje": 0.5898
   },
   {
-   "titulo": "Trump Impeachment Vote Fails as Jeffries, Democratic Leaders Vote “Present”",
-   "resumen": "",
-   "fuente": "Truthout",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQUldkT3FmeHZzc18wczI1RmxqQnVCOE8yVnpOU1pxaXhVRGZYV1RoRG54XzQ3UzZ4em9DVU1aMVFoX0MzQ0UzWTZxU2xQMzdvbU9hd1IwelVibFJkSTBaMU11YUJTR3FWSHQwYTFINV9FWW5vME9PVUlGZHhXa0h0Mlk2ajcxdXdXSkJsRFFKZnVhR1ZZZjVtZjR3c0JlbC11eS1nSGNR?oc=5",
-   "fecha": "2026-12-10T18:34:39-03:00",
+   "titulo": "Trump says juvenile suspect in fatal NYC subway beating of ‘wonderful’ Jacky Liang is a ‘sick kid’",
+   "resumen": "President Donald Trump said Thursday that one of the suspects in the fatal New York City subway beating of Jie Cai \"Jacky\" Liang is a \"sick kid.\"",
+   "fuente": "Fox News",
+   "link": "https://www.foxnews.com/politics/trump-says-juvenile-suspect-fatal-nyc-subway-beating-wonderful-jacky-liang-sick-kid",
+   "fecha": "2026-12-10T14:59:52-03:00",
    "fuentes": [
-    "Truthout"
+    "Fox News",
+    "Scripps News"
+   ],
+   "otros_titulos": [
+    "Trump administration says NYC subway police surge isn't enough after fatal beating"
+   ],
+   "id": "041a2d8023",
+   "tema": "inmigracion",
+   "calor": 0.635,
+   "puntaje": 0.5891
+  },
+  {
+   "titulo": "Rational tariff cuts can boost revenue, GDP growth: minister",
+   "resumen": "",
+   "fuente": "New Age BD",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQbVF2UF9yLU1KRWNDaEp1MGRWeXhvNzBDaFEwVG1RYS04SXNMM0g5R3JmSk5KRW1NN2VfTWprWXo4MlRTbDdxNFZiSzJmbmozUFVZVUdtYWowM3JRSFNNd01QUTI1R1hYdERfMnhjNnE5T0J6R0haM1RYSTZUdkVrVW40NjBXNjF4V3NNVFhzTDAyNDJvQUdydjE4enZpQ3ltdnBxRjdR?oc=5",
+   "fecha": "2026-12-10T15:00:00-03:00",
+   "fuentes": [
+    "New Age BD",
+    "Daily Times Of Bangladesh",
+    "bdnews24.com",
+    "The Business Standard",
+    "Jagonews24"
+   ],
+   "otros_titulos": [
+    "Tariff cuts could lift GDP growth",
+    "Rational tariff cuts could raise revenue, GDP growth: commerce minister",
+    "Reducing tariffs to reasonable levels could boost revenue, GDP growth: Commerce minister",
+    "Rational tariff cuts can boost revenue, GDP growth: Muktadir"
+   ],
+   "id": "5a6502ab8d",
+   "tema": "economia",
+   "calor": 0.254,
+   "puntaje": 0.5863
+  },
+  {
+   "titulo": "Newsom responds to Trump comments on LA riots: 'Grandpa is rewriting history again'",
+   "resumen": "California Gov. Gavin Newsom (D) quickly responded Thursday to President Trump's comments about riots in Los Angeles last year amid his immigration crackdown and National Guard deployment. \"Grandpa is rewriting history again,\" Newsom's press office posted on the social platform X. \"TRUMP’S lawless mass immigration raids sparked the protests. He escalated tensions by federalizing California’s...",
+   "fuente": "The Hill",
+   "link": "https://thehill.com/homenews/state-watch/6272984-newsom-trump-la-riots/",
+   "fecha": "2026-12-10T18:54:57-03:00",
+   "fuentes": [
+    "The Hill"
    ],
    "otros_titulos": [],
-   "id": "8982708c3d",
-   "tema": "democratas",
-   "calor": 0.542,
-   "puntaje": 0.5864
+   "id": "d111610f0d",
+   "tema": "inmigracion",
+   "calor": 0.635,
+   "puntaje": 0.5839
   },
   {
-   "titulo": "Maxine Waters elected chair of House Financial Services Committee",
-   "resumen": "",
-   "fuente": "CNN",
-   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPSFNYNkdTSk5FeThQdVBOQWFQNjBUZ0puTkgyX2FwQXIzYlhPZFhZRklZM0VKYWFzbUQzbnBHU2RSQjdWOEwwQzFFOVI3RFJyY2QySG5UckN6c1czM25fbU1samljWFNHS1ZmQzR6Tjl4SWpmS19GajhNbmVmX3NBY3N0MHR3T1U3U0E?oc=5",
-   "fecha": "2026-12-10T19:02:06-03:00",
+   "titulo": "EXCLUSIVE: Trump orders tougher vetting of US visa applicants, targeting extremism and fraud",
+   "resumen": "President Donald Trump's new executive order directs USCIS and the State Department to tighten visa screening for sex crimes, human trafficking, and extremism.",
+   "fuente": "Fox News",
+   "link": "https://www.foxnews.com/politics/exclusive-trump-orders-tougher-vetting-us-visa-applicants-targeting-extremism-fraud",
+   "fecha": "2026-12-10T18:00:14-03:00",
    "fuentes": [
-    "CNN",
-    "Bitcoin Magazine"
+    "Fox News"
+   ],
+   "otros_titulos": [],
+   "id": "c49c2820a3",
+   "tema": "politica",
+   "calor": 0.635,
+   "puntaje": 0.5822
+  },
+  {
+   "titulo": "Josh Shapiro Accuses Trump of Making Americans’ Lives Harder With His “Reckless Tariffs” — Says President “Doesn’t Care” as Prices Rise Ahead of the Holidays",
+   "resumen": "",
+   "fuente": "NewsBreak: Local News & Alerts",
+   "link": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxNek43OGpGclZ1dFk1RjEwb3dOeEZVNy10NmFMWmF2bmhkY05BTGhfeW5PVVdQSHNza051VER3TW5IaTZ0RE5hZ3YxcFY4d0NURHpCX2VrakcxejYyU2RCcnkxak9MWjIzajJveU96dTd6c1pwRlVfaHVOY003WVFnUU5Ickpka21UUzBjaHh4Y1IzUkNNTDFSeVBmdlZwOEowbEs2d1ZLNE9PVDNSMjRLWHhFV2l6X1psUFF1bmhSUUdGcThDaTQ3NXdhMUswZ1VEWnZuYnlhYno4NWFUVkl3b09IQ1h5SXA0VjlIYW14eExzdV9wZlZwQWs0STBWVGsydHlQLUdFWmoyT25QTTJZTzRjUHk3ZmZ3Ny13QzNodU1xVGV5aXlpOU5QMVp6SzFSanVUNWwtQUg?oc=5",
+   "fecha": "2026-12-10T17:10:18-03:00",
+   "fuentes": [
+    "NewsBreak: Local News & Alerts"
+   ],
+   "otros_titulos": [],
+   "id": "60f50c4687",
+   "tema": "economia",
+   "calor": 0.74,
+   "puntaje": 0.5805
+  },
+  {
+   "titulo": "What’s next for college sports after the death of a Trump-backed reform bill?",
+   "resumen": "",
+   "fuente": "The Washington Post",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOUTlNT3ExZkstRWJ0NnM1MG9fZEo5Wk9YbWFCa1dUUWd1NDROa001SXFMZjdtcXBMbThWV0wwM0gxRm9jUFc0TU0zVkFZWTNLMkpmUWhOWFpRSmxObFpLTFJySnpwVlF3c2hCUWxreFJMWGR3UGRyZklsTXA5MVljVzBDNGpLd1l6Z1FBYkp2VkZVVVdoeFVLOTQwNG5mWVJsUzd1cVhUU21LUVBvV0EzM2N3?oc=5",
+   "fecha": "2026-12-10T20:50:20-03:00",
+   "fuentes": [
+    "The Washington Post"
+   ],
+   "otros_titulos": [],
+   "id": "748d393dde",
+   "tema": "politica",
+   "calor": 0.952,
+   "puntaje": 0.5787
+  },
+  {
+   "titulo": "AOC’s office covered in notes after announcing Senate run in Washington",
+   "resumen": "",
+   "fuente": "The Lufkin Daily News",
+   "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxPWFY3aUp0d3FjOWFCLVQyeW4xTGxybV9JeXFuYjhVVDdWcUh2eDQ0djgtVlRpUHVZbGNmTFFRNl80WWVTZ0tBdFZsclQ2bVo0cVJBM3c3VW5BTXNpXzV1QU5KUWtROGptY3JMYTJncjJwLVpXRThPbEh4Zi1pTUZYU0k4cjB6WmpUdlBSSUxObjZDSDREZXFLdUlTcTRfTmlJVWhKX1BGbWJNM3llUW9vX0I2U2tycGQ5UXRDOFJXZzJBT0gzWnFuVjdGM1lwS3NOQ2FHUVAwUmRJTWJPWHRrWjRyVG1ON2FCVFprTS1WYWhjbHRCTmJMZm5aVmVvZw?oc=5",
+   "fecha": "2026-12-10T13:26:40-03:00",
+   "fuentes": [
+    "The Lufkin Daily News",
+    "NBC News"
    ],
    "otros_titulos": [
-    "Maxine Waters Wins House Financial Services Gavel 153-107 as Democrats Target Trump Crypto Deals"
+    "Trump reacts to AOC’s decision to run for Senate"
    ],
-   "id": "45f11dc89d",
+   "id": "16ce1dd363",
    "tema": "politica",
-   "calor": 0.458,
-   "puntaje": 0.5854
+   "calor": 0.635,
+   "puntaje": 0.5784
+  },
+  {
+   "titulo": "Press Release: Newsom and California leaders condemn Trump administration coastal funding suspension",
+   "resumen": "",
+   "fuente": "Quiver Quantitative",
+   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPeXhjYVlBWEhDenZFTHVzdFVJSkgxZ0JucC1RMlVUdVhsZjFkSDJLcm8zWHEzUExVLXJpd1JwbTVNOFlHVHp3b1pVd1lHbHRSR05PaHJCZ0NCUFlFZWl4NmhFa3hMTk8yWEN2cTNEUXpuVVQ4SExzMUYwYm91OHJLWWU4WVlEMnNHWnpxTGlpUkNKVXZGNFp3WEMxb0FRb0NqMmw0WHFJc251T0VIVFptY3pBWEE2RzRaMENSRnJZX3p2RU9qWWg3d08xWUdkNThZ?oc=5",
+   "fecha": "2026-12-10T17:21:00-03:00",
+   "fuentes": [
+    "Quiver Quantitative",
+    "The Guardian"
+   ],
+   "otros_titulos": [
+    "Trump administration suspends funding to California coastal commission amid SpaceX dispute"
+   ],
+   "id": "11d3b09a5c",
+   "tema": "democratas",
+   "calor": 0.635,
+   "puntaje": 0.577
+  },
+  {
+   "titulo": "Latest updates on efforts to prevent a government shutdown:",
+   "resumen": "",
+   "fuente": "WQAD",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPajliYzlLTUVvVUdWM0NPWURjeTB1ZUJNUUExb1VmbnY2TF9YN1RtcG5LSnZPNEx4MzlzaTQwUlJNMV96eUNLMnNZSTBQYlZ2V0R5Yi10dXd6bmpVZ2c3WDJyelJ6NEN1ZGtuV0c1bm82R3pNMThBNWVTSjZyd05SSHV1MnpNTjFFVE95ZmtLTWh2Z2hVRzNYMnNqZFUwRlZRNlBtc3l2bHNJeGo4RmF6NndUUjVLT1pybERtTmFjcVFvNGszVmJQeU53dmt5NXFEa0psLW5HQQ?oc=5",
+   "fecha": "2026-12-10T15:32:17-03:00",
+   "fuentes": [
+    "WQAD",
+    "Delawareonline.com",
+    "NPR",
+    "Delaware Public Media"
+   ],
+   "otros_titulos": [
+    "What are the odds of a government shutdown? Latest Kalshi chances",
+    "Rep. Rosa DeLauro, D-Conn., on efforts to avert government shutdown",
+    "Rep. Rosa DeLauro, D-Conn., on efforts to avert government shutdown"
+   ],
+   "id": "c39c62aa10",
+   "tema": "politica",
+   "calor": 0.413,
+   "puntaje": 0.5766
+  },
+  {
+   "titulo": "Nvidia's Jensen Huang Faces Third Capitol Hill Grilling as Intelligence Panel Probes China Chip Scandal",
+   "resumen": "Nvidia CEO Jensen Huang is set to appear before the House Permanent Select Committee on Intelligence today for a closed-door hearing, his third appearance before Congress in two weeks. The post Nvidia’s Jensen Huang Faces Third Capitol Hill Grilling as Intelligence Panel Probes China Chip Scandal appeared first on Breitbart .",
+   "fuente": "Breitbart",
+   "link": "https://www.breitbart.com/tech/2026/12/10/nvidias-jensen-huang-faces-third-capitol-hill-grilling-as-intelligence-panel-probes-china-chip-scandal/",
+   "fecha": "2026-12-10T14:40:54-03:00",
+   "fuentes": [
+    "Breitbart",
+    "The New York Times",
+    "shattered.io"
+   ],
+   "otros_titulos": [
+    "Jensen Huang Returns to Capitol Hill for Grilling by House Intelligence Panel",
+    "Vance Says Huang Faces 0 Probes, Wants Tougher Chip Curbs"
+   ],
+   "id": "c7c35361df",
+   "tema": "politica",
+   "calor": 0.755,
+   "puntaje": 0.5731
+  },
+  {
+   "titulo": "We asked Americans what they want from the new Congress. Here’s what they said.",
+   "resumen": "",
+   "fuente": "The Washington Post",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPT3VVaGhTMUtfV01VRXNvdlhBV0gyVkdBclU5MnRuSFZRbVBBMUlVa2JWWkN2UzkwNFU0NkxnSlhsaEFtdnNIdGMzM1ZWcGdJUWw4WGhZZ3pMWmRIX0NqSG5FZmt1SUtVbDIxa1BsQnJyWUx3U3hGRTVKZWJTNGVCQzA5RXl5UmdKbnFoVnVsUnNZcjd4N05PaTFfb0kxcjZiZmVRbmRYWXNIaWVfX29ka3pYd0RBUGJQRF9QSTVvY2ZlUQ?oc=5",
+   "fecha": "2026-12-10T16:00:01-03:00",
+   "fuentes": [
+    "The Washington Post",
+    "The American Bazaar"
+   ],
+   "otros_titulos": [
+    "Kamala Harris backs AOC’s Senate ambitions. Here’s what she asked supporters to do"
+   ],
+   "id": "593b798829",
+   "tema": "democratas",
+   "calor": 0.413,
+   "puntaje": 0.5671
   },
   {
    "titulo": "Netanyahu’s Ouster as Israel’s Prime Minister Gives Democrats Hope, and Some Caution",
@@ -967,47 +1625,121 @@
    "id": "16b366646a",
    "tema": "democratas",
    "calor": 1.0,
-   "puntaje": 0.5834
+   "puntaje": 0.566
   },
   {
-   "titulo": "2026 U.S. Senate Election Results",
+   "titulo": "Why Ocasio-Cortez's Senate bid is the right move | Opinion",
    "resumen": "",
-   "fuente": "AP News",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1ycUhlZzZ2V1lhd2pzVExlRFNUOVV5M0N6VHB5a2FuNFU2NDNaV0dSTV9hUVZTZHZCeVRjeWRWMnh0NUVIRW1vbmhfNFRsSVRqSWIwM21iUmMxTE4zYzhocm81ajd4U0x2R0R0Q1Bn?oc=5",
-   "fecha": "2026-12-10T17:32:51-03:00",
+   "fuente": "Detroit Free Press",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOX1ZUbGhyZWc1RUpMbHZHUlNFZ3J6S2tYWGEtdWN6emNyazFYcWd5OHRFTGtac0FWUFJqTUdTQzVQRUtoUnRaN1VXQy1ZVktLZk1uU0tHdlJqZVBCMk9JWWpKa3Z2WVR4S2ZVcEFUSl95eTR6c0RNZ2V2MDdwWFZVLW91VExvYVVZT0QxSGJubmdtQ2RfM2tsTDFDdzk0YWdTWkRIT0hGQ003aW1kQlJfT0kxYjVQRWcwbHc?oc=5",
+   "fecha": "2026-12-10T20:10:23-03:00",
    "fuentes": [
-    "AP News",
-    "NBC News",
-    "St. Clair News-Aegis"
+    "Detroit Free Press",
+    "Latin Times"
    ],
    "otros_titulos": [
-    "Tracking the 2026 Early Vote: Midterm Election Results",
-    "Despite Democrats’ big win, mid-decade redistricting still benefited Republicans in the 2026 election"
+    "Trump Predicts Ocasio-Cortez Will \"Most Likely\" Become a Senator After She Announces 2028 Senate Bid"
    ],
-   "id": "f1a30079eb",
+   "id": "164ca1079b",
    "tema": "politica",
-   "calor": 0.25,
-   "puntaje": 0.583
+   "calor": 0.635,
+   "puntaje": 0.5659
   },
   {
-   "titulo": "Watch Possible government shutdown could disrupt travel this weekend - FWX",
+   "titulo": "Trump says Congress ‘has better things to do’ than Epstein bill",
    "resumen": "",
-   "fuente": "FOX One",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQ1VoLVRHeV9sTzh6RGpOUmxqUzBKM2lCSGVJVWkydEtfdVpZSmFHLWFHWHdyWWhSdExBVzBQdGRTWXUtTEdxYjltcDhRcGxTT2FQMWkyamEyc2w5UXFqcFFCajZUQzZLc0xLYXZsQVdOQTRmZ0JYZDh6ZEktRFUySHFnV1hTZFV2QnhYZTZlLXZ5ZDRraFVpQlNOX2QtUUVBdUVZZ1piYnV3UWtDMWYyYVZvdXk?oc=5",
-   "fecha": "2026-12-10T17:26:53-03:00",
+   "fuente": "CNN",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNVHJkUVZhWkpVbng5TG0yMnZzY0VGV1J4OUJraVV0Ym5YS1ZWYzZINkJIa1Ntd1l4ODZYWWdEanJ3T3JfS1I0R1NaOWhQMC1TekJGeVZEb2lEX19JX3loMnJETno0dzFuM2lJOXFHMktZd0ZtRkx4TnhZdWhhQ3RQLVFEeTF5UTdzTG95aDdB?oc=5",
+   "fecha": "2026-12-10T19:47:00-03:00",
    "fuentes": [
-    "FOX One",
-    "95.5 WSB",
-    "Tallahassee Democrat"
+    "CNN"
+   ],
+   "otros_titulos": [],
+   "id": "46cbb929c9",
+   "tema": "politica",
+   "calor": 0.952,
+   "puntaje": 0.5639
+  },
+  {
+   "titulo": "Trump signs violent crime order, calls for federal task force in 25 cities",
+   "resumen": "Trump's National Compact to Defeat Violent Crime imposes a 30-year mandatory minimum for armed robbery, carjacking and assault, with life for third felony.",
+   "fuente": "Fox News",
+   "link": "https://www.foxnews.com/politics/trump-signs-violent-crime-order-calls-federal-task-force-25-cities",
+   "fecha": "2026-12-10T16:03:37-03:00",
+   "fuentes": [
+    "Fox News",
+    "Spectrum News"
    ],
    "otros_titulos": [
-    "Atlanta TSA officers prepare for possible government shutdown ahead of holiday travel",
-    "Will there be a government shutdown this weekend? See odds"
+    "Trump signs order calling on states to partner with feds to reduce violent crime"
    ],
-   "id": "8ac42f172a",
+   "id": "779caa5321",
+   "tema": "seguridad",
+   "calor": 0.635,
+   "puntaje": 0.5626
+  },
+  {
+   "titulo": "Heavyweights Harris, Newsom lag behind Buttigieg, Ossoff in 2028 faceoffs with Vance, Rubio: poll",
+   "resumen": "A new national survey by Emerson College shows a generic Democrat holding a 12-point 49%-37% lead among registered voters over a generic Republican rival in the 2028 White House race.",
+   "fuente": "New York Post",
+   "link": "https://nypost.com/2026/12/10/us-news/heavyweights-harris-newsom-lag-behind-buttigieg-ossoff-in-2028-faceoffs-with-vance-rubio-poll/",
+   "fecha": "2026-12-10T20:12:29-03:00",
+   "fuentes": [
+    "New York Post"
+   ],
+   "otros_titulos": [],
+   "id": "ab6a7a1d37",
    "tema": "politica",
-   "calor": 0.521,
-   "puntaje": 0.5825
+   "calor": 0.374,
+   "puntaje": 0.5609
+  },
+  {
+   "titulo": "Democrats need to unite",
+   "resumen": "",
+   "fuente": "Washington Blade",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPNFNiNGIzU1liY0RLZVIyV21oZWVoLVFkUDNIRHZKdVQ3OThYTWtxUmVRRjFnVVB2a1VlWGtWMkQxZXJKc2Z5RWpwMkx5a21HNGVlWnNwcHRRM05idDlkcUVmanl2QmJQUTUxUi02YmcxWGJPNGt5UUo3SW9xb2JNdEM4dw?oc=5",
+   "fecha": "2026-12-10T19:39:11-03:00",
+   "fuentes": [
+    "Washington Blade",
+    "Washington Examiner"
+   ],
+   "otros_titulos": [
+    "AOC isn’t running for president. Democrats need to fill the gap quickly"
+   ],
+   "id": "bcac054a0f",
+   "tema": "democratas",
+   "calor": 0.391,
+   "puntaje": 0.5605
+  },
+  {
+   "titulo": "Dr. Oz to close 14 transplant systems missing thousands of life-saving surgeries",
+   "resumen": "The Trump administration is planning to shut down at least 14 non-profit organizations managing organ donation in regions across the country that have not met performance standards for organ retrieval and transplantation. The Centers for Medicare and Medicaid Services, run by Administrator Dr. Mehmet Oz, on Thursday afternoon published performance metrics finding that nearly half […]",
+   "fuente": "Washington Examiner",
+   "link": "https://www.washingtonexaminer.com/policy/healthcare/4830657/dr-oz-close-transplant-systems/",
+   "fecha": "2026-12-10T20:08:47-03:00",
+   "fuentes": [
+    "Washington Examiner"
+   ],
+   "otros_titulos": [],
+   "id": "b80193bd31",
+   "tema": "politica",
+   "calor": 0.635,
+   "puntaje": 0.5589
+  },
+  {
+   "titulo": "Trump’s Attorney General Pushes New York to Accept Federal Agents to Combat Subway Crime",
+   "resumen": "“The only path forward” was a surge of federal law enforcement, the U.S. attorney general said in a letter to Mayor Zohran Mamdani, echoing an offer President Trump made to the mayor.",
+   "fuente": "The New York Times",
+   "link": "https://www.nytimes.com/2026/12/09/us/politics/new-york-subway-attack-blanche-mamdani.html",
+   "fecha": "2026-12-10T16:32:00-03:00",
+   "fuentes": [
+    "The New York Times"
+   ],
+   "otros_titulos": [],
+   "id": "20fb1327e9",
+   "tema": "democratas",
+   "calor": 0.635,
+   "puntaje": 0.5589
   },
   {
    "titulo": "Latest report shows Arkansas gas prices drop 12 cents in one week",
@@ -1029,748 +1761,7 @@
    "id": "ddec9667e4",
    "tema": "economia",
    "calor": 0.0,
-   "puntaje": 0.5755
-  },
-  {
-   "titulo": "Newsom responds to Trump comments on LA riots: 'Grandpa is rewriting history again'",
-   "resumen": "California Gov. Gavin Newsom (D) quickly responded Thursday to President Trump's comments about riots in Los Angeles last year amid his immigration crackdown and National Guard deployment. \"Grandpa is rewriting history again,\" Newsom's press office posted on the social platform X. \"TRUMP’S lawless mass immigration raids sparked the protests. He escalated tensions by federalizing California’s...",
-   "fuente": "The Hill",
-   "link": "https://thehill.com/homenews/state-watch/6272984-newsom-trump-la-riots/",
-   "fecha": "2026-12-10T18:54:57-03:00",
-   "fuentes": [
-    "The Hill"
-   ],
-   "otros_titulos": [],
-   "id": "d111610f0d",
-   "tema": "inmigracion",
-   "calor": 0.5,
-   "puntaje": 0.5744
-  },
-  {
-   "titulo": "House Democrats Help Advance Farm Bill Amid GOP Divisions",
-   "resumen": "",
-   "fuente": "Legis1",
-   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA2eUc2LUt3SEc1czZoeEhLTmJncWRkVV85Q19xZkNBbHYyVzRVdmdGazFfS0pPTE1rWXhxM2Q3U2VvaXNEcHNORjVYRG9lNFc2VWZzc0UyWFU5X3VxbzdGTFdEOW5FWFlhYVoxU1JsdTVPTC1QX0FrWlF3?oc=5",
-   "fecha": "2026-12-10T19:51:13-03:00",
-   "fuentes": [
-    "Legis1",
-    "The Washington Post",
-    "The Hill",
-    "Insider NJ"
-   ],
-   "otros_titulos": [
-    "Democrats pull unusual move to get farm bill to House floor",
-    "House advances farm bill with rare help from Democrats",
-    "Democrats Target LD-24"
-   ],
-   "id": "4c31141869",
-   "tema": "politica",
-   "calor": 0.0,
-   "puntaje": 0.5719
-  },
-  {
-   "titulo": "Trump says Eisenkot will ‘be excellent’ shortly before Israeli govt vote",
-   "resumen": "",
-   "fuente": "Al Jazeera",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZjF6ZjQzQW5oa3J3ZkkzSDM0MEc4ZmdKNzVsN0V4aVZRYm5qdFF6R1JtMGoyTHRlcW52VDdyUFN4QWlMdEd1Vi1NLWJsckdQaExuVUJMM3JEQ01wbHBiSWlpa3psRWx1RE5CRy1FQnpubDBRVkFHTTNWeExIV2t0VG5tcVZBRlJGYkNvN2RHbXB3MjBiNjlreXZYYkgyZjVka1hZTDNPQ0FtUGpvRGU3MXpR0gG3AUFVX3lxTE1pRC01bmVhWlp0X0xJMmJsMnB2S0M2TlBaTlE5R1ZDOVVZeWdpa2gxbzNJcVFFdkN0QlRZNmNhYUtITndnTXFZWmw5WjZHX0ZxaTNCNlF6V0RJSXNvZGY5UUtoU3ZOdGJVR1ZocXFaaG9TSHZVaG1sVERPQjJHNGxrcWc4a0hHSG00aUZQVkhYX21NempKYUNLSC1ScXpad2cxTlE3dlMwUVRhbzEwWnBYTEc5SEpEaw?oc=5",
-   "fecha": "2026-12-10T14:03:43-03:00",
-   "fuentes": [
-    "Al Jazeera",
-    "Politico"
-   ],
-   "otros_titulos": [
-    "Trump calls Israeli opposition leader Gadi Eisenkot ‘excellent’ ahead of Knesset vote"
-   ],
-   "id": "8434032be4",
-   "tema": "politica",
-   "calor": 1.0,
-   "puntaje": 0.5709
-  },
-  {
-   "titulo": "State Senators Kaine, Warner weigh in on key issues ahead of potential government shutdown",
-   "resumen": "",
-   "fuente": "WAVY.com",
-   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZnlsTS1HT200ZmtzYXhiZHN2TEx2NEdYSmFzY0pDcUdxNXhRYkVDR3U1RHhOdjJGTU9RTHdwTlBEZ1dEbmNjb0ppS3ZXNlZ3NUJveDNvNmxKMk5jalNvOWkzMEU2TmY5WkNmTTdXT0pFUkphUjZnY0YxTDcwY2IwVDlGYmQtUkl5MWc1bnVnbVNsZVlVcWduMkt1RkZpTVRQVFhMVnJxMVQyTUE3OE9NclRmZ1hVdVHSAbwBQVVfeXFMTk9WZEY3RUtLcld0QWdzVTNXVDVDbEpaOFNEaVNQN0tVM3g4QjRETzF2dGRLNXBjS3JIVjBTaE5NZmZ3cklDenpqTXZNRGVST1FvUGhRZDNzRnhidWtKM01xS1FjN1B5X21BaktVRjY0UmNZdC11OXJaOWVsSnJfYTRTa1dHenhRREhLMGNfanM5TG9hNm1nSnotYThKU2lJalpHSXZaeVNJbVVzcWtTLU12SkMyQThRaE8wWlo?oc=5",
-   "fecha": "2026-12-10T19:41:48-03:00",
-   "fuentes": [
-    "WAVY.com",
-    "The Atlanta Journal-Constitution",
-    "THV11",
-    "11Alive.com"
-   ],
-   "otros_titulos": [
-    "As potential government shutdown looms, Atlanta prepares for shutdown",
-    "Deadline approaching ahead of potential U.S. government shutdown",
-    "Government shutdown looming ahead of holiday travel"
-   ],
-   "id": "0c91ef8cf5",
-   "tema": "politica",
-   "calor": 0.0,
-   "puntaje": 0.5697
-  },
-  {
-   "titulo": "Race to Replace Schumer: Trump says 'Bartender' AOC Could Win",
-   "resumen": "",
-   "fuente": "The South Shore Press",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNQTZYeHRpVW5BTjN6U0hjX2o4WFMwZmEwekIySTNnQjgtOVhGVlZ5blNwU2VyRTRZNHljR3NSdk9qTy04NHp3MUxpeWdtR2Fna2tGUkVRVHZrMUxicXlvaE9Wd2loS1h2cW41WUZwaklibVl0cG13ZGFRQkd6c3lyZzVINzRBVFhLMXJ5OWFQNjdLdmx2MEFaUnpYYlM0UXFNMW1z?oc=5",
-   "fecha": "2026-12-10T16:30:27-03:00",
-   "fuentes": [
-    "The South Shore Press",
-    "Silver Bulletin"
-   ],
-   "otros_titulos": [
-    "The B team can’t replace AOC"
-   ],
-   "id": "a573c6ba60",
-   "tema": "democratas",
-   "calor": 0.563,
-   "puntaje": 0.5683
-  },
-  {
-   "titulo": "Democrats lead by double digits in 2028 White House ballot test",
-   "resumen": "",
-   "fuente": "WOODTV.com",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPNWRUblh6Z1Vicm1zcUtQUmx3M0p1UjVETkZMZFo0MkFFZE8zcVhiMWR5UVRxbFE3bnNuT2pHai1QR2RndGRxTzBDN0duU2FhYkFGZXBUNmdCVHBaMGFOUkZZYzN4THZlQ3lDNjlNMGtpWGVFS2hiREZTd1pycjgyRHJPaGR2WXZoUmN6MnEyenBERDZ3ZjFxNW01NUlXQTBUZXg3Mw?oc=5",
-   "fecha": "2026-12-10T15:13:35-03:00",
-   "fuentes": [
-    "WOODTV.com",
-    "NewsNation",
-    "The Hill",
-    "WAVY.com",
-    "www.nxsmediawire.com"
-   ],
-   "otros_titulos": [
-    "Democrats lead by double digits in 2028 White House ballot test",
-    "Democrats lead by double digits in 2028 White House ballot test",
-    "Democrats lead by double digits in 2028 White House ballot test",
-    "Democrats lead by double digits in 2028 White House ballot test"
-   ],
-   "id": "24351e4a35",
-   "tema": "politica",
-   "calor": 0.0,
-   "puntaje": 0.5672
-  },
-  {
-   "titulo": "Consumer prices dip in November but remain elevated over the last year, CPI report shows",
-   "resumen": "Consumer prices dipped in November, pulled down by a steep fall in gasoline prices. The consumer price index, the government’s primary measure of inflation, declined 0.1 percent in November compared with a month earlier, the Department of Labor said Thursday. The post Deflation: Consumer Prices Fell in November appeared first on Breitbart .",
-   "fuente": "Fox Business",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9Nb0c1UXMxbHpZTXpxb0M1REgtRmNYOV9UQk1xNXktYV9zWEJYQXdlMU9rc210YzVzNC1zRk0xVUwyMHhjdWVlTWU4NXJhbk5Nd0FZaTVFLUNKRlh4a242YU9PYlJFVnczOTItNnhJM2_SAXZBVV95cUxNc3Z6ODIyUUZpWFZFR3kyT2N0OTNrQzFKelhwbUtpUElGXzg4WllzXzVaS0dZWFo3REluY1RJa3V0aFNDV3lSc2EyZFZvZnk5RTNPYVJneEx1OWxhRl9oYld2SVgtbVRMY1ZTOF9QOURScG1Ram13?oc=5",
-   "fecha": "2026-12-10T12:38:00-03:00",
-   "fuentes": [
-    "Fox Business",
-    "China Labour Bulletin",
-    "Breitbart",
-    "CNBC"
-   ],
-   "otros_titulos": [
-    "US consumer prices fall 0.1% in November but inflation remains elevated",
-    "Deflation: Consumer Prices Fell in November",
-    "U.S. consumer prices dip in November, but annual rate still 3.7%"
-   ],
-   "id": "ca4a8c69b5",
-   "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.5665
-  },
-  {
-   "titulo": "Michigan Gov. Gretchen Whitmer rules out White House run as women skip 2028 bids",
-   "resumen": "",
-   "fuente": "The Washington Post",
-   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQRWc1SnRMRjFwN1pGc1BLMmhEbVc4NER4bGJFTTVWclFQN2dxeVBRWk9taEd2ek1HQWoweWVGXzZjWW5LMzdoeWZQNGZQd1hCTC1yeXR1UnEwc2tYd1BfRENoM3dSZ2ROOEVnLVVBdFRaSEtwblBLUF9IdzFvNmNiM04xR2hROGNhc1BlVzg3Vnk5VGJyNExPVlRPaHYwWjFfUldJTlVCTnVTSkVW?oc=5",
-   "fecha": "2026-12-10T17:37:48-03:00",
-   "fuentes": [
-    "The Washington Post",
-    "Tucson Sentinel",
-    "Axios",
-    "Al Arabiya English"
-   ],
-   "otros_titulos": [
-    "AOC is out. Will any women run for president in 2028?",
-    "The shrinking field of women White House contenders",
-    "‘Maybe she didn’t think she could win’ | AOC rules out 2028 White House run"
-   ],
-   "id": "58a98001de",
-   "tema": "politica",
-   "calor": 0.105,
-   "puntaje": 0.5618
-  },
-  {
-   "titulo": "Will Kamala Harris run? 4 women still eyeing 2028",
-   "resumen": "",
-   "fuente": "Rolling Out",
-   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE0yVnl4Ml9kN2xHVmhoNVhXUzhiYkEyTkhIcUNydmtqQlBPbnBCYXZWQ3ZuaHVPM21GZFh1S21GblA0d05FRWVPVFptNWZfQXY5eUM5Z2t4eGcxZTRtUVN3VXRhZ2lOaDJGY3hOMVViTF84UzQySVE5Y1FveUk?oc=5",
-   "fecha": "2026-12-10T19:17:18-03:00",
-   "fuentes": [
-    "Rolling Out",
-    "Political Wire",
-    "Bee Group Newspapers"
-   ],
-   "otros_titulos": [
-    "The Case for Kamala Harris in 2028",
-    "Schumer says he won't run in 2028"
-   ],
-   "id": "7e0e82dd22",
-   "tema": "democratas",
-   "calor": 0.0,
-   "puntaje": 0.5546
-  },
-  {
-   "titulo": "House passes war powers resolution directing Trump to pull out of Iran",
-   "resumen": "In its first vote on such a measure since the blue tsunami in the midterms, House lawmakers adopted the measure in a 213 to 208 vote.",
-   "fuente": "New York Post",
-   "link": "https://nypost.com/2026/12/10/us-news/house-passes-war-powers-resolution-directing-trump-to-pull-out-of-iran/",
-   "fecha": "2026-12-10T19:50:33-03:00",
-   "fuentes": [
-    "New York Post"
-   ],
-   "otros_titulos": [],
-   "id": "7638f540cd",
-   "tema": "politica",
-   "calor": 0.813,
-   "puntaje": 0.5544
-  },
-  {
-   "titulo": "Trump’s Attorney General Pushes New York to Accept Federal Agents to Combat Subway Crime",
-   "resumen": "“The only path forward” was a surge of federal law enforcement, the U.S. attorney general said in a letter to Mayor Zohran Mamdani, echoing an offer President Trump made to the mayor.",
-   "fuente": "The New York Times",
-   "link": "https://www.nytimes.com/2026/12/09/us/politics/new-york-subway-attack-blanche-mamdani.html",
-   "fecha": "2026-12-10T16:32:00-03:00",
-   "fuentes": [
-    "The New York Times"
-   ],
-   "otros_titulos": [],
-   "id": "20fb1327e9",
-   "tema": "democratas",
-   "calor": 0.5,
-   "puntaje": 0.5494
-  },
-  {
-   "titulo": "Newsom's Office Rebukes Trump Over Claims About 2025 Los Angeles Riots",
-   "resumen": "",
-   "fuente": "Wisevoter",
-   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNdmVjcWh5d0tlZTRCMTRNWktuY2ZJbXJIRzZqc2NRaXN5LURxY1UxYUc5alJmYU4wUjVtNWx3SEhwQWRPYmpqT0RNblZSRmFiZGU5V1VzYjd3YThRejBSMEZBS0RKaEFTWTJibmxDQUNpQUtIMlQ4ZlNEVmxfdWM0UDVuQUVfaENzbGVTdW9ISXA?oc=5",
-   "fecha": "2026-12-10T19:28:00-03:00",
-   "fuentes": [
-    "Wisevoter"
-   ],
-   "otros_titulos": [],
-   "id": "845053d2b8",
-   "tema": "democratas",
-   "calor": 0.292,
-   "puntaje": 0.5489
-  },
-  {
-   "titulo": "‘Your Coastal Commission Is Corrupt’: California Gov. Gavin Newsom Slammed by Residents After Claiming Trump Is Selling Out America’s Coasts for Oil Development",
-   "resumen": "",
-   "fuente": "NewsBreak: Local News & Alerts",
-   "link": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxQUTIxZC1sM2c4U3hSSUgzQk1raG11V3AxaXBGUHFrQ3RHV0VTck41cVRQXzNOVGllZFE2dVNZQzFjWDhsblFyOTg5aEhjZ0JjeXdFaEU3cjJhNG9iRU9TcjB4UWNWTzFTSnk5UWUtVkZlUmhuYW5qTFZoWEdxWFhBaExZdXhiREozZnQ4OGhENG1UY3NxdmVJRDVzbEl3NDUwVWhUWW9RRWxoZnRPa0l6eXFYaGRja0d6c19QS1F3bE5QNHZPYW5WdVg0VUtiMGJlWHNtSGxLZ0dnaWpRMS1LOXdLTXd3dTRoVDJoYjByRmFVOTViSlVVU3dZcDNGejFUanRrbHdNVkJHUDNGc0oyendwWjVDRHRFUnNsUGRWU3VYczNkaGl4Ug?oc=5",
-   "fecha": "2026-12-10T15:09:36-03:00",
-   "fuentes": [
-    "NewsBreak: Local News & Alerts",
-    "The Nerd Stash"
-   ],
-   "otros_titulos": [
-    "‘Your Coastal Commission Is Corrupt’: California Gov. Gavin Newsom Slammed by Residents After Claiming Trump Is Selling Out America’s Coasts for Oil Development"
-   ],
-   "id": "45e64785ae",
-   "tema": "democratas",
-   "calor": 0.292,
-   "puntaje": 0.5486
-  },
-  {
-   "titulo": "Trump Administration Revokes American Bar Association’s Accreditation Authority",
-   "resumen": "",
-   "fuente": "U.S. News & World Report",
-   "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPd0Jmdm42bHdqcmFBTFIxVkxJQzB1WDVfRDFCVHlidVVUZjlPV3N5eUpyQU55VHp1NExZQlNSUDdQQUltaW9ENlU5cmxCQjY0Z2tLaTJ6c2dzVjNINHowTGN1UkwtNmNCSmxfSms3UGJCbURaQzREZHUtaG1qYnZtdXVSZ0gwYkI2NmQ3c2NZZHlHbldDRmY3eVdRUWk3ZWhjSkZfN2l3S1BkVlNHNTJkaUdlNlJKTi1wWXN2M1dUTXI4YWN4MWpmZG1BZGp5R3dCOFo2RHd2dWo4MWhZSnlERVJLXzBIakVuSHFnaUIwcXY5LXZ0YTNhMw?oc=5",
-   "fecha": "2026-12-10T18:17:00-03:00",
-   "fuentes": [
-    "U.S. News & World Report",
-    "CNN",
-    "Reuters"
-   ],
-   "otros_titulos": [
-    "Why Trump is targeting the American Bar Association",
-    "Trump administration revokes American Bar Association's role accrediting law schools in escalating feud"
-   ],
-   "id": "96cf8ff309",
-   "tema": "politica",
-   "calor": 0.292,
-   "puntaje": 0.5484
-  },
-  {
-   "titulo": "Watch JD Vance warns GOP is losing young voters to socialism - FNC",
-   "resumen": "",
-   "fuente": "FOX One",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQWl9qalF0Yl93SkNMSjl0V0NEQzNQa1J2cWstOVQxV080dU9RbjdaTWdfWV9UNzVOaWRRMm9qRjZ1UGN4OE5QUndKc0UxTzFnbVNqUHJzMFdKTE9zQWFuQi0yWlg2YkdZUFNLN0pLMGViQkFEQzF6VXZOaVdyUm51RHNHUXotNmxSQ2llMDhPNHJWYzk3N01HWlNJcHcxZUNT?oc=5",
-   "fecha": "2026-12-10T17:26:53-03:00",
-   "fuentes": [
-    "FOX One",
-    "Fox News"
-   ],
-   "otros_titulos": [
-    "Vance warns Republicans risk losing young Americans to socialism, details El-Sayed meeting"
-   ],
-   "id": "49060ef52c",
-   "tema": "politica",
-   "calor": 0.641,
-   "puntaje": 0.5465
-  },
-  {
-   "titulo": "House passes stock trading ban over 2 Arizona Democrats’ votes",
-   "resumen": "Sen. Josh Hawley will force a vote on his PELOSI Act banning Congress stock trading, a day after the House passed the Stop Insider Trading Act.",
-   "fuente": "AZ Family",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSUVoYmF1VEsxUnlYTDRpWUM5WmtBQ2R3b1V2MGpaWUVDNVhQeGFLeEw4UDlON3hLek02eFc0ODAybHR5VllMU2ZqWmdFemJLci02YUgtclYta0cwT016MU56akdLUS1vdk1rU2RXcDRscThNWnpSOVBNOGpkcGlYZTZXMFRrZjhDRmxVb2huYlNPaXkxdmJSNUpvMW8taHM?oc=5",
-   "fecha": "2026-12-10T18:33:00-03:00",
-   "fuentes": [
-    "AZ Family",
-    "Legis1",
-    "Fox News"
-   ],
-   "otros_titulos": [
-    "Democrats Call GOP Stock Trading Ban Weak as Senate Passage Uncertain",
-    "Hawley to force vote on stock trading ban as House passes similar bill"
-   ],
-   "id": "86790e41e1",
-   "tema": "politica",
-   "calor": 0.25,
-   "puntaje": 0.5437
-  },
-  {
-   "titulo": "Trump orders White House lawyers to review pardon industry",
-   "resumen": "The president tasked his White House lawyers with determining whether clemency seekers paid for assistance.",
-   "fuente": "CBS News",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9ZZUdUS1JVRTktc21vVGJiNDh2R3dyX2VVOXJSZ3p6aTdSV2JBYkM1ZkFMVFh6R0diaTE4UjhjV0Nvb1lFaTNxcWN1SXdiTFhJVTJ2WGdYNHFRcVhDQmxHcUhoNVdQWElfaGc?oc=5",
-   "fecha": "2026-12-10T17:49:00-03:00",
-   "fuentes": [
-    "CBS News",
-    "The Guardian",
-    "The New York Times"
-   ],
-   "otros_titulos": [
-    "Trump asks White House lawyers to review presidential pardon industry",
-    "Trump Orders Review of Pardon Industry He Helped Create"
-   ],
-   "id": "c3325d9e68",
-   "tema": "politica",
-   "calor": 0.292,
-   "puntaje": 0.5418
-  },
-  {
-   "titulo": "Trump says there are ‘always limits’ to his support for Jensen Huang",
-   "resumen": "",
-   "fuente": "NBC News",
-   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNYk5CenhZa0VHNU5hbFI2c0Z1cnJOQWp3RXlxTHhUeVBPS1lkMFI1RmdxT0lCUVRWdkZHZFpNbGlxX3ktVE5zRlR0WlRqSzd1NVVOemQzQnI1c2VqdHJOS2h0MUJuZllZWWJrc2Nzd1pPQmlVb3k0d3ZpQ1lqRDNzR1NGOTdiWllCeGFmTS1aUkU3WmNZOWNHU1V2XzZRZlV0Sms4UzZUSjdKSGtUYWdMRFZMSEZacmJTcU9ZdzVsVnpJUQ?oc=5",
-   "fecha": "2026-12-10T19:07:30-03:00",
-   "fuentes": [
-    "NBC News",
-    "CNN"
-   ],
-   "otros_titulos": [
-    "Trump says there are ‘always limits’ to his support of Jensen Huang"
-   ],
-   "id": "ab0c50bd51",
-   "tema": "politica",
-   "calor": 0.5,
-   "puntaje": 0.5417
-  },
-  {
-   "titulo": "Gas prices plunge, but inflation remains a headache for consumers",
-   "resumen": "",
-   "fuente": "WTKR",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQckpaYk1qVE5MQkVFSmdDWFJKblZmbDQxbG5oVWgxck9jTGFsQzNmaG1QaF9ad1RCajlEN3d6Q1JmOTZjUFNfYkdIaTNXU3NrSEQ2TTdQS0V5LXA4b2hCb0hlMkJoaVVnSWVWek5rc09CM0NiaEI4N3FCS2UtVUk4aUxzWUhaU0tJQ291dW1na182elFhLUNzdWtoVl9Ia2NRcEwyQw?oc=5",
-   "fecha": "2026-12-10T10:47:43-03:00",
-   "fuentes": [
-    "WTKR",
-    "News Channel 5 Nashville",
-    "NBC26",
-    "FOX 13 News Utah"
-   ],
-   "otros_titulos": [
-    "Gas prices plunge, but inflation remains a headache for consumers",
-    "Gas prices plunge, but inflation remains a headache for consumers",
-    "Gas prices plunge, but inflation remains a headache for consumers"
-   ],
-   "id": "15659e8b7c",
-   "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.5407
-  },
-  {
-   "titulo": "Opinion | How Eisenkot can win back the Democrats alienated by Netanyahu",
-   "resumen": "",
-   "fuente": "Haaretz",
-   "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQQThFX0QtMHh1eTMwT180dXUxdlQwM296MmlEckRESzgtelVjS0pTMW1kSjB1ZHloLWJLR3YxZ1NnNUo3U2prbHpZRWNzY2tZbkpocnE5RWNGNlhpYjg5SHd6MzUwaktWbDdsbVB2em1vcFptLWxKWEVHX3pIb3JyZy0teHBRaG4yenFyWkhoekM0ck5YMEs3QkVlWVhYcHdibnNQNngwUEpHcHliY2FxZl9tOWw3UzhpU0pZQnFTWkNyYmVFVmFFMUw0V1hjQjZfdTgxaV9wR0J6Wmlkc3laak1OSGJVWnhtbU8ydGtTTk5wT3VQRnZXcl9ZZlJNemc?oc=5",
-   "fecha": "2026-12-10T17:17:00-03:00",
-   "fuentes": [
-    "Haaretz"
-   ],
-   "otros_titulos": [],
-   "id": "4909f9be65",
-   "tema": "democratas",
-   "calor": 0.937,
-   "puntaje": 0.5406
-  },
-  {
-   "titulo": "Vice President JD Vance on His Upbringing and the American Dream",
-   "resumen": "",
-   "fuente": "Fox News",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1adG9oV0YtcDRCcF9CWkdTRUQ0V2hCQTNCek96MzhsMmotaG9DaDFwSjVSSXp4VEdneWR5Q0k2bkJFOXZWMHFHS0o4WmNXWkdPN0dNY1J3?oc=5",
-   "fecha": "2026-12-10T17:40:18-03:00",
-   "fuentes": [
-    "Fox News",
-    "Yahoo",
-    "International Business Times"
-   ],
-   "otros_titulos": [
-    "Vice President JD Vance on Raising Kids in the White House Bubble",
-    "JD Vance Says Young Americans Open To Socialism Because American Dream Feels Like a 'Fantasy.' He Has a Warning For the GOP."
-   ],
-   "id": "37e9cbbd62",
-   "tema": "politica",
-   "calor": 0.287,
-   "puntaje": 0.5388
-  },
-  {
-   "titulo": "Trump says juvenile suspect in fatal NYC subway beating of ‘wonderful’ Jacky Liang is a ‘sick kid’",
-   "resumen": "President Donald Trump said Thursday that one of the suspects in the fatal New York City subway beating of Jie Cai \"Jacky\" Liang is a \"sick kid.\"",
-   "fuente": "Fox News",
-   "link": "https://www.foxnews.com/politics/trump-says-juvenile-suspect-fatal-nyc-subway-beating-wonderful-jacky-liang-sick-kid",
-   "fecha": "2026-12-10T14:59:52-03:00",
-   "fuentes": [
-    "Fox News",
-    "Scripps News"
-   ],
-   "otros_titulos": [
-    "Trump administration says NYC subway police surge isn't enough after fatal beating"
-   ],
-   "id": "041a2d8023",
-   "tema": "inmigracion",
-   "calor": 0.292,
-   "puntaje": 0.538
-  },
-  {
-   "titulo": "AAA: Gas Prices Continue Falling but Remain Higher Than Last Year - WGMD",
-   "resumen": "",
-   "fuente": "WGMD - The Talk of Delmarva",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQQXpjR1BETGdZZTRrRGhQbTV5Q0RLZklKS0JVX1hSSDB0eWwxdUJzQW1kRDJZRUpRWl80SDZoVDNQVjN1WFhPZ1dsVVFiT3JQeFpxYmhlZ0JQTFJBSXBHeURxYUwzOG1rWURNTDdlMGV3c1lwQUtpWnZ5eWVzWEI1SzdEejU0dENqMHBnSGpsTQ?oc=5",
-   "fecha": "2026-12-10T18:40:15-03:00",
-   "fuentes": [
-    "WGMD - The Talk of Delmarva",
-    "KOLO | 8 News Now",
-    "AAA Fuel Prices"
-   ],
-   "otros_titulos": [
-    "Nevada gas prices continue to fall",
-    "Pump Prices Continue Falling but Remain Higher Than Last Year"
-   ],
-   "id": "76f50925fd",
-   "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.5377
-  },
-  {
-   "titulo": "House Democrats Join Republicans to Sideline Trump Impeachment",
-   "resumen": "",
-   "fuente": "Legis1",
-   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9icFF4Y1RBRkNHMTZfWEVJYVJwMFBIQlkzbDJtbVBqVXdsV1VCY1lMY3VSbnFZS3dBMGFpYURJM1A0Mk1zOTc0VWlBUHZ4OXlIR25yRElRaEY5VFRzRUd4XzhyZk0ycGpIVW5rS3dIcUhnU1hXNUZ3?oc=5",
-   "fecha": "2026-12-10T18:20:56-03:00",
-   "fuentes": [
-    "Legis1"
-   ],
-   "otros_titulos": [],
-   "id": "479b427cee",
-   "tema": "politica",
-   "calor": 0.292,
-   "puntaje": 0.5359
-  },
-  {
-   "titulo": "Trump's 23-day Florida stay during holidays will bring White House business to Mar-a-Lago",
-   "resumen": "",
-   "fuente": "WCHS",
-   "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNVWF4a3ZOSXI0NXBPekYwQlhCTmFKRGJvZUs2OUlpQU1fRmxJNWZFaWJGTlJQZ1FHTmtyMHFNLTFwbF9hemtES0IxR3dRSWVjLXNBN3QxLXN6cXBIWXVwSmpjWVNzbWdZYml2UEJRekZZVmZOc1BIcnQ4Qmk2X0xsM1lzQ2dVX0tGY2lhcVpsMVNjWjBKRVVIQUJIQ2JoVnVwd1hVX3NHWC1tbWlyUXFmQ0VUMk85RFhJUWIxc1ExLWl1YlI5YXo0c2ppNDRzdlZ1bG1xeFZoRzBMOV9BbndMTnIzWXV4YTVCRGFtOEFnNUc3aVE?oc=5",
-   "fecha": "2026-12-10T17:04:09-03:00",
-   "fuentes": [
-    "WCHS",
-    "KEYE",
-    "The National News Desk"
-   ],
-   "otros_titulos": [
-    "Trump's 23-day Florida stay during holidays will bring White House business to Mar-a-Lago",
-    "Trump's 23-day Florida stay during holidays will bring White House business to Mar-a-Lago"
-   ],
-   "id": "af0cebe094",
-   "tema": "politica",
-   "calor": 0.292,
-   "puntaje": 0.5314
-  },
-  {
-   "titulo": "EXCLUSIVE: Trump orders tougher vetting of US visa applicants, targeting extremism and fraud",
-   "resumen": "President Donald Trump's new executive order directs USCIS and the State Department to tighten visa screening for sex crimes, human trafficking, and extremism.",
-   "fuente": "Fox News",
-   "link": "https://www.foxnews.com/politics/exclusive-trump-orders-tougher-vetting-us-visa-applicants-targeting-extremism-fraud",
-   "fecha": "2026-12-10T18:00:14-03:00",
-   "fuentes": [
-    "Fox News"
-   ],
-   "otros_titulos": [],
-   "id": "c49c2820a3",
-   "tema": "politica",
-   "calor": 0.292,
-   "puntaje": 0.5311
-  },
-  {
-   "titulo": "Watch Trump’s White House Hanukkah celebration sends powerful message to Jewish Americans - FNC",
-   "resumen": "",
-   "fuente": "FOX One",
-   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNdXhhWWtnMGNuLTFRMkN1bUE3bEhtMUlMWkpwdmNHM1NsVmlFSGZ3VmRuRl9zaFVleFdoUE9VaU14OFg5Ny1uMEFIdUtScnFneGxaRHZDQ3NRNU5KV1VVc2N2T3hKZVZYQ09MUFlZRVZveV9YNkxQM2dFWmduTmZoRDlDYV9jUkRKR2x3NXJ4RjcxWGVEZGxqam9KbUNMa1JxU0pVVldJdGNoam1UV2FxSHYwMXFUWGFlV21zem9yNnN0WVoyUFhF?oc=5",
-   "fecha": "2026-12-10T17:26:54-03:00",
-   "fuentes": [
-    "FOX One",
-    "Fox News"
-   ],
-   "otros_titulos": [
-    "Trump’s White House Hanukkah celebration sends powerful message Jewish Americans"
-   ],
-   "id": "b1025f8941",
-   "tema": "politica",
-   "calor": 0.562,
-   "puntaje": 0.5307
-  },
-  {
-   "titulo": "‘Blood on their hands’: Democrat slams Trump and Hegseth after report on Iran war warning",
-   "resumen": "",
-   "fuente": "MS NOW",
-   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOZjk3VHJVMUY2T09LcnJDNElibjNkSnFjeTFud0h4NV95RVA4QkcyQl9VVWJKc21Ea3RvUTMzcGg2V1c4eV81aDcwUG5QYUtvQk8zbXF5aXNEeHVzX1FTMFV0R1JKTnlWWlhfUUU2S0U1VFJzZGlXV1R2cUFkSF9NcFNVQXZZZVRrazVQcnM1NFBVRzNwT2s5VS0ydVRNVm1jNV9BbnQ3VDdiWm9sOG1V?oc=5",
-   "fecha": "2026-12-10T14:17:39-03:00",
-   "fuentes": [
-    "MS NOW"
-   ],
-   "otros_titulos": [],
-   "id": "acf28fd441",
-   "tema": "democratas",
-   "calor": 0.563,
-   "puntaje": 0.5307
-  },
-  {
-   "titulo": "Republicans under pressure to pass legislation avoiding shutdown",
-   "resumen": "",
-   "fuente": "WLNE-TV (ABC6)",
-   "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOOUhRQlVJWncxTThPeF91ZWhIa0tKMlRnaG1iZHMxRXJoaGU2bTBOV0hHWlV6WkV0bTlxM3ZybTZmbW5JS3o0dkN5eGJxaTdNM2Y2eldiUzBSbEVJUzNZNnFsbWF0c1FiNklGeFBzLUJsN0RUQVJxcXZGeXJBdTViTFd1dW1WTEI5aE42emt0WlBmT1RUdGR5VmhqQ0FjclJmaGExZnAtNklCYTF2RENhT3Y0ZGtVWG1fZjloaHRtVWU0Yzd5aGJ2VVc5bnBmX3VtellQR0lsc2dKMExjWkRUVzlIQQ?oc=5",
-   "fecha": "2026-12-10T17:18:16-03:00",
-   "fuentes": [
-    "WLNE-TV (ABC6)",
-    "KSNV",
-    "The National News Desk"
-   ],
-   "otros_titulos": [
-    "Republicans under pressure to pass legislation avoiding shutdown",
-    "Republicans under pressure to pass legislation avoiding shutdown"
-   ],
-   "id": "52707537a7",
-   "tema": "politica",
-   "calor": 0.0,
-   "puntaje": 0.5296
-  },
-  {
-   "titulo": "Josh Shapiro Accuses Trump of Making Americans’ Lives Harder With His “Reckless Tariffs” — Says President “Doesn’t Care” as Prices Rise Ahead of the Holidays",
-   "resumen": "",
-   "fuente": "NewsBreak: Local News & Alerts",
-   "link": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxNek43OGpGclZ1dFk1RjEwb3dOeEZVNy10NmFMWmF2bmhkY05BTGhfeW5PVVdQSHNza051VER3TW5IaTZ0RE5hZ3YxcFY4d0NURHpCX2VrakcxejYyU2RCcnkxak9MWjIzajJveU96dTd6c1pwRlVfaHVOY003WVFnUU5Ickpka21UUzBjaHh4Y1IzUkNNTDFSeVBmdlZwOEowbEs2d1ZLNE9PVDNSMjRLWHhFV2l6X1psUFF1bmhSUUdGcThDaTQ3NXdhMUswZ1VEWnZuYnlhYno4NWFUVkl3b09IQ1h5SXA0VjlIYW14eExzdV9wZlZwQWs0STBWVGsydHlQLUdFWmoyT25QTTJZTzRjUHk3ZmZ3Ny13QzNodU1xVGV5aXlpOU5QMVp6SzFSanVUNWwtQUg?oc=5",
-   "fecha": "2026-12-10T17:10:18-03:00",
-   "fuentes": [
-    "NewsBreak: Local News & Alerts"
-   ],
-   "otros_titulos": [],
-   "id": "60f50c4687",
-   "tema": "economia",
-   "calor": 0.397,
-   "puntaje": 0.5294
-  },
-  {
-   "titulo": "Fed's Warsh doesn't want to take on his board, Trump says",
-   "resumen": "",
-   "fuente": "Reuters",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOS0VCVVNCdWtJdTE2VlBwVmF1c1dxMjJWSGY4NkVuLUVSMkw0N3lNVEYzSGdzUExwaU5QZDVFOVdXOUVJcktZVXVfQWtkTXVsaHlOem1nV1JjeGhrWGtLRThYV2hsRFh0Q1lnazh4NzRaMEZGYnZYdUdleEZjQWJvSUROX2xsRFFFeGxqNTl2UUQ3NXVNbktucQ?oc=5",
-   "fecha": "2026-12-10T17:39:01-03:00",
-   "fuentes": [
-    "Reuters",
-    "CNN",
-    "CNBC"
-   ],
-   "otros_titulos": [
-    "Trump implies Warsh doesn’t have the ‘courage’ to stand up to the Fed board",
-    "Trump says Fed Chairman Warsh ‘doesn’t want to take on the board’"
-   ],
-   "id": "35d4493958",
-   "tema": "economia",
-   "calor": 0.292,
-   "puntaje": 0.5284
-  },
-  {
-   "titulo": "Press Release: Newsom and California leaders condemn Trump administration coastal funding suspension",
-   "resumen": "",
-   "fuente": "Quiver Quantitative",
-   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPeXhjYVlBWEhDenZFTHVzdFVJSkgxZ0JucC1RMlVUdVhsZjFkSDJLcm8zWHEzUExVLXJpd1JwbTVNOFlHVHp3b1pVd1lHbHRSR05PaHJCZ0NCUFlFZWl4NmhFa3hMTk8yWEN2cTNEUXpuVVQ4SExzMUYwYm91OHJLWWU4WVlEMnNHWnpxTGlpUkNKVXZGNFp3WEMxb0FRb0NqMmw0WHFJc251T0VIVFptY3pBWEE2RzRaMENSRnJZX3p2RU9qWWg3d08xWUdkNThZ?oc=5",
-   "fecha": "2026-12-10T17:21:00-03:00",
-   "fuentes": [
-    "Quiver Quantitative",
-    "The Guardian"
-   ],
-   "otros_titulos": [
-    "Trump administration suspends funding to California coastal commission amid SpaceX dispute"
-   ],
-   "id": "11d3b09a5c",
-   "tema": "democratas",
-   "calor": 0.292,
-   "puntaje": 0.5259
-  },
-  {
-   "titulo": "Trump says he wants to change ICE's name to 'NICE'",
-   "resumen": "",
-   "fuente": "WSBT",
-   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPQWVUSmlYSXhOOVBFRXpBVGFVQlhrOWlvQzlaX0hieGZwWDZWeDlLRmZyYXFCb08ydno1QnVnQXlSbE5uMlZ0VnlPUUxuTmF1NXY3RDFNekRiSkFvc0dfNklpZ3cyTk41LTQ1N1Z0MG84QXQ5OVBKbnNKQlpvMmRPNzdoXzZDUXVUa2RzandDbkZlN0I1TS1BU21WRXZZeHhjWlBGLS1XXzh6UUFpSjI2UndNRWtUdmQ4d2dsRkZBeVV5cWpxWkU3YWVjMmJnbUNWbjVwMQ?oc=5",
-   "fecha": "2026-12-10T17:54:18-03:00",
-   "fuentes": [
-    "WSBT",
-    "The Hill"
-   ],
-   "otros_titulos": [
-    "Trump floats renaming ICE to ‘NICE’"
-   ],
-   "id": "2483318035",
-   "tema": "inmigracion",
-   "calor": 0.292,
-   "puntaje": 0.5253
-  },
-  {
-   "titulo": "Trump Media’s shareholders are about to vote on its fusion merger. Democrats are gearing up to scrutinize the deal.",
-   "resumen": "",
-   "fuente": "MarketWatch",
-   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOeFI2dThjVzQyZ0ZiZ0I5VXpNZ2RHTDBzRTJNdmFpWUNxTHBVblVfWFNsaTdjTm10U0VXNDQ2ZW1qSy1vaDRXYktkZ0ZtUFE0ekZ5WlZJZGNtaTBVeWV1U0lfUXlXQy05SXNfb0d1Y3pOMjBMcEVBanNaUDA3WnBNWWRxcjVvN29WZDU2VmhQZlZONGRmYmp2d3NxRVB4Nk5WSWRkUEdab3BBb2hwTWNPMGRPWGlxa2lWWWtFRUlvRXRWNW51X0xZY3N5ZDhlQVJRbEUteHhOX0tjd200Tzl1dHRtWXowenBHT3Jv?oc=5",
-   "fecha": "2026-12-10T18:00:00-03:00",
-   "fuentes": [
-    "MarketWatch"
-   ],
-   "otros_titulos": [],
-   "id": "157459ff1d",
-   "tema": "democratas",
-   "calor": 0.542,
-   "puntaje": 0.525
-  },
-  {
-   "titulo": "Kamala Harris backs AOC's Senate bid, vows 'to help her any way' she can",
-   "resumen": "Kamala Harris says she is ready to help Alexandria Ocasio-Cortez \"any way\" she can, urging donors to support AOC's campaign for Senate in New York.",
-   "fuente": "Fox News",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRXhlQzJIOTJhN3k1eVZJeUNrdzZiMGNBYlNqclRrN2pvWFA5ZklnRHRWZG9xaUVqUUZSeHZpYU9EalRBSXdFMldkYUp4azlLT3h1NzVEamVIbWdVR3RFRnhiQThCLUN4NVN5UGpKS00wSjRHcU1iY3M2a3pxTVY5VmZZcXI0a2RHbnhtaTFCb0E3Yl8zN2wzbw?oc=5",
-   "fecha": "2026-12-10T16:05:30-03:00",
-   "fuentes": [
-    "Fox News",
-    "WWLP"
-   ],
-   "otros_titulos": [
-    "AOC raises $2.6M in day 1 of Senate bid"
-   ],
-   "id": "7794839dab",
-   "tema": "democratas",
-   "calor": 0.105,
-   "puntaje": 0.5242
-  },
-  {
-   "titulo": "Trump Administration Appeals Ruling That Set Aside DHS Immigrant Biometrics Policy",
-   "resumen": "",
-   "fuente": "Wisevoter",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPd1VNS1I1YzQ1dTVJVDliWHh6VVlURnhQMG5FZzRvOXBQMUt6SGpqSlprMEtrUFRZZVJtamhLOUhPQlQ4R3NyM19BTFIxczVyaEY5RWo1c0xxMmZKelMzMzlkdUdkT290Z09sSFFvdWo5VXhGZ1Qzdkp0d1EwRjByaEx5NFZ1UXNWSWx4MjcwWTBHNTRwa1pV?oc=5",
-   "fecha": "2026-12-10T17:40:00-03:00",
-   "fuentes": [
-    "Wisevoter",
-    "Biometric Update"
-   ],
-   "otros_titulos": [
-    "ICE still mails detainee fingerprints to USCIS as Trump administration appeals biometrics ruling"
-   ],
-   "id": "f82e5f6b9f",
-   "tema": "inmigracion",
-   "calor": 0.292,
-   "puntaje": 0.522
-  },
-  {
-   "titulo": "Democrats need to unite",
-   "resumen": "",
-   "fuente": "Washington Blade",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPNFNiNGIzU1liY0RLZVIyV21oZWVoLVFkUDNIRHZKdVQ3OThYTWtxUmVRRjFnVVB2a1VlWGtWMkQxZXJKc2Z5RWpwMkx5a21HNGVlWnNwcHRRM05idDlkcUVmanl2QmJQUTUxUi02YmcxWGJPNGt5UUo3SW9xb2JNdEM4dw?oc=5",
-   "fecha": "2026-12-10T19:39:11-03:00",
-   "fuentes": [
-    "Washington Blade",
-    "Washington Examiner"
-   ],
-   "otros_titulos": [
-    "AOC isn’t running for president. Democrats need to fill the gap quickly"
-   ],
-   "id": "bcac054a0f",
-   "tema": "democratas",
-   "calor": 0.105,
-   "puntaje": 0.5207
-  },
-  {
-   "titulo": "FBI Hack Exposed Data on Agents, Judges and White House Staff",
-   "resumen": "",
-   "fuente": "Bloomberg",
-   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPa2o1cS11MFMtRkNBWGJtdWtwd0dMZUFXaEpzeHV0azVQTFJCMmE2dmV5TWlOUXg3amhMR25UdXFnYkg3Z3VVMFFPWFZpcGN6T18wWno1Q1NYY2RsT05pTDQ0M3loM0pBSEJuV0taWmFaaldvSXZib2lLb29JWDkySW5RVEw2ZnFzbDl3NTEwU2Rfekd5eVJEX3JRMzk1eXBKYVN1RFc1cEwxQjJTWU1wNg?oc=5",
-   "fecha": "2026-12-10T15:27:28-03:00",
-   "fuentes": [
-    "Bloomberg",
-    "KPIC",
-    "Insurance Business",
-    "The National News Desk",
-    "New York Post",
-    "The Hill"
-   ],
-   "otros_titulos": [
-    "Judges, White House staff were impacted by the ShinyHunters FBI hack",
-    "ShinyHunters' FBI breach hits 100,000 as scope widens to judges, White House staff",
-    "Judges, White House staff were impacted by the ShinyHunters FBI hack",
-    "ShinyHunters stole data on over 100K people in FBI hack — including White House staff, US rep says"
-   ],
-   "id": "8c4ea84da2",
-   "tema": "politica",
-   "calor": 0.0,
-   "puntaje": 0.5171
-  },
-  {
-   "titulo": "Trump signs violent crime order, calls for federal task force in 25 cities",
-   "resumen": "Trump's National Compact to Defeat Violent Crime imposes a 30-year mandatory minimum for armed robbery, carjacking and assault, with life for third felony.",
-   "fuente": "Fox News",
-   "link": "https://www.foxnews.com/politics/trump-signs-violent-crime-order-calls-federal-task-force-25-cities",
-   "fecha": "2026-12-10T16:03:37-03:00",
-   "fuentes": [
-    "Fox News",
-    "Spectrum News"
-   ],
-   "otros_titulos": [
-    "Trump signs order calling on states to partner with feds to reduce violent crime"
-   ],
-   "id": "779caa5321",
-   "tema": "seguridad",
-   "calor": 0.292,
-   "puntaje": 0.5115
-  },
-  {
-   "titulo": "Judge gives ex-Newsom, Becerra aide Dana Williamson 2 years in prison after federal fraud plea",
-   "resumen": "",
-   "fuente": "CBS News",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOb0FPWEd4VUhrX0dxWDdMSEpRdUJ3UThGNklONVVNZUJwX2Vacnc0TG1kV0xBUUFGei0xbGFPR0cwNnhEV2NLSFhMM0xmVm9aM0t3cjY3Z2xYRFR2WmpFeWlHb3lfSHQwM3ZrU2J0WVRuQ0c1NVpJa1k4YkhmOG5seFVGTGJDMmFEQ0NMclp4bjNWdWZHS0Vz?oc=5",
-   "fecha": "2026-12-10T16:32:00-03:00",
-   "fuentes": [
-    "CBS News",
-    "Sacramento Bee"
-   ],
-   "otros_titulos": [
-    "Ex-Newsom aide Dana Williamson sentenced to two years in federal prison over corruption scheme"
-   ],
-   "id": "9d8e252a60",
-   "tema": "democratas",
-   "calor": 0.0,
-   "puntaje": 0.5094
+   "puntaje": 0.558
   }
  ]
 }
