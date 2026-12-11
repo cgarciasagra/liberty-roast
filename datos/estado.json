@@ -3323,6 +3323,80 @@
     "mal": 0.0,
     "usos": 3
    }
+  },
+  "estructura": {
+   "meme-smash-cut": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "juicio-sumarisimo": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "trailer-indignacion": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "audiencia-apriete": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "primicia-shock": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "reencuadre-retorico": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "paranoia-corporativa": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "metafora-pop": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "boomerang-discursivo": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "flip-catartico": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "auto-sabotaje-callejero": {
+    "ok": 3.783333333333333,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "desarme-en-vivo": {
+    "ok": 3.0733333333333333,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   }
   }
  },
  "frecuencia": {
@@ -3358,6 +3432,11 @@
    "fecha": "2026-12-10T11:27:52-03:00",
    "tipo": "v2_sin_guion",
    "detalle": "el verificador rechazó 3 guiones: clip 'clip:clip-the-charlie-kirk-sho-20261209-1-3' does not exist: use an exact id from the material"
+  },
+  {
+   "fecha": "2026-12-10T21:30:19-03:00",
+   "tipo": "v2_sin_guion",
+   "detalle": "el verificador rechazó 3 guiones: the number 43 does not appear in the material: remove it or use an exact one"
   }
  ],
  "usadas": [
@@ -5460,11 +5539,11 @@
   "la IA decidió no responder (agresivo)": 1
  },
  "comentarios_ultimo": {
-  "publicaciones": 14,
+  "publicaciones": 5,
   "nuevos": 0,
   "respondidos": 0,
   "errores_lectura": 0,
-  "t": "2026-12-10T21:10:59-03:00"
+  "t": "2026-12-10T21:28:31-03:00"
  },
  "vistos_v4": true
 }
