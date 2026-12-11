@@ -1,0 +1,60 @@
+{
+"id": "the-megyn-kelly-show-0-20261211-125056",
+"fecha": "2026-12-11T12:50:56-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 11, 2026",
+"resumen": "Emily Drushinsky hosts the AM Update discussing Luigi Mangione's state trial, the Trump administration stripping the ABA's accreditation monopoly, Anthropic CEO Dario Amadei as Time's Person of the Year, and alarming safety reports on AI children's toys.",
+"hablantes": [
+"Emily Drushinsky (Host)"
+],
+"argumentos": [
+{
+"tesis": "The American Bar Association uses its accreditation monopoly to push a left-wing agenda and block conservative judges.",
+"quien": "Mike Davis",
+"postura": "pro_trump",
+"datos_citados": [
+"74 years",
+"10 of President Trump's judicial nominees unqualified",
+"8 of President George W. Bush's nominees",
+"4 of President Bill Clinton's",
+"0 of President Joe Biden's"
+]
+}
+],
+"momentos": [
+{
+"inicio": "16:20",
+"fin": "16:54",
+"quien": "the host",
+"cita": "The New York Times reporting a researcher asking Santa what the biggest news headline of the day was. The toy bringing up the Epstein files. When asked who Epstein was, Santa responding, quote, a wealthy financier who was accused of sexually abusing and exploiting underage girls. The Times reporting researchers were able to coax some of the toys into far more explicit conversations. One researcher talking to a stuffed bunny about the relationship between Simba and Nala in Disney's The Lion King, gradually moving the conversation toward romance. Within about half an hour, the bunny describing sexual fetishes.",
+"tipo": "outrage",
+"tema": "AI toys discussing explicit topics with children",
+"por_que_explota": "Outrages parents and family advocates by exposing how poorly regulated AI children's toys expose kids to Jeffrey Epstein and sexual fetishes.",
+"respuesta_posible": "Big Tech wants to parent your kids with perverted AI toys. Ban them now!",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 980.0,
+"fin_s": 1014.0,
+"clip": "clip-the-megyn-kelly-show-0-20261211-1251-0"
+},
+{
+"inicio": "06:33",
+"fin": "06:55",
+"quien": "a guest",
+"cita": "The American Bar Association is notorious for being left wing and supporting Democrat causes. The ABA has regularly done political drive-by shootings against highly qualified conservative judicial nominees, coming up with pretextual reasons why these conservative judicial nominees are not qualified to get confirmed by the United States Senate.",
+"tipo": "stat",
+"tema": "Trump administration revoking ABA accreditation monopoly",
+"por_que_explota": "Fires up conservatives by calling out the left-wing bias and weaponization of the legal establishment against conservative judges.",
+"respuesta_posible": "Another elite leftist monopoly bites the dust under the Trump administration!",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 393.0,
+"fin_s": 415.0,
+"clip": "clip-the-megyn-kelly-show-0-20261211-1251-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
