@@ -1,0 +1,33 @@
+{
+"id": "the-megyn-kelly-show-0-20261211-183118",
+"fecha": "2026-12-11T18:31:18-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 11, 2026",
+"resumen": "Megyn Kelly and Maureen Callahan discuss celebrity culture, focusing on Jennifer Lopez's relationship dynamics, her documentary with Ben Affleck, and her conversation with Michelle Obama.",
+"hablantes": [
+"Megyn Kelly (the host)",
+"Maureen Callahan (a guest)"
+],
+"argumentos": [],
+"momentos": [
+{
+"inicio": "16:11",
+"fin": "16:59",
+"quien": "a guest",
+"cita": "my mom was narcissist center of attention you know life of the party type person i got very used to being around people like that the combination of the two of those things set me on a course to be with those type of people",
+"tipo": "confession",
+"tema": "Jennifer Lopez discussing her childhood and parents",
+"por_que_explota": "Exposes celebrity self-victimization and narcissism, appealing to pop-culture critics who mock Hollywood therapy-speak.",
+"respuesta_posible": "Because nothing says 'I'm relatable' quite like blaming your mother while funding a vanity documentary about yourself.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 971.0,
+"fin_s": 1019.0,
+"clip": "clip-the-megyn-kelly-show-0-20261211-1831-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

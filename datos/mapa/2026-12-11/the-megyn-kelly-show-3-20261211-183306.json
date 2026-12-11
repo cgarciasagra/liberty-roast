@@ -1,0 +1,69 @@
+{
+"id": "the-megyn-kelly-show-3-20261211-183306",
+"fecha": "2026-12-11T18:33:06-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 11, 2026",
+"resumen": "Megyn Kelly and her guest discuss various celebrity documentaries and news, focusing heavily on Prince Harry and Meghan Markle's PR maneuvers clashing with the British royal family.",
+"hablantes": [
+"Megyn Kelly (Host)",
+"Maureen (Guest)"
+],
+"argumentos": [
+{
+"tesis": "Prince Harry and Meghan Markle intentionally schedule their public appearances to overshadow the working members of the British royal family.",
+"quien": "the host",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "13:21",
+"fin": "13:50",
+"quien": "a guest",
+"cita": "It's not just that. I think like they're actively like they're destroyers. they're trying to destroy. It's the way that Megan stepped on Catherine's cancer documentary with showing, letting us hear the audio of her children...",
+"tipo": "outrage",
+"tema": "Accusations of malicious PR targeting by Meghan Markle",
+"por_que_explota": "It levels a severe accusation against Meghan Markle regarding malicious timing against Kate Middleton's cancer announcement, outraging royal fans.",
+"respuesta_posible": "They never miss an opportunity to make someone else's hardship all about themselves.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 801.0,
+"fin_s": 830.0,
+"clip": "clip-the-megyn-kelly-show-3-20261211-1833-0"
+},
+{
+"inicio": "12:10",
+"fin": "12:43",
+"quien": "the host",
+"cita": "And one could say the same about Harry and Megan. They're, yet again, I can't with this girl. Yet again, she has arranged some big PR extravaganza, just as Kate has her annual Christmas Carols event at Westminster Abbey.",
+"tipo": "fight",
+"tema": "Meghan Markle scheduling PR clashes with Kate Middleton",
+"por_que_explota": "It directly targets celebrity obsession and manufactured PR rivalry, angering royal watchers and supporters of Kate Middleton.",
+"respuesta_posible": "Another classic staged distraction from the professional victims of Montecito.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 730.0,
+"fin_s": 763.0,
+"clip": "clip-the-megyn-kelly-show-3-20261211-1833-1"
+},
+{
+"inicio": "18:02",
+"fin": "18:31",
+"quien": "the host",
+"cita": "She's out of her mind because, I'm sorry, Catherine's documentary, when it was announced, that documentary, its premiere was staggered around the globe. It had different premiere dates depending on the country and the region. And it was so successful that apparently executives want more of her.",
+"tipo": "jab",
+"tema": "Success of Kate Middleton versus Sussex failures",
+"por_que_explota": "Contrast between genuine royal success and media saturation by the Sussexes triggers strong reactions from pop culture consumers.",
+"respuesta_posible": "Turns out actual authenticity beats out Hollywood-style PR campaigns every single time.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1082.0,
+"fin_s": 1111.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

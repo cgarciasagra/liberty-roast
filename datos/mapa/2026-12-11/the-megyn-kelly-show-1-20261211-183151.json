@@ -1,0 +1,59 @@
+{
+"id": "the-megyn-kelly-show-1-20261211-183151",
+"fecha": "2026-12-11T18:31:51-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 11, 2026",
+"resumen": "Megyn Kelly and her guests tear into Jennifer Lopez's recent interview with Michelle Obama, dissecting J-Lo's narcissism, failed marriages, and desperate need for media attention.",
+"hablantes": [
+"Megyn Kelly (host)",
+"Guests / Panelists"
+],
+"argumentos": [
+{
+"tesis": "Jennifer Lopez's constant need for attention and self-absorption make lasting relationships impossible.",
+"quien": "Megyn Kelly",
+"postura": "neutral",
+"datos_citados": [
+"four",
+"60 million",
+"1.89 million"
+]
+}
+],
+"momentos": [
+{
+"inicio": "18:24",
+"fin": "19:01",
+"quien": "the host",
+"cita": "Her career is bombing, by the way. Yes. That documentary that she couldn't get financing for it. Every studio in town passed. They were like, this is not commercial. She financed it herself with like $40 million of her own money.",
+"tipo": "stat",
+"tema": "Jennifer Lopez career and movie flops",
+"por_que_explota": "Destroys Hollywood elites by showing their box office failures and financial desperation.",
+"respuesta_posible": "Highlight how Hollywood narcissism finally meets reality when ticket buyers stay home.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 1104.0,
+"fin_s": 1141.0,
+"clip": "clip-the-megyn-kelly-show-1-20261211-1831-0"
+},
+{
+"inicio": "04:34",
+"fin": "04:54",
+"quien": "the host",
+"cita": "I've been on yachts. OK, nobody's ever seen me on a yacht. You know why? Good point. I never called the paparazzi to say, I'm on a damn yacht. Look at me. She called them. That is why they photographed her on a yacht.",
+"tipo": "jab",
+"tema": "J-Lo calling paparazzi on yachts",
+"por_que_explota": "Exposes celebrity fakery and manufactured publicity stunts that drive culture-war eye-rolls.",
+"respuesta_posible": "Call out elite celebrities who pretend their staged photo ops are organic moments of true love.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 274.0,
+"fin_s": 294.0,
+"clip": "clip-the-megyn-kelly-show-1-20261211-1832-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

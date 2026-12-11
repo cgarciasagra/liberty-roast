@@ -1,0 +1,85 @@
+{
+"id": "the-megyn-kelly-show-4-20261211-183346",
+"fecha": "2026-12-11T18:33:46-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 11, 2026",
+"resumen": "Megyn Kelly and Maureen Callahan discuss the British royal family's drama involving Prince Harry and Meghan Markle, Taylor Swift's recent media distractions regarding pregnancy rumors, Nikki Hilton's tone-deaf nanny salad controversy, and the mysterious circumstances surrounding a Kennedy granddaughter's death.",
+"hablantes": [
+{
+"nombre": "Megyn Kelly",
+"rol": "The host"
+},
+{
+"nombre": "Maureen Callahan",
+"rol": "Guest and host of The Nerve"
+}
+],
+"argumentos": [
+{
+"tesis": "King Charles is intentionally allowing Harry and Meghan to undermine William and Kate out of deep resentment.",
+"quien": "Megyn Kelly",
+"postura": "neutral",
+"datos_citados": [
+"2018"
+]
+},
+{
+"tesis": "Nikki Hilton's public apology was disingenuous and only apologized for how her comments reflected on her family, not for hurting the nanny.",
+"quien": "Megyn Kelly",
+"postura": "neutral",
+"datos_citados": [
+"$54"
+]
+}
+],
+"momentos": [
+{
+"inicio": "11:06",
+"fin": "11:51",
+"quien": "the host",
+"cita": "Nikki Hilton Rothschild. She made news everywhere. I mean, no one really cares about Nikki Hilton at all. It's that you had this billionaire heiress lamenting the fact that she had to pay for a $54 lobster salad for her nanny.",
+"tipo": "jab",
+"tema": "Billionaire out of touch with nanny meals",
+"por_que_explota": "Outrages middle-class and working-class viewers who despise out-of-touch elites complaining about basic expenses for their staff.",
+"respuesta_posible": "Highlight how billionaires squirm over a $54 salad while regular people struggle to afford groceries.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 666.0,
+"fin_s": 711.0,
+"clip": "clip-the-megyn-kelly-show-4-20261211-1833-0"
+},
+{
+"inicio": "01:30",
+"fin": "01:52",
+"quien": "the host",
+"cita": "Harry was recently quoted as saying something like, oh, you know, he wants to change his kids' American accents to British accents. Like, what the F? You come over here. You're here for six and a half years.",
+"tipo": "outrage",
+"tema": "Prince Harry wanting British accents for kids in US",
+"por_que_explota": "Triggers anti-elitist and patriotic anger against royals who use America for profit while sneering at its culture.",
+"respuesta_posible": "Call out the hypocrisy of living the celebrity life in California while demanding royal British accents.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 90.0,
+"fin_s": 112.0,
+"clip": "clip-the-megyn-kelly-show-4-20261211-1833-1"
+},
+{
+"inicio": "15:26",
+"fin": "16:11",
+"quien": "a guest",
+"cita": "The chances this woman who was working as her nanny even knew what the Ivy was, what goes on there, pricing, etiquette at those levels. It's like performative etiquette.",
+"tipo": "outrage",
+"tema": "Performative elite etiquette toward workers",
+"por_que_explota": "Exposes the absurd, fake rules the ultra-rich impose on everyday workers to feel superior.",
+"respuesta_posible": "Tear down the ridiculous expectations of billionaire etiquette culture.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 926.0,
+"fin_s": 971.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

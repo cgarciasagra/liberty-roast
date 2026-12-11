@@ -1,0 +1,69 @@
+{
+"id": "the-megyn-kelly-show-2-20261211-183228",
+"fecha": "2026-12-11T18:32:28-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 11, 2026",
+"resumen": "Megyn Kelly and Maureen Callahan discuss celebrity relationships, parenting, Jennifer Lopez's performances, and the chaotic upbringing and current marriage of Billy Baldwin and Chyna Phillips.",
+"hablantes": [
+"Megyn Kelly, the host",
+"Maureen Callahan, a guest"
+],
+"argumentos": [
+{
+"tesis": "Growing up in unstable Hollywood environments with transient father figures deeply scars children's relationship expectations.",
+"quien": "Megyn Kelly",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "00:44",
+"fin": "00:55",
+"quien": "the host",
+"cita": "you might wind up marrying the first black president of the united states who puts you in the history books that would be awful you can't stand those whose guts you cannot stand",
+"tipo": "jab",
+"tema": "Michelle and Barack Obama's marriage",
+"por_que_explota": "Mocks Michelle Obama's perceived resentment toward her marriage and Barack Obama, appealing to anti-establishment and conservative critics of the Obamas.",
+"respuesta_posible": "Highlighting the hypocrisy of elite public figures who preach about joy while radiating personal misery.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 44.0,
+"fin_s": 55.0,
+"clip": "clip-the-megyn-kelly-show-2-20261211-1832-0"
+},
+{
+"inicio": "14:12",
+"fin": "14:47",
+"quien": "the host",
+"cita": "and when i told her that i grew up in the same house with the same parents and i'm fully related to all five of my siblings and we went to the same k through 12 and that my father was a teacher and a football coach and my little league coach and my cub scout master, she ran into the kitchen. I heard cabinets slamming and she's got a piece of reynolds wrap and she's twisting it into a ring. and she put out my finger and she proposed to me",
+"tipo": "humor",
+"tema": "Chyna Phillips' chaotic childhood reaction",
+"por_que_explota": "Uses dark humor and vivid storytelling to mock Hollywood child-rearing and dysfunctional family dynamics.",
+"respuesta_posible": "When Hollywood starlets find out what a normal childhood with a present father actually looks like.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 852.0,
+"fin_s": 887.0,
+"clip": "clip-the-megyn-kelly-show-2-20261211-1832-1"
+},
+{
+"inicio": "16:26",
+"fin": "17:09",
+"quien": "a guest",
+"cita": "I married the hot blonde from Wilson Phillips. You hold on for one more day. And now, their marriage survived for over 30 years. China Phillips and husband Billy Baldwin are opening up about their decision to live in separate homes.",
+"tipo": "confession",
+"tema": "Billy Baldwin and Chyna Phillips living apart",
+"por_que_explota": "Exposes the illusion of 30-year Hollywood marriages when couples resort to living in entirely separate houses.",
+"respuesta_posible": "Ah, the secret to a 30-year Hollywood marriage: completely avoiding each other in separate homes.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 986.0,
+"fin_s": 1029.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
