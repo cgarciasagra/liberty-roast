@@ -1,0 +1,82 @@
+{
+ "tema": "Entrevista política a Jim Jordan defendiendo a Donald Trump sobre si ha mentido",
+ "es_politico": true,
+ "gancho": {
+  "texto": "New GOP Minority Leader Jim Jordan claims Trump has NEVER lied",
+  "visual": "Pantalla dividida con Anderson Cooper y Jim Jordan en un programa de CNN con un titular destacado de 'WATCH THIS'",
+  "tipo": "conflicto",
+  "por_que_engancha": "Introduce inmediatamente una afirmación extrema y polémica de un político de alto perfil defendiendo al presidente, creando desacuerdo y tensión."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Presenta el titular en pantalla sobre Jim Jordan afirmando que Trump nunca ha mentido."
+  },
+  {
+   "seg": 2,
+   "funcion": "prueba",
+   "que_pasa": "Anderson Cooper presiona a Jim Jordan preguntando si el presidente ha dicho cosas demostrablemente falsas."
+  },
+  {
+   "seg": 11,
+   "funcion": "escalada",
+   "que_pasa": "Jordan desvía la atención atacando a Andrew McCabe y a los colegas del FBI."
+  },
+  {
+   "seg": 25,
+   "funcion": "giro",
+   "que_pasa": "Cooper insiste directamente: '¿Has oído al presidente mentir?', y Jordan insiste en que para él 'siempre ha sido square'."
+  },
+  {
+   "seg": 50,
+   "funcion": "remate",
+   "que_pasa": "Cooper confronta a Jordan sobre los cientos de mentiras documentadas por la prensa, y Jordan esquiva la pregunta final."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 104,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Entrevista de televisión original"
+ },
+ "recursos": [
+  "Pantalla dividida de entrevista de televisión (CNN)",
+  "Titulares en la parte superior e inferior ('WATCH THIS', 'WAR OF WORDS')",
+  "Subtítulos dinámicos de estilo reel de Instagram/TikTok"
+ ],
+ "tono": "Confrontativo y tenso",
+ "remate": "Cooper cuestiona la credibilidad de Jordan ante cientos de mentiras publicadas, y Jordan responde que no ha visto lo que reporta el Washington Post.",
+ "que_comentan": "Usuarios discutiendo la defensa ciega de Jim Jordan, la persistencia de Anderson Cooper y la polarización política en Estados Unidos.",
+ "formula": "Entrevista de confrontación política alta donde el entrevistador presiona repetidamente con datos al político hasta arrinconarlo.",
+ "por_que_funciono": "La combinación de un personaje político influyente defendiendo lo indefendible frente a un entrevistador incisivo genera un momento de alta tensión y viralidad.",
+ "chicanas": [
+  {
+   "texto": "So you're very bold in calling out Andrew McCabe, not so bold on the President of the United States.",
+   "autor": "Anderson Cooper",
+   "blanco": "Jim Jordan",
+   "minuto": "0:17",
+   "contexto": "Jordan critica duramente a Andrew McCabe pero evita criticar o admitir mentiras de Trump.",
+   "tipo": "ironia",
+   "por_que_funciona": "Expone la doble vara de medir del político de manera directa y cortante."
+  }
+ ],
+ "transcripcion": "[0:00] we have started the Trump investigation. But come on, you've got [0:03] to admit, this President has said things which are just demonstrably [0:06] not true time and time again. I mean the list is a very long one, almost on a daily [0:10] basis. [0:11] I think Andrew McCabe has said things [0:13] that aren't true and the Inspector General did an investigation and [0:15] was fired because of that. [0:17] So you're very bold in calling out Andrew McCabe, [0:20] not so bold on the President of the United States. [0:22] It wasn't me calling Andrew McCabe, it was his colleagues. [0:25] Okay, so you haven't heard the President lie? You haven't heard the President lie? [0:28] I've not heard the President... he's been always been square with me, that's for darn sure. [0:33] What about the American people? [0:35] The American people elected him President of the United States. [0:37] Have you ever heard the President lie? That's what I'm asking you. [0:41] I've not, and the American people [0:44] feel like what the treatment he's received from the top people [0:47] at the FBI is... I don't think you can talk about all of the American people, but I'm asking you [0:50] just yourself, have you ever heard the President lie? [0:53] I've not. [0:54] Really? [0:55] So when the Washington Post counts hundreds and hundreds [0:58] of times, none of those are believable to you? [1:00] I've not seen what the Washington Post reported. [1:02] You're asking, has the President communicated something that wasn't [1:05] accurate to me? Not to you. [1:06] Has the President publicly said anything that is a lie? [1:10] Well, I mean, look, [1:11] I don't know of it, nothing comes to mind, but, look, [1:14] people who talk as much as you and I do, my guess [1:17] is probably, Anderson, you may have said something at some point that wasn't 100% accurate. [1:21] If I have, I apologize [1:23] for it and I try to correct it as possible. Fine. [1:25] Have you heard the President... have you heard the President apologize and correct something? [1:30] I don't know that he said something wrong that he needs to apologize for, I just nothing comes to mind right now. [1:34] I'm saying that if that... if I would do something like that, I would. [1:37] I would say, look, if I said something not accurate, [1:39] I would deal with it. [1:40] But I don't know that the President has.",
+ "id": "hwyQzPjcViQ",
+ "canal": "briantylercohen",
+ "canal_id": "UCQANb2YPwAtK-IQJrLaaUFw",
+ "bando": "",
+ "titulo": "New GOP Minority Leader Jim Jordan claims Trump has NEVER lied",
+ "fecha": "2026-11-12T16:36:54Z",
+ "vistas": 431851,
+ "likes": 16041,
+ "comentarios": 3019,
+ "dur": 104,
+ "formato": "corto",
+ "x": 5.23,
+ "x_debate": 1.84,
+ "url": "https://www.youtube.com/watch?v=hwyQzPjcViQ",
+ "analizado": "2026-12-11T09:01:05-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

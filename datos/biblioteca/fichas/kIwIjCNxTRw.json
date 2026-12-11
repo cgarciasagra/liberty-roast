@@ -1,0 +1,104 @@
+{
+ "tema": "Ejecución de un convicto en Fort Hood",
+ "es_politico": true,
+ "gancho": {
+  "texto": "An update on today's breaking news, the Army confirmed it completed the firing squad execution of the Fort Hood gunman.",
+  "visual": "Animación del logotipo de MSNBC con la palabra BREAKING NEWS en rojo.",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Presenta una noticia de alto impacto y de última hora sobre una ejecución militar en Fort Hood de forma directa y seria."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Anuncio de la noticia de última hora sobre la ejecución del tirador de Fort Hood por parte de la presentadora Antonia Hylton."
+  },
+  {
+   "seg": 15,
+   "funcion": "contexto",
+   "que_pasa": "Conexión en directo con la corresponsal Rosa Flores desde Fort Hood, Texas, para dar los detalles oficiales."
+  },
+  {
+   "seg": 25,
+   "funcion": "prueba",
+   "que_pasa": "Rosa Flores informa los datos de la ejecución (hora, composición del pelotón de fusilamiento) basados en el comunicado del Ejército."
+  },
+  {
+   "seg": 158,
+   "funcion": "cierre",
+   "que_pasa": "Rachel Maddow aparece en pantalla despidiendo la transmisión e invitando a la audiencia a unirse a la membresía de MSNBC."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 146,
+  "cortes_por_10s": 1,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Firme, periodística y sobria, típica de un noticiero de televisión."
+ },
+ "recursos": [
+  "zocalo de breaking news",
+  "pantalla dividida con corresponsal en exteriores",
+  "logotipo y llamada a la acción para membresía"
+ ],
+ "tono": "Serio, informativo y urgente",
+ "remate": "Rachel Maddow presenta un nuevo servicio de suscripción para ver y debatir contenidos de MSNBC.",
+ "que_comentan": "Espectadores debatiendo sobre la pena de muerte, la justicia militar y la cobertura mediática de ejecuciones.",
+ "formula": "Noticia de última hora con cobertura en directo desde el lugar de los hechos y cierre con llamada a la acción del canal.",
+ "por_que_funciono": "Combina la urgencia de una noticia de última hora sobre un tema nacional con la autoridad de corresponsales en el terreno y rostros conocidos del canal.",
+ "chicanas": [],
+ "transcripcion": "[0:03] An update on today's breaking news, the Army confirmed it completed the firing squad execution of the Fort Hood gunman. MSNBC's Rosa Flores is back with me from Fort Hood, Texas. Rosa, what can you share with us about what's unfolding there, what you're hearing from officials? [0:19] Well, we've just gotten word from officials here at Fort Hood that the execution has occurred, that it occurred at 1:17 PM. Again, here at Fort Hood, the Army issued a statement. Antonia, I actually have not finished reading all of the statement, but what I can tell you from what I have read so far, it says that the firing squad was made up of 14 soldiers, that these soldiers volunteered to do this, and that four of them were the live firing squad members. It's unclear what the other members were doing. What we're expecting will happen next is we are expecting the two members of the media who witnessed this to come to this area, where I am, to this building that's in front of me, and brief the press about what they witnessed. Shortly after that, we are still expecting some family members and victims from survivors who have volunteered to share their testimony, their make some remarks, and also take some questions. So we're expecting that to happen here shortly. But Antonia, again, the news here out of Fort Hood from the US Army is that at 1:17 PM, the execution of Nidal Hasan did take place, and we are here, and as we learn more, we will bring that to you. [1:52] Rosa Flores, thank you so much. I know you're on a tough, tough assignment today and we will check in with you a little bit later. [1:58] Hey, it's Rachel. I am so glad to see you at the end of that clip, because this is where I get to tell you about a new way to watch all our clips and all of our shows and everything on MSNBC on your phone or your tablet or your laptop. You can watch things live or recorded, plus you can ask me and all the other hosts and reporters questions in our weekly live chats. You can go to ms.now/membership or just click below. Thanks.",
+ "afirmaciones": [
+  {
+   "texto": "the Army confirmed it completed the firing squad execution of the Fort Hood gunman",
+   "quien": "Antonia Hylton",
+   "minuto": "0:03",
+   "dato": "1",
+   "se_puede_contrastar": true,
+   "con_que": "Comunicado oficial del Ejército de los Estados Unidos"
+  },
+  {
+   "texto": "the execution has occurred, that it occurred at 1:17 PM",
+   "quien": "Rosa Flores",
+   "minuto": "0:25",
+   "dato": "1:17 PM",
+   "se_puede_contrastar": true,
+   "con_que": "Registros oficiales de la prisión militar de Fort Hood"
+  },
+  {
+   "texto": "the firing squad was made up of 14 soldiers, that these soldiers volunteered to do this, and that four of them were the live firing squad members",
+   "quien": "Rosa Flores",
+   "minuto": "0:42",
+   "dato": "14 soldados en total, 4 activos",
+   "se_puede_contrastar": true,
+   "con_que": "Comunicado oficial del Ejército sobre la ejecución de Nidal Hasan"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "El Ejército de EE. UU. ha llevado a la práctica la ejecución del tirador de Fort Hood mediante un pelotón de fusilamiento compuesto por voluntarios.",
+   "quien": "Antonia Hylton y Rosa Flores",
+   "datos_citados": [
+    "Declaración oficial del Ejército",
+    "Hora de ejecución a la 1:17 PM",
+    "Participación de 14 soldados voluntarios"
+   ]
+  }
+ ],
+ "id": "kIwIjCNxTRw",
+ "canal": "MSNBC",
+ "canal_id": "UCaXkIU1QidjPwiAYu6GcHjg",
+ "bando": "opositor",
+ "titulo": "BREAKING: Fort Hood shooter executed by firing squad",
+ "fecha": "2026-12-05T19:46:28Z",
+ "vistas": 171355,
+ "likes": 1916,
+ "comentarios": 1510,
+ "dur": 146,
+ "formato": "corto",
+ "x": 6.31,
+ "x_debate": 5.26,
+ "url": "https://www.youtube.com/watch?v=kIwIjCNxTRw",
+ "analizado": "2026-12-11T09:00:19-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

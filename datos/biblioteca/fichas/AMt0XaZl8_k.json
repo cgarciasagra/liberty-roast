@@ -1,0 +1,68 @@
+{
+ "tema": "Adicciones y salud mental de celebridades",
+ "es_politico": false,
+ "gancho": {
+  "texto": "There was a shocking, I found it shocking, clip of Perry",
+  "visual": "Presentadora en plano medio hablando en estudio con fondo rojo, sobre impreso de Tom Power abajo",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Utiliza la palabra 'shocking' e introduce un personaje muy querido y polémico para captar la atención de inmediato."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "La presentadora introduce un clip viral sobre Matthew Perry hablando de su adicción."
+  },
+  {
+   "seg": 34,
+   "funcion": "prueba",
+   "que_pasa": "Se muestra el clip de Matthew Perry relatando su experiencia con la adicción y el concepto de enfermedad."
+  },
+  {
+   "seg": 127,
+   "funcion": "escalada",
+   "que_pasa": "La presentadora pide la reacción del invitado experto."
+  },
+  {
+   "seg": 142,
+   "funcion": "remate",
+   "que_pasa": "El experto analiza las declaraciones de Perry a la luz de sus múltiples tratamientos y la gravedad de su condición."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 156,
+  "cortes_por_10s": 1,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Entrevista de dos conductores en formato de pantalla dividida con inserción de video de archivo."
+ },
+ "recursos": [
+  "pantalla dividida",
+  "clip de archivo",
+  "subtítulos dinámicos en texto",
+  "micrófono de estudio"
+ ],
+ "tono": "Analítico, reflexivo y serio",
+ "remate": "El análisis profesional sobre la naturaleza terminal de la adicción y la falta de aceptación del paciente.",
+ "que_comentan": "Debates sobre la salud mental, empatía hacia las adicciones de los actores de Friends y reflexiones sobre la fragilidad humana.",
+ "formula": "Presentar un testimonio impactante de una celebridad fallecida o famosa + análisis experto en pantalla dividida para generar debate emocional y clínico.",
+ "por_que_funciono": "Combina la empatía hacia una figura pública muy conocida (Matthew Perry) con un análisis clínico serio que aporta perspectiva y autoridad al debate.",
+ "chicanas": [],
+ "transcripcion": "[0:00] There was a shocking, I found it shocking, clip of Perry [0:05] back in 2022 in an interview with Tom Power [0:09] that's on YouTube that was viral [0:11] about a week ago on X that I've [0:13] been saving to talk to you about. You're the perfect person since you do know celebrities so well, [0:17] you know drug addictions so well. [0:20] And here is what Matthew Perry had to say talking about [0:25] his addiction and [0:28] going through it at the same time he was one of the biggest stars [0:32] in the world starring on Friends, [0:34] uh, start 14. [0:34] And I was placed in some kind of spiritual guy's [0:37] office and we talked a little bit [0:39] and as we were done talking, [0:40] he turned me around and said, [0:42] 'Just remember, it's not your fault.' [0:43] And I said, 'What do you mean it's not my fault?' [0:45] 'I'm the one who's doing it. What do you mean?' [0:46] And he explained [0:47] addiction and alcohol to me and he saved my life. [0:51] I wasn't weaker. [0:52] It wasn't my will that was screwed up. [0:55] It was that I have this disease [0:56] and I need to get help. [0:58] You know, the thing that always makes me cry [1:00] is that it's not fair. [1:03] It's not. It's not fair. [1:05] It's not fair [1:06] that I had to go through this disease [1:08] while the other five didn't. [1:10] They got everything that I got, [1:11] but I [1:13] I had to fight this thing [1:15] and still have to fight this thing. [1:17] So just to end this on a good note, [1:19] there are people that will help you [1:21] and get their help. [1:22] It doesn't go away. [1:25] It never goes away. [1:27] All right. [1:27] I'm dying to get your reaction to that. [1:30] Well, [1:31] he's loaded [1:33] in this presentation. So we we call that an opiate log. [1:36] It's like whatever whatever. [1:38] It's it's look, he had by that point had been treated [1:42] 20 times maybe over many over over a decade and a half or more than what was his first treatment was during Friends. [1:50] Was that 30 years before that? [1:52] So the fact that he's just now saying this is a disease [1:55] and it's not my fault, [1:56] that's insane, [1:58] right? [1:58] I don't know who this spiritual person was, [2:01] I don't know what he's even talking about. [2:04] Uh, he had [2:06] life ending addiction, [2:09] poly drug addiction. [2:11] What was interesting in the documentary to me is that his sister became a therapist [2:16] and specialized in addiction work so she could understand what was going on. [2:21] And in the documentary, [2:24] she says in the sort of [2:27] right around that time [2:31] she started thinking him as having a terminal illness, [2:36] which was in fact true. [2:39] Uh, opiate addiction has a worse prognosis [2:45] than most cancers.",
+ "id": "AMt0XaZl8_k",
+ "canal": "MegynKelly",
+ "canal_id": "UCzJXNzqz6VMHSNInQt_7q6w",
+ "bando": "",
+ "titulo": "Dr. Drew Reacts to Shocking Clip of Actor Matthew Perry Talking About How Unfair His Addiction Was",
+ "fecha": "2026-11-19T02:00:14Z",
+ "vistas": 593269,
+ "likes": 10695,
+ "comentarios": 965,
+ "dur": 152,
+ "formato": "corto",
+ "x": 9.9,
+ "x_debate": 0.57,
+ "url": "https://www.youtube.com/watch?v=AMt0XaZl8_k",
+ "analizado": "2026-12-11T09:00:38-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

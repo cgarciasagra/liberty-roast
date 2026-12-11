@@ -1,0 +1,72 @@
+{
+ "tema": "critica a Fox News y los medios de comunicacion por parte de Tucker Carlson",
+ "es_politico": true,
+ "gancho": {
+  "texto": "As for how I was controlled at Fox, I really felt like I was free, but I wasn't.",
+  "visual": "Tucker Carlson hablando a la camara con la leyenda 'AS FOR HOW I WAS CONTROLLED' y Cenk Uygur abajo en split screen",
+  "tipo": "conflicto",
+  "por_que_engancha": "Genera curiosidad inmediata al revelar secretos internos de una gran cadena televisiva desde la perspectiva de una figura controversial."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Tucker Carlson revela que se sentia libre en Fox pero no lo era."
+  },
+  {
+   "seg": 6,
+   "funcion": "contexto",
+   "que_pasa": "Explica un ejemplo clave sobre la cobertura de Benghazi y armas de Gadafi."
+  },
+  {
+   "seg": 30,
+   "funcion": "escalada",
+   "que_pasa": "Relata cuando confronto a un alto ejecutivo de Fox sobre la narrativa impuesta."
+  },
+  {
+   "seg": 52,
+   "funcion": "giro",
+   "que_pasa": "Reflexiona sobre el verdadero rol historico de Fox News impulsando agendas neoconservadoras."
+  },
+  {
+   "seg": 102,
+   "funcion": "remate",
+   "que_pasa": "Concluye criticando la mision central de Fox News y su relacion con la politica exterior."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 72,
+  "cortes_por_10s": 14,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Entrevista a Tucker Carlson retransmitida por The Young Turks con analisis de Cenk Uygur"
+ },
+ "recursos": [
+  "split-screen con comentarista abajo y entrevistado arriba",
+  "texto rojo dinamico palabra por palabra en pantalla",
+  "entrevista en formato podcast"
+ ],
+ "tono": "polemico, revelador, critico",
+ "remate": "And that's really evil.",
+ "que_comentan": "Debate intenso sobre la libertad de expresion en los medios corporativos, la veracidad de las afirmaciones de Tucker Carlson y el papel de los medios en guerras extranjeras.",
+ "formula": "Figura polemica revela secretos de su antiguo empleador principal combinando split-screen con subtitulos dinamicos de alto impacto.",
+ "por_que_funciono": "Combina la revelacion desde adentro de un medio masivo con un formato visual altamente estimulante (split-screen, texto constante) que mantiene la atencion del espectador durante mas de un minuto.",
+ "chicanas": [],
+ "transcripcion": "[0:00] As for how I was controlled at Fox, I really felt like I was free, [0:04] but I wasn't. [0:05] One specific example that I didn't think enough about at the time. [0:09] The main story that Fox was pushing was Benghazi. [0:12] So I started asking, you know, I live in DC, like what were those guys doing there? [0:16] And somebody tells me, well, they were there taking Gadhafi's weapons stockpiles and moving them basically to Al Qaeda [0:22] to defeat the Assad regime in Syria on behalf of Israel, [0:26] which is all true, by the way. [0:27] And now it's kind of known to be true. [0:29] I was like, well, that's crazy. [0:30] And so I bring this to a top Fox executive [0:33] and this person looks at me and goes, yeah, that's kind of not the angle that we're taking on this story. [0:37] And I was like, but don't we want to know like it's Obama, we can beat up on Obama, [0:41] but don't we want to know why Obama sent all these guys to Benghazi in the first place? [0:45] Oh, no. [0:46] No, we don't. [0:47] No, I think we kind of have our story and we're sticking with it. [0:49] And it bothered me. [0:50] But for 15 years I've thought about that. [0:52] And I really think even then Fox is now one of the main reasons we're in this war [0:55] and they've disgraced themselves to the point that I don't think they'll continue after this administration. [1:00] But at the time, even then, [1:02] the core mission of Fox News to a greater extent than I understood was to push [1:06] Neocon foreign policy on Republicans. [1:09] And that's really evil.",
+ "id": "M7YK9QtZyd8",
+ "canal": "TheYoungTurks",
+ "canal_id": "UC1yBKRuGpC1tSM73A0ZjYjQ",
+ "bando": "",
+ "titulo": "This has HAUNTED Tucker for 15 Years!",
+ "fecha": "2026-11-21T19:00:21Z",
+ "vistas": 327385,
+ "likes": 11811,
+ "comentarios": 951,
+ "dur": 73,
+ "formato": "corto",
+ "x": 7.63,
+ "x_debate": 0.64,
+ "url": "https://www.youtube.com/watch?v=M7YK9QtZyd8",
+ "analizado": "2026-12-11T09:01:11-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

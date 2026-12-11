@@ -1,0 +1,96 @@
+{
+ "tema": "Actualidad política y crisis en EE.UU.",
+ "es_politico": true,
+ "gancho": {
+  "texto": "6 major stories you need to know today... Bank outages, Trump takes no responsibility, Van Hollen backs Jeffries, and more",
+  "visual": "Primer plano del presentador frente a un seto verde con texto grande en pantalla señalando con la mano.",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Promete una lista rápida y directa de 6 noticias urgentes que impactan al espectador, generando curiosidad inmediata."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El presentador enumera de golpe las 6 historias principales del día."
+  },
+  {
+   "seg": 2,
+   "funcion": "contexto",
+   "que_pasa": "Desarrolla la primera noticia sobre fallos generalizados en grandes bancos de EE.UU."
+  },
+  {
+   "seg": 23,
+   "funcion": "escalada",
+   "que_pasa": "Pasa a la segunda historia abordando las declaraciones de Trump y Duffy sobre la FAA."
+  },
+  {
+   "seg": 41,
+   "funcion": "escalada",
+   "que_pasa": "Presenta la tercera noticia sobre ataques en Oriente Medio y datos militares."
+  },
+  {
+   "seg": 132,
+   "funcion": "escalada",
+   "que_pasa": "Explica la cuarta historia sobre las inversiones de Trump en Nvidia y su viaje a China."
+  },
+  {
+   "seg": 151,
+   "funcion": "escalada",
+   "que_pasa": "Detalla la quinta noticia sobre el respaldo de Chris Van Hollen a Hakeem Jeffries."
+  },
+  {
+   "seg": 208,
+   "funcion": "giro",
+   "que_pasa": "Cierra con la sexta historia sobre la demanda de Watchdog contra el fiscal Aaron Rits."
+  },
+  {
+   "seg": 249,
+   "funcion": "cierre",
+   "que_pasa": "Llamada a compartir y escuchar el podcast MeidasTouch."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 253,
+  "cortes_por_10s": 0,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Voz enérgica, rápida y directa a cámara."
+ },
+ "recursos": [
+  "Texto en pantalla destacando los titulares",
+  "Plano secuencia estático frente a vegetación"
+ ],
+ "tono": "Urgente, crítico y analítico",
+ "remate": "Spread the word, and listen to the MeidasTouch podcast for ongoing updates.",
+ "que_comentan": "Los usuarios discuten sobre las fallas bancarias, las declaraciones de Trump y la situación geopolítica en Oriente Medio.",
+ "formula": "Listado numerado de múltiples noticias urgentes con análisis crítico directo a cámara.",
+ "por_que_funciono": "Agrupa en un solo vídeo formato resumen las noticias más calientes del día con un ritmo ágil y titulares impactantes en pantalla.",
+ "chicanas": [
+  {
+   "texto": "I don't take any responsibility.",
+   "autor": "Donald Trump",
+   "blanco": "Administración / FAA",
+   "minuto": "0:29",
+   "contexto": "Preguntado sobre su responsabilidad en el apagón de la FAA.",
+   "tipo": "ironia",
+   "por_que_funciona": "Muestra la elusión de culpa de una figura política clave ante una crisis nacional."
+  }
+ ],
+ "transcripcion": "[0:00] Here are six big stories you need to know today. [0:02] One, customers at several major US banks are now reporting widespread outages with complaints surging about problems accessing online banking services. [0:10] Affected banks reportedly include JP Morgan Chase, Bank of America, Wells Fargo, US Bank, and Capital One. [0:17] This, of course, comes after the recent outages at the FAA, the Microsoft outage, everything seems to just be going down right now. [0:23] Two, speaking of the FAA, Donald Trump was asked what responsibility he takes for Friday's FAA ground stop. [0:29] His answer was I don't take any responsibility. [0:32] He then blamed Biden and Pete Buttigieg. [0:34] His own transportation secretary, Sean Duffy, went on CNBC and admitted that he can't make any guarantees that it won't happen again. [0:41] Three, Trump went after 60 Minutes earlier today and that's because 60 Minutes reported that Iran has hit at least 31 US military and diplomatic sites across eight countries since the war began. [0:52] And the Pentagon has never fully disclosed the damage. [0:55] Trump claims that only two Iranian drones ever got through and killed American troops. [0:59] The real number is three drones and eight dead plus three more killed by a missile in Jordan, and more than 860 troops have been wounded. [1:07] Port Shuaiba in Kuwait was a known Iranian target with zero counter drone defenses. [1:13] Army whistleblower Major Stephen Ramsebottom survived the strike there and says that commanders ignored all warnings. [1:19] According to him, the base had no doctor and one ambulance. [1:23] Pete Hegseth has said he was fortified. [1:25] A Gold Star husband said that soldiers had to Google hospitals to find somewhere to take the wounded. [1:31] Absolutely disgraceful. [1:33] Four, the Washington Post reports that Trump staked in Nvidia grew to as much as $62 million while his administration let Nvidia sell advance chips in China. [1:42] He's now on his way to China and he's bringing Howard Lutnick with him, the Commerce Secretary who approved those chips and finds himself at the center of this entire scandal. [1:51] Five, Senator Chris Van Hollen, who's challenging Chuck Schumer for Senate Democratic leader, told Politico that he supports Hakeem Jeffries continuing to lead House Democrats. [2:02] Van Hollen said that Jeffries deserves the opportunity to bring the Democratic caucus together as speaker of the House. [2:08] And six, the Trump DOJ is threatening Democratic senators just for planning oversight. [2:14] And now there's pushback. [2:16] Our own Scott Macfarlane reports that the watchdog group Campaign for Accountability has filed a bar complaint against US attorney Aaron Ritz. [2:24] Ritz told senators Elizabeth Warren and Richard Blumenthal publicly and in writing that their oversight work violates federal criminal law and that significant legal consequences will follow. [2:36] The complaint says that no probable cause could support either charge. [2:40] The Constitution's speech or debate clause protects congressional investigations and the Supreme Court has said so. [2:45] Investigating the executive branch is literally Congress's job. [2:50] Spread the word, and listen to the MeidasTouch podcast for ongoing updates.",
+ "id": "fAlLy_3nFTA",
+ "canal": "MeidasTouch",
+ "canal_id": "UC9r9HYFxEQOBXSopFS61ZWg",
+ "bando": "",
+ "titulo": "BREAKING…SIX MAJOR UPDATES 11/16/26",
+ "fecha": "2026-11-16T19:41:34Z",
+ "vistas": 411344,
+ "likes": 39929,
+ "comentarios": 1690,
+ "dur": 173,
+ "formato": "corto",
+ "x": 4.38,
+ "x_debate": 0.82,
+ "url": "https://www.youtube.com/watch?v=fAlLy_3nFTA",
+ "analizado": "2026-12-11T09:00:59-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}
