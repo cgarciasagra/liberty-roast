@@ -1,0 +1,74 @@
+{
+"id": "the-don-lemon-show-0-20261211-182537",
+"fecha": "2026-12-11T18:25:37-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 11, 2026",
+"resumen": "Don Lemon discusses the high rates of suicide and mental health struggles among U.S. Navy sailors and veterans, criticizing political rhetoric from figures like Pete Hegseth that brands struggling service members as weak.",
+"hablantes": [
+"Don Lemon (Host)",
+"Pat Spearman (Guest, retired Army Lieutenant Colonel and former Nevada State Senator)",
+"Mara Keller (Guest, retired Army Lieutenant Colonel)"
+],
+"argumentos": [
+{
+"tesis": "Calling struggling service members 'weak' is a dereliction of duty and ignores the brutal realities of deployment and mental health.",
+"quien": "Pat Spearman",
+"postura": "anti_trump",
+"datos_citados": [
+"14",
+"124",
+"140000"
+]
+}
+],
+"momentos": [
+{
+"inicio": "06:06",
+"fin": "06:33",
+"quien": "Pat Spearman",
+"cita": "And first of all, Don, and I forgot to say thank you, because this this this really the technical term that I want to use right now pisses me off. OK, because you have someone stand up and say we don't want weak people in the military. Dude, why didn't you go? You have no idea what we go through.",
+"tipo": "outrage",
+"tema": "Military leadership calling troops weak",
+"por_que_explota": "It delivers raw, unfiltered anger at leadership questioning the toughness of people who actually serve.",
+"respuesta_posible": "Amplifying real veterans calling out armchair warriors.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 366.0,
+"fin_s": 393.0,
+"clip": "clip-the-don-lemon-show-0-20261211-1825-0"
+},
+{
+"inicio": "18:22",
+"fin": "18:43",
+"quien": "a guest",
+"cita": "We are no longer the woke department or the weak department. Simple translation of that. No fatties, no trannies, no beardos, no weirdos, no wimps, no radicals. Just warriors.",
+"tipo": "outrage",
+"tema": "Pete Hegseth audio clip on military culture",
+"por_que_explota": "Features extreme rhetoric targeting service members directly, fueling immense online division.",
+"respuesta_posible": "Expose the toxic language used to describe modern troops.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 1102.0,
+"fin_s": 1123.0,
+"clip": "clip-the-don-lemon-show-0-20261211-1825-1"
+},
+{
+"inicio": "11:00",
+"fin": "11:29",
+"quien": "Pat Spearman",
+"cita": "What are you talking about? Weak? You're weak. You never even went. You never even went. And everybody that was on, that's on those carriers and people who are in the military right now, check this out. We volunteered. We were not drafted.",
+"tipo": "fight",
+"tema": "Volunteering for service vs politicians",
+"por_que_explota": "Directly attacks the draft-dodging or non-service history of political critics while defending volunteer troops.",
+"respuesta_posible": "Highlight the contrast between those who serve and those who critique them.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 660.0,
+"fin_s": 689.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

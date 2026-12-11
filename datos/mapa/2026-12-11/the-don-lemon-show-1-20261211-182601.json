@@ -1,0 +1,73 @@
+{
+"id": "the-don-lemon-show-1-20261211-182601",
+"fecha": "2026-12-11T18:26:01-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 11, 2026",
+"resumen": "Don Lemon and his guests discuss military leadership, allegations of war crimes, veteran suicide, and military sexual assault under the current administration, criticizing Pete Hegseth and calling for accountability.",
+"hablantes": [
+"Don Lemon (the host)",
+"Mark (a guest)",
+"Pat Spearman (a guest)",
+"Mara Keller (a guest)"
+],
+"argumentos": [
+{
+"tesis": "The current military leadership and administration are failing service members and ignoring critical issues like veteran suicide and military sexual assault.",
+"quien": "Pat Spearman",
+"postura": "anti_trump",
+"datos_citados": [
+"1950s"
+]
+}
+],
+"momentos": [
+{
+"inicio": "04:21",
+"fin": "04:34",
+"quien": "a guest",
+"cita": "And so, you know, again, we, America, are committing war crimes. That's what I'm looking at. We, America, committing war crimes.",
+"tipo": "outrage",
+"tema": "Accusations of US war crimes",
+"por_que_explota": "It directly accuses the United States of committing war crimes, which triggers heavy outrage and debate among patriotic and conservative viewers.",
+"respuesta_posible": "Highlight how quick progressive pundits are to condemn America on foreign platforms while ignoring real threats.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 261.0,
+"fin_s": 274.0,
+"clip": "clip-the-don-lemon-show-1-20261211-1826-0"
+},
+{
+"inicio": "04:34",
+"fin": "04:54",
+"quien": "a guest",
+"cita": "And can I bring something else in And Mara I think you can back me up on this The other thing that nobody talking about is the instances of military sexual assault while they were out at sea because there is a whole different ethos around how you treat women in the military.",
+"tipo": "outrage",
+"tema": "Military sexual assault at sea",
+"por_que_explota": "Touches on a deeply sensitive and serious issue within the armed forces, creating intense emotional resonance and comment sections arguing about military culture.",
+"respuesta_posible": "Address the severity of military sexual assault while pushing back against partisan weaponization of the armed forces.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 274.0,
+"fin_s": 294.0,
+"clip": "clip-the-don-lemon-show-1-20261211-1826-1"
+},
+{
+"inicio": "06:46",
+"fin": "07:04",
+"quien": "a guest",
+"cita": "Congress if you don do your job the blood of these military personnel who have completed suicide and their family members who are going through all types of heartaches and headaches you have their blood on your hands You cannot escape it You have a job to do",
+"tipo": "outrage",
+"tema": "Blaming Congress for veteran suicides",
+"por_que_explota": "Using extreme emotional rhetoric like 'blood on your hands' aimed at lawmakers provokes strong reactions from both sides of the aisle.",
+"respuesta_posible": "Point out how turning tragic veteran suicides into partisan attacks against Congress diminishes real solutions.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 406.0,
+"fin_s": 424.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
