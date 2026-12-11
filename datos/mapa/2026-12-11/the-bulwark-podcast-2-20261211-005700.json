@@ -1,0 +1,83 @@
+{
+"id": "the-bulwark-podcast-2-20261211-005700",
+"fecha": "2026-12-11T00:57:00-03:00",
+"programa": "The Bulwark Podcast",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "The hosts discuss Marco Rubio's political future, John Ossoff's presidential ambitions, and Mitch McConnell's legacy regarding the hemp loophole ban affecting the THC beverage industry.",
+"hablantes": [
+"the host",
+"a guest"
+],
+"argumentos": [
+{
+"tesis": "Marco Rubio and JD Vance cannot run against each other without destroying each other.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"D plus 14",
+"D plus 10",
+"seven"
+]
+},
+{
+"tesis": "Congress banning consumable hemp will decimate businesses and jobs.",
+"quien": "a guest",
+"postura": "neutral",
+"datos_citados": [
+"0.3%",
+"38 billion dollars",
+"5 million cans"
+]
+}
+],
+"momentos": [
+{
+"inicio": "00:08",
+"fin": "00:38",
+"quien": "the host",
+"cita": "the question was is that jensen wong still a national security risk which is very much in marco's remit as a national security advisor and secretary of state and instead of answering that question he he creates a separate question about the board meeting call that jd vance did And then he creates this strong question in order to knock it down and criticize J.D. So it was like it was like he was cornered into criticizing J.D.",
+"tipo": "contradiction",
+"tema": "Marco Rubio criticizing JD Vance",
+"por_que_explota": "Exposes internal Republican friction and Rubio taking shots at Vance.",
+"respuesta_posible": "Highlight how the GOP is turning on itself behind closed doors.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 8.0,
+"fin_s": 38.0,
+"clip": "clip-the-bulwark-podcast-2-20261211-0057-0"
+},
+{
+"inicio": "13:30",
+"fin": "14:12",
+"quien": "the host",
+"cita": "had Mitch McConnell not created some cockamamie rationalization for how you can't convict someone during the period between, you know, when it's Capricorn time and Sagittarius and like whatever, you know, and that the courts will deal with it. Had he not done that and he had done what he knew was right, maybe Donald Trump gets convicted.",
+"tipo": "outrage",
+"tema": "Mitch McConnell's legacy and Trump's impeachment",
+"por_que_explota": "Angers partisans by blaming McConnell directly for failing to stop Trump.",
+"respuesta_posible": "Remind viewers of McConnell's cowardly legal gymnastics.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 810.0,
+"fin_s": 852.0,
+"clip": "clip-the-bulwark-podcast-2-20261211-0057-1"
+},
+{
+"inicio": "17:31",
+"fin": "18:19",
+"quien": "a guest",
+"cita": "people who agree with us include Senator Tim Sheehy of Montana, Donald Trump and podcaster Joe Rogan, who last Sunday, according to Semaphore, spent part of their day calling members of Congress to try and get them to spare this massive industry. ... Like, you are shooting an industry in the face to try and help it with a broken leg?",
+"tipo": "stat",
+"tema": "Bipartisan push to save the hemp industry",
+"por_que_explota": "Unites weird political bedfellows like Trump, Rogan, and the Bulwark hosts over THC drinks.",
+"respuesta_posible": "Even Donald Trump and Joe Rogan agree Congress is ruining the weekend vibe.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1051.0,
+"fin_s": 1099.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,80 @@
+{
+"id": "the-bulwark-podcast-1-20261211-005624",
+"fecha": "2026-12-11T00:56:24-03:00",
+"programa": "The Bulwark Podcast",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "The Bulwark podcast hosts discuss political figures like Bill Cassidy, Joni Ernst, and Marco Rubio, analyzing their rationalizations, pivots, and hypocrisies regarding Donald Trump and his cabinet nominations.",
+"hablantes": [
+"the host",
+"a guest"
+],
+"argumentos": [
+{
+"tesis": "Republican senators who voted to convict Trump failed to take subsequent actions commensurate with stopping him.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"2024",
+"two years"
+]
+},
+{
+"tesis": "Joni Ernst enabled a disastrous Secretary of War nomination and now expects magical behavioral changes.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"51 50"
+]
+}
+],
+"momentos": [
+{
+"inicio": "07:04",
+"fin": "07:22",
+"quien": "the host",
+"cita": "talk about a fucking bitch right there. She's like, well, he kept his promises on women in combat and an audit on the Pentagon and sexual assault. And maybe he'll just become a better person. Like, come on.",
+"tipo": "fight",
+"tema": "Joni Ernst defending Pete Hegseth",
+"por_que_explota": "Drives engagement through aggressive name-calling and mocking a high-profile female senator's justification for a controversial cabinet pick.",
+"respuesta_posible": "Play the clip exposing how senators excuse extremist nominees with delusional hopes.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 424.0,
+"fin_s": 442.0,
+"clip": "clip-the-bulwark-podcast-1-20261211-0056-0"
+},
+{
+"inicio": "02:14",
+"fin": "02:26",
+"quien": "the host",
+"cita": "The other thing, which makes me think that this is some post hoc rationalization where you try to make yourself feel like a hero when actually you're a villain. Mm hmm. Mm hmm. Or a big fucking bitch. I'm just saying fucking bitch.",
+"tipo": "jab",
+"tema": "Bill Cassidy post hoc rationalization",
+"por_que_explota": "Outrages listeners with extreme profanity and a direct personal attack on a sitting senator.",
+"respuesta_posible": "Highlight the meltdown and hypocrisy of Republicans trying to rewrite their record on Trump.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 134.0,
+"fin_s": 146.0,
+"clip": "clip-the-bulwark-podcast-1-20261211-0056-1"
+},
+{
+"inicio": "16:16",
+"fin": "16:32",
+"quien": "the host",
+"cita": "I have to adhere to the law. We have to adhere to the law. So it's funny. I mentioned this yesterday. And one, it seems like he's kind of making fun of it while also doing it",
+"tipo": "contradiction",
+"tema": "Marco Rubio language policing hypocrisy",
+"por_que_explota": "Exposes cabinet hypocrisy regarding free speech and government-mandated terminology.",
+"respuesta_posible": "Call out the administration's authoritarian speech rules versus their fake self-deprecation.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 976.0,
+"fin_s": 992.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

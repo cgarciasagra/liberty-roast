@@ -1,0 +1,77 @@
+{
+"id": "the-bulwark-podcast-0-20261211-005542",
+"fecha": "2026-12-11T00:55:42-03:00",
+"programa": "The Bulwark Podcast",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "Tim Miller and Jane Coast discuss Donald Trump being named an honorary FBI special agent, Natalie Harp's bizarre emails to the Federal Reserve and her shifting cancer claims, and Bill Cassidy's retrospective Senate farewell speech about his vote to convict Trump.",
+"hablantes": [
+"Tim Miller (Host)",
+"Jane Coast (Guest)"
+],
+"argumentos": [
+{
+"tesis": "Natalie Harp's medical history and background raise severe security and credibility questions regarding her proximity to Trump.",
+"quien": "Jane Coast",
+"postura": "anti_trump",
+"datos_citados": [
+"November 2018 essay on globalhospitalitynetwork.com"
+]
+},
+{
+"tesis": "Republican senators who quietly opposed Trump only speak out or show integrity once they are on their way out the door.",
+"quien": "Tim Miller",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "18:29",
+"fin": "18:53",
+"quien": "quien",
+"cita": "I took an oath to defend the Constitution against all enemies, domestic and foreign. And in my mind, the attempt to prevent the peaceful transfer of power qualified as an impeachable event. I've been asked if I regret that vote the best vote I ever took in my life.",
+"tipo": "contradiction",
+"tema": "Bill Cassidy defends his impeachment vote",
+"por_que_explota": "Angers anti-Trumpers who feel senators only find their spine after they are forced out or defeated.",
+"respuesta_posible": "Courage is cheap when you've already lost your primary, Bill.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 1109.0,
+"fin_s": 1133.0,
+"clip": "clip-the-bulwark-podcast-0-20261211-0055-0"
+},
+{
+"inicio": "01:40",
+"fin": "02:14",
+"quien": "Tim Miller",
+"cita": "Donald Trump has been named an honorary special agent in the FBI. And I want to play for you the moment where it happened. Furthermore, and it's only right that the greatest president in U.S. history that services law enforcement is now officially made a special agent of the Federal Bureau of Investigation. Ladies and gentlemen, special agent, President Donald J. Trump.",
+"tipo": "outrage",
+"tema": "Trump gets honorary FBI badge",
+"por_que_explota": "Outrages critics by highlighting institutional absurdity and sycophancy toward Trump.",
+"respuesta_posible": "Even the FBI is handing out participation trophies to a guy who tried to overthrow the government.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 100.0,
+"fin_s": 134.0,
+"clip": "clip-the-bulwark-podcast-0-20261211-0055-1"
+},
+{
+"inicio": "09:47",
+"fin": "10:20",
+"quien": "Jane Coast",
+"cita": "I want to go back to that quickly because I was talking to my colleague and friend of all Aaron Ryan about this because at the 2020 republican national convention you might recall when kimberly guilfoyle said the best is yet to come and basically turned into a i would say top four contestant on rupaul's drag race.",
+"tipo": "humor",
+"tema": "Mocking 2020 RNC speeches",
+"por_que_explota": "Entertains the audience with pop-culture mockery of high-profile MAGA figures.",
+"respuesta_posible": "Lip-sync for your life: RNC edition.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 587.0,
+"fin_s": 620.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

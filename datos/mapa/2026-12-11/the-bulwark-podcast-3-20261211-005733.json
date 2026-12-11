@@ -1,0 +1,71 @@
+{
+"id": "the-bulwark-podcast-3-20261211-005733",
+"fecha": "2026-12-11T00:57:33-03:00",
+"programa": "The Bulwark Podcast",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "The hosts discuss college football rule changes and nostalgia, then shift to mocking a recent Politico story about a young Republican leader photographed in a Nazi uniform in South Africa and the ties between Trump administration figures and figures like Andrew Tate.",
+"hablantes": [
+"the host",
+"Jane Koston"
+],
+"argumentos": [
+{
+"tesis": "Modern right-wing youth culture and adjacent figures are obsessed with losers, fascism, and bizarre authoritarian icons.",
+"quien": "Jane Koston",
+"postura": "anti_trump",
+"datos_citados": [
+"July 5th, 2023"
+]
+}
+],
+"momentos": [
+{
+"inicio": "05:33",
+"fin": "05:50",
+"quien": "the host",
+"cita": "Jaros sat at a booth inside a Kentucky Fried Chicken wearing a Nazi uniform. On a table in front of him was a paper bag bearing Colonel Sanders' smiling face In his right hand, he held a small soda cup, and on his chest was a swastika.",
+"tipo": "outrage",
+"tema": "Young Republican in Nazi uniform at KFC",
+"por_que_explota": "Outrages decent people by highlighting the bizarre and blatant antisemitism/Nazism embedded in modern right-wing youth groups.",
+"respuesta_posible": "When cosplay meets actual neo-Nazism: your movement is a total joke.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 333.0,
+"fin_s": 350.0,
+"clip": "clip-the-bulwark-podcast-3-20261211-0057-0"
+},
+{
+"inicio": "07:59",
+"fin": "08:44",
+"quien": "Jane Koston",
+"cita": "Imagine being simultaneously horny for the Third Reich... and also horny for Afrikaner South Africa... These are second place trophy enthusiasts. And I hate all of them.",
+"tipo": "humor",
+"tema": "Obsession with defeated white nationalist regimes",
+"por_que_explota": "Drives comments by brilliantly mocking the pathetic obsession extremists have with historical losers and fallen regimes.",
+"respuesta_posible": "Second place trophy enthusiasts for fascism—unbelievable cringeworthy behavior.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 479.0,
+"fin_s": 524.0,
+"clip": "clip-the-bulwark-podcast-3-20261211-0057-1"
+},
+{
+"inicio": "09:49",
+"fin": "10:14",
+"quien": "Jane Koston",
+"cita": "Andrew Tate is an extraordinary human being... he is sharp as a tack and has the willpower and spirit to match. He is the embodiment of the ancient ideal of excellence...",
+"tipo": "exaggeration",
+"tema": "Unhinged praise for Andrew Tate",
+"por_que_explota": "Shocks viewers with the cult-like, pseudo-intellectual drivel used by right-wing lawyers to worship accused criminals like Andrew Tate.",
+"respuesta_posible": "Simp-level worship of Andrew Tate gets exposed for the absolute clown show it is.",
+"nota": 9,
+"se_entiende_solo": false,
+"inicio_s": 589.0,
+"fin_s": 614.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
