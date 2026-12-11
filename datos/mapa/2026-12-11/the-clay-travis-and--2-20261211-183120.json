@@ -1,0 +1,59 @@
+{
+"id": "the-clay-travis-and--2-20261211-183120",
+"fecha": "2026-12-11T18:31:20-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "The hosts discuss crime and safety in major cities like New York, highlighting a caller's harrowing story of being targeted on the subway despite his large physical stature, and debating the role of self-defense laws and concealed carry.",
+"hablantes": [
+"the host",
+"a caller (Tony)",
+"a caller (Sam)"
+],
+"argumentos": [
+{
+"tesis": "High crime in cities like New York proves that ordinary citizens and even large individuals are unsafe without effective self-defense rights.",
+"quien": "the host",
+"postura": "pro_trump",
+"datos_citados": [
+"6'3\"",
+"235"
+]
+}
+],
+"momentos": [
+{
+"inicio": "01:50",
+"fin": "02:39",
+"quien": "a caller",
+"cita": "I was stationed in New York City for the Army. I'm retired now. I'm a big guy, 6'3\", 235 at the time. and I was riding the one train in Manhattan when three guys got on... and the transit cop later told me that those were the lookouts, and the one guy was supposed to mug me.",
+"tipo": "stat",
+"tema": "New York City subway crime and safety",
+"por_que_explota": "It exposes the total lawlessness of big city transit when even a large former Army serviceman is targeted for a mugging.",
+"respuesta_posible": "Big city subways have become hunting grounds because criminals know local policies protect them, not the victims.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 110.0,
+"fin_s": 159.0,
+"clip": "clip-the-clay-travis-and--2-20261211-1831-0"
+},
+{
+"inicio": "03:00",
+"fin": "03:15",
+"quien": "the host",
+"cita": "I happen to think, thanks for the call, if you knew that someone could be concealed carry in New York City, what do you think that reaction would be How much different would the response be I think quite a bit different",
+"tipo": "jab",
+"tema": "Concealed carry and self-defense rights",
+"por_que_explota": "It directly challenges progressive gun control policies by pointing out that criminal behavior thrives where citizens are disarmed.",
+"respuesta_posible": "Concealed carry deters crime because criminals prefer defenseless victims.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 180.0,
+"fin_s": 195.0,
+"clip": "clip-the-clay-travis-and--2-20261211-1831-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,97 @@
+{
+"id": "the-clay-travis-and--0-20261211-183039",
+"fecha": "2026-12-11T18:30:39-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "Clay Travis discusses NYC Mayor Mamdani rejecting President Trump's offer to deploy the National Guard to the subways, contrasting it with plummeting crime rates in Memphis and Washington, D.C. under federal-local partnerships.",
+"hablantes": [
+"Clay Travis (the host)",
+"Mayor Mamdani (audio clip)",
+"Ethan (staff member, audio clip)"
+],
+"argumentos": [
+{
+"tesis": "Federal and local cooperation drastically reduces violent crime, as seen in Washington D.C. and Memphis.",
+"quien": "the host",
+"postura": "pro_trump",
+"datos_citados": [
+"274 murders in Washington D.C. in 2023",
+"90 murders in Washington D.C. in 2026",
+"39% decrease in motor vehicle thefts in D.C."
+]
+},
+{
+"tesis": "Progressive leadership in New York City is destroying public safety and overtaxing residents while crime surges.",
+"quien": "the host",
+"postura": "pro_trump",
+"datos_citados": [
+"10 murders on the subway so far this year",
+"Top marginal tax rate close to 60%"
+]
+}
+],
+"momentos": [
+{
+"inicio": "04:52",
+"fin": "05:10",
+"quien": "Mayor Mamdani",
+"cita": "As I told the president that while I was appreciative of his offer that I have full confidence in our New York Police Department and also in Governor Hochul decision to send additional state National Guard into our subways and that we do not need federal assistance at this time.",
+"tipo": "outrage",
+"tema": "NYC mayor rejects National Guard help",
+"por_que_explota": "Furious conservatives and New Yorkers will see this as choosing politics over public safety while subway crime surges.",
+"respuesta_posible": "Mamdani turns down the National Guard while regular New Yorkers face daily terror on the subways.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 292.0,
+"fin_s": 310.0,
+"clip": "clip-the-clay-travis-and--0-20261211-1830-0"
+},
+{
+"inicio": "06:45",
+"fin": "07:21",
+"quien": "the host",
+"cita": "As we sit here on December the 11th, nearing the full end of the year in Washington, D.C., the numbers have plummeted even further, 90 murders this year in Washington, D.C. They have declined nearly 70%, if I'm doing the math right from 274 in 2023 to 90 in 2026.",
+"tipo": "stat",
+"tema": "DC murder rates drop under Trump",
+"por_que_explota": "Highlights the stark contrast between federal intervention success and progressive local mismanagement.",
+"respuesta_posible": "Federal leadership cleans up cities when local leaders step aside and let them work.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 405.0,
+"fin_s": 441.0,
+"clip": "clip-the-clay-travis-and--0-20261211-1830-1"
+},
+{
+"inicio": "09:53",
+"fin": "10:15",
+"quien": "a guest",
+"cita": "what are you doing And the black guy smacked him on the head and he said what are you going to do about it And the guy didn do anything about it And everybody looked around like it felt like it was a terrorist, you know, among us.",
+"tipo": "fight",
+"tema": "Subway assault and public fear",
+"por_que_explota": "Visceral firsthand account of lawlessness on NYC transit that outrages viewers and validates safety concerns.",
+"respuesta_posible": "This is the daily reality on NYC subways while politicians look the other way.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 593.0,
+"fin_s": 615.0
+},
+{
+"inicio": "17:01",
+"fin": "17:14",
+"quien": "the host",
+"cita": "So Mamdani legitimately at this point has blood on his hands for the murders that have already happened, but even more so for the murders that unfortunately are inevitable and going to occur going forward.",
+"tipo": "outrage",
+"tema": "Mayor blamed for preventable subway crimes",
+"por_que_explota": "Direct accusation that progressive policies and refusal of help directly cause innocent deaths.",
+"respuesta_posible": "Refusing federal help means local leaders bear direct responsibility for the carnage.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1021.0,
+"fin_s": 1034.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
