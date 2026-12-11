@@ -1,0 +1,75 @@
+{
+"id": "meidastouch-0-20261211-005504",
+"fecha": "2026-12-11T00:55:04-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "MeidasTouch reports on the massive breach of U.S. Cyber Command by a foreign adversary, tying it to Trump's firing of top general Tim Hogg and the tense Senate confirmation hearing of cyber nominee Kristen Davies.",
+"hablantes": [
+"the host",
+"Senator Alyssa Slotkin",
+"Senator Richard Blumenthal",
+"Kristen Davies"
+],
+"argumentos": [
+{
+"tesis": "Trump's politically motivated purges of top military and cyber officials, driven by conspiracy theorists, have severely compromised U.S. national security and left critical infrastructure vulnerable.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"11 suicide deaths within Cyber Command this year alone",
+"14 suicide deaths in the United States military",
+"124 suicide attempts since the catastrophic war in Iran began in the Navy alone"
+]
+}
+],
+"momentos": [
+{
+"inicio": "12:12",
+"fin": "12:43",
+"quien": "Senator Richard Blumenthal",
+"cita": "I'm concerned also about your past statements. And I want to show you a tweet that you posted, which reads. President Trump will fire every official or agent in the FBI, CIA, DHS, CDC, etc., that forced big tech to censor the truth about the 2020 election and COVID. And you added it can't happen too soon. What was the truth that big tech censored?",
+"tipo": "contradiction",
+"tema": "Senate grilling cyber nominee on 2020 tweets",
+"por_que_explota": "It exposes a Trump nominee squirming and refusing to answer basic questions about election denialism.",
+"respuesta_posible": "Exposing how Trump fills critical national security roles with conspiracy theorists who can't even define the 'truth' they peddle.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 732.0,
+"fin_s": 763.0,
+"clip": "clip-meidastouch-0-20261211-0055-0"
+},
+{
+"inicio": "05:20",
+"fin": "06:17",
+"quien": "the host",
+"cita": "It should also be noted that back in April of 2025, Donald Trump fired the well-respected four-star general who led Cyber Command, Tim Hogg... after Laura Loomer, right-wing extremist podcaster, said that he's disloyal to Donald Trump",
+"tipo": "outrage",
+"tema": "Trump firing top general because of Laura Loomer",
+"por_que_explota": "Outrages viewers by highlighting how national security decisions are dictated by far-right conspiracy podcasters over military competence.",
+"respuesta_posible": "When conspiracy influencers run the Pentagon, national security gets hacked.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 320.0,
+"fin_s": 377.0,
+"clip": "clip-meidastouch-0-20261211-0055-1"
+},
+{
+"inicio": "00:00",
+"fin": "00:18",
+"quien": "the host",
+"cita": "This is a breaking news alert. The United States Cyber Command has been hacked. I repeat, U.S. Cyber Command has been attacked, and it is believed the attack has come from a foreign adversary.",
+"tipo": "announcement",
+"tema": "Breaking news on Cyber Command hack",
+"por_que_explota": "Grabs immediate attention with major breaking security news involving a core U.S. military defense system.",
+"respuesta_posible": "The ultimate failure of Trump's security apparatus as our highest cyber defense gets breached.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 0.0,
+"fin_s": 18.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
