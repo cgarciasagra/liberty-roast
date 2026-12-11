@@ -1,0 +1,44 @@
+{
+"id": "breaking-points-0-20261211-005906",
+"fecha": "2026-12-11T00:59:06-03:00",
+"programa": "Breaking Points",
+"medio": "podcast",
+"bando": "neutral",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "Breaking Points interviews New York City Mayor Zoran Mamdani about his wealth tax proposals, Amazon delivery worker laws, public safety concerns, and potential 2028 political ambitions.",
+"hablantes": [
+"the host",
+"Zoran Mamdani (Mayor of New York City)"
+],
+"argumentos": [
+{
+"tesis": "Taxing millionaires and corporations at a higher rate can fund public services and reduce the cost of living for working-class New Yorkers.",
+"quien": "Zoran Mamdani",
+"postura": "neutral",
+"datos_citados": [
+"5,000 households made more than 22% of all income generated that year",
+"5,000 households making more than $118 billion",
+"40% more millionaires"
+]
+}
+],
+"momentos": [
+{
+"inicio": "11:19",
+"fin": "11:47",
+"quien": "the host",
+"cita": "It's clear that you ran a shameful identity politics play by falsely claiming that you were an immigrant to this country. Something you should have to explain to voters on a 2028 Democratic primary debate stage. Do you want to fess up to anything about your true birthplace here Mr Mayor",
+"tipo": "jab",
+"tema": "Zoran Mamdani's birthplace and 2028 rumors",
+"por_que_explota": "Directly confronts the mayor with online conspiracy theories about his origins, forcing a response on a potential 2028 presidential run.",
+"respuesta_posible": "Play the clip of the ridiculous online birther claims to mock internet politics and highlight the mayor's calm reply.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 679.0,
+"fin_s": 707.0,
+"clip": "clip-breaking-points-0-20261211-0059-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
