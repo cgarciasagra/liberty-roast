@@ -1,0 +1,79 @@
+{
+"id": "the-don-lemon-show-2-20261211-005613",
+"fecha": "2026-12-11T00:56:13-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 10, 2026",
+"resumen": "On The Don Lemon Show, Don and his community members discuss anxieties about the upcoming political transition, the threat of Stephen Miller, and fears surrounding ICE deportations, contrasting despair with cautious hope.",
+"hablantes": [
+"Don Lemon",
+"Laurie King",
+"Bobby",
+"Leslie",
+"Princess",
+"Maureen"
+],
+"argumentos": [
+{
+"tesis": "Stephen Miller and incoming ICE policies pose an existential threat and will aggressively target immigrants.",
+"quien": "Bobby",
+"postura": "anti_trump",
+"datos_citados": []
+},
+{
+"tesis": "Local grassroots organizing and electing women and minority leaders brings real hope for change in places like Texas.",
+"quien": "Princess",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "00:57",
+"fin": "01:12",
+"quien": "Bobby",
+"cita": "not so much Trump but Stephen Miller I don't trust him he's a snake and he has done everything to basically wipe his butt with the Constitution and that's what worries me",
+"tipo": "outrage",
+"tema": "Fear of Stephen Miller and the Constitution",
+"por_que_explota": "It uses aggressive, highly visual language against a key Trump ally, outraging conservatives who support Miller's policy agenda.",
+"respuesta_posible": "Highlight how unhinged the left's panic is over strong border policies.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 57.0,
+"fin_s": 72.0,
+"clip": "clip-the-don-lemon-show-2-20261211-0056-0"
+},
+{
+"inicio": "02:07",
+"fin": "02:16",
+"quien": "Bobby",
+"cita": "And I'm worried. And I do believe that these ICE deportations, these brutal ICE deportations are going to ramp up. I could not agree more. I literally could not agree more.",
+"tipo": "outrage",
+"tema": "Fear of brutal ICE deportations",
+"por_que_explota": "Frames standard law enforcement and deportations as 'brutal', touching a massive nerve in the immigration debate.",
+"respuesta_posible": "Contrast their fear of enforcing the law with the reality of border security.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 127.0,
+"fin_s": 136.0,
+"clip": "clip-the-don-lemon-show-2-20261211-0056-1"
+},
+{
+"inicio": "04:38",
+"fin": "04:47",
+"quien": "Bobby",
+"cita": "And then he got it. And I won't say his name. He refused to say his name. And everything started turning.",
+"tipo": "jab",
+"tema": "Refusing to say Trump's name",
+"por_que_explota": "Demonstrates the extreme TDS symptom of refusing to even utter Donald Trump's name, great for mocking online.",
+"respuesta_posible": "Make fun of the childish refusal to say the President's name.",
+"nota": 7,
+"se_entiende_solo": true,
+"inicio_s": 278.0,
+"fin_s": 287.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,57 @@
+{
+"id": "the-don-lemon-show-0-20261211-005528",
+"fecha": "2026-12-11T00:55:28-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 10, 2026",
+"resumen": "Don Lemon interviews Congresswoman Ayanna Pressley about her recent health scare, her calls to abolish ICE, and why she declined to challenge Hakeem Jeffries for House leadership.",
+"hablantes": [
+"Don Lemon (the host)",
+"Ayanna Pressley (a guest)"
+],
+"argumentos": [
+{
+"tesis": "ICE must be abolished and defunded because it operates as a lawless and racist agency.",
+"quien": "Ayanna Pressley",
+"postura": "anti_trump",
+"datos_citados": [
+"2018"
+]
+}
+],
+"momentos": [
+{
+"inicio": "08:10",
+"fin": "08:43",
+"quien": "Ayanna Pressley",
+"cita": "This agency is lawless. It is rogue. It is racist. It has caused injury, harm, trauma, robbed people of their lives. That's exactly why I have my my legislation to abolish qualified immunity for federal law enforcement.",
+"tipo": "outrage",
+"tema": "Calling to abolish ICE and qualified immunity",
+"por_que_explota": "Outrages conservatives and law enforcement supporters who view ICE as essential for national security.",
+"respuesta_posible": "Remind them that upholding the law isn't 'fascism', it's basic border security that keeps communities safe.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 490.0,
+"fin_s": 523.0,
+"clip": "clip-the-don-lemon-show-0-20261211-0055-0"
+},
+{
+"inicio": "18:03",
+"fin": "18:41",
+"quien": "Ayanna Pressley",
+"cita": "I do not need to be the speaker of the house to speak for the people. And I will always do that. I have never sought to lead.",
+"tipo": "confession",
+"tema": "Declining to challenge Hakeem Jeffries",
+"por_que_explota": "Highlights internal Democratic party fractures and why the progressive wing refuses to step up when given the chance.",
+"respuesta_posible": "Expose how radical progressives duck leadership roles because they prefer complaining from the sidelines.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1083.0,
+"fin_s": 1121.0,
+"clip": "clip-the-don-lemon-show-0-20261211-0055-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

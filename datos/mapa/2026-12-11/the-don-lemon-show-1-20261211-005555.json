@@ -1,0 +1,100 @@
+{
+"id": "the-don-lemon-show-1-20261211-005555",
+"fecha": "2026-12-11T00:55:55-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 10, 2026",
+"resumen": "Don Lemon interviews Congresswoman Ayanna Pressley about progressive legislative priorities, criminal justice reform, and U.S. policy on Gaza, followed by a panel discussion on federal investigations, immigration raids, and political anxiety.",
+"hablantes": [
+"Don Lemon (Host)",
+"Ayanna Pressley (Congresswoman)",
+"Daniel Grimes (Washington D.C. Correspondent)",
+"Nicole Miller (Panelist)",
+"Kelly (Panelist)",
+"Katie (Panelist)",
+"Sandra (Panelist)",
+"Andrea (Panelist)",
+"Lizzie (Panelist)",
+"May Money (Panelist)",
+"Laurie King (Panelist)"
+],
+"argumentos": [
+{
+"tesis": "The federal investigations into politicians like Ilhan Omar are politically motivated acts of intimidation by the Trump administration.",
+"quien": "a guest",
+"postura": "anti_trump",
+"datos_citados": [
+"couple of weeks before the election"
+]
+},
+{
+"tesis": "U.S. military and diplomatic support for Israel makes the country complicit in a manmade humanitarian crisis and genocide in Gaza.",
+"quien": "Ayanna Pressley",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "02:56",
+"fin": "03:15",
+"quien": "Ayanna Pressley",
+"cita": "I have voted no and I would vote no. And Netanyahu is a war criminal. You know, it's committed crimes against humanity. This is a genocide. I have to take my word for the U.N. special committee says that Amnesty International says that the Human Rights Watch campaign says that.",
+"tipo": "outrage",
+"tema": "Israel, Gaza and Netanyahu war crimes",
+"por_que_explota": "It directly labels the Israeli government and Netanyahu as committers of genocide, citing international human rights organizations, which drives polarized reactions.",
+"respuesta_posible": "Highlight how progressive members double down on extreme rhetoric regarding foreign allies.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 176.0,
+"fin_s": 195.0,
+"clip": "clip-the-don-lemon-show-1-20261211-0055-0"
+},
+{
+"inicio": "07:30",
+"fin": "08:03",
+"quien": "a guest",
+"cita": "I mean, obviously, you know, when you come to raid a member's house a couple of weeks before the election, it is not a real investigation that you're carrying out. It is about intimidating and weaponizing the federal administration against someone. And we know that, you know, Trump is always trying to deflect from his failures and always wants to create opportunities to attack a woman of color.",
+"tipo": "outrage",
+"tema": "Federal investigation and weaponization claims",
+"por_que_explota": "Accuses the Trump administration of directly weaponizing federal agencies against a woman of color for political intimidation.",
+"respuesta_posible": "Expose the hypocrisy of Democrats crying 'weaponization' only when investigations target their own allies.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 450.0,
+"fin_s": 483.0,
+"clip": "clip-the-don-lemon-show-1-20261211-0055-1"
+},
+{
+"inicio": "12:32",
+"fin": "13:05",
+"quien": "Katie",
+"cita": "Yeah, I would, you know, want to live in the America that's for change and for, you know, equal rights and not, you know, these Gestapo just pulling people out of their homes. And the whole time I was watching this morning, like the first thing that I thought of was, you know, they they didn't care that if they had a warrant or not like the one dude literally had like a battering ram for the door isn't that crazy",
+"tipo": "exaggeration",
+"tema": "Immigration and ICE raids comparison to Gestapo",
+"por_que_explota": "Compares U.S. immigration enforcement officers to the Gestapo, triggering intense debate over rhetoric surrounding border and law enforcement.",
+"respuesta_posible": "Call out the extreme, unhinged comparisons used by left-wing pundits against law enforcement doing their jobs.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 752.0,
+"fin_s": 785.0
+},
+{
+"inicio": "19:35",
+"fin": "20:02",
+"quien": "May Money",
+"cita": "Article two section four and i really appreciate it i iana oppressive using the word um urgency because for fuck's sake can we please put this to an end. We need to get all these people out of here now, today, yesterday. We the people don't have time and we're getting fucked up out here and we really need this to stop.",
+"tipo": "outrage",
+"tema": "Extreme political frustration and impeachment calls",
+"por_que_explota": "Features raw, profanity-laced panic and anger about current political leadership and the demand for immediate removal.",
+"respuesta_posible": "Mock the absolute meltdown and despair of progressive callers living in constant political paranoia.",
+"nota": 8,
+"se_entiende_solo": false,
+"inicio_s": 1175.0,
+"fin_s": 1202.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
