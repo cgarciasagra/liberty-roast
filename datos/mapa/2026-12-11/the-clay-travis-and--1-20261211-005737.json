@@ -1,0 +1,45 @@
+{
+"id": "the-clay-travis-and--1-20261211-005737",
+"fecha": "2026-12-11T00:57:37-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "Podcast segment discussing Nvidia chips smuggled into China, TSMC's new fab in Arizona with conflicting funding numbers, and national security stakes for AI dominance.",
+"hablantes": [
+{
+"nombre": "Steve Yates",
+"rol": "the host"
+}
+],
+"argumentos": [
+{
+"tesis": "The US must protect its technological lead in AI chips against foreign adversaries through strict enforcement and domestic production.",
+"quien": "Steve Yates",
+"postura": "neutral",
+"datos_citados": [
+"365 billion",
+"265 billion"
+]
+}
+],
+"momentos": [
+{
+"inicio": "00:54",
+"fin": "01:06",
+"quien": "the host",
+"cita": "The building is real, the jobs are real, and the number attached to it come in two versions. $365 billion from the President and the White House, and $265 billion from TSMC itself. I'd rather tell you both than to pick one for you.",
+"tipo": "contradiction",
+"tema": "Conflicting government and corporate investment figures",
+"por_que_explota": "Exposes the classic discrepancy between inflated White House economic claims and actual corporate numbers, outraging taxpayers who distrust official reporting.",
+"respuesta_posible": "When the White House and the corporation can't even agree on the billions, guess who's left holding the bill?",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 54.0,
+"fin_s": 66.0,
+"clip": "clip-the-clay-travis-and--1-20261211-0057-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

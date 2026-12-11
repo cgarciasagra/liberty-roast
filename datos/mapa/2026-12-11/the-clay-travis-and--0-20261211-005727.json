@@ -1,0 +1,58 @@
+{
+"id": "the-clay-travis-and--0-20261211-005727",
+"fecha": "2026-12-11T00:57:27-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "Podcast episode of Nation States with Yates discussing advanced AI chips, NVIDIA CEO Jensen Huang's testimony on chip smuggling to China, and TSMC's manufacturing expansion in Arizona.",
+"hablantes": [
+"Steve Yates (host)"
+],
+"argumentos": [
+{
+"tesis": "U.S. leadership in AI depends on securing the supply chain of advanced chips designed in California and manufactured in Taiwan and Arizona.",
+"quien": "Steve Yates",
+"postura": "neutral",
+"datos_citados": [
+"$115.8 billion",
+"$46.7 billion",
+"$365 billion"
+]
+}
+],
+"momentos": [
+{
+"inicio": "05:54",
+"fin": "06:13",
+"quien": "Steve Yates",
+"cita": "Chairman Tim Scott asked whether chip smuggling had taken place. Huang answered, quote, regretfully, I do believe that computers are being smuggled with our chips in it. He placed the problem far down the supply chain with companies he described as, quote, down the road from our customers, customers, customers.",
+"tipo": "confession",
+"tema": "NVIDIA chips smuggled into China",
+"por_que_explota": "It confirms that high-tech American AI chips are leaking to adversaries despite controls, outraging national security hawks.",
+"respuesta_posible": "Expose how export controls are failing while big tech CEOs plead ignorance down the supply chain.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 354.0,
+"fin_s": 373.0,
+"clip": "clip-the-clay-travis-and--0-20261211-0057-0"
+},
+{
+"inicio": "11:55",
+"fin": "12:10",
+"quien": "Steve Yates",
+"cita": "TSMC Chairman and CEO C.C. Wei told the crowd at the ceremony, I'm here to announce another $100 billion. The president then put TSMC's total U.S. investment at $365 billion, and the White House has reaffirmed that figure.",
+"tipo": "stat",
+"tema": "TSMC massive investment in Arizona",
+"por_que_explota": "Massive investment figures highlight the shifting of critical semiconductor manufacturing onto US soil.",
+"respuesta_posible": "Highlight the multi-billion dollar pivot to bring high-tech manufacturing back to America.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 715.0,
+"fin_s": 730.0,
+"clip": "clip-the-clay-travis-and--0-20261211-0057-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
