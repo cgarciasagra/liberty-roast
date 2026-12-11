@@ -1,0 +1,87 @@
+{
+"id": "the-sean-hannity-sho-1-20261211-125915",
+"fecha": "2026-12-11T12:59:15-03:00",
+"programa": "The Sean Hannity Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Sean Hannity",
+"cuando": "December 11, 2026",
+"resumen": "Jason Chaffetz, filling in for Sean Hannity, interviews investigative journalist Luke Rosiak about a massive Medicaid home care fraud scheme involving refugees from Bhutan in Pennsylvania, and later demands that Congress stay in session over Christmas.",
+"hablantes": [
+"Jason Chaffetz (Guest Host)",
+"Luke Rosiak (Investigative Journalist)"
+],
+"argumentos": [
+{
+"tesis": "Medicaid home health programs are being heavily exploited by refugees and state loopholes, costing taxpayers millions.",
+"quien": "Luke Rosiak",
+"postura": "pro_trump",
+"datos_citados": [
+"81% of immigrants from Bhutan are on welfare",
+"$124K median household income",
+"$20 an hour times 24 hours is $180,000"
+]
+}
+],
+"momentos": [
+{
+"inicio": "02:21",
+"fin": "02:45",
+"quien": "Luke Rosiak",
+"cita": "81% of immigrants from one tiny Asian country are on welfare, but they live better than you. Explain",
+"tipo": "stat",
+"tema": "Medicaid fraud and refugee welfare abuse",
+"por_que_explota": "Outrages taxpayers by revealing that refugees from Bhutan have a median income of $124K through a government disability scam while normal Americans struggle.",
+"respuesta_posible": "Unbelievable. Hardworking Americans are drowning while tax dollars fund luxury lifestyles for people gaming the system.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 141.0,
+"fin_s": 165.0,
+"clip": "clip-the-sean-hannity-sho-1-20261211-1259-0"
+},
+{
+"inicio": "08:32",
+"fin": "08:57",
+"quien": "Luke Rosiak",
+"cita": "It's tax-free because Obama changed the rules. What? Wait a second. It's tax-free? Mm-hmm. $180,000, and it doesn't count as income.",
+"tipo": "confession",
+"tema": "Tax-free government payouts for home care",
+"por_que_explota": "Exrages citizens who pay heavy taxes, learning that familial home-care payouts are completely tax-free and allow people to claim $0 income while pocketing $180K.",
+"respuesta_posible": "Taxed to the bone so others can make $180k tax-free for watching their own parents? Absolute insanity.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 512.0,
+"fin_s": 537.0,
+"clip": "clip-the-sean-hannity-sho-1-20261211-1259-1"
+},
+{
+"inicio": "11:03",
+"fin": "11:29",
+"quien": "Luke Rosiak",
+"cita": "some of these people are in their 20s. They're buying a $750,000 house because their parents, in one case, the across the street neighbor, parents are 50 and 51 years old. And Jason, because they're that old, they just can't live anymore. They need assistance.",
+"tipo": "outrage",
+"tema": "Absurd home-care justifications for young parents",
+"por_que_explota": "Highlights the sheer mockery of claiming 50-year-olds need round-the-clock bathing and feeding assistance so twenty-somethings can buy mansions.",
+"respuesta_posible": "50 years old and need a full-time caretaker? The system is being looted in plain sight.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 663.0,
+"fin_s": 689.0
+},
+{
+"inicio": "15:35",
+"fin": "16:03",
+"quien": "Jason Chaffetz",
+"cita": "All right, Congress, I know how this game works. I've been there. No going on vacation. No coming home. I'm sorry. That's what you signed up for.",
+"tipo": "jab",
+"tema": "Congress canceling Christmas break to work",
+"por_que_explota": "Appeals to populist frustration with lazy politicians by demanding Congress cancel their holidays and pass a stock ban.",
+"respuesta_posible": "Cancel their holiday vacation. Make them stay in Washington and do their jobs for once.",
+"nota": 7,
+"se_entiende_solo": true,
+"inicio_s": 935.0,
+"fin_s": 963.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
