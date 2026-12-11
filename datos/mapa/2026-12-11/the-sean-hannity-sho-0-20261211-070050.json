@@ -1,0 +1,58 @@
+{
+"id": "the-sean-hannity-sho-0-20261211-070050",
+"fecha": "2026-12-11T07:00:50-03:00",
+"programa": "The Sean Hannity Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Sean Hannity",
+"cuando": "December 11, 2026",
+"resumen": "Jason Chaffetz fills in for Sean Hannity and discusses public safety and crime in New York subways with former AG candidate Saritha Komatareddy, followed by commentary on AOC's Senate run and political updates.",
+"hablantes": [
+"Jason Chaffetz (Host)",
+"Saritha Komatareddy (Guest)"
+],
+"argumentos": [
+{
+"tesis": "New York's soft-on-crime policies and failed bail laws have endangered citizens and increased subway violence.",
+"quien": "Saritha Komatareddy",
+"postura": "pro_trump",
+"datos_citados": [
+"10 murders in the subway this year",
+"22 people pushed onto the subway tracks this year"
+]
+}
+],
+"momentos": [
+{
+"inicio": "12:31",
+"fin": "12:50",
+"quien": "Saritha Komatareddy",
+"cita": "And so we need to change the laws in New York so that judges can consider whether someone is dangerous when they decide whether to put them behind bars. I know it sounds crazy, but in New York, it's the only state in the country that does not allow judges to consider whether someone is dangerous.",
+"tipo": "stat",
+"tema": "New York judges banned from considering dangerousness",
+"por_que_explota": "Exposes an unbelievable legal loophole that shocks viewers regarding how New York judges handle violent offenders.",
+"respuesta_posible": "In what universe is a judge not allowed to consider if a criminal is dangerous?",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 751.0,
+"fin_s": 770.0,
+"clip": "clip-the-sean-hannity-sho-0-20261211-0700-0"
+},
+{
+"inicio": "06:00",
+"fin": "06:26",
+"quien": "Saritha Komatareddy",
+"cita": "The trend that started back in 2019 when New York City and New York State just stopped prosecuting crime. The prosecutors, the DAs, they don't charge cases to the fullest extent of the law. They don't follow up on them. They don't take them to court the way that they used to. And the bail laws have changed so that even when people are arrested and prosecuted, they get released over and over again.",
+"tipo": "outrage",
+"tema": "New York soft-on-crime policies and bail reform",
+"por_que_explota": "Outrages conservative audiences by highlighting how progressive bail laws and prosecutors allegedly allow repeat offenders to walk free in New York.",
+"respuesta_posible": "New York's catch-and-release policies are putting criminals over innocent citizens.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 360.0,
+"fin_s": 386.0,
+"clip": "clip-the-sean-hannity-sho-0-20261211-0700-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

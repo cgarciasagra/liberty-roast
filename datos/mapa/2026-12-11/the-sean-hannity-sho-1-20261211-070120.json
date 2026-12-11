@@ -1,0 +1,76 @@
+{
+"id": "the-sean-hannity-sho-1-20261211-070120",
+"fecha": "2026-12-11T07:01:20-03:00",
+"programa": "The Sean Hannity Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Sean Hannity",
+"cuando": "December 11, 2026",
+"resumen": "Jason Chaffetz (filling in on The Sean Hannity Show) interviews investigative journalist Chris Rufo about massive Medicaid fraud in blue states like California, highlighting how taxpayer funds are looted for luxury cars, mansions, and yachts while the system looks away.",
+"hablantes": [
+"Jason Chaffetz (the host)",
+"Chris Rufo (a guest)",
+"Pete in Florida (a caller)"
+],
+"argumentos": [
+{
+"tesis": "Medicaid fraud is widespread and systematically ignored by blue state leadership.",
+"quien": "Chris Rufo",
+"postura": "pro_trump",
+"datos_citados": [
+"$12 million",
+"four houses, a yacht, Rolls Royce Ghost, 10 jet skis",
+"twenty seven million dollar mansion",
+"thirty six million dollars",
+"20 percent of the Medicaid budget is stolen every year"
+]
+}
+],
+"momentos": [
+{
+"inicio": "01:07",
+"fin": "02:00",
+"quien": "Chris Rufo",
+"cita": "A woman in Southern California named Gwenique Williams started an autism therapy company. She billed the federal government more than $12 million. But when we went to investigate, we discovered that she had no office. She had no medical credentials.",
+"tipo": "stat",
+"tema": "California autism Medicaid fraud",
+"por_que_explota": "Outrages taxpayers by exposing how billions are looted for luxury cars and yachts under the guise of helping disabled children.",
+"respuesta_posible": "Highlight how Democrat-run states look the other way while fraudsters get rich off taxpayers.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 67.0,
+"fin_s": 120.0,
+"clip": "clip-the-sean-hannity-sho-1-20261211-0701-0"
+},
+{
+"inicio": "06:39",
+"fin": "07:29",
+"quien": "Chris Rufo",
+"cita": "For a state like California, which is a blue state, it's actually good for California. The fraud is good for California Democrats for two reasons. One is that it gets more Medicaid money coming from the federal government... And it's also good for public sector unions",
+"tipo": "contradiction",
+"tema": "Why blue states tolerate Medicaid fraud",
+"por_que_explota": "Angers conservative audiences by claiming liberal politicians and unions actually benefit from government corruption.",
+"respuesta_posible": "Expose the unholy alliance between progressive policies, public unions, and rampant government waste.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 399.0,
+"fin_s": 449.0,
+"clip": "clip-the-sean-hannity-sho-1-20261211-0701-1"
+},
+{
+"inicio": "12:35",
+"fin": "13:16",
+"quien": "the host",
+"cita": "Hear the Democrats say it. Oh, we're just one good tax increase away from prosperity. We need more taxes. You never hear them talk about getting rid of the waste, fraud, and abuse.",
+"tipo": "fight",
+"tema": "Tax hikes versus government waste",
+"por_que_explota": "Drives engagement by contrasting liberal tax-and-spend policies with billions lost to ghost billing and luxury fraud.",
+"respuesta_posible": "They want to tax your hard-earned money just to fund luxury lifestyles for fraudsters.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 755.0,
+"fin_s": 796.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
