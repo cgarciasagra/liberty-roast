@@ -1,0 +1,79 @@
+{
+"id": "the-bulwark-podcast-0-20261211-182516",
+"fecha": "2026-12-11T18:25:16-03:00",
+"programa": "The Bulwark Podcast",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "Tim Miller y Bob Kagan discuten el desastroso estado de la guerra en Irán, la censura y encubrimiento de bajas militares por parte de la administración Trump, y el escándalo de Jensen Huang exportando tecnología avanzada a China con total complicidad de la Casa Blanca.",
+"hablantes": [
+"Tim Miller (Host)",
+"Bob Kagan (Guest)"
+],
+"argumentos": [
+{
+"tesis": "La guerra de la administración Trump en Irán es un fracaso militar total que se intenta ocultar con propaganda.",
+"quien": "Bob Kagan",
+"postura": "anti_trump",
+"datos_citados": [
+"6 killed and 43 wounded in Kuwait base attack",
+"14 sailors died by suicide",
+"124 more have attempted suicide"
+]
+},
+{
+"tesis": "La política de Trump hacia China es de apaciguamiento absoluto a pesar de la retórica dura.",
+"quien": "Bob Kagan",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "19:35",
+"fin": "20:15",
+"quien": "Bob Kagan",
+"cita": "When the secretary of state walks up to the president of the United States on Air Force One and says, here is the report and the reason you should not let this man on your plane, that is probably the most serious thing that a secretary of state could possibly do.",
+"tipo": "outrage",
+"tema": "La complicidad de Trump con Jensen Huang",
+"por_que_explota": "Expone la indiferencia directa de Trump ante los avisos de seguridad nacional sobre China.",
+"respuesta_posible": "Señalar cómo la corrupción tech supera cualquier discurso patriótico de la derecha.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 1175.0,
+"fin_s": 1215.0,
+"clip": "clip-the-bulwark-podcast-0-20261211-1825-0"
+},
+{
+"inicio": "04:42",
+"fin": "05:12",
+"quien": "Tim Miller",
+"cita": "Let's listen to Scott Besson. Under President Trump, the combination of our kinetic action, naval blockade, an economic onslaught has brought Iran to the brink and the IRGC to a panic.",
+"tipo": "stat",
+"tema": "La falsa narrativa económica sobre Irán",
+"por_que_explota": "Muestra la desconexión total de la administración Trump con la realidad del fracaso en Medio Oriente.",
+"respuesta_posible": "Destacar la incompetencia de vender una victoria cuando el estrecho sigue cerrado.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 282.0,
+"fin_s": 312.0,
+"clip": "clip-the-bulwark-podcast-0-20261211-1825-1"
+},
+{
+"inicio": "08:31",
+"fin": "08:58",
+"quien": "Bob Kagan",
+"cita": "At the heart of all of this is the presumption that you can fundamentally change a regime's behavior simply by bombing them. If there's one thing that history has been teaching us since World War Two, it is that you cannot effectively change the behavior of a nation simply by bombing it.",
+"tipo": "stat",
+"tema": "El fracaso histórico de los bombardeos",
+"por_que_explota": "Ataca el núcleo de la supuesta estrategia militar de la administración con argumentos históricos sólidos.",
+"respuesta_posible": "Amplificar la lección histórica ignorada por los halcones de Washington.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 511.0,
+"fin_s": 538.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

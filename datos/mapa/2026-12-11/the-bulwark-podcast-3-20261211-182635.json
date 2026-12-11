@@ -1,0 +1,40 @@
+{
+"id": "the-bulwark-podcast-3-20261211-182635",
+"fecha": "2026-12-11T18:26:35-03:00",
+"programa": "The Bulwark Podcast",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "The host and guest discuss foreign policy challenges, defense budgets, the aftermath of the midterms, and concerns about democratic backsliding under Trump.",
+"hablantes": [
+"the host",
+"Bob (guest)"
+],
+"argumentos": [
+{
+"tesis": "Trump's foreign policy has severely drained military stockpiles and put democracy at risk.",
+"quien": "Bob",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "02:14",
+"fin": "02:27",
+"quien": "Bob",
+"cita": "I have never been happier than I've been over the since since the midterm. The midterm was one of the greatest days of my life. I mean, I really feel like the country has been saved. I really thought it was not going to be saved. And it is. So I'm extremely happy.",
+"tipo": "outrage",
+"tema": "Midterm elections and saving the country",
+"por_que_explota": "Extreme emotional reaction to midterms will trigger strong reactions from pro-Trump commenters.",
+"respuesta_posible": "When a pundit claims the midterms saved America from total doom.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 134.0,
+"fin_s": 147.0,
+"clip": "clip-the-bulwark-podcast-3-20261211-1826-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

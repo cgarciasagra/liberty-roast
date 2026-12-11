@@ -1,0 +1,77 @@
+{
+"id": "the-bulwark-podcast-2-20261211-182622",
+"fecha": "2026-12-11T18:26:22-03:00",
+"programa": "The Bulwark Podcast",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "Discussion on the geopolitical fallout of the Trump administration, the state of the Republican and Democratic parties regarding foreign policy, international relations with China, Russia, and the Middle East, and the dangers of approaching isolationism.",
+"hablantes": [
+"the host",
+"Bob Kagan"
+],
+"argumentos": [
+{
+"tesis": "The U.S. must prioritize deterrence against Russia and China rather than getting bogged down in the Middle East.",
+"quien": "Bob Kagan",
+"postura": "anti_trump",
+"datos_citados": []
+},
+{
+"tesis": "Isolationist sentiment is rising dangerously in both political parties, reminiscent of the 1930s.",
+"quien": "Bob Kagan",
+"postura": "anti_trump",
+"datos_citados": [
+"1935"
+]
+}
+],
+"momentos": [
+{
+"inicio": "04:49",
+"fin": "05:18",
+"quien": "Bob Kagan",
+"cita": "I don't know what his political future is. I don't know how he somehow washes himself clean of the Trump administration stink going forward. But you never know. There's a lot of gullible Republicans out there who think that he's a better option than J.D. Vance.",
+"tipo": "jab",
+"tema": "Marco Rubio trying to escape Trump stink",
+"por_que_explota": "Mocks establishment Republicans trying to rehabilitate Marco Rubio after supporting the Trump administration.",
+"respuesta_posible": "Highlight the hypocrisy of the anti-Trump right trying to launder politicians who enabled the very same policies.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 289.0,
+"fin_s": 318.0,
+"clip": "clip-the-bulwark-podcast-2-20261211-1826-0"
+},
+{
+"inicio": "17:16",
+"fin": "17:42",
+"quien": "Bob Kagan",
+"cita": "Yeah, we are moving into a multipolar world, and the multipolar world is going to be many times more dangerous than the world that we are now leaving. If you look at any multipolar period of the past, it is one of almost constant warfare between great powers.",
+"tipo": "outrage",
+"tema": "Dangers of a multipolar world order",
+"por_que_explota": "Frames current progressive and populist foreign policy shifts as a direct path to global catastrophic war.",
+"respuesta_posible": "Expose how globalist hawks view a multi-polar world as a threat to unchallenged American hegemony.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1036.0,
+"fin_s": 1062.0,
+"clip": "clip-the-bulwark-podcast-2-20261211-1826-1"
+},
+{
+"inicio": "14:48",
+"fin": "15:10",
+"quien": "Bob Kagan",
+"cita": "By the time we get to 29 there will already have been a series of events which are going to have a major effect on our attitude towards foreign policy. I mean for instance if Russia does hit a NATO ally if Ukraine does fall which is not inconceivable in the next two years",
+"tipo": "exaggeration",
+"tema": "Dire predictions about Ukraine and NATO",
+"por_que_explota": "Triggers fierce debate among interventionists and America First conservatives over foreign entanglements.",
+"respuesta_posible": "Push back on endless foreign interventions that drain American resources.",
+"nota": 7,
+"se_entiende_solo": true,
+"inicio_s": 888.0,
+"fin_s": 910.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,86 @@
+{
+"id": "the-bulwark-podcast-1-20261211-182600",
+"fecha": "2026-12-11T18:26:00-03:00",
+"programa": "The Bulwark Podcast",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "The hosts and guest discuss the Trump administration's foreign policy regarding Russia and China, analyzing Kash Patel's secret trip to Moscow, potential Russian escalation against NATO, and the fragility of European security guarantees.",
+"hablantes": [
+"the host",
+"a guest"
+],
+"argumentos": [
+{
+"tesis": "The Trump administration's policies and backchannel diplomacy are actively encouraging Russian aggression against Europe.",
+"quien": "a guest",
+"postura": "anti_trump",
+"datos_citados": [
+"160 plus lab tests",
+"22 miles"
+]
+}
+],
+"momentos": [
+{
+"inicio": "04:42",
+"fin": "05:07",
+"quien": "a guest",
+"cita": "I believe Cash Patel was sent there to receive a message. If Putin says, I don't want to talk about this on the phone, send me your errand boy so I can give you a direct message for the president, that I could see Kash Patel being sent for.",
+"tipo": "jab",
+"tema": "Kash Patel secret Moscow trip",
+"por_que_explota": "Mocks a top Trump official as an 'errand boy' for Putin, outraging MAGA supporters who view Patel as a loyal loyalist taking on the deep state.",
+"respuesta_posible": "Exposing how the admin uses fanboys as backchannel couriers for dictators.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 282.0,
+"fin_s": 307.0,
+"clip": "clip-the-bulwark-podcast-1-20261211-1826-0"
+},
+{
+"inicio": "05:21",
+"fin": "05:37",
+"quien": "the host",
+"cita": "Cash Patel is not the person who's got credibility to, like, warn him. Or muscle. I mean, they just look at him, they're like, this wee little clown they sent here? I mean, he's a suck-up. That's his skill, is sucking up.",
+"tipo": "fight",
+"tema": "Kash Patel mocked as a clown",
+"por_que_explota": "Direct personal insult toward a prominent Trump appointee that will trigger furious pushback from Trump defenders.",
+"respuesta_posible": "Highlighting the disrespect foreign adversaries likely have for Trump's inner circle.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 321.0,
+"fin_s": 337.0,
+"clip": "clip-the-bulwark-podcast-1-20261211-1826-1"
+},
+{
+"inicio": "18:55",
+"fin": "19:22",
+"quien": "a guest",
+"cita": "not to mention, since Jared Kushner and Witkoff are both talking to him about this new security architecture, they didn't say, that's ridiculous. Let's move back to the planet Earth here. No, they're like, yeah, we need a new security architecture.",
+"tipo": "outrage",
+"tema": "Jared Kushner dealing with Putin",
+"por_que_explota": "Accuses Trump family members of collaborating on a Russian-friendly redesign of European borders, outraging anti-interventionists.",
+"respuesta_posible": "Showing how shadow diplomats are redrawing the map to appease Moscow.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1135.0,
+"fin_s": 1162.0
+},
+{
+"inicio": "10:52",
+"fin": "11:21",
+"quien": "a guest",
+"cita": "What does it say to Putin when Trump threatens that if the Congress doesn't pass some kind of stopgap funding and the government shutdown, we will withdraw all of our troops from Europe? That was what Trump's threat was. So if you're Putin, you're like, well, let's see, you're willing to withdraw your troops from Europe.",
+"tipo": "contradiction",
+"tema": "Trump threatening to abandon Europe",
+"por_que_explota": "Exposes how domestic budget fights are used to threaten NATO commitments, alarming both hawks and internationalists.",
+"respuesta_posible": "Proving that America First policies translate directly into handing Europe to Putin.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 652.0,
+"fin_s": 681.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
