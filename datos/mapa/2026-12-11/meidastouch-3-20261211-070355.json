@@ -1,0 +1,72 @@
+{
+"id": "meidastouch-3-20261211-070355",
+"fecha": "2026-12-11T07:03:55-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "The host analyzes Donald Trump receiving a fake FBI badge from Kash Patel, Putin's nuclear threats, Canada's new foreign and security policies distancing from the US, and a Senate hearing where a top general dodges questions about casualties and makes false claims about the Iran war.",
+"hablantes": [
+"the host",
+"Brett"
+],
+"argumentos": [
+{
+"tesis": "The Trump regime is gutting and corrupting the military leadership, promoting generals who lie or cover up failures.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"6 deaths at Port Shwayba",
+"38 days of major combat operations"
+]
+}
+],
+"momentos": [
+{
+"inicio": "14:41",
+"fin": "15:33",
+"quien": "a guest",
+"cita": "How many soldiers were wounded at Port Shwayba? Senator, I believe that was provided in the classified setting. And why should that not be public? Senator I am uncertain as to who provided the redaction in the memo You were the general in charge You a three general You don't know why we weren't told how many people were wounded.",
+"tipo": "outrage",
+"tema": "General refusing to disclose wounded service members",
+"por_que_explota": "It infuriates citizens by showing a top military leader hiding the number of wounded soldiers behind classification tags to cover up failures.",
+"respuesta_posible": "Expose the cover-up: they'll brag about victory while hiding our wounded troops.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 881.0,
+"fin_s": 933.0,
+"clip": "clip-meidastouch-3-20261211-0703-0"
+},
+{
+"inicio": "04:00",
+"fin": "04:30",
+"quien": "the host",
+"cita": "Furthermore, and it's only right that the greatest president in U.S. history that services law enforcement is now officially made a special agent of the Federal Bureau of Investigation. Ladies and gentlemen, Special Agent President Donald J. Trump.",
+"tipo": "outrage",
+"tema": "Trump getting a fake FBI badge from Kash Patel",
+"por_que_explota": "It mocks Trump's bizarre honorary FBI agent stunt with Kash Patel, outraging viewers who see it as a complete degradation of law enforcement.",
+"respuesta_posible": "Play the absurdity louder: from actual presidency to playing dress-up with a disgraced podcaster.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 240.0,
+"fin_s": 270.0,
+"clip": "clip-meidastouch-3-20261211-0704-1"
+},
+{
+"inicio": "17:51",
+"fin": "18:48",
+"quien": "a guest",
+"cita": "Today, who controls the Strait of Hormuz and who has a veto on what ships go through it? The United States Navy controls the Strait of Hormuz. Can a commercial ship transit the Strait of Hormuz in normal business without a military escort and be safe? And will they be insured to do so? Those ships that transit through the Strait of Hormuz are safe. Do they require a military escort? They do not have a military escort, Senator. They have a DCA cap that is above that continues to ensure that we can defeat one way.",
+"tipo": "contradiction",
+"tema": "False claims about safety in the Strait of Hormuz",
+"por_que_explota": "Exposes a top general contradicting reality by claiming commercial ships are completely safe without escorts while admitting they rely on active military jet protection.",
+"respuesta_posible": "If you need a fighter jet to commute, you don't 'control' the road.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1071.0,
+"fin_s": 1128.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

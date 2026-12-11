@@ -1,0 +1,96 @@
+{
+"id": "meidastouch-1-20261211-070245",
+"fecha": "2026-12-11T07:02:45-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "El equipo de MeidasTouch analiza la negativa y las excusas de Donald Trump sobre la firma de la Ley de Transparencia de Epstein, vinculándolo con sus propios escándalos, mentiras sobre la economía, la Reserva Federal y su gestión geopolítica.",
+"hablantes": [
+"Ben (Host)",
+"Brett (Host)"
+],
+"argumentos": [
+{
+"tesis": "Trump intentionally blames the Federal Reserve and Democrats for the economic fallout caused by his own tariffs and wars.",
+"quien": "Ben",
+"postura": "anti_trump",
+"datos_citados": [
+"1,500 points",
+"$2.3 trillion",
+"12 to 0 vote",
+"25 basis points"
+]
+},
+{
+"tesis": "Trump's resistance to signing the Epstein Transparency Act II reveals consciousness of guilt given his past ties to Epstein.",
+"quien": "Brett",
+"postura": "anti_trump",
+"datos_citados": [
+"three million pages"
+]
+}
+],
+"momentos": [
+{
+"inicio": "18:20",
+"fin": "18:55",
+"quien": "a guest",
+"cita": "The Epstein bill, we're looking at it. I guess it's going to be sent to us. Maybe we got it. It's going to be a lot of work, a lot of time wasted. We've already seen three million pages. I really think Congress has better things to do. The Democrats are involved with Epstein, not me.",
+"tipo": "confession",
+"tema": "Trump excuses on Epstein transparency bill",
+"por_que_explota": "Outrages viewers because Trump tries to dodge accountability on child sex trafficking files while his own history with Epstein is heavily documented.",
+"respuesta_posible": "Play Trump's stammering excuse back-to-back with his old photos with Epstein to expose the panic.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 1100.0,
+"fin_s": 1135.0,
+"clip": "clip-meidastouch-1-20261211-0702-0"
+},
+{
+"inicio": "06:42",
+"fin": "07:01",
+"quien": "Ben",
+"cita": "He said the Fed says the economy is really strong, so let's kill it. They've got the inflation yips and don't realize that success does not cause inflation. Wait for it. Stupidity does. I agree.",
+"tipo": "contradiction",
+"tema": "Trump calling stupidity the cause of inflation",
+"por_que_explota": "Drives comments because Trump inadvertently insults his own economic policies by blaming 'stupidity' while attacking the Fed.",
+"respuesta_posible": "Highlight Trump's Freudian slip where he describes his own administration's financial wreckage.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 402.0,
+"fin_s": 421.0,
+"clip": "clip-meidastouch-1-20261211-0702-1"
+},
+{
+"inicio": "19:35",
+"fin": "20:10",
+"quien": "Brett",
+"cita": "When I listen to that, I just think consciousness of guilt. That's like the first phrase that comes to mind because everything about that statement from Donald Trump and the entire way that he's handled the Epstein files from day one has raised a whole lot of suspicions.",
+"tipo": "outrage",
+"tema": "Consciousness of guilt regarding Epstein files",
+"por_que_explota": "Hits hard on psychological projection and obvious corruption, rallying anti-Trump outrage.",
+"respuesta_posible": "Extract this precise analysis as a standalone indictment of Trump's panic over the files.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1175.0,
+"fin_s": 1210.0
+},
+{
+"inicio": "02:18",
+"fin": "02:40",
+"quien": "Ben",
+"cita": "Trump posted the Federal Reserve Board just drove down the stock market 1,500 points or $2.3 trillion. Their interest rate policy is insane.",
+"tipo": "jab",
+"tema": "Blaming the Fed for market crash",
+"por_que_explota": "Angers listeners by showing how Trump points fingers at the Federal Reserve chairman that he himself appointed.",
+"respuesta_posible": "Remind everyone that Trump handpicked the Fed leadership he is now whining about.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 138.0,
+"fin_s": 160.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

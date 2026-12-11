@@ -1,0 +1,71 @@
+{
+"id": "meidastouch-0-20261211-070138",
+"fecha": "2026-12-11T07:01:38-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "The hosts discuss the geopolitical chaos under the Trump administration, including wars in the Middle East, failing economies of Trump-backed leaders globally, and censorship of military casualties.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "Trump and his installed leaders are ruining global economies and starting catastrophic wars.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"25 basis points",
+"75 percent"
+]
+}
+],
+"momentos": [
+{
+"inicio": "04:54",
+"fin": "05:33",
+"quien": "the host",
+"cita": "Bankruptor, predator, felon. Those things describe Donald Trump. Sadly he behaving exactly like what he is. Bankruptor, predator, felon. You look at the United States economy right now, it is swirling the drain with Donald Trump's tariffs against the world, his catastrophic war in Iran, his handpicked chairman of the Federal Reserve, Kevin Warsh, and a unanimous Federal Reserve Board raised interest rates 25 basis points...",
+"tipo": "outrage",
+"tema": "Trump's economic and foreign policies",
+"por_que_explota": "It directly attacks Trump with harsh labels and blames his policies for the economy and war.",
+"respuesta_posible": "Highlight the disastrous economic indicators and call out the administration's failures.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 294.0,
+"fin_s": 333.0,
+"clip": "clip-meidastouch-0-20261211-0701-0"
+},
+{
+"inicio": "17:10",
+"fin": "18:18",
+"quien": "the host",
+"cita": "Along the way, you got to look at just the level of incompetence of the people who the Trump regime is installing across the world. These are all people who are making their countries substantially worse, ruining their countries on the global stage. I mean, Netanyahu was horrific for Israel... Look at what Orban did to Hungary. Look at what Bolsonaro did to Brazil. Look at the Argentine peso lately?",
+"tipo": "stat",
+"tema": "Global failure of right-wing authoritarian leaders",
+"por_que_explota": "Connects Trump directly to the economic ruins of international allies like Argentina and Hungary.",
+"respuesta_posible": "Show the receipts on how MAGA economic policies destroy every country that touches them.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1030.0,
+"fin_s": 1098.0,
+"clip": "clip-meidastouch-0-20261211-0701-1"
+},
+{
+"inicio": "14:12",
+"fin": "14:58",
+"quien": "the host",
+"cita": "And, in my view, this is a very bad guy. I mean, look at his background. And in my opinion, he's someone who would enable some of the crime at the highest level versus actually stop it. So he said there's this terrorist attack. And now Defense Secretary Hanks, it's like the United States, we're going to help hunt down the terrorists. We're going to go after you with the terrorists.",
+"tipo": "outrage",
+"tema": "U.S. intervention and puppet dictators in South America",
+"por_que_explota": "Exposes shady foreign interventions and collusion by Trump-installed leaders.",
+"respuesta_posible": "Expose the hypocrisy of foreign interventions and manufactured pretexts for war.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 852.0,
+"fin_s": 898.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

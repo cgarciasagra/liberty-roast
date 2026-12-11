@@ -1,0 +1,41 @@
+{
+"id": "meidastouch-4-20261211-070419",
+"fecha": "2026-12-11T07:04:19-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "The host discusses Elissa Slotkin's background as a CIA analyst, highlights a 2018 clip where she flipped the script on an RNC tracker by knowing personal details, and promotes various products and their book.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "Elissa Slotkin is highly competent and cannot be easily manipulated because of her background.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"2018"
+]
+}
+],
+"momentos": [
+{
+"inicio": "01:40",
+"fin": "02:11",
+"quien": "the host",
+"cita": "And Alyssa Slotkin, being a CIA analyst, was able to figure out who the person was and the names of their dogs and flip the script on the guy during one of these moments and I just this is like 2018 It just I found it to be a funny moment I hadn seen it so maybe some people will like it I play it here we sorry can we join the medicare for all caucus if you get elected how do you know my dog's name we're slow and you're not going to get anything past her",
+"tipo": "humor",
+"tema": "Elissa Slotkin outsmarting political tracker",
+"por_que_explota": "It showcases a clever political takedown that appeals to supporters looking for witty moments against political operatives.",
+"respuesta_posible": "Highlight how preparation and intelligence always beat out cheap political tracking tactics.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 100.0,
+"fin_s": 131.0,
+"clip": "clip-meidastouch-4-20261211-0704-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

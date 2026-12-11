@@ -1,0 +1,81 @@
+{
+"id": "meidastouch-2-20261211-070317",
+"fecha": "2026-12-11T07:03:17-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "The MeidasTouch hosts discuss the Trump administration's handling of the Epstein files, the NVIDIA chip scandal, cybersecurity failures, and administration figures sweating under pressure, contrasting national crises with Trump's self-awarded honors.",
+"hablantes": [
+"Ben Meiselas",
+"Jordy",
+"Brett"
+],
+"argumentos": [
+{
+"tesis": "Trump and his associates are covering up massive scandals like the Epstein files and tech leaks out of pure consciousness of guilt.",
+"quien": "Ben Meiselas",
+"postura": "anti_trump",
+"datos_citados": [
+"the bill has been on his desk for about five or six days"
+]
+},
+{
+"tesis": "Trump's policy interventions have destroyed American technological advantage and led to catastrophic hacks on Cyber Command.",
+"quien": "a guest",
+"postura": "anti_trump",
+"datos_citados": [
+"11 deaths by suicide",
+"14 deaths by suicide on the aircraft carrier"
+]
+}
+],
+"momentos": [
+{
+"inicio": "01:21",
+"fin": "01:41",
+"quien": "a guest",
+"cita": "Those were his words that he just said during that video that we just played. Do you know how disgusting that is? Again, to what Ben was saying, he's covering up a child sex trafficking ring. We'll see if it's worth exposing the ring. There are better things to do. It's just a lot of wasted time and money. Go screw yourself, man. You're a sicko. You are a sick, sick, sick, sick person.",
+"tipo": "outrage",
+"tema": "Trump's comments on Epstein files investigation",
+"por_que_explota": "It unleashes intense outrage from the host against Trump's dismissal of child sex trafficking investigations as a waste of time.",
+"respuesta_posible": "Highlight the moral depravity of dismissing the Epstein files as a 'waste of time.'",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 81.0,
+"fin_s": 101.0,
+"clip": "clip-meidastouch-2-20261211-0703-0"
+},
+{
+"inicio": "14:40",
+"fin": "15:10",
+"quien": "Jordy",
+"cita": "Can I tell you why I think he did that? I'm like one of the things I pride myself on being really good at is like analyzing people like and like especially when he is nervous. He is shitting his frigging pants. And so why he wanted to do that, he wanted a little appetizer of what about to come the following week when he actually has to testify And he wants to try and see how he going to perform to get his confidence back like a tune game or whatever And if that was his tune game oh my goodness it is going to be bad",
+"tipo": "jab",
+"tema": "Lutnick's nervous press conference performance",
+"por_que_explota": "It mocks a high-ranking official's fear and public sweating before congressional testimony, creating viral schadenfreude.",
+"respuesta_posible": "Play the clip side-by-side with commentary on how terrified administration officials look.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 880.0,
+"fin_s": 910.0,
+"clip": "clip-meidastouch-2-20261211-0703-1"
+},
+{
+"inicio": "16:03",
+"fin": "16:37",
+"quien": "a guest",
+"cita": "And then you see what Donald Trump is doing every day and you're like, why? He's made himself a special agent at the FBI and he's holding up awards like the Make-A-Wish presidency? Like what the hell are we doing here? And I think even nonpolitical people, people who aren't tuned into the day-to-day and don't understand the intricacies of everything but understand how they feel and get that things are bad, and then they turn on the news and they see Donald Trump getting a Knicks championship ring and getting a badge that says he's a special agent. It's like, what the hell are you doing?",
+"tipo": "humor",
+"tema": "Trump giving himself honorary badges and awards",
+"por_que_explota": "It ridicules Trump playing dress-up with honorary badges while Americans suffer through economic and national security crises.",
+"respuesta_posible": "Cut the absurd contrast between national cyber-attacks and Trump playing FBI agent.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 963.0,
+"fin_s": 997.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
