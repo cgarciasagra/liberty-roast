@@ -1,0 +1,87 @@
+{
+ "tema": "La polémica por el tuit de Pete Hegseth sobre la ejecución en Fort Hood",
+ "es_politico": true,
+ "gancho": {
+  "texto": "even victims’ families feel at times like what",
+  "visual": "Dos presentadores de noticias en un estudio y un banner rojo de 'BREAKING NEWS' sobre el caso Hegseth.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Introduce inmediatamente el conflicto emocional y la indignación con un testimonio directo sobre el sufrimiento de las familias."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Se introduce el tema del tuit polémico y la reacción de las familias de las víctimas."
+  },
+  {
+   "seg": 21,
+   "funcion": "prueba",
+   "que_pasa": "Se muestra el tuit literal de Pete Hegseth en pantalla."
+  },
+  {
+   "seg": 27,
+   "funcion": "escalada",
+   "que_pasa": "La colaboradora analiza el estilo de liderazgo y las publicaciones previas de Hegseth."
+  },
+  {
+   "seg": 116,
+   "funcion": "remate",
+   "que_pasa": "Se cierra con la reflexión sobre la degradación del tono institucional."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 116,
+  "cortes_por_10s": 0,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Dúo de presentadores y analistas en debate televisivo."
+ },
+ "recursos": [
+  "Capturas de tuit",
+  "Lower thirds de noticias de última hora",
+  "Pantalla dividida con estudio de televisión"
+ ],
+ "tono": "Indignado, crítico y analítico",
+ "remate": "Y otra vez, Hegseth simplemente no entiende eso.",
+ "que_comentan": "Debates sobre la ética en la comunicación de figuras públicas, críticas a la insensibilidad y discusión partidista sobre las normas de decoro oficial.",
+ "formula": "Noticia de última hora + tuit textual polémico + análisis de conducta del rival con tono moral.",
+ "por_que_funciono": "Combina la indignación moral ante un tuit provocador con un análisis continuado del patrón de comportamiento del personaje político, generando fricción constante.",
+ "chicanas": [],
+ "transcripcion": "[0:00] even victims' families feel at times like what should be about them and their experiences and their needs has become about his sort of bombastic way of managing all of this. I mean, even today, Brandy, he posted on Twitter. What was it he said? 'Fort hood, 2 p.m., Firing squad. Dead Islamist. Justice.' I think some people would have preferred for him to maybe have said something thoughtful to the people who are brokenhearted today, reliving something that they that happened to their family many years ago now. I I I don't know. I'll let you take take this and Hegseth's sort of style of leadership here. I mean, it's very on brand for him. That's a- if you I I'm not surprised about that tweet at all. It goes with his sort of like bombastic, um, violence-filled glee about, you know, extrajudicial killings, uh, on attacks on boats, the Maduro capture. Like this is what he's done each and every time. He has sort of packaged, um, US uh Department of Defense activities as, you know, uh almost like a a bully on a playground, right? Give me your lunch money. Like we rule this school. And it's, um, it's just, it really does animate a certain part of the base. I think what we saw or what we're seeing and what we're hearing from Republicans more and more is that, um, less tolerance for that sort of behavior. Um, I I you know, it's it's stuff that I can't let my children, I can't let my sons see what the department of the head of the the Secretary of War is saying on television. I can't let them read government tweets. You know, it really is like the bar is so low. But this in particular was very gross. You know, I think they they talked about, Phil talked about the solemnity of the moment. Whatever you think about the death penalty and and the families and whatever, this is a solemn moment. And again, Hegseth just doesn't get that.",
+ "afirmaciones": [
+  {
+   "texto": "He posted on Twitter: 'Fort hood, 2 p.m., Firing squad. Dead Islamist. Justice.'",
+   "quien": "Brandy Zadrozny (analizando un tuit de Pete Hegseth)",
+   "minuto": "0:15",
+   "dato": "Contenido literal del tuit de Pete Hegseth del 5 de diciembre de 2020",
+   "se_puede_contrastar": true,
+   "con_que": "Historial de publicaciones en X (anteriormente Twitter) de Pete Hegseth"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "El estilo de comunicación de Pete Hegseth trivializa la violencia institucional y carece de la solemnidad requerida para las familias de las víctimas.",
+   "quien": "Brandy Zadrozny",
+   "datos_citados": [
+    "Tuit específico sobre la ejecución en Fort Hood",
+    "Precedentes de publicaciones sobre operaciones militares y judiciales"
+   ]
+  }
+ ],
+ "id": "RazKtx1jqYc",
+ "canal": "MSNBC",
+ "canal_id": "UCaXkIU1QidjPwiAYu6GcHjg",
+ "bando": "opositor",
+ "titulo": "BREAKING NEWS: Hegseth UNDER FIRE for ‘gross’ post about Fort Hood execution",
+ "fecha": "2026-12-05T21:13:49Z",
+ "vistas": 283869,
+ "likes": 7525,
+ "comentarios": 880,
+ "dur": 118,
+ "formato": "corto",
+ "x": 10.46,
+ "x_debate": 1.85,
+ "url": "https://www.youtube.com/watch?v=RazKtx1jqYc",
+ "analizado": "2026-12-11T00:17:38-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,83 @@
+{
+ "tema": "Debate electoral y acusaciones de parcialidad",
+ "es_politico": true,
+ "gancho": {
+  "texto": "and it's put all of us in a crunch.",
+  "visual": "Una mujer gesticulando en un atril de debate frente a un fondo del canal KTOO, con rótulos de 'MUST WATCH' y 'Alaska GOP Senate candidate CRASHES OUT after being unprepared for debate'.",
+  "conflicto": "Conflicto",
+  "por_que_engancha": "Genera intriga inmediata al mostrar a una candidata en apuros y presenta un título llamativo en la parte superior que promete presenciar un colapso en un debate."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "La candidata dice una frase final de un segmento previo que resalta la presión de la situación."
+  },
+  {
+   "seg": 3,
+   "funcion": "prueba",
+   "que_pasa": "Un candidato en el estudio pregunta a la moderadora si se suponía que debían tener las preguntas de antemano."
+  },
+  {
+   "seg": 8,
+   "funcion": "escalada",
+   "que_pasa": "La moderadora responde que ninguno recibió las preguntas antes, mientras se muestran las reacciones de los candidatos."
+  },
+  {
+   "seg": 11,
+   "funcion": "giro",
+   "que_pasa": "El candidato confronta a la moderadora afirmando que su oponente parece estar leyendo respuestas preparadas a las preguntas."
+  },
+  {
+   "seg": 14,
+   "funcion": "remate",
+   "que_pasa": "La candidata oponente interrumpe diciendo 'Thank you' de manera cortante para cerrar el intercambio incómodo."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 18,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Narración y audio original de los participantes del debate"
+ },
+ "recursos": [
+  "texto en pantalla destacando el conflicto ('MUST WATCH')",
+  "rótulos periodísticos",
+  "pantalla dividida (split screen) mostrando a los candidatos",
+  "subtitulos dinámicos palabra por palabra"
+ ],
+ "tono": "Tensionante, crítico y expositivo",
+ "remate": "Thank you.",
+ "que_comentan": "Los usuarios discuten sobre la preparación de los candidatos, la imparcialidad del moderador y la reacción de los políticos al verse acorralados.",
+ "formula": "Mostrar el momento álgido de un debate político donde un candidato acusa parcialidad o trampa, generando indignación inmediata.",
+ "por_que_funciono": "Combina un título impactante con un conflicto real y directo entre candidatos y moderadores, lo que activa la curiosidad del espectador y genera debate en los comentarios.",
+ "chicanas": [
+  {
+   "texto": "Okay, I'm just watching my opponent read from questions that seem to be answered.",
+   "autor": "Candidato varón",
+   "blanco": "Candidata rival y moderación",
+   "minuto": "0:11",
+   "contexto": "El candidato reclama que su rival tiene ventaja con las preguntas.",
+   "tipo": "ironia",
+   "por_que_funciona": "Expone de forma directa y sarcástica la sospecha de trampa en pleno debate televisado."
+  }
+ ],
+ "transcripcion": "[0:00] and it's put all of us in a crunch. [0:03] Thank you, Ms. Pellota. May I ask the moderator a question? We weren't supposed to get these questions beforehand, were we? [0:08] No, sir. Neither one of you got questions beforehand. [0:11] Okay, I'm just watching my opponent read from questions that seem to be answered. [0:16] Thank you. [0:17]",
+ "id": "8HrJXBCDLk8",
+ "canal": "briantylercohen",
+ "canal_id": "UCQANb2YPwAtK-IQJrLaaUFw",
+ "bando": "",
+ "titulo": "Alaska GOP Senate candidate CRASHES OUT after being unprepared for debate",
+ "fecha": "2026-10-16T16:45:11Z",
+ "vistas": 1050928,
+ "likes": 21923,
+ "comentarios": 1494,
+ "dur": 19,
+ "formato": "corto",
+ "x": 12.72,
+ "x_debate": 0.37,
+ "url": "https://www.youtube.com/watch?v=8HrJXBCDLk8",
+ "analizado": "2026-12-11T00:18:05-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

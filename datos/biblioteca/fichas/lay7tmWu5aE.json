@@ -1,0 +1,73 @@
+{
+ "tema": "Campaña de boicot y tensiones ideológicas",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Every significant movement in history started with protesting.",
+  "visual": "Un grupo de manifestantes con pancartas marchando por la calle",
+  "tipo": "indignacion",
+  "por_que_engancha": "Introduce un tema polémico y polarizador desde el primer segundo utilizando la tensión social."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Manifestaciones y tensión en las calles."
+  },
+  {
+   "seg": 5,
+   "funcion": "contexto",
+   "que_pasa": "Explicación de la situación de polarización política y social."
+  },
+  {
+   "seg": 20,
+   "funcion": "escalada",
+   "que_pasa": "Imágenes de acción, helicópteros y despliegue táctico."
+  },
+  {
+   "seg": 45,
+   "funcion": "giro",
+   "que_pasa": "Cambio drástico de tono hacia la confrontación y la respuesta armada."
+  },
+  {
+   "seg": 60,
+   "funcion": "remate",
+   "que_pasa": "Título final de la producción y fecha de estreno."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 65,
+  "cortes_por_10s": 7,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Narrador institucional e intenso con voces de actores"
+ },
+ "recursos": [
+  "imágenes de archivo o recreación cinematográfica",
+  "efectos de sonido de disparos",
+  "títulos en pantalla con tipografía agresiva",
+  "música de tensión in crescendo"
+ ],
+ "tono": "Confrontativo, dramático y urgente",
+ "remate": "RUN HIDE FIGHT: INFIDELS. PREMIERES SEPTEMBER 16 ONLY ON DAILYWIRE",
+ "que_comentan": "Debates sobre la libertad de expresión, la seguridad nacional y la postura política del medio.",
+ "formula": "Iniciar con un conflicto social candente, escalar con acción dramática y cerrar con un llamado ideológico contundente.",
+ "por_que_funciono": "Combina la narrativa cinematográfica de acción con temas de alta polarización política, generando urgencia y fuerte engagement emocional.",
+ "chicanas": [],
+ "transcripcion": "[0:00] Every significant movement in history started with protesting. [0:03] Look at the trader. [0:04] Uncle Tom? This is our generation's civil rights. [0:06] Have no idea what the protest is about? [0:08] Bingo. Given the current climate, should have figured it's polarized you as place Saunders, you won't even be allowed on campus. [0:14] Uh, can you hear me okay? [0:15] Saunders is a close personal friend of Chancellor Freeman. This is a decision I can't offset. [0:19] Islam will conquer the West. [0:21] [0:23] Assalamualaikum. [0:24] [0:25] Are we paying attention? [0:27] [0:28] They've taken over the building, they're downstairs and they blocked the doors. [0:30] [0:32] I seek forgiveness from Allah, the Almighty. [0:36] We cannot run and hide. [0:38] Muhammad is the messenger of God. [0:41] There is no God, but Allah. [0:44] What do you say? [0:46] You turn those SOBs into a fine red mist. [0:50] As we move, one man will cover while the other guys go. They call that leapfrogging. [0:55] Search him out and listen. [0:57] [0:58] You need a course in safe weapons handling. [1:00] RUN HIDE FIGHT: INFIDELS. PREMIERES SEPTEMBER 16 ONLY ON DAILYWIRE.",
+ "id": "lay7tmWu5aE",
+ "canal": "The Daily Wire",
+ "canal_id": "UCaeO5vkdj5xOQHp4UmIN6dw",
+ "bando": "afin",
+ "titulo": "Run Hide Fight: Infidels | Final Trailer",
+ "fecha": "2026-09-04T14:00:23Z",
+ "vistas": 1323970,
+ "likes": 999,
+ "comentarios": 207,
+ "dur": 67,
+ "formato": "corto",
+ "x": 34.22,
+ "x_debate": 0.1,
+ "url": "https://www.youtube.com/watch?v=lay7tmWu5aE",
+ "analizado": "2026-12-11T00:17:18-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

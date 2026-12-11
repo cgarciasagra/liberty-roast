@@ -1,0 +1,105 @@
+{
+ "tema": "Protesta y crímenes de odio en Nueva York",
+ "es_politico": false,
+ "gancho": {
+  "texto": "We're here on the Brooklyn Bridge, there are thousands of people",
+  "visual": "Reportero hablando a cámara en el puente de Brooklyn con pancartas y multitud de fondo",
+  "tipo": "conflicto",
+  "por_que_engancha": "Sitúa al espectador inmediatamente en medio de una multitud masiva y una protesta visible con tensión en la calle."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Reportero presenta la marcha masiva en el puente de Brooklyn."
+  },
+  {
+   "seg": 3,
+   "funcion": "contexto",
+   "que_pasa": "Explica la muerte de Jacky Liang tras un ataque en el metro."
+  },
+  {
+   "seg": 13,
+   "funcion": "prueba",
+   "que_pasa": "Muestra pancartas y manifestantes con banderas estadounidenses."
+  },
+  {
+   "seg": 26,
+   "funcion": "prueba",
+   "que_pasa": "Testimonio de una mujer sobre el miedo por sus familias."
+  },
+  {
+   "seg": 43,
+   "funcion": "giro",
+   "que_pasa": "Detalla la complicación de las edades de los atacantes (menores)."
+  },
+  {
+   "seg": 59,
+   "funcion": "cierre",
+   "que_pasa": "Explica que enfrentarán cargos de asesinato tras el fallecimiento de la víctima."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 64,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Narración periodística en directo a ritmo dinámico"
+ },
+ "recursos": [
+  "reportero en el lugar de los hechos",
+  "multitud marchando",
+  "pancartas de protesta",
+  "entrevista a testigo"
+ ],
+ "tono": "Serio, informativo y de denuncia social",
+ "remate": "But because Jacky has died, they're going to go back and actually get murder charges.",
+ "que_comentan": "Los usuarios discuten sobre la seguridad en el metro, la delincuencia juvenil y las consecuencias legales para los menores involucrados.",
+ "formula": "Mostrar una gran protesta callejera + contextualizar el crimen trágico + dar voz a un afectado directo + explicar el giro judicial.",
+ "por_que_funciono": "Combina la escala visual de una multitud enfadada con una historia humana desgarradora y un giro sobre el sistema legal de menores.",
+ "chicanas": [],
+ "transcripcion": "[0:00] We're here on the [0:01] Brooklyn Bridge, there are [0:01] thousands of people [0:03] from Brooklyn [0:05] all the way to City Hall. [0:06] The reason for this [0:07] is because of [0:08] what happened to Jacky Liang. [0:09] He died yesterday [0:10] from the injuries he sustained from this brutal [0:12] attack on the subway. [0:13] And this is [0:14] what's got people so upset. [0:15] They see themselves in [0:17] what happened to Jacky. [0:18] They see their own [0:19] run ins with discrimination. [0:20] They see their own [0:22] run ins with what happened, [0:23] knowing that that could [0:25] easily be them. [0:26] We see Jacky in all of our families, [0:28] in my brother, in my husband, in my son [0:32] who is three and I want him to grow up [0:34] in an environment that is safe [0:36] to walk around in without [0:37] fearing that one day [0:38] he'll come home and I'll have bad news [0:41] about him and anyone else in my family. [0:43] Now, what's complicating [0:44] matters is the age of the attackers. [0:46] There's a 17-year-old, [0:47] a 15-year-old [0:48] and a 12-year-old. [0:49] Now, they wouldn't be going [0:50] through the normal system, [0:52] they have to go through family court. [0:53] But the 17-year-old was [0:55] indicted by the Brooklyn District Attorney's Office [0:58] on attempted murder charges. [0:59] But because Jacky has died, [1:00] they're going to go back and [1:02] actually get murder charges.",
+ "afirmaciones": [
+  {
+   "texto": "He died yesterday from the injuries he sustained from this brutal attack on the subway.",
+   "quien": "Mark Morales (CNN Reporter)",
+   "minuto": "0:09",
+   "dato": "Muerte de Jacky Liang",
+   "se_puede_contrastar": true,
+   "con_que": "Registros hospitalarios y comunicados de la policía de Nueva York (NYPD)"
+  },
+  {
+   "texto": "There's a 17-year-old, a 15-year-old and a 12-year-old.",
+   "quien": "Mark Morales (CNN Reporter)",
+   "minuto": "0:46",
+   "dato": "Edades de los atacantes",
+   "se_puede_contrastar": true,
+   "con_que": "Documentos de la fiscalía y tribunales de familia de Brooklyn"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "La comunidad asiática se identifica con el ataque a Jacky Liang por temor a la discriminación y la violencia cotidiana.",
+   "quien": "Mark Morales y manifestante entrevistada",
+   "datos_citados": [
+    "Miles de manifestantes en el puente de Brooklyn"
+   ]
+  }
+ ],
+ "id": "psEiMd8_1KY",
+ "canal": "CNN",
+ "canal_id": "UCupvZG-5ko_eiXAupbDfxWw",
+ "bando": "opositor",
+ "titulo": "Thousands march across Brooklyn Bridge for victim of NYC Subway attack",
+ "fecha": "2026-12-05T23:18:00Z",
+ "vistas": 790041,
+ "likes": 22652,
+ "comentarios": 5734,
+ "dur": 65,
+ "formato": "corto",
+ "x": 18.46,
+ "x_debate": 3.29,
+ "url": "https://www.youtube.com/watch?v=psEiMd8_1KY",
+ "analizado": "2026-12-11T00:17:29-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,56 @@
+{
+ "tema": "declaraciones de Chuck Schumer en la calle",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Mr. Leader, you get any new votes today?",
+  "visual": "Chuck Schumer caminando de noche junto al Capitolio con guardaespaldas",
+  "tipo": "pregunta",
+  "por_que_engancha": "Aborda de imprevisto y de noche a una figura de alto nivel, generando curiosidad inmediata."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Periodista intercepta a Chuck Schumer en la calle de noche preguntando por los votos."
+  },
+  {
+   "seg": 3,
+   "funcion": "remate",
+   "que_pasa": "Schumer responde brevemente que se siente confiado y que tienen los votos."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 5,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "en directo"
+ },
+ "recursos": [
+  "camara en movimiento estilo paparazzi",
+  "rotulos de texto en pantalla dinamicos"
+ ],
+ "tono": "urgente",
+ "remate": "I'm confident we've got the votes.",
+ "que_comentan": "Debaten si realmente tienen los votos o si es solo postura politica.",
+ "formula": "Interceptar a un politico clave in fraganti y exprimirle una declaracion de un renglon",
+ "por_que_funciono": "El acceso cercano y crudo a lideres en la calle genera una sensacion de inmediatez y exclusividad.",
+ "chicanas": [],
+ "transcripcion": "[0:00] Mr. Leader, you get any new votes today? [0:03] Feeling good, I'm confident we've got the votes.",
+ "id": "-nOmyqcIZSo",
+ "canal": "MeidasTouch",
+ "canal_id": "UC9r9HYFxEQOBXSopFS61ZWg",
+ "bando": "",
+ "titulo": "Schumer: I’m confident we’ve got the votes.",
+ "fecha": "2026-11-18T01:46:21Z",
+ "vistas": 489336,
+ "likes": 6184,
+ "comentarios": 1646,
+ "dur": 7,
+ "formato": "corto",
+ "x": 5.21,
+ "x_debate": 0.67,
+ "url": "https://www.youtube.com/watch?v=-nOmyqcIZSo",
+ "analizado": "2026-12-11T00:18:00-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

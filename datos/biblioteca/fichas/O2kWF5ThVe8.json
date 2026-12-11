@@ -1,0 +1,68 @@
+{
+ "tema": "Conflicto en territorios palestinos ocupados",
+ "es_politico": true,
+ "gancho": {
+  "texto": "We're about to show you a video that has not been shown anywhere before.",
+  "visual": "Tucker Carlson hablando a la cámara frente a un micrófono con el logo de TCN.",
+  "tipo": "misterio",
+  "por_que_engancha": "Genera una gran curiosidad inmediata al prometer material exclusivo y nunca antes visto."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Tucker presenta el video exclusivo sobre un incidente reciente en Cisjordania."
+  },
+  {
+   "seg": 9,
+   "funcion": "contexto",
+   "que_pasa": "Explica que la familia involucrada decidió no aparecer por temor a represalias mortales."
+  },
+  {
+   "seg": 23,
+   "funcion": "prueba",
+   "que_pasa": "Muestra las imágenes de la agresión física al anciano americano y la quema de su auto."
+  },
+  {
+   "seg": 49,
+   "funcion": "escalada",
+   "que_pasa": "Enfatiza la indignación de que la víctima es un ciudadano estadounidense atacado con impunidad."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 60,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Voz grave y pausada de Tucker Carlson."
+ },
+ "recursos": [
+  "Cámara cenital o de seguridad (CCTV)",
+  "Blur sobre los rostros",
+  "Texto dinámico en pantalla palabra por palabra",
+  "Micrófono profesional"
+ ],
+ "tono": "Indignante, serio y revelador",
+ "remate": "Y golpearon a este hombre casi a muerte.",
+ "que_comentan": "Debates intensos sobre geopolítica, el papel de los colonos y la seguridad de ciudadanos estadounidenses en el extranjero.",
+ "formula": "Promesa de exclusiva mundial + revelación de video inédito + indignación moral",
+ "por_que_funciono": "Combina la autoridad del presentador con impactantes imágenes de seguridad y un fuerte conflicto geopolítico y humano.",
+ "chicanas": [],
+ "transcripcion": "[0:00] We're about to show you a video that has not been shown anywhere before. This is something that happened last week in a West Bank town whose name we're not going to tell you, and it happened to a family we're not going to identify. Now, original plan was to have one family member who shot this video on the show tonight, but we got a call from him today saying that he was pulling out because he believes if he were publicly identified, his family who remained in this town would be killed. The elderly man who you're about to watch being beaten by masked settlers with sticks, that man who is badly injured, is an American citizen. And the people beating him, they were acting in their capacity as Israeli citizens with full impunity from punishment that that implies in the occupied territories. Three men beating an elderly man on the ground. We blurred that out because the family is so concerned he'll be identified. And then they decide to pour gasoline on the family car and ignite it. They're beating up an American homeowner in what looks like a suburban backyard that happens to be in the occupied territories in the West Bank and they beat this man almost to death.",
+ "id": "O2kWF5ThVe8",
+ "canal": "TuckerCarlson",
+ "canal_id": "UCGttrUON87gWfU6dMWm1fcA",
+ "bando": "",
+ "titulo": "This Video is Shocking",
+ "fecha": "2026-10-29T00:15:18Z",
+ "vistas": 2106072,
+ "likes": 72656,
+ "comentarios": 5112,
+ "dur": 60,
+ "formato": "corto",
+ "x": 9.65,
+ "x_debate": 0.81,
+ "url": "https://www.youtube.com/watch?v=O2kWF5ThVe8",
+ "analizado": "2026-12-11T00:17:58-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

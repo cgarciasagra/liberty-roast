@@ -1,0 +1,71 @@
+{
+ "tema": "Influencia de Israel en la política estadounidense",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Ana, give me your sense of what happened tonight and how you feel about it.",
+  "visual": "Tres presentadores en el estudio de The Young Turks con el rótulo MIDTERMS 26 y un gráfico debajo: ANA: THE AMERICAN PEOPLE HAVE SPOKEN.",
+  "tipo": "pregunta",
+  "por_que_engancha": "Introduce directamente a la figura principal con una pregunta abierta que anticipa una reacción visceral y sin filtros."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Presentador pregunta a Ana su opinión sobre la noche electoral."
+  },
+  {
+   "seg": 3,
+   "funcion": "escalada",
+   "que_pasa": "Ana arremete contra la influencia de Israel y políticos con agendas extranjeras."
+  },
+  {
+   "seg": 50,
+   "funcion": "remate",
+   "que_pasa": "Ana insulta y condena a los sionistas y pro-israelíes en la política."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 65,
+  "cortes_por_10s": 1,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Voz firme y enérgica de presentadora de debate político en estudio"
+ },
+ "recursos": [
+  "Estudio de televisión con pantalla gigante y gráficos electorales",
+  "Rotulación permanente del tema principal"
+ ],
+ "tono": "Indignado, combativo y sin censura",
+ "remate": "Enjoy your night, you deserve it, you earned it.",
+ "que_comentan": "Debate polarizado sobre las declaraciones de Ana Kasparian y su postura respecto a Israel y los políticos estadounidenses.",
+ "formula": "Lanzar una pregunta provocadora en plató para dar pie a un monólogo indignado y sin filtro contra un grupo de poder.",
+ "por_que_funciono": "Apela a la indignación visceral y ataca un tema tabú o controvertido con lenguaje directo y sin paños tibios.",
+ "chicanas": [
+  {
+   "texto": "I hope all of these AIPAC money-grubbing pro-Israel Zionist efftards get effed, okay?",
+   "autor": "Ana Kasparian",
+   "blanco": "Políticos pro-Israel y AIPAC",
+   "minuto": "0:50",
+   "contexto": "Critica duramente la financiación de campañas por parte de grupos pro-israelíes.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Usa un insulto grotesco y directo que genera alto impacto y polarización en la audiencia."
+  }
+ ],
+ "transcripcion": "[0:00] Ana, give me your sense of what happened tonight and how you feel about it. [0:03] All I care about is decoupling from Israel. Uh people accuse me of being obsessed with Israel, they're correct. I am obsessed with it. Israel has infiltrated our government. We literally have Republican politicians, three of whom were running in this election cycle with literal registered Israeli agents working in their campaigns. I'm sick of it. We shouldn't send another dollar to that genocidal country. I want nothing to do with them, and we should end the war in Iran. That's all I care about at the moment. All those other issues that we do care about mean nothing when all of our resources get sent over to defend Israel. [0:39] Did you guys know that the United States expended more missile interceptors defending Israel than Israel expended their own missile interceptors defending themselves during this war? [0:50] I hope all of these AIPAC money-grubbing pro-Israel Zionist efftards get effed, okay? Enjoy your night, you deserve it, you earned it. [1:03] And that's it, that's my take on the night.",
+ "id": "E0tFge5JQT4",
+ "canal": "TheYoungTurks",
+ "canal_id": "UC1yBKRuGpC1tSM73A0ZjYjQ",
+ "bando": "",
+ "titulo": "Ana Kasparian: The American People Have Spoken",
+ "fecha": "2026-11-04T06:12:33Z",
+ "vistas": 565937,
+ "likes": 38542,
+ "comentarios": 3451,
+ "dur": 65,
+ "formato": "corto",
+ "x": 13.2,
+ "x_debate": 1.34,
+ "url": "https://www.youtube.com/watch?v=E0tFge5JQT4",
+ "analizado": "2026-12-11T00:18:10-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

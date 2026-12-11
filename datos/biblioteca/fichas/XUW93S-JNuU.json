@@ -1,0 +1,72 @@
+{
+ "tema": "Critica a la actuacion y estado fisico de Mariah Carey",
+ "es_politico": false,
+ "gancho": {
+  "texto": "This is the kickoff of her 2026 Christmas time tour. I don't think it's gonna be a very long tour.",
+  "visual": "Mujer rubia presentadora de 'The Megyn Kelly Show' con chaqueta de cuero negra hablando a la camara.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Introduce una noticia de espectaculo con tono critico y anticipa un fracaso o fin prematuro de la gira."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Megyn Kelly anuncia la gira de Navidad 2026 de Mariah Carey y duda de su duracion."
+  },
+  {
+   "seg": 10,
+   "funcion": "prueba",
+   "que_pasa": "Se muestra un video del concierto donde Mariah Carey es sostenida por bailarines mientras se desplaza."
+  },
+  {
+   "seg": 33,
+   "funcion": "contexto",
+   "que_pasa": "Megyn Kelly lee el reporte de un periodico detallando la falta de movilidad y asistencia a la artista."
+  },
+  {
+   "seg": 113,
+   "funcion": "escalada",
+   "que_pasa": "Muestra mas imagenes de la actuacion con momentos incomodos de soporte y playback evidente."
+  },
+  {
+   "seg": 149,
+   "funcion": "remate",
+   "que_pasa": "La presentadora califica la situacion de ultraje, cuestiona la relacion precio-calidad y compara la reaccion con el caso de Britney."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 136,
+  "cortes_por_10s": 1,
+  "texto_en_pantalla": false,
+  "subtitulos": false,
+  "voz": "Firme, narrativa, critica y directa de la presentadora con extractos de video integrado."
+ },
+ "recursos": [
+  "material de archivo de concierto",
+  "capturas de articulo de prensa",
+  "estudio de grabacion con microfono"
+ ],
+ "tono": "Critico, ironico, escandalizado",
+ "remate": "Comparacion del impacto con Britney y la preocupacion del publico sobre su salud fisica.",
+ "que_comentan": "Debate sobre si Mariah Carey necesita descansar o si fue un problema temporal de salud.",
+ "formula": "Noticia de espectaculo + video incriminatorio + analisis critico de la actuacion con comparacion a otros famosos",
+ "por_que_funciono": "Combina una figura muy famosa con evidencia visual comprometedora y un analisis duro sobre la calidad del espectaculo por el precio pagado.",
+ "chicanas": [],
+ "transcripcion": "[0:00] This is the kickoff of her 2026 Christmas time tour. I don't think it's gonna be a very long tour. [0:06] Um she let's just watch the video first. Let's watch it. [0:10] [Music] [0:33] Okay now now let me give you the right up via a very reliable publication page six. [0:38] The New York Post you may be familiar with it. [0:40] Uh they report that she had to be assisted by one of the backup dancers as she walked to the center of the stage. [0:46] That's what we just saw. [0:47] Then four of the dances dancers surrounded the pop star as they helped her lean back and lift her leg. [0:54] She did not move much on stage without assistance from her dancers which caused fans to wonder if something was wrong with her physical health. [1:03] If you looked on X last night, [1:08] this the clips of this were everywhere and they were pointing out very awkward moments that looked just like that like oh my god I'm going to fall over any second if I move. [1:18] And clear lip syncing throughout the entire performance. [1:23] I didn't people were complaining that it to them it didn't look like she actually sang even one of her songs. [1:31] She either lipsynced or she had her backup singers who were over there on stage left who were doing singing and she was sort of phonning it in with with a little bit of you know malving here and there. [1:44] This is I think this is an outrage. [1:46] I really do. [1:48] I think if you're gonna charge somebody a full ticket price you should be in a position where you can perform. [1:54] You can sing, I don't know about the dancing, you should definitely be able to sing. [2:00] And her fans love her so they're all on the oh my god, what's wrong with her? [2:05] This is so sad. [2:06] Rest or retire and focus on you girl. [2:09] Um there's something seriously wrong with her. [2:12] This isn't getting the same feelings I got from Britney reading some of the online feedback.",
+ "id": "XUW93S-JNuU",
+ "canal": "MegynKelly",
+ "canal_id": "UCzJXNzqz6VMHSNInQt_7q6w",
+ "bando": "",
+ "titulo": "Megyn Kelly Reacts to Mariah Carey's Strange Stiff Appearance in Latest Concert: \"This Is SO Sad\"",
+ "fecha": "2026-11-19T21:29:34Z",
+ "vistas": 996865,
+ "likes": 18950,
+ "comentarios": 3418,
+ "dur": 136,
+ "formato": "corto",
+ "x": 16.63,
+ "x_debate": 1.21,
+ "url": "https://www.youtube.com/watch?v=XUW93S-JNuU",
+ "analizado": "2026-12-11T00:17:50-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}
