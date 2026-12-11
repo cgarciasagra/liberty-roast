@@ -1,6 +1,6 @@
 # Lo que aprendió Roasted by Liberty
 
-_Actualizado: 11/12/2026 17:11_
+_Actualizado: 11/12/2026 20:50_
 
 **Reels publicados:** 8 · **Reels por día ahora:** 3
 
@@ -8,7 +8,7 @@ _Actualizado: 11/12/2026 17:11_
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| politica | 3 | 50% |
+| politica | 3 | 49% |
 | democratas | 6 | 46% |
 | inmigracion | 1 | 40% |
 | economia | 1 | 40% |
@@ -63,8 +63,8 @@ _Actualizado: 11/12/2026 17:11_
 | 11:32 | 1 | 50% |
 | 11:50 | 1 | 50% |
 | 19:09 | 1 | 50% |
-| 20:00 | 1 | 49% |
 | 01:00 | 1 | 49% |
+| 20:00 | 1 | 48% |
 | 14:30 | 3 | 43% |
 
 ## Voz
@@ -85,8 +85,8 @@ _Actualizado: 11/12/2026 17:11_
 | leon | 2 | 51% |
 | diario | 3 | 51% |
 | pizarra | 1 | 50% |
-| alerta | 2 | 50% |
 | neon | 1 | 49% |
+| alerta | 2 | 49% |
 | americana | 2 | 45% |
 
 ## Los 5 mejores reels

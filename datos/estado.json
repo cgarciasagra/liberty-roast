@@ -350,7 +350,7 @@
      "ig_reels_avg_watch_time": 8012,
      "reels_skip_rate": 49
     },
-    "t": "2026-12-11T17:11:39-03:00",
+    "t": "2026-12-11T20:50:08-03:00",
     "yt": {
      "viewCount": 1194,
      "likeCount": 21,
@@ -584,7 +584,7 @@
      "ig_reels_avg_watch_time": 10205,
      "reels_skip_rate": 44.2
     },
-    "t": "2026-12-11T17:11:40-03:00",
+    "t": "2026-12-11T20:50:10-03:00",
     "yt": {
      "viewCount": 1068,
      "likeCount": 26,
@@ -812,7 +812,7 @@
      "ig_reels_avg_watch_time": 9196,
      "reels_skip_rate": 51.9
     },
-    "t": "2026-12-11T17:11:41-03:00",
+    "t": "2026-12-11T20:50:11-03:00",
     "yt": {
      "viewCount": 1197,
      "likeCount": 6,
@@ -1080,7 +1080,7 @@
      "ig_reels_avg_watch_time": 30747,
      "reels_skip_rate": 25
     },
-    "t": "2026-12-11T17:11:42-03:00",
+    "t": "2026-12-11T20:50:13-03:00",
     "yt": {
      "viewCount": 133,
      "likeCount": 4,
@@ -1421,7 +1421,7 @@
      "ig_reels_avg_watch_time": 20015,
      "reels_skip_rate": 41.4
     },
-    "t": "2026-12-11T17:11:46-03:00",
+    "t": "2026-12-11T20:50:15-03:00",
     "yt": {
      "viewCount": 1,
      "likeCount": 0,
@@ -1714,7 +1714,7 @@
      "ig_reels_avg_watch_time": 16504,
      "reels_skip_rate": 45
     },
-    "t": "2026-12-11T17:11:48-03:00",
+    "t": "2026-12-11T20:50:16-03:00",
     "fb": {
      "views": 4,
      "reach": 0,
@@ -1969,7 +1969,7 @@
      "ig_reels_avg_watch_time": 36653,
      "reels_skip_rate": 25.5
     },
-    "t": "2026-12-11T17:11:48-03:00",
+    "t": "2026-12-11T20:50:20-03:00",
     "yt": {
      "viewCount": 3,
      "likeCount": 1,
@@ -2018,10 +2018,41 @@
     "commentCount": 0
    },
    "puntaje_24h": 0.4456,
-   "puntaje": 0.4456,
+   "puntaje": 0.4501,
    "acreditado": [
-    "24h"
-   ]
+    "24h",
+    "72h"
+   ],
+   "metricas_72h": {
+    "reach": 138,
+    "views": 148,
+    "saved": 0,
+    "shares": 0,
+    "comments": 0,
+    "likes": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 36653,
+    "reels_skip_rate": 25.5,
+    "respuestas_pagina": 0
+   },
+   "fb_72h": {
+    "views": 9,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saved": 0,
+    "avg_ms": 15786,
+    "_error": null
+   },
+   "youtube_72h": {
+    "viewCount": 3,
+    "likeCount": 1,
+    "dislikeCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 0
+   },
+   "puntaje_72h": 0.4501
   },
   "20261209-221553-the-new-york-times-a-majority-": {
    "id": "20261209-221553-the-new-york-times-a-majority-",
@@ -3046,7 +3077,7 @@
      "ig_reels_avg_watch_time": 5807,
      "reels_skip_rate": 63.3
     },
-    "t": "2026-12-11T17:11:50-03:00",
+    "t": "2026-12-11T20:50:21-03:00",
     "yt": {
      "viewCount": 26,
      "likeCount": 1,
@@ -3119,15 +3150,15 @@
     "usos": 2
    },
    "frase": {
-    "ok": 0.5,
-    "mal": 0.5,
+    "ok": 1.0,
+    "mal": 1.0,
     "usos": 2
    }
   },
   "tema_visual": {
    "leon": {
-    "ok": 0.5232,
-    "mal": 0.4768,
+    "ok": 0.6732,
+    "mal": 0.6268,
     "usos": 2
    },
    "diario": {
@@ -3151,15 +3182,15 @@
     "usos": 2
    },
    "alerta": {
-    "ok": 0.0891,
-    "mal": 0.1109,
+    "ok": 0.22410000000000002,
+    "mal": 0.27590000000000003,
     "usos": 2
    }
   },
   "duracion": {
    "largo": {
-    "ok": 4.393,
-    "mal": 3.0069999999999997,
+    "ok": 4.6631,
+    "mal": 3.3368999999999995,
     "usos": 6,
     "sembrado": true
    },
@@ -3199,8 +3230,8 @@
     "usos": 1
    },
    "relato_suspenso": {
-    "ok": 0.6771,
-    "mal": 0.7229,
+    "ok": 0.9472,
+    "mal": 1.0528,
     "usos": 4
    },
    "cargada_futbolera": {
@@ -3216,8 +3247,8 @@
     "usos": 3
    },
    "dato_shock": {
-    "ok": 0.6755,
-    "mal": 1.2245,
+    "ok": 0.9456,
+    "mal": 1.5544,
     "usos": 3
    },
    "mientras_tanto": {
@@ -3248,8 +3279,8 @@
     "usos": 3
    },
    "desafio_dato": {
-    "ok": 0.1782,
-    "mal": 0.7218,
+    "ok": 0.44830000000000003,
+    "mal": 1.0517,
     "usos": 2
    },
    "dedicatoria": {
@@ -3260,8 +3291,8 @@
   },
   "voz": {
    "gemini:Fenrir": {
-    "ok": 0.6363000000000001,
-    "mal": 0.7637,
+    "ok": 0.9064000000000001,
+    "mal": 1.0936000000000001,
     "usos": 3
    },
    "gemini:Puck": {
@@ -3292,13 +3323,13 @@
   },
   "tema": {
    "democratas": {
-    "ok": 1.7493999999999998,
-    "mal": 2.2506,
+    "ok": 1.8993999999999998,
+    "mal": 2.4006,
     "usos": 6
    },
    "politica": {
-    "ok": 1.3355000000000001,
-    "mal": 1.3644999999999998,
+    "ok": 1.6056000000000001,
+    "mal": 1.6944,
     "usos": 3
    },
    "inmigracion": {
@@ -3344,8 +3375,8 @@
     "usos": 1
    },
    "20:00": {
-    "ok": 0.1782,
-    "mal": 0.2218,
+    "ok": 0.44830000000000003,
+    "mal": 0.5517000000000001,
     "usos": 1
    },
    "22:11": {
@@ -3386,8 +3417,8 @@
     "usos": 1
    },
    "clip": {
-    "ok": 3.9387,
-    "mal": 2.9612999999999996,
+    "ok": 4.2088,
+    "mal": 3.2911999999999995,
     "usos": 7,
     "sembrado": true
    },
@@ -3404,8 +3435,8 @@
   },
   "imagenes": {
    "con": {
-    "ok": 2.9349,
-    "mal": 4.4651,
+    "ok": 3.205,
+    "mal": 4.795,
     "usos": 11
    }
   },
@@ -3549,15 +3580,15 @@
   },
   "placa_fondo": {
    "foto": {
-    "ok": 0.15,
-    "mal": 0.15,
+    "ok": 0.3,
+    "mal": 0.3,
     "usos": 0
    }
   },
   "placa_dia": {
    "semana": {
-    "ok": 0.15,
-    "mal": 0.15,
+    "ok": 0.3,
+    "mal": 0.3,
     "usos": 0
    }
   }
@@ -3794,7 +3825,7 @@
      "likes": 0,
      "total_interactions": 0
     },
-    "t": "2026-12-11T17:11:52-03:00"
+    "t": "2026-12-11T20:50:26-03:00"
    },
    "metricas_24h": {
     "reach": 0,
@@ -3881,7 +3912,7 @@
      "likes": 0,
      "total_interactions": 0
     },
-    "t": "2026-12-11T17:11:54-03:00"
+    "t": "2026-12-11T20:50:30-03:00"
    },
    "metricas_24h": {
     "reach": 0,
@@ -4008,7 +4039,7 @@
      "likes": 0,
      "total_interactions": 0
     },
-    "t": "2026-12-11T17:11:56-03:00"
+    "t": "2026-12-11T20:50:34-03:00"
    },
    "metricas_24h": {
     "reach": 0,
@@ -4096,7 +4127,7 @@
      "likes": 0,
      "total_interactions": 0
     },
-    "t": "2026-12-11T17:11:58-03:00"
+    "t": "2026-12-11T20:50:37-03:00"
    },
    "metricas_24h": {
     "reach": 0,
@@ -4408,7 +4439,17 @@
      "likes": 0,
      "total_interactions": 0
     },
-    "t": "2026-12-11T17:12:00-03:00"
+    "t": "2026-12-11T20:50:40-03:00"
+   },
+   "metricas_24h": {
+    "reach": 0,
+    "views": 0,
+    "saved": 0,
+    "shares": 0,
+    "comments": 0,
+    "likes": 0,
+    "total_interactions": 0,
+    "fb_comments": 0
    }
   }
  },
