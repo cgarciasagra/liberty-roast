@@ -1,160 +1,160 @@
 {
- "fecha": "2026-12-08T10:04:25-03:00",
+ "fecha": "2026-12-11T10:09:20-03:00",
  "brief": {
   "reglas": [
-   "Usa un rostro principal hiper-expresivo en primer plano a la izquierda con mirada directa o escéptica hacia el espectador.",
-   "Incluye texto en mayúsculas gigantes con 3 a 5 palabras de máximo impacto visual en blanco o amarillo puro.",
-   "Utiliza composiciones de contraste 'Versus' o de reacción (presentador reaccionando a un político o noticia polémica al fondo).",
-   "Genera alto contraste cromático usando fondos azul marino saturado, rojo republicano o banderas estilizadas.",
-   "Añade titulares con preguntas provocativas o palabras clave en caja alta ('¿QUÉ OCULTARON?', 'CAUGHT', 'ARE WE SURPRISED?').",
-   "Elimina elementos secundarios y encuadra los rostros ocupando al menos el 40% de la miniatura."
+   "Usar formato horizontal 16:9 con dos rostros gigantes en layout 'versus' o choque (ocupando 50%+ de la miniatura).",
+   "Mantener el texto ultra corto: de 2 a 5 palabras en mayúsculas gruesas (tipo Impact/Bebas), legibles a primer golpe de vista.",
+   "Utilizar alto contraste en el texto: letras blancas o amarillas brillantes con contorno negro o sombra pronunciada.",
+   "Priorizar emociones extremas en los rostros: gravedad/preocupación intensa, burla/mueca o indignación/grito.",
+   "Añadir fondos contrastantes o temáticos saturados (fuego, banderas, gradientes rojo/azul oscuros) que hagan destacar a los personajes.",
+   "Evitar miniaturas verticales de formato Shorts con barras negras a los lados, ya que colapsan el rendimiento en escritorio y TV."
   ],
   "palabras_max": 5,
   "color_texto": "#FFFFFF",
-  "color_resalte": "#FFD100",
-  "color_caja": "#0A192F",
-  "fondo": "#1E3A8A",
-  "fondo2": "#0F172A",
-  "emocion": "escéptico y sorprendido",
+  "color_resalte": "#FFD700",
+  "color_caja": "#000000",
+  "fondo": "#8B0000",
+  "fondo2": "#121212",
+  "emocion": "gravedad intensa y provocación",
   "layout": "versus",
   "ejemplos_texto": [
-   "¿ESTÁN SORPRENDIDOS?",
-   "LA VERDAD OCULTA",
-   "CAPTURADOS EN VIVO",
-   "RECURSO MAGA EXPUESTO"
+   "HOW TO END THE WAR",
+   "DIRECTED ENERGY WEAPONS",
+   "NO BATHROOMS HERE??",
+   "NIGHTMARE FUEL"
   ],
   "evitar": [
-   "Imágenes de conferencias de prensa planas sin texto de gancho",
-   "Planos medios de entrevistas tranquilas sin conflicto visual ni emoción",
-   "Miniaturas verticales tipo Short republicadas sin rediseño horizontal"
+   "Formatos verticales 9:16 con barras negras laterales y texto pequeño estilo meme",
+   "Rostros lejanos, de cuerpo entero o con expresiones neutras/inexpresivas",
+   "Titulares largos de más de 6 palabras o fuentes delgadas sin contraste"
   ]
  },
  "muestras": [
   {
    "tipo": "TOP",
-   "x": 7.32,
-   "canal": "The Daily Show",
-   "titulo": "New MAGA Rep. Anthony Constantino Is on a Mission to Turn Gays Into Republicans | The Daily Show",
-   "url": "https://youtu.be/nZN5rNs_W74"
-  },
-  {
-   "tipo": "TOP",
-   "x": 5.14,
+   "x": 32.13,
    "canal": "Tucker Carlson",
-   "titulo": "Journalist’s Reporting on Zelensky’s Corruption Gets Him Censored and His Family Debanked",
-   "url": "https://youtu.be/3mEXNAklL8g"
+   "titulo": "Tucker Carlson Interviews Iran’s Foreign Minister Abbas Araghchi",
+   "url": "https://youtu.be/ZNk047sMs04"
   },
   {
    "tipo": "TOP",
-   "x": 4.0,
+   "x": 7.65,
    "canal": "The Daily Show",
-   "titulo": "Jon Stewart and The News Team on Schumer's Re-Election & Huang's Senate Grilling | The Daily Show",
-   "url": "https://youtu.be/SZBXuCEclp0"
+   "titulo": "A Bathroomless Ballroom, Rising Interest Rates & Random S**t Called “John Wayne” | The Daily Show",
+   "url": "https://youtu.be/lcw8erRv3U4"
   },
   {
    "tipo": "TOP",
-   "x": 3.68,
-   "canal": "The Daily Wire",
-   "titulo": "Your freedom comes from your Christian heritage.",
-   "url": "https://youtu.be/l40GbFZqLZE"
+   "x": 7.35,
+   "canal": "Tucker Carlson",
+   "titulo": "Joe Kent Blows the Whistle on Directed Energy Weapons and Why They’re Targeting His Wife",
+   "url": "https://youtu.be/NjbpQD-qT-A"
   },
   {
    "tipo": "TOP",
-   "x": 3.4,
+   "x": 6.34,
+   "canal": "The Daily Show",
+   "titulo": "AOC Wants a Senate Seat, Trump Wants a Nobel & Paul Anka Wants His Song Title Back | The Daily Show",
+   "url": "https://youtu.be/_Z7bidue5QM"
+  },
+  {
+   "tipo": "TOP",
+   "x": 6.12,
    "canal": "Ben Shapiro",
-   "titulo": "What a Government Report Just Found About Tucker Carlson Is Wild",
-   "url": "https://youtu.be/aHRCZewFiAA"
+   "titulo": "Mother of a Murder Suspect Punched a Photographer. If You Criticize Her Culture, You GET FIRED.",
+   "url": "https://youtu.be/ObyaTizgmTk"
   },
   {
    "tipo": "TOP",
-   "x": 3.35,
-   "canal": "Brian Tyler Cohen",
-   "titulo": "BREAKING: TRUMP NAMES NEW PRESS SECRETARY",
-   "url": "https://youtu.be/XIdRX4Rk_Y4"
-  },
-  {
-   "tipo": "TOP",
-   "x": 3.29,
-   "canal": "Brian Tyler Cohen",
-   "titulo": "BREAKING: Trump sets HIMSELF up for PROSECUTION",
-   "url": "https://youtu.be/Cec2I2mpJWg"
-  },
-  {
-   "tipo": "TOP",
-   "x": 2.59,
+   "x": 3.11,
    "canal": "The Daily Wire",
    "titulo": "Yeah I’m still calling it John Wayne Airport",
    "url": "https://youtu.be/jB961vIsMXY"
   },
   {
    "tipo": "TOP",
-   "x": 2.48,
+   "x": 3.05,
+   "canal": "Tucker Carlson",
+   "titulo": "Iran's Foreign Minister: We Never Speak to Marco Rubio",
+   "url": "https://youtu.be/qUog3DizlNU"
+  },
+  {
+   "tipo": "TOP",
+   "x": 2.87,
    "canal": "Brian Tyler Cohen",
-   "titulo": "Kaitlan Collins CATCHES Trump with DEVASTATING question",
-   "url": "https://youtu.be/wguARun9drw"
+   "titulo": "OMG: Clarence Thomas dissent could lead to TRUMP IMPEACHMENT",
+   "url": "https://youtu.be/w5F5zi1OFEw"
   },
   {
    "tipo": "TOP",
-   "x": 2.31,
+   "x": 2.5,
+   "canal": "Brian Tyler Cohen",
+   "titulo": "“Implosion of the DOJ!” Prosecutor drops BOMB on Trump & Todd Blanche",
+   "url": "https://youtu.be/pb0gYjVxcfU"
+  },
+  {
+   "tipo": "TOP",
+   "x": 2.2,
+   "canal": "Brian Tyler Cohen",
+   "titulo": "BREAKING: EXPLOSIVE Epstein files update deals HUGE BLOW to Trump | Another Day",
+   "url": "https://youtu.be/t2X8K7-4kys"
+  },
+  {
+   "tipo": "TOP",
+   "x": 2.13,
    "canal": "Ben Shapiro",
-   "titulo": "Congress Just Found Something in the JFK Files the CIA Hid for Decades",
-   "url": "https://youtu.be/Hs4oGhbIlKc"
+   "titulo": "We Went Inside Mamdani's 'Tax The Rich' Rally. It Was Unreal.",
+   "url": "https://youtu.be/-s_ilzlMBFU"
   },
   {
    "tipo": "TOP",
-   "x": 2.02,
+   "x": 2.13,
    "canal": "The Daily Wire",
-   "titulo": "Operation Fairfax: Chasing Illegals with ICE in Deep Blue Virginia",
-   "url": "https://youtu.be/mT0a8YbJVLo"
-  },
-  {
-   "tipo": "TOP",
-   "x": 1.89,
-   "canal": "The Daily Show",
-   "titulo": "Jensen Huang headed to Capitol Hill to testify about his chips-for-ass policy",
-   "url": "https://youtu.be/g1dDQJmhego"
+   "titulo": "JD Vance Has a Plan. Knowles Loves It. Shapiro Despises It.",
+   "url": "https://youtu.be/344IbovyCUA"
   },
   {
    "tipo": "FLOP",
-   "x": 0.19,
-   "canal": "Ben Shapiro",
-   "titulo": "Forget the affair. The real NVIDIA scandal is THIS.",
-   "url": "https://youtu.be/OJ5fiDPRkm4"
+   "x": 0.1,
+   "canal": "The Daily Show",
+   "titulo": "Five years ago today, the War on Christmas claimed yet another victim: Fox News",
+   "url": "https://youtu.be/gfpJ01YobKM"
   },
   {
    "tipo": "FLOP",
-   "x": 0.23,
-   "canal": "The Daily Show",
-   "titulo": "Carrie Coon describes how she got a crash course in film acting in David Fincher’s “Gone Girl”",
-   "url": "https://youtu.be/SaV1uDKQsvc"
+   "x": 0.17,
+   "canal": "Brian Tyler Cohen",
+   "titulo": "Broadcast host DRAGS Trump’s arch",
+   "url": "https://youtu.be/7BwqX75tVCg"
+  },
+  {
+   "tipo": "FLOP",
+   "x": 0.21,
+   "canal": "Brian Tyler Cohen",
+   "titulo": "WTF: Trump says he’s “entitled” to use TikTok settlement money for his vanity projects",
+   "url": "https://youtu.be/47VSkl4rimw"
   },
   {
    "tipo": "FLOP",
    "x": 0.34,
-   "canal": "Ben Shapiro",
-   "titulo": "'bout to start something this episode",
-   "url": "https://youtu.be/1RKrn_OxwYQ"
-  },
-  {
-   "tipo": "FLOP",
-   "x": 0.41,
-   "canal": "Brian Tyler Cohen",
-   "titulo": "Arizona Governor on the National Popular Vote Interstate Compact",
-   "url": "https://youtu.be/CWZYFONyQHY"
-  },
-  {
-   "tipo": "FLOP",
-   "x": 0.45,
    "canal": "The Daily Wire",
-   "titulo": "“The best part I’ve ever had.”",
-   "url": "https://youtu.be/Q9mmV_QN49g"
+   "titulo": "They actually think this makes sense",
+   "url": "https://youtu.be/KIXzMGR6tw4"
   },
   {
    "tipo": "FLOP",
-   "x": 0.45,
+   "x": 0.35,
    "canal": "Tucker Carlson",
-   "titulo": "He Challenged the War Machine…",
-   "url": "https://youtu.be/j8n6xX4BDos"
+   "titulo": "“Plans Designed by Mossad…”",
+   "url": "https://youtu.be/7fXC9cG4K_8"
+  },
+  {
+   "tipo": "FLOP",
+   "x": 0.44,
+   "canal": "Tucker Carlson",
+   "titulo": "The Biggest Democrat Lie",
+   "url": "https://youtu.be/7HN0go_CWQA"
   }
  ]
 }
