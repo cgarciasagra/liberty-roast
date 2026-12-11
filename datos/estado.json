@@ -350,7 +350,7 @@
      "ig_reels_avg_watch_time": 8012,
      "reels_skip_rate": 49
     },
-    "t": "2026-12-11T06:55:27-03:00",
+    "t": "2026-12-11T13:17:07-03:00",
     "yt": {
      "viewCount": 1194,
      "likeCount": 21,
@@ -584,7 +584,7 @@
      "ig_reels_avg_watch_time": 10205,
      "reels_skip_rate": 44.2
     },
-    "t": "2026-12-11T06:55:28-03:00",
+    "t": "2026-12-11T13:17:09-03:00",
     "yt": {
      "viewCount": 1068,
      "likeCount": 26,
@@ -812,7 +812,7 @@
      "ig_reels_avg_watch_time": 9196,
      "reels_skip_rate": 51.9
     },
-    "t": "2026-12-11T06:55:29-03:00",
+    "t": "2026-12-11T13:17:11-03:00",
     "yt": {
      "viewCount": 1197,
      "likeCount": 6,
@@ -1080,7 +1080,7 @@
      "ig_reels_avg_watch_time": 30747,
      "reels_skip_rate": 25
     },
-    "t": "2026-12-11T06:55:30-03:00",
+    "t": "2026-12-11T13:17:13-03:00",
     "yt": {
      "viewCount": 133,
      "likeCount": 4,
@@ -1421,7 +1421,7 @@
      "ig_reels_avg_watch_time": 20015,
      "reels_skip_rate": 41.4
     },
-    "t": "2026-12-11T06:55:31-03:00",
+    "t": "2026-12-11T13:17:15-03:00",
     "yt": {
      "viewCount": 1,
      "likeCount": 0,
@@ -1683,7 +1683,7 @@
      "ig_reels_avg_watch_time": 16504,
      "reels_skip_rate": 45
     },
-    "t": "2026-12-11T06:55:32-03:00",
+    "t": "2026-12-11T13:17:16-03:00",
     "fb": {
      "views": 4,
      "reach": 0,
@@ -1914,7 +1914,7 @@
      "ig_reels_avg_watch_time": 36653,
      "reels_skip_rate": 25.5
     },
-    "t": "2026-12-11T06:55:33-03:00",
+    "t": "2026-12-11T13:17:18-03:00",
     "yt": {
      "viewCount": 3,
      "likeCount": 1,
@@ -1923,13 +1923,13 @@
      "commentCount": 0
     },
     "fb": {
-     "views": 8,
+     "views": 9,
      "reach": 0,
      "likes": 0,
      "comments": 0,
      "shares": 0,
      "saved": 0,
-     "avg_ms": 17750,
+     "avg_ms": 15786,
      "_error": null
     }
    },
@@ -2981,17 +2981,17 @@
    "respuestas": 0,
    "vivo": {
     "ig": {
-     "reach": 48,
-     "views": 53,
+     "reach": 49,
+     "views": 54,
      "saved": 0,
      "shares": 0,
      "comments": 0,
      "likes": 0,
      "total_interactions": 0,
-     "ig_reels_avg_watch_time": 5910,
-     "reels_skip_rate": 62.5
+     "ig_reels_avg_watch_time": 5807,
+     "reels_skip_rate": 63.3
     },
-    "t": "2026-12-11T06:55:34-03:00",
+    "t": "2026-12-11T13:17:20-03:00",
     "yt": {
      "viewCount": 25,
      "likeCount": 1,
@@ -3000,13 +3000,13 @@
      "commentCount": 0
     },
     "fb": {
-     "views": 219,
+     "views": 221,
      "reach": 0,
      "likes": 0,
      "comments": 0,
      "shares": 0,
      "saved": 0,
-     "avg_ms": 4227,
+     "avg_ms": 4203,
      "_error": null
     }
    }
@@ -3030,8 +3030,8 @@
     "usos": 2
    },
    "frase": {
-    "ok": 0.0,
-    "mal": 0.0,
+    "ok": 0.5,
+    "mal": 0.5,
     "usos": 2
    }
   },
@@ -3057,8 +3057,8 @@
     "usos": 1
    },
    "americana": {
-    "ok": 0.0368,
-    "mal": 0.1632,
+    "ok": 0.1868,
+    "mal": 0.31320000000000003,
     "usos": 2
    },
    "alerta": {
@@ -3208,8 +3208,8 @@
     "usos": 6
    },
    "politica": {
-    "ok": 0.8497000000000001,
-    "mal": 0.9502999999999999,
+    "ok": 0.9997000000000001,
+    "mal": 1.1002999999999998,
     "usos": 3
    },
    "inmigracion": {
@@ -3457,6 +3457,20 @@
     "usos": 0,
     "sembrado": true
    }
+  },
+  "placa_fondo": {
+   "foto": {
+    "ok": 0.15,
+    "mal": 0.15,
+    "usos": 0
+   }
+  },
+  "placa_dia": {
+   "semana": {
+    "ok": 0.15,
+    "mal": 0.15,
+    "usos": 0
+   }
   }
  },
  "frecuencia": {
@@ -3689,7 +3703,7 @@
      "likes": 0,
      "total_interactions": 0
     },
-    "t": "2026-12-11T06:55:39-03:00"
+    "t": "2026-12-11T13:17:25-03:00"
    },
    "metricas_24h": {
     "reach": 0,
@@ -3776,7 +3790,7 @@
      "likes": 0,
      "total_interactions": 0
     },
-    "t": "2026-12-11T06:55:41-03:00"
+    "t": "2026-12-11T13:17:29-03:00"
    },
    "metricas_24h": {
     "reach": 0,
@@ -3903,7 +3917,7 @@
      "likes": 0,
      "total_interactions": 0
     },
-    "t": "2026-12-11T06:55:43-03:00"
+    "t": "2026-12-11T13:17:33-03:00"
    },
    "metricas_24h": {
     "reach": 0,
@@ -3991,7 +4005,17 @@
      "likes": 0,
      "total_interactions": 0
     },
-    "t": "2026-12-11T06:55:45-03:00"
+    "t": "2026-12-11T13:17:37-03:00"
+   },
+   "metricas_24h": {
+    "reach": 0,
+    "views": 0,
+    "saved": 0,
+    "shares": 0,
+    "comments": 0,
+    "likes": 0,
+    "total_interactions": 0,
+    "fb_comments": 0
    }
   },
   "placa-20261210-112610-an-open-letter-to-gavin-": {
@@ -4293,7 +4317,7 @@
      "likes": 0,
      "total_interactions": 0
     },
-    "t": "2026-12-11T06:55:47-03:00"
+    "t": "2026-12-11T13:17:44-03:00"
    }
   }
  },
