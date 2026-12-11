@@ -1,0 +1,71 @@
+{
+"id": "the-clay-travis-and--1-20261211-070405",
+"fecha": "2026-12-11T07:04:05-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "The host discusses political dynamics, including Donald Trump praising AOC, the impending government funding bill, and Democrats plotting to abolish the Senate filibuster to implement their agenda.",
+"hablantes": [
+"the host",
+"podcast listener Dave in Alabama",
+"Mike in Baxter, Tennessee",
+"AOC"
+],
+"argumentos": [
+{
+"tesis": "Democrats are ruthless and willing to abolish the filibuster to achieve power, while Republicans lack the spine to wield power effectively.",
+"quien": "the host",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "14:22",
+"fin": "15:17",
+"quien": "the host",
+"cita": "They are talking already about getting rid of the filibuster. And unlike when Republicans discuss this, Republicans, I think, bring this up as a slop to feed the base, to keep them quiet. And I don't like saying that, but I think it's true. I don't believe that any Republicans really want to do it. I don't think they have the stones to do it.",
+"tipo": "outrage",
+"tema": "Republican weakness on the filibuster",
+"por_que_explota": "It infuriates conservative base voters by calling out Republican politicians as weak and cowardly.",
+"respuesta_posible": "Highlight the GOP spinelessness compared to Democrat ruthlessness.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 862.0,
+"fin_s": 917.0,
+"clip": "clip-the-clay-travis-and--1-20261211-0704-0"
+},
+{
+"inicio": "15:48",
+"fin": "16:35",
+"quien": "AOC",
+"cita": "Did you go to abolish the filibuster? Absolutely. Absolutely. Tell me why. We have gone through decades of nothing getting done in Congress due to an archaic rule in the Senate that is a result of a transcription error... Jim Crow segregationists have exploited it as a loophole... We have to do away with it and accept that we live in a democracy.",
+"tipo": "exaggeration",
+"tema": "AOC wants to abolish the filibuster",
+"por_que_explota": "Drives conservatives crazy with her revisionist history blaming the filibuster on a 'transcription error' and Jim Crow.",
+"respuesta_posible": "Expose AOC's bizarre claim that the filibuster is just a clerical typo.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 948.0,
+"fin_s": 995.0,
+"clip": "clip-the-clay-travis-and--1-20261211-0704-1"
+},
+{
+"inicio": "04:47",
+"fin": "05:15",
+"quien": "Donald Trump",
+"cita": "What's your reaction to AOC saying she'll run for Senate, not the presidency? Hey, I give her a lot of credit. She came from a pretty different kind of a place in life. She was a bartender. We all know a lot of bartenders We love bartenders And now she be a senator most likely So I give her a lot of credit",
+"tipo": "jab",
+"tema": "Trump praises AOC",
+"por_que_explota": "Will shock partisan audiences who expect Trump to purely bash left-wing firebrands.",
+"respuesta_posible": "Show Trump playing nice with political enemies for maximum trolling effect.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 287.0,
+"fin_s": 315.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

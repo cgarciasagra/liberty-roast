@@ -1,0 +1,67 @@
+{
+"id": "the-clay-travis-and--2-20261211-070429",
+"fecha": "2026-12-11T07:04:29-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "A caller named Bill from Atlanta asks why the federal government cannot bypass the banking system to offer direct 3% mortgages to young people locked out of the housing market. The host explains the economic trade-offs, including taxpayer costs and the risk of exacerbating inflation and housing supply issues.",
+"hablantes": [
+"the host",
+"a caller (Bill in Atlanta)"
+],
+"argumentos": [
+{
+"tesis": "The federal government should provide direct low-interest mortgages to help young people buy homes.",
+"quien": "a caller",
+"postura": "neutral",
+"datos_citados": [
+"3%"
+]
+},
+{
+"tesis": "Subsidized government mortgages would require taxpayers to cover the spread and worsen inflation and housing prices.",
+"quien": "the host",
+"postura": "neutral",
+"datos_citados": [
+"7",
+"5",
+"10 years"
+]
+}
+],
+"momentos": [
+{
+"inicio": "03:40",
+"fin": "04:13",
+"quien": "the host",
+"cita": "And the answer is, by the way, we could. Bill, you're not wrong, as in what you're saying is something that the government could do or could push for. And there are some programs already I think like USDA lends to low buyers in rural areas with market rates lower rates But the issue here becomes a mortgage right now is 7 The government is borrowing at almost 5 for 10 years right So there a spread there And so the taxpayer would be eating the difference",
+"tipo": "contradiction",
+"tema": "Taxpayer cost of low mortgages",
+"por_que_explota": "Exposes the hidden costs of government intervention in the housing market and how taxpayers would foot the bill.",
+"respuesta_posible": "Government-subsidized mortgages just shift the burden onto everyday taxpayers.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 220.0,
+"fin_s": 253.0,
+"clip": "clip-the-clay-travis-and--2-20261211-0704-0"
+},
+{
+"inicio": "03:15",
+"fin": "03:37",
+"quien": "a caller",
+"cita": "The Fed keeps raising interest rates. It's blocking the millennials, the young people out of the market because they can't afford their interest. Why can't the federal government bypass the whole banking system and make direct mortgage loans to qualified young people at 3% interest, which is 3% more than they get on anything else they spend?",
+"tipo": "stat",
+"tema": "Government loans for millennials",
+"por_que_explota": "Touches on young people's frustration with high interest rates and housing affordability, appealing to economic populism.",
+"respuesta_posible": "Young buyers are priced out, but government intervention could trigger even worse inflation.",
+"nota": 7,
+"se_entiende_solo": true,
+"inicio_s": 195.0,
+"fin_s": 217.0,
+"clip": "clip-the-clay-travis-and--2-20261211-0704-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

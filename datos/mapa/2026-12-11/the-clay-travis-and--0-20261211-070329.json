@@ -1,0 +1,57 @@
+{
+"id": "the-clay-travis-and--0-20261211-070329",
+"fecha": "2026-12-11T07:03:29-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "Buck Sexton talks with Heritage Foundation senior fellow Steve Yates about the upcoming G20 summit, President Trump's handling of China, and the plight of imprisoned Hong Kong activist Jimmy Lai.",
+"hablantes": [
+"Buck Sexton (the host)",
+"Steve Yates (a guest)"
+],
+"argumentos": [
+{
+"tesis": "The Chinese government shows no real willingness to cooperate with the US or release political prisoners like Jimmy Lai.",
+"quien": "Buck Sexton",
+"postura": "pro_trump",
+"datos_citados": [
+"six years in a box"
+]
+}
+],
+"momentos": [
+{
+"inicio": "11:26",
+"fin": "12:06",
+"quien": "the host",
+"cita": "And if they keep showing us that it is a dragon with only fangs and breathing fire and there's no willingness whatsoever to meet us even, not halfway, but a step of the way toward... I mean, I feel like any other country that we have a relationship with, Trump asking, because he has asked, right? He has asked Xi Jinping, would you do this? They would say, yeah. The guy's not a threat anymore. He didn't kill anybody, obviously. His crime is running a successful newspaper, which he said he was allowed to do in Hong Kong.",
+"tipo": "outrage",
+"tema": "China's oppressive regime and Jimmy Lai",
+"por_que_explota": "Exposes the refusal of the Chinese communist government to show basic human decency, outraging freedom supporters.",
+"respuesta_posible": "Expose the brutality of the Chinese regime against peaceful journalists.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 686.0,
+"fin_s": 726.0,
+"clip": "clip-the-clay-travis-and--0-20261211-0703-0"
+},
+{
+"inicio": "14:13",
+"fin": "14:46",
+"quien": "a guest",
+"cita": "They may not know this, but by value, just of about this moment, Taiwan exports more value to the United States than China does. So it's not about the quantity of goods, but just there's been sort of a sense to people that there's big China versus little Taiwan. But the 23 million people of Taiwan buy a great deal from the United States, but they also provide and sell to the United States in aggregate value just slightly more than China does right now.",
+"tipo": "stat",
+"tema": "Taiwan's massive economic value to the US",
+"por_que_explota": "Surprises listeners with the economic reality that Taiwan punches far above its weight compared to mainland China.",
+"respuesta_posible": "Highlight Taiwan's vital economic and technological importance to America.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 853.0,
+"fin_s": 886.0,
+"clip": "clip-the-clay-travis-and--0-20261211-0703-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
