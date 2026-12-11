@@ -1,0 +1,81 @@
+{
+"id": "npr-politics-podcast-0-20261211-182527",
+"fecha": "2026-12-11T18:25:27-03:00",
+"programa": "NPR Politics Podcast",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "El pódcast analiza la política migratoria de Trump sobre deportaciones a terceros países ante la Corte Suprema, las consecuencias humanitarias de estas medidas y la postura de la administración frente al escándalo de NVIDIA y el impacto de la IA en la seguridad nacional y la economía de cara a la cumbre del G20.",
+"hablantes": [
+"Miles Parks (The host)",
+"Carrie Johnson (A guest)",
+"Mara Liason (A guest)",
+"Emily Fang (A guest)"
+],
+"argumentos": [
+{
+"tesis": "Las deportaciones a terceros países son un instrumento legítimo y necesario para lidiar con criminales cuyos países no los aceptan.",
+"quien": "John Sauer",
+"postura": "pro_trump",
+"datos_citados": [
+"casi 30,000 migrantes"
+]
+},
+{
+"tesis": "La política de deportación a terceros países ha afectado de forma indiscriminada a personas sin antecedentes, provocando crisis humanitarias y violaciones de derechos.",
+"quien": "Carrie Johnson",
+"postura": "anti_trump",
+"datos_citados": [
+"casi 30,000 migrantes"
+]
+}
+],
+"momentos": [
+{
+"inicio": "16:06",
+"fin": "16:32",
+"quien": "Mara Liason",
+"cita": "So I really wonder, especially now that the NVIDIA scandal is exploding, that even Republicans are starting to ask a lot of questions about the value of national security versus the stock market. Trump seems to side with keeping the stock market high over national security questions of giving access to frontier chips to China.",
+"tipo": "contradiction",
+"tema": "Trump prioriza la bolsa sobre la seguridad nacional",
+"por_que_explota": "Ataca el supuesto nacionalismo férreo de Trump, demostrando que prefiere los beneficios económicos y tecnológicos de China antes que la seguridad de EE.UU.",
+"respuesta_posible": "El 'America First' se vende solo en los mítines; en la práctica, los intereses corporativos y tecnológicos mandan.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 966.0,
+"fin_s": 992.0,
+"clip": "clip-npr-politics-podcast-0-20261211-1825-0"
+},
+{
+"inicio": "01:11",
+"fin": "01:42",
+"quien": "Carrie Johnson",
+"cita": "Federal law here in the U.S. says people can be deported to countries where they have no prior ties. This often has been used in the past by previous presidents in kind of a piecemeal approach. But President Trump, as is his want, has really turbocharged this policy. And human rights groups estimate as many as almost 30,000 migrants have been deported to countries where they have no prior ties, don't speak the language necessarily and may not even know what country they're being sent to.",
+"tipo": "stat",
+"tema": "Deportaciones masivas a terceros países sin lazos",
+"por_que_explota": "Muestra el lado más insensible de la política migratoria, exponiendo cómo miles de personas son enviadas a lugares desconocidos.",
+"respuesta_posible": "El trumpismo presume mano dura, pero esto es pura crueldad burocrática sin ningún filtro humano.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 71.0,
+"fin_s": 102.0,
+"clip": "clip-npr-politics-podcast-0-20261211-1825-1"
+},
+{
+"inicio": "09:47",
+"fin": "10:24",
+"quien": "Carrie Johnson",
+"cita": "One is a guy named Kenneth Lopez Gonzalez. He was picked up in Minneapolis last year. He had no criminal record He had a construction business there He got shuttled to detention centers around the U and eventually sent to the Central African Republic where he remains now In recent days there been a fire in some of the housing for those deportees I checked with his lawyer this, Kenneth Lopez Gonzalez is okay, but a number of deportees suffered injuries in that fire. Things like that are going to keep happening in some of these places.",
+"tipo": "outrage",
+"tema": "Caso real de deportado sin antecedentes herido en el extranjero",
+"por_que_explota": "Humaniza la tragedia con un caso concreto de alguien con negocio propio que termina en peligro en África central.",
+"respuesta_posible": "¿Trabajadores limpios deportados a zonas de riesgo? Así destruyen vidas bajo la excusa de la seguridad.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 587.0,
+"fin_s": 624.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

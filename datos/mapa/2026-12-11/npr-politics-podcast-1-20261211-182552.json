@@ -1,0 +1,27 @@
+{
+"id": "npr-politics-podcast-1-20261211-182552",
+"fecha": "2026-12-11T18:25:52-03:00",
+"programa": "NPR Politics Podcast",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "The podcast discusses upcoming congressional testimony regarding Commerce Secretary Howard Lutnick, NVIDIA export controls to China, and the hosts' personal obsessions in a concluding segment.",
+"hablantes": [
+"the host",
+"Emily",
+"Mara"
+],
+"argumentos": [
+{
+"tesis": "The Trump administration delayed implementing semiconductor export controls and prioritized business profits over national security.",
+"quien": "Emily",
+"postura": "anti_trump",
+"datos_citados": [
+"November of this year"
+]
+}
+],
+"momentos": [],
+"modelo": "gemini-3.5-flash-lite"
+}
