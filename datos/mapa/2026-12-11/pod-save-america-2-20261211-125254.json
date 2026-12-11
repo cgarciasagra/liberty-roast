@@ -1,0 +1,58 @@
+{
+"id": "pod-save-america-2-20261211-125254",
+"fecha": "2026-12-11T12:52:54-03:00",
+"programa": "Pod Save America",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "The hosts of Pod Save America discuss potential 2028 candidates, early primary polling showing Democrats leading Republicans, and J.D. Vance's recent media appearances trying to praise Trump.",
+"hablantes": [
+"the host",
+"a guest"
+],
+"argumentos": [
+{
+"tesis": "Early general election polls suggest a wide-open 2028 Democratic primary driven by hope rather than fear of losing.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"D plus 12",
+"14%"
+]
+}
+],
+"momentos": [
+{
+"inicio": "18:34",
+"fin": "19:12",
+"quien": "the host",
+"cita": "I just love that Donald Trump, he cares too much. He's friends with too many people. He's just always looking for the best in people. When I think about Donald Trump having covered him for a fucking decade, top of mind is, I know, top of mind is, the guy's always looking for the best in people. Kind, kind, graceful to his enemies.",
+"tipo": "humor",
+"tema": "Mocking JD Vance's sycophancy",
+"por_que_explota": "The heavy sarcasm and disbelief over Vance's comments make for an instantly shareable anti-Vance clip.",
+"respuesta_posible": "Play the exact contrast between Trump's actual rants and Vance's fairy-tale praise.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 1114.0,
+"fin_s": 1152.0,
+"clip": "clip-pod-save-america-2-20261211-1252-0"
+},
+{
+"inicio": "17:28",
+"fin": "18:05",
+"quien": "the host",
+"cita": "Donald Trump is a consummate dealmaker. And I do think that one of his underappreciated characteristics is that he tries to see the best in people, even when he disagrees with somebody.",
+"tipo": "jab",
+"tema": "JD Vance praising Trump on Hannity",
+"por_que_explota": "It mocks JD Vance's absurd description of Trump as a forgiving, sees-the-best-in-people kind of guy, which outrages critics and amuses opponents.",
+"respuesta_posible": "Highlight Vance's desperate flip-flops trying to inherit the MAGA base while sounding completely ridiculous.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1048.0,
+"fin_s": 1085.0,
+"clip": "clip-pod-save-america-2-20261211-1253-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

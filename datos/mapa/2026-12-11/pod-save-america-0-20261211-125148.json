@@ -1,0 +1,75 @@
+{
+"id": "pod-save-america-0-20261211-125148",
+"fecha": "2026-12-11T12:51:48-03:00",
+"programa": "Pod Save America",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "The hosts discuss Donald Trump's visit to Quantico where he was named an honorary FBI agent, his continued pressure on the Federal Reserve regarding interest rates, and Alexandria Ocasio-Cortez's reasoning for running for the Senate instead of the presidency.",
+"hablantes": [
+"Jon Favreau (the host)",
+"Dan Pfeiffer (the host)"
+],
+"argumentos": [
+{
+"tesis": "Trump's economic policies, specifically tariffs, drove inflation back up and undermined his own demands for rate cuts.",
+"quien": "Dan Pfeiffer",
+"postura": "anti_trump",
+"datos_citados": []
+},
+{
+"tesis": "The presidency is often overvalued compared to legislative power needed to pass systemic reforms like universal healthcare.",
+"quien": "Alexandria Ocasio-Cortez",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "04:09",
+"fin": "04:33",
+"quien": "Donald Trump",
+"cita": "Now I'm one of you, I guess, I don't know. Do I have the same status as these people? A lot of these people are born a bad way. They're born genetically. They're mixed up. Their brains are scrambled. And you're not supposed to say that all men are created equal. All men are created equal. Oh, that's wonderful. What about women? And now they say, oh, men and women, you know, they added that. Right.",
+"tipo": "outrage",
+"tema": "Trump's bizarre speech at Quantico",
+"por_que_explota": "Outrages critics with bizarre rhetoric about genetics and equality while being named an honorary FBI agent.",
+"respuesta_posible": "Highlight Trump's unhinged speeches when given official government platform honors.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 249.0,
+"fin_s": 273.0,
+"clip": "clip-pod-save-america-0-20261211-1251-0"
+},
+{
+"inicio": "09:47",
+"fin": "10:23",
+"quien": "Dan Pfeiffer",
+"cita": "So Trump comes in. Inflation is declining. It's down a lot from the peak of the Biden years. It's coming down. Trump says not so fast puts in tariffs gets inflation going again Fed does not cut rates because Trump has put tariffs in place. Trump gets mad at the Fed for not cutting rates. He then concocts a fake criminal investigation into Jerome Powell, the Fed chair, to try to put him in jail for essentially not cutting rates.",
+"tipo": "contradiction",
+"tema": "Trump causing inflation with tariffs then blaming the Fed",
+"por_que_explota": "Exposes economic hypocrisy and authoritarian moves against the Fed chair.",
+"respuesta_posible": "Break down how Trump's own tariffs torpedoed the economy he inherited.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 587.0,
+"fin_s": 623.0,
+"clip": "clip-pod-save-america-0-20261211-1251-1"
+},
+{
+"inicio": "17:30",
+"fin": "18:02",
+"quien": "Alexandria Ocasio-Cortez",
+"cita": "There's the political considerations of what does the presidential field look like? There's people that say that, you know, this is your only shot. But I also think that being a person is important. And I also think that trying to have a whole life like anybody else also makes us better public servants and better elected officials. We have to be in touch and we have to live the life that anyone else has.",
+"tipo": "confession",
+"tema": "AOC explaining her choice to skip a presidential run",
+"por_que_explota": "Fascinates both supporters and detractors by openly questioning the obsession with the presidency.",
+"respuesta_posible": "Contrast her down-to-earth perspective with traditional political ambition.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1050.0,
+"fin_s": 1082.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

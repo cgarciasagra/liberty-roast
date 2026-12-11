@@ -1,0 +1,73 @@
+{
+"id": "pod-save-america-3-20261211-125334",
+"fecha": "2026-12-11T12:53:34-03:00",
+"programa": "Pod Save America",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "El episodio de Pod Save America discute la dinámica política de 2028, comparando a J.D. Vance con Marco Rubio, la posible incursión de Stephen Miller en la política electoral, y una entrevista con la senadora Elissa Slotkin sobre la urgencia de regular la Inteligencia Artificial mediante un comité bicameral.",
+"hablantes": [
+"the host",
+"a guest",
+"Senator Elissa Slotkin"
+],
+"argumentos": [
+{
+"tesis": "Se necesita un comité bicameral urgente para regular los modelos avanzados de inteligencia artificial y establecer límites de seguridad.",
+"quien": "Senator Elissa Slotkin",
+"postura": "neutral",
+"datos_citados": [
+"19",
+"1946"
+]
+}
+],
+"momentos": [
+{
+"inicio": "02:08",
+"fin": "02:42",
+"quien": "the host",
+"cita": "Another reason that I strongly dislike J.D. Vance is for making me look at a supercut of Marco Rubio speaking and think, oh, he's pretty good because it's compared to J.D. Vance. Yes, that's like saying who's the best player in the Sacramento Kings.",
+"tipo": "jab",
+"tema": "Desprestigio a J.D. Vance y comparación con Marco Rubio",
+"por_que_explota": "Irrita a los simpatizantes republicanos al burlarse abiertamente de J.D. Vance y rebajar a Marco Rubio comparándolo con un equipo perdedor.",
+"respuesta_posible": "Exponer la desesperación demócrata por encontrar a quién atacar mientras intentan rehabilitar la imagen de viejos rivales internos.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 128.0,
+"fin_s": 162.0,
+"clip": "clip-pod-save-america-3-20261211-1253-0"
+},
+{
+"inicio": "06:17",
+"fin": "07:00",
+"quien": "the host",
+"cita": "Zeteo Miller is telling friends and associates that he'd like to run for office when Trump leaves the scene. Can you imagine anyone better suited for electoral politics than Stephen Miller? What office do you think he runs for and from where?",
+"tipo": "humor",
+"tema": "Posible candidatura de Stephen Miller",
+"por_que_explota": "Provoca risas y rechazo visceral en la izquierda progresista ante la idea de que una figura dura como Stephen Miller busque un cargo de elección popular.",
+"respuesta_posible": "Resaltar el pánico que causa en la élite progresista que figuras de la administración Trump sigan construyendo carreras políticas sólidas.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 377.0,
+"fin_s": 420.0,
+"clip": "clip-pod-save-america-3-20261211-1253-1"
+},
+{
+"inicio": "19:08",
+"fin": "19:34",
+"quien": "Senator Elissa Slotkin",
+"cita": "The value of a pause is first, I think it's the right thing to do, considering literally the AI products that they're creating are committing felonies without being directed. I mean, this stuff is serious.",
+"tipo": "exaggeration",
+"tema": "Pánico regulatorio sobre la Inteligencia Artificial",
+"por_que_explota": "Alarmismo puro sobre la tecnología que asusta a los votantes tecnófilos y genera debate sobre regulaciones gubernamentales excesivas.",
+"respuesta_posible": "Criticar cómo los políticos quieren frenar la innovación tecnológica con la excusa de emergencias exageradas.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1148.0,
+"fin_s": 1174.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

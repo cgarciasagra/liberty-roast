@@ -1,0 +1,54 @@
+{
+"id": "pod-save-america-1-20261211-125223",
+"fecha": "2026-12-11T12:52:23-03:00",
+"programa": "Pod Save America",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "The Pod Save America hosts analyze Alexandria Ocasio-Cortez's decision regarding a potential presidential run, the scramble on the left to find an alternative candidate, and how the progressive primary dynamic has shifted since 2016 and 2020.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "AOC's decision not to run for president has left the progressive movement scrambling for unviable or extreme alternatives.",
+"quien": "the host",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "08:01",
+"fin": "09:00",
+"quien": "the host",
+"cita": "Ideas so far have included, one, trying to find a legal loophole that would let Zoran Mamdani run even though he was born in Uganda. that's real that's real two amending the constitution to let mamdani run um uh which is something that rokhana said he was open to despite the fact that he is probably going to run himself um and three uh this novel idea from drop sites ryan grimm if i were bernie i would make a half-term pledge. We're going to pass Medicare for All. We're going to nationalize AI. We're going to implement a billionaire tax in my first term, my first 100 days. And then I'm stepping down and my vice president will take over the remaining two years. And they don't have to wonder then, how's Bernie going to be at 84? They only have to wonder how he's going to be at 82.",
+"tipo": "exaggeration",
+"tema": "Left scrambling for insane presidential candidates",
+"por_que_explota": "Mocks the desperate and unrealistic lengths progressive commentators and politicians go to find a presidential candidate after AOC passes.",
+"respuesta_posible": "Even the left's own podcasters know their bench is a total joke, floating constitutional amendments and ridiculous half-term gimmicks.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 481.0,
+"fin_s": 540.0,
+"clip": "clip-pod-save-america-1-20261211-1252-0"
+},
+{
+"inicio": "13:19",
+"fin": "13:50",
+"quien": "the host",
+"cita": "i think this is fucking nuts when people say that Abdul, yeah like he's i could be proven wrong and then we can all play the clip but like i would be fucking more shocked than anything if abdul decided to just skip over the senate yeah not even he hasn't even been sworn in yet and run for president like people are comparing it to obama no that's it's two years later than when obama got to the senate obama got to the senate 06 and then ran away this is the time you gotta know five right",
+"tipo": "fight",
+"tema": "Calling out absurd presidential ambitions",
+"por_que_explota": "Shows internal disbelief and frustration with progressive influencers trying to push brand-new politicians straight into a presidential run.",
+"respuesta_posible": "When your own side admits your top tier candidates are completely unprepared careerists rushing for the top.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 799.0,
+"fin_s": 830.0,
+"clip": "clip-pod-save-america-1-20261211-1252-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

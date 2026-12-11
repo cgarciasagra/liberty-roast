@@ -1,0 +1,42 @@
+{
+"id": "pod-save-america-4-20261211-125358",
+"fecha": "2026-12-11T12:53:58-03:00",
+"programa": "Pod Save America",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "Sen. Alyssa Slotkin discusses AI regulation urgency, Congress timelines, and the political reality of empowering Donald Trump's administration with independent agencies.",
+"hablantes": [
+"the host",
+"Alyssa Slotkin"
+],
+"argumentos": [
+{
+"tesis": "Congress must act swiftly on AI regulation and safety frameworks despite executive power challenges.",
+"quien": "Alyssa Slotkin",
+"postura": "neutral",
+"datos_citados": [
+"16 years"
+]
+}
+],
+"momentos": [
+{
+"inicio": "04:24",
+"fin": "04:50",
+"quien": "the host",
+"cita": "It's hard. I mean, on AI, the president of the United States, who calls it whatever, super intelligence, whatever he calls it, he already does whatever he wants, right? So anything is better than the absolutely bub kiss we have on AI regulation right now.",
+"tipo": "outrage",
+"tema": "AI regulation under Trump presidency",
+"por_que_explota": "Exposes the dilemma of wanting regulation while handing power to Donald Trump.",
+"respuesta_posible": "Even Democrats admit they want regulations just to block Trump, not for safety.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 264.0,
+"fin_s": 290.0,
+"clip": "clip-pod-save-america-4-20261211-1254-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
