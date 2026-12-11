@@ -1,0 +1,42 @@
+{
+"id": "the-clay-travis-and--1-20261211-005854",
+"fecha": "2026-12-11T00:58:54-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "The hosts and guests discuss how corporate giants lobby for higher minimum wages and regulations to crush small competitors, followed by an analysis of inflation, interest rates, and the Federal Reserve's monetary policy.",
+"hablantes": [
+"the host",
+"a guest",
+"Lisa",
+"E.J. and Tony"
+],
+"argumentos": [
+{
+"tesis": "Big box stores lobby for higher minimum wages to eliminate mom and pop competitors and capture market share.",
+"quien": "a guest",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "00:15",
+"fin": "01:24",
+"quien": "a guest",
+"cita": "It's exactly the same way when these big box stores, whether it's a Walmart or a Home Depot or even like an Amazon... when they're talking about we should raise the minimum wage... That represents an increased cost for them... meanwhile, all of the mom and pop store competition... cannot afford to pay their workers more... those mom and pop stores get driven out of business because of the higher minimum wage rate and all of their market share gets captured by the big box store",
+"tipo": "contradiction",
+"tema": "Big corporations lobbying for minimum wage hikes",
+"por_que_explota": "Exposes how progressive policies championed as help for workers actually destroy small businesses to benefit corporate monopolies.",
+"respuesta_posible": "Big corporations love higher minimum wages because it wipes out Main Street competition.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 15.0,
+"fin_s": 84.0,
+"clip": "clip-the-clay-travis-and--1-20261211-0058-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
