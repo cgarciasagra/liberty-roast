@@ -1,0 +1,73 @@
+{
+"id": "the-charlie-kirk-sho-0-20261211-005528",
+"fecha": "2026-12-11T00:55:28-03:00",
+"programa": "The Charlie Kirk Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "Charlie Kirk and Blake discuss Dr. Anthony Fauci's newly released text messages with his assistant, and mock Joe Biden's struggling fundraising efforts to build a modest presidential library.",
+"hablantes": [
+"Charlie Kirk (Host)",
+"Blake (Co-host)"
+],
+"argumentos": [
+{
+"tesis": "Presidents who run disastrous terms do not deserve the honor of a traditional presidential library.",
+"quien": "Charlie Kirk",
+"postura": "pro_trump",
+"datos_citados": [
+"2 million",
+"600,000",
+"40,000 square feet"
+]
+}
+],
+"momentos": [
+{
+"inicio": "02:25",
+"fin": "03:10",
+"quien": "the host",
+"cita": "so they were made public wednesday including one with a photo of conrad's painted tootsies uh all right soaking in a bathtub that's the one to which uh he replied nice feet nice feet beautiful feet uh you know it's just it's really just the tip of the iceberg",
+"tipo": "outrage",
+"tema": "Fauci text message leaks",
+"por_que_explota": "It mocks Fauci's bizarre personal text messages, driving engagement through ridicule and public disgust.",
+"respuesta_posible": "Highlight the bizarre text messages to mock government bureaucrats.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 145.0,
+"fin_s": 190.0,
+"clip": "clip-the-charlie-kirk-sho-0-20261211-0055-0"
+},
+{
+"inicio": "12:30",
+"fin": "13:05",
+"quien": "a guest",
+"cita": "You are not entitled to a presidential library if your term is an utter dumpster fire disaster that helped destroy America. Which it was. Which it was.",
+"tipo": "jab",
+"tema": "Denying Biden a presidential library",
+"por_que_explota": "It delivers a harsh, unfiltered attack on Biden's legacy that fires up conservative audiences.",
+"respuesta_posible": "Use this clip to argue why failed presidents shouldn't get taxpayer or donor-funded monuments.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 750.0,
+"fin_s": 785.0,
+"clip": "clip-the-charlie-kirk-sho-0-20261211-0055-1"
+},
+{
+"inicio": "10:30",
+"fin": "11:10",
+"quien": "the host",
+"cita": "Joe Biden, one-termer, left in a cloud. They're trying to fundraise for theirs. Still in a cloud. They're raising very little. In 2025, they spent about $2 million on staff for their organization, and that means they ran a deficit of about $600,000.",
+"tipo": "stat",
+"tema": "Biden presidential library fundraising struggles",
+"por_que_explota": "It ridicules Biden's unpopularity and financial struggles for his post-presidency legacy project.",
+"respuesta_posible": "Laugh at the miserable fundraising numbers for Biden's library.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 630.0,
+"fin_s": 670.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

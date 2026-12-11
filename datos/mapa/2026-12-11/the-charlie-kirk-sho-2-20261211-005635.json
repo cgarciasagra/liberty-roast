@@ -1,0 +1,95 @@
+{
+"id": "the-charlie-kirk-sho-2-20261211-005635",
+"fecha": "2026-12-11T00:56:35-03:00",
+"programa": "The Charlie Kirk Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "The host discusses welfare and Medicaid fraud with investigative guests Luke Rosiak and Christopher Rufo, focusing on abuse in Pennsylvania and California, and later attacks late-night host Jimmy Kimmel over his political bias.",
+"hablantes": [
+"the host",
+"Luke Rosiak",
+"Christopher Rufo"
+],
+"argumentos": [
+{
+"tesis": "Medicaid programs are being heavily exploited for large-scale fraud by individuals living in luxury.",
+"quien": "Luke Rosiak",
+"postura": "pro_trump",
+"datos_citados": [
+"50000",
+"40000",
+"81 percent",
+"124000",
+"91000",
+"120000",
+"130000",
+"250 K"
+]
+},
+{
+"tesis": "Late-night talk show hosts have abandoned comedy to become unhinged political propagandists.",
+"quien": "the host",
+"postura": "pro_trump",
+"datos_citados": []
+},
+{
+"tesis": "State Medicaid programs in places like California suffer from extreme incompetence and massive fraud.",
+"quien": "Christopher Rufo",
+"postura": "pro_trump",
+"datos_citados": [
+"12 million",
+"500 billion a year",
+"20%"
+]
+}
+],
+"momentos": [
+{
+"inicio": "01:04",
+"fin": "01:41",
+"quien": "Luke Rosiak",
+"cita": "There are 50,000 people around Harrisburg from the country of Bhutan, this little country in Asia. 50,000? We have 50,000 Bhutanese in one town? 40,000, I should say. For context, the whole city of Harrisburg is 50,000 people. So they live actually in the suburbs, like the wealthy suburbs... 6,000 square foot houses, brand new. And they're funded, of course, by Medicaid.",
+"tipo": "stat",
+"tema": "Refugee welfare fraud in Pennsylvania",
+"por_que_explota": "Outrages taxpayers by showing refugees living in luxury mansions funded by Medicaid while locals struggle.",
+"respuesta_posible": "Highlight how our tax dollars are funding luxury lifestyles for non-citizens while Americans struggle.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 64.0,
+"fin_s": 101.0,
+"clip": "clip-the-charlie-kirk-sho-2-20261211-0056-0"
+},
+{
+"inicio": "12:15",
+"fin": "12:44",
+"quien": "the host",
+"cita": "For my wife Molly, she like when we sit at rehearsal we look at a bunch of clips of Trump, it makes her it makes her sick like she she leaves depressed and for me it makes me ravenous to respond... ravenous, it's a weird word, it's a really weird word Jimmy Kimmel you're a sick you're a sick cookie all right you are a sick puppy there.",
+"tipo": "outrage",
+"tema": "Jimmy Kimmel's obsession with Trump",
+"por_que_explota": "Exposes the deranged personal obsession and hatred mainstream talk show hosts have toward Trump.",
+"respuesta_posible": "Play this clip to show how unhinged late-night hosts have become, turning comedy into pure political malice.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 735.0,
+"fin_s": 764.0,
+"clip": "clip-the-charlie-kirk-sho-2-20261211-0056-1"
+},
+{
+"inicio": "16:48",
+"fin": "17:31",
+"quien": "Christopher Rufo",
+"cita": "A woman in California billed Medicaid for $12 million, you said, for autism services. She bought four houses, 10 jet skis, a Rolls Royce Ghost, and a yacht. How on earth did this happen, and what is being done about it? Yeah, two very good questions... They have messy paperwork. They have no office. They have fake addresses.",
+"tipo": "fight",
+"tema": "California Medicaid fraud exposure",
+"por_que_explota": "Infuriates viewers with blatant multi-million dollar government waste and corruption.",
+"respuesta_posible": "Expose the massive scale of government waste and demand strict oversight on taxpayer-funded programs.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1008.0,
+"fin_s": 1051.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

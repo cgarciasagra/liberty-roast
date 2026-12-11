@@ -1,0 +1,72 @@
+{
+"id": "the-charlie-kirk-sho-1-20261211-005559",
+"fecha": "2026-12-11T00:55:59-03:00",
+"programa": "The Charlie Kirk Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 10, 2026",
+"resumen": "Discussion on the economic debate between traditional dogmatic free-market conservatism and 'common good capitalism' featuring Oren Kass, focusing on the Cost of Thriving Index and affordability for families.",
+"hablantes": [
+"the host (hosting The Charlie Kirk Show)",
+"Oren Kass (Chief Economist at American Compass)"
+],
+"argumentos": [
+{
+"tesis": "The traditional conservative dogmatic view that the free market always works without intervention is economically flawed and politically damaging.",
+"quien": "Oren Kass",
+"postura": "pro_trump",
+"datos_citados": [
+"40 weeks",
+"63 weeks"
+]
+}
+],
+"momentos": [
+{
+"inicio": "14:53",
+"fin": "15:43",
+"quien": "Oren Kass",
+"cita": "If you look back to the 1980s, you see, yes, with about 40 weeks of work, typical male worker, someone who only had a high school degree could afford all of that and could afford it in about 40 weeks of work... And then you just play that tape forward and you see those costs going up faster than wages go up. So that by the time you get to today, it's something like 63 weeks of work, which of course is more than the number of weeks in a year.",
+"tipo": "stat",
+"tema": "Cost of Thriving Index vs middle-class affordability",
+"por_que_explota": "Exposes how broken the modern economy is for single-income families compared to the 1980s, outraging everyday workers struggling with inflation.",
+"respuesta_posible": "Highlight how the rigged system forces both parents to work just to survive while politicians pretend the economy is booming.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 893.0,
+"fin_s": 943.0,
+"clip": "clip-the-charlie-kirk-sho-1-20261211-0056-0"
+},
+{
+"inicio": "17:35",
+"fin": "18:28",
+"quien": "Oren Kass",
+"cita": "What we find, and we've done a lot of polling work on... what do Republican voters think about things like size of government? And what you find is they're not just automatically for knee-jerk small government. What they want is different. They don't believe in these automatic, oh, government always makes things worse. Government always makes things better. They're pragmatic.",
+"tipo": "confession",
+"tema": "Conservative pragmatism on the role of government",
+"por_que_explota": "Challenges libertarian orthodoxy on the right, sparking fierce debates among traditional conservatives who worship small government at all costs.",
+"respuesta_posible": "True conservatism means delivering results for families, not blindly defending corporate-friendly free market dogmas.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1055.0,
+"fin_s": 1108.0,
+"clip": "clip-the-charlie-kirk-sho-1-20261211-0056-1"
+},
+{
+"inicio": "01:39",
+"fin": "02:24",
+"quien": "Oren Kass",
+"cita": "The inheritors of Reagan took the things that Reagan had said and turned them into this sort of fundamentalism that just says, well, the market just always works. We just have to get out of the way. And anybody who's willing, you know, anybody who dares ever question anything about the market is somehow a socialist. And that's just wrong.",
+"tipo": "jab",
+"tema": "Critique of blind free-market fundamentalism",
+"por_que_explota": "Pokes at ideological blind spots within the Republican party by calling out knee-jerk accusations of socialism.",
+"respuesta_posible": "When questioning corporate monopolies makes you a 'socialist' to libertarians, the right loses touch with reality.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 99.0,
+"fin_s": 144.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
