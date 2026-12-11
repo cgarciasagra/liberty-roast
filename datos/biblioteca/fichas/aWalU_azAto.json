@@ -1,0 +1,83 @@
+{
+ "tema": "enfrentamiento humorístico entre un empleado y su jefe (Ben Shapiro) sobre un día libre por los pueblos indígenas",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Can I ask you something Ben real quick?",
+  "visual": "Ben Shapiro sentado frente a una laptop en una oficina moderna con ventanal a la ciudad, con aire serio y concentrado",
+  "tipo": "pregunta",
+  "por_que_engancha": "Rompe la cuarta pared con una pregunta directa e impertinente a una figura pública muy conocida, generando curiosidad inmediata sobre su reacción"
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Un empleado entra y le pregunta a Ben Shapiro por qué no les dio libre el día de los pueblos indígenas."
+  },
+  {
+   "seg": 7,
+   "funcion": "giro",
+   "que_pasa": "Ben reacciona con risa socarrona y sonido de violín triste."
+  },
+  {
+   "seg": 11,
+   "funcion": "remate",
+   "que_pasa": "Ben responde irónicamente si les debería dar el día libre por haber cruzado el océano azul."
+  },
+  {
+   "seg": 14,
+   "funcion": "cierre",
+   "que_pasa": "Mención a 'RIP producer Savy' como chiste final."
+  },
+  {
+   "seg": 15,
+   "funcion": "bucle",
+   "que_pasa": "Termina el video cortando abruptamente."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 16,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "diálogo natural"
+ },
+ "recursos": [
+  "música incidental de violín dramático",
+  "imagen de barco histórico",
+  "meme de duende con bigote",
+  "texto en pantalla dinámico"
+ ],
+ "tono": "irónico y humorístico",
+ "remate": "Ben justifica sarcásticamente su decisión con una burla histórica sobre la colonización",
+ "que_comentan": "Los usuarios comentan sobre la reacción de Ben y el atrevimiento del empleado al cuestionarlo de esa manera",
+ "formula": "enfrentar con humor a una figura de autoridad sobre un tema laboral absurdo para generar reacción genuina y viral",
+ "por_que_funciono": "Combina la figura de un personaje polarizante e influyente (Ben Shapiro) con una situación cotidiana de oficina llevada al absurdo y rematada con humor negro",
+ "chicanas": [
+  {
+   "texto": "\"Why'd I give you Indigenous Peoples' Day off? Across the ocean blue so you could work?\"",
+   "autor": "Ben Shapiro",
+   "blanco": "empleados de la productora",
+   "minuto": "0:11",
+   "contexto": "Respondiendo al reclamo sobre el día libre",
+   "tipo": "ironia",
+   "por_que_funciona": "Usa una rima histórica infantil ('Columbus sailed the ocean blue') para burlarse de la petición laboral de su equipo"
+  }
+ ],
+ "transcripcion": "[0:00] Can I ask you something Ben real quick? [0:02] Is there a reason that you didn't give us Indigenous Peoples' Day off? [0:08] What the f***? [0:11] Why'd I give you Indigenous Peoples' Day off? Across the ocean blue so you could work?",
+ "id": "aWalU_azAto",
+ "canal": "Ben Shapiro",
+ "canal_id": "UCnQC_G5Xsjhp9fEJKuIcrSw",
+ "bando": "afin",
+ "titulo": "Back to work, Producer Savy 🤨",
+ "fecha": "2026-10-12T20:45:25Z",
+ "vistas": 204796,
+ "likes": 5299,
+ "comentarios": 164,
+ "dur": 16,
+ "formato": "corto",
+ "x": 3.6,
+ "x_debate": 0.42,
+ "url": "https://www.youtube.com/watch?v=aWalU_azAto",
+ "analizado": "2026-12-11T06:29:09-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

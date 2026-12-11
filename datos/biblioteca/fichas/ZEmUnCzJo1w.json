@@ -1,0 +1,72 @@
+{
+ "tema": "Gaffs de figuras políticas y crítica partidista",
+ "es_politico": true,
+ "gancho": {
+  "texto": "They want to pack the Supreme Court.",
+  "visual": "Primer plano de Don Jr. hablando detrás de un atril con un rótulo que dice 'LOL: Don Jr. says Democrats want to make Ohio a state'",
+  "tipo": "cita_del_rival",
+  "por_que_engancha": "Atrapa de inmediato al espectador con una declaración absurda y contradictoria pronunciada por una figura política conocida."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Don Jr. afirma que los demócratas quieren empaquetar la Corte Suprema y hacer que Ohio sea un estado."
+  },
+  {
+   "seg": 5,
+   "funcion": "prueba",
+   "que_pasa": "Continúa listando propuestas absurdas como hacer a D.C. un estado y tener un gobierno de partido único."
+  },
+  {
+   "seg": 11,
+   "funcion": "remate",
+   "que_pasa": "Cierra admitiendo con torpeza que no sabe cómo funciona, pero que se salen con la suya."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 16,
+  "cortes_por_10s": 0,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Voz de Don Jr. (fragmento de discurso)"
+ },
+ "recursos": [
+  "Rótulo superior con branding (Brian Tyler Cohen)",
+  "Subtítulos estilo karaoke resaltando palabra por palabra",
+  "Texto grande en pantalla 'LOL: Don Jr. says Democrats want to make Ohio a state'"
+ ],
+ "tono": "Burlesco e indignado",
+ "remate": "I don't know how it works, but, you know, they can do these things and get away with it.",
+ "que_comentan": "Risas por el error geográfico/histórico de Don Jr. al creer que Ohio ya no es un estado, críticas a su falta de preparación.",
+ "formula": "Mostrar una cita insólita de un político en un mitin acompañada de subtítulos llamativos y un rótulo burlón para exponer su error.",
+ "por_que_funciono": "El video expone de forma directa y sin filtros un error evidente cometido por una figura prominente, generando humor involuntario y burlas fáciles en redes.",
+ "chicanas": [
+  {
+   "texto": "They want to make Ohio a state",
+   "autor": "Donald Trump Jr.",
+   "blanco": "Él mismo (por ignorancia sobre los estados de EE. UU.)",
+   "minuto": "0:02",
+   "contexto": "Discurso en un evento político criticando a los demócratas.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Ohio ha sido estado desde 1803, por lo que pedir que sea un estado expone una profunda falta de conocimiento geográfico y político."
+  }
+ ],
+ "transcripcion": "[0:00] They want to pack the Supreme Court. They want to make Ohio a state, make D.C. a state, have permanent one-party rule. All, all apparently, I don't know how it works, but, you know, they can do these things and get away with it.",
+ "id": "ZEmUnCzJo1w",
+ "canal": "briantylercohen",
+ "canal_id": "UCQANb2YPwAtK-IQJrLaaUFw",
+ "bando": "",
+ "titulo": "LOL: Don Jr. says Democrats “want to make Ohio a state”",
+ "fecha": "2026-11-03T19:15:28Z",
+ "vistas": 552295,
+ "likes": 9837,
+ "comentarios": 3965,
+ "dur": 17,
+ "formato": "corto",
+ "x": 6.69,
+ "x_debate": 1.89,
+ "url": "https://www.youtube.com/watch?v=ZEmUnCzJo1w",
+ "analizado": "2026-12-11T06:28:08-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

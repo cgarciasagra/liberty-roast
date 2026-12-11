@@ -1,0 +1,99 @@
+{
+ "tema": "Asesinato y juicio de la socialité Abby Choi en Hong Kong",
+ "es_politico": false,
+ "gancho": {
+  "texto": "Ex-husband, in-laws found guilty in gory killing of Hong Kong socialite",
+  "visual": "Una mujer con un vestido rosa largo camina por una escalera con alfombra roja en un entorno lujoso.",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Combina un crimen sangriento de alto perfil con celebridades y un veredicto judicial definitivo."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Presenta el titular impactante sobre el veredicto del asesinato de Abby Choi."
+  },
+  {
+   "seg": 5,
+   "funcion": "contexto",
+   "que_pasa": "Explica quién era Abby Choi y los horribles detalles del crimen."
+  },
+  {
+   "seg": 17,
+   "funcion": "prueba",
+   "que_pasa": "El corresponsal de CNN detalla a los acusados que enfrentan cadena perpetua."
+  },
+  {
+   "seg": 26,
+   "funcion": "contexto",
+   "que_pasa": "Testimonio de una amiga cercana recordándola como una buena madre y persona."
+  },
+  {
+   "seg": 104,
+   "funcion": "giro",
+   "que_pasa": "Revelan el móvil del asesinato: la codicia y disputas por una propiedad."
+  },
+  {
+   "seg": 131,
+   "funcion": "remate",
+   "que_pasa": "Conclusión del juicio con las condenas por asesinato y obstrucción de la justicia."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 106,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Narración profesional y periodística de corresponsal de CNN."
+ },
+ "recursos": [
+  "imágenes de archivo de Instagram",
+  "videos de noticias",
+  "fotografías de la escena del crimen",
+  "entrevistas a amigos",
+  "ilustraciones del juicio"
+ ],
+ "tono": "Serio, investigativo, periodístico y trágico.",
+ "remate": "All three were convicted of murder after also pleading guilty to preventing the lawful burial of her body.",
+ "que_comentan": "Usuarios discutiendo la extrema crueldad del crimen, la codicia familiar y expresando simpatía por los hijos de Abby Choi.",
+ "formula": "Gancho de crimen impactante + contexto de la víctima + detalles macabros de la investigación + móvil financiero + veredicto final.",
+ "por_que_funciono": "Mantiene alta tensión narrativa combinando elementos de la vida lujosa de una influencer con una investigación criminal macabra.",
+ "chicanas": [],
+ "transcripcion": "[0:00] Abby Choi was a socialite, influencer, and mother of four from a world of privilege. [0:06] Her life was cut short in a gruesome attack three years ago. [0:10] She was dismembered. Police found some body parts in a pot of soup and in a fridge. [0:17] Now, Choi's ex-husband and his father and brother face mandatory life in prison after being found guilty of her murder. [0:26] She is a very good mother, a very good friend. [0:31] She treats people very nice. [0:35] Joey Wong met Abby Choi more than a decade ago, bonding over a shared love of animals. [0:41] Wong now runs an animal rescue charity honoring Choi. [0:45] Sometimes I miss her. [0:47] Yeah. [0:48] Yeah. [0:49] Like iPhone will tell us five years today what you were doing. [0:54] Mhm. [0:55] Yeah, and sometimes I will open my iPhone. [0:57] Yeah, I will check how she stayed with us, the moments. [1:04] Prosecutors said the motive for the murder was greed. [1:08] Choi and her ex-husband were high school sweethearts who married young and had two children together. [1:13] After their divorce, Choi still supported her ex and former in-laws financially. [1:19] For tax reasons, she put her former father-in-law's name on her multi-million dollar apartment. [1:25] Prosecutors said Choi's plans to sell the property sparked tensions with her former in-laws. [1:31] In court, two of the defendants accused their co-conspirators of carrying out the fatal blow that killed Choi. [1:39] All three were convicted of murder after also pleading guilty to preventing the lawful burial of her body.",
+ "afirmaciones": [
+  {
+   "texto": "Ex-husband, in-laws found guilty in gory killing of Hong Kong socialite",
+   "quien": "CNN / Ivan Watson",
+   "minuto": "0:00",
+   "dato": "Veredicto judicial en Hong Kong",
+   "se_puede_contrastar": true,
+   "con_que": "Registros judiciales oficiales del Tribunal de Primera Instancia de Hong Kong"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "El móvil del asesinato de Abby Choi fue la codicia y el conflicto por una propiedad inmobiliaria.",
+   "quien": "Fiscales",
+   "datos_citados": [
+    "La propiedad de varios millones de dólares puesta a nombre del exsuegro",
+    "Los planes de Choi de vender la propiedad"
+   ]
+  }
+ ],
+ "id": "txwce7g1554",
+ "canal": "CNN",
+ "canal_id": "UCupvZG-5ko_eiXAupbDfxWw",
+ "bando": "opositor",
+ "titulo": "Ex-husband, in-laws found guilty in gory killing of Hong Kong socialite",
+ "fecha": "2026-12-04T04:31:53Z",
+ "vistas": 493765,
+ "likes": 15080,
+ "comentarios": 881,
+ "dur": 106,
+ "formato": "corto",
+ "x": 11.54,
+ "x_debate": 0.81,
+ "url": "https://www.youtube.com/watch?v=txwce7g1554",
+ "analizado": "2026-12-11T06:29:35-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

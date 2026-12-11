@@ -1,0 +1,86 @@
+{
+ "tema": "Resultados electorales y críticas a la influencia del dinero en la política",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Down goes Mike Rogers! Down goes Mike Rogers! Down goes Mike Rogers!",
+  "visual": "Primer plano del presentador con camisa blanca y americana oscura, gesticulando enérgicamente con el puño en un plató de televisión.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Usa una repetición enérgica y un tono de locutor deportivo ('Down goes...') para generar adrenalina y enganchar al espectador desde el primer segundo con una derrota política."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El presentador repite enérgicamente la caída de Mike Rogers y del PAC."
+  },
+  {
+   "seg": 11,
+   "funcion": "prueba",
+   "que_pasa": "Detalla el gasto millonario (más de 39 millones) y cómo el pueblo estadounidense rechazó comprar el asiento."
+  },
+  {
+   "seg": 33,
+   "funcion": "escalada",
+   "que_pasa": "Celebra simbólicamente con tazas la victoria de Abdul El-Sayed en Michigan."
+  },
+  {
+   "seg": 42,
+   "funcion": "remate",
+   "que_pasa": "Grita triunfante junto a sus colaboradores que 'lo consiguieron'."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 46,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Enérgica, apasionada y con tono de comentarista deportivo."
+ },
+ "recursos": [
+  "Tazas de atrezo conmemorativas",
+  "Pantalla partida con colaboradores",
+  "Texto en pantalla destacando al protagonista"
+ ],
+ "tono": "Triunfal, combativo y apasionado",
+ "remate": "We got 'em!",
+ "que_comentan": "Celebraciones de la victoria, análisis del impacto del dinero en las elecciones y reacciones a la derrota de Mike Rogers.",
+ "formula": "Gancho hiperventilado y deportivo sobre una derrota política -> desglose del gasto millonario fallido -> celebración festiva en directo del triunfo.",
+ "por_que_funciono": "Combina la emoción de un evento deportivo con un resultado político muy deseado por su audiencia, utilizando un lenguaje hiperbólico y una puesta en escena eufórica.",
+ "chicanas": [
+  {
+   "texto": "Down goes Mike Rogers! Down goes Mike Rogers! Down goes Mike Rogers!",
+   "autor": "Cenk Uygur",
+   "blanco": "Mike Rogers",
+   "minuto": "0:00",
+   "contexto": "Anunciando la derrota del candidato republicano en las elecciones.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Parodia la mítica narración de un nocaut de boxeo para ridiculizar y celebrar la derrota del rival político."
+  },
+  {
+   "texto": "They wasted over $39 million in this race",
+   "autor": "Cenk Uygur",
+   "blanco": "El PAC de Mike Rogers",
+   "minuto": "0:11",
+   "contexto": "Criticando la campaña y el gasto desmedido de los comités de acción política.",
+   "tipo": "dato_letal",
+   "por_que_funciona": "Utiliza una cifra millonaria exacta para enfatizar el fracaso y el despilfarro de los rivales."
+  }
+ ],
+ "transcripcion": "[0:00] Down goes Mike Rogers! Down goes Mike Rogers! Down goes Mike Rogers! And on top of that, [0:06] down goes A-PAC! Down goes A-PAC! And down goes A-PAC! [0:11] They wasted over $39 million in this race. [0:16] And I I I love it. [0:17] I'm here for it. [0:18] And we're going to need one more of these, okay? [0:21] So, they tried to buy this seat and it didn't work. [0:26] The American people pushed back and they said, 'We're not interested. [0:29] We want an American representing us.' [0:31] So, yes, give it to me, brother. [0:33] One more mug, and the most important one for Abdul El-Sayed in Michigan. [0:39] Ladies and gentlemen, [0:41] we got him. [0:42] We got him. [0:43] We got him! [0:44] We got him! [0:45] We got him!",
+ "id": "G_K5KZkTwfM",
+ "canal": "TheYoungTurks",
+ "canal_id": "UC1yBKRuGpC1tSM73A0ZjYjQ",
+ "bando": "",
+ "titulo": "ABDUL EL-SAYED WINS!!!",
+ "fecha": "2026-11-04T07:24:48Z",
+ "vistas": 368703,
+ "likes": 20926,
+ "comentarios": 1207,
+ "dur": 47,
+ "formato": "corto",
+ "x": 8.6,
+ "x_debate": 0.72,
+ "url": "https://www.youtube.com/watch?v=G_K5KZkTwfM",
+ "analizado": "2026-12-11T06:28:25-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

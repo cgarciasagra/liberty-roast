@@ -1,0 +1,73 @@
+{
+ "tema": "Conflicto militar internacional y derribo de un avión F-16",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Breaking tonight, just getting word now of a US F-16 fighter jet going down",
+  "visual": "Título animado en 3D con las palabras 'BREAKING TONIGHT' en letras rojas y doradas sobre fondo blanco y rojo",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Introduce una noticia de última hora sobre un incidente militar de alto riesgo de forma inmediata y directa."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Presentación de la noticia de última hora con el presentador en el estudio y la gráfica de breaking news."
+  },
+  {
+   "seg": 3,
+   "funcion": "contexto",
+   "que_pasa": "El presentador detalla la información preliminar sobre el F-16 derribado en el Estrecho de Ormuz y el rescate del piloto."
+  },
+  {
+   "seg": 19,
+   "funcion": "prueba",
+   "que_pasa": "Imagen nocturna de la Casa Blanca mientras se discuten las implicaciones de seguridad nacional."
+  },
+  {
+   "seg": 29,
+   "funcion": "escalada",
+   "que_pasa": "Intervención de la corresponsal de seguridad nacional, Jennifer Griffin, analizando la posible acción iraní."
+  },
+  {
+   "seg": 108,
+   "funcion": "cierre",
+   "que_pasa": "Despedida del bloque de noticias y transición a la pantalla final de suscripción de Fox News."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 119,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Voz masculina de noticias firme, seria y profesional, complementada por corresponsal en estudio"
+ },
+ "recursos": [
+  "Gráficos animados de Breaking News",
+  "Zócalos informativos en pantalla",
+  "Conexión con corresponsal en set",
+  "B-roll de la Casa Blanca"
+ ],
+ "tono": "Urgente, serio, analítico e informativo",
+ "remate": "Be sure to like and subscribe for all the Fox News latest on YouTube",
+ "que_comentan": "Usuarios discutiendo las tensiones geopolíticas, la veracidad del incidente y la implicación de Irán en la región",
+ "formula": "Noticia de última hora internacional + análisis de corresponsal de seguridad nacional + impacto geopolítico",
+ "por_que_funciono": "Combina la urgencia de una alerta de última hora sobre un conflicto militar real con expertos en plató que explican las consecuencias estratégicas.",
+ "chicanas": [],
+ "transcripcion": "[0:00] Breaking tonight, just getting word now of a US F-16 fighter jet going down in the Strait of Hormuz. [0:12] This earlier today, we're being told by authorities that the pilot was rescued by a US drone boat. [0:19] This is from US officials saying a US F-16 crashed near the Strait of Hormuz. [0:27] Jennifer Griffin joining us again, our national security correspondent. [0:30] We're talking now about an Iranian action taking down a US F-16. [0:36] This is a significant development, Brett. [0:39] We still don't know what it was that brought it down, whether it was a missile, a drone, [0:43] but there's been a lot of activity over the Strait of Hormuz. [0:46] This is going to change the calculation of the president. [0:49] Fortunately, we can confirm with sources familiar that the pilot was rescued by a US Navy drone. [0:57] You'll remember that just about two months ago, a Seranic drone was used to rescue, uh, rescued down pilots. [1:06] And so this is something that we'll be looking closely at. [1:08] Okay, the breaking news again, a US F-16 shot down over the Strait of Hormuz. [1:13] Jen, thanks. We'll have back more details. [1:16] Be sure to like and subscribe for all the Fox News latest on YouTube and catch full shows streaming now on Fox One.",
+ "id": "uU-kzUNq7so",
+ "canal": "Fox News",
+ "canal_id": "UCXIJgqnII2ZOINSWNOGFThA",
+ "bando": "afin",
+ "titulo": "BREAKING: US F-16 downed near Strait of Hormuz, US official says",
+ "fecha": "2026-12-04T23:36:19Z",
+ "vistas": 615121,
+ "likes": 4065,
+ "comentarios": 1908,
+ "dur": 84,
+ "formato": "corto",
+ "x": 10.61,
+ "x_debate": 0.98,
+ "url": "https://www.youtube.com/watch?v=uU-kzUNq7so",
+ "analizado": "2026-12-11T06:29:05-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

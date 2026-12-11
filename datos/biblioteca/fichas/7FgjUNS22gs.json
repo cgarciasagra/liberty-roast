@@ -1,0 +1,78 @@
+{
+ "tema": "Terroristas en la universidad y parodia de acción",
+ "es_politico": false,
+ "gancho": {
+  "texto": "He didn't realize terrorists had taken over his college... (wait for it)",
+  "visual": "Un chico jugando videojuegos con auriculares mientras al fondo hay caos y alguien entra a una habitación.",
+  "tipo": "misterio",
+  "por_que_engancha": "Introduce una situación extrema combinada con un detalle cotidiano y absurdo que genera curiosidad inmediata."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Se presenta el título del video y la situación de un estudiante en su habitación gamer."
+  },
+  {
+   "seg": 5,
+   "funcion": "contexto",
+   "que_pasa": "El estudiante se quita los auriculares y ve cadáveres y peligro a su alrededor."
+  },
+  {
+   "seg": 20,
+   "funcion": "escalada",
+   "que_pasa": "Un terrorista armado entra al pasillo y busca objetivos."
+  },
+  {
+   "seg": 45,
+   "funcion": "giro",
+   "que_pasa": "El estudiante improvisa una trampa con líquido y ataca al terrorista."
+  },
+  {
+   "seg": 55,
+   "funcion": "remate",
+   "que_pasa": "El chico bromea con que debió ir a la escuela de oficios."
+  },
+  {
+   "seg": 56,
+   "funcion": "cierre",
+   "que_pasa": "Pantalla final con el título Run Hide Fight: Infidels y el logo de Daily Wire."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 59,
+  "cortes_por_10s": 4,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "narrador masculino dramático y diálogos de actores"
+ },
+ "recursos": [
+  "efectos de sonido de disparos",
+  "musica de tension cinematografica",
+  "superposicion de texto de gancho",
+  "cartel final de marca"
+ ],
+ "tono": "parodia de acción, humor negro y suspenso",
+ "remate": "I should have gone to a trade school.",
+ "que_comentan": "Usuarios comentando sobre la ironía de las escuelas de oficios versus la universidad y la comedia de acción.",
+ "formula": "Situación extrema de amenaza terrorista interrumpida por humor absurdo cotidiano y remate satírico.",
+ "por_que_funciono": "Combina la tensión de un thriller de acción escolar con una resolución cómica y un toque de autopromoción corporativa.",
+ "chicanas": [],
+ "transcripcion": "[0:00] Bro, there's no way you can hear my game through my headphones. [0:04] [0:18] Police. Open. [0:20] This is okay. [0:23] [0:27] Police. [0:41] You're starting it frozen? We're getting our asses kicked us here. [0:46] [0:55] I should have gone to a trade school.",
+ "id": "7FgjUNS22gs",
+ "canal": "The Daily Wire",
+ "canal_id": "UCaeO5vkdj5xOQHp4UmIN6dw",
+ "bando": "afin",
+ "titulo": "He knew exactly what to do... 🤯",
+ "fecha": "2026-09-25T14:37:12Z",
+ "vistas": 729655,
+ "likes": 16819,
+ "comentarios": 169,
+ "dur": 60,
+ "formato": "corto",
+ "x": 18.86,
+ "x_debate": 0.15,
+ "url": "https://www.youtube.com/watch?v=7FgjUNS22gs",
+ "analizado": "2026-12-11T06:29:16-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

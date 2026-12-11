@@ -1,0 +1,106 @@
+{
+ "tema": "Medios de comunicacion y crisis institucionales",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Fox News is in Doomsday mode",
+  "visual": "Presentador hablando a la camara con la pantalla de Fox News de fondo",
+  "tipo": "indignacion",
+  "por_que_engancha": "Genera curiosidad inmediata al contrastar el tono alarmista de un medio tradicional con una situacion cotidiana."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El creador presenta el tema principal con enfasis en el tono de Fox News."
+  },
+  {
+   "seg": 11,
+   "funcion": "contexto",
+   "que_pasa": "Se muestran fragmentos de transmisiones de Fox News sobre fallos tecnologicos y bancarios."
+  },
+  {
+   "seg": 34,
+   "funcion": "prueba",
+   "que_pasa": "Compilacion de diversos presentadores discutiendo las fallas de sistemas."
+  },
+  {
+   "seg": 115,
+   "funcion": "escalada",
+   "que_pasa": "Comentarios sobre planes de emergencia y falta de confianza gubernamental."
+  },
+  {
+   "seg": 136,
+   "funcion": "remate",
+   "que_pasa": "Critica a la gestion y anticuacion de los sistemas estatales."
+  },
+  {
+   "seg": 152,
+   "funcion": "cierre",
+   "que_pasa": "Peticion de transparencia y confianza al publico."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 155,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Narrador dinamico mezclado con clips de TV."
+ },
+ "recursos": [
+  "recortes de programas de television",
+  "pantalla dividida",
+  "capturas de noticias",
+  "texto superior destacado"
+ ],
+ "tono": "Critico e ironico",
+ "remate": "Just also, trust us enough to tell us the truth",
+ "que_comentan": "Debates sobre la fiabilidad de la tecnologia, reacciones a los fallos gubernamentales y analisis de los medios.",
+ "formula": "Tomar un evento mediatizado alarmista, contrastarlo con analisis critico y exponer contradicciones institucionales.",
+ "por_que_funciono": "Combina fragmentos de television real con una reaccion directa y cercana del creador, manteniendo ritmo constante y cuestionando la narrativa oficial.",
+ "chicanas": [
+  {
+   "texto": "What the hell is going on?!",
+   "autor": "Will Cain",
+   "blanco": "Situacion de fallos tecnologicos",
+   "minuto": "0:21",
+   "contexto": "Inicio de cobertura sobre fallos tecnicos multiples",
+   "tipo": "exageracion",
+   "por_que_funciona": "Usa lenguaje coloquial y alarmista para enganchar a la audiencia."
+  },
+  {
+   "texto": "The government is telling us everything's fine... doesn't seem like it",
+   "autor": "Jesse Watters",
+   "blanco": "Gobierno de EE.UU.",
+   "minuto": "0:43",
+   "contexto": "Discutiendo apagones y fallos en aeropuertos y bancos",
+   "tipo": "ironia",
+   "por_que_funciona": "Pone en duda la version oficial de forma directa y relatable."
+  },
+  {
+   "texto": "Why do we have a fifty-year-old system in the first place?",
+   "autor": "JD Vance",
+   "blanco": "Administracion FAA",
+   "minuto": "1:44",
+   "contexto": "Entrevista sobre fallos en el sistema de control aereo",
+   "tipo": "dato_letal",
+   "por_que_funciona": "Senala una falla estructural evidente que resulta indefendible."
+  }
+ ],
+ "transcripcion": "[0:00] Fox News is in Doomsday mode. I have never seen Fox like this. Well, at least when a Republican president, I've never seen Fox like this. Check this out. Listen to the MeidasTouch podcast for ongoing updates.\n[0:11] We start today with the question on everyone's mind. The question ringing throughout America, the same question we had yesterday. What the hell? Constant notifications about tech glitches, disruptions, outages. Why? What is happening?\n[0:30] What's going on? I mean, everything seems to be breaking down lately.\n[0:34] I think we're thoroughly being probed to see our reaction to all this. What are the chances of all this happening in the same couple weeks? Why is every computer on the fritz? The government's telling us everything's fine. Is it? Doesn't seem like it.\n[0:48] When you take this in conjunction with what happened in Microsoft, what happened with the FAA and the air traffic control system, now people are having problems accessing their bank account. You start to wonder, is this just all coincidental or is there something behind this?\n[1:02] I hope they're working behind the scenes to start blinking the lights at all these places because they know a lot more than they're telling us.\n[1:08] I believe in coincidence, John, but when they mount up to this number over a, you know, a short period of time like this, you have to be really suspicious.\n[1:15] I now have a family plan, and we've been stocking up. We now have weapons, we have bottled water, and we have peanut butter.\n[1:23] I have emergency food, I have emergency water, I have emergency medications and first aid. I have emergency self-defense tools, if you will.\n[1:33] Just tell us what's going on. We're growing up and up to take it.\n[1:36] Secretary Duffy's done an amazing job with this. Sometimes you have to work on a patchwork of solutions to keep a 50-year-old system up and running. Why do we have a 50-year-old system in the first place? We should have a new system and we need to rebuild it.\n[1:50] You guys have been in charge last two years. Why hasn't it gotten fixed?\n[1:52] Just also, trust us enough to tell us the truth.",
+ "id": "Ay80WOqva58",
+ "canal": "MeidasTouch",
+ "canal_id": "UC9r9HYFxEQOBXSopFS61ZWg",
+ "bando": "",
+ "titulo": "Fox in Doomsday Mode",
+ "fecha": "2026-11-17T21:58:21Z",
+ "vistas": 422685,
+ "likes": 27350,
+ "comentarios": 2423,
+ "dur": 115,
+ "formato": "corto",
+ "x": 4.5,
+ "x_debate": 1.14,
+ "url": "https://www.youtube.com/watch?v=Ay80WOqva58",
+ "analizado": "2026-12-11T06:28:04-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}
