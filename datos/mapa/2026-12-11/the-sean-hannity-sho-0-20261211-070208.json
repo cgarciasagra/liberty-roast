@@ -1,0 +1,74 @@
+{
+"id": "the-sean-hannity-sho-0-20261211-070208",
+"fecha": "2026-12-11T07:02:08-03:00",
+"programa": "The Sean Hannity Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Sean Hannity",
+"cuando": "December 11, 2026",
+"resumen": "Jason Chaffetz and guest Mike Howell discuss immigration statistics, deportation numbers under the Trump administration, transparency issues, and delays in border wall construction.",
+"hablantes": [
+"Jason Chaffetz (the host)",
+"Mike Howell (a guest)"
+],
+"argumentos": [
+{
+"tesis": "The Trump administration is not providing accurate or complete deportation data and has inflated numbers.",
+"quien": "Mike Howell",
+"postura": "pro_trump",
+"datos_citados": [
+"443,000 total ice returns or removals",
+"63,000 deportations",
+"2 million self-deported claim",
+"100,000 took the self-deportation check"
+]
+}
+],
+"momentos": [
+{
+"inicio": "07:13",
+"fin": "07:47",
+"quien": "Mike Howell",
+"cita": "That's absolutely right. So right when the Trump administration took over, they turned off the monthly reporting by ICE. And that monthly reporting was the raw data.",
+"tipo": "contradiction",
+"tema": "Trump administration withholding ICE monthly raw data",
+"por_que_explota": "Exposes potential lack of transparency within the Trump administration on immigration metrics.",
+"respuesta_posible": "Transparency shouldn't stop just because there's a new administration in charge.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 433.0,
+"fin_s": 467.0,
+"clip": "clip-the-sean-hannity-sho-0-20261211-0702-0"
+},
+{
+"inicio": "07:54",
+"fin": "08:12",
+"quien": "Mike Howell",
+"cita": "And then at one point in time, Secretary Noem claimed that 2 million illegal aliens had self-deported. And that just hasn't happened. And we asked and then sued for the information to prove that 2 million people are left.",
+"tipo": "exaggeration",
+"tema": "Disputed 2 million self-deportations claim",
+"por_que_explota": "Calls out absurd official statistics coming out of the Department of Homeland Security.",
+"respuesta_posible": "When government stats start looking like fantasy figures, accountability goes out the window.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 474.0,
+"fin_s": 492.0,
+"clip": "clip-the-sean-hannity-sho-0-20261211-0702-1"
+},
+{
+"inicio": "16:22",
+"fin": "16:45",
+"quien": "Jason Chaffetz",
+"cita": "If he would put as much emphasis on building the wall as he did the ballroom, guess what? That wall would be done. Would you agree that there's no doubt about that?",
+"tipo": "jab",
+"tema": "Criticism of border wall construction priorities",
+"por_que_explota": "Pokes fun at administration priorities, comparing slow wall building to white house projects.",
+"respuesta_posible": "Priorities matter, and the wall should always come first.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 982.0,
+"fin_s": 1005.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

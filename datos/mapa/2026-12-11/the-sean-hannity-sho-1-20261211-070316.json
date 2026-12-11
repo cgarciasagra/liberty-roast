@@ -1,0 +1,75 @@
+{
+"id": "the-sean-hannity-sho-1-20261211-070316",
+"fecha": "2026-12-11T07:03:16-03:00",
+"programa": "The Sean Hannity Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Sean Hannity",
+"cuando": "December 11, 2026",
+"resumen": "Jason Chaffetz fills in for Sean Hannity, discussing AI security with expert Brian Finch, national security, cyber threats, and Ohio Senator Bernie Moreno calling out Kroger over H-1B visas replacing American workers.",
+"hablantes": [
+"Jason Chaffetz (Host)",
+"Brian Finch (Guest)"
+],
+"argumentos": [
+{
+"tesis": "AI and cyber attacks are constantly accelerating and legacy systems cannot keep up",
+"quien": "Brian Finch",
+"postura": "pro_trump",
+"datos_citados": []
+},
+{
+"tesis": "Heavy government regulation on AI will only handcuff the US while adversaries like China use it unchecked",
+"quien": "Brian Finch",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "13:20",
+"fin": "13:47",
+"quien": "Brian Finch",
+"cita": "the enemy gets a vote. China gets a vote. Iran gets a vote. Russia, every other country gets a vote, too.",
+"tipo": "outrage",
+"tema": "Geopolitical tech race and regulations",
+"por_que_explota": "Frames AI regulation as a national security threat that hands the advantage to foreign adversaries like China.",
+"respuesta_posible": "While Washington argues over rules, Beijing is already weaponizing AI against us.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 800.0,
+"fin_s": 827.0,
+"clip": "clip-the-sean-hannity-sho-1-20261211-0703-0"
+},
+{
+"inicio": "17:54",
+"fin": "18:22",
+"quien": "Jason Chaffetz",
+"cita": "the grocery chain Kroger has given a big slapping in the face to American workers. Something like 3,000 people, they're kind of shedding off their payrolls in favor of trying to push for more H-1B visas.",
+"tipo": "outrage",
+"tema": "Kroger cutting jobs for H-1B visas",
+"por_que_explota": "Angers workers by highlighting corporate betrayal and mass layoffs favoring cheap foreign labor.",
+"respuesta_posible": "Corporate America claims to love the working class while laying off thousands for cheaper visas.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1074.0,
+"fin_s": 1102.0,
+"clip": "clip-the-sean-hannity-sho-1-20261211-0703-1"
+},
+{
+"inicio": "05:00",
+"fin": "05:40",
+"quien": "Brian Finch",
+"cita": "everything under attack all the time It not a question of when it not a question of if, it's a question of how often and how long has it been going on. But AI, SI, whatever you want to call it, it is absolutely accelerating.",
+"tipo": "stat",
+"tema": "AI and constant cyber attacks",
+"por_que_explota": "Exposes how vulnerable digital infrastructure is, making everyday listeners paranoid about constant hacking.",
+"respuesta_posible": "Big Tech unleashes the chaos, and the everyday American pays the price.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 300.0,
+"fin_s": 340.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
