@@ -1,0 +1,81 @@
+{
+"id": "breaking-points-2-20261211-182753",
+"fecha": "2026-12-11T18:27:53-03:00",
+"programa": "Breaking Points",
+"medio": "podcast",
+"bando": "neutral",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "Rep. Ro Khanna and Rep. Thomas Massie discuss cutting government spending, ending the war in Iran, reforming FISA, and Congressional corruption, leading to a fiery exchange about campaign transparency, stock trades, and their potential 2028 presidential runs.",
+"hablantes": [
+"Ro Khanna (Democratic Congressman)",
+"Thomas Massie (Republican Congressman)",
+"The Host"
+],
+"argumentos": [
+{
+"tesis": "The US government can lower inflation immediately by ending funding for the war in Iran.",
+"quien": "Ro Khanna",
+"postura": "anti_trump",
+"datos_citados": [
+"100 days"
+]
+},
+{
+"tesis": "Congressional leadership relies on billionaire donations and corporate PACs, creating a corrupt system.",
+"quien": "Thomas Massie",
+"postura": "neutral",
+"datos_citados": [
+"419 to four",
+"100 to nothing"
+]
+}
+],
+"momentos": [
+{
+"inicio": "11:41",
+"fin": "12:03",
+"quien": "Thomas Massie",
+"cita": "By the way, I'm glad I lost my election, frankly, at this point, I tell people if I hadn't lost, I'd be here another 20 years stroking out like McConnell at the podium. And I may we've got one more week left. I've been I've been threatening to introduce a term limit bill called three strokes and you're out.",
+"tipo": "humor",
+"tema": "Congressional term limits and health",
+"por_que_explota": "Blunt, dark humor mocking aging leadership like Mitch McConnell that goes viral instantly.",
+"respuesta_posible": "Highlight Massie's brutal honesty about geriatric politicians refusing to step down.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 701.0,
+"fin_s": 723.0,
+"clip": "clip-breaking-points-2-20261211-1827-0"
+},
+{
+"inicio": "02:42",
+"fin": "03:30",
+"quien": "Ro Khanna",
+"cita": "Well, I was furious that they continuing resolution passed with funding for the war for another hundred days. I mean, this is what drives people so mad at the unit party. They just had an election. We just had an election where the number one issue was the cost of food and gas.",
+"tipo": "outrage",
+"tema": "Uni-party funding war in Iran",
+"por_que_explota": "Outrages populist voters on both sides who hate establishment politicians for funding endless foreign wars despite campaign promises.",
+"respuesta_posible": "Play this clip to show how both parties ignore the anti-war mandate from voters.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 162.0,
+"fin_s": 210.0,
+"clip": "clip-breaking-points-2-20261211-1828-1"
+},
+{
+"inicio": "19:16",
+"fin": "20:30",
+"quien": "Ro Khanna",
+"cita": "Because I have been totally transparent about it. I don't trade stock. I don't own stock. My wife and I have never traded stock. My father-in-law came to this country with nothing... and he built a very successful as an immigrant, auto transmission business in Ohio.",
+"tipo": "confession",
+"tema": "Defending family stock trades",
+"por_que_explota": "Puts a progressive anti-corruption candidate on the defensive regarding massive family stock trading disclosures.",
+"respuesta_posible": "Call out the classic politician excuse when caught with thousands of stock trades in the family.",
+"nota": 9,
+"se_entiende_solo": false,
+"inicio_s": 1156.0,
+"fin_s": 1230.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,90 @@
+{
+"id": "breaking-points-3-20261211-182831",
+"fecha": "2026-12-11T18:28:31-03:00",
+"programa": "Breaking Points",
+"medio": "podcast",
+"bando": "neutral",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "Discussion on the potential 2028 Republican presidential primary, focusing on a possible proxy conflict between JD Vance and Marco Rubio, stoked by donor classes and shifting poll numbers.",
+"hablantes": [
+{
+"rol": "host",
+"nombre": "Crystal"
+},
+{
+"rol": "host",
+"nombre": "Emily"
+},
+{
+"rol": "host",
+"nombre": "Sagar"
+}
+],
+"argumentos": [
+{
+"tesis": "Marco Rubio is seriously considering a 2028 presidential run, creating friction with JD Vance.",
+"quien": "Emily",
+"postura": "neutral",
+"datos_citados": [
+"2027",
+"2028"
+]
+},
+{
+"tesis": "The Republican base still favors Trump's core policies despite shifting political winds.",
+"quien": "Sagar",
+"postura": "neutral",
+"datos_citados": [
+"2024"
+]
+}
+],
+"momentos": [
+{
+"inicio": "04:28",
+"fin": "05:07",
+"quien": "Emily",
+"cita": "Well, that's an earthquake because I would say so far the best story that's been written on this is from Saurabh Amari, actually in Unheard... basically everything that I also heard was captured by Saurabh in this story which is to say that there have been I guess there has been plotting by neocons hawks on the Republican donor side and in the power centers to create a proxy war between J Vance and Marco Rubio",
+"tipo": "announcement",
+"tema": "Rubio vs Vance 2028 proxy war",
+"por_que_explota": "Exposes establishment maneuvering and donor plotting to pit JD Vance and Marco Rubio against each other for 2028, outraging populists.",
+"respuesta_posible": "Highlight how the donor class is already trying to sabotage populist gains by pushing neocons.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 268.0,
+"fin_s": 307.0,
+"clip": "clip-breaking-points-3-20261211-1828-0"
+},
+{
+"inicio": "10:12",
+"fin": "11:20",
+"quien": "Emily",
+"cita": "I think also part of it is that J.D. Vance is being hit from all kinds of different angles, like the super anti-establishment Republicans don't trust him because he comes from Teal World and the super hawkish Republicans don't trust him because he seems to be opposed to the Iran war... so he is in a squeeze from so many different directions.",
+"tipo": "fight",
+"tema": "JD Vance caught in political squeeze",
+"por_que_explota": "Presents a harsh breakdown of why the base is skeptical of Vance, frustrating both populist and establishment factions.",
+"respuesta_posible": "Break down how the vice presidency becomes a trap for anyone trying to inherit the MAGA mantle.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 612.0,
+"fin_s": 680.0,
+"clip": "clip-breaking-points-3-20261211-1828-1"
+},
+{
+"inicio": "16:19",
+"fin": "17:02",
+"quien": "Emily",
+"cita": "I completely agree with that. I don't know how you get. But the thing that I think the difference is that Marco Rubio sincerely will defend the Trump foreign policy and will sincerely defend this like hawkish approach to Iran and the entire Middle East, whereas Vance would be in a situation saying, well, you know, we just got creamed in the midterms.",
+"tipo": "contradiction",
+"tema": "Foreign policy contrast between Rubio and Vance",
+"por_que_explota": "Contrasts Rubio's unyielding hawkishness with Vance's defensive balancing act on Trump's foreign policy.",
+"respuesta_posible": "Expose the fundamental ideological fracture within the future right between interventionists and populists.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 979.0,
+"fin_s": 1022.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

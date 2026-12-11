@@ -1,0 +1,34 @@
+{
+"id": "breaking-points-5-20261211-182933",
+"fecha": "2026-12-11T18:29:33-03:00",
+"programa": "Breaking Points",
+"medio": "podcast",
+"bando": "neutral",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "The hosts discuss a successful fundraiser and feature audio of Crystal's college-aged daughter aggressively questioning Senator John Fetterman on Capitol Hill about FISA, drawing laughs and praise.",
+"hablantes": [
+"the host",
+"Crystal",
+"Ryan"
+],
+"argumentos": [],
+"momentos": [
+{
+"inicio": "03:31",
+"fin": "04:03",
+"quien": "a guest",
+"cita": "Is this another Hamas thing? No, it's not Hamas. It's about FISA. I'm wondering whether if it passes in the House, she would vote for it to be ratified in the Senate? Sorry, what? FISA? FISA, yeah. Oh, absolutely. We should pass it. Absolutely going to vote for that. It should have never elapsed. You don't think that is problematic when it comes to potentially spying on Americans without a warrant when they're communicating with people from foreign countries.",
+"tipo": "fight",
+"tema": "John Fetterman grilled on FISA renewal",
+"por_que_explota": "John Fetterman immediately jumps to assume a question is about Hamas and gets pressed on warrantless spying by a college intern, making him look clueless.",
+"respuesta_posible": "Even an intern can run circles around Fetterman on civil liberties.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 211.0,
+"fin_s": 243.0,
+"clip": "clip-breaking-points-5-20261211-1829-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

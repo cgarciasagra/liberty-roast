@@ -1,0 +1,59 @@
+{
+"id": "breaking-points-0-20261211-182636",
+"fecha": "2026-12-11T18:26:36-03:00",
+"programa": "Breaking Points",
+"medio": "podcast",
+"bando": "neutral",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "The hosts and author Garrison Lovely discuss the Lame Duck surveillance and FISA debates, Mike Johnson's sudden about-face, and Time's naming of Dario Amadei as Person of the Year amid questions over AI militarization and oversight.",
+"hablantes": [
+"Crystal (the host)",
+"Ryan (the host)",
+"Emily (the host)",
+"Garrison Lovely (guest)"
+],
+"argumentos": [
+{
+"tesis": "Lame duck Congress is trying to ram through unvetted FISA surveillance extensions before the public notices.",
+"quien": "Ryan",
+"postura": "neutral",
+"datos_citados": [
+"3 year renewal"
+]
+}
+],
+"momentos": [
+{
+"inicio": "14:50",
+"fin": "15:06",
+"quien": "a guest",
+"cita": "You sell to the US military. How many other militaries do you sell to? I don't know offhand, but our general our general policy is that you sell to democracy. You don't know how many militaries you sell your power to ISIS? I don't have a list of the customers in front of us, but I do know our policies.",
+"tipo": "contradiction",
+"tema": "AI military contracts and oversight",
+"por_que_explota": "It exposes top AI executives completely out of touch or evasive about who uses their lethal tech.",
+"respuesta_posible": "Big Tech wants to play god with AI while pretending they don't even know who they sell it to.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 890.0,
+"fin_s": 906.0,
+"clip": "clip-breaking-points-0-20261211-1826-0"
+},
+{
+"inicio": "07:00",
+"fin": "07:42",
+"quien": "Ryan",
+"cita": "Then he becomes Speaker of the House, and he's just kind of bulldozing everybody into approving the very things that he, throughout his career, had been against.",
+"tipo": "contradiction",
+"tema": "Mike Johnson's FISA hypocricy",
+"por_que_explota": "Calls out raw political hypocrisy on surveillance after gaining power.",
+"respuesta_posible": "Power corrupts principles overnight: watch Mike Johnson completely flip on the surveillance state.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 420.0,
+"fin_s": 462.0,
+"clip": "clip-breaking-points-0-20261211-1826-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
