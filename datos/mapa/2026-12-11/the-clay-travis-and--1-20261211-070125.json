@@ -1,0 +1,75 @@
+{
+"id": "the-clay-travis-and--1-20261211-070125",
+"fecha": "2026-12-11T07:01:25-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "Discussion on political dynamics, AOC's possible Senate run, the dangers of progressive policies in New York, and critical concerns regarding AI development, data centers, and Chinese space weapons.",
+"hablantes": [
+"the host",
+"a guest"
+],
+"argumentos": [
+{
+"tesis": "America must aggressively pursue AI and data center development domestically to avoid losing the tech war to China, despite climate and energy restrictions.",
+"quien": "a guest",
+"postura": "pro_trump",
+"datos_citados": []
+},
+{
+"tesis": "Progressive economic policies in blue cities and states lead to skyrocketing costs and government overreach.",
+"quien": "the host",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "06:39",
+"fin": "06:56",
+"quien": "a guest",
+"cita": "Let's just let's just throw the bone to the socialist wing. Let's put AOC in the Senate. You know, it'll it'll I think it'll spur up more interest. It'll be sexy. It'll be whatever. I think they look at it like that. I mean, I agree. I think it's incredibly dangerous. She's a woman who has very little self-awareness.",
+"tipo": "jab",
+"tema": "AOC Senate run criticism",
+"por_que_explota": "It directly attacks Alexandria Ocasio-Cortez's qualifications and portrays her potential rise as a dangerous gimmick by Democrats, outraging her supporters and delighting critics.",
+"respuesta_posible": "Highlight the contrast between celebrity politics and actual policy competence.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 399.0,
+"fin_s": 416.0,
+"clip": "clip-the-clay-travis-and--1-20261211-0701-0"
+},
+{
+"inicio": "16:49",
+"fin": "17:07",
+"quien": "a guest",
+"cita": "It's the same stupidity that we saw with climate change. It's like, let's throttle our economy and then expect anyone else to when they're not going to. We're going to throttle our own ability to build out AI and to control AI. Do you think China is going to do that? Absolutely not.",
+"tipo": "outrage",
+"tema": "AI data centers and China threat",
+"por_que_explota": "It exposes hypocrisy in environmental policies that hand a strategic advantage to China in the AI race, appealing strongly to nationalist and tech-focused voters.",
+"respuesta_posible": "Double down on energy independence and winning the AI race against Beijing.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1009.0,
+"fin_s": 1027.0,
+"clip": "clip-the-clay-travis-and--1-20261211-0701-1"
+},
+{
+"inicio": "13:41",
+"fin": "14:02",
+"quien": "the host",
+"cita": "Then, like, I think it was Monday, there was this story like, oh, China set off a weapon in space and nobody really talked about it. And I'm like, how are we not talking about this? And behind the scenes, there's all these articles that are like, you know, if China sets off this weapon in space, that's pretty much a disaster for us if they can shut down our satellites",
+"tipo": "stat",
+"tema": "China space weapon threat",
+"por_que_explota": "It reveals a major national security blind spot ignored by mainstream media, alarming listeners about satellite warfare and grid vulnerability.",
+"respuesta_posible": "Demand answers on why the media is silent while foreign powers target our critical infrastructure.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 821.0,
+"fin_s": 842.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
