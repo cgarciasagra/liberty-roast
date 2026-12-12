@@ -1,0 +1,70 @@
+{
+"id": "the-clay-travis-and--0-20261212-063928",
+"fecha": "2026-12-12T06:39:28-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "Clay Travis analyzes New York City's left-wing policies, high taxes, and crime, arguing that voting for progressive politicians like Mamdani is an emotional, self-defeating reaction that drives high earners and businesses away to states like Florida and Tennessee.",
+"hablantes": [
+"Clay Travis (The host)"
+],
+"argumentos": [
+{
+"tesis": "Progressive economic and criminal justice policies in New York City are destroying the local economy and driving productive citizens away.",
+"quien": "Clay Travis",
+"postura": "pro_trump",
+"datos_citados": [
+"60%"
+]
+}
+],
+"momentos": [
+{
+"inicio": "03:36",
+"fin": "04:12",
+"quien": "the host",
+"cita": "He's already back on the streets. You can, in a Brooklyn hospital, and he's already been arrested, by the way, this guy, no surprise, two prior violent attacks on innocent people. What do you think the odds are that he's going to assault a fourth person? I would put them at 100%.",
+"tipo": "outrage",
+"tema": "Repeat offender released in NYC",
+"por_que_explota": "Furious outrage over soft-on-crime bail policies allowing violent criminals back onto the streets immediately.",
+"respuesta_posible": "Highlight the total failure of progressive criminal justice reform and ask when voters will say enough is enough.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 216.0,
+"fin_s": 252.0,
+"clip": "clip-the-clay-travis-and--0-20261212-0639-0"
+},
+{
+"inicio": "08:53",
+"fin": "09:20",
+"quien": "the host",
+"cita": "What you're doing when you're electing Mamdani is you're punching a wall. You're kicking a wall. You're lashing out angrily over your situation, and you're engaging in behavior that's actually going to make your situation worse.",
+"tipo": "jab",
+"tema": "Voters punching the wall with socialism",
+"por_que_explota": "Mocking young progressive voters for making irrational, self-destructive economic choices out of anger.",
+"respuesta_posible": "Use this metaphor as a hook for reels addressing young urban voters choosing socialism out of frustration.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 533.0,
+"fin_s": 560.0,
+"clip": "clip-the-clay-travis-and--0-20261212-0639-1"
+},
+{
+"inicio": "10:48",
+"fin": "11:20",
+"quien": "the host",
+"cita": "Think about this. I'm going to work full time, seven days a week with all the jobs that I have, and I'm going to give my family 40% of what I make, and the city and the state and the federal government are going to take 60% of what I make?",
+"tipo": "stat",
+"tema": "Extremely high tax burden in New York",
+"por_que_explota": "Outrages taxpayers by exposing the sheer confiscatory nature of high-tax progressive governance.",
+"respuesta_posible": "Show the math of high tax states versus zero income tax states like Florida and Tennessee.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 648.0,
+"fin_s": 680.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

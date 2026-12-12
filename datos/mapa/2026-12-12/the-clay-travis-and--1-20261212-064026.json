@@ -1,0 +1,82 @@
+{
+"id": "the-clay-travis-and--1-20261212-064026",
+"fecha": "2026-12-12T06:40:26-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "Clay Travis blasts New York City Mayor Mamdani for rejecting Trump's offer of National Guard help for the subway, highlighting crime and rising taxes, and interviews Brecca Stoll about a 'Tax the Rich' rally.",
+"hablantes": [
+"Clay Travis (Host)",
+"Ethan (Show worker / caller)",
+"Brecca Stoll (The Daily Wire)"
+],
+"argumentos": [
+{
+"tesis": "Federal and state partnerships dramatically reduce violent crime in major cities.",
+"quien": "Clay Travis",
+"postura": "pro_trump",
+"datos_citados": [
+"274 murders in Washington D.C. in 2023",
+"127 murders in Washington D.C. under Trump's first full year",
+"90 murders this year in Washington D.C."
+]
+},
+{
+"tesis": "High tax rates in liberal cities incentivize high earners and businesses to flee.",
+"quien": "Clay Travis",
+"postura": "pro_trump",
+"datos_citados": [
+"Top marginal tax rate close to 60% in New York City"
+]
+}
+],
+"momentos": [
+{
+"inicio": "17:51",
+"fin": "18:41",
+"quien": "Brecca Stoll",
+"cita": "When I talked to the attendees there, you know, I thought we were going to get to that question. Like, how much can we tax them before they leave? But we stayed stuck on how much we should tax them. Maybe, you know, it should be 50 percent. Then I told them, oh, we already take 50 percent. Then they're like, maybe 75, maybe 90. The only thing they know is that Elon Musk has a lot of money and they want some of it.",
+"tipo": "contradiction",
+"tema": "Economic illiteracy at tax-the-rich rally",
+"por_que_explota": "Mocks the economic ignorance of far-left activists, driving viral comments about socialist tax policies.",
+"respuesta_posible": "Reel this exchange with bold captions showing the shifting, absurd tax percentages demanded by protesters.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 1071.0,
+"fin_s": 1121.0,
+"clip": "clip-the-clay-travis-and--1-20261212-0640-0"
+},
+{
+"inicio": "01:25",
+"fin": "02:27",
+"quien": "Clay Travis",
+"cita": "Mayor Mamdani has rejected President Trump's offer to surge National Guard troops and ensure that the New York City subway system is as safe as it possibly can be. [...] given that we are at a 30-year high for violent crime on the subway, [...] including 10 murders on the subway so far this year.",
+"tipo": "outrage",
+"tema": "Mamdani rejects National Guard on subways",
+"por_que_explota": "Outrages conservatives and law-and-order advocates by framing leftist mayors as prioritizing ideology over citizens' safety.",
+"respuesta_posible": "Play the clip of Mamdani rejecting help side-by-side with NYC subway crime stats to prove liberal hypocrisy.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 85.0,
+"fin_s": 147.0,
+"clip": "clip-the-clay-travis-and--1-20261212-0640-1"
+},
+{
+"inicio": "07:05",
+"fin": "08:04",
+"quien": "Ethan",
+"cita": "This guy who smells like an absolute bag of trash, who happens to be black and six foot five, a tone 200 pounds... starts causing mayhem... an old guy 50 year old guy who said what are you doing and the black guy smacked him on the head and he said what are you gonna do about it and the guy didn't do anything about it and everybody looked around like it felt like it was a terrorist you know among us",
+"tipo": "fight",
+"tema": "Eyewitness account of NYC subway chaos",
+"por_que_explota": "Gritty, real-world anecdote of urban decay and crime on public transit that drives massive engagement and fear.",
+"respuesta_posible": "Use this audio to contrast the sanitized official statements of NYC leadership with the terrifying reality on the ground.",
+"nota": 8,
+"se_entiende_solo": false,
+"inicio_s": 425.0,
+"fin_s": 484.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
