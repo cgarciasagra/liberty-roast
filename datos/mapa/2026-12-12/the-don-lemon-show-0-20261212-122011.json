@@ -1,0 +1,75 @@
+{
+"id": "the-don-lemon-show-0-20261212-122011",
+"fecha": "2026-12-12T12:20:11-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 12, 2026",
+"resumen": "Don Lemon interviews Democratic Congresswoman Ayanna Pressley on her recent health scare, the push to abolish ICE, progressive priorities in the new Congress, and US policy on Israel, highlighting her radical stance on defunding agencies and calling Netanyahu a war criminal.",
+"hablantes": [
+"Don Lemon (the host)",
+"Ayanna Pressley (a guest)"
+],
+"argumentos": [
+{
+"tesis": "ICE is a lawless, racist agency that must be defunded and completely dismantled.",
+"quien": "Ayanna Pressley",
+"postura": "anti_trump",
+"datos_citados": []
+},
+{
+"tesis": "US military aid to Israel should be cut, and Benjamin Netanyahu is a war criminal.",
+"quien": "Ayanna Pressley",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "04:27",
+"fin": "04:52",
+"quien": "Ayanna Pressley",
+"cita": "I'll never support, you know, plus ups for ICE funding. I mean, just to be clear, I've been in Congress now since 2018. I ran on a platform in 2018 to abolish ICE. I didn't need one more human or constitutional right to be violated, one more person to be harmed, much less killed to know that this was an agency that needed to be not just reined in, but defunded and dismantled",
+"tipo": "outrage",
+"tema": "Call to abolish and defund ICE",
+"por_que_explota": "Frightens conservative and border security voters by showcasing radical progressive plans to completely dismantle immigration enforcement.",
+"respuesta_posible": "Highlight how defunding ICE compromises national security and community safety just to appease the far-left fringe.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 267.0,
+"fin_s": 292.0,
+"clip": "clip-the-don-lemon-show-0-20261212-1220-0"
+},
+{
+"inicio": "18:04",
+"fin": "18:18",
+"quien": "Ayanna Pressley",
+"cita": "I have voted no and I would vote no. And Netanyahu is a war criminal. You know, it's committed crimes against humanity. This is a genocide. I don't have to take my word for it. The U.N. Special Committee says that Amnesty International says that the Human Rights Watch campaign says that.",
+"tipo": "outrage",
+"tema": "Accusing Netanyahu of war crimes and genocide",
+"por_que_explota": "Extremely polarizing rhetoric regarding a key US ally and foreign policy, angering moderate and pro-Israel viewers.",
+"respuesta_posible": "Call out the extreme anti-Israel rhetoric coming from progressive Democrats and their abandonment of key democratic allies.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1084.0,
+"fin_s": 1098.0,
+"clip": "clip-the-don-lemon-show-0-20261212-1220-1"
+},
+{
+"inicio": "01:57",
+"fin": "02:08",
+"quien": "Ayanna Pressley",
+"cita": "God isn't finished with me yet. I'm keeping my foot on the next of all these fascists and white supremacists, you know, and taking on anti-blackness and all the things every day.",
+"tipo": "exaggeration",
+"tema": "Rhetoric against political opponents",
+"por_que_explota": "Uses aggressive, divisive language framing political opponents as white supremacists and fascists.",
+"respuesta_posible": "Expose the endless smear tactics used by progressives who label anyone who disagrees with them as fascists.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 117.0,
+"fin_s": 128.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
