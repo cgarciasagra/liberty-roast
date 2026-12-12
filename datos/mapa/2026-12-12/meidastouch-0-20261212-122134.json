@@ -1,0 +1,60 @@
+{
+"id": "meidastouch-0-20261212-122134",
+"fecha": "2026-12-12T12:21:34-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "The host discusses Trump's administration, highlighting economic struggles, foreign policy failures, cyberattacks on government systems, and alleged misuse of inaugural funds for his presidential library.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "The Trump administration is failing economically while covering up domestic crises and government hacks.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"23 days",
+"5,000 illegal migrants with commercial trucking licenses",
+"$730 million healthcare fraud scheme",
+"$550 million in physical cash",
+"$170 million"
+]
+}
+],
+"momentos": [
+{
+"inicio": "13:21",
+"fin": "14:10",
+"quien": "the host",
+"cita": "The Trump inaugural fund for his inauguration moved $170 million to his library. By moved, you know, when there were laws, there was once a name for this, in my opinion, wire fraud, getting money for something and doing something else with that money.",
+"tipo": "outrage",
+"tema": "Inaugural fund transferred to presidential library",
+"por_que_explota": "It directly accuses Trump of financial corruption and illegal diversion of millions of dollars from inaugural funds.",
+"respuesta_posible": "Expose how donor money is being redirected into Trump's real estate projects instead of official events.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 801.0,
+"fin_s": 850.0,
+"clip": "clip-meidastouch-0-20261212-1221-0"
+},
+{
+"inicio": "06:13",
+"fin": "06:59",
+"quien": "the host",
+"cita": "the Trump regime flew roughly $550 million in physical cash on pallets into Caracas between at least July and September of 2026, taken from $12.26 billion in Venezuelan oil revenues.",
+"tipo": "stat",
+"tema": "Pallets of cash sent to Venezuela",
+"por_que_explota": "Alleges bizarre and illicit cash transport involving millions in foreign oil revenue, triggering outrage over foreign policy actions.",
+"respuesta_posible": "Highlight the shady logistics of flying cash on pallets while domestic programs face cuts.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 373.0,
+"fin_s": 419.0,
+"clip": "clip-meidastouch-0-20261212-1221-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
