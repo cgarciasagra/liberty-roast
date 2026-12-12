@@ -1,0 +1,73 @@
+{
+"id": "meidastouch-0-20261212-182311",
+"fecha": "2026-12-12T18:23:11-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "The host unleashes a furious critique against Melania Trump and her team for collaborating with Russian propaganda, selling overpriced Christmas ornaments and medallions, and clashing with Donald Trump's public remarks about her.",
+"hablantes": [
+"the host (MeidasTouch host)"
+],
+"argumentos": [
+{
+"tesis": "Melania Trump and her inner circle are acting as pawns and providing cover for Russian propaganda.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"$90",
+"$600",
+"23 days",
+"25 basis points"
+]
+}
+],
+"momentos": [
+{
+"inicio": "06:23",
+"fin": "06:54",
+"quien": "the host",
+"cita": "The ornaments are funding foster care. Like, what the hell? Like, do you think we're dumb? Do you think we're that gullible? It goes on to say she's the hardest working person. I know Beckman said she starts every day super early. She works seven days a week and holidays and hasn't taken a day off in years. People don't realize that.",
+"tipo": "outrage",
+"tema": "Melania's absurd claims about funding foster care with ornaments",
+"por_que_explota": "Mocks the blatant grift of selling $90 ornaments supposedly funding foster care, outraging viewers tired of political scam merchandise.",
+"respuesta_posible": "Expose the math behind the ornament sales and contrast it with real charity work.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 383.0,
+"fin_s": 414.0,
+"clip": "clip-meidastouch-0-20261212-1823-0"
+},
+{
+"inicio": "14:21",
+"fin": "14:56",
+"quien": "the host",
+"cita": "who are you? Who are you? Why? You're the son-in-law. Nobody appointed you. You're not the Secretary of State. You're a dummy. The hell are you? Why Melania? Why are these people in our lives? Why did this country let these snakes in?",
+"tipo": "outrage",
+"tema": "Jared Kushner playing diplomat and security architect",
+"por_que_explota": "Channels pure audience rage at nepotism and unelected family members meddling in foreign policy.",
+"respuesta_posible": "Remind viewers of Kushner's lack of official diplomatic status while meddling abroad.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 861.0,
+"fin_s": 896.0,
+"clip": "clip-meidastouch-0-20261212-1823-1"
+},
+{
+"inicio": "10:50",
+"fin": "11:14",
+"quien": "Donald Trump",
+"cita": "Melania is going to say a few words and she can say them better than anybody. She's a very difficult woman, but a brilliant woman and a wonderful. So now she's she they love everybody loves her. Everybody. You know, you can't have two stars in one family. This is not a good situation. This is not a good situation.",
+"tipo": "jab",
+"tema": "Donald Trump calling Melania a difficult woman",
+"por_que_explota": "Highlights the bizarre public dynamic between Donald and Melania Trump right before praising her as a star.",
+"respuesta_posible": "Play up the marital awkwardness for comedic and critical effect.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 650.0,
+"fin_s": 674.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
