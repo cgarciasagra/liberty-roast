@@ -1,6 +1,6 @@
 # Lo que aprendió Roasted by Liberty
 
-_Actualizado: 11/12/2026 20:50_
+_Actualizado: 12/12/2026 00:13_
 
 **Reels publicados:** 8 · **Reels por día ahora:** 3
 
@@ -82,8 +82,8 @@ _Actualizado: 11/12/2026 20:50_
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| leon | 2 | 51% |
 | diario | 3 | 51% |
+| leon | 2 | 51% |
 | pizarra | 1 | 50% |
 | neon | 1 | 49% |
 | alerta | 2 | 49% |
