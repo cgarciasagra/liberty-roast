@@ -1,0 +1,87 @@
+{
+"id": "the-hugh-hewitt-show-2-20261212-004653",
+"fecha": "2026-12-12T00:46:53-03:00",
+"programa": "The Hugh Hewitt Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Hugh Hewitt",
+"cuando": "December 11, 2026",
+"resumen": "Hugh Hewitt and Ben Domenech discuss the emerging 2028 Republican presidential primary landscape, focusing on J.D. Vance, Marco Rubio, Ron DeSantis, and Ted Cruz, and the rhetorical styles required for the modern political era.",
+"hablantes": [
+"Hugh Hewitt (the host)",
+"Ben Domenech (a guest)"
+],
+"argumentos": [
+{
+"tesis": "Marco Rubio's communication skills and stance against socialism make him a formidable potential 2028 candidate.",
+"quien": "Ben Domenech",
+"postura": "neutral",
+"datos_citados": [
+"694",
+"2026",
+"2016"
+]
+}
+],
+"momentos": [
+{
+"inicio": "11:24",
+"fin": "11:43",
+"quien": "Ben Domenech",
+"cita": "In the wake of this midterm election, I think a lot of Republicans really are actually concerned and angry and frustrated by the American acceptance of socialism. And we're not talking an exaggerated socialism. We're not talking about, you know, the old days, perhaps, when people use that term flippantly, an actual embrace of true socialism on the Democratic Party.",
+"tipo": "outrage",
+"tema": "Rise of socialism in the Democratic party",
+"por_que_explota": "It targets the base's deep-seated fears regarding the mainstreaming of far-left policies and Medicare for All.",
+"respuesta_posible": "Expose how mainstream Democrats have fully embraced radical economic policies.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 684.0,
+"fin_s": 703.0,
+"clip": "clip-the-hugh-hewitt-show-2-20261212-0046-0"
+},
+{
+"inicio": "05:51",
+"fin": "06:10",
+"quien": "Hugh Hewitt",
+"cita": "Tell me what you think. This is going to – the week of December 7, 2026 is either the beginning of the Rubio draft movement or a little interesting interregnum in the march of J.D. Vance to the vice – to the presidential nomination.",
+"tipo": "announcement",
+"tema": "The 2028 Republican primary race",
+"por_que_explota": "It signals an early intra-party battle between the Rubio boom and Vance's presumptive frontrunner status, infuriating loyalists of both camps.",
+"respuesta_posible": "Highlight how the media is already trying to fracture the MAGA coalition years before 2028.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 351.0,
+"fin_s": 370.0,
+"clip": "clip-the-hugh-hewitt-show-2-20261212-0046-1"
+},
+{
+"inicio": "07:15",
+"fin": "07:40",
+"quien": "Ben Domenech",
+"cita": "I am very dubious of that notion because I actually think that what it does is it causes a number of questions that emerge not just about what his policies are going to be, but about what he means by certain things.",
+"tipo": "jab",
+"tema": "Critique of JD Vance's early moves",
+"por_que_explota": "It openly questions J.D. Vance's readiness and strategic positioning post-midterms, provoking online debate among conservatives.",
+"respuesta_posible": "Vance's team needs to clarify policy positions before the establishment starts picking him apart.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 435.0,
+"fin_s": 460.0
+},
+{
+"inicio": "15:15",
+"fin": "15:37",
+"quien": "Hugh Hewitt",
+"cita": "Ben, effortless eloquence is not very, it's pretty hard to find. And from the first time I met him in a radio studio in Irvine, Marco Rubio's had this effortless eloquence.",
+"tipo": "jab",
+"tema": "Praising Marco Rubio's speaking skills",
+"por_que_explota": "It elevates Rubio's rhetorical talent while implicitly contrasting it with other potential 2028 contenders, stirring the pot among fans.",
+"respuesta_posible": "Eloquence is great, but policy results and populist connection matter more to the base.",
+"nota": 7,
+"se_entiende_solo": true,
+"inicio_s": 915.0,
+"fin_s": 937.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

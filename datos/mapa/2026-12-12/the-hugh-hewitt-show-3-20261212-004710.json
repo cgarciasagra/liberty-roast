@@ -1,0 +1,70 @@
+{
+"id": "the-hugh-hewitt-show-3-20261212-004710",
+"fecha": "2026-12-12T00:47:10-03:00",
+"programa": "The Hugh Hewitt Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Hugh Hewitt",
+"cuando": "December 11, 2026",
+"resumen": "Hugh Hewitt discusses with guest Ben Domenech the state of the Republican Congress, failed legislative strategies like the SAVE Act and the Epstein discharge petition, and criticisms of Kristi Noem's deportation policies during the midterm elections.",
+"hablantes": [
+"Hugh Hewitt (the host)",
+"Ben Domenech (a guest)",
+"Tarzana Joe (a guest)"
+],
+"argumentos": [
+{
+"tesis": "Republican leadership wasted opportunities and pursued unrealistic legislation like the SAVE Act and grandstanding stunts.",
+"quien": "Hugh Hewitt",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "02:18",
+"fin": "03:00",
+"quien": "the host",
+"cita": "This makes me uncomfortable with Mike Lee and everyone else who brought up the SAVE Act because it was never going to pass. The majority in the Senate conference want the filibuster. It was never going to pass. Was it responsible for them to bring that forward when it was never going to pass, but the Republican grassroots never, ever believed it.",
+"tipo": "contradiction",
+"tema": "SAVE Act and Republican strategy",
+"por_que_explota": "Exposes conservative lawmakers pushing impossible bills just for show, outraging grassroots voters who were misled.",
+"respuesta_posible": "Call out politicians who prioritize viral talking points over actual legislative wins.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 138.0,
+"fin_s": 180.0,
+"clip": "clip-the-hugh-hewitt-show-3-20261212-0047-0"
+},
+{
+"inicio": "04:36",
+"fin": "05:01",
+"quien": "the host",
+"cita": "And Mike Lawler, he cost people the job with the discharge petition on the stupid Epstein bill. And I'm happy to call it a stupid Epstein bill forever because we should never break the grand jury seal. And we did it. And he grandstanded on the discharge petition. I don't want him at the end. I don't want him back in politics.",
+"tipo": "outrage",
+"tema": "Epstein bill discharge petition",
+"por_que_explota": "Attacks a fellow Republican over a popular transparency measure, which will anger populists who demand file releases.",
+"respuesta_posible": "Highlight how establishment figures try to bury accountability and protect institutional secrecy.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 276.0,
+"fin_s": 301.0,
+"clip": "clip-the-hugh-hewitt-show-3-20261212-0047-1"
+},
+{
+"inicio": "06:43",
+"fin": "07:05",
+"quien": "the host",
+"cita": "The deportation policy that Christine Noem ran was a disaster in the states, a disaster, because we weren't deporting hardened criminals. We were deporting moms and dads and people who were not a threat to the community. Do we think Kristi Noem gets a share of the blame for this?",
+"tipo": "critique",
+"tema": "Deportation policy and Kristi Noem",
+"por_que_explota": "Directly criticizes a high-profile right-wing figure's immigration execution, sparking debate among immigration hardliners.",
+"respuesta_posible": "Push back on the narrative that targeting family members is bad policy when enforcing the law.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 403.0,
+"fin_s": 425.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

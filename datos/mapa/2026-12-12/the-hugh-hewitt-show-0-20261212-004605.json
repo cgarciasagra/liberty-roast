@@ -1,0 +1,81 @@
+{
+"id": "the-hugh-hewitt-show-0-20261212-004605",
+"fecha": "2026-12-12T00:46:05-03:00",
+"programa": "The Hugh Hewitt Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Hugh Hewitt",
+"cuando": "December 11, 2026",
+"resumen": "Hugh Hewitt discusses congressional gridlock and the defense budget with outgoing Senator Dan Sullivan, and later explores the rapid and alarming advancements in AI, recursive self-improvement, and brain science with John Ellis.",
+"hablantes": [
+"Hugh Hewitt (the host)",
+"Dan Sullivan (Senator)",
+"John Ellis (Guest)"
+],
+"argumentos": [
+{
+"tesis": "Democrats are threatening national security by blocking defense authorization and supplemental funding.",
+"quien": "Dan Sullivan",
+"postura": "pro_trump",
+"datos_citados": [
+"65 years in a row"
+]
+},
+{
+"tesis": "Artificial intelligence is rapidly approaching a point of full recursive self-improvement where machines write their own code.",
+"quien": "John Ellis",
+"postura": "neutral",
+"datos_citados": [
+"6 to 12 months",
+"50%"
+]
+}
+],
+"momentos": [
+{
+"inicio": "13:30",
+"fin": "14:31",
+"quien": "John Ellis",
+"cita": "They're talking about somewhere between six to 12 months where the AI is going to be fully recursive self-improvement. So 100% of the code of the next model, let's say, of open AI will be written by the machine. And at that point, you know, these people who are very, very knowledgeable... I can't tell you the level of panic amongst the people who are involved, deeply involved in the safety issue. They are freaked out.",
+"tipo": "stat",
+"tema": "AI recursive self-improvement and expert panic",
+"por_que_explota": "It terrifies listeners by suggesting that AI will soon code itself entirely outside of human control, causing panic among experts.",
+"respuesta_posible": "Highlight how tech oligarchs are hurtling towards an uncontrollable AI singularity while regulators sleep.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 810.0,
+"fin_s": 871.0,
+"clip": "clip-the-hugh-hewitt-show-0-20261212-0046-0"
+},
+{
+"inicio": "03:22",
+"fin": "04:04",
+"quien": "Dan Sullivan",
+"cita": "And right now, if the NDAA doesn't happen, it's going to be because of the Democrats. And look, Hugh, this is what I'm worried about, that this is kind of the future we're looking at. Next year, we're going to have a House and a Senate that almost certainly is going to focus on gutting our defense budget",
+"tipo": "outrage",
+"tema": "Congress and defense budget funding failures",
+"por_que_explota": "It infuriates conservatives by accusing Democrats of planning to gut the military while China and Russia build up.",
+"respuesta_posible": "Expose how Washington politicians play chicken with national security while claiming to support our troops.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 202.0,
+"fin_s": 244.0,
+"clip": "clip-the-hugh-hewitt-show-0-20261212-0046-1"
+},
+{
+"inicio": "19:44",
+"fin": "20:21",
+"quien": "John Ellis",
+"cita": "I mean, I think there's more. I think the idea of privacy is gone, right? I don't think, I mean, I think Google knows as much about me as I do about myself. So it's There's certainly a way to people who have been in mental crises or who are prone to violence, have a criminal record, so on and so forth. I think that probably can be better anticipated than in the past.",
+"tipo": "confession",
+"tema": "Loss of privacy and predictive behavior",
+"por_que_explota": "It outrages citizens who value personal privacy by confirming that big tech knows everything about them and can predict behavior.",
+"respuesta_posible": "Call out big tech surveillance capitalism for completely destroying privacy under the guise of progress.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1184.0,
+"fin_s": 1221.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

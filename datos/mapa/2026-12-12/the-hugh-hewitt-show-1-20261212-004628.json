@@ -1,0 +1,57 @@
+{
+"id": "the-hugh-hewitt-show-1-20261212-004628",
+"fecha": "2026-12-12T00:46:28-03:00",
+"programa": "The Hugh Hewitt Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Hugh Hewitt",
+"cuando": "December 11, 2026",
+"resumen": "Hugh Hewitt y su invitado Matt Continetti discuten la política exterior de Trump hacia Irán, el estado de las facciones republicanas y el creciente impulso en torno a una posible candidatura presidencial de Marco Rubio para 2028.",
+"hablantes": [
+"Hugh Hewitt (the host)",
+"Matt Continetti (a guest)"
+],
+"argumentos": [
+{
+"tesis": "Marco Rubio is surging as a top contender for the 2028 Republican presidential nomination.",
+"quien": "Matt Continetti",
+"postura": "neutral",
+"datos_citados": [
+"leading Vice President Vance in primary polls"
+]
+}
+],
+"momentos": [
+{
+"inicio": "14:13",
+"fin": "14:55",
+"quien": "Hugh Hewitt",
+"cita": "And then the next night, last night at the Patriot Award for Fox News, a heckler or not a heckler, an enthusiast shouted out 28, and the crowd started to chant 28 to Marco Rubio, and he said, my cousin gets out of control sometimes. Do you sense that bubble swelling for Marco Rubio?",
+"tipo": "outrage",
+"tema": "Marco Rubio 2028 presidential buzz",
+"por_que_explota": "Generates excitement among Republican base supporters who are eager to see Marco Rubio jump into the 2028 race and challenge expectations.",
+"respuesta_posible": "Highlight the grassroots enthusiasm for Marco Rubio and question whether he is the true frontrunner for 2028.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 853.0,
+"fin_s": 895.0,
+"clip": "clip-the-hugh-hewitt-show-1-20261212-0046-0"
+},
+{
+"inicio": "15:02",
+"fin": "15:38",
+"quien": "Matt Continetti",
+"cita": "You see when Rubio spoke at times on the campaign trail with Trump in the past few months how the audience reacted to him. And you see it in the polls now where he's actually leading Vice President Vance in primary polls.",
+"tipo": "stat",
+"tema": "Marco Rubio leading JD Vance in polls",
+"por_que_explota": "Will spark intense debate among MAGA supporters and conservatives regarding the future leadership of the Republican party.",
+"respuesta_posible": "Examine how Marco Rubio is quietly overtaking JD Vance in early primary polling.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 902.0,
+"fin_s": 938.0,
+"clip": "clip-the-hugh-hewitt-show-1-20261212-0046-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
