@@ -1,0 +1,62 @@
+{
+ "tema": "Reflexión sobre los valores familiares y la verdadera riqueza más allá de lo material.",
+ "es_politico": false,
+ "gancho": {
+  "texto": "family of 12 children",
+  "visual": "Primer plano de una mujer con peinado voluminoso y rubio mirando hacia abajo pensativa con subtítulos en la parte inferior.",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Presenta inmediatamente una cifra grande y llamativa (familia de 12 hijos) que genera curiosidad sobre cómo era la vida en esas circunstancias."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Presenta el origen de una familia grande y pobre pero rica en lo importante."
+  },
+  {
+   "seg": 8,
+   "funcion": "contexto",
+   "que_pasa": "Desarrolla qué eran las cosas importantes para su familia (amor, valores, sencillez)."
+  },
+  {
+   "seg": 15,
+   "funcion": "cierre",
+   "que_pasa": "Cierra con una imagen idílica de la naturaleza y un paisaje rural que resume la vida de esfuerzo."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 21,
+  "cortes_por_10s": 7,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Voz en off femenina, pausada y emotiva."
+ },
+ "recursos": [
+  "fotos de archivo en blanco y negro",
+  "imágenes cinematográficas de paisajes rurales",
+  "texto animado palabra por palabra"
+ ],
+ "tono": "Nostálgico, reflexivo y emotivo.",
+ "remate": "from which we made our living.",
+ "que_comentan": "Comentarios elogiando la humildad, la sabiduría y la autenticidad de la oradora sobre los valores reales de la vida.",
+ "formula": "Gancho con dato familiar impactante + contraste entre pobreza material y riqueza de valores + cierre visual poético.",
+ "por_que_funciono": "Conecta emocionalmente con el espectador mediante un contraste fuerte entre la carencia material y la abundancia afectiva, apoyado por un archivo visual muy nostálgico.",
+ "chicanas": [],
+ "transcripcion": "[0:00] I'm from a family of 12 children, six girls and six boys. [0:03] Very poor as far as material things, but we had all the important things in life. [0:08] Well, what are the important things? [0:09] Well, the important things are things like a good mom and daddy, understanding and kindness, [0:13] a love for each other, a love for the Lord, and appreciation for the land from which we made our living.",
+ "id": "CdIGtfo60Zs",
+ "canal": "The Daily Wire",
+ "canal_id": "UCaeO5vkdj5xOQHp4UmIN6dw",
+ "bando": "afin",
+ "titulo": "The important things in life, according to Dolly 🕊",
+ "fecha": "2026-08-27T23:09:30Z",
+ "vistas": 500031,
+ "likes": 19123,
+ "comentarios": 101,
+ "dur": 22,
+ "formato": "corto",
+ "x": 12.93,
+ "x_debate": 0.13,
+ "url": "https://www.youtube.com/watch?v=CdIGtfo60Zs",
+ "analizado": "2026-12-12T03:06:02-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

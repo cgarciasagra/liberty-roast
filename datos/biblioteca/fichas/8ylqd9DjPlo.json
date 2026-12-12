@@ -1,0 +1,66 @@
+{
+ "tema": "Educación infantil y el uso de pantallas en la familia",
+ "es_politico": false,
+ "gancho": {
+  "texto": "We have made the decision no more screens for our two-and-a-half-year-old son",
+  "visual": "Mujer rubia hablando en un plató de televisión con un rótulo que dice 'KAROLINE LEAVITT'S NEW STRICT HOUSEHOLD RULE: ZERO SCREEN TIME FOR HER KIDS'",
+  "tipo": "conflicto",
+  "por_que_engancha": "Introduce una regla estricta y polémica sobre la crianza desde el primer segundo, generando curiosidad inmediata en los padres."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "La protagonista anuncia la prohibición total de pantallas para su hijo de dos años y medio."
+  },
+  {
+   "seg": 5,
+   "funcion": "prueba",
+   "que_pasa": "Explica que experimentaron con ver vídeos y notaron cambios drásticos en su comportamiento (berrinches)."
+  },
+  {
+   "seg": 27,
+   "funcion": "contexto",
+   "que_pasa": "Reconoce que es difícil de aplicar cuando hay otro hijo pequeño y mucho trabajo."
+  },
+  {
+   "seg": 38,
+   "funcion": "cierre",
+   "que_pasa": "Concluye que al mantenerse firmes, el niño ya no pide pantallas y ha desarrollado su imaginación."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 50,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Femenina, clara, de estilo entrevista televisiva"
+ },
+ "recursos": [
+  "rótulo de texto en pantalla",
+  "marca de agua de Fox News"
+ ],
+ "tono": "Cercano, firme y reflexivo",
+ "remate": "Una vez que tomas esa decisión y te mantienes firme, él ya no pregunta por ello y su imaginación crece.",
+ "que_comentan": "Debate sobre los límites de las pantallas en la infancia, apoyo a la postura de la madre y experiencias personales de otros padres.",
+ "formula": "Regla controversial de crianza + explicación de la causa (cambio de conducta) + beneficio final",
+ "por_que_funciono": "Toca un tema universal y de alta preocupación para los padres actuales, ofreciendo una solución clara basada en una experiencia personal directa.",
+ "chicanas": [],
+ "transcripcion": "[0:00] We have made the decision no more screens for our two-and-a-half-year-old son, and it we came to that decision after some experimentation with it. We would let him watch this YouTube truck show that he loved. We'd let him watch a Christmas movie, even if it was once a day or a few times a week. We noticed massive changes in his behavior. He would become whiny, he would want the TV all the time. He would stand in front of it and say, 'Mama, mama, TV, TV, TV,' until I would give it to him. And we finally said, 'Enough is enough, we totally cut it out.' It is tricky, especially when you have another child at home, which I do, when the baby's crying and he wants attention. I work, yep, and it's it's a lot, you know, and it can be hard. But once you make that decision and stay firm in it as a couple, as the mother and the father, he doesn't ask about it anymore. He entertains himself with his toys, his imagination is growing, and it's so fun to watch.",
+ "id": "8ylqd9DjPlo",
+ "canal": "Fox News",
+ "canal_id": "UCXIJgqnII2ZOINSWNOGFThA",
+ "bando": "afin",
+ "titulo": "‘Enough is enough’: Karoline Leavitt goes ZERO screen time",
+ "fecha": "2026-12-05T00:30:37Z",
+ "vistas": 492320,
+ "likes": 12685,
+ "comentarios": 735,
+ "dur": 50,
+ "formato": "corto",
+ "x": 8.5,
+ "x_debate": 0.47,
+ "url": "https://www.youtube.com/watch?v=8ylqd9DjPlo",
+ "analizado": "2026-12-12T03:05:54-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

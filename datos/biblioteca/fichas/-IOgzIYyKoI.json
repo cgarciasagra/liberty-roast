@@ -1,0 +1,77 @@
+{
+ "tema": "Cierre perimetral de la Casa Blanca",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Donald Trump is currently gating off the White House right now",
+  "visual": "Presentador hablando en primer plano con rótulos en pantalla sobre la Casa Blanca cercada.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Genera alarma inmediata al anunciar un bloqueo físico y de seguridad en la máxima sede del poder ejecutivo."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El presentador anuncia que Donald Trump está cerrando y cercando la Casa Blanca."
+  },
+  {
+   "seg": 5,
+   "funcion": "contexto",
+   "que_pasa": "Muestra imágenes de las vallas y explica los motivos de seguridad alegados por el Servicio Secreto."
+  },
+  {
+   "seg": 43,
+   "funcion": "prueba",
+   "que_pasa": "Lee el comunicado oficial del Servicio de Parques Nacionales que detalla las restricciones hasta fin de año."
+  },
+  {
+   "seg": 244,
+   "funcion": "cierre",
+   "que_pasa": "Concluye que el régimen de Trump se encuentra en 'modo búnker'."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 165,
+  "cortes_por_10s": 1,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Voz en off seria, enérgica y constante del presentador de MeidasTouch."
+ },
+ "recursos": [
+  "imágenes de archivo de las vallas",
+  "capturas del comunicado oficial",
+  "rótulos de texto destacados"
+ ],
+ "tono": "Crítico, urgente y de denuncia",
+ "remate": "It just seems that the Trump regime is in full bunker mode right now",
+ "que_comentan": "Debate sobre las medidas de seguridad, críticas a la administración y teorías sobre el aislamiento del presidente.",
+ "formula": "Noticia de última hora sobre medida de seguridad extrema + lectura de comunicado oficial + conclusión política punzante",
+ "por_que_funciono": "Combina una imagen impactante de la Casa Blanca blindada con un documento oficial que valida la alerta, apelando al morbo y la preocupación política.",
+ "chicanas": [
+  {
+   "texto": "it just seems that the Trump regime is in full bunker mode right now",
+   "autor": "Ben Meiselas",
+   "blanco": "Trump regime",
+   "minuto": "2:44",
+   "contexto": "Tras mostrar la ampliación del perímetro cercado alrededor de la Casa Blanca.",
+   "tipo": "ironia",
+   "por_que_funciona": "Usa el término 'régimen' y 'bunker mode' para ridiculizar y caracterizar al gobierno como autoritario y aislado."
+  }
+ ],
+ "transcripcion": "[0:00] Donald Trump is currently gating off the White House right now there is fencing going up all around the White House as the Trump regime has posted on the park service website that there is a major security event or they are very worried about some incident occurring. Secret Service is saying that the White House needs to be completely fenced off and that this emergency will last through the end of the year. They previously said that there was a temporary need for some fencing last month, but now they're saying they need more fencing all across the White House. I'll show you the fencing going up uh moments ago, more fencing going up around Lafayette Square and the White House. So here's the message that was just posted on the National Park Service website. It says Temporary Closure of Park Areas at Request of US Secret Service. Date Posted: 11/30/2026. At the request of the United States Secret Service and to ensure necessary safety and safety for the adjacent White House complex and its occupants, several designated areas of President's Park will be temporarily closed from approximately 12:00 a.m. on Tuesday, December 1, 2020, until approximately 11:59 p.m. on Thursday, December 21, 2026. For a closure map and more detailed information, please follow the link below. [1:23] And it basically shows the entire area surrounding the White House closed off by this fencing that's going up. And here's the thing, November there was a similar message, but more fencing is going up around the White House. On November 1st, we saw this message at the request of the United States Secret Service and to ensure the security and safety for the adjacent White House complex and its occupants, several designated areas of President's Park will be temporarily closed, it said for that month. But now they're extending it for another month and more fencing is going up right now then was there last month. Far more fencing is going up. [1:52] And here's what it says on the National ParksService.gov website. The park closure comes at the request of the United States Secret Service to provide necessary security and provide a perimeter with sufficient standoff distance to protect the White House Complex and those within it, and to provide necessary security and to protect the President and other protectees, visitors, and the White House during this time. Lesser restrictive measures will not suffice due to the Secret Service security-based assessment based on its assessment of sensitive intelligence that these park areas need to be kept kept clear. And then it just says a copy of the letter dated October 29, 2026 is attached and so now it is extending this uh period of time and it just seems that the Trump regime is in full bunker mode right now.",
+ "id": "-IOgzIYyKoI",
+ "canal": "MeidasTouch",
+ "canal_id": "UC9r9HYFxEQOBXSopFS61ZWg",
+ "bando": "",
+ "titulo": "White House ABRUPTLY Fenced Off Amid Security Concerns",
+ "fecha": "2026-12-01T03:47:10Z",
+ "vistas": 328825,
+ "likes": 21102,
+ "comentarios": 3979,
+ "dur": 168,
+ "formato": "corto",
+ "x": 3.5,
+ "x_debate": 2.41,
+ "url": "https://www.youtube.com/watch?v=-IOgzIYyKoI",
+ "analizado": "2026-12-12T03:05:32-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

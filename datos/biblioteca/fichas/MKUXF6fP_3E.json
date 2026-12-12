@@ -1,0 +1,97 @@
+{
+ "tema": "Discurso bizarro de Donald Trump sobre la piscina reflectante",
+ "es_politico": true,
+ "gancho": {
+  "texto": "\"the president took to the Lincoln Memorial Reflecting Pool to make his final case to the voters.\"",
+  "visual": "Donald Trump caminando hacia el atril frente a la piscina reflectante en un día nublado.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Genera curiosidad inmediata al mostrar un escenario inusual y anticipar un discurso político absurdo."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Presentación del presidente en el monumento."
+  },
+  {
+   "seg": 8,
+   "funcion": "prueba",
+   "que_pasa": "Fragmento del discurso original de Trump sobre sus promesas."
+  },
+  {
+   "seg": 15,
+   "funcion": "giro",
+   "que_pasa": "Reacción incrédula y cómica del presentador Jon Stewart."
+  },
+  {
+   "seg": 104,
+   "funcion": "escalada",
+   "que_pasa": "Continuación del discurso de Trump detallando la limpieza de la piscina."
+  },
+  {
+   "seg": 145,
+   "funcion": "remate",
+   "que_pasa": "Salida dramática y reflexiva de Jon Stewart."
+  },
+  {
+   "seg": 203,
+   "funcion": "cierre",
+   "que_pasa": "Conclusión cómica sobre la falta de inteligencia o simbolismo en el evento."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 160,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Narración en off combinada con la voz del presentador en estudio y el discurso original."
+ },
+ "recursos": [
+  "material de archivo",
+  "reacción en estudio",
+  "fotos de apoyo",
+  "capturas de pantalla con subtítulos en grande"
+ ],
+ "tono": "irónico",
+ "remate": "\"That was Donald Trump's 'I Had it Cleaned' speech, if you will.\"",
+ "que_comentan": "Los usuarios comentan sobre la bajeza del discurso y la brillante comedia de Jon Stewart al destriparlo.",
+ "formula": "Mostrar un discurso político insólito y contrastarlo inmediatamente con la reacción incrédula del comediante.",
+ "por_que_funciono": "Combina material real y bizarro con el comentario sarcástico y corporal de un presentador muy querido, amplificando el absurdo.",
+ "chicanas": [
+  {
+   "texto": "\"That is not possible. Dimensionally, in this realm. That- Now, dementia-ly, yes, that- that may be possible, but not- not dimensionally.\"",
+   "autor": "Jon Stewart",
+   "blanco": "Donald Trump",
+   "minuto": "0:27",
+   "contexto": "Comentando la afirmación de Trump sobre haber cumplido más promesas de las que hizo.",
+   "tipo": "ironia",
+   "por_que_funciona": "Usa el sarcasmo sobre el estado mental de Trump para ridiculizar una afirmación matemática imposible."
+  },
+  {
+   "xto": "\"The president of the United States on the day before the midterms, choosing to make a speech at the Reflecting Pool to talk about the Reflecting Pool.\"",
+   "autor": "Jon Stewart",
+   "blanco": "Donald Trump",
+   "minuto": "2:11",
+   "contexto": "Resumiendo lo absurdo del evento preelectoral.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Subraya la nimiedad del tema elegido por un presidente en un momento político crucial."
+  }
+ ],
+ "transcripcion": "[0:00] the president took to the Lincoln Memorial Reflecting Pool to make his final case to the voters. [0:08] I've kept every single promise I made except far more. I've actually kept far more promises than I made. [0:16] That is not possible. Dimensionally, in this realm. That- Now, dementia-ly, yes, that- that may be possible, but not- not dimensionally. [0:43] In the shadow of the Lincoln Memorial, with the echoes of Dr. King's 'I Have a Dream' speech, please lay out for the American people what you think is most important for them to know. [1:04] Today I'm thrilled to announce the official opening of the Lincoln Memorial Reflecting Pool. [1:12] In the world, it's almost as tall as two Empire State buildings. [1:16] So, we fixed the leaks, we resurfaced the bottom in a beautiful dark blue, very dark blue. [1:25] This is a- It's painted blue for purposes of- It was all rusted. [1:29] And we fixed the granite. [1:33] There were years here where you couldn't see any water. It was just algae. [1:36] And it had a bad aroma, to put it mildly. [1:39] This has been, this is a massive piece of- piece of pool. [1:45] Good night, everybody. [1:56] That is not AI. That was not artificial intelligence. That was not artificial intelligence, or really, I think you would agree, any kind of intelligence. [2:11] That was the president of the United States on the day before the midterms, choosing to make a speech at the Reflecting Pool to talk about the Reflecting Pool. [2:24] No symbolism, no metaphors, just straight up pool maintenance. [2:33] That was Donald Trump's 'I Had it Cleaned' speech, if you will.",
+ "id": "MKUXF6fP_3E",
+ "canal": "TheDailyShow",
+ "canal_id": "UCwWhs_6x42TyRM4Wstoq8HA",
+ "bando": "",
+ "titulo": "Jon weighs in on Trump's surreal \"I Had It Cleaned\" speech at The Lincoln Memorial Reflecting Pool",
+ "fecha": "2026-11-03T22:44:25Z",
+ "vistas": 4919741,
+ "likes": 188203,
+ "comentarios": 5406,
+ "dur": 160,
+ "formato": "corto",
+ "x": 8.03,
+ "x_debate": 1.12,
+ "url": "https://www.youtube.com/watch?v=MKUXF6fP_3E",
+ "analizado": "2026-12-12T03:05:49-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

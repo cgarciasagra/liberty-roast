@@ -1,0 +1,121 @@
+{
+ "tema": "Escándalo político e Impeachment",
+ "es_politico": true,
+ "gancho": {
+  "texto": "You see these two things, Jensen Huang, and the mass pardon announcement and commutation announcement that we saw today. You see them as related. Why?",
+  "visual": "Conductora hablando en estudio de CNN con gráfico de Ty Cobb y titular sobre impeachment",
+  "tipo": "pregunta",
+  "por_que_engancha": "Introduce directamente un conflicto y una relación sospechosa entre dos eventos importantes, generando curiosidad inmediata."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "La presentadora pregunta sobre la relación entre los indultos y el caso Huang."
+  },
+  {
+   "seg": 8,
+   "funcion": "prueba",
+   "que_pasa": "Ty Cobb explica por qué cree que Trump indultó a personas para proteger a Huang."
+  },
+  {
+   "seg": 15,
+   "funcion": "contexto",
+   "que_pasa": "Imágenes de archivo de Jensen Huang llegando y testificando en el Congreso."
+  },
+  {
+   "seg": 27,
+   "funcion": "escalada",
+   "que_pasa": "Cobb afirma que los indultos son una señal de protección y un enfoque transaccional."
+  },
+  {
+   "seg": 122,
+   "funcion": "remate",
+   "que_pasa": "Cobb concluye que si hay traición, el impeachment es inevitable y ya está en camino."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 93,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Doblaje de presentadora de noticias y entrevista a analista legal"
+ },
+ "recursos": [
+  "pantalla dividida",
+  "graficos informativos de CNN",
+  "material de archivo de Getty Images",
+  "subtitulos dinamicos"
+ ],
+ "tono": "Serio, investigativo y crítico",
+ "remate": "I think impeachment's on the way.",
+ "que_comentan": "Debate sobre la validez de los argumentos de Ty Cobb, críticas a la administración Trump y discusión sobre los indultos masivos.",
+ "formula": "Conectar un escándalo actual con una figura de alto perfil mediante una pregunta directa y un análisis legal contundente.",
+ "por_que_funciono": "Combina rostros reconocidos de medios masivos, material de archivo oficial y una narrativa de conspiración o corrupción que genera indignación y debate.",
+ "chicanas": [
+  {
+   "texto": "He lied through his teeth.",
+   "autor": "Ty Cobb",
+   "blanco": "Jensen Huang",
+   "minuto": "0:19",
+   "contexto": "Analizando el testimonio de Huang ante el Congreso.",
+   "tipo": "otra",
+   "por_que_funciona": "Usa una acusación directa y contundente de perjurio."
+  },
+  {
+   "texto": "If you can't impeach a president for treason, we should just take impeachment out off the table as a constitutional vehicle.",
+   "autor": "Ty Cobb",
+   "blanco": "Donald Trump",
+   "minuto": "1:26",
+   "contexto": "Hablando sobre la gravedad de las acciones de la administración en términos de seguridad nacional.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Lleva el argumento al extremo para enfatizar la urgencia del impeachment."
+  }
+ ],
+ "transcripcion": "[0:00] You see these two things, Jensen Huang, and the mass pardon announcement and commutation announcement that we saw today. You see them as related. Why?\n[0:08] Well, I think the I don't think it's any accident that Trump pardoned several people today because Huang was on the Hill, you know, doing things that I can't imagine any lawyer advised him to do. He lied through his teeth. He contradicted testimony that he gave two days ago. So I think the signal today with the mass pardons is a signal to Huang and his lawyers that I got your back. And I think that's, you know, that's typical of this president. It's typical the transactional approach that he takes to thing. I think we saw some, you know, fascinating stuff today. And, you know, just on the piece that you just did, the breaking news about his security clearance. If there's no there there as Trump allegedly assured the board and Vance allegedly assured assured the board, you know, then why did they revoke his clearance?\n[0:58] Why is Megaspeed on the restricted list now at Commerce? You know, none of this adds up. I think this is, well, today was fascinating because I think we saw the Republicans finally drop their complicit ways and actually engage in a search for the truth. I think the truth here does lead deeply into the Oval Office. I think we were sold out in terms of our national security.\n[1:22] I have I have said, as you know, for weeks now that I think treason, if you can't impeach a president for treason, we should just take impeachment out off the table as a constitutional vehicle. I think impeachment's on the way.",
+ "afirmaciones": [
+  {
+   "texto": "Trump pardoned several people today because Huang was on the Hill",
+   "quien": "Ty Cobb",
+   "minuto": "0:11",
+   "dato": "Indultos presidenciales anunciados el mismo día de la comparecencia",
+   "se_puede_contrastar": true,
+   "con_que": "Comunicados oficiales de la Casa Blanca sobre indultos y registros del Congreso"
+  },
+  {
+   "texto": "He contradicted testimony that he gave two days ago.",
+   "quien": "Ty Cobb",
+   "minuto": "0:21",
+   "dato": "Transcripciones de las audiencias en el Congreso",
+   "se_puede_contrastar": true,
+   "con_que": "Transcripciones oficiales de las declaraciones previas y actuales ante comités del Congreso"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "Los indultos masivos y el comportamiento de Huang están relacionados como una señal de protección presidencial.",
+   "quien": "Ty Cobb",
+   "datos_citados": [
+    "Coincidencia temporal entre los indultos y la comparecencia de Huang",
+    "Contradicciones en el testimonio ante el Congreso",
+    "Revocación de la autorización de seguridad"
+   ]
+  }
+ ],
+ "id": "ryFZJPfruBQ",
+ "canal": "CNN",
+ "canal_id": "UCupvZG-5ko_eiXAupbDfxWw",
+ "bando": "opositor",
+ "titulo": "Ex-Trump WH lawyer Ty Cobb: 'Impeachment is on the way' over Nvidia scandal",
+ "fecha": "2026-12-04T02:56:54Z",
+ "vistas": 478919,
+ "likes": 12145,
+ "comentarios": 805,
+ "dur": 95,
+ "formato": "corto",
+ "x": 11.19,
+ "x_debate": 0.76,
+ "url": "https://www.youtube.com/watch?v=ryFZJPfruBQ",
+ "analizado": "2026-12-12T03:06:10-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

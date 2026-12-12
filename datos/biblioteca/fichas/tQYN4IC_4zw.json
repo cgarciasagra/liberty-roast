@@ -1,0 +1,83 @@
+{
+ "tema": "Guerra e inflación",
+ "es_politico": true,
+ "gancho": {
+  "texto": "We entered a war against Iran on behalf of Israel.",
+  "visual": "Mujer rubia hablando seria frente a la cámara con fondo de bandera de EE.UU.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Ataca directamente con una afirmación geopolítica provocadora y polarizadora desde el primer segundo."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Afirma la entrada en una guerra por intereses extranjeros."
+  },
+  {
+   "seg": 3,
+   "funcion": "contexto",
+   "que_pasa": "Introduce la pregunta sobre la inflación tras el conflicto."
+  },
+  {
+   "seg": 7,
+   "funcion": "prueba",
+   "que_pasa": "Contraargumenta un panelista de CNN llamando incoherente la postura."
+  },
+  {
+   "seg": 21,
+   "funcion": "escalada",
+   "que_pasa": "La presentadora arremete contra los críticos y defiende su punto sobre el Estrecho de Ormuz."
+  },
+  {
+   "seg": 44,
+   "funcion": "giro",
+   "que_pasa": "Eleva el tono acusando de cobardía y complicidad moral a los líderes y medios."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 135,
+  "cortes_por_10s": 6,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Firme, indignada y acelerada"
+ },
+ "recursos": [
+  "Split screen de debate televisivo",
+  "Imágenes de archivo de portaaviones y misiles",
+  "Mapas explicativos",
+  "Textos en pantalla resaltados en rojo"
+ ],
+ "tono": "Indignado, confrontativo y crítico",
+ "remate": "Acusa a las élites de cobardía por apoyar la matanza de inocentes sin remordimiento.",
+ "que_comentan": "Debates encendidos sobre la política exterior de EE.UU., Israel y la inflación, con usuarios divididos entre apoyar la postura anti-guerra o tacharla de teoría conspirativa.",
+ "formula": "Gancho geopolítico incendiario + contraataque a un rival mediático + escalada de indignación moral",
+ "por_que_funciono": "Combina recortes rápidos de debates televisivos de alta tensión con un discurso sin filtros que apela directamente al bolsillo y la moral de la audiencia.",
+ "chicanas": [
+  {
+   "texto": "What happened to inflation immediately after that, bitch?",
+   "autor": "Ana Kasparian",
+   "blanco": "Opositores/analistas rivales",
+   "minuto": "0:03",
+   "contexto": "Cuestionando el impacto económico de la intervención.",
+   "tipo": "otra",
+   "por_que_funciona": "Usa un insulto directo y coloquial para romper el decoro televisivo y capturar la atención."
+  }
+ ],
+ "transcripcion": "[0:00] We entered a war against Iran on behalf of Israel. What happened to inflation immediately after that, bitch? What happened? [0:07] This is a very dangerous ad. It suggests that the reason that people can't pay for things in the grocery store is because United States is giving all this money to Israel. This is an example of anti-Jewish hate, and it should be taken down. [0:17] It's economic incoherence wrapped up in anti-Semitism. [0:21] We're not dumb. We're not dumb, that's the issue here. We are not stupid, we saw what happened. Disruptions in the Strait of Hormuz, a third of the world's fertilizer, which you need to grow food, transits through the Strait of Hormuz. You think those disruptions don't have an impact on the cost of food? But we're dumb, we're all dumb and we don't know what we're talking about. And Haley freaking Stevens, who like diddles herself to the thought of Israel in her dreams, is somehow smarter than we are. Okay. [0:44] Whatever, we live in hell. We live in a country that is occupied by Israeli interests, and they're attempting to gaslight us right now. And the most insulting thing, and I can't get past it, I can't get past it. I do see the modern State of Israel as modern-day Nazis, given the war crimes and atrocities that they have committed. Yet, we the American people are forced to bankroll their atrocities. We are complicit and implicated in their atrocities. [1:08] And someway, somehow, the most elite people in this country, the power players, the people in the media, make us out to be the immoral ones for not wanting our resources utilized in the butchering of innocent people in other countries. These people are insane, man. Nothing triggers me at this point more than cowardice. And there is a lot of cowardice in this country as it pertains to people in positions of power immediately caving to the worst individuals who are slaughtering innocents with no remorse. None.",
+ "id": "tQYN4IC_4zw",
+ "canal": "TheYoungTurks",
+ "canal_id": "UC1yBKRuGpC1tSM73A0ZjYjQ",
+ "bando": "",
+ "titulo": "Ana Kasparian CALLS OUT Pro-Israel Gaslighting",
+ "fecha": "2026-11-03T17:45:05Z",
+ "vistas": 223938,
+ "likes": 21040,
+ "comentarios": 2085,
+ "dur": 97,
+ "formato": "corto",
+ "x": 5.22,
+ "x_debate": 2.05,
+ "url": "https://www.youtube.com/watch?v=tQYN4IC_4zw",
+ "analizado": "2026-12-12T03:05:42-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

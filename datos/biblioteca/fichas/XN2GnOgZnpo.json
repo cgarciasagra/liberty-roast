@@ -1,0 +1,77 @@
+{
+ "tema": "Conflicto en Gaza y respuesta militar de Israel",
+ "es_politico": true,
+ "gancho": {
+  "texto": "As an American Jew, how can you continue to condone the actions of the Israeli government in the Gaza Strip?",
+  "visual": "Joven con gafas y gorra preguntando con micrófono en mano frente a un atril.",
+  "tipo": "pregunta",
+  "por_que_engancha": "Plantea una contradicción identitaria y moral directa que ataca al ponente en su propio terreno ideológico."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Un asistente pregunta a Ben Shapiro cómo justifica las acciones de Israel siendo judío estadounidense."
+  },
+  {
+   "seg": 6,
+   "funcion": "giro",
+   "que_pasa": "Shapiro interrumpe para corregir la premisa: no solo lo condona, lo celebra y aplaude."
+  },
+  {
+   "seg": 16,
+   "funcion": "prueba",
+   "que_pasa": "Argumenta citando las cifras del ataque de Hamás del 7 de octubre y justificando la legítima defensa."
+  },
+  {
+   "seg": 30,
+   "funcion": "remate",
+   "que_pasa": "Afirma que Israel tiene el mejor ratio de civiles frente a terroristas eliminados en la historia de la guerra urbana."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 41,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Voz de entrevistador y voz firme de Ben Shapiro"
+ },
+ "recursos": [
+  "Atributo de impacto visual de texto grande al centro",
+  "Aplauso exagerado insertado como reacción",
+  "Cortes rápidos de primer plano"
+ ],
+ "tono": "Confrontativo, firme, polémico",
+ "remate": "And it is not close.",
+ "que_comentan": "Debates divididos sobre la legitimidad de las acciones militares de Israel y la contundencia de la respuesta.",
+ "formula": "Pregunta desafiante de un crítico + Giro agresivo corrigiendo la postura + Argumento estadístico y moral contundente",
+ "por_que_funciono": "El contraste radical entre la pregunta incómoda del asistente y la respuesta sin complejos de Shapiro genera un alto nivel de polarización y retención.",
+ "chicanas": [
+  {
+   "texto": "I want to correct you. I don't just condone the actions of the Israeli Defense Forces and the Israeli government, I celebrate and laud them.",
+   "autor": "Ben Shapiro",
+   "blanco": "El asistente",
+   "minuto": "0:06",
+   "contexto": "Respuesta inmediata a la pregunta del estudiante sobre si condona las acciones de Israel.",
+   "tipo": "dato_letal",
+   "por_que_funciona": "Inverte totalmente la expectativa del oponente al pasar de la defensa a la celebración explícita."
+  }
+ ],
+ "transcripcion": "[0:00] As an American Jew, how can you continue to condone the actions of the Israeli government in the Gaza Strip? [0:06] I want to correct you. I don't just condone the actions of the Israeli Defense Forces and the Israeli government, I celebrate and laud them. [0:13] I'm not morally apathetic about what's happening. [0:16] On October 7th, Hamas launched the most deadly war on Jews since the Holocaust. They killed 1200 innocent people, they took 250 hostages. [0:23] It is not incumbent on the Israeli government to surrender just because terrorists are evil enough to hide behind civilians. [0:30] The Israeli government has gone through such extraordinary efforts not to kill civilians that it has managed the best civilian-to-terrorist kill ratio in the history of urban warfare, and it is not close.",
+ "id": "XN2GnOgZnpo",
+ "canal": "Ben Shapiro",
+ "canal_id": "UCnQC_G5Xsjhp9fEJKuIcrSw",
+ "bando": "afin",
+ "titulo": "What Hamas is doing is evil",
+ "fecha": "2026-10-09T16:30:01Z",
+ "vistas": 183541,
+ "likes": 8518,
+ "comentarios": 507,
+ "dur": 41,
+ "formato": "corto",
+ "x": 3.22,
+ "x_debate": 1.47,
+ "url": "https://www.youtube.com/watch?v=XN2GnOgZnpo",
+ "analizado": "2026-12-12T03:05:59-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

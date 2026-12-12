@@ -1,0 +1,71 @@
+{
+ "tema": "Hipocresía republicana y apoyo financiero a candidatos",
+ "es_politico": true,
+ "gancho": {
+  "texto": "So you've got Republicans railing against DEI, claiming that this is a return to meritocracy–",
+  "visual": "A close-up shot of a man with a beard and dark hair wearing a gray sweatshirt, looking directly into the camera against a blue tiled background.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Expone un doble estándar político y usa una postura crítica directa desde el primer segundo para captar la atención de la audiencia interesada en política."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El presentador introduce la contradicción entre el discurso de los republicanos contra la DEI y sus acciones."
+  },
+  {
+   "seg": 5,
+   "funcion": "contexto",
+   "que_pasa": "Explica cómo intentan rescatar a Darlene Graham para mantener un asiento en el Senado."
+  },
+  {
+   "seg": 15,
+   "funcion": "prueba",
+   "que_pasa": "Da el ejemplo del super PAC 'American Mission' y su financiación por parte de la industria tecnológica."
+  },
+  {
+   "seg": 33,
+   "funcion": "giro",
+   "que_pasa": "Introduce a la oponente demócrata Annie Andrews y destaca su cualificación."
+  },
+  {
+   "seg": 42,
+   "funcion": "cierre",
+   "que_pasa": "Pide donaciones para apoyar la campaña de Annie Andrews en Carolina del Sur y remite al link en su biografía."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 57,
+  "cortes_por_10s": 0,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Enérgica, directa y crítica."
+ },
+ "recursos": [
+  "Primer plano continuo",
+  "Subtitulos palabra por palabra resaltados"
+ ],
+ "tono": "Crítico, indignado y persuasivo",
+ "remate": "Check the link in my bio.",
+ "que_comentan": "Debates sobre la financiación de campañas, opiniones sobre los candidatos mencionados y llamados a la acción electoral.",
+ "formula": "Contraste político + Exposición de intereses ocultos + Llamado a la acción de donación local",
+ "por_que_funciono": "Conecta un tema nacional abstracto con una carrera electoral específica y local, movilizando a la audiencia a través de la indignación y la oportunidad de cambio.",
+ "chicanas": [],
+ "transcripcion": "[0:00] So you've got Republicans railing against DEI, [0:01] claiming that this is a return to meritocracy, [0:04] at the same time that they're all swooping in to rescue Darlene Graham [0:07] so she can hang onto her brother's Senate seat. [0:10] Why? [0:11] Because she will be a rubber stamp for the absolute worst policies. [0:13] For example, [0:15] there is a super PAC called American Mission [0:17] that's backed by the AI and tech industry. [0:19] They've spent $1.8 million supporting Darlene Graham. [0:23] They're not doing it out of the kindness of their hearts, [0:26] they're doing it because they'll be able to own her, [0:28] which means a refusal to regulate AI and these out-of-control data centers. [0:33] Now her opponent is Democrat Annie Andrews. [0:35] She is smart, she's qualified, she's a doctor. [0:38] This race is so tight, [0:39] but the momentum is on Annie's side. [0:42] Undecided voters in South Carolina are still in play, [0:43] so if you want to help reach them [0:46] in a pretty inexpensive market, I should add, [0:48] this isn't New York and California, but South Carolina, [0:50] then please donate to Annie Andrews [0:52] and help her pull off the biggest upset of this cycle. [0:55] Check the link in my bio.",
+ "id": "3clzp9W3frk",
+ "canal": "briantylercohen",
+ "canal_id": "UCQANb2YPwAtK-IQJrLaaUFw",
+ "bando": "",
+ "titulo": "HUGE update from South Carolina Senate race",
+ "fecha": "2026-10-30T18:00:41Z",
+ "vistas": 386931,
+ "likes": 24128,
+ "comentarios": 469,
+ "dur": 58,
+ "formato": "corto",
+ "x": 4.68,
+ "x_debate": 0.32,
+ "url": "https://www.youtube.com/watch?v=3clzp9W3frk",
+ "analizado": "2026-12-12T03:05:37-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}
