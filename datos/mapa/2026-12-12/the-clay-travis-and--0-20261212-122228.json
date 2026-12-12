@@ -1,0 +1,59 @@
+{
+"id": "the-clay-travis-and--0-20261212-122228",
+"fecha": "2026-12-12T12:22:28-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "Clay Travis discusses parenting, the rise of AI and wealth creation, and pushes back against socialist attacks on billionaires like Elon Musk and Jeff Bezos.",
+"hablantes": [
+"the host",
+"a caller"
+],
+"argumentos": [
+{
+"tesis": "America offers unprecedented wealth creation and technological opportunity for the younger generation.",
+"quien": "the host",
+"postura": "pro_trump",
+"datos_citados": [
+"Anthropic went public for nearly $2 trillion",
+"Anthropic created 5,000 millionaires",
+"Tesla reported more than $12.5 billion in U.S. income"
+]
+}
+],
+"momentos": [
+{
+"inicio": "16:04",
+"fin": "16:21",
+"quien": "the host",
+"cita": "What Democrats don't understand is the goal of government isn't to redistribute the wealth that we already have. It's to build more wealth than we can even conceive of",
+"tipo": "jab",
+"tema": "Capitalism vs socialism wealth creation",
+"por_que_explota": "It directly attacks socialist policies and champions American entrepreneurship, outraging left-wing critics.",
+"respuesta_posible": "Socialism wants to divide the pie; capitalism wants to bake a bigger one for everyone.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 964.0,
+"fin_s": 981.0,
+"clip": "clip-the-clay-travis-and--0-20261212-1222-0"
+},
+{
+"inicio": "06:13",
+"fin": "06:21",
+"quien": "the host",
+"cita": "He said, you only get them for 12 years. And that's going to sound kind of shocking.",
+"tipo": "stat",
+"tema": "Parenting advice from Lou Holtz",
+"por_que_explota": "It's a provocative take on parenting that challenges listeners' views on how early influence shapes teenagers.",
+"respuesta_posible": "Parents need to realize that the first 12 years dictate everything about how kids turn out.",
+"nota": 7,
+"se_entiende_solo": true,
+"inicio_s": 373.0,
+"fin_s": 381.0,
+"clip": "clip-the-clay-travis-and--0-20261212-1222-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

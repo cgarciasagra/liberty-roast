@@ -1,0 +1,77 @@
+{
+"id": "the-clay-travis-and--1-20261212-122254",
+"fecha": "2026-12-12T12:22:54-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "Clay Travis interviews Marissa Streit, CEO of PragerU, discussing education, financial literacy, and the rise of alternative learning platforms. Later, Clay reacts to a clip of Mayor Mamdani criticizing billionaires like Elon Musk and Jeff Bezos.",
+"hablantes": [
+"Clay Travis (Host)",
+"Marissa Streit (CEO of PragerU)"
+],
+"argumentos": [
+{
+"tesis": "The education industrial complex deliberately fails to teach basic economics and financial literacy.",
+"quien": "Marissa Streit",
+"postura": "neutral",
+"datos_citados": [
+"28 million unique visitors to our website last year"
+]
+},
+{
+"tesis": "Wealthy entrepreneurs and billionaires are public enemies who threaten progressive political movements.",
+"quien": "a guest",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "04:34",
+"fin": "05:07",
+"quien": "Marissa Streit",
+"cita": "Have you looked at the grades of eighth graders trying to even pass a basic literacy test? They can barely read. So basic economics, you know what? One has to wonder whether there is some nefarious agent that is trying to suppress young Americans from understanding financial literacy in order for the government to keep growing bigger and take and steal more and more of our money",
+"tipo": "outrage",
+"tema": "Public school failure and basic economics",
+"por_que_explota": "It directly attacks the public school system and suggests a deliberate attempt to keep citizens financially illiterate.",
+"respuesta_posible": "Expose how government-run schools fail basic literacy and financial education on purpose.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 274.0,
+"fin_s": 307.0,
+"clip": "clip-the-clay-travis-and--1-20261212-1222-0"
+},
+{
+"inicio": "07:54",
+"fin": "08:23",
+"quien": "Clay Travis",
+"cita": "a lot of young people are coming out of the COVID era when, frankly, people in positions of power lied to them about everything, took away their prom, took away their football season, didn't allow them to have normal adolescent lives, shut down their schools, shut down everything around them. and finding out who they can trust, to me, for young people in particular, is a huge part of what they're searching for.",
+"tipo": "outrage",
+"tema": "COVID lockdowns and loss of trust in authorities",
+"por_que_explota": "Reminds everyone of the devastating impact of lockdowns on youth and the total failure of public health officials.",
+"respuesta_posible": "Highlight the permanent damage lockdowns caused to trust in institutions.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 474.0,
+"fin_s": 503.0,
+"clip": "clip-the-clay-travis-and--1-20261212-1223-1"
+},
+{
+"inicio": "19:21",
+"fin": "20:16",
+"quien": "a guest",
+"cita": "They will include billionaires like Jeff Bezos... and trillionaires like Elon Musk, who will be terrified of what happens here in New York, because they know what we know, that when New York leads, the nation follows.",
+"tipo": "outrage",
+"tema": "Attacking successful entrepreneurs and billionaires",
+"por_que_explota": "Showcases left-wing politicians demonizing job creators and successful business leaders.",
+"respuesta_posible": "Mock socialist politicians who attack entrepreneurs while failing to run basic city services.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1161.0,
+"fin_s": 1216.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

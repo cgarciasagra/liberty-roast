@@ -1,0 +1,41 @@
+{
+"id": "the-clay-travis-and--2-20261212-122313",
+"fecha": "2026-12-12T12:23:13-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "The host discusses the immense value and economic impact of innovators like Elon Musk and Jeff Bezos, highlighting how their companies revolutionize daily life and pushing back against hostility from politicians in places like New York.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "Entrepreneurs like Elon Musk and Jeff Bezos drive immense economic value and improve everyday life through innovation, contrary to progressive political attacks.",
+"quien": "the host",
+"postura": "pro_trump",
+"datos_citados": [
+"40,000 deaths a year on the road"
+]
+}
+],
+"momentos": [
+{
+"inicio": "01:41",
+"fin": "02:14",
+"quien": "the host",
+"cita": "I actually would appreciate if Jeff Bezos would say OK New York City you coming after me. You know what? We just won't deliver to New York City anymore. I'm not going to allow Amazon to deliver because you're taxing us at an exorbitant rate. You think that our company is a net drain on American society. we'll just stop delivering presents. Basically, Amazon is Santa Claus. We'll just stop delivering presents for this holiday season.",
+"tipo": "exaggeration",
+"tema": "Amazon stopping deliveries to New York City",
+"por_que_explota": "It jokingly suggests cutting off progressives from Amazon, triggering reactions about urban reliance on free-market efficiency.",
+"respuesta_posible": "Let NYC try surviving one week without Amazon deliveries and watch the utopian rhetoric crumble.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 101.0,
+"fin_s": 134.0,
+"clip": "clip-the-clay-travis-and--2-20261212-1223-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
