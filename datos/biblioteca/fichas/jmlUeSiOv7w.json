@@ -1,0 +1,82 @@
+{
+ "tema": "La prohibición de importación de carne de Argentina por parte de China y su posterior adquisición por parte de EE.UU.",
+ "es_politico": true,
+ "gancho": {
+  "texto": "CHINA HAD BANNED BEEF IMPORTS FROM ARGENTINA ON THE BASIS OF HORMONES OR CHEMICALS IN THE MEAT",
+  "visual": "Tucker Carlson hablando frente al micrófono en su programa con gráficos de texto en pantalla",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Introduce inmediatamente una revelación geopolítica y alimentaria que afecta a potencias mundiales y genera desconfianza."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Tucker Carlson expone que China prohibió la carne de Argentina por presencia de hormonas o químicos."
+  },
+  {
+   "seg": 6,
+   "funcion": "prueba",
+   "que_pasa": "Un invitado explica que China detectó antibióticos prohibidos en la ganadería y rechazó el producto."
+  },
+  {
+   "seg": 15,
+   "funcion": "giro",
+   "que_pasa": "Se menciona que el presidente de EE.UU. anunció la compra de 330,000 toneladas de esa misma carne argentina con descuento."
+  },
+  {
+   "seg": 24,
+   "funcion": "escalada",
+   "que_pasa": "El invitado expresa preocupación sobre la posible importación de carne no apta para otros mercados y la falta de controles."
+  },
+  {
+   "seg": 30,
+   "funcion": "cierre",
+   "que_pasa": "Se concluye con la necesidad imperativa de realizar pruebas en la carne importada para garantizar la seguridad sanitaria."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 37,
+  "cortes_por_10s": 5,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Narrador y entrevistado en formato de entrevista con cortes dinámicos"
+ },
+ "recursos": [
+  "Cortes rápidos de archivo (vacas pastando, carne procesada, imágenes de archivo de líderes)",
+  "Texto dinámico con subtítulos palabra por palabra resaltados en la pantalla",
+  "Formato de entrevista dividida entre Tucker Carlson e invitado"
+ ],
+ "tono": "Crítico, conspirativo, alarmista y de denuncia política",
+ "remate": "WE NEED TO BE TESTING TO MAKE SURE THAT ARGENTINA BEEF DOESN'T HAVE THAT RESIDUE IN IT THAT CHINA FOUND.",
+ "que_comentan": "Usuarios discutiendo sobre seguridad alimentaria, geopolítica comercial, el rol de China frente a EE.UU. y la calidad de la carne importada.",
+ "formula": "Presentar un rechazo comercial internacional de un producto alimentario seguido de la acción de la propia nación para generar alerta en la audiencia.",
+ "por_que_funciono": "Conecta un tema cotidiano (la comida) con un conflicto geopolítico de alto nivel entre potencias y un supuesto riesgo a la salud pública.",
+ "chicanas": [
+  {
+   "texto": "I HAVE NO EVIDENCE, BUT IT DOES SCARE THE HECK OUT OF ME THAT SOMEBODY'S TRYING TO PEDDLE SOMETHING THEY CAN'T SELL ELSEWHERE.",
+   "autor": "Invitado",
+   "blanco": "Gobierno de EE.UU. / Importadores",
+   "minuto": "0:24",
+   "contexto": "Discutiendo la compra masiva de carne rechazada por China.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Apela al miedo directo del consumidor usando una admisión explícita de falta de pruebas."
+  }
+ ],
+ "transcripcion": "[0:00] CHINA HAD BANNED BEEF IMPORTS FROM ARGENTINA ON THE BASIS OF HORMONES OR CHEMICALS IN THE MEAT. [0:06] YES, CHINA CAUGHT IT AND THEY SAID WE'RE NOT TAKING THIS. [0:09] THIS ANTIBIOTIC THAT WE DETECTED IN THIS MEAT IS BANNED FROM THE USE IN LIVESTOCK HERE AND THEY REJECTED IT. [0:15] A FEW DAYS LATER, THE PRESIDENT HAS ANNOUNCED ONE OF THE FIRST PLACES HE'S GOING FOR IS 330,000 METRIC TONS OF BEEF IS ARGENTINA. [0:22] IT'S A 25% DISCOUNT. [0:24] I HAVE NO EVIDENCE, BUT IT DOES SCARE THE HECK OUT OF ME THAT SOMEBODY'S TRYING TO PEDDLE SOMETHING THEY CAN'T SELL ELSEWHERE. [0:30] WE KNOW ARGENTINA HAS SOME BEEF THEY NEED TO SELL. [0:32] WE NEED TO BE TESTING TO MAKE SURE THAT ARGENTINA BEEF DOESN'T HAVE THAT RESIDUE IN IT THAT CHINA FOUND.",
+ "id": "jmlUeSiOv7w",
+ "canal": "TuckerCarlson",
+ "canal_id": "UCGttrUON87gWfU6dMWm1fcA",
+ "bando": "",
+ "titulo": "Trump is selling them out…",
+ "fecha": "2026-09-02T23:30:24Z",
+ "vistas": 1714708,
+ "likes": 57049,
+ "comentarios": 5179,
+ "dur": 38,
+ "formato": "corto",
+ "x": 7.86,
+ "x_debate": 1.01,
+ "url": "https://www.youtube.com/watch?v=jmlUeSiOv7w",
+ "analizado": "2026-12-12T00:09:55-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

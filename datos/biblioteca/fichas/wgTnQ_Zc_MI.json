@@ -1,0 +1,77 @@
+{
+ "tema": "Investigación de fuego amigo en accidente de F-16",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Another story we're following, the downing of that US F-16 fighter jet near the Strait of Hormuz",
+  "visual": "Animación del canal con rótulo de alerta y globo terráqueo en movimiento",
+  "tipo": "conflicto",
+  "por_que_engancha": "Presenta un incidente militar internacional de alta gravedad en los primeros segundos mediante una alerta de última hora."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Se introduce la noticia sobre el F-16 derribado."
+  },
+  {
+   "seg": 9,
+   "funcion": "contexto",
+   "que_pasa": "La corresponsal Madeleine Rivera detalla las teorías desde Washington."
+  },
+  {
+   "seg": 25,
+   "funcion": "prueba",
+   "que_pasa": "Se muestran titulares de The New York Times sobre la investigación de fuego amigo."
+  },
+  {
+   "seg": 59,
+   "funcion": "giro",
+   "que_pasa": "Declaraciones de Donald Trump sobre el estado del piloto."
+  },
+  {
+   "seg": 128,
+   "funcion": "escalada",
+   "que_pasa": "Se explican las declaraciones y retractaciones de los medios iraníes."
+  },
+  {
+   "seg": 204,
+   "funcion": "cierre",
+   "que_pasa": "Despedida en el plató de Fox News invitando a suscribirse."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 133,
+  "cortes_por_10s": 1,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Presentadores de noticias y corresponsal en directo"
+ },
+ "recursos": [
+  "graficos de noticias",
+  "recortes de prensa",
+  "pantalla partida con corresponsal"
+ ],
+ "tono": "Serio, informativo y urgente",
+ "remate": "Be sure to like and subscribe for all the Fox News latest on YouTube",
+ "que_comentan": "Debates sobre la fiabilidad de las fuentes militares y la reacción de la administración",
+ "formula": "Noticia de última hora militar + análisis de corresponsal + declaraciones oficiales + titulares de prensa",
+ "por_que_funciono": "Combina imágenes de archivo de alta tensión, exclusivas de prensa y declaraciones de figuras políticas relevantes con un ritmo dinámico.",
+ "chicanas": [],
+ "transcripcion": "[0:00] Another story we're following, the downing of that US F-16 fighter jet near the Strait of Hormuz, now reportedly under investigation as a possible friendly fire incident. [0:09] Madeleine Rivera joins us live from Washington D.C. with all the latest on that. Good morning, Maddie. [0:14] Hi, good morning. So, the Pentagon has not confirmed how this F-16 went down over the Strait of Hormuz, saying the incident remains under investigation. [0:26] But there are a few theories about how this happened. The New York Times reports, per one US official, Iran was firing at US surveillance drones in the region on Friday. [0:32] And it is possible a second US F-16 on patrol targeted an Iranian cruise missile and did not realize it was locked onto the other F-16, which might have also been trying to shoot down the missile. [0:42] In addition, the military did not detect hostile fire at the fighter jets at that time. [0:48] The pilot was reportedly flying so low before he ejected over the strait, sources tell Fox, he was not in the water for long before he rescued by an unmanned drone boat. [0:59] The pilot's fine. He's uh well, he's fine. I mean, it it we don't know exactly yet. Could have been hit or it could have been uh some kind of a problem with the plane itself. [1:10] But maybe it was hit. Uh, you know, if you shoot enough, every everyone so while you hit something. [1:16] But he's in good shape. Great shape, actually. [1:19] The Chinese tested some sort of uh space weapon of some kind. [1:22] Yeah. That's all right. We test we test the same weapon, but ours [1:27] Reuters reports Iran's military headquarters had claimed the fighter jet was hit by friendly fire, saying on Saturday, 'The incident resulted from a major operational error and misidentification by the US Central Command.' [1:41] A state-linked Iranian media agency is now retracting its earlier report that the aircraft had been downed by Iranian air defences, saying the information was inaccurate. [1:50] This marked the second time an unmanned drone boat has saved American forces. [1:54] The crew of an Apache helicopter was rescued by a drone boat in June after it was downed by an Iranian drone near the strait. [2:02] Charlie, Rachel, and Griff. [2:04] Thank you, Maddie. [2:05] Be sure to like and subscribe for all the Fox News latest on YouTube and catch full shows streaming now on Fox One.",
+ "id": "wgTnQ_Zc_MI",
+ "canal": "Fox News",
+ "canal_id": "UCXIJgqnII2ZOINSWNOGFThA",
+ "bando": "afin",
+ "titulo": "Pentagon PROBES possible friendly fire in F-16 crash near Hormuz Strait",
+ "fecha": "2026-12-06T14:15:14Z",
+ "vistas": 601080,
+ "likes": 881,
+ "comentarios": 692,
+ "dur": 134,
+ "formato": "corto",
+ "x": 10.37,
+ "x_debate": 0.36,
+ "url": "https://www.youtube.com/watch?v=wgTnQ_Zc_MI",
+ "analizado": "2026-12-12T00:09:15-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

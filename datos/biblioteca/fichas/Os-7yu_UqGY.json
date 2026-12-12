@@ -1,0 +1,78 @@
+{
+ "tema": "Tráiler de película dramática histórica sobre interrogatorios políticos en la Unión Soviética",
+ "es_politico": true,
+ "gancho": {
+  "texto": "MOSCOW: LUBYANKA 1938",
+  "visual": "Primer plano en blanco y negro de un hombre con barba y gafas, semblante serio y demacrado, en un entorno carcelario.",
+  "tipo": "misterio",
+  "por_que_engancha": "Establece inmediatamente un clima de tensión histórica, opresión y misterio con una estética cinematográfica muy cuidada."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Presentación del título de la ubicación y época (Moscow: Lubyanka 1938) con sonidos de impacto y música dramática."
+  },
+  {
+   "seg": 5,
+   "funcion": "contexto",
+   "que_pasa": "Créditos de dirección y guion, mezclados con escenas de interrogatorios y detenciones."
+  },
+  {
+   "seg": 23,
+   "funcion": "escalada",
+   "que_pasa": "Diálogos tensos entre el preso y los oficiales soviéticos, aumentando la intensidad dramática."
+  },
+  {
+   "seg": 33,
+   "funcion": "giro",
+   "que_pasa": "Presentación del título de la película 'Confession' con secuencia rápida de golpes y gritos."
+  },
+  {
+   "seg": 53,
+   "funcion": "remate",
+   "que_pasa": "Diálogo final desgarrador sobre el hambre y el sufrimiento en prisión."
+  },
+  {
+   "seg": 100,
+   "funcion": "cierre",
+   "que_pasa": "Pantalla de título final de 'Confession' con logos de producción."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 67,
+  "cortes_por_10s": 7,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Voz en off cinematográfica profunda y doblaje dramático de actores"
+ },
+ "recursos": [
+  "Estética cinematográfica en blanco y negro con alto contraste",
+  "Efectos de sonido de golpes y puertas metálicas",
+  "Tipografía de títulos elegante en blanco",
+  "Música orquestal de suspense"
+ ],
+ "tono": "Solemne, oscuro, dramático y tenso",
+ "remate": "Have you ever seen a child starve to death, Professor? No. I have.",
+ "que_comentan": "Los usuarios comentan sobre el gran reparto de actores de Hollywood, la atmósfera lograda y la sorpresa de ver este tipo de producciones en The Daily Wire.",
+ "formula": "Atmósfera oscura + misterio histórico + tensión psicológica con grandes estrellas de cine",
+ "por_que_funciono": "Combina una dirección de fotografía impecable, un ritmo de tráiler de Hollywood con cortes precisos y un elenco estelar de actores reconocidos.",
+ "chicanas": [],
+ "transcripcion": "[0:01] Moscow: Lubyanka 1938\n[0:33] Professor\n[0:43] You will remember your duty\n[0:44] This isn't heroism\n[0:53] Have you ever seen a child starve to death, Professor?\n[0:57] No.\n[0:59] I have.",
+ "id": "Os-7yu_UqGY",
+ "canal": "The Daily Wire",
+ "canal_id": "UCaeO5vkdj5xOQHp4UmIN6dw",
+ "bando": "afin",
+ "titulo": "Confession | Official Teaser",
+ "fecha": "2026-10-13T14:46:11Z",
+ "vistas": 687516,
+ "likes": 2489,
+ "comentarios": 353,
+ "dur": 69,
+ "formato": "corto",
+ "x": 17.77,
+ "x_debate": 0.33,
+ "url": "https://www.youtube.com/watch?v=Os-7yu_UqGY",
+ "analizado": "2026-12-12T00:09:33-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

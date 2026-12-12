@@ -1,0 +1,94 @@
+{
+ "tema": "Parodia de la audiencia de Jensen Huang en el Senado con actores de SNL",
+ "es_politico": true,
+ "gancho": {
+  "texto": "''",
+  "visual": "Una mujer rubia con chaqueta azul (Elizabeth Warren) gesticula enfurecida en una sala del Senado, apuntando con el dedo.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Introduce inmediatamente una confrontación política de alto voltaje con rostros conocidos (SNL) y un personaje parodiado muy popular."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Senadora Elizabeth Warren gesticula agresivamente en el Senado."
+  },
+  {
+   "seg": 3,
+   "funcion": "contexto",
+   "que_pasa": "Bowen Yang como Jensen Huang (NVIDIA) levanta la mano para jurar."
+  },
+  {
+   "seg": 7,
+   "funcion": "prueba",
+   "que_pasa": "Huang da un testimonio absurdo sobre su propia empresa."
+  },
+  {
+   "seg": 25,
+   "funcion": "escalada",
+   "que_pasa": "Kate McKinnon como Elizabeth Warren arremete con agresividad."
+  },
+  {
+   "seg": 40,
+   "funcion": "remate",
+   "que_pasa": "Warren hace chistes ácidos sobre los demócratas y el Congreso."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 54,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Doblaje/actores de SNL imitando voces de figuras políticas y tecnológicas"
+ },
+ "recursos": [
+  "parodia televisiva de SNL",
+  "split-screen (pantalla dividida)",
+  "subtítulos dinámicos en pantalla",
+  "música dramática"
+ ],
+ "tono": "Sátira política humorística y punzante",
+ "remate": "That's a game with no winners.",
+ "que_comentan": "Los usuarios celebran el regreso de Kate McKinnon y Bowen Yang, destacando el humor político afilado.",
+ "formula": "Parodia de alta gama de un evento político actual con actores famosos + conflicto exagerado = éxito viral garantizado.",
+ "por_que_funciono": "Combina figuras virales actuales (Jensen Huang y Elizabeth Warren), actores muy queridos de SNL y un tono de comedia satírica muy agresiva y reconocible.",
+ "chicanas": [
+  {
+   "texto": "'Throughout my entire testimony today I will be making two points very clear. One, I am the only person who can run my company. And two, I have no idea how that company works.'",
+   "autor": "Jensen Huang (Bowen Yang)",
+   "blanco": "Empresarios tecnológicos en audiencias del Congreso",
+   "minuto": "0:08",
+   "contexto": "Testimonio inicial en el Senado",
+   "tipo": "ironia",
+   "por_que_funciona": "Expone con humor la desconexión percibida entre los CEOs tecnológicos y el funcionamiento real de sus corporaciones."
+  },
+  {
+   "texto": "'For the last two years, Democrats haven't been able to do jack shit. I've been holed up in the basement of Congress playing strip mahjong with Chuck Schumer.'",
+   "autor": "Elizabeth Warren (Kate McKinnon)",
+   "blanco": "El liderazgo demócrata en el Congreso",
+   "minuto": "0:41",
+   "contexto": "Discurso apasionado en la audiencia",
+   "tipo": "exageracion",
+   "por_que_funciona": "Usa una imagen absurda y vulgar (strip mahjong con Chuck Schumer) para satirizar la parálisis legislativa."
+  }
+ ],
+ "transcripcion": "[0:00] MS. WARREN\n[0:04] Bowen Yang returned to the show as Nvidia CEO Jensen Huang\n[0:08] entire testimony today I will be making two points very clear. One, I'm the only person who can run my company.\n[0:16] And two, I have no idea how that company works.\n[0:20] Like many of the smartest men in the world, I am one of the dumbest men in the world.\n[0:25] Former cast member Kate McKinnon also made an appearance playing Sen. Elizabeth Warren\n[0:29] I'm back kiddos.\n[0:33] Momma's been hungry for a fight. I've been waiting a long time for this one. This my GTA 6.\n[0:40] For the last two years, Democrats haven't been able to do jack S.\n[0:46] I've been holed up in the basement of Congress playing strip mahjong with Chuck Schumer. That's a game with no winners.",
+ "afirmaciones": [],
+ "argumentos": [],
+ "id": "_Ye7b1TjfuU",
+ "canal": "CNN",
+ "canal_id": "UCupvZG-5ko_eiXAupbDfxWw",
+ "bando": "opositor",
+ "titulo": "‘SNL’ alum return to spoof Jensen Huang’s Senate hearing",
+ "fecha": "2026-12-06T08:01:05Z",
+ "vistas": 499117,
+ "likes": 5290,
+ "comentarios": 138,
+ "dur": 55,
+ "formato": "corto",
+ "x": 11.66,
+ "x_debate": 0.13,
+ "url": "https://www.youtube.com/watch?v=_Ye7b1TjfuU",
+ "analizado": "2026-12-12T00:09:38-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,77 @@
+{
+ "tema": "Revelaciones y controversia sobre personalidades públicas y acusaciones",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Tell us how you know Russell, how did you and he get to know each other?",
+  "visual": "Dos mujeres conversando en pantalla dividida en un programa de entrevistas.",
+  "tipo": "pregunta",
+  "por_que_engancha": "Genera curiosidad inmediata sobre una figura pública y una historia personal controvertida."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Megyn Kelly hace la pregunta de apertura sobre cómo conoció a Russell."
+  },
+  {
+   "seg": 3,
+   "funcion": "contexto",
+   "que_pasa": "La invitada explica que se conocieron en un bar en 2006 y detalla cómo se acercó."
+  },
+  {
+   "seg": 14,
+   "funcion": "prueba",
+   "que_pasa": "Muestran una fotografía de archivo de ambos juntos."
+  },
+  {
+   "seg": 22,
+   "funcion": "giro",
+   "que_pasa": "La invitada relata cómo fue invitada a su casa y enfatiza que ella dijo que no."
+  },
+  {
+   "seg": 124,
+   "funcion": "escalada",
+   "que_pasa": "Megyn Kelly cuestiona por qué las personas están saliendo a hablar ahora."
+  },
+  {
+   "seg": 136,
+   "funcion": "remate",
+   "que_pasa": "La invitada expone su teoría sobre los periodistas y testimonios previos."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 150,
+  "cortes_por_10s": 1,
+  "texto_en_pantalla": false,
+  "subtitulos": false,
+  "voz": "Entrevista de estudio con diálogo fluido y narrativo."
+ },
+ "recursos": [
+  "Pantalla dividida",
+  "Fotografía de archivo",
+  "Logotipos del programa"
+ ],
+ "tono": "Conversacional, revelador y analítico",
+ "remate": "La invitada argumenta que las narrativas mediáticas actuales sobre el caso son falsas.",
+ "que_comentan": "Debate sobre la veracidad de los testimonios y la cultura de cancelación en medios.",
+ "formula": "Pregunta directa sobre un personaje público + anécdota personal + análisis de la narrativa mediática.",
+ "por_que_funciono": "Combina una historia íntima y directa con una figura famosa en el centro de la polémica, manteniendo alta la tensión dramática.",
+ "chicanas": [],
+ "transcripcion": "[0:00] Tell us how you know Russell, how did you and he get to know each other? [0:03] We met in a bar in 2006. Um his writing partner Matt Morgan was DJing at the bar and Russell made an appearance. Um There weren't many people at the bar, there were about 50, uh they were all following her around like he was the pied piper. And I was just being cool. Um [0:22] And then uh he came up to me and said, \"You're coming with me\" and I'm like, \"Where?\" And he's like, \"To my home\". And I was like, \"No\" and he's like, \"Come on, it'll be an adventure\". So [0:31] I went to his home. Uh we had a little bit of a romantic tumble. Um [0:37] I think uh the most important part of my story is that I said no to him at the most frustrating possible moment, the last possible moment I could say no. I said no and he was a perfect gentleman about it. And um [0:51] to this uh to this day, I I still care about him dearly. I've been around him a lot. [0:56] Uh we reconnected with him maybe around 2013 when he started getting political. We were both on the activist scene and I was around him sometimes on a weekly basis and and all the comedy industry knew I was a comedian. Um [1:10] all the comedy industry knew that I was connected to him and not one single person ever warned me [1:17] to be careful around Russell Brand. So I I don't buy the open secret. I would have been warned. It's it's a false narrative. [1:24] Why are they all coming out now claiming we knew, everyone knew? [1:31] I think journalists planted the narrative because the first I heard of it was from the comedian Alfie Brown. He said it on stage in 2023. [1:41] And uh this guy Alfie Brown, around 2016 had ridden with me in my campaign van that Russell's team had decorated. It got the troose on the side, it got Russell's website on it, hop on the bandwagon. [1:54] So he knew that I was connected to Russell and he didn't say anything around 2016 when he knew that I was around Russell. Everyone knew I was talking about him on stage. Um [2:03] I had publicity pictures that indicated a connection. I think there was a mention of my press release because we were working on a campaign together, which was a long political campaign called Sweet Way [2:14] Resist. So he said nothing to me back then. Uh his cousin also went to Russell's home around that time for for romance [2:22] and he never even warned his cousin. So [2:26] this is a lie um that there was an open secret.",
+ "id": "W1YCikxI5_k",
+ "canal": "MegynKelly",
+ "canal_id": "UCzJXNzqz6VMHSNInQt_7q6w",
+ "bando": "",
+ "titulo": "Russell Brand's Longtime Female Friend DISPUTES Allegation Against Him: \"Perfect Gentleman\"",
+ "fecha": "2026-11-11T19:19:51Z",
+ "vistas": 568563,
+ "likes": 15131,
+ "comentarios": 2281,
+ "dur": 150,
+ "formato": "corto",
+ "x": 9.48,
+ "x_debate": 1.41,
+ "url": "https://www.youtube.com/watch?v=W1YCikxI5_k",
+ "analizado": "2026-12-12T00:09:50-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

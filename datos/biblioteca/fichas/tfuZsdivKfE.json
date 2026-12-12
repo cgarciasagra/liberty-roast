@@ -1,0 +1,99 @@
+{
+ "tema": "Informe de empleo de EE.UU. y contraste con afirmaciones previas",
+ "es_politico": true,
+ "gancho": {
+  "texto": "The jobs are all right now being created at levels that nobody has ever seen before.",
+  "visual": "Donald Trump hablando ante un atril con el sello presidencial",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Usa una afirmación grandilocuente y optimista del propio político para abrir con contraste inmediato frente a la realidad."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Trump presume de la creación de empleo a niveles nunca vistos basándose supuestamente en una llamada de Kevin Warsh."
+  },
+  {
+   "seg": 26,
+   "funcion": "giro",
+   "que_pasa": "La presentadora de MSNBC interrumpe y presenta el informe real del empleo."
+  },
+  {
+   "seg": 31,
+   "funcion": "prueba",
+   "que_pasa": "Se muestra un gráfico oficial con la pérdida de 6.000 puestos de trabajo y un desempleo del 4.0% frente a la previsión de Wall Street."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 40,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Locución de presentadora en estudio y audio original de Trump"
+ },
+ "recursos": [
+  "Gráfico en pantalla del 'NOVEMBER JOBS REPORT'",
+  "Texto superpuesto 'ANALYSIS INCOMING' y 'U.S. LOSES 6,000 jobs last month'",
+  "Imágenes de archivo de Trump"
+ ],
+ "tono": "Crítico, contrastante, revelador",
+ "remate": "La economía perdió 6.000 empleos el mes pasado, muy lejos de los 90.000 previstos por Wall Street.",
+ "que_comentan": "Debate sobre las cifras de empleo, la credibilidad de las predicciones económicas y la gestión de la administración.",
+ "formula": "Reproducir la afirmación triunfalista de un líder político y desmentirla de inmediato con datos oficiales y gráficos claros.",
+ "por_que_funciono": "El contraste directo entre la retórica optimista del político y la cruda realidad de las cifras genera impacto instantáneo y retiene a la audiencia buscando la verdad.",
+ "chicanas": [],
+ "transcripcion": "[0:00] The jobs are all right now being created at levels that nobody has ever seen before. And I received a call this morning from Kevin Warsh, who's a great guy, just to say hello. And he called to tell me, he said, 'Sir, I have to tell you that what you've created in this country in 100 years has never been anything like it.' He's looking at numbers that they've never seen before. [0:26] He's looking at numbers, all right, the Fed Chair Kevin Warsh. This morning we learned the U.S. economy lost 6,000 jobs last month. Way off from the prediction Wall Street had of an added 90,000 jobs.",
+ "afirmaciones": [
+  {
+   "texto": "The jobs are all right now being created at levels that nobody has ever seen before.",
+   "quien": "Donald Trump",
+   "minuto": "0:00",
+   "dato": "Niveles de creación de empleo nunca vistos en 100 años",
+   "se_puede_contrastar": true,
+   "con_que": "Informe mensual de empleo de la Oficina de Estadísticas Laborales de EE.UU. (BLS)"
+  },
+  {
+   "texto": "U.S. economy lost 6,000 jobs last month.",
+   "quien": "Presentadora de MSNBC",
+   "minuto": "0:30",
+   "dato": "-6,000 empleos",
+   "se_puede_contrastar": true,
+   "con_que": "Datos oficiales del BLS para el mes de noviembre"
+  },
+  {
+   "texto": "Wall Street had of an added 90,000 jobs.",
+   "quien": "Presentadora de MSNBC",
+   "minuto": "0:35",
+   "dato": "90,000 empleos previstos",
+   "se_puede_contrastar": true,
+   "con_que": "Consenso de estimaciones de analistas de Wall Street"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "La economía real bajo la administración actual difiere drásticamente del discurso triunfalista de creación récord de empleo.",
+   "quien": "MSNBC",
+   "datos_citados": [
+    "Pérdida de 6.000 empleos en el último mes",
+    "Tasa de desempleo del 4.0%",
+    "Expectativa de Wall Street de 90.000 empleos"
+   ]
+  }
+ ],
+ "id": "tfuZsdivKfE",
+ "canal": "MSNBC",
+ "canal_id": "UCaXkIU1QidjPwiAYu6GcHjg",
+ "bando": "opositor",
+ "titulo": "U.S. LOSES 6,000 jobs last month",
+ "fecha": "2026-12-05T00:03:29Z",
+ "vistas": 166281,
+ "likes": 2639,
+ "comentarios": 907,
+ "dur": 41,
+ "formato": "corto",
+ "x": 6.12,
+ "x_debate": 3.26,
+ "url": "https://www.youtube.com/watch?v=tfuZsdivKfE",
+ "analizado": "2026-12-12T00:09:43-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

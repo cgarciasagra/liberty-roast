@@ -1,0 +1,68 @@
+{
+ "tema": "Abuela clasificando a sus nietos y la reacción de Ben Shapiro",
+ "es_politico": false,
+ "gancho": {
+  "texto": "so this is my grandma's ranking board",
+  "visual": "Un hombre mostrando una tabla de madera colgada en la pared con fotos de nietos ordenados del 1 al 10.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Genera curiosidad inmediata y choque cultural ver una abuela que literalmente rankea a sus nietos."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El nieto explica la tabla de ranking de la abuela."
+  },
+  {
+   "seg": 5,
+   "funcion": "contexto",
+   "que_pasa": "Muestra sus nuevos tatuajes y se pregunta cómo afectará su ranking."
+  },
+  {
+   "seg": 15,
+   "funcion": "giro",
+   "que_pasa": "La abuela le baja drásticamente el puesto en el ranking como castigo por los tatuajes."
+  },
+  {
+   "seg": 27,
+   "funcion": "remate",
+   "que_pasa": "Ben Shapiro comenta el video diciendo que es una idea fabulosa pero solo para abuelas."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 32,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "narrador y comentarista"
+ },
+ "recursos": [
+  "pantalla dividida",
+  "reacción",
+  "texto en pantalla",
+  "efectos de sonido dramáticos"
+ ],
+ "tono": "humorístico",
+ "remate": "with your grandkids you could probably get away with it.",
+ "que_comentan": "La crueldad divertida de la abuela y la reacción de Ben Shapiro.",
+ "formula": "Mostrar una excentricidad familiar extrema intercalada con la reacción sarcástica de una figura conocida.",
+ "por_que_funciono": "Combina un video viral de humor familiar absurdo con el comentario ácido de una personalidad reconocida, creando contraste y doble capa de entretenimiento.",
+ "chicanas": [],
+ "transcripcion": "[0:00] So this is my grandma's ranking board. She has a wooden board where she ranks the 10 grandchildren from one to 10 all of our faces on magnets. [0:08] I did just get two new tattoos though, so I'm a bit nervous about what that's gonna do for my ranking. [0:15] What do you think of my new tattoos, Danny? [0:18] This is what I think of your new tattoos. [0:27] This is a fabulous idea.",
+ "id": "B2kousYTEwY",
+ "canal": "Ben Shapiro",
+ "canal_id": "UCnQC_G5Xsjhp9fEJKuIcrSw",
+ "bando": "afin",
+ "titulo": "I'm all for this",
+ "fecha": "2026-10-27T17:15:27Z",
+ "vistas": 205412,
+ "likes": 5124,
+ "comentarios": 141,
+ "dur": 33,
+ "formato": "corto",
+ "x": 3.61,
+ "x_debate": 0.36,
+ "url": "https://www.youtube.com/watch?v=B2kousYTEwY",
+ "analizado": "2026-12-12T00:09:26-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}
