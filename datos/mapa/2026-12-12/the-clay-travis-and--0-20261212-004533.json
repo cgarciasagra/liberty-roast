@@ -1,0 +1,58 @@
+{
+"id": "the-clay-travis-and--0-20261212-004533",
+"fecha": "2026-12-12T00:45:33-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "The host provides a Nation States Update discussing Nvidia chips diverted to China, congressional security concerns, Taiwan arms packages, and upcoming political votes.",
+"hablantes": [
+"Steve Yates (Host)"
+],
+"argumentos": [
+{
+"tesis": "Critical technology exports and semiconductor security need strict congressional oversight and defense limits.",
+"quien": "Steve Yates",
+"postura": "neutral",
+"datos_citados": [
+"14 House Republicans joined Democrats",
+"197 to 224",
+"$14 billion Taiwan arms package"
+]
+}
+],
+"momentos": [
+{
+"inicio": "02:34",
+"fin": "02:54",
+"quien": "the host",
+"cita": "NVIDIA's Jensen Huang told Congress that NVIDIA chips have been diverted to China. Those were his prepared remarks for a closed-door House Intelligence hearing on December 10th. Republican Chairman Rick Crawford said he was disappointed in Huang's inability to answer questions. Both parties left alarmed.",
+"tipo": "outrage",
+"tema": "Nvidia chips diverted to China",
+"por_que_explota": "It exposes major supply chain vulnerabilities and national security leaks to a geopolitical rival, outraging taxpayers.",
+"respuesta_posible": "Big tech keeps sending critical tech straight to our adversaries while Washington argues. Unbelievable.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 154.0,
+"fin_s": 174.0,
+"clip": "clip-the-clay-travis-and--0-20261212-0045-0"
+},
+{
+"inicio": "03:09",
+"fin": "03:25",
+"quien": "the host",
+"cita": "But on December 10th, 14 House Republicans joined Democrats in blocking debate on it 197 to 224 That bill has passed 65 years in a row The House tries again on Monday December 14th Government funding runs out today December 11th",
+"tipo": "contradiction",
+"tema": "Republicans blocking defense bill debate",
+"por_que_explota": "It highlights legislative dysfunction and friendly fire among Republicans on critical national security measures.",
+"respuesta_posible": "When Congress can't even pass a basic defense bill, partisan games are putting national security at risk.",
+"nota": 7,
+"se_entiende_solo": true,
+"inicio_s": 189.0,
+"fin_s": 205.0,
+"clip": "clip-the-clay-travis-and--0-20261212-0045-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
