@@ -1,0 +1,74 @@
+{
+"id": "meidastouch-0-20261212-182240",
+"fecha": "2026-12-12T18:22:40-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "Discussion on Donald Trump's hostile phone call with Ukrainian President Zelensky, explosive attacks in Serbia and global conflicts, followed by a critique of Trump administration policies, intelligence controversies involving Kash Patel, and the promotion of Ground News.",
+"hablantes": [
+{
+"nombre": "The Host",
+"rol": "Host of MeidasTouch podcast"
+}
+],
+"argumentos": [
+{
+"tesis": "Donald Trump acts as a puppet for Vladimir Putin and pushes Russian propaganda against Ukraine.",
+"quien": "The Host",
+"postura": "anti_trump",
+"datos_citados": [
+"700,000 to 1.5 million Russian casualties",
+"50-minute phone call that just took place with Zelensky"
+]
+}
+],
+"momentos": [
+{
+"inicio": "00:07",
+"fin": "00:26",
+"quien": "the host",
+"cita": "We're learning that Donald Trump was yelling at Zelensky saying you're ungrateful, you're never coming to the G20, you're not going to get the interceptors, why aren't you surrendering to Russia? And then Ukraine President Zelensky says what the hell are you talking about?",
+"tipo": "fight",
+"tema": "Trump yelling at Zelensky over phone call",
+"por_que_explota": "Outrages pro-Ukraine and anti-Trump audiences by revealing Trump bullying Zelensky and pushing Russian talking points.",
+"respuesta_posible": "Expose Trump's total surrender to Putin while democratic allies fight for survival.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 7.0,
+"fin_s": 26.0,
+"clip": "clip-meidastouch-0-20261212-1822-0"
+},
+{
+"inicio": "03:52",
+"fin": "04:12",
+"quien": "the host",
+"cita": "Donald Trump was yelling at Zelensky. Trump was citing a television interview claiming that all young Ukrainian men had been killed or wounded in the war, prompting Zelensky to respond and yelled back, come to Ukraine and see for yourself what the hell are you talking about?",
+"tipo": "fight",
+"tema": "Trump and Zelensky heated phone call exchange",
+"por_que_explota": "Highlights the absurd propaganda Trump repeats directly to foreign leaders and Zelensky's fiery pushback.",
+"respuesta_posible": "Play the direct clash to show how Trump parrots Kremlin talking points to wartime leaders.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 232.0,
+"fin_s": 252.0,
+"clip": "clip-meidastouch-0-20261212-1822-1"
+},
+{
+"inicio": "17:31",
+"fin": "17:59",
+"quien": "the host",
+"cita": "Director Patel spoke to ranking member Himes about this matter over a week ago, told Himes he could reach out to us personally anytime. And Himes expressed he was satisfied with the FBI's actions, to which Democratic Congress member Himes says, 100% not true.",
+"tipo": "contradiction",
+"tema": "FBI public statement contradicted by Jim Himes",
+"por_que_explota": "Exposes blatant lying by the Trump administration's FBI leadership caught red-handed by a lawmaker.",
+"respuesta_posible": "Call out the regime's transparent lies and gaslighting regarding congressional oversight.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1051.0,
+"fin_s": 1079.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
