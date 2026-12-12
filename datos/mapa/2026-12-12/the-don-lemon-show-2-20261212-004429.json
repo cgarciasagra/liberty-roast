@@ -1,0 +1,75 @@
+{
+"id": "the-don-lemon-show-2-20261212-004429",
+"fecha": "2026-12-12T00:44:29-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 11, 2026",
+"resumen": "Don Lemon and his guest discuss politics, interview pressure, weight gain, GLP-1 weight loss drugs, and slip up with hilarious mispronunciations like French press instead of silk press.",
+"hablantes": [
+"Don Lemon (the host)",
+"Angie (a guest)"
+],
+"argumentos": [
+{
+"tesis": "Politicians must face tough journalism because if they can't handle reporters, they can't handle constituents.",
+"quien": "Don Lemon",
+"postura": "neutral",
+"datos_citados": []
+},
+{
+"tesis": "The benefits of GLP-1 weight loss medications outweigh the risks when used in moderation.",
+"quien": "Don Lemon",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "04:29",
+"fin": "04:50",
+"quien": "Don Lemon",
+"cita": "Are you ready to do a French press? What? That's coffee. Oh what do you call it. Are you thinking a French roll? No. It's just a silk press. This man said French press.",
+"tipo": "humor",
+"tema": "Mistaking silk press for French press",
+"por_que_explota": "It's a hilarious cultural blunder by a host talking about Black women's hair maintenance, guaranteed to trigger amused comments and roasting online.",
+"respuesta_posible": "Play the clip and roast Don Lemon for trying to style hair with coffee makers.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 269.0,
+"fin_s": 290.0,
+"clip": "clip-the-don-lemon-show-2-20261212-0044-0"
+},
+{
+"inicio": "06:16",
+"fin": "06:54",
+"quien": "Don Lemon",
+"cita": "my daughter touched my stomach the other day and she said, is there a baby in there and i was like get out my face you know i made that mistake recently... you were holding it like a bump and you had the thing on.",
+"tipo": "confession",
+"tema": "Mistaking a friend's belly for a pregnancy bump",
+"por_que_explota": "The ultimate social taboo and absolute nightmare scenario: asking a woman if she's pregnant when she's not. Pure cringe comedy.",
+"respuesta_posible": "Highlight the exact second Don realizes he committed the cardinal sin of social interaction.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 376.0,
+"fin_s": 414.0,
+"clip": "clip-the-don-lemon-show-2-20261212-0044-1"
+},
+{
+"inicio": "03:46",
+"fin": "04:13",
+"quien": "Angie",
+"cita": "I did the jab a few times. And? I lost weight. But then I started doing like reading and hearing about stories about people saying that they lost their eyesight and all that type of stuff. So I stopped.",
+"tipo": "stat",
+"tema": "Weighing the risks of GLP-1 weight loss drugs",
+"por_que_explota": "Touches on the massive public debate and fear-mongering surrounding popular weight loss jabs, sparking health debates in the comments.",
+"respuesta_posible": "Contrast celebrity health panic with everyday wellness realities.",
+"nota": 7,
+"se_entiende_solo": true,
+"inicio_s": 226.0,
+"fin_s": 253.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

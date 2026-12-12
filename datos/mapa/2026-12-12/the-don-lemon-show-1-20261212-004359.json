@@ -1,0 +1,72 @@
+{
+"id": "the-don-lemon-show-1-20261212-004359",
+"fecha": "2026-12-12T00:43:59-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 11, 2026",
+"resumen": "Don Lemon interviews a guest about political hypocrisy, Donald Trump's administration, campaign finances, and why Democratic politicians avoid tough independent media platforms while going on right-wing networks.",
+"hablantes": [
+"Don Lemon (the host)",
+"a guest"
+],
+"argumentos": [
+{
+"tesis": "Donald Trump and his allies use their political power purely for personal financial enrichment and grift.",
+"quien": "a guest",
+"postura": "anti_trump",
+"datos_citados": [
+"23 days at Mar-a-Lago",
+"over a billion dollars"
+]
+}
+],
+"momentos": [
+{
+"inicio": "17:39",
+"fin": "18:24",
+"quien": "the host",
+"cita": "Why do especially, this is a very difficult conversation, why will Democratic politicians go on Fox News, go on others to take the hard questions and keep going back and getting beat up. But then they're like, oh, we can't go on Don Lemon because he's going to ask us tough questions.",
+"tipo": "outrage",
+"tema": "Democrats avoiding independent media shows",
+"por_que_explota": "Calls out Democratic cowardice and double standards when facing media scrutiny, enraging party loyalists who hate accountability.",
+"respuesta_posible": "Expose how Dems run away from real questions while crying about transparency.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 1059.0,
+"fin_s": 1104.0,
+"clip": "clip-the-don-lemon-show-1-20261212-0044-0"
+},
+{
+"inicio": "13:09",
+"fin": "13:56",
+"quien": "a guest",
+"cita": "Do you know Ron DeSantis spent over a billion dollars of our taxpayer money that was supposed to be in time of natural disasters? Our emergency funds, emergency services funds. And he used that to stand up what they call alligator Alcatraz. And they gave many of his campaign donors and Donald Trump's campaign donors no big contracts.",
+"tipo": "exaggeration",
+"tema": "DeSantis spending disaster funds on detention",
+"por_que_explota": "Attacks Republican governors with extreme claims about emergency fund misuse, triggering fierce debate among partisans.",
+"respuesta_posible": "Fact-check the wild accusations about disaster relief funds being diverted.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 789.0,
+"fin_s": 836.0,
+"clip": "clip-the-don-lemon-show-1-20261212-0044-1"
+},
+{
+"inicio": "09:00",
+"fin": "09:32",
+"quien": "a guest",
+"cita": "And then he had the audacity to also trademark his name so that people it's like license. And I believe folks are going to have to, like, pay him. Municipal governments I believe are going to have to pay him If he wants to he can sue people for using His name Shameful The biggest grift ever",
+"tipo": "outrage",
+"tema": "Trump trademarking his name for profit",
+"por_que_explota": "Fuels anti-Trump outrage by framing his branding and business ventures as corrupt grift.",
+"respuesta_posible": "Highlight how politicians monetize their brand on all sides of the aisle.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 540.0,
+"fin_s": 572.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
