@@ -1,0 +1,71 @@
+{
+"id": "the-bulwark-podcast-0-20261212-182230",
+"fecha": "2026-12-12T18:22:30-03:00",
+"programa": "The Bulwark Podcast",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "Hosts discuss the potential chaotic 2028 Republican primary, analyzing possible candidates like Rand Paul, Marco Rubio, Stephen Miller, and RFK Jr., and how internal backstabbing could tear the party apart.",
+"hablantes": [
+"the host",
+"JVL"
+],
+"argumentos": [
+{
+"tesis": "The 2028 Republican primary will be a messy food fight rather than a coronated succession.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"5.5, 5.5 very plausible candidates"
+]
+}
+],
+"momentos": [
+{
+"inicio": "15:13",
+"fin": "15:46",
+"quien": "the host",
+"cita": "This goes back to the most fun part about Marco and JD getting in is that there are spies for JD all over the administration and they speak to Tucker and other places. And so this is this is our delicious Christmas gift if it happens, is if Marco gets in, every communication he's ever made about every policy and every Trump disaster is now public information. There's basically a FOIA department that is just running inside of J.D. Vance's office, and they are ready to rat fuck Marco at any possible opportunity, and it's extremely delicious.",
+"tipo": "fight",
+"tema": "Backstabbing in the 2028 primary",
+"por_que_explota": "Exposes the vicious internal warfare and paranoia inside the administration between potential successors like JD Vance and Marco Rubio.",
+"respuesta_posible": "Expect friendly fire to destroy the entire Republican bench by 2028.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 913.0,
+"fin_s": 946.0,
+"clip": "clip-the-bulwark-podcast-0-20261212-1822-0"
+},
+{
+"inicio": "14:14",
+"fin": "14:46",
+"quien": "the host",
+"cita": "The worst case scenario is that the books get opened on what's been happening inside the Trump administration, which takes us to our next person. And that is Marco Rubio. The story from ABC News is that Marco publicly maintains he has no plans to run, but multiple sources told ABC News his plans for 2027 are being designed around the possibility he'll exit in the first few months of the new year.",
+"tipo": "announcement",
+"tema": "Marco Rubio 2028 primary rumors",
+"por_que_explota": "It angers MAGA loyalists by suggesting mainstream Republicans are plotting to abandon or challenge Trump from within.",
+"respuesta_posible": "Marco is packing his bags to join the never-Trump retirement home.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 854.0,
+"fin_s": 886.0,
+"clip": "clip-the-bulwark-podcast-0-20261212-1822-1"
+},
+{
+"inicio": "16:47",
+"fin": "17:10",
+"quien": "the host",
+"cita": "If I get fed up, this place becomes pointless, and a bunch of goobers run for president. Those were the qualifications. That sounds like... I'm running. And he knows he will be the subject of 50 major media profiles, and he will get 3% in the polls. I love that for him.",
+"tipo": "jab",
+"tema": "RFK Jr potential 2028 run",
+"por_que_explota": "Mocks RFK Jr's vanity and inevitable failure, triggering supporters who take his political movement seriously.",
+"respuesta_posible": "Another 3 percent vanity run is exactly what we need for maximum comedy.",
+"nota": 7,
+"se_entiende_solo": true,
+"inicio_s": 1007.0,
+"fin_s": 1030.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

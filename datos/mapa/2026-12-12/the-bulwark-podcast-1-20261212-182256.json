@@ -1,0 +1,72 @@
+{
+"id": "the-bulwark-podcast-1-20261212-182256",
+"fecha": "2026-12-12T18:22:56-03:00",
+"programa": "The Bulwark Podcast",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "The hosts discuss effective altruism, the absurdity of the Shrimp Welfare Project compared to human suffering, the risks of AI companies lacking regard for human dignity, and Nancy Mace posting foot pictures.",
+"hablantes": [
+"the host",
+"JVL"
+],
+"argumentos": [
+{
+"tesis": "Effective altruism and tech elites focus on absurd metrics like shrimp welfare while ignoring real human dignity and suffering.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"400 billion shrimp",
+"1,400 shrimp"
+]
+}
+],
+"momentos": [
+{
+"inicio": "05:28",
+"fin": "06:17",
+"quien": "the host",
+"cita": "For me, it's the anti-human. Like, it's anti-human, really. It's not pro-shrimp, right? And the big – maybe the big fight ahead. We'll see. But certainly one of the big perspective fights ahead is whether or not we're going to protect the dignity of humans in a world where there is AI advancements that are potentially beyond what we can even really see right now.",
+"tipo": "outrage",
+"tema": "AI and human dignity vs shrimp",
+"por_que_explota": "It mocks tech elites prioritizing shrimp welfare over human suffering, outraging anyone concerned about AI ethics.",
+"respuesta_posible": "Big Tech would rather save a crustacean than an actual human. Peak silicon valley brainrot.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 328.0,
+"fin_s": 377.0,
+"clip": "clip-the-bulwark-podcast-1-20261212-1822-0"
+},
+{
+"inicio": "09:18",
+"fin": "09:47",
+"quien": "JVL",
+"cita": "because what you do not want is uh the super ai agi version of claude which approaches the world uh saying well we're gonna look at this through uh the suffering coefficient and it turns out if you look at this and say guys come on it's easy It's one buck for fourteen hundred units to help the shrimp die more peacefully. And then you look at what's happening in Haiti and you say, boy, for every one human you kill, how many shrimp do you the welfare of?",
+"tipo": "exaggeration",
+"tema": "Super AI and suffering coefficient",
+"por_que_explota": "Exposes the terrifying and absurd logic of utilitarian AI models that equate human lives to shrimp welfare.",
+"respuesta_posible": "When the robot overlords do the math and decide you're worth fewer points than a cocktail shrimp.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 558.0,
+"fin_s": 587.0,
+"clip": "clip-the-bulwark-podcast-1-20261212-1823-1"
+},
+{
+"inicio": "14:38",
+"fin": "15:08",
+"quien": "the host",
+"cita": "well maybe she's getting ready to stand up an only fans which honestly would be the least surprising crazy thing right like if if i say to you four years ago by 2027 nancy mace has an only fans you would have said that's crazy and now if i said next year nancy mace starts and only fans you'd go yeah i could see that",
+"tipo": "humor",
+"tema": "Nancy Mace OnlyFans speculation",
+"por_que_explota": "It takes a jab at a prominent political figure, driving engagement through pop culture and political gossip.",
+"respuesta_posible": "From Congress to OnlyFans: the natural career trajectory of modern conservative politicians.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 878.0,
+"fin_s": 908.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
