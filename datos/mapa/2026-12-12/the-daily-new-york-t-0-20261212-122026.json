@@ -1,0 +1,73 @@
+{
+"id": "the-daily-new-york-t-0-20261212-122026",
+"fecha": "2026-12-12T12:20:26-03:00",
+"programa": "The Daily (New York Times)",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "Lulu Garcia Navarro interviews Arkansas Governor Sarah Huckabee Sanders about the GOP's midterm losses, Donald Trump's popularity, purity tests in the party, and the intersection of faith and politics.",
+"hablantes": [
+"Lulu Garcia Navarro (the host)",
+"Sarah Huckabee Sanders (Governor of Arkansas)"
+],
+"argumentos": [
+{
+"tesis": "Republicans lost the midterms because they failed to message affordability properly, not because of Trump.",
+"quien": "Sarah Huckabee Sanders",
+"postura": "pro_trump",
+"datos_citados": [
+"four times",
+"25 percent",
+"billion and a half dollars"
+]
+}
+],
+"momentos": [
+{
+"inicio": "04:52",
+"fin": "05:14",
+"quien": "Sarah Huckabee Sanders",
+"cita": "We really in this cycle allow Democrats to control the conversation around affordability And I think number one that was a huge mistake But number two I think that their policies do the exact opposite of making life more affordable And we didn't do a good enough job driving that message.",
+"tipo": "contradiction",
+"tema": "Blaming message instead of Trump for affordability",
+"por_que_explota": "Outrages anti-Trump critics because she blames everyone except Trump, who called affordability a hoax.",
+"respuesta_posible": "Sanders acts like a spin doctor pretending Trump didn't call affordability a hoax.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 292.0,
+"fin_s": 314.0,
+"clip": "clip-the-daily-new-york-t-0-20261212-1220-0"
+},
+{
+"inicio": "09:44",
+"fin": "10:05",
+"quien": "Sarah Huckabee Sanders",
+"cita": "I'm not. That's, you know. Whether or not they got involved, that's a decision for the president to make. But do I think Paxton was a good candidate to be at the top of the ticket No",
+"tipo": "confession",
+"tema": "Reluctance to defend Ken Paxton's candidacy",
+"por_que_explota": "Shows internal party tension regarding toxic candidates pushed by Trump, angering establishment Republicans.",
+"respuesta_posible": "Even loyalists like Sanders admit Trump's favorite candidates are terrible.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 584.0,
+"fin_s": 605.0,
+"clip": "clip-the-daily-new-york-t-0-20261212-1220-1"
+},
+{
+"inicio": "19:36",
+"fin": "19:51",
+"quien": "Sarah Huckabee Sanders",
+"cita": "I mean, there are moments and there are things like Tallarico has said things like God is non-binary. And I don't think that is biblically accurate. And so things like that would give me concern.",
+"tipo": "jab",
+"tema": "Criticism of the religious left and James Tallarico",
+"por_que_explota": "Triggers culture-war debates between progressive Christians and conservative evangelicals.",
+"respuesta_posible": "Sanders tries to gatekeep God based on right-wing talking points.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1176.0,
+"fin_s": 1191.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

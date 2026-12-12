@@ -1,0 +1,82 @@
+{
+"id": "the-daily-new-york-t-1-20261212-122112",
+"fecha": "2026-12-12T12:21:12-03:00",
+"programa": "The Daily (New York Times)",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "Sarah Huckabee Sanders discusses her policy positions as governor of Arkansas, defending Trump's tariffs, support for Israel, and economic choices, while clashing with the host over the real-world costs to farmers and citizens.",
+"hablantes": [
+"the host (Interviewer from The Daily)",
+"Sarah Huckabee Sanders (Governor of Arkansas)"
+],
+"argumentos": [
+{
+"tesis": "Foreign policy actions against Iran and Trump's tariffs are justified to protect America, despite localized economic friction.",
+"quien": "Sarah Huckabee Sanders",
+"postura": "pro_trump",
+"datos_citados": [
+"75,000 new jobs in our state"
+]
+},
+{
+"tesis": "Aggressive foreign policy and protectionist tariffs inflict severe, unsustainable financial damage on local farmers and taxpayers.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"$343 million",
+"Chapter 12 farm bankruptcies",
+"over a billion dollars in Trump's tariffs",
+"$4,900 charge"
+]
+}
+],
+"momentos": [
+{
+"inicio": "11:44",
+"fin": "12:24",
+"quien": "the host",
+"cita": "Well, let me bring it to your own state, because the war in Iran is expected to cost Arkansas farmers more than $343 million in 2026. And the farmers – I'm going to disagree a little bit. I'm not saying it's not impacting. But let me just finish the question. And Arkansas farmers already lead the nation in Chapter 12 farm bankruptcies. And you've signed several executive orders to help them, But there's only so much you can do in the face of, you know, global prices. Is the pain that they're experiencing worth the foreign policy objectives?",
+"tipo": "stat",
+"tema": "Foreign policy costs vs farmers",
+"por_que_explota": "Exposes the direct local cost of federal intervention, cornering a conservative governor on her own constituents' bankruptcies.",
+"respuesta_posible": "Highlight how out-of-touch coastal elites use local suffering as a gotcha while ignoring broader national security.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 704.0,
+"fin_s": 744.0,
+"clip": "clip-the-daily-new-york-t-1-20261212-1221-0"
+},
+{
+"inicio": "13:36",
+"fin": "14:21",
+"quien": "Sarah Huckabee Sanders",
+"cita": "It's not just the economic cost. What's the cost of an American life? Do we allow Iran to continue to target and kill Americans? Is that worth something? To me, it is. I think we have to fight for the existence of our country. We have to protect our people. and you can't put a price on an American life. I do think that we have to do absolutely so much more than we are doing to support Arkansas and American farmers.",
+"tipo": "outrage",
+"tema": "Defending military action with national security",
+"por_que_explota": "Shifts the argument aggressively to national survival and American lives to deflect from economic statistics.",
+"respuesta_posible": "Play this clip to show uncompromised strength against foreign threats.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 816.0,
+"fin_s": 861.0,
+"clip": "clip-the-daily-new-york-t-1-20261212-1221-1"
+},
+{
+"inicio": "15:29",
+"fin": "16:04",
+"quien": "the host",
+"cita": "It's so interesting to me because, like, as the governor of a state that trades with Canada and Mexico, those are your state's largest export markets. So should we be in a trade war with Canada? I mean, that impacts. And we want to continue to have free and fair trade. But that's the key. We need to have free and fair trade.",
+"tipo": "fight",
+"tema": "Tariffs and trade wars",
+"por_que_explota": "Pits protectionist trade policy directly against agricultural export realities.",
+"respuesta_posible": "Point out how mainstream media pretends to care about free trade only when Trump applies leverage.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 929.0,
+"fin_s": 964.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
