@@ -1,0 +1,101 @@
+{
+ "tema": "Despido de jueza de inmigración y discriminación",
+ "es_politico": true,
+ "gancho": {
+  "texto": "This judge was fired mid-hearing. She's suing to find out why.",
+  "visual": "Presentadora de MSNBC con rótulo llamativo y foto partida inferior con la jueza Tania Nemer.",
+  "tipo": "misterio",
+  "por_que_engancha": "Genera intriga inmediata al relatar un despido insólito y abusivo en plena audiencia oficial."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Se presenta el caso de la jueza despedida en plena audiencia y su demanda."
+  },
+  {
+   "seg": 17,
+   "funcion": "contexto",
+   "que_pasa": "La presentadora explica que Tania Nemer tenía excelentes evaluaciones antes de ser despedida."
+  },
+  {
+   "seg": 56,
+   "funcion": "prueba",
+   "que_pasa": "Se muestran documentos judiciales y memorandos del DOJ que avalan su alto perfil."
+  },
+  {
+   "seg": 110,
+   "funcion": "escalada",
+   "que_pasa": "Se exponen los argumentos de discriminación por género, origen y postura política."
+  },
+  {
+   "seg": 147,
+   "funcion": "cierre",
+   "que_pasa": "Entrevista a la exjueza Nemer sobre si volvería a servir en el cargo."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 122,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Voz en off periodística y tono serio/indignado."
+ },
+ "recursos": [
+  "Split screen de videollamada",
+  "Gráficos en pantalla con extractos de documentos del DOJ",
+  "Texto dinámico resaltado palabra por palabra"
+ ],
+ "tono": "Denuncia periodística e indignación institucional",
+ "remate": "La presentadora interroga a la jueza sobre su disposición a volver a servir bajo un gobierno cuestionado.",
+ "que_comentan": "Debates sobre la politización del sistema judicial migratorio y críticas hacia la administración Trump.",
+ "formula": "Presentar un caso insólito de injusticia laboral institucional -> mostrar pruebas documentales -> vincularlo a discriminación sistémica -> cerrar con entrevista a la víctima.",
+ "por_que_funciono": "Combina un hecho insólito y llamativo (despido en plena audiencia) con documentación oficial y un fuerte sesgo de denuncia política que moviliza a la audiencia progresista.",
+ "chicanas": [],
+ "transcripcion": "[0:00] I didn't know what was happening. I was in the middle of a hearing on the record, [0:04] and you never really get interrupted when you're on the record, but I did. [0:06] And he had a look of worry on his face, and he said, [0:08] 'I've been ordered, instructed to remove you. [0:11] You are terminated, and I have to escort you out of the building.' [0:15] She received the highest possible performance rating for her job. [0:18] Her supervisor told her she was one of his best employees. [0:21] But 15 days after President Trump took office, [0:25] Tania Nemer was fired from her role as an immigration judge. [0:28] She's filed a wrongful termination lawsuit claiming the firing was because of her gender, [0:33] because she comes from an immigrant family, and because she previously ran as a Democrat. [0:39] On February 5th of last year, Nemer says she was on the bench in the courtroom [0:44] when she was interrupted by her supervisor, who told Nemer that she had been terminated effective immediately. [0:50] Nemer was escorted out of the building. [0:53] It was an unceremonious exit for a woman who had been described as a, quote, 'perfect candidate' in a DOJ memorandum when she was hired. [1:00] And after learning of her termination, Nemer did what almost anyone else would do: she tried to find out why. [1:08] In her lawsuit, Nemer argues there is a pattern pointing to discrimination. [1:13] She was one of three probationary judges on her court, the only woman, and the only one of Lebanese descent. [1:19] The two men kept their jobs. [1:23] It was the same story in her hiring class of 38 judges nationwide. [1:27] She was the only one of Lebanese origin, and she says the only one fired. [1:32] Nemer was the first immigration judge fired under Trump's administration, but she would not be the last. [1:39] By the spring, more than 110 immigration judges had been fired, according to the union that represents them. [1:45] Tania, if you had the opportunity, would you serve as an immigration judge again? [1:50] That's an interesting question. [1:53] I want to make sure that our government follows the law and that I'm a part of an entity that will do that. [1:58] So we'll see.",
+ "afirmaciones": [
+  {
+   "texto": "She received the highest possible performance rating for her job.",
+   "quien": "Presentadora de MSNBC",
+   "minuto": "0:17",
+   "dato": "Evaluación de desempeño máxima",
+   "se_puede_contrastar": true,
+   "con_que": "Expediente personal y evaluaciones de desempeño en el Departamento de Justicia"
+  },
+  {
+   "texto": "More than 110 immigration judges had been fired, according to the union that represents them.",
+   "quien": "Presentadora de MSNBC",
+   "minuto": "1:40",
+   "dato": "Más de 110 jueces despedidos",
+   "se_puede_contrastar": true,
+   "con_que": "Registros oficiales de la Asociación Nacional de Jueces de Inmigración (NAIJ)"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "El despido de la jueza Tania Nemer fue un acto de discriminación motivado por su género, herencia inmigrante y afiliación política demócrata.",
+   "quien": "Tania Nemer / MSNBC",
+   "datos_citados": [
+    "Era la única mujer y única persona de origen libanés entre los jueces en periodo de prueba de su corte.",
+    "Los otros jueces hombres no fueron despedidos.",
+    "Fue despedida solo 15 días después de la toma de posesión de Trump."
+   ]
+  }
+ ],
+ "id": "wqQphnqy-7s",
+ "canal": "MSNBC",
+ "canal_id": "UCaXkIU1QidjPwiAYu6GcHjg",
+ "bando": "opositor",
+ "titulo": "This judge was fired mid-hearing. She’s suing to find out why.",
+ "fecha": "2026-12-06T19:51:15Z",
+ "vistas": 167138,
+ "likes": 7011,
+ "comentarios": 198,
+ "dur": 123,
+ "formato": "corto",
+ "x": 6.16,
+ "x_debate": 0.71,
+ "url": "https://www.youtube.com/watch?v=wqQphnqy-7s",
+ "analizado": "2026-12-12T08:43:35-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

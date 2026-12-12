@@ -1,0 +1,93 @@
+{
+ "tema": "Aparición de notas manuscritas del CEO de NVIDIA en el Senado de EE.UU.",
+ "es_politico": true,
+ "gancho": {
+  "texto": "If you look closely, this photo reveals Nvidia CEO Jensen Huang's talking points in front of members of Congress.",
+  "visual": "Primer plano de Jensen Huang hojeando papeles y enfoque en una hoja con notas manuscritas en la mesa.",
+  "tipo": "misterio",
+  "por_que_engancha": "Expone un documento privado filtrado o captado por la prensa que promete revelar un error o secreto de un líder tecnológico poderoso."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Se introduce la foto de las notas manuscritas del CEO de Nvidia."
+  },
+  {
+   "seg": 6,
+   "funcion": "prueba",
+   "que_pasa": "Se hace zoom en los apuntes escritos a mano ('serious mistake', 'more careful')."
+  },
+  {
+   "seg": 14,
+   "funcion": "contexto",
+   "que_pasa": "Se muestra la sala del Senado y a Huang testificando."
+  },
+  {
+   "seg": 18,
+   "funcion": "prueba",
+   "que_pasa": "Audio del propio Huang admitiendo que necesita ser más cuidadoso y asumiendo responsabilidad."
+  },
+  {
+   "seg": 33,
+   "funcion": "cierre",
+   "que_pasa": "Anuncio de que el CEO ha sido citado para otra audiencia la próxima semana."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 41,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Narración periodística en off formal y directa, combinada con audio real del protagonista."
+ },
+ "recursos": [
+  "Zoom sobre documento manuscrito",
+  "Fotos de fotoperiodistas",
+  "Fragmento de audio de audiencia oficial",
+  "Titulares en pantalla estilo CNN"
+ ],
+ "tono": "Periodístico, revelador y de rendición de cuentas",
+ "remate": "El CEO de Nvidia ha sido citado para comparecer de nuevo ante el Senado la semana que viene.",
+ "que_comentan": "Debates sobre la ética empresarial, la transparencia de las grandes tecnológicas y la veracidad de las disculpas públicas.",
+ "formula": "Filtración visual de documento manuscrito + zoom a frase comprometedora + audio de la admisión pública.",
+ "por_que_funciono": "Combina el voyerismo de ver notas privadas de un magnate con la confirmación de sus palabras exactas en el interrogatorio oficial.",
+ "chicanas": [],
+ "transcripcion": "[0:00] If you look closely, this photo reveals Nvidia CEO Jensen Huang's talking points in front of members of Congress. Handwritten, you can see 'serious mistake,' 'learn deep and painful lesson,' and 'more careful,' marked as 'S' and 'D.' During the hearing in front of the Senate Banking Committee, Huang repeatedly brought up these points. [0:19] The position of our company in the global industry has transformed so significantly, I need to be more careful. I take that— I'm accountable for that. I take that seriously, and I look forward to the opportunity to report back to you the things that I have done. [0:34] The Nvidia CEO has been asked to appear for a classified hearing on Nvidia security protocols next week.",
+ "afirmaciones": [
+  {
+   "texto": "The position of our company in the global industry has transformed so significantly, I need to be more careful.",
+   "quien": "Jensen Huang",
+   "minuto": "0:19",
+   "dato": "Transformación significativa de la empresa en la industria global",
+   "se_puede_contrastar": true,
+   "con_que": "Informes financieros y cuota de mercado global de Nvidia"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "El liderazgo de Nvidia reconoce errores en su gestión y la necesidad de mayor cautela regulatoria.",
+   "quien": "Jensen Huang (citado por narrador)",
+   "datos_citados": [
+    "Notas manuscritas",
+    "Declaración ante el Comité Bancario del Senado"
+   ]
+  }
+ ],
+ "id": "yNPOYY_L7Q0",
+ "canal": "CNN",
+ "canal_id": "UCupvZG-5ko_eiXAupbDfxWw",
+ "bando": "opositor",
+ "titulo": "‘Serious mistake’: Photo shows Jensen Huang’s handwritten notes during testimony",
+ "fecha": "2026-12-06T07:20:56Z",
+ "vistas": 479173,
+ "likes": 4658,
+ "comentarios": 546,
+ "dur": 41,
+ "formato": "corto",
+ "x": 11.2,
+ "x_debate": 0.52,
+ "url": "https://www.youtube.com/watch?v=yNPOYY_L7Q0",
+ "analizado": "2026-12-12T08:43:26-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

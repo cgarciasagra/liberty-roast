@@ -1,0 +1,62 @@
+{
+ "tema": "Comparación humorística entre comportamientos de fanáticos deportivos según su cultura",
+ "es_politico": false,
+ "gancho": {
+  "texto": "knicks fans after winning",
+  "visual": "Video dividido en dos: arriba hinchas destruyendo un local de comida rápida, abajo una niña japonesa limpiando el estadio.",
+  "tipo": "humor",
+  "por_que_engancha": "Genera contraste inmediato y absurdo entre el caos destructivo y la extrema educación."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Se presenta el contraste entre la furia caótica de los hinchas de los Knicks al ganar y la actitud cívica de los japoneses."
+  },
+  {
+   "seg": 3,
+   "funcion": "prueba",
+   "que_pasa": "Se muestran más imágenes de disturbios callejeros por parte de los estadounidenses y limpieza de gradas por los japoneses."
+  },
+  {
+   "seg": 6,
+   "funcion": "remate",
+   "que_pasa": "Secuencia final reforzando el contraste cultural con música rítmica y humorística."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 11,
+  "cortes_por_10s": 4,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Música instrumental sin voz"
+ },
+ "recursos": [
+  "pantalla dividida (split screen)",
+  "texto estático sobre video",
+  "meme viral"
+ ],
+ "tono": "humorístico, irónico",
+ "remate": "La persistencia del meme visual contrastando dos formas opuestas de celebrar o reaccionar ante un evento deportivo.",
+ "que_comentan": "Los usuarios discuten sobre las diferencias culturales, el vandalismo urbano en Estados Unidos y la ejemplaridad japonesa.",
+ "formula": "Contrastar dos realidades opuestas mediante pantalla dividida y subtítulos en formato meme para generar humor inmediato.",
+ "por_que_funciono": "El contraste visual directo y exagerado apela a estereotipos culturales reconocibles globalmente, generando alta viralidad y participación en comentarios.",
+ "chicanas": [],
+ "transcripcion": "[0:00] knicks fans after winning\n[0:00] japanese world cup fans after tying",
+ "id": "eXWlCXdQYT0",
+ "canal": "The Daily Wire",
+ "canal_id": "UCaeO5vkdj5xOQHp4UmIN6dw",
+ "bando": "afin",
+ "titulo": "yeah japan’s got us on this one",
+ "fecha": "2026-06-15T22:21:52Z",
+ "vistas": 443336,
+ "likes": 9030,
+ "comentarios": 711,
+ "dur": 11,
+ "formato": "corto",
+ "x": 11.46,
+ "x_debate": 1.02,
+ "url": "https://www.youtube.com/watch?v=eXWlCXdQYT0",
+ "analizado": "2026-12-12T08:43:20-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

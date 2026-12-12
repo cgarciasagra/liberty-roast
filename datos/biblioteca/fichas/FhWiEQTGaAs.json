@@ -1,0 +1,115 @@
+{
+ "tema": "Prohibición de bolsas de nicotina en Francia",
+ "es_politico": true,
+ "gancho": {
+  "texto": "France recently banned nicotine pouches.",
+  "visual": "Tucker Carlson frente al micrófono hablando sobre Francia con latas de nicotina en la mesa",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Ataca frontalmente a un país entero y a una decisión gubernamental usando una premisa insólita."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Tucker presenta la noticia de la prohibición en Francia"
+  },
+  {
+   "seg": 2,
+   "funcion": "contexto",
+   "que_pasa": "Introduce la tesis sobre la perversidad de la cultura francesa"
+  },
+  {
+   "seg": 5,
+   "funcion": "prueba",
+   "que_pasa": "Ejemplifica con los caracoles como comida repulsiva"
+  },
+  {
+   "seg": 18,
+   "funcion": "giro",
+   "que_pasa": "Muestra a Macron y vincula sus acciones con la identidad nacional"
+  },
+  {
+   "seg": 23,
+   "funcion": "escalada",
+   "que_pasa": "Contrasta el producto prohibido (ALP) con los hábitos franceses"
+  },
+  {
+   "seg": 30,
+   "funcion": "remate",
+   "que_pasa": "Concluye que los franceses ignorarán la prohibición y llevarán las latas en el bolsillo"
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 38,
+  "cortes_por_10s": 5,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Tucker Carlson enfático y burlón"
+ },
+ "recursos": [
+  "imágenes de archivo de caracoles",
+  "primer plano de Emmanuel Macron",
+  "latas de nicotina ALP",
+  "micrófono profesional"
+ ],
+ "tono": "irónico, provocador, despectivo",
+ "remate": "The French just ignore the rules.",
+ "que_comentan": "Debates sobre la libertad individual frente a la regulación estatal, chistes sobre la cultura francesa y críticas al contraste entre salud y tradiciones culinarias.",
+ "formula": "Tomar una prohibición gubernamental extranjera, exagerar la idiosincrasia cultural de ese país para burlarse y predecir la desobediencia civil.",
+ "por_que_funciono": "Combina la geopolítica cultural con el humor negro y la provocación, atacando símbolos nacionales de manera inesperada para capturar la atención en redes.",
+ "chicanas": [
+  {
+   "texto": "At the heart of the French soul is perversity. Let's find the most repulsive food... slug assholes, and let's make canapés out of that.",
+   "autor": "Tucker Carlson",
+   "blanco": "La cultura francesa",
+   "minuto": "0:02",
+   "contexto": "Criticando los caracoles como plato típico francés.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Usa lenguaje vulgar y desproporcionado para ridiculizar una tradición gastronómica muy conocida."
+  },
+  {
+   "texto": "Let's eat the one thing that can make you vomit just thinking about it.",
+   "autor": "Tucker Carlson",
+   "blanco": "La gastronomía francesa",
+   "minuto": "0:13",
+   "contexto": "Hablando de la comida francesa frente al micrófono.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Apela a la repulsión visceral del espectador para contrastarla con la sofisticación que se le presupone a Francia."
+  },
+  {
+   "texto": "Everything the French soul does is perverse. So let's take the most life-enhancing product we can think of... and let's ban it.",
+   "autor": "Tucker Carlson",
+   "blanco": "El gobierno francés",
+   "minuto": "0:21",
+   "contexto": "Argumentando sobre la prohibición de las bolsas de nicotina.",
+   "tipo": "ironia",
+   "por_que_funciona": "Presenta una contradicción absurda entre la supuesta perversidad cultural y la prohibición de un producto moderno."
+  },
+  {
+   "texto": "I bet you your average Frenchman will have like ten of these in his pocket, because the French just ignore the rules.",
+   "autor": "Tucker Carlson",
+   "blanco": "Los ciudadanos franceses",
+   "minuto": "0:31",
+   "contexto": "Cerrando su reflexión sobre la nueva ley antitabaco en Francia.",
+   "tipo": "generalizacion",
+   "por_que_funciona": "Usa un estereotipo cultural arraigado para restar autoridad a las instituciones del Estado."
+  }
+ ],
+ "transcripcion": "[0:00] France recently banned nicotine pouches. At the heart of the French soul is perversity. Let's find the most repulsive food... slug assholes, and let's make canapés out of that. Let's turn that into an appetizer. Let's eat the one thing that can make you vomit just thinking about it. Only the French, and by the way they make it taste pretty good. Everything the French soul does is perverse. So let's take the most life-enhancing product we can think of after like air and water, which is ALP, and let's ban it. But you know what? It won't stop the French. I bet you your average Frenchman will have like ten of these in his pocket, because the French just ignore the rules.",
+ "id": "FhWiEQTGaAs",
+ "canal": "TuckerCarlson",
+ "canal_id": "UCGttrUON87gWfU6dMWm1fcA",
+ "bando": "",
+ "titulo": "Tucker: Macron Is Perverse",
+ "fecha": "2026-09-04T00:30:31Z",
+ "vistas": 1596829,
+ "likes": 28525,
+ "comentarios": 2775,
+ "dur": 38,
+ "formato": "corto",
+ "x": 7.32,
+ "x_debate": 0.58,
+ "url": "https://www.youtube.com/watch?v=FhWiEQTGaAs",
+ "analizado": "2026-12-12T08:45:45-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

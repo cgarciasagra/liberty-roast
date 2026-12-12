@@ -1,0 +1,67 @@
+{
+ "tema": "Desafío de likes en la calle para llevar una camiseta política",
+ "es_politico": true,
+ "gancho": {
+  "texto": "How many likes for you to wear this shirt for an entire show?",
+  "visual": "Una persona sosteniendo una camiseta negra con un corazón rojo y el texto 'I LOVE KAMALA HARRIS'",
+  "tipo": "pregunta",
+  "por_que_engancha": "Plantea un desafío directo y absurdo que genera curiosidad inmediata sobre si aceptarán o no la condición."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Se plantea la pregunta sobre cuántos likes para usar la camiseta."
+  },
+  {
+   "seg": 3,
+   "funcion": "prueba",
+   "que_pasa": "El hombre duda y pide 10 millones de likes."
+  },
+  {
+   "seg": 7,
+   "funcion": "escalada",
+   "que_pasa": "Reacción exagerada de rechazo con grito cómico."
+  },
+  {
+   "seg": 10,
+   "funcion": "remate",
+   "que_pasa": "Se reduce la meta a 500k likes y se pide compartir."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 16,
+  "cortes_por_10s": 7,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Doblada y directa"
+ },
+ "recursos": [
+  "Cámara en mano",
+  "Efecto de sonido de grito",
+  "Texto dinámico en pantalla"
+ ],
+ "tono": "Humorístico y sarcástico",
+ "remate": "500k likes!!! pls like and share with your friends (or enemies)",
+ "que_comentan": "Los usuarios discuten sobre si los 500k likes son alcanzables y hacen bromas sobre la figura de Kamala Harris.",
+ "formula": "Reto político en la calle + cifra exagerada de likes + reacción cómica exagerada + rebaja de meta",
+ "por_que_funciono": "Combina la tensión de la política partidista con un formato de reto callejero muy dinámico, humor absurdo y una edición rápida que mantiene la atención.",
+ "chicanas": [],
+ "transcripcion": "[0:00] How many likes for you to wear this shirt for an entire show? For an entire show? Like I don't know, 10 million? Hell no! Due to this unrealistic request, we'll do 500k instead. 10 million? All right, we'll try. Okay. 500k likes! Pls like and share with your friends (or enemies)",
+ "id": "WB75aajl88U",
+ "canal": "Ben Shapiro",
+ "canal_id": "UCnQC_G5Xsjhp9fEJKuIcrSw",
+ "bando": "afin",
+ "titulo": "Even the libs should like this 😌",
+ "fecha": "2026-11-20T21:00:01Z",
+ "vistas": 194022,
+ "likes": 7607,
+ "comentarios": 252,
+ "dur": 16,
+ "formato": "corto",
+ "x": 3.41,
+ "x_debate": 0.69,
+ "url": "https://www.youtube.com/watch?v=WB75aajl88U",
+ "analizado": "2026-12-12T08:43:15-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}
