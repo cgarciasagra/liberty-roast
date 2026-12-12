@@ -1,0 +1,72 @@
+{
+"id": "the-clay-travis-and--0-20261212-122104",
+"fecha": "2026-12-12T12:21:04-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "Clay Travis discusses the collapse of the Protect College Sports Act, ongoing chaos in college football coaching changes, Netflix securing World Cup broadcasting rights, and new IRS data showing wealthy residents fleeing high-tax states like California and New York for states with no state income tax like Florida and Texas.",
+"hablantes": [
+"Clay Travis (the host)"
+],
+"argumentos": [
+{
+"tesis": "High tax rates in states like New York and California are driving wealthy residents and billions of dollars to low-tax states like Florida and Texas.",
+"quien": "Clay Travis",
+"postura": "pro_trump",
+"datos_citados": [
+"14 million dollars",
+"7.3 billion",
+"60 percent"
+]
+}
+],
+"momentos": [
+{
+"inicio": "19:09",
+"fin": "20:30",
+"quien": "the host",
+"cita": "The Wall Street Journal says, if you are in New York City now, your tax rate, if you are a high earning worker, can now approach. I couldn't believe this was real. Sixty percent. That is three of every five dollars you make is now going to the city, the state or the federal government.",
+"tipo": "stat",
+"tema": "High taxes in New York City",
+"por_que_explota": "Outrages taxpayers and highlights the absurdity of progressive tax policies in blue states, driving heavy comments from conservatives.",
+"respuesta_posible": "Highlight how socialist tax policies in New York and California are robbing hard-working citizens and driving the rich straight to freedom states.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 1149.0,
+"fin_s": 1230.0,
+"clip": "clip-the-clay-travis-and--0-20261212-1221-0"
+},
+{
+"inicio": "04:36",
+"fin": "05:24",
+"quien": "the host",
+"cita": "The fact that the transfer portal opens after the first of the year, before the new semester starts, during the midst of the college football playoff, is a huge mess here. Now, I have said this for a long time. I'm going to continue to hammer it. We should be able to finish the college football playoff before the transfer portal opens.",
+"tipo": "outrage",
+"tema": "Broken college football calendar",
+"por_que_explota": "Sports fans are deeply frustrated by the current state of college athletics, making administrative incompetence a major talking point.",
+"respuesta_posible": "Expose how NCAA mismanagement and bad calendars are completely destroying traditional college football loyalty.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 276.0,
+"fin_s": 324.0,
+"clip": "clip-the-clay-travis-and--0-20261212-1221-1"
+},
+{
+"inicio": "12:35",
+"fin": "13:30",
+"quien": "the host",
+"cita": "And now we're going to put the World Cup, both men's and women's, behind a paywall, which pretty much guarantees that far fewer people will see the games than saw them during the 2026 World Cup.",
+"tipo": "outrage",
+"tema": "Netflix buying World Cup rights",
+"por_que_explota": "Sports fans hate corporate greed putting beloved international tournaments behind paid subscription walls.",
+"respuesta_posible": "Call out streaming monopolies for pricing everyday fans out of watching global sporting events.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 755.0,
+"fin_s": 810.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

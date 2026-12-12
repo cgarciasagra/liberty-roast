@@ -1,0 +1,72 @@
+{
+"id": "the-clay-travis-and--1-20261212-122137",
+"fecha": "2026-12-12T12:21:37-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "Clay Travis discusses high tax rates in New York, housing costs, government spending compared to Florida, and the unprecedented speed of wealth creation in America through tech startups like Anthropic.",
+"hablantes": [
+"Clay Travis (the host)"
+],
+"argumentos": [
+{
+"tesis": "High tax rates and rent control in places like New York destroy incentives to work and increase costs.",
+"quien": "Clay Travis",
+"postura": "pro_trump",
+"datos_citados": [
+"60%",
+"$8,746 a month",
+"$7,500 a month"
+]
+}
+],
+"momentos": [
+{
+"inicio": "00:02",
+"fin": "00:27",
+"quien": "the host",
+"cita": "the Wall Street Journal says if you are in New York City now, your tax rate, if you are a high-earning worker, can now approach, I couldn't believe this was real, 60%, that is three of every $5 you make is now going to the city, the state, or the federal government.",
+"tipo": "stat",
+"tema": "New York City high tax rates",
+"por_que_explota": "Outrages taxpayers and conservatives by highlighting confiscatory tax levels in progressive cities.",
+"respuesta_posible": "Highlight how high taxes punish success and drive people out of blue states.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 2.0,
+"fin_s": 27.0,
+"clip": "clip-the-clay-travis-and--1-20261212-1221-0"
+},
+{
+"inicio": "05:15",
+"fin": "06:03",
+"quien": "the host",
+"cita": "New York City rent, two-bedroom now costs $8,746 a month, two-bedroom. I had a house, 8,000-square-foot house that I moved out of recently. We sold in Franklin, Tennessee. I bought it back in 2013. My mortgage was $7,500 a month. My mortgage on an 8,000 square foot house in Franklin, Tennessee, was less than the average two bedroom that you rent in New York City.",
+"tipo": "jab",
+"tema": "NYC rent vs Tennessee mortgage",
+"por_que_explota": "Contrasts the absurdity of big-city housing costs with normal American cost of living under failed policies.",
+"respuesta_posible": "Mock big city living and show why people are fleeing high-tax, regulated states.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 315.0,
+"fin_s": 363.0,
+"clip": "clip-the-clay-travis-and--1-20261212-1221-1"
+},
+{
+"inicio": "10:02",
+"fin": "10:35",
+"quien": "the host",
+"cita": "Anthropic just went public a few weeks ago. It's five years old. And right now, Anthropic's market cap is $1.6 trillion. So if you a young person right now the greatest investor in history 60 plus years of consistent phenomenal investment is a smaller company than Anthropic is after five years",
+"tipo": "stat",
+"tema": "Tech startups vs traditional investing",
+"por_que_explota": "Inspires listeners with the staggering speed of American entrepreneurial wealth creation.",
+"respuesta_posible": "Emphasize American opportunity and private enterprise over government management.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 602.0,
+"fin_s": 635.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
