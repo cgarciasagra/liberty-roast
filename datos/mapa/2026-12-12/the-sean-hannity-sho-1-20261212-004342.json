@@ -1,0 +1,42 @@
+{
+"id": "the-sean-hannity-sho-1-20261212-004342",
+"fecha": "2026-12-12T00:43:42-03:00",
+"programa": "The Sean Hannity Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Sean Hannity",
+"cuando": "December 12, 2026",
+"resumen": "Sean Hannity takes chaotic phone calls, including a caller who admits to being high on medical-grade cannabis, leading to bizarre tangents about genders and politics.",
+"hablantes": [
+"Sean Hannity (the host)",
+"a caller",
+"Frank in California (a caller)",
+"Bill in Utah (a caller)"
+],
+"argumentos": [
+{
+"tesis": "Progressive policies and left-wing rhetoric have become completely detached from reality.",
+"quien": "Sean Hannity",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "03:59",
+"fin": "04:31",
+"quien": "a caller",
+"cita": "Can you just say, you're like, do you do drugs? I'm stoned right now. You're stoned right now. How much weed did you smoke today?",
+"tipo": "confession",
+"tema": "Caller admits to being high on air",
+"por_que_explota": "It's a wildly unhinged moment live on a major political radio show where a caller casually confesses to being stoned out of his mind.",
+"respuesta_posible": "Only on a progressive open-line call does 'medical grade' mean completely losing your grip on reality.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 239.0,
+"fin_s": 271.0,
+"clip": "clip-the-sean-hannity-sho-1-20261212-0043-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

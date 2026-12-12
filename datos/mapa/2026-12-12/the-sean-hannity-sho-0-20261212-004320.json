@@ -1,0 +1,81 @@
+{
+"id": "the-sean-hannity-sho-0-20261212-004320",
+"fecha": "2026-12-12T00:43:20-03:00",
+"programa": "The Sean Hannity Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Sean Hannity",
+"cuando": "December 12, 2026",
+"resumen": "Sean Hannity debates with a liberal caller from Florida named Casey about state education rankings, property taxes, and cost of living, while also discussing New York politics and taxes with guest Chris Hahn.",
+"hablantes": [
+"Sean Hannity (the host)",
+"Chris Hahn (a guest)",
+"Casey the Liberal (a caller)"
+],
+"argumentos": [
+{
+"tesis": "Florida is a top-tier state for education and economic freedom.",
+"quien": "Sean Hannity",
+"postura": "pro_trump",
+"datos_citados": [
+"number three in education overall",
+"number one spot in higher education"
+]
+},
+{
+"tesis": "Florida ranks at the bottom in education and suffers from high living costs under Republican rule.",
+"quien": "Casey the Liberal",
+"postura": "anti_trump",
+"datos_citados": [
+"number 45 in education"
+]
+}
+],
+"momentos": [
+{
+"inicio": "18:22",
+"fin": "18:41",
+"quien": "the host",
+"cita": "Well, okay. Well, then take your issue up with the U.S. News and World Report. Because I'm asking for your source. You don't even have one. I went to school here, Sean. I've been here since. Well, I can't help it that you're dumb and didn't learn a thing.",
+"tipo": "humor",
+"tema": "Insulting a caller's intelligence",
+"por_que_explota": "The host bluntly calls a caller 'dumb' on national radio, which drives massive engagement and comment sections.",
+"respuesta_posible": "Play the clip of Hannity dropping the hammer on clueless callers.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 1102.0,
+"fin_s": 1121.0,
+"clip": "clip-the-sean-hannity-sho-0-20261212-0043-0"
+},
+{
+"inicio": "16:16",
+"fin": "16:36",
+"quien": "the host",
+"cita": "Excuse me, wrong, wrong, wrong. Where are you getting your statistics from, sir, because you're making it up. Bottom of the barrel, okay, when it comes towards education in all 50 states, okay? Okay, what you're saying to this audience is false. Why are you lying? Why do you feel a need? Why are you compelled to lie?",
+"tipo": "fight",
+"tema": "Florida education rankings argument",
+"por_que_explota": "Hannity aggressively attacks a caller's stats, creating heated confrontation over Florida's reputation.",
+"respuesta_posible": "Expose fake news from callers live on air with verified facts.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 976.0,
+"fin_s": 996.0,
+"clip": "clip-the-sean-hannity-sho-0-20261212-0043-1"
+},
+{
+"inicio": "19:20",
+"fin": "19:42",
+"quien": "the host",
+"cita": "Good. Maybe you'll have to move to New York then. Yeah. I vote you go to New York and you go live in the Mamdani, Zoran Marxist, Kami Mamdani utopia, because I think you'd like it there. Tax the rich. It's good. Tax the rich. Okay. Go to New York. You fit right in.",
+"tipo": "jab",
+"tema": "Telling a liberal caller to move to New York",
+"por_que_explota": "Sarcastic dismissal telling a Florida liberal to move to a socialist utopia in New York appeals strongly to conservative audiences.",
+"respuesta_posible": "Remind liberals complaining about red states that they are always welcome to move to high-tax blue states.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1160.0,
+"fin_s": 1182.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
