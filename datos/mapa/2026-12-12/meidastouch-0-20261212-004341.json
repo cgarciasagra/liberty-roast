@@ -1,0 +1,54 @@
+{
+"id": "meidastouch-0-20261212-004341",
+"fecha": "2026-12-12T00:43:41-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "The host contrasts Barack Obama's thoughtful speech on social cohesion, democracy, and human connection at the Obama Center with Donald Trump's grievance-filled rhetoric and awkward remarks about Melania.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "Democracy relies on trust, human connection, and the deliberative process rather than fear and authoritarianism.",
+"quien": "Barack Obama",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "15:35",
+"fin": "16:19",
+"quien": "a guest",
+"cita": "She's a very difficult woman, but a brilliant woman and a wonderful woman. Now she's, she, they love, everybody loves her. everybody. In fact, you know, you can't have two stars in one family. This is not a good situation.",
+"tipo": "outrage",
+"tema": "Trump awkwardly demeaning Melania on stage",
+"por_que_explota": "It exposes Trump's bizarre and insulting public behavior toward his own wife during a Christmas speech, driving massive engagement and shock.",
+"respuesta_posible": "Play the clip to show how incapable Trump is of basic human warmth or respect.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 935.0,
+"fin_s": 979.0,
+"clip": "clip-meidastouch-0-20261212-0043-0"
+},
+{
+"inicio": "14:44",
+"fin": "15:20",
+"quien": "the host",
+"cita": "What is Donald Trump out there saying? Blaming. The Fed is killing the market, DJT. I was in the process of winning the war, but the Democrats want to pull us out of Iran. I was about to win. It's this person's fault. It's that person's fault. It is the politics of nihilism. It is the instrument of authoritarianism.",
+"tipo": "jab",
+"tema": "Trump blaming everyone for failures",
+"por_que_explota": "It directly mocks Trump's constant victimhood and blame-shifting, infuriating his supporters while validating anti-Trump audiences.",
+"respuesta_posible": "Highlight Trump's endless grievances versus constructive democratic dialogue.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 884.0,
+"fin_s": 920.0,
+"clip": "clip-meidastouch-0-20261212-0043-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
