@@ -1,0 +1,55 @@
+{
+"id": "the-clay-travis-and--0-20261212-182259",
+"fecha": "2026-12-12T18:22:59-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "Clay Travis and Buck Sexton discuss the 2028 Democratic primary landscape following early news about AOC's political moves, analyzing potential contenders like Kamala Harris and regional governors.",
+"hablantes": [
+"Clay Travis (The Host)",
+"Buck Sexton (The Host)"
+],
+"argumentos": [
+{
+"tesis": "Kamala Harris will face identity-based pressure and competition in the 2028 Democratic primary.",
+"quien": "Clay Travis",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "13:48",
+"fin": "14:36",
+"quien": "Clay Travis",
+"cita": "Now, I think that the identity politics taking over the Democrat Party, it's why I picked Kamala. I think they're going to have a hard time not picking the black woman. Kamala's going to lose, and that's why I want her to be the nominee.",
+"tipo": "confession",
+"tema": "Kamala Harris 2028 nomination prediction",
+"por_que_explota": "Bluntly predicts Kamala Harris will be the nominee solely due to identity politics and claims she will lose, triggering fierce debate.",
+"respuesta_posible": "Play this clip to show conservative predictions about the future of the left.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 828.0,
+"fin_s": 876.0,
+"clip": "clip-the-clay-travis-and--0-20261212-1823-0"
+},
+{
+"inicio": "04:24",
+"fin": "04:54",
+"quien": "Clay Travis",
+"cita": "First, Buck, this is big news for Kamala Harris. Do you agree that if you were assessing the presumptive field in 2028, we talked about this a bunch, I thought that AOC offered the best challenge as a minority woman to Kamala Harris's base.",
+"tipo": "jab",
+"tema": "AOC running for Senate and Kamala Harris",
+"por_que_explota": "Pits two major Democratic figures against each other in early 2028 speculation, outraging partisans who view the identity politics analysis as cynical.",
+"respuesta_posible": "Highlight how early the 2028 infighting is already starting among Democrats.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 264.0,
+"fin_s": 294.0,
+"clip": "clip-the-clay-travis-and--0-20261212-1823-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,85 @@
+{
+"id": "the-clay-travis-and--1-20261212-182325",
+"fecha": "2026-12-12T18:23:25-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "Clay and Buck discuss the New York City subway attack involving a 12-year-old (who turned 13) who killed Jackie Liang, criticizing soft laws, failed parenting, and the broader breakdown of public safety.",
+"hablantes": [
+"Clay Travis",
+"Buck Sexton"
+],
+"argumentos": [
+{
+"tesis": "Current juvenile justice laws in New York are too lenient for heinous violent crimes.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"18 months"
+]
+}
+],
+"momentos": [
+{
+"inicio": "12:39",
+"fin": "13:02",
+"quien": "the host",
+"cita": "I think it's terrible. I think it's really terrible that because he's young that he's going to spend very little time in jail. It's ridiculous. No, I think that's terrible. That was violent, vicious. And the way he jumped right on the throat, you know, that is that has to be retribution for that. They cannot let that go unchecked. This kid is an animal. OK, I don't care if he's 12 years old or if he's 100 years old. He's an animal. What he did. And he should pay a much bigger price.",
+"tipo": "outrage",
+"tema": "Trump reacting to the subway murder",
+"por_que_explota": "Trump's raw, unfiltered labeling of the suspect as an animal sparks intense debate online.",
+"respuesta_posible": "Call it like it is: absolute savagery needs real punishment.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 759.0,
+"fin_s": 782.0,
+"clip": "clip-the-clay-travis-and--1-20261212-1823-0"
+},
+{
+"inicio": "14:48",
+"fin": "15:20",
+"quien": "the host",
+"cita": "What we see in the videos and I don just mean this incident a lot of videos on the subways By the way more felony assaults on the New York City subway system in 2025 last full year we have data for than any time in 30 years 2,000. There are only 365 days in a year. I'm sorry, 2,000 violent assaults on the subway system that were recorded.",
+"tipo": "stat",
+"tema": "Surge in NYC subway felony assaults",
+"por_que_explota": "Highlights the alarming statistical reality of rising urban crime that affects everyday commuters.",
+"respuesta_posible": "When the system fails to protect citizens, public transit becomes a danger zone.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 888.0,
+"fin_s": 920.0,
+"clip": "clip-the-clay-travis-and--1-20261212-1823-1"
+},
+{
+"inicio": "17:11",
+"fin": "17:59",
+"quien": "the host",
+"cita": "the real problem isn't even the personnel the problem is the policy the problem is Mamdani doesn't want to empower the NYPD to say, hey, you jumped the turnstile. You are under arrest.",
+"tipo": "fight",
+"tema": "Failed subway policing policies",
+"por_que_explota": "Directly attacks progressive politicians and soft-on-crime policies for enabling lawlessness.",
+"respuesta_posible": "Enforce the law or expect total societal collapse.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1031.0,
+"fin_s": 1079.0
+},
+{
+"inicio": "07:38",
+"fin": "07:57",
+"quien": "a guest",
+"cita": "The charges against the youngest suspect, 13 years old, have now been upgraded to murder and manslaughter. We've also learned his criminal history allegedly includes an attack on the Coney Island boardwalk that left a homeless person with internal bleeding and punching a female classmate in the face.",
+"tipo": "outrage",
+"tema": "Criminal history of the young suspect",
+"por_que_explota": "Outrages listeners regarding juvenile crime and repeat offenders before committing murder.",
+"respuesta_posible": "This is what happens when progressive policies coddle violent criminals.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 458.0,
+"fin_s": 477.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

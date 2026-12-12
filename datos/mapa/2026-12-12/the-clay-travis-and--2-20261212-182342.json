@@ -1,0 +1,42 @@
+{
+"id": "the-clay-travis-and--2-20261212-182342",
+"fecha": "2026-12-12T18:23:42-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "Clay Travis and Buck Sexton discuss the viral New York City subway incident and criticism of local politicians regarding public safety and police deployments.",
+"hablantes": [
+"Clay Travis (the host)",
+"Buck Sexton (the host)"
+],
+"argumentos": [
+{
+"tesis": "Mainstream media hides the reality of crime on the New York City subway system.",
+"quien": "Buck Sexton",
+"postura": "pro_trump",
+"datos_citados": [
+"40,000"
+]
+}
+],
+"momentos": [
+{
+"inicio": "06:27",
+"fin": "07:11",
+"quien": "a guest",
+"cita": "Clay, 100 officers. The NYPD has close to 40,000 sworn officers, something like that. That's why I rolled my eyes as if that's some huge force. I mean, you can get 100 cops to pull security at like a concert event somewhere. I mean, it's just crazy that this is what's going on.",
+"tipo": "outrage",
+"tema": "Inadequate police response in NYC subways",
+"por_que_explota": "It exposes the absurdity of local leaders pretending a tiny police deployment solves massive subway crime.",
+"respuesta_posible": "Highlight how politicians treat public safety as a PR stunt while regular citizens face real danger.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 387.0,
+"fin_s": 431.0,
+"clip": "clip-the-clay-travis-and--2-20261212-1823-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
