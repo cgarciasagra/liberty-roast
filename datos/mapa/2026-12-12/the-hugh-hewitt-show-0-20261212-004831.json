@@ -1,0 +1,79 @@
+{
+"id": "the-hugh-hewitt-show-0-20261212-004831",
+"fecha": "2026-12-12T00:48:31-03:00",
+"programa": "The Hugh Hewitt Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Hugh Hewitt",
+"cuando": "December 11, 2026",
+"resumen": "Hugh Hewitt broadcasts from the ALEC conference, interviewing guests like Jonathan Williams, Senator Julie Daniels, and Senator Ben Brown about economic competitiveness, pension crises, tort reform, and the dangers of ranked-choice voting.",
+"hablantes": [
+"Hugh Hewitt (the host)",
+"Jonathan Williams (A guest, ALEC Economist/incoming CEO)",
+"Senator Julie Daniels (A guest, Oklahoma State Senator)",
+"Senator Ben Brown (A guest, Missouri State Senator)"
+],
+"argumentos": [
+{
+"tesis": "High taxes and bad fiscal policy cause millionaires and capital to flee states like California.",
+"quien": "Jonathan Williams",
+"postura": "pro_trump",
+"datos_citados": [
+"100,000 millionaires left California in eight years"
+]
+},
+{
+"tesis": "Ranked-choice voting is a convoluted system that discourages voters and risks disenfranchising them.",
+"quien": "Senator Ben Brown",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "19:43",
+"fin": "20:05",
+"quien": "Senator Ben Brown",
+"cita": "Ranked choice voting is a convoluted system of voting to where they have multiple rounds of tabulations. You go in, instead of just choosing the candidate that best represents your personal values, you go out there and rank a bunch of candidates.",
+"tipo": "outrage",
+"tema": "critique of ranked-choice voting",
+"por_que_explota": "It exposes and ridicules complex voting schemes that alienate everyday citizens and complicate elections.",
+"respuesta_posible": "Keep elections simple: one person, one vote, no rigged math.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1183.0,
+"fin_s": 1205.0,
+"clip": "clip-the-hugh-hewitt-show-0-20261212-0048-0"
+},
+{
+"inicio": "01:37",
+"fin": "02:03",
+"quien": "Jonathan Williams",
+"cita": "reality is not negotiable, right? And this is one of the great things about our American system of competitive federalism. You can only get away with so much bad policy before people move.",
+"tipo": "stat",
+"tema": "competitive federalism and high-tax state flight",
+"por_que_explota": "It targets progressive high-tax states by pointing out that people and capital are fleeing bad policies.",
+"respuesta_posible": "Remind people that elections have consequences and the free market always votes with its feet.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 97.0,
+"fin_s": 123.0,
+"clip": "clip-the-hugh-hewitt-show-0-20261212-0048-1"
+},
+{
+"inicio": "14:46",
+"fin": "15:01",
+"quien": "Senator Julie Daniels",
+"cita": "So we have traditionally been a lower state and so that just emphasized even more in this particular climate Are you going to get tort reform done I know it a passion of yours",
+"tipo": "fight",
+"tema": "Oklahoma energy grid and economic climate",
+"por_que_explota": "It positions red states as the ultimate safe havens for businesses fleeing blue-state regulations.",
+"respuesta_posible": "Showcase how red state economic stability is crushing blue state stagnation.",
+"nota": 7,
+"se_entiende_solo": false,
+"inicio_s": 886.0,
+"fin_s": 901.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

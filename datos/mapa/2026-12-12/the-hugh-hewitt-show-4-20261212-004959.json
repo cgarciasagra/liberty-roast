@@ -1,0 +1,57 @@
+{
+"id": "the-hugh-hewitt-show-4-20261212-004959",
+"fecha": "2026-12-12T00:49:59-03:00",
+"programa": "The Hugh Hewitt Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Hugh Hewitt",
+"cuando": "December 11, 2026",
+"resumen": "Hugh Hewitt interviews Texas Representative Carolyn Harris-DeVia about her recent election race near Austin, youth voting trends, economic challenges for Gen Z, and messaging failures in the Republican party.",
+"hablantes": [
+"Hugh Hewitt (the host)",
+"Carolyn Harris-DeVia (a guest)"
+],
+"argumentos": [
+{
+"tesis": "Big government intervention and excessive red tape are the root causes of high housing costs and inflation plaguing young Americans.",
+"quien": "Carolyn Harris-DeVia",
+"postura": "pro_trump",
+"datos_citados": [
+"permitting can take a year just to put up a new build"
+]
+}
+],
+"momentos": [
+{
+"inicio": "02:11",
+"fin": "02:26",
+"quien": "Carolyn Harris-DeVia",
+"cita": "For example, people would say, I can't believe you defunded education. And I would say, well, do you know that we gave public education the largest increase in the state's history last session? And they'd be like, no, I had no idea.",
+"tipo": "contradiction",
+"tema": "voter ignorance on public education funding",
+"por_que_explota": "It exposes how disconnected voters are from actual legislative achievements due to poor media coverage and partisan narratives.",
+"respuesta_posible": "Highlight how mainstream media and Democrats lie about conservative policies while Republicans actually deliver funding increases.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 131.0,
+"fin_s": 146.0,
+"clip": "clip-the-hugh-hewitt-show-4-20261212-0050-0"
+},
+{
+"inicio": "03:40",
+"fin": "04:14",
+"quien": "Carolyn Harris-DeVia",
+"cita": "So many more of young people are living at home than ever before. And it's increased steadily. Like the past four years, it's increased sharply. And so they're looking at this thinking, okay, am I going to be 50 years old before I can even buy my first house?",
+"tipo": "stat",
+"tema": "gen z housing crisis and economic despair",
+"por_que_explota": "It directly targets the painful economic reality of young voters under current administrations, fueling outrage at the cost of living.",
+"respuesta_posible": "Show how big government policies destroyed the American Dream for Gen Z and why deregulation is the only fix.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 220.0,
+"fin_s": 254.0,
+"clip": "clip-the-hugh-hewitt-show-4-20261212-0050-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

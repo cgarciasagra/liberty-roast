@@ -1,0 +1,88 @@
+{
+"id": "the-hugh-hewitt-show-1-20261212-004853",
+"fecha": "2026-12-12T00:48:53-03:00",
+"programa": "The Hugh Hewitt Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Hugh Hewitt",
+"cuando": "December 11, 2026",
+"resumen": "Guests on the program analyze recent Republican electoral setbacks in Texas and Arizona, discussing voter frustration over inflation, cost of living, and messaging failures.",
+"hablantes": [
+"Hugh Hewitt (the host)",
+"Paul Bettencourt (a guest)",
+"Leo Biasucci (a guest)"
+],
+"argumentos": [
+{
+"tesis": "Republicans lost ground in state elections because of poor messaging, candidate scandals, and economic broken promises.",
+"quien": "Paul Bettencourt",
+"postura": "neutral",
+"datos_citados": [
+"312",
+"33%",
+"281 million dollars"
+]
+}
+],
+"momentos": [
+{
+"inicio": "17:34",
+"fin": "18:53",
+"quien": "Leo Biasucci",
+"cita": "Wipeout's good. I mean, we got shellacked. You know, I like to share the story. It's October. President Trump comes to my district... A couple voters recognize who I was... NRA shirt, Trump hat. I mean, these are hardcore voters... We didn't go. And by the way, we're not going to vote this cycle... We were told that gas would be low. We were told we could buy a house. We were told food would be cheaper. All the things that we were told, none of it has transpired.",
+"tipo": "outrage",
+"tema": "Hardcore Trump voters refusing to vote",
+"por_que_explota": "Exposes core supporters sitting out elections out of frustration over unfulfilled economic promises.",
+"respuesta_posible": "Show the raw reality of base voters abandoning the ballot box out of pure economic despair.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 1054.0,
+"fin_s": 1133.0,
+"clip": "clip-the-hugh-hewitt-show-1-20261212-0048-0"
+},
+{
+"inicio": "08:50",
+"fin": "09:14",
+"quien": "Paul Bettencourt",
+"cita": "Affordability for that area, ICE, okay? But basically, they didn't like the roller coaster of what was happening on national politics. They were promised better affordability. They all voted for, you know, 312 electoral vote. Trump, huge win. you know felt bad about the war didn't like it you know promised that gas prices would be lower in may promised they'd be done by september and we we just drained everybody's pocketbook",
+"tipo": "contradiction",
+"tema": "Broken promises on economy",
+"por_que_explota": "Outrages voters who feel lied to about economic relief and gas prices under political promises.",
+"respuesta_posible": "Highlight how broken economic promises destroy voter trust and lead to electoral backlash.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 530.0,
+"fin_s": 554.0,
+"clip": "clip-the-hugh-hewitt-show-1-20261212-0049-1"
+},
+{
+"inicio": "10:14",
+"fin": "10:55",
+"quien": "Paul Bettencourt",
+"cita": "Well, the real question is we made a horrible mistake, and I've been very public with this. we never talked about texas's strengths we let east coast uh political consultants suck up like a hoover vacuum cleaner a quarter million dollars of elon's money... and it was a horrible mistake.",
+"tipo": "fight",
+"tema": "Blaming consultants for campaign failure",
+"por_que_explota": "Angers grassroots conservatives by calling out high-paid consultants for wasting millions on negative ads.",
+"respuesta_posible": "Call out out-of-touch consultants who waste millions on toxic negative ads instead of real policies.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 614.0,
+"fin_s": 655.0
+},
+{
+"inicio": "07:36",
+"fin": "08:12",
+"quien": "Paul Bettencourt",
+"cita": "You've got a problem with our candidate, you know, for Senate. Yep. Because, you know, it became locked on corruption or locked on taking his girlfriend to Iceland in the middle of the summer and just blew the bottom out.",
+"tipo": "confession",
+"tema": "Texas Senate candidate scandal",
+"por_que_explota": "It admits candidate quality issues and personal scandals ruined down-ballot races in a key state.",
+"respuesta_posible": "Expose how terrible candidate scandals ruin the hard work of local conservatives.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 456.0,
+"fin_s": 492.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

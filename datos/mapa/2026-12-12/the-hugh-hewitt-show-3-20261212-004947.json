@@ -1,0 +1,111 @@
+{
+"id": "the-hugh-hewitt-show-3-20261212-004947",
+"fecha": "2026-12-12T00:49:47-03:00",
+"programa": "The Hugh Hewitt Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Hugh Hewitt",
+"cuando": "December 11, 2026",
+"resumen": "Hugh Hewitt interviews Senator Mills about Kentucky's legislative fights over housing and coal, Adam Pennings about Run Gen Z's mission to elect young conservatives, and former Texas State Representative Caroline Harris DeVia about surviving a difficult election cycle.",
+"hablantes": [
+{
+"rol": "the host",
+"nombre": "Hugh Hewitt"
+},
+{
+"rol": "a guest",
+"nombre": "Senator Mills"
+},
+{
+"rol": "a guest",
+"nombre": "Adam Pennings"
+},
+{
+"rol": "a guest",
+"nombre": "Caroline Harris DeVia"
+}
+],
+"argumentos": [
+{
+"tesis": "Kentucky's energy independence and coal industry are being threatened by top-down regulatory pressures and green subsidies.",
+"quien": "Senator Mills",
+"postura": "pro_trump",
+"datos_citados": [
+"1,300 coal miners in my district",
+"45 days of supply",
+"over 200 times"
+]
+},
+{
+"tesis": "Young conservative organizations are vital to building a sustainable bench against political wave losses.",
+"quien": "Adam Pennings",
+"postura": "pro_trump",
+"datos_citados": [
+"225 candidates",
+"165 of them won",
+"73% success rate"
+]
+}
+],
+"momentos": [
+{
+"inicio": "20:14",
+"fin": "20:28",
+"quien": "Caroline Harris DeVia",
+"cita": "When you talk to a young person and you say, are you for socialism? They say, well, yeah, of course I am. And then you say, okay, well, are you for the government taking over every part of your life? They say, well, absolutely not.",
+"tipo": "contradiction",
+"tema": "Youth support for socialism vs reality",
+"por_que_explota": "Outrages conservatives by highlighting the profound ignorance of young voters regarding socialism.",
+"respuesta_posible": "Expose how branding works on young minds versus the actual police state of socialism.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 1214.0,
+"fin_s": 1228.0,
+"clip": "clip-the-hugh-hewitt-show-3-20261212-0049-0"
+},
+{
+"inicio": "05:05",
+"fin": "05:21",
+"quien": "Senator Mills",
+"cita": "He did not. We overrode him. We've overridden him over 200 times, which is great. Oh, really? I did not know that.",
+"tipo": "outrage",
+"tema": "Legislative override of a veto",
+"por_que_explota": "Shows the extreme friction between a state legislature and a hostile governor.",
+"respuesta_posible": "Highlight how conservative supermajorities keep rogue governors in check.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 305.0,
+"fin_s": 321.0,
+"clip": "clip-the-hugh-hewitt-show-3-20261212-0049-1"
+},
+{
+"inicio": "06:08",
+"fin": "06:29",
+"quien": "Senator Mills",
+"cita": "He has not. I mean, I'm unaware of even one time he's been over talking policy to our leadership, which I'm a part of, talking about let's pass this policy.",
+"tipo": "jab",
+"tema": "Governor's lack of policy engagement",
+"por_que_explota": "Exposes a governor who takes credit for things without doing any of the actual work.",
+"respuesta_posible": "Call out politicians who ride coattails without showing up to govern.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 368.0,
+"fin_s": 389.0
+},
+{
+"inicio": "14:01",
+"fin": "14:19",
+"quien": "Adam Pennings",
+"cita": "a lot of times someone who's young will come to us and say, I want to run for state senate because I don't like one vote from this guy and I want to beat him. And it's never going to work.",
+"tipo": "humor",
+"tema": "Unrealistic political ambitions of youth",
+"por_que_explota": "Humorously points out the naivety of first-time political candidates wanting to take on entrenched incumbents.",
+"respuesta_posible": "Reality check for everyone thinking politics is an easy overnight fix.",
+"nota": 7,
+"se_entiende_solo": true,
+"inicio_s": 841.0,
+"fin_s": 859.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

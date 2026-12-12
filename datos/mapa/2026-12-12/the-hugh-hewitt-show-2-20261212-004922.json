@@ -1,0 +1,110 @@
+{
+"id": "the-hugh-hewitt-show-2-20261212-004922",
+"fecha": "2026-12-12T00:49:22-03:00",
+"programa": "The Hugh Hewitt Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Hugh Hewitt",
+"cuando": "December 11, 2026",
+"resumen": "Hugh Hewitt interviews Arizona Senator-elect Leo Biasucci, Kansas Senate President Ty Masterson, and Kentucky Senator Robbie Mills at ALEC, discussing recent election shocks, unexpected blue waves, housing shortages, and conservative strategy moving forward.",
+"hablantes": [
+"the host (Hugh Hewitt)",
+"Leo Biasucci (Senator-elect from Arizona)",
+"Ty Masterson (Senate President from Kansas)",
+"Robbie Mills (Senator from Kentucky)"
+],
+"argumentos": [
+{
+"tesis": "Republican losses were largely driven by base voters staying home rather than switching parties.",
+"quien": "Leo Biasucci",
+"postura": "pro_trump",
+"datos_citados": [
+"150,000 four-by-fours did not vote"
+]
+},
+{
+"tesis": "Excessive government regulations are artificially inflating home prices and destroying affordability for young buyers.",
+"quien": "Robbie Mills",
+"postura": "pro_trump",
+"datos_citados": [
+"300,000 units short in Kentucky",
+"$60,000 to $70,000 of cost added by regulations"
+]
+}
+],
+"momentos": [
+{
+"inicio": "01:14",
+"fin": "01:45",
+"quien": "Leo Biasucci",
+"cita": "150,000 four-by-fours did not vote. So you're talking, again, the people that ran into the restaurant, right? These are our hardcore last eight years, every primary, every general. They voted red every single time. They just said we're staying home.",
+"tipo": "stat",
+"tema": "Voter turnout drop among hardcore Republicans",
+"por_que_explota": "Outrages the base by showing that the loss was caused by Republicans staying home, not by Democrats winning over voters.",
+"respuesta_posible": "Highlight how complacent base voters handed elections to the left and urge everyone to show up next time.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 74.0,
+"fin_s": 105.0,
+"clip": "clip-the-hugh-hewitt-show-2-20261212-0049-0"
+},
+{
+"inicio": "17:41",
+"fin": "18:18",
+"quien": "Ty Masterson",
+"cita": "It was at our state fair. It was more of a yelling. It was one of those where she shipped in three busloads of people, and nobody even listens to the question or the answer. As soon as it's asked, they just start screaming at you.",
+"tipo": "fight",
+"tema": "Uncivil debate tactics by left-wing activists",
+"por_que_explota": "Angers conservatives by showing the blatant intolerance and orchestrated disruption from the left during debates.",
+"respuesta_posible": "Call out the left's inability to debate on facts and their reliance on mob tactics and screaming.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1061.0,
+"fin_s": 1098.0,
+"clip": "clip-the-hugh-hewitt-show-2-20261212-0049-1"
+},
+{
+"inicio": "19:33",
+"fin": "19:46",
+"quien": "the host",
+"cita": "Vice President Vance pointed out that in the 60s, half of people who were 30 years and younger were married and had a house. Half. It is now 12%.",
+"tipo": "stat",
+"tema": "Collapse of young Americans' housing affordability",
+"por_que_explota": "Outrages younger generations and families who are completely priced out of the American dream under current economic policies.",
+"respuesta_posible": "Use this staggering statistic to prove how progressive regulations and inflation destroyed the American dream for Gen Z.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1173.0,
+"fin_s": 1186.0
+},
+{
+"inicio": "11:53",
+"fin": "12:10",
+"quien": "Ty Masterson",
+"cita": "She'll tell you she's not, but, like, literally the day she told the public she was not, the very next day she went and campaigned for a full-blown self-described DSA candidate. I mean, so the answer is yes.",
+"tipo": "contradiction",
+"tema": "Democratic governor hiding radical DSA ties",
+"por_que_explota": "Exposes left-wing politicians masking their radical socialist agendas to trick moderate voters.",
+"respuesta_posible": "Expose the radical socialist playbook used to deceive voters in red states.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 713.0,
+"fin_s": 730.0
+},
+{
+"inicio": "20:08",
+"fin": "20:25",
+"quien": "Robbie Mills",
+"cita": "We believe regulations in Kentucky are adding $60,000 to $70,000 of cost. If we could take away all of those costs, maybe 120,000 or 30,000 more people would be able to afford a house in Kentucky than can afford it now.",
+"tipo": "stat",
+"tema": "Government regulations driving up housing costs",
+"por_que_explota": "Exrages taxpayers and home-seekers by revealing how big government red tape directly prevents homeownership.",
+"respuesta_posible": "Expose how big government red tape acts as a hidden tax preventing young families from buying a home.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1208.0,
+"fin_s": 1225.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
