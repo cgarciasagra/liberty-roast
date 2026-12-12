@@ -1,0 +1,58 @@
+{
+"id": "the-clay-travis-and--0-20261212-064313",
+"fecha": "2026-12-12T06:43:13-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "Clay Travis interviews Heather Mac Donald from the Manhattan Institute about crime data, racial disparities, and cultural narratives surrounding violent crime in major U.S. cities.",
+"hablantes": [
+"Clay Travis (Host)",
+"Heather Mac Donald (Guest, City Journal columnist)"
+],
+"argumentos": [
+{
+"tesis": "Crime disparities are driven by cultural breakdown and family structure rather than poverty or systemic racism.",
+"quien": "Heather Mac Donald",
+"postura": "pro_trump",
+"datos_citados": [
+"New York City, black people are 46 times more likely to commit a shooting than a white New Yorker is",
+"Washington, D.C., blacks are 99 times more likely to commit homicide than whites",
+"blacks commit about 85 percent of all that non-lethal interracial violence"
+]
+}
+],
+"momentos": [
+{
+"inicio": "08:35",
+"fin": "09:03",
+"quien": "Clay Travis",
+"cita": "In New York City, black people are 46 times more likely to commit a shooting than a white New Yorker is.",
+"tipo": "stat",
+"tema": "Shooting statistics by race in NYC",
+"por_que_explota": "It cites stark racial crime data that mainstream media typically avoids, causing intense debate over demographics and public safety.",
+"respuesta_posible": "Highlight the raw numbers to challenge mainstream media narratives on urban crime.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 515.0,
+"fin_s": 543.0,
+"clip": "clip-the-clay-travis-and--0-20261212-0643-0"
+},
+{
+"inicio": "14:22",
+"fin": "14:43",
+"quien": "Clay Travis",
+"cita": "Sorry to cut you off, but in the 1950s, in a pre-integrated America, which I think everybody would have to recognize was more racist, the rates of black crime were lower than they are today?",
+"tipo": "contradiction",
+"tema": "Historical crime rates and poverty",
+"por_que_explota": "It juxtaposes historical racism with lower crime rates, directly challenging the poverty-equals-crime narrative.",
+"respuesta_posible": "Use this historical contrast to dismantle standard liberal talking points on systemic causes of crime.",
+"nota": 8,
+"se_entiende_solo": false,
+"inicio_s": 862.0,
+"fin_s": 883.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
