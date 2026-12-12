@@ -1,0 +1,74 @@
+{
+"id": "the-jim-acosta-show-2-20261212-064230",
+"fecha": "2026-12-12T06:42:30-03:00",
+"programa": "The Jim Acosta Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Jim Acosta",
+"cuando": "December 10, 2026",
+"resumen": "Jim Acosta rails against Donald Trump over the delayed release of the Epstein files, calling the administration's actions a cover-up and accusing Trump of corruption and compromised morals.",
+"hablantes": [
+"Jim Acosta (the host)",
+"Ron / Rahm Emanuel (guest)",
+"Ty Cobb (mentioned guest)",
+"An Epstein survivor in a recorded clip"
+],
+"argumentos": [
+{
+"tesis": "Donald Trump is refusing to sign or facilitate the release of the Epstein files because he is implicated in them.",
+"quien": "Jim Acosta",
+"postura": "anti_trump",
+"datos_citados": [
+"38,000 times",
+"202-456-1111"
+]
+}
+],
+"momentos": [
+{
+"inicio": "07:08",
+"fin": "07:22",
+"quien": "the host",
+"cita": "And the reason why he won't, and I'll just say it, is because he's a scumbag. The president of the United States is a scumbag. He is in the Epstein files 38,000 times.",
+"tipo": "outrage",
+"tema": "Trump and the Epstein files cover-up",
+"por_que_explota": "Directly insults the president using extreme vulgarity, outraging Trump supporters while energizing anti-Trump critics.",
+"respuesta_posible": "Highlight Acosta's unhinged meltdown over unverified file claims.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 428.0,
+"fin_s": 442.0,
+"clip": "clip-the-jim-acosta-show-2-20261212-0642-0"
+},
+{
+"inicio": "10:04",
+"fin": "10:19",
+"quien": "the host",
+"cita": "Are you kidding me? Are you kidding me? It's sickening. He is a criminal. The president of the United States is a criminal. He is a felon. He has no business being an FBI agent, let alone the president of the United States.",
+"tipo": "outrage",
+"tema": "Trump's attacks on the DOJ and honorary FBI status",
+"por_que_explota": "Expresses total fury over Trump's legal status and honors, perfect for polarization reels.",
+"respuesta_posible": "Contrast Acosta's meltdown with record enthusiasm for Trump's agenda.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 604.0,
+"fin_s": 619.0,
+"clip": "clip-the-jim-acosta-show-2-20261212-0642-1"
+},
+{
+"inicio": "11:39",
+"fin": "11:58",
+"quien": "the host",
+"cita": "this is a cover up of immense proportions and I think it's very likely tied to the fact that the President of the United States I'm sorry if it hurts people's ears to hear this is a scumbag",
+"tipo": "jab",
+"tema": "Accusations of a massive Epstein cover-up",
+"por_que_explota": "Repeats the inflammatory insult and frames the administration as a criminal enterprise hiding secrets.",
+"respuesta_posible": "Expose mainstream media hosts' reliance on sensationalism and personal attacks.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 699.0,
+"fin_s": 718.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

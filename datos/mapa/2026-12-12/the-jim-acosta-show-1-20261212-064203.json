@@ -1,0 +1,56 @@
+{
+"id": "the-jim-acosta-show-1-20261212-064203",
+"fecha": "2026-12-12T06:42:03-03:00",
+"programa": "The Jim Acosta Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Jim Acosta",
+"cuando": "December 10, 2026",
+"resumen": "Jim Acosta interviews former White House Chief of Staff Rahm Emanuel on his new book, national security concerns regarding NVIDIA, and potential 2028 political aspirations.",
+"hablantes": [
+"Jim Acosta (the host)",
+"Ty Cobb (a guest)",
+"Rahm Emanuel (a guest)"
+],
+"argumentos": [
+{
+"tesis": "The current administration has compromised national security and ethical standards for financial gain.",
+"quien": "Rahm Emanuel",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "06:37",
+"fin": "07:16",
+"quien": "Rahm Emanuel",
+"cita": "if this is not a National Security Council issue, then I'd like to know what they're doing in that situation room. [...] everybody understands exactly what this white house is it's a joke",
+"tipo": "outrage",
+"tema": "NVIDIA scandal and White House national security failure",
+"por_que_explota": "It directly attacks the current administration's competence and calls the White House a joke over national security protocols.",
+"respuesta_posible": "Highlight how even veteran insiders are calling out the complete breakdown of White House priorities.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 397.0,
+"fin_s": 436.0,
+"clip": "clip-the-jim-acosta-show-1-20261212-0642-0"
+},
+{
+"inicio": "19:28",
+"fin": "19:45",
+"quien": "Rahm Emanuel",
+"cita": "Well, he'll be remembered for two things. Graft and Gaza. [...] And he put Israel in an untenable position that it became both economically, politically, diplomatically, strategically a pariah.",
+"tipo": "jab",
+"tema": "Legacy of Benjamin Netanyahu",
+"por_que_explota": "It uses extremely harsh, blunt language ('Graft and Gaza', 'pariah') regarding a major international leader.",
+"respuesta_posible": "Play the clip to show how brutally honest establishment figures are getting about foreign allies.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1168.0,
+"fin_s": 1185.0,
+"clip": "clip-the-jim-acosta-show-1-20261212-0642-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

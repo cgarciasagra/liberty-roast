@@ -1,0 +1,57 @@
+{
+"id": "the-jim-acosta-show-0-20261212-064137",
+"fecha": "2026-12-12T06:41:37-03:00",
+"programa": "The Jim Acosta Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Jim Acosta",
+"cuando": "December 10, 2026",
+"resumen": "Jim Acosta and former White House special counsel Ty Cobb discuss the expanding NVIDIAgate scandal, Donald Trump's connection to tech executives and the Epstein files, Kash Patel making Trump an honorary FBI agent, and the deep corruption of the administration.",
+"hablantes": [
+"Jim Acosta (the host)",
+"Ty Cobb (a guest)"
+],
+"argumentos": [
+{
+"tesis": "The NVIDIA chip scandal and administration corruption represent an unprecedented level of national security breach and self-enrichment.",
+"quien": "Ty Cobb",
+"postura": "anti_trump",
+"datos_citados": [
+"$4 billion"
+]
+}
+],
+"momentos": [
+{
+"inicio": "14:48",
+"fin": "15:08",
+"quien": "the host",
+"cita": "It's only right that the greatest president in U.S. history that services law enforcement is now officially made a special agent of the Federal Bureau of investigation ladies and gentlemen special agent president donald j trump",
+"tipo": "outrage",
+"tema": "Trump made honorary FBI agent",
+"por_que_explota": "Outrages critics by highlighting the absurd sycophancy within federal law enforcement under the current administration.",
+"respuesta_posible": "Exposing how the deep state has been completely captured and turned into a fan club for convicted felons.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 888.0,
+"fin_s": 908.0,
+"clip": "clip-the-jim-acosta-show-0-20261212-0641-0"
+},
+{
+"inicio": "18:44",
+"fin": "19:02",
+"quien": "a guest",
+"cita": "there may even be an incident with a nine-year-old. If that's true, the people need to know. If it's not true, the people need to know.",
+"tipo": "outrage",
+"tema": "Epstein files and severe allegations",
+"por_que_explota": "Drives massive engagement and shock due to the extreme nature of the accusations being discussed regarding high-profile figures.",
+"respuesta_posible": "Transparency should never be blocked when allegations of this magnitude are on the table.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1124.0,
+"fin_s": 1142.0,
+"clip": "clip-the-jim-acosta-show-0-20261212-0641-1"
+}
+],
+"modelo": "gemini-flash-lite-latest"
+}
