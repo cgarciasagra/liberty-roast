@@ -1,0 +1,44 @@
+{
+"id": "the-clay-travis-and--2-20261212-182539",
+"fecha": "2026-12-12T18:25:39-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "Clay Travis and Buck Sexton discuss media bias, focusing on how the New York Times allegedly omits key facts like the race of an attacker, while taking a caller's complaints about media corruption.",
+"hablantes": [
+"Clay Travis (Host)",
+"Buck Sexton (Host)",
+"Warren in North Dakota (Caller)"
+],
+"argumentos": [
+{
+"tesis": "Mainstream media intentionally hides relevant facts to shape narratives.",
+"quien": "Clay Travis",
+"postura": "pro_trump",
+"datos_citados": [
+"4.3%",
+"3.8%"
+]
+}
+],
+"momentos": [
+{
+"inicio": "06:56",
+"fin": "07:15",
+"quien": "Clay Travis",
+"cita": "That's why I read the New York Times. And I was just saying to buck off the air, the most arrogant people probably in the political voting universe are New York Times readers. Because they will say, I am incredibly well informed. I read the New York Times every day. I'm highly educated. I know exactly what's going on.",
+"tipo": "jab",
+"tema": "Arrogance of mainstream media readers",
+"por_que_explota": "It mocks mainstream media consumers and elite arrogance, appealing strongly to anti-media populist sentiment.",
+"respuesta_posible": "Expose how mainstream media bubble readers think they know everything while missing crucial facts.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 416.0,
+"fin_s": 435.0,
+"clip": "clip-the-clay-travis-and--2-20261212-1825-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

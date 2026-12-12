@@ -1,0 +1,83 @@
+{
+"id": "the-clay-travis-and--1-20261212-182523",
+"fecha": "2026-12-12T18:25:23-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "Clay and Buck discuss a New York Times article about the attack on Jackie Liang that omitted the race of the attackers, contrasting it with media coverage of the Daniel Penny case. They then analyze crime statistics, highlighting the success of tough-on-crime policies in El Salvador and the Memphis Safe Task Force.",
+"hablantes": [
+"Clay Travis (the host)",
+"Buck Sexton (the host)"
+],
+"argumentos": [
+{
+"tesis": "The mainstream media intentionally conceals the race of attackers when it does not fit their preferred narrative, unlike cases involving white defendants.",
+"quien": "Clay Travis",
+"postura": "anti_trump",
+"datos_citados": [
+"A19"
+]
+},
+{
+"tesis": "Targeting and incarcerating a small percentage of dangerous gang members drastically reduces violent crime and makes cities safe for everyone.",
+"quien": "Buck Sexton",
+"postura": "pro_trump",
+"datos_citados": [
+"15,000 arrests",
+"1,600 gang members",
+"2,400-plus illegal guns",
+"57% decrease",
+"35%"
+]
+}
+],
+"momentos": [
+{
+"inicio": "03:10",
+"fin": "03:42",
+"quien": "Clay Travis",
+"cita": "There is zero mention of the race of Liang's attackers in the entire New York Times article. Come on. Seriously. There is even a paragraph saying that it might be a hate crime, but they do not say what the hate crime would be or who the people who might have committed the hate crime, what their race would be.",
+"tipo": "outrage",
+"tema": "New York Times omits attackers' race",
+"por_que_explota": "It exposes mainstream media hypocrisy and double standards in race-based crime reporting, outraging conservative audiences.",
+"respuesta_posible": "Highlight the double standard in media coverage between minority attackers and white defendants.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 190.0,
+"fin_s": 222.0,
+"clip": "clip-the-clay-travis-and--1-20261212-1825-0"
+},
+{
+"inicio": "16:48",
+"fin": "17:17",
+"quien": "Buck Sexton",
+"cita": "Memphis is on track for its lowest crime rate in 25 years. Memphis Safe Task Force was initiated by Donald Trump. Clay, it has made 15,000 arrests, including 1,600 gang members, seized 2,400-plus illegal guns. There has been a 57% decrease in auto thefts. murders down 35%.",
+"tipo": "stat",
+"tema": "Massive crime drop in Memphis",
+"por_que_explota": "It proves that aggressive law enforcement and mass arrests of gang members dramatically make communities safer very quickly.",
+"respuesta_posible": "Show the raw numbers proving that cracking down on gangs saves innocent lives.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1008.0,
+"fin_s": 1037.0,
+"clip": "clip-the-clay-travis-and--1-20261212-1825-1"
+},
+{
+"inicio": "04:31",
+"fin": "04:48",
+"quien": "Clay Travis",
+"cita": "I will bet you, Buck, that the New York Times tomorrow will cover the race of these attackers, but will say that it is evidence of right wing racism that their race is being brought up at all. They are going to use it as an attack.",
+"tipo": "jab",
+"tema": "Predicting media spin on crime",
+"por_que_explota": "It accurately predicts predictable progressive media gymnastics, mocking their inevitable defense mechanisms.",
+"respuesta_posible": "Call out the media playbook before they even run it.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 271.0,
+"fin_s": 288.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

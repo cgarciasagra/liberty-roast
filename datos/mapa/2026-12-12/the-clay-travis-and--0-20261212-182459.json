@@ -1,0 +1,82 @@
+{
+"id": "the-clay-travis-and--0-20261212-182459",
+"fecha": "2026-12-12T18:24:59-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "Clay Travis and Buck Sexton discuss violent crime in New York City, highlighting a U.S. Marine intervening in an attack on an Asian nail salon worker and comparing crime demographics and media coverage.",
+"hablantes": [
+"Clay Travis (the host)",
+"Buck Sexton (the host)"
+],
+"argumentos": [
+{
+"tesis": "Mainstream media disproportionately covers crimes based on the racial dynamics of the perpetrator and victim.",
+"quien": "Clay Travis",
+"postura": "pro_trump",
+"datos_citados": [
+"98%"
+]
+},
+{
+"tesis": "Official crime statistics in New York City show massive disparities in murder arrests across demographics.",
+"quien": "Clay Travis",
+"postura": "pro_trump",
+"datos_citados": [
+"zero Asian people charged with murder in all of 2025",
+"nine white people",
+"330-ish black and Hispanic alleged murderers",
+"1.5 million"
+]
+}
+],
+"momentos": [
+{
+"inicio": "12:36",
+"fin": "13:46",
+"quien": "Clay Travis",
+"cita": "If I remember correctly, Buck, in New York City, there were zero Asian people charged with murder in all of 2025. Zero. There were nine white people charged with murder in New York City... What was it, like 330-ish black and Hispanic alleged murderers in New York City? Now, this is just one city, one snapshot. We can just do it by arrest. arrested for murder, over 300, black and Hispanic, nine white, zero Asian.",
+"tipo": "stat",
+"tema": "New York City murder arrest statistics by race",
+"por_que_explota": "Hard crime statistics often spark intense debate on social media about demographics, public safety, and systemic issues.",
+"respuesta_posible": "Use these official figures to shut down gaslighting about urban crime trends.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 756.0,
+"fin_s": 826.0,
+"clip": "clip-the-clay-travis-and--0-20261212-1825-0"
+},
+{
+"inicio": "06:47",
+"fin": "07:12",
+"quien": "Clay Travis",
+"cita": "If Daniel Penny, in the situation with Daniel Penny, the fact that he was white was, what do you think, Buck, 98% of the reason that it got media attention? If this had been a black guy that had choked out another black guy on the subway, I doubt, certainly there would have never been charges brought. I doubt that we even would have heard ever about the fact that the case happened at all.",
+"tipo": "outrage",
+"tema": "Media bias in high-profile subway crime cases",
+"por_que_explota": "It directly challenges mainstream media narratives around race and criminal justice, outraging left-wing viewers while validating conservative audiences.",
+"respuesta_posible": "Highlight the double standard in media outrage over high-profile subway incidents.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 407.0,
+"fin_s": 432.0,
+"clip": "clip-the-clay-travis-and--0-20261212-1825-1"
+},
+{
+"inicio": "15:37",
+"fin": "16:10",
+"quien": "Clay Travis",
+"cita": "Well, this is why Asians are despised by many people on the left, frankly, because the idea that America is a horrible, racist place. Asian men are the highest earning ethnic group in the entire country. That's an impossible statistic to explain if America is an awful racist country where nobody else can get ahead except for white supremacy.",
+"tipo": "jab",
+"tema": "Asian-American success vs. progressive racial narratives",
+"por_que_explota": "It aggressively attacks core progressive ideology regarding systemic racism and economic achievement.",
+"respuesta_posible": "Break down how minority success shatters the left's victimhood narrative.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 937.0,
+"fin_s": 970.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
