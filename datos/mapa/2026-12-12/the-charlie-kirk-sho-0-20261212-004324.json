@@ -1,0 +1,86 @@
+{
+"id": "the-charlie-kirk-sho-0-20261212-004324",
+"fecha": "2026-12-12T00:43:24-03:00",
+"programa": "The Charlie Kirk Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "Charlie Kirk debates a retired federal employee on the definition and failures of socialism versus market-based solutions, touching on government waste, public schooling, and healthcare systems.",
+"hablantes": [
+"Charlie Kirk (Host)",
+"a guest (Retired federal employee)"
+],
+"argumentos": [
+{
+"tesis": "Government-run systems and social utilities are inherently inefficient and constitute involuntary socialism.",
+"quien": "Charlie Kirk",
+"postura": "pro_trump",
+"datos_citados": [
+"9% approval rate",
+"7% of our generation's earnings"
+]
+}
+],
+"momentos": [
+{
+"inicio": "02:18",
+"fin": "02:35",
+"quien": "the host",
+"cita": "So do you think there's any waste in the food stamp allotment in the Department of Agriculture? Yeah, definitely. Oh, so you do think government is wasteful? Well, we have to do something. We're not perfect.",
+"tipo": "fight",
+"tema": "Government waste admission",
+"por_que_explota": "Catching a former government worker admitting to waste in their own agency is gold for anti-state reels.",
+"respuesta_posible": "When even bureaucrats admit the system is broken, why are we still funding it?",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 138.0,
+"fin_s": 155.0,
+"clip": "clip-the-charlie-kirk-sho-0-20261212-0043-0"
+},
+{
+"inicio": "08:45",
+"fin": "09:22",
+"quien": "the host",
+"cita": "No, no, no, that's not, that's voluntarism. There's a difference between socialism and voluntarism. Giving money to the church is not socialism.",
+"tipo": "outrage",
+"tema": "Charity versus forced taxation",
+"por_que_explota": "Crisp distinction between voluntary charity and forced state extraction that resonates heavily with libertarian audiences.",
+"respuesta_posible": "Voluntary giving builds communities; forced taxation destroys them.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 525.0,
+"fin_s": 562.0,
+"clip": "clip-the-charlie-kirk-sho-0-20261212-0043-1"
+},
+{
+"inicio": "01:14",
+"fin": "01:52",
+"quien": "the host",
+"cita": "Where is socialism worked? You pay your income tax. Is not socialist. It's not. No, well, I think it's way too high, isn't it? Yeah. It's socialism is where everybody pays in.",
+"tipo": "contradiction",
+"tema": "Defining socialism through taxes",
+"por_que_explota": "It forces listeners to think about whether standard taxation equals socialism, sparking debate on government overreach.",
+"respuesta_posible": "Taxes aren't just contributions; they're government extortion to fund bloated bureaucracies.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 74.0,
+"fin_s": 112.0
+},
+{
+"inicio": "10:37",
+"fin": "11:02",
+"quien": "a guest",
+"cita": "If you don't have any money and you get sick, you go to a doctor and just sit down here. I need to have my eyes fixed, and I can't afford to go see a doctor. But if you walk into an emergency room, they have to take care of you. No, they don't.",
+"tipo": "fight",
+"tema": "ER care and the Hippocratic Oath",
+"por_que_explota": "A caller arguing about emergency room legal obligations leads to a sharp disagreement over how the healthcare system actually functions.",
+"respuesta_posible": "Emergency rooms aren't magic safety nets when government regulation strangles medical markets.",
+"nota": 7,
+"se_entiende_solo": true,
+"inicio_s": 637.0,
+"fin_s": 662.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
