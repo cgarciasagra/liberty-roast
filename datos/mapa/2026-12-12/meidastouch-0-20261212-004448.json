@@ -1,0 +1,72 @@
+{
+"id": "meidastouch-0-20261212-004448",
+"fecha": "2026-12-12T00:44:48-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "MeidasTouch breaks down the political chaos surrounding the Trump administration, focusing on congressional investigations, plummeting youth poll numbers for Trump and Vance, and ongoing foreign policy controversies.",
+"hablantes": [
+"the host (MeidasTouch commentator)"
+],
+"argumentos": [
+{
+"tesis": "The Trump administration is experiencing a catastrophic collapse in popularity, especially among young non-college white voters.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"minus 48",
+"minus 23 points",
+"56 points downwards"
+]
+}
+],
+"momentos": [
+{
+"inicio": "12:28",
+"fin": "12:59",
+"quien": "the host",
+"cita": "Look at this. Vance's net favorability in Ohio. This is age 18 to 39. Those under the age of 40... In 2024, J.D. Vance's net favorability in his own state among white non-college under the age of 40 was plus 33. Look at where it is right now. Minus 23 points. Oh my goodness gracious, J.D. Vance shouldn't just be concerned because of his boss. He should be concerned for himself going into a potential 2028 run.",
+"tipo": "stat",
+"tema": "JD Vance poll collapse in Ohio",
+"por_que_explota": "Exposes a massive 56-point swing against JD Vance among his core demographic in his home state, threatening his 2028 presidential aspirations.",
+"respuesta_posible": "Highlight Vance's plummeting home-state numbers to mock his presidential ambitions.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 748.0,
+"fin_s": 779.0,
+"clip": "clip-meidastouch-0-20261212-0044-0"
+},
+{
+"inicio": "08:42",
+"fin": "09:07",
+"quien": "the host",
+"cita": "Well he reportedly showed up uninvited to the Emily in Paris theme party at the French ambassador home spoke for 15 minutes straight about how he loves the show believing that Emily was going to be in Paris at the embassy And this is what J Vance is doing right now While two more tankers were struck in the Strait of Hormuz",
+"tipo": "outrage",
+"tema": "JD Vance crashes Emily in Paris party",
+"por_que_explota": "Contrasts serious global crises with JD Vance reportedly crashing an Emily in Paris party, which drives heavy ridicule and mockery online.",
+"respuesta_posible": "Play up the absurdity of Vance talking about a Netflix show while tankers are hit.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 522.0,
+"fin_s": 547.0,
+"clip": "clip-meidastouch-0-20261212-0044-1"
+},
+{
+"inicio": "05:44",
+"fin": "06:14",
+"quien": "the host",
+"cita": "Dear people of Iran, I love you. Dude, shut you up. I love you. and am deeply grateful for your support throughout this journey. Don't worry, I'm not going anywhere. We will continue to fight the criminal regime ruling Iran... Work together with you? Work together with you, the butcher of Manab and Lamer, who slaughtered children",
+"tipo": "jab",
+"tema": "Mocking Netanyahu's message to Iran",
+"por_que_explota": "Outrages critics of foreign interventions by pointing out the hypocrisy of leaders addressing foreign populations after military strikes.",
+"respuesta_posible": "Use this clip to hammer the savior complexes of foreign leaders.",
+"nota": 7,
+"se_entiende_solo": false,
+"inicio_s": 344.0,
+"fin_s": 374.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
