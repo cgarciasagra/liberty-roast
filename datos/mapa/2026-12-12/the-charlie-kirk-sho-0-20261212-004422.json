@@ -1,0 +1,91 @@
+{
+"id": "the-charlie-kirk-sho-0-20261212-004422",
+"fecha": "2026-12-12T00:44:22-03:00",
+"programa": "The Charlie Kirk Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "The hosts discuss policy wins by the Trump administration regarding H-1B visa overhauls, the Department of Labor freezing Kroger's foreign hiring and PERM applications, and Kelly Loeffler at the SBA expanding disadvantaged business programs to white Americans.",
+"hablantes": [
+"Charlie Kirk (Host)",
+"Blake (Co-host)",
+"Andrew (Co-host)",
+"Jay Lasker / Kraymoo (Guest)"
+],
+"argumentos": [
+{
+"tesis": "Executive branch regulations and agency rule changes can deliver massive conservative wins even when Congress fails to pass legislation.",
+"quien": "the host",
+"postura": "pro_trump",
+"datos_citados": [
+"90 percent",
+"25 percent",
+"303",
+"3,000",
+"37 percent"
+]
+}
+],
+"momentos": [
+{
+"inicio": "06:41",
+"fin": "06:59",
+"quien": "the host",
+"cita": "Now, again, I will remind you that the Cato Institute published findings that new H-1B visa application approvals were down 90 percent. Now, the extensions were down 25 percent.",
+"tipo": "stat",
+"tema": "H-1B visa approvals down 90 percent",
+"por_que_explota": "Drops a massive statistic proving real enforcement and results on immigration numbers.",
+"respuesta_posible": "Use the 90% drop as proof that executive action actually works without waiting on Congress.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 401.0,
+"fin_s": 419.0,
+"clip": "clip-the-charlie-kirk-sho-0-20261212-0044-0"
+},
+{
+"inicio": "14:29",
+"fin": "14:47",
+"quien": "the host",
+"cita": "kelly leffler who's been in this studio a few times over at SBA, white Americans can now qualify for program meant for minority businesses.",
+"tipo": "announcement",
+"tema": "White Americans qualify for SBA minority programs",
+"por_que_explota": "Sparks intense online debate over DEI policies, reverse discrimination, and federal contracting rules.",
+"respuesta_posible": "Amplify the brilliance of turning bloated government DEI programs against themselves.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 869.0,
+"fin_s": 887.0,
+"clip": "clip-the-charlie-kirk-sho-0-20261212-0044-1"
+},
+{
+"inicio": "04:18",
+"fin": "04:37",
+"quien": "the host",
+"cita": "OK, so this is a big, big win. The Trump administration has announced that it is overhauling the H-1B visa wage rules to protect U.S. workers.",
+"tipo": "stat",
+"tema": "Trump administration overhauls H-1B visa rules",
+"por_que_explota": "It highlights a major economic nationalist win that resonates with working-class Americans tired of outsourcing.",
+"respuesta_posible": "Highlight how the administration puts American workers first against corporate globalism.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 258.0,
+"fin_s": 277.0
+},
+{
+"inicio": "12:30",
+"fin": "12:52",
+"quien": "the host",
+"cita": "So just yesterday, this is another shout out to Secretary Sonderling at the U.S. Department of Labor, they suspended processing of Kroger's permanent labor certification applications.",
+"tipo": "announcement",
+"tema": "Department of Labor suspends Kroger applications",
+"por_que_explota": "Directly targets a major American corporation for outsourcing and foreign worker abuse.",
+"respuesta_posible": "Call out corporate giants for slapping American workers in the face.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 750.0,
+"fin_s": 772.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

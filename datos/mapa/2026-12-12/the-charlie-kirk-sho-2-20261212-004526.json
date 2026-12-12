@@ -1,0 +1,77 @@
+{
+"id": "the-charlie-kirk-sho-2-20261212-004526",
+"fecha": "2026-12-12T00:45:26-03:00",
+"programa": "The Charlie Kirk Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "The hosts discuss AmFest planning, Tim Pool's scheduling conflicts with the event, the challenges of GOP candidate recruitment against establishment senators, and why the Republican ground game lags significantly behind Democrats.",
+"hablantes": [
+"the host",
+"michael",
+"elizabeth",
+"david",
+"abby"
+],
+"argumentos": [
+{
+"tesis": "Turning Point's ground game and ballot chasing efforts provide a crucial margin of victory despite the lack of overall GOP infrastructure.",
+"quien": "the host",
+"postura": "pro_trump",
+"datos_citados": [
+"2 to 3 groups",
+"over 200",
+"95 percent",
+"up to five points"
+]
+}
+],
+"momentos": [
+{
+"inicio": "16:14",
+"fin": "16:47",
+"quien": "the host",
+"cita": "Unfortunately, there's just a lot of money in consulting. There's a lot of money in media buys, and that makes the consultant class more money. It's funny because you'll hear it occasionally, turning points, grifting or whatever, and it's like on the get out the vote stuff, that is a huge, massive expense, a massive headache, a massive undertaking, and that's the real point. We don't make any money off of it. If anything, it puts us in a way more difficult financial position, and it's hard work.",
+"tipo": "confession",
+"tema": "Consultant class profits vs grassroots ground game",
+"por_que_explota": "Exposes how political consultants cash in on media buys while the real grassroots work is neglected and underfunded.",
+"respuesta_posible": "Expose the swampy consultant class living high while grassroots activists do the actual hard work.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 974.0,
+"fin_s": 1007.0,
+"clip": "clip-the-charlie-kirk-sho-2-20261212-0045-0"
+},
+{
+"inicio": "13:33",
+"fin": "14:14",
+"quien": "the host",
+"cita": "On the left, there's like over 200. And it's so baked into their assumptions about things. They have so many college students. Despite our work, there's more college students, unions. They're more geographically concentrated. So you can go to an apartment complex in a big city and know 95 percent of the people in that apartment complex are presumptive Democrat voters. There's nowhere in an urban area that's like that for Republicans.",
+"tipo": "stat",
+"tema": "Democrat ground game infrastructure advantage",
+"por_que_explota": "Concedes a massive structural advantage to Democrats in urban ground game and institutional organization.",
+"respuesta_posible": "Show why conservatives keep getting out-hustled on the ground until we scale up local infrastructure.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 813.0,
+"fin_s": 854.0,
+"clip": "clip-the-charlie-kirk-sho-2-20261212-0045-1"
+},
+{
+"inicio": "11:58",
+"fin": "12:13",
+"quien": "the host",
+"cita": "I mean, what we have currently is this almost upside-down world where we get some of our most base people in the swing states, whereas these deep red states end up with these squishes. And that's something that we've got to get around and got to reform.",
+"tipo": "contradiction",
+"tema": "Deep red states electing establishment squishes",
+"por_que_explota": "Frustrates conservative voters by highlighting how safe red states keep sending RINOs to Washington.",
+"respuesta_posible": "Call out the absurdity of safe red states constantly rewarding establishment RINOs.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 718.0,
+"fin_s": 733.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

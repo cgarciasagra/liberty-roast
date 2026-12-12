@@ -1,0 +1,81 @@
+{
+"id": "the-charlie-kirk-sho-3-20261212-004556",
+"fecha": "2026-12-12T00:45:56-03:00",
+"programa": "The Charlie Kirk Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "The hosts discuss future conservative events, the left's effective micro-influencer network, the state of the 2028 primary, and rumors surrounding White House barricades with callers.",
+"hablantes": [
+"the host",
+"a guest",
+"Mick",
+"Mark",
+"Carol"
+],
+"argumentos": [
+{
+"tesis": "The left effectively uses massive chat groups and micro-influencer networks to distribute viral clips and control the narrative.",
+"quien": "the host",
+"postura": "neutral",
+"datos_citados": [
+"20,000",
+"30,000"
+]
+},
+{
+"tesis": "JD Vance and Marco Rubio share very similar economic and conservative populist philosophies rooted in common good conservatism.",
+"quien": "the host",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "07:18",
+"fin": "07:56",
+"quien": "the host",
+"cita": "here's what's interesting about what they did is they set up this big old group chat with like 20,000 people in it, 30,000 people in it. I don't know what the actual number was, something big like that. And what they would do is they would drop, if they saw something on this show that I said that they could use, maybe I was interviewing Tom Homan or something like that. They would clip that, drop it in the chat without any instructions. And it was a resource for these 20,000, 30,000 micro-influencers and large influencers to then take that clip, put it on their social media.",
+"tipo": "contradiction",
+"tema": "Left's secret coordination and micro-influencer network",
+"por_que_explota": "It exposes how the left secretly coordinates massive networks of creators to weaponize conservative media clips, outraging right-wing audiences who feel outmatched.",
+"respuesta_posible": "We need our own decentralized creator army ready to deploy clips 24/7 without waiting for permission.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 438.0,
+"fin_s": 476.0,
+"clip": "clip-the-charlie-kirk-sho-3-20261212-0045-0"
+},
+{
+"inicio": "09:34",
+"fin": "09:56",
+"quien": "a guest",
+"cita": "Again, there's almost a structural disadvantage on the right because they're hive-minded. They all get on the same page. We are a bunch of herding cats. Throw up the image that I just posted in B-roll because it's like the perfect thing. It's that the left, they can very rapidly concentrate on a single thing. And even if it changes, it's like they all got the memo right away. BLM was like that. Me Too was like that.",
+"tipo": "fight",
+"tema": "Conservative disunity versus left-wing hive mind",
+"por_que_explota": "Frustrates conservatives by admitting their own side is chaotic and disorganized compared to the disciplined left.",
+"respuesta_posible": "Cats or not, it's time to herd them and start winning the culture war.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 574.0,
+"fin_s": 596.0,
+"clip": "clip-the-charlie-kirk-sho-3-20261212-0046-1"
+},
+{
+"inicio": "11:47",
+"fin": "12:01",
+"quien": "Mark",
+"cita": "I cannot believe how far off the reservation he's got it's like oh my god bro if you want to bitch about the country, fine, but at least give a solution to the problem, right? Just don't monetize it.",
+"tipo": "jab",
+"tema": "Frustration with right-wing commentators and doomers",
+"por_que_explota": "Fires shots at prominent right-wing figures and commentators for monetizing constant doomerism instead of offering real political solutions.",
+"respuesta_posible": "Stop complaining for clicks and start building actual solutions.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 707.0,
+"fin_s": 721.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
