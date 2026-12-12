@@ -1,0 +1,59 @@
+{
+"id": "the-jim-acosta-show-0-20261212-063931",
+"fecha": "2026-12-12T06:39:31-03:00",
+"programa": "The Jim Acosta Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Jim Acosta",
+"cuando": "December 11, 2026",
+"resumen": "Jim Acosta and guest Steve Schmidt discuss Donald Trump's declining poll numbers, claiming his approval is hitting record lows, while mocking the inner circle and attacking administration officials like Marco Rubio.",
+"hablantes": [
+"Jim Acosta (the host)",
+"Steve Schmidt (a guest)"
+],
+"argumentos": [
+{
+"tesis": "Donald Trump's presidency is in rapid decline with collapsing public approval.",
+"quien": "Jim Acosta",
+"postura": "anti_trump",
+"datos_citados": [
+"33%",
+"66%",
+"11%"
+]
+}
+],
+"momentos": [
+{
+"inicio": "03:57",
+"fin": "04:32",
+"quien": "Steve Schmidt",
+"cita": "No it a line It a straight line And it a sloping downhill line from the king chair at Mar Everybody got a knife in one hand for the back in front of them And everybody got eyes in the back of their head for the knife in the hand behind them and they compete with each other for the favor of the twisted, sick, depraved American president.",
+"tipo": "outrage",
+"tema": "Attacking the MAGA movement and leadership",
+"por_que_explota": "It delivers extreme partisan rhetoric demonizing the president and his supporters, which drives heavy engagement and outrage.",
+"respuesta_posible": "Point out how establishment insiders project their own backstabbing culture onto the entire populist movement.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 237.0,
+"fin_s": 272.0,
+"clip": "clip-the-jim-acosta-show-0-20261212-0639-0"
+},
+{
+"inicio": "01:36",
+"fin": "02:02",
+"quien": "Steve Schmidt",
+"cita": "The Marianas Trench is 26%. Barring a catastrophe that I haven't thought through enough to be able to articulate in my head, there may be a door, a hatch at the bottom of the Marianas Trench that takes you deeper into the earth.",
+"tipo": "exaggeration",
+"tema": "Trump's approval rating bottoming out",
+"por_que_explota": "It uses over-the-top imagery about Trump's popularity collapsing, appealing to anti-Trump audiences while providing an easy target for mockery.",
+"respuesta_posible": "Talk about obsessed analysts wishing for a political apocalypse that never comes.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 96.0,
+"fin_s": 122.0,
+"clip": "clip-the-jim-acosta-show-0-20261212-0639-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
