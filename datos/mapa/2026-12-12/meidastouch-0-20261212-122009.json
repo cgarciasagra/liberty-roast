@@ -1,0 +1,57 @@
+{
+"id": "meidastouch-0-20261212-122009",
+"fecha": "2026-12-12T12:20:09-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "The MeidasTouch podcast discusses the escalation of Russian attacks on Ukraine, Zelensky's sharp criticism of Donald Trump's cozying up to Putin, and international reactions, including comments from former VP Dan Quayle and Polish Foreign Minister Sikorski.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "Donald Trump is aiding Putin's war efforts and abandoning Ukraine while falsely claiming credit for ceasefires.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"3,404 prisoners",
+"24 hours"
+]
+}
+],
+"momentos": [
+{
+"inicio": "13:55",
+"fin": "14:36",
+"quien": "a guest",
+"cita": "Look, it's up to Trump to decide, but it's strange. Putin is an aggressor and a killer. He brought fascism into the 21st century. He cannot be a friend. It just cannot be. It's the same as if someone said about Hitler during World War II that he was a good friend during the war...",
+"tipo": "outrage",
+"tema": "Zelensky comparing Trump calling Putin a friend to calling Hitler a friend",
+"por_que_explota": "Compares Trump's alliance with Putin to befriending Hitler during WWII, delivering an explosive historical parallel.",
+"respuesta_posible": "Play this exact comparison to contrast Trump's rhetoric with the grim reality of a war criminal.",
+"nota": 10,
+"se_entiende_solo": true,
+"inicio_s": 835.0,
+"fin_s": 876.0,
+"clip": "clip-meidastouch-0-20261212-1220-0"
+},
+{
+"inicio": "07:40",
+"fin": "08:11",
+"quien": "a guest",
+"cita": "No, he's a liar. They try to trust him This is very simple really They tried to trust him because they really think that they will try They found this format of dialogue that they will bring him to a table of negotiations But they are mistaken because Putin will come to negotiations when he will decide.",
+"tipo": "outrage",
+"tema": "Zelensky calling out American negotiators trusting Putin",
+"por_que_explota": "Directly attacks the naive approach of American negotiators dealing with Putin, labeling him a liar.",
+"respuesta_posible": "Highlight Zelensky's blunt reality check to anyone thinking Putin negotiates in good faith.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 460.0,
+"fin_s": 491.0,
+"clip": "clip-meidastouch-0-20261212-1220-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
