@@ -1,0 +1,76 @@
+{
+"id": "the-sean-hannity-sho-1-20261212-004514",
+"fecha": "2026-12-12T00:45:14-03:00",
+"programa": "The Sean Hannity Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Sean Hannity",
+"cuando": "December 12, 2026",
+"resumen": "Secretary of State Marco Rubio takes questions from the press, defining socialism as Marxism, discussing relations with China, Syria, and defending the US stance on Iran's nuclear program.",
+"hablantes": [
+"the host",
+"a guest",
+"Marco Rubio",
+"a caller"
+],
+"argumentos": [
+{
+"tesis": "Socialism is fundamentally incompatible with American values and always leads to tyranny.",
+"quien": "Marco Rubio",
+"postura": "pro_trump",
+"datos_citados": [
+"Cuba",
+"Venezuela",
+"Nicaragua",
+"Soviet Union"
+]
+}
+],
+"momentos": [
+{
+"inicio": "03:49",
+"fin": "04:06",
+"quien": "Marco Rubio",
+"cita": "I challenge anyone to find a single Marxist country in the history of the world that has worked. Find me a single Marxist country in the history of the world that has not bled its population. Ask Cuba. Ask Venezuela. Ask Nicaragua. Ask the former Soviet Union.",
+"tipo": "stat",
+"tema": "Failure of Marxist countries",
+"por_que_explota": "Uses historical examples to strongly condemn socialism and resonate with anti-communist audiences.",
+"respuesta_posible": "History is crystal clear: socialism always fails.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 229.0,
+"fin_s": 246.0,
+"clip": "clip-the-sean-hannity-sho-1-20261212-0045-0"
+},
+{
+"inicio": "02:07",
+"fin": "02:24",
+"quien": "Marco Rubio",
+"cita": "Socialism is basically this. Here's the argument socialism makes. OK, everything that's wrong in your life, everything that's bad, everything you want that you don't have is somebody else's fault because they have too much. So give me, the government, the state, the power to take it away from them and give it to you and divide it up among the rest of you.",
+"tipo": "exaggeration",
+"tema": "Definition of socialism",
+"por_que_explota": "Defines socialism in a way that triggers conservative opposition and anti-socialism sentiment.",
+"respuesta_posible": "Spot on. Socialism is just state-sanctioned theft.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 127.0,
+"fin_s": 144.0,
+"clip": "clip-the-sean-hannity-sho-1-20261212-0045-1"
+},
+{
+"inicio": "14:00",
+"fin": "14:14",
+"quien": "Marco Rubio",
+"cita": "If Iran wanted nuclear energy, they could have had nuclear energy, civil nuclear energy, like all these other countries in the world have. What we've always said, though, is that they can have nuclear energy, but they don't need enrichment capacity in order to have nuclear energy.",
+"tipo": "outrage",
+"tema": "Iran nuclear program",
+"por_que_explota": "Outlines a firm stance against Iran's nuclear enrichment, appealing to national security hawks.",
+"respuesta_posible": "Zero enrichment for a state sponsor of terror. Period.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 840.0,
+"fin_s": 854.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

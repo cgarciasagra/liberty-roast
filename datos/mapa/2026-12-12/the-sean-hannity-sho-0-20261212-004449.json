@@ -1,0 +1,77 @@
+{
+"id": "the-sean-hannity-sho-0-20261212-004449",
+"fecha": "2026-12-12T00:44:49-03:00",
+"programa": "The Sean Hannity Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Sean Hannity",
+"cuando": "December 12, 2026",
+"resumen": "Sean Hannity reviews Secretary of State Marco Rubio's lengthy year-end press conference, highlighting Rubio's sharp exchanges with reporters regarding military funding, US-Ukraine relations, and national security.",
+"hablantes": [
+"Sean Hannity (The Host)",
+"Marco Rubio (Secretary of State / National Security Advisor)",
+"Leon Bruno (Reporter, AFP)",
+"Andrea Mitchell (Reporter, NBC News)"
+],
+"argumentos": [
+{
+"tesis": "The United States should not fund foreign militaries while neglecting its own armed forces.",
+"quien": "Marco Rubio",
+"postura": "pro_trump",
+"datos_citados": []
+},
+{
+"tesis": "Ukraine owes gratitude to the United States for critical military support, including Javelin missiles provided during the first Trump administration.",
+"quien": "Marco Rubio",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "04:18",
+"fin": "05:07",
+"quien": "Marco Rubio",
+"cita": "We refuse to provide more money for the American military, but we demand that you spend more money on the military of another country. That's absurd. That makes no sense.",
+"tipo": "outrage",
+"tema": "Foreign aid vs US military funding",
+"por_que_explota": "Outrages taxpayers by calling out politicians who prioritize foreign militaries over the US armed forces.",
+"respuesta_posible": "Spot on. Stop funding endless foreign wars while our own troops get squeezed.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 258.0,
+"fin_s": 307.0,
+"clip": "clip-the-sean-hannity-sho-0-20261212-0044-0"
+},
+{
+"inicio": "06:34",
+"fin": "07:10",
+"quien": "Marco Rubio",
+"cita": "I think that, frankly, if in fact that's what President Zelensky has said about our president and our country, I think it's an ungrateful statement.",
+"tipo": "jab",
+"tema": "Zelensky comments and US aid to Ukraine",
+"por_que_explota": "Directly confronts foreign leaders for lacking gratitude toward American taxpayers.",
+"respuesta_posible": "Finally, someone in Washington tells it like it is about foreign leaders taking US aid for granted.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 394.0,
+"fin_s": 430.0,
+"clip": "clip-the-sean-hannity-sho-0-20261212-0044-1"
+},
+{
+"inicio": "16:45",
+"fin": "17:10",
+"quien": "Andrea Mitchell",
+"cita": "But isn't commerce national security?",
+"tipo": "fight",
+"tema": "Interagency debate over chip exports",
+"por_que_explota": "A classic reporter pushback that forces a senior official to defend the boundaries of government agency priorities.",
+"respuesta_posible": "Watch mainstream media try to trap officials on tech policy while ignoring real security threats.",
+"nota": 7,
+"se_entiende_solo": false,
+"inicio_s": 1005.0,
+"fin_s": 1030.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
