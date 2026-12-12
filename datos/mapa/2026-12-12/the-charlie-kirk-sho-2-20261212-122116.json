@@ -1,0 +1,82 @@
+{
+"id": "the-charlie-kirk-sho-2-20261212-122116",
+"fecha": "2026-12-12T12:21:16-03:00",
+"programa": "The Charlie Kirk Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "The hosts of Thought Crime discuss the absurdity of Joe Biden getting a presidential library in Wilmington, suggesting it should be turned into a psychedelic funhouse like Meow Wolf, and plug upcoming events at AmFest.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "Joe Biden does not deserve a traditional presidential library and his legacy should be mocked.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "09:16",
+"fin": "09:34",
+"quien": "the host",
+"cita": "They have no money. So they announced they going to put it in the Wilmington Delaware Public Library. Everyone golf clapping for that. And then the Wilmington Delaware Public Library says they don't want it. That's fantastic. They're like, can we please put it somewhere else? How bad do you have to be as president that even Wilmington doesn't want you?",
+"tipo": "jab",
+"tema": "Wilmington rejects Joe Biden's library",
+"por_que_explota": "Mocks Joe Biden's legacy by highlighting that even his hometown library doesn't want him, triggering anti-Biden audiences.",
+"respuesta_posible": "Even his hometown locks the doors! Biden's legacy is a rejection slip.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 556.0,
+"fin_s": 574.0,
+"clip": "clip-the-charlie-kirk-sho-2-20261212-1221-0"
+},
+{
+"inicio": "13:09",
+"fin": "13:23",
+"quien": "the host",
+"cita": "What if you did like innovative modern art? Like you could do a confusing house of mirrors and it's like the Joe Biden trying to get to Marine One experience as if you experience life as if you are Joe Biden.",
+"tipo": "humor",
+"tema": "Mocking Biden presidential library design",
+"por_que_explota": "Ridicules Biden's cognitive state and physical stumbles, appealing heavily to meme-loving political commentators.",
+"respuesta_posible": "The Joe Biden Presidential Library: a house of mirrors where nobody knows who's in charge.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 789.0,
+"fin_s": 803.0,
+"clip": "clip-the-charlie-kirk-sho-2-20261212-1221-1"
+},
+{
+"inicio": "15:37",
+"fin": "15:49",
+"quien": "the host",
+"cita": "We all despise Biden, but we would be willing to give him a library if it would be funny. If it would be funny. If it looked like it was a psychedelically infused nightmare.",
+"tipo": "confession",
+"tema": "Despising Biden but wanting a funny library",
+"por_que_explota": "Bluntly admits raw political animus while leaning entirely into internet troll culture for the sake of comedy.",
+"respuesta_posible": "We don't respect him, but we'll build the meme museum.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 937.0,
+"fin_s": 949.0
+},
+{
+"inicio": "14:19",
+"fin": "14:30",
+"quien": "the host",
+"cita": "You ever gone to uh Meow Wolf or Russ, you know what that is? Meow Wolf. Meow Wolf. What? Yeah, Meow Wolf. What? There's one in Santa Fe.",
+"tipo": "humor",
+"tema": "Comparing Biden library to Meow Wolf",
+"por_que_explota": "Creates a bizarre and hilarious tangent about turning a presidential library into a surreal art installation.",
+"respuesta_posible": "Forget books, the Biden library should just be a furry-adjacent funhouse.",
+"nota": 7,
+"se_entiende_solo": false,
+"inicio_s": 859.0,
+"fin_s": 870.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

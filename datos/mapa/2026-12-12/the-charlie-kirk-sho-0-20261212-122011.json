@@ -1,0 +1,71 @@
+{
+"id": "the-charlie-kirk-sho-0-20261212-122011",
+"fecha": "2026-12-12T12:20:11-03:00",
+"programa": "The Charlie Kirk Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "Charlie Kirk and his co-hosts on Thought Crime Thursday discuss the decline of masculinity in Hollywood, reacting to a Quentin Tarantino clip about classic tough-guy actors and debating modern movie stars and video games.",
+"hablantes": [
+"Charlie Kirk (Host)",
+"Jack (Co-host)",
+"Russ Spacey (Co-host)",
+"Blake Neff (Co-host)"
+],
+"argumentos": [
+{
+"tesis": "Modern Hollywood lacks true masculine actors because the pipeline of war heroes and rugged real-life men no longer exists.",
+"quien": "Charlie Kirk",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "09:00",
+"fin": "09:55",
+"quien": "Quentin Tarantino",
+"cita": "That type of man was so plentiful. Right. That Robert Aldrich could just like throw a rock in a tree. Hit two of them. And there's like Charles Bronson and Tully Savants. and then after that there's Jim Brown and then after that there's John Cassavetes and then after that there's Clint Walker and then there's Richard Jekyll. Right. I mean, these are men. These are real men who have lived life.",
+"tipo": "stat",
+"tema": "Decline of real men and tough-guy actors",
+"por_que_explota": "Resonates with audiences who believe modern culture lacks genuine masculine role models compared to past generations.",
+"respuesta_posible": "Highlight how Hollywood has traded rugged real-life experience for plastic, manufactured stardom.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 540.0,
+"fin_s": 595.0,
+"clip": "clip-the-charlie-kirk-sho-0-20261212-1220-0"
+},
+{
+"inicio": "12:56",
+"fin": "13:13",
+"quien": "Jack",
+"cita": "chris hemsworth i i would even argue no i'll commit a thought crime chris hemsworth is like is like a gay man's version of what a masculine guy looks like either a gay man or a woman okay version of what a masculine guy looks like but i don't think he looks masculine",
+"tipo": "jab",
+"tema": "Controversial take on Chris Hemsworth's masculinity",
+"por_que_explota": "Directly targets a major mainstream heartthrob, sparking fierce debate among movie fans.",
+"respuesta_posible": "Question whether Hollywood's biggest action stars are just sculpted for aesthetics rather than genuine toughness.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 776.0,
+"fin_s": 793.0,
+"clip": "clip-the-charlie-kirk-sho-0-20261212-1220-1"
+},
+{
+"inicio": "05:43",
+"fin": "06:20",
+"quien": "Blake Neff",
+"cita": "the real problem is it's like the game itself was designed by and i mean this in the nicest way possible by a woman so there are just missions where you do what like a woman would categorize as emotional labor or something like you go to a party and you just interact with people at this party",
+"tipo": "humor",
+"tema": "Criticizing GTA 6 for feeling like emotional labor",
+"por_que_explota": "Provokes gamers and gender discussions with a funny, anti-woke critique of modern game design.",
+"respuesta_posible": "Mock video games adding chores and emotional labor instead of actual gameplay.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 343.0,
+"fin_s": 380.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
