@@ -1,0 +1,62 @@
+{
+"id": "the-sean-hannity-sho-0-20261212-122311",
+"fecha": "2026-12-12T12:23:11-03:00",
+"programa": "The Sean Hannity Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Sean Hannity",
+"cuando": "December 12, 2026",
+"resumen": "Sean Hannity covers the Fox Nation Patriot Awards, criticizes the radical left's tax-the-rich agenda, and debunks claims made about Elon Musk's taxes.",
+"hablantes": [
+"Sean Hannity (the host)"
+],
+"argumentos": [
+{
+"tesis": "Progressive tax-the-rich policies and claims about billionaires avoiding taxes are false and economically destructive.",
+"quien": "Sean Hannity",
+"postura": "pro_trump",
+"datos_citados": [
+"11 billion dollars",
+"12.5 billion dollars",
+"0.4%",
+"48 million dollars",
+"1.1 billion dollars",
+"1 billion",
+"1.87"
+]
+}
+],
+"momentos": [
+{
+"inicio": "19:00",
+"fin": "19:15",
+"quien": "the host",
+"cita": "Elon Musk's $11 billion tax bill was more than 15 states collected. Of course, he's not telling the truth. He's lying.",
+"tipo": "stat",
+"tema": "Elon Musk tax bill vs states",
+"por_que_explota": "It shuts down progressive talking points with concrete numbers, showing Musk pays more in taxes than entire states collect.",
+"respuesta_posible": "Highlight the massive $11 billion figure compared to state collections to completely debunk the left's talking points.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 1140.0,
+"fin_s": 1155.0,
+"clip": "clip-the-sean-hannity-sho-0-20261212-1223-0"
+},
+{
+"inicio": "17:48",
+"fin": "18:24",
+"quien": "the host",
+"cita": "together we are going to tax the rich to cut our costs. I need you all to say it with me. Tax the rich, too.",
+"tipo": "outrage",
+"tema": "Tax the rich chants at rally",
+"por_que_explota": "It mocks the socialist chanting and cult-like atmosphere of the progressive tax rallies, outraging fiscal conservatives.",
+"respuesta_posible": "Play the clip of the chant and contrast it with actual state tax revenues to expose their economic illiteracy.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 1068.0,
+"fin_s": 1104.0,
+"clip": "clip-the-sean-hannity-sho-0-20261212-1223-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
