@@ -1,0 +1,57 @@
+{
+"id": "the-clay-travis-and--1-20261212-004737",
+"fecha": "2026-12-12T00:47:37-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 11, 2026",
+"resumen": "Guest Seth Barron discusses the decline of New York City, crime statistics, urban gentrification, and his advice on minding your own business.",
+"hablantes": [
+"the host",
+"Seth Barron (guest)"
+],
+"argumentos": [
+{
+"tesis": "Crime in New York City is not truly random and disproportionately affects the vulnerable.",
+"quien": "Seth Barron",
+"postura": "anti_trump",
+"datos_citados": [
+"25 percent above where it was in 2019"
+]
+}
+],
+"momentos": [
+{
+"inicio": "01:19",
+"fin": "02:09",
+"quien": "Seth Barron",
+"cita": "Crime is still 25 percent above where it was in 2019. And yes, felony assaults are up. And there are yes, there's there's strange randomish. You know, that's another funny thing I talk about in the book. It's like they call they like calling crime random. Like street crime. Yeah. But if you look when whenever some homeless person or some thug like attack somebody randomly. If it were truly random, then sometimes they would attack an iron worker. Right. Like somebody leaving their BJJ class. No, it's always like like an old person, a little lady. Yeah. Yeah. Or like some little Asian lady or something like that. So random is funny. Not that random. No, it's not that random.",
+"tipo": "stat",
+"tema": "urban crime and targeting",
+"por_que_explota": "Outrages urban residents by pointing out that 'random' attacks aren't random at all and target vulnerable people.",
+"respuesta_posible": "Highlight the uncomfortable truth about crime in progressive cities.",
+"nota": 9,
+"se_entiende_solo": true,
+"inicio_s": 79.0,
+"fin_s": 129.0,
+"clip": "clip-the-clay-travis-and--1-20261212-0047-0"
+},
+{
+"inicio": "06:54",
+"fin": "07:34",
+"quien": "Seth Barron",
+"cita": "However, it occurs to me that, you know, the whole transplant question. Yeah, yeah. I mean, these are really the people who vote for Mamdani. Right. I really dislike the whole bike lane thing. And they seem to be the ones pushing it. Right. And the whole anti-car. Like, I don't have a car, but I don't really think that cars need to be banned. So I'm not exactly sure where I stand on this now.",
+"tipo": "jab",
+"tema": "gentrification and bike lanes",
+"por_que_explota": "Frustrates liberals and urban planners who push progressive transit agendas.",
+"respuesta_posible": "Mock the endless progressive obsession with bike lanes and anti-car policies.",
+"nota": 8,
+"se_entiende_solo": true,
+"inicio_s": 414.0,
+"fin_s": 454.0,
+"clip": "clip-the-clay-travis-and--1-20261212-0047-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
