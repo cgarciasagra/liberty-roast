@@ -1,0 +1,57 @@
+{
+ "tema": "Declaraciones polémicas de Donald Trump sobre las elecciones",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Tell you what, we don't win that election, November 3rd, we don't have a country any longer.",
+  "visual": "Donald Trump hablando detrás de un atril del Reagan National Defense Forum con texto grande en la pantalla superior.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Apela a una amenaza existencial y catastrófica sobre el país en los primeros segundos."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Trump afirma que si no ganan la elección, el país dejará de existir."
+  },
+  {
+   "seg": 3,
+   "funcion": "prueba",
+   "que_pasa": "Explica que conoce las políticas y que no quedaría país para este momento."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 18,
+  "cortes_por_10s": 0,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Donald Trump"
+ },
+ "recursos": [
+  "texto en pantalla llamativo estilo subtítulo de noticias",
+  "atril oficial",
+  "logo de canal en la parte superior"
+ ],
+ "tono": "apocalíptico y confrontativo",
+ "remate": "We would not have a country left by this time.",
+ "que_comentan": "Debates sobre la validez de sus declaraciones, críticas de sus opositores y apoyo de sus seguidores.",
+ "formula": "Gancho con afirmación apocalíptica + desarrollo centrado en la amenaza al país.",
+ "por_que_funciono": "Usa una hipérbole extrema sobre el futuro de la nación, lo que genera alta indignación y debate polarizado.",
+ "chicanas": [],
+ "transcripcion": "[0:00] Tell you what, we don't win that election, November 3rd, we don't have a country any longer. And you people know it because I know the, I know the thought process, I know your policies almost better than you do. We would not have a country left by this time.",
+ "id": "8Ndlnv-nHCQ",
+ "canal": "MeidasTouch",
+ "canal_id": "UC9r9HYFxEQOBXSopFS61ZWg",
+ "bando": "",
+ "titulo": "Crowd falls silent as Trump warns about election that already happened 😬 12/4/26",
+ "fecha": "2026-12-05T14:35:03Z",
+ "vistas": 360248,
+ "likes": 9390,
+ "comentarios": 2233,
+ "dur": 18,
+ "formato": "corto",
+ "x": 3.84,
+ "x_debate": 1.23,
+ "url": "https://www.youtube.com/watch?v=8Ndlnv-nHCQ",
+ "analizado": "2026-12-12T06:03:04-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

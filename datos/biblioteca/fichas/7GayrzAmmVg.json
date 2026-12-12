@@ -1,0 +1,83 @@
+{
+ "tema": "Campaña política de Troy Jackson para el Senado de Maine",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Susan Collins and her billionaire allies are spending millions of dollars",
+  "visual": "Un hombre de mediana edad hablando apasionadamente en un atril con un micrófono, sonriendo ligeramente y vistiendo una chaqueta azul oscura.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Ataca directamente a una figura política establecida y a sus poderosos aliados desde el primer segundo, generando indignación y curiosidad sobre el ataque."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Troy Jackson denuncia los ataques millonarios de Susan Collins y sus aliados multimillonarios contra su persona y familia."
+  },
+  {
+   "seg": 15,
+   "funcion": "contexto",
+   "que_pasa": "Explica que sus rivales han perdido la decencia por desesperación de poder, mientras el público aplaudie con carteles."
+  },
+  {
+   "seg": 28,
+   "funcion": "prueba",
+   "que_pasa": "Muestra su origen humilde, trabajando en la industria maderera de Allagash y manejando maquinaria pesada."
+  },
+  {
+   "seg": 41,
+   "funcion": "giro",
+   "que_pasa": "Asume sus errores y dificultades pasadas, conectando con las luchas de la clase trabajadora."
+  },
+  {
+   "seg": 109,
+   "funcion": "cierre",
+   "que_pasa": "Declara que no le avergüenza de dónde viene ni su familia, y que seguirá luchando por la gente común."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 141,
+  "cortes_por_10s": 5,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Voz grave, firme, apasionada y con acento regional norteño."
+ },
+ "recursos": [
+  "Atril de campaña con logotipo",
+  "Multitud aplaudiendo con carteles de campaña",
+  "Imágenes de archivo trabajando en la nieve y cortando madera",
+  "Manifestantes con pancartas sindicales (UAW)"
+ ],
+ "tono": "Combativo, auténtico, populista y resiliente.",
+ "remate": "Promesa de no detenerse en la lucha por los trabajadores, seguido de ovación masiva.",
+ "que_comentan": "Apoyo masivo de votantes locales, elogios a su autenticidad como clase trabajadora frente a los políticos tradicionales.",
+ "formula": "Atacar al establishment y a los millonarios en los primeros 3 segundos, contrastarlo con los orígenes humildes y conectar emocionalmente con la clase trabajadora.",
+ "por_que_funciono": "Porque subvierte el ataque de los oponentes transformándolo en una insignia de orgullo obrero, conectando fuertemente con la autenticidad y la identificación personal del votante.",
+ "chicanas": [
+  {
+   "texto": "Susan Collins and her billionaire allies are spending millions of dollars trying to tell you who Troy Jackson is. They've gone after me. They've gone after my record. And they've dragged my family into this race. Because in their desperation for power, I feel like they've lost their decency.",
+   "autor": "Troy Jackson",
+   "blanco": "Susan Collins",
+   "minuto": "0:00",
+   "contexto": "Acusación inicial sobre la campaña sucia de la oposición.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Personaliza el ataque político convirtiéndolo en un ataque familiar y cuestiona la moralidad y decencia de los rivales."
+  }
+ ],
+ "transcripcion": "[0:00] Susan Collins and her billionaire allies [0:03] are spending millions of dollars trying to tell you who Troy Jackson is. [0:07] They've gone after me. [0:09] They've gone after my record. [0:11] And they've dragged my family into this race. [0:15] Because in their desperation for power, [0:18] I feel like they've lost their decency. [0:25] So I would say, let me save them some money. [0:29] I'll tell you who I am. [0:31] I'm a working class guy from Allagash, [0:35] with a funny accent, if you haven't noticed already. [0:37] And I love it! [0:41] And look, I've made mistakes. [0:43] I've had hard times, like I'm sure all of you have. [0:46] And my family's had hard times, which I'm sure you've dealt with, too. [0:50] I've worked jobs that beat the hell out of my body. [0:53] I've worried about bills piling up and my kids missing out. [0:57] But I'm not ashamed of any of it. [1:00] Because that's life. [1:01] That's the life of millions of working people in this country every damn day and I'm not anything different. [1:07] I'm just like all of you. [1:09] So they can come after me. [1:11] I mean, I expected that. [1:13] They can throw every dollar at this race, and it seems like they're going to. [1:17] Because they're not going to make me ashamed of where I come from. [1:19] But more importantly, they're not going to make me ashamed of my family, [1:23] and they're sure as hell not going to stop me from fighting for yours.",
+ "id": "7GayrzAmmVg",
+ "canal": "briantylercohen",
+ "canal_id": "UCQANb2YPwAtK-IQJrLaaUFw",
+ "bando": "",
+ "titulo": "Susan Collins gets BAD NEWS in Maine",
+ "fecha": "2026-10-22T17:10:38Z",
+ "vistas": 370019,
+ "likes": 29146,
+ "comentarios": 1041,
+ "dur": 102,
+ "formato": "corto",
+ "x": 4.48,
+ "x_debate": 0.74,
+ "url": "https://www.youtube.com/watch?v=7GayrzAmmVg",
+ "analizado": "2026-12-12T06:03:10-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

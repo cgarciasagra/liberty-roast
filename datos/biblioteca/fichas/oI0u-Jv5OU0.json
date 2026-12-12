@@ -1,0 +1,82 @@
+{
+ "tema": "Utilidad práctica de la educación y el sistema educativo frente al mundo real",
+ "es_politico": false,
+ "gancho": {
+  "texto": "WHY DOES ALGEBRA PUT LETTERS INTO NUMBERS?",
+  "visual": "Dos hombres hablando en un estudio con iluminación tenue y micrófono.",
+  "tipo": "pregunta",
+  "por_que_engancha": "Ataca frontalmente una frustración universal y cotidiana que todos hemos tenido en la escuela, generando curiosidad inmediata."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Tucker Carlson plantea la pregunta sobre el sentido del álgebra."
+  },
+  {
+   "seg": 3,
+   "funcion": "prueba",
+   "que_pasa": "El invitado responde cuestionando la utilidad real del álgebra comparándola con la construcción física."
+  },
+  {
+   "seg": 13,
+   "funcion": "escalada",
+   "que_pasa": "El invitado afirma que nunca ha usado álgebra en su vida laboral."
+  },
+  {
+   "seg": 26,
+   "funcion": "giro",
+   "que_pasa": "Tucker bromea diciendo que él vive en un mundo falso."
+  },
+  {
+   "seg": 30,
+   "funcion": "remate",
+   "que_pasa": "Risas compartidas y cierre satírico."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 36,
+  "cortes_por_10s": 4,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Conversacional, informal y humorística"
+ },
+ "recursos": [
+  "texto animado en pantalla resaltando palabras clave",
+  "archivos de Pizarras de matemáticas y hornos de leña",
+  "efectos de sonido y memes finales"
+ ],
+ "tono": "Irónico, humorístico y escéptico",
+ "remate": "Chiste sobre vivir en la 'Matrix' usando matemáticas falsas.",
+ "que_comentan": "Debates sobre la utilidad de las matemáticas en la vida real, experiencias escolares y risas con la reacción final.",
+ "formula": "Pregunta frustrante cotidiana + contraste con el mundo real + remate satírico con meme",
+ "por_que_funciono": "Conecta una queja universal escolar con el humor irónico de los invitados, manteniendo un ritmo visual dinámico con cortes constantes y memes.",
+ "chicanas": [
+  {
+   "texto": "THAT'S WHY YOU USE FAKE MATH WITH LETTERS.",
+   "autor": "Invitado",
+   "blanco": "Tucker Carlson",
+   "minuto": "0:28",
+   "contexto": "Tucker admite que vive en un mundo falso.",
+   "tipo": "ironia",
+   "por_que_funciona": "Usa la autoconfesión del entrevistador para cerrar con un remate humorístico redondo."
+  }
+ ],
+ "transcripcion": "[0:00] WHY DOES ALGEBRA PUT LETTERS INTO NUMBERS? [0:04] I think just to fuck with you. [0:05] So you deal with math in your job. [0:07] If you can build a wood-fired kiln, [0:10] you understand math. [0:10] You didn't add letters to numbers in the process of doing that. [0:14] That's the weirdest thing. [0:14] Nowhere did I find any letters in my math to calculate the size and structural integrity of a catenary arch. [0:22] Isn't that weird? [0:22] I've yet to encounter a single person in my life that uses algebra. [0:26] Have you? [0:26] Yeah, but I mean I live in a fake world. [0:28] That's why you use fake math with letters. [0:30] Congratulations [0:31] to everybody out there in the Matrix. [0:33] Good job, you good little goy slaves.",
+ "id": "oI0u-Jv5OU0",
+ "canal": "TuckerCarlson",
+ "canal_id": "UCGttrUON87gWfU6dMWm1fcA",
+ "bando": "",
+ "titulo": "Algebra Is Fake?",
+ "fecha": "2026-09-08T21:24:09Z",
+ "vistas": 1537984,
+ "likes": 35779,
+ "comentarios": 8033,
+ "dur": 37,
+ "formato": "corto",
+ "x": 7.05,
+ "x_debate": 1.74,
+ "url": "https://www.youtube.com/watch?v=oI0u-Jv5OU0",
+ "analizado": "2026-12-12T06:03:02-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

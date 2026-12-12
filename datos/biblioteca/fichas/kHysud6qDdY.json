@@ -1,0 +1,79 @@
+{
+ "tema": "Ejecución pendiente de Nidal Malik Hasan por el tiroteo masivo en Fort Hood",
+ "es_politico": true,
+ "gancho": {
+  "texto": "There will be no reprieve for Fort Hood shooter Nidal Hasan after his latest appeals were denied.",
+  "visual": "Gráfico animado con la palabra 'ALERT' en letras grandes amarillas sobre fondo rojo y los logos de Fox News.",
+  "tipo": "indignacion",
+  "por_que_engancha": "Abre directamente con una noticia de gran impacto emocional y de justicia criminal sin preámbulos, generando atención inmediata."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Presentación de la noticia de última hora sobre la ejecución."
+  },
+  {
+   "seg": 22,
+   "funcion": "contexto",
+   "que_pasa": "Conexión en directo con el corresponsal Mike Tobin frente a Fort Hood."
+  },
+  {
+   "seg": 35,
+   "funcion": "prueba",
+   "que_pasa": "Detalles de los cargos y los intentos fallidos de apelación de la ACLU."
+  },
+  {
+   "seg": 56,
+   "funcion": "prueba",
+   "que_pasa": "Testimonio de familiares de las víctimas y reacciones."
+  },
+  {
+   "seg": 133,
+   "funcion": "escalada",
+   "que_pasa": "Declaraciones del expresidente Donald Trump sobre los horrores del ataque."
+  },
+  {
+   "seg": 150,
+   "funcion": "cierre",
+   "que_pasa": "Últimos detalles sobre los preparativos de la ejecución y despedida del corresponsal."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 140,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Locutor de noticias principal y corresponsal en terreno"
+ },
+ "recursos": [
+  "Gráficos de breaking news",
+  "Fotografía del criminal y expediente",
+  "Fotos de archivo de las víctimas",
+  "Entrevistas por videollamada",
+  "Declaraciones en video de Donald Trump"
+ ],
+ "tono": "Serio, urgente, informativo y de denuncia",
+ "remate": "It has been so long since there has been a military execution by firing squad... the army is now very tight-lipped about how this is moving forward.",
+ "que_comentan": "Usuarios discutiendo sobre la demora en la justicia militar, la pena de muerte y el recuerdo de las víctimas del atentado.",
+ "formula": "Noticia de última hora de gran impacto + contexto del corresponsal + testimonios de afectados + declaraciones institucionales de alto nivel",
+ "por_que_funciono": "Combina la urgencia de una ejecución inminente de alta repercusión nacional con testimonios humanos y cobertura detallada en directo.",
+ "chicanas": [],
+ "transcripcion": "[0:02] There will be no reprieve for Fort Hood shooter Nidal Hasan after his latest appeals were denied.\n[0:08] The former Army psychiatrist and convicted murderer's execution is scheduled for 2 p.m. Eastern today at the base where he killed those 13 people and wounded 31 others.\n[0:20] Mike Tobin is outside that base now with the details. Good morning, Mike.\n[0:27] Good morning, gang. We're now five hours away from the first military firing squad execution since World War II.\n[0:35] When the US Supreme Court denied that stay of execution, there was really nothing standing in the way from this moving forward.\n[0:39] The ACLU has filed a couple of last-minute appeals. One was denied by the District Court in Kansas overnight.\n[0:46] They have appealed again to the 10th Circuit Court of Appeals. That court has already denied the stay of execution one time.\n[0:53] So survivors and family members devastated by this massacre on November 5th, 2009, say they can finally breathe.\n[0:59] Mary Kay Decrow, widow of Justin Decrow, says she's been on a roller coaster for 17 years and she wants off.\n[1:05] She's here to witness the execution, but does not expect to feel a sense of justice when it's done.\n[1:11] It'll never be fair. I can never get Justin back. My daughter don't get her dad back.\n[1:22] But it's as good as justice as we're going to get.\n[1:33] One man had his eyes shot out and they said, you know, he knew he was shooting him in the face.\n[1:40] Another woman was killed, she had a baby, and she was pleading, please, please, I'm having a baby.\n[1:46] And he shot the woman, he shot the baby, and just killed people.\n[1:51] There may be as many as 90 victims and family members witnessing the execution.\n[1:57] There will be two media representatives, one of them is our own Lucas Tomlinson.\n[2:02] It has been so long since there has been a military execution by firing squad.\n[2:06] The official record goes back to 1959 when it was published in the Army manual.\n[2:11] And the Army is now very tight-lipped about how this is moving forward.\n[2:14] Guys, back to you.",
+ "id": "kHysud6qDdY",
+ "canal": "Fox News",
+ "canal_id": "UCXIJgqnII2ZOINSWNOGFThA",
+ "bando": "afin",
+ "titulo": "Fort Hood gunman's last-minute appeal DENIED",
+ "fecha": "2026-12-05T15:30:10Z",
+ "vistas": 396331,
+ "likes": 4121,
+ "comentarios": 1663,
+ "dur": 148,
+ "formato": "corto",
+ "x": 6.84,
+ "x_debate": 1.32,
+ "url": "https://www.youtube.com/watch?v=kHysud6qDdY",
+ "analizado": "2026-12-12T06:03:36-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

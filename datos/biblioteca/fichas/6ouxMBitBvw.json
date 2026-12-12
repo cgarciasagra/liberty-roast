@@ -1,0 +1,106 @@
+{
+ "tema": "Falta de seguridad en Mar-a-Lago",
+ "es_politico": true,
+ "gancho": {
+  "texto": "The president's push to have Mar-a-Lago play a starring role during the G20 is reportedly becoming quite the logistical nightmare.",
+  "visual": "A female news anchor talking directly to the camera with US Capitol background.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Introduce un conflicto logístico e institucional de alto nivel desde el primer segundo."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "La presentadora introduce la pesadilla logística de la cumbre del G20 en Mar-a-Lago."
+  },
+  {
+   "seg": 7,
+   "funcion": "contexto",
+   "que_pasa": "Se detallan las exigencias de Trump y el impacto en el tráfico escolar."
+  },
+  {
+   "seg": 36,
+   "funcion": "prueba",
+   "que_pasa": "Entrevista a Catherine Rampell sobre su experiencia infiltrándose en Mar-a-Lago."
+  },
+  {
+   "seg": 136,
+   "funcion": "giro",
+   "que_pasa": "Rampell explica la falta total de control de identidad en la propiedad."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 160,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Narración periodística en estudio y entrevista."
+ },
+ "recursos": [
+  "Videos aéreos",
+  "Titulares de periódicos",
+  "Split screen de presentadoras",
+  "Selfie de la periodista en la propiedad"
+ ],
+ "tono": "Crítico e incrédulo",
+ "remate": "La ironía de que espías extranjeros podrían haber entrado tan fácilmente como ella.",
+ "que_comentan": "La seguridad de Mar-a-Lago y el contraste con los controles de la Casa Blanca.",
+ "formula": "Presentar un caos logístico gubernamental y respaldarlo con una investigación en primera persona.",
+ "por_que_funciono": "Combina la gran política nacional con una revelación de seguridad escandalosa y vivida en carne propia.",
+ "chicanas": [
+  {
+   "texto": "No one asked me for my ID. No one asked me for my papers. No one asked me for my Social Security number or anything.",
+   "autor": "Catherine Rampell",
+   "blanco": "Donald Trump / Mar-a-Lago",
+   "minuto": "2:06",
+   "contexto": "Describiendo su facilidad para entrar y moverse por Mar-a-Lago.",
+   "tipo": "dato_letal",
+   "por_que_funciona": "Expone una contradicción flagrante entre la retórica de seguridad estricta y la realidad de los controles."
+  }
+ ],
+ "transcripcion": "[0:00] The president's push to have Mar-a-Lago play a starring role during the G20 is reportedly becoming quite the logistical nightmare. [0:07] While the summit itself is taking place at Trump's namesake golf club in Doral, the Wall Street Journal reports he also wants to shuttle dignitaries 70 miles away to Mar-a-Lago for a dinner on the first night. [0:18] Not only does that plan force major road closures, it also requires students in the area to switch to virtual learning for two days. [0:26] Doral Mayor Christi Fraga tells the Journal quote, \"It's been a heavy lift.\" The president wants to show them where he has his other location in Palm Beach, as much as he wants to showcase Miami and Doral. [0:36] So, Catherine, I want us all to keep that in mind. You just had an experience at Mar-a-Lago. You have a new piece in The Bulwark titled, \"I Slipped into Mar-a-Lago and No One Even Asked Me for ID.\" Tell me what happened. [0:48] It was wild. Let me tell you. A member from Mar-a-Lago invited me to attend as their guest, and I figured there was a high likelihood that I was going to get turned away, detained even. [1:02] I was really worried that someone was going to seize my phone. And so I had all of these elaborate conversations with The Bulwark's attorney about how to safeguard my sources, etc., what to do if I were put in, like, Mar-a-Lago jail. [1:16] And it turns out that I had to worry about none of that. In fact, something slightly more disturbing happened, which is that, like, no one even asked me who I was. [1:26] No one asked me for my papers. No one asked me for my Social Security number or anything. Like I've been to the White House before, as I'm sure you have. And when you go there, there is, uh, what Donald Trump might call extreme vetting, right? [1:37] They want to know who's coming and going, particularly if the president is on the premises, as was the case when I visited Mar-a-Lago. [1:47] But instead, you know, I went through a metal detector. There was a bomb sniffing dog at one point, but after that, I was kind of able to wander unfettered and unmonitored. [1:57] It was, it was totally crazy. Like I was able to go into one of the rooms where Donald Trump kept some of those classified documents from his first presidency, at least according to the 2023 indictment of him. [2:11] So, yeah, I mean, it just blew my mind how easy it was to wander freely about this place. And if I was able to get in, can you imagine what, I don't know, a Chinese spy, uh, you know, Russian spy, anyone who was actually trying to pull a fast one here and maybe plant listening devices all over the place, what they could have done? [2:33] For all I knew, they were there. I don't know, but they may have been playing croquet near me for all I knew.",
+ "afirmaciones": [
+  {
+   "texto": "The Wall Street Journal reports he also wants to shuttle dignitaries 70 miles away to Mar-a-Lago for a dinner on the first night.",
+   "quien": "Presentadora",
+   "minuto": "0:11",
+   "dato": "70 miles",
+   "se_puede_contrastar": true,
+   "con_que": "Artículos del Wall Street Journal o planes logísticos oficiales del G20"
+  },
+  {
+   "texto": "No one even asked me who I was. No one asked me for my papers.",
+   "quien": "Catherine Rampell",
+   "minuto": "1:23",
+   "dato": "0 identificaciones solicitadas",
+   "se_puede_contrastar": true,
+   "con_que": "Testimonio o registros del club"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "La seguridad en Mar-a-Lago es sumamente laxa a pesar de la presencia de figuras políticas y documentos clasificados pasados.",
+   "quien": "Catherine Rampell",
+   "datos_citados": [
+    "Indictment de 2023 sobre documentos clasificados",
+    "Experiencia propia de acceso sin pedir ID"
+   ]
+  }
+ ],
+ "id": "6ouxMBitBvw",
+ "canal": "MSNBC",
+ "canal_id": "UCaXkIU1QidjPwiAYu6GcHjg",
+ "bando": "opositor",
+ "titulo": "Rampell: No one asked for my ID at Mar-a-Lago",
+ "fecha": "2026-12-04T19:54:03Z",
+ "vistas": 175953,
+ "likes": 8378,
+ "comentarios": 459,
+ "dur": 163,
+ "formato": "corto",
+ "x": 6.48,
+ "x_debate": 1.56,
+ "url": "https://www.youtube.com/watch?v=6ouxMBitBvw",
+ "analizado": "2026-12-12T06:02:46-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}
