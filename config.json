@@ -271,7 +271,7 @@
     "ventaja_inicial": {
       "medio": 1.5,
       "largo": 1.5,
-      "corto": 4.0
+      "corto": 4
     },
     "_ventaja": "Sin ventaja: la primera prueba de 1:47 se hizo larga para tan poco movimiento. El aprendizaje decide entre corto, medio y largo (máx. 1 minuto).",
     "_duraciones": "segundos aproximados de cada tipo. 'largo' (más de 1 minuto) es el que suma para la monetización de TikTok y de YouTube.",
@@ -544,5 +544,72 @@
     "hora_dicha": "at eight thirty Eastern",
     "hora_publica": "8:30 PM ET",
     "_explicacion": "daily series with a fixed name, number and time: the reel at 'hora' (Argentina time, like all horarios) gets the 'THE ROAST REPORT · #N' stamp, the spoken sign-off with tomorrow's time and the name in the caption and YouTube title. hora_publica / hora_dicha are what viewers see/hear (US Eastern). Turn off with activo=false"
+  },
+  "fx": {
+    "biblioteca": {
+      "_explicacion": "Referentes que se ESTUDIAN para aprender el método (ganchos, estructura, ritmo, qué hace comentar y saltar al rival). Nunca se citan ni se recortan. 12/12: se suman los de formato corto de nuestro lado, que son los que mejor manejan el clip con remate, y los rivales que más indignan a nuestro público.",
+      "extra": {
+        "Benny Johnson": {
+          "id": "@bennyjohnson",
+          "bando": "afin",
+          "tipo": "creador"
+        },
+        "Ben Shapiro": {
+          "id": "@BenShapiro",
+          "bando": "afin",
+          "tipo": "creador"
+        },
+        "The Babylon Bee": {
+          "id": "@TheBabylonBee",
+          "bando": "afin",
+          "tipo": "humor"
+        },
+        "Charlie Kirk": {
+          "id": "@CharlieKirk",
+          "bando": "afin",
+          "tipo": "creador"
+        },
+        "Matt Walsh": {
+          "id": "@MattWalsh",
+          "bando": "afin",
+          "tipo": "creador"
+        },
+        "The Daily Wire": {
+          "id": "@DailyWire",
+          "bando": "afin",
+          "tipo": "medio"
+        },
+        "Fox News": {
+          "id": "@FoxNews",
+          "bando": "afin",
+          "tipo": "tv"
+        },
+        "Clay & Buck": {
+          "id": "@ClayandBuck",
+          "bando": "afin",
+          "tipo": "radio"
+        },
+        "MSNBC": {
+          "id": "@msnbc",
+          "bando": "opositor",
+          "tipo": "tv"
+        },
+        "CNN": {
+          "id": "@CNN",
+          "bando": "opositor",
+          "tipo": "tv"
+        },
+        "Pod Save America": {
+          "id": "@PodSaveAmerica",
+          "bando": "opositor",
+          "tipo": "podcast"
+        },
+        "The View": {
+          "id": "@TheView",
+          "bando": "opositor",
+          "tipo": "tv"
+        }
+      }
+    }
   }
 }
