@@ -122,6 +122,10 @@ def _coincide(toks_persona, toks_archivo):
 FOTO_SENSIBLE = re.compile(r"herid|sangr|golpe|lastim|hospital|internad|enferm|velorio|ataud|funeral|muerte|cajon", re.I)
 
 
+
+PRESUPUESTO_DIBUJOS_S = 7 * 60    # 13/12: tope de tiempo de imágenes IA por reel (la tarea tiene 40 min en total)
+MAX_RECHAZOS_DIBUJOS = 6
+
 class Elector:
     def __init__(self, c):
         self.c = c
@@ -230,35 +234,47 @@ class Elector:
         os.makedirs(carpeta, exist_ok=True)
         dest = os.path.join(carpeta, slug(desc, 50) + ".png")
         if not os.path.exists(dest):
+            import time as _t
+            if getattr(self, "_t_dib", 0.0) > PRESUPUESTO_DIBUJOS_S:   # 13/12: el mismo tope de tiempo que las imágenes IA
+                self._sin_objetos = True; return None
+            t0 = _t.monotonic()
             try:
-                from vl import dibujos, bancos, imagenes
-                if not dibujos.activo() or os.environ.get("VL_SIN_RED"):
-                    self._sin_objetos = True; return None
-                # hiperrealista y limpio (no foto vieja): fotografía publicitaria de producto, todo en positivo (Flux)
-                k = dibujos.dibujar(desc + ", one single object, centered and complete in frame, high-end commercial product "
-                                    "photography, ultra detailed crisp textures, sharp focus, softbox studio lighting, modern and new, "
-                                    "vivid true-to-life colors, isolated on a seamless plain light grey studio backdrop")
-                if not k:
-                    self._sin_objetos = True; return None
-                cat = bancos.catalogo()
-                if os.environ.get("GEMINI_API_KEY") and self.im and self.im.verificada(
-                        k, cat, None, "Tiene que verse SOLO este objeto, como una foto real actual y nítida (no un dibujo, no una "
-                        "foto vieja o gastada): %s. Si hay personas, manos, banderas o letras, NO sirve." % desc, self.c) is not True:
-                    log("🧰 Objeto IA descartado por la verificación: %s" % desc); return None
-                quitar = imagenes._rembg()
-                if not quitar:
-                    return None
-                from PIL import Image
-                im = Image.open(os.path.join(RAIZ, cat[k]["archivo"])).convert("RGBA")
-                rec = quitar(im)
-                bb = rec.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox()
-                if not bb or (bb[2] - bb[0]) * (bb[3] - bb[1]) < 0.06 * im.size[0] * im.size[1]:
-                    log("🧰 El objeto no se pudo recortar bien: %s" % desc); return None
-                rec.crop(bb).save(dest)
-                log("🧰 Objeto nuevo armado con IA y sin fondo: %s" % desc)
-            except Exception as e:
-                log("🧰 Objeto no disponible (%s): %s" % (desc, str(e)[:120]))
+                return self._objeto_nuevo(desc, dest)
+            finally:
+                self._t_dib = getattr(self, "_t_dib", 0.0) + _t.monotonic() - t0
+        from vl import dibujos
+        return {"src": dest, "tipo": "recorte", "credito": dibujos.CREDITO, "_k": "obj:" + os.path.basename(dest)}
+
+    def _objeto_nuevo(self, desc, dest):
+        try:
+            from vl import dibujos, bancos, imagenes
+            if not dibujos.activo() or os.environ.get("VL_SIN_RED"):
+                self._sin_objetos = True; return None
+            # hiperrealista y limpio (no foto vieja): fotografía publicitaria de producto, todo en positivo (Flux)
+            k = dibujos.dibujar(desc + ", one single object, centered and complete in frame, high-end commercial product "
+                                "photography, ultra detailed crisp textures, sharp focus, softbox studio lighting, modern and new, "
+                                "vivid true-to-life colors, isolated on a seamless plain light grey studio backdrop")
+            if not k:
+                self._sin_objetos = True; return None
+            cat = bancos.catalogo()
+            if os.environ.get("GEMINI_API_KEY") and self.im and self.im.verificada(
+                    k, cat, None, "Tiene que verse SOLO este objeto, como una foto real actual y nítida (no un dibujo, no una "
+                    "foto vieja o gastada): %s. Si hay personas, manos, banderas o letras, NO sirve." % desc, self.c) is not True:
+                log("🧰 Objeto IA descartado por la verificación: %s" % desc); return None
+            quitar = imagenes._rembg()
+            if not quitar:
                 return None
+            from PIL import Image
+            im = Image.open(os.path.join(RAIZ, cat[k]["archivo"])).convert("RGBA")
+            rec = quitar(im)
+            bb = rec.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox()
+            if not bb or (bb[2] - bb[0]) * (bb[3] - bb[1]) < 0.06 * im.size[0] * im.size[1]:
+                log("🧰 El objeto no se pudo recortar bien: %s" % desc); return None
+            rec.crop(bb).save(dest)
+            log("🧰 Objeto nuevo armado con IA y sin fondo: %s" % desc)
+        except Exception as e:
+            log("🧰 Objeto no disponible (%s): %s" % (desc, str(e)[:120]))
+            return None
         from vl import dibujos
         return {"src": dest, "tipo": "recorte", "credito": dibujos.CREDITO, "_k": "obj:" + os.path.basename(dest)}
 
@@ -577,7 +593,17 @@ class Elector:
             self._sin_dibujos = True
             return []
         out = []
+        import time as _t
+        self._t_dib = getattr(self, "_t_dib", 0.0)
         for j in range(n):
+            # 13/12 (muestra de Roasted cortada a los 40 min): las imágenes IA rechazadas una tras otra se comían todo el
+            # tiempo de la tarea y el reel nunca terminaba. Tope por reel: 7 minutos o 6 rechazos; después, fotos libres.
+            if self._t_dib > PRESUPUESTO_DIBUJOS_S or getattr(self, "_rech_dib", 0) >= MAX_RECHAZOS_DIBUJOS:
+                self._sin_dibujos = True
+                log("📷 Tope de imágenes IA de este reel (%.0f min, %d rechazadas): sigo con fotos libres"
+                    % (self._t_dib / 60, getattr(self, "_rech_dib", 0)))
+                break
+            t0 = _t.monotonic()
             k = dibujos.dibujar(", ".join(x for x in (desc, self.ENCUADRES[j % len(self.ENCUADRES)],
                                                      self.PAIS.get(self.idioma, "")) if x))
             if not k:
@@ -588,9 +614,14 @@ class Elector:
             if self.im and os.environ.get("GEMINI_API_KEY"):
                 # se verifica CADA variante (muestra #341: la segunda, sin verificar, traía el Capitolio de EE. UU.)
                 ctx = "%s (escena pedida: %s).%s" % (self.contexto, desc, self.VERIFICAR.get(self.idioma, ""))
-                if not self.im.verificada(k, cat, None, ctx, self.c):
+                ok_v = self.im.verificada(k, cat, None, ctx, self.c)
+                self._t_dib += _t.monotonic() - t0
+                if not ok_v:
+                    self._rech_dib = getattr(self, "_rech_dib", 0) + 1
                     log("📷 Imagen IA descartada por la verificación (%s)" % desc[:60])
                     continue
+            else:
+                self._t_dib += _t.monotonic() - t0
             ruta = os.path.join(RAIZ, cat[k]["archivo"])
             out.append(self._tomar({"src": ruta, "tipo": "foto", "credito": dibujos.CREDITO, "_k": k, "dibujo": True}))
         return out
