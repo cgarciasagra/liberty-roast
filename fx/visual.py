@@ -680,14 +680,24 @@ def _vieja_o_gris(ruta, credito=""):
         return False
 
 
+def _partes_nombre(persona):
+    """Las partes del nombre que sirven para reconocerlo (4+ letras). 13/12: si la persona viene como sigla corta
+    ("aoc", "rfk", "jd") se usa la sigla: antes quedaba vacío y el guion se rechazaba por "no lo nombra" aunque lo nombrara."""
+    toks = [t for t in re.split(r"[-_ ]+", norm(persona)) if t and not t.isdigit() and t not in ("auto", "foto")]
+    largas = [t for t in toks if len(t) >= 4]
+    return largas or [t for t in toks if len(t) >= 2]
+
+
 def _nombrada(persona, b):
     """¿El bloque nombra a la persona? Basta el apellido (o cualquier parte del nombre de 4+ letras)."""
-    partes = [t for t in re.split(r"[-_ ]+", norm(persona)) if len(t) >= 4 and not t.isdigit() and t not in ("auto", "foto")]
+    partes = _partes_nombre(persona)
     if not partes:
         return False
     texto = norm(" ".join(str(b.get(k) or "") for k in ("voz", "pantalla", "dato", "comparacion", "titular", "sello")))
     alias = {"milei": ("presidente", "gobierno", "libertario"), "trump": ("president", "white house", "administration"),
-             "kirchner": ("cfk", "cristina"), "caputo": ("ministro de economia", "economia")}
+             "kirchner": ("cfk", "cristina"), "caputo": ("ministro de economia", "economia"),
+             # 13/12 (muestra de Roasted perdida: 4 guiones rechazados por "AOC"): siglas y apellidos son la misma persona
+             "aoc": ("ocasio", "cortez"), "ocasio": ("aoc",), "cortez": ("aoc",), "rfk": ("kennedy",), "kennedy": ("rfk",)}
     for t in list(partes):
         partes += list(alias.get(t, ()))
     return any(re.search(r"\b%s\b" % re.escape(t), texto) for t in partes)

@@ -628,7 +628,7 @@ En "voz" no pongas indicaciones entre paréntesis: eso va en "actuacion"."""
 FORMATO_GUION_EN = """Write the FULL script for the chosen idea. Return ONLY JSON:
 {"formato": "<key>", "estructura": "<id of the proven structure you follow>", "fuente_id": "<M3 | N1 | data>", "noticia": <related news index N or null>,
  "tesis": "<core idea, 1 line>", "argumentos": ["<each argument you use, 1 line>"],
- "datos_usados": ["<each number or fact, exactly as in the material>"], "personas": ["<slug of each real person shown: donald-trump, aoc...>"],
+ "datos_usados": ["<each number or fact, exactly as in the material>"], "personas": ["<slug of each real person shown: donald-trump, alexandria-ocasio-cortez...>"],
  "beats": [
   {"visual": "gancho", "voz": "<max 12 words>", "pantalla": "<max 7 words>", "acentos": ["<1-2 on-screen words to highlight>"],
    "etiqueta": "<1-3 word tag: LISTEN TO THIS / THEY SAID IT LIVE / RECEIPTS>", "actuacion": "<delivery: e.g. 'deadpan, disbelief, strong start'>",
@@ -1141,7 +1141,8 @@ def _nombrar_en_gancho(g0, en=False):
     if not p0 or _nombrada(p0, g0) or \
             re.search(r"(^|-)(conductor|conductora|periodista|presentador|locutor|panelista|columnista|oyente|host|anchor|radio|programa)(-|$)", p0):
         return
-    partes = [t for t in re.split(r"[-_ ]+", p0) if len(t) >= 4 and not t.isdigit() and t not in ("auto", "foto")]
+    from .visual import _partes_nombre
+    partes = _partes_nombre(p0)
     if not partes:
         return
     pal = str(g0.get("pantalla") or "").split()[:6]
@@ -1528,6 +1529,45 @@ def revision_postura(c, p, g, contrato=None, nota=""):
     return [pr]
 
 
+CORRECTOR = {
+    "es": ("Sos el CORRECTOR de la sala de guionistas de %(n)s. El verificador encontró estos problemas en un guion que, por lo "
+           "demás, está bien:\n%(pr)s\n\nArreglá SOLO eso con el cambio más chico posible: no reescribas, no cambies el ángulo, "
+           "el gancho ni las chicanas que no estén en la lista. Reglas: un número o dato que no está en el MATERIAL se saca o se "
+           "dice sin el número (nunca inventes otro); si falta presentar a alguien o nombrar a alguien, agregá su apellido o "
+           "quién es en pocas palabras; respetá los largos que pide el problema. Devolvé el guion COMPLETO en el mismo JSON.\n\n"
+           "MATERIAL:\n%(m)s\n\nGUION:\n%(g)s"),
+    "en": ("You are the COPY EDITOR of %(n)s's writers' room. The checker found these problems in a script that is otherwise fine:\n"
+           "%(pr)s\n\nFix ONLY that with the smallest possible change: do not rewrite, do not change the angle, the hook or the jabs "
+           "that are not on the list. Rules: a number or fact that is not in the MATERIAL is removed or said without the number (never "
+           "invent another); if someone must be introduced or named, add their last name or who they are in a few words; keep the "
+           "lengths the problem asks for. Return the COMPLETE script in the same JSON.\n\nMATERIAL:\n%(m)s\n\nSCRIPT:\n%(g)s"),
+}
+
+
+def corregir(c, p, g, problemas, mats):
+    """13/12 (muestra de Roasted perdida por detalles): decidir → hacer → revisar → CORREGIR. Antes un detalle (un número
+    que no está en el material, presentar a quien habla) mandaba a reescribir el guion entero, y la reescritura traía
+    errores nuevos: 6 guiones tirados y ningún reel. Ahora un corrector arregla SOLO lo marcado y se vuelve a verificar."""
+    en = p["idioma"] == "en"
+    try:
+        base = "\n".join(list(mats.get("datos") or []) + list(mats.get("hechos") or []) + list(mats.get("datos_respuesta") or []))
+        try:
+            resto = _bloque_material(dict(mats, datos=[], hechos=[], trampas=[]), p["idioma"])
+        except Exception:
+            resto = ""
+        r = ia.json_(c, CORRECTOR["en" if en else "es"] % {"n": p["nombre"], "pr": "\n".join("- " + x for x in problemas[:6]),
+                                                            "m": (base + "\n\n" + resto)[:14000],
+                                                            "g": json.dumps(g, ensure_ascii=False)[:12000]},
+                     tipo="rapido", temperatura=0.2)
+        r = r[0] if isinstance(r, tuple) else r
+    except Exception as e:
+        log("Corrector no disponible:", str(e)[:120])
+        return None
+    if not isinstance(r, dict) or not isinstance(r.get("beats"), list) or len(r["beats"]) != len(g.get("beats") or []):
+        return None
+    return r
+
+
 def _blando(problema, g, mats, dur):
     """Problemas que no justifican perder un turno: gancho mejorable, o el largo corrido hasta un 35 % (no más)."""
     if problema.startswith(("gancho flojo", "weak hook")):
@@ -1694,6 +1734,13 @@ def escribir(c, est, forzar_formato=None, prioridad=None):
                 problemas, previo = ["return a JSON object" if p["idioma"] == "en" else "devolvé un objeto JSON"], g
                 continue
             problemas = verificar(g, mats, c, p, dur)
+            if problemas and not all(_blando(x, g, mats, dur) for x in problemas):
+                g2 = corregir(c, p, g, problemas, mats)
+                if g2 is not None:
+                    p2 = verificar(g2, mats, c, p, dur)
+                    if len(p2) < len(problemas):
+                        log("🩹 Corrector: %d → %d problema(s) sin reescribir el guion" % (len(problemas), len(p2)))
+                        g, problemas = g2, p2
             if intento == intentos - 1 and problemas and all(_blando(x, g, mats, dur) for x in problemas):
                 log("⚠️ Último intento con detalles menores; va igual: %s" % " | ".join(problemas[:2]))
                 problemas = []      # un gancho mejorable o el largo apenas corrido no tumban un reel que pasó los demás controles

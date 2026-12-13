@@ -84,6 +84,37 @@ def _sistema(c):
     return SISTEMA_P_OTRO["en" if per.get("idioma") == "en" else "es"] % {"n": per["nombre"], "pub": per["publico"], "riv": per["rival"]}
 
 
+def _dar_postura(c, p, k, prob):
+    """13/12 (muestra de Roasted: 3 placas tibias seguidas y ninguna salió): cuando el editor la rechaza por neutral, ya no
+    se le pide al mismo redactor que la escriba de nuevo (repetía el mismo tono): un editor de postura reescribe SOLO lo que
+    lleva la postura (título, opciones, pregunta, texto) con el ángulo acordado, sin tocar los hechos."""
+    en = _ingles()
+    ang = ("blanco: %s · hecho: %s · chicana: %s · tesis: %s" % (k.get("blanco"), k.get("hecho"), k.get("chicana"), k.get("tesis"))) if k else "-"
+    pr = (("You are the STANCE EDITOR of a partisan page (%s). This image post was rejected for being neutral:\n%s\n\nAGREED ANGLE: %s\n\n"
+           "Rewrite ONLY the fields that carry the stance (contexto, titulo, titular, frase, opcion_a, opcion_b, pregunta, caption) so it "
+           "clearly takes our side and hits the target with the jab: title = our stance or the jab, never 'supporters say / critics say'; "
+           "versus options are LOADED (ours sounds right, the rival's sounds bad); the question is either-or and loaded; the caption's "
+           "first line takes our side. Keep the same facts and numbers (never invent), the same tipo and the same lengths. "
+           "Return the COMPLETE post in the same JSON.\n\nPOST:\n%s") if en else
+          ("Sos el EDITOR DE POSTURA de una página partidaria (%s). Esta placa se rechazó por neutral:\n%s\n\nÁNGULO ACORDADO: %s\n\n"
+           "Reescribí SOLO los campos que llevan la postura (contexto, titulo, titular, frase, opcion_a, opcion_b, pregunta, caption) para "
+           "que tome partido claro y le pegue al blanco con la chicana: título = nuestra postura o la chicana, nunca 'unos dicen / otros "
+           "dicen'; las opciones de un versus van CARGADAS (la nuestra suena bien, la del rival suena mal); la pregunta es de A o B y "
+           "cargada; la primera línea del texto toma partido. Mismos hechos y números (nunca inventes), mismo tipo y mismos largos. "
+           "Devolvé la placa COMPLETA en el mismo JSON.\n\nPLACA:\n%s"))
+    try:
+        from fx import ia, canal
+        r = ia.json_(c, pr % (canal.persona(c)["nombre"], "\n".join(prob[:3]), ang, json.dumps(p, ensure_ascii=False)[:4000]),
+                     tipo="rapido", temperatura=0.4)
+        r = r[0] if isinstance(r, tuple) else r
+    except Exception as e:
+        log("Editor de postura no disponible:", str(e)[:120])
+        return None
+    if not isinstance(r, dict):
+        return None
+    return dict(p, **{x: r[x] for x in ("contexto", "titulo", "titular", "frase", "opcion_a", "opcion_b", "pregunta", "caption") if r.get(x)})
+
+
 def _postura(c, p, contrato=None):
     """13/12: el mismo editor de postura que los reels (fx/guionista.revision_postura) lee la placa entera."""
     try:
@@ -368,6 +399,13 @@ def escribir(est, cands, tipo, c):
         prob = verificar(p, n, c)
         if not prob:
             prob = _postura(c, p, k)
+            if prob:          # 13/12: tibia → la reescribe el editor de postura (no el mismo redactor) y se vuelve a revisar
+                p2 = _dar_postura(c, p, k, prob)
+                if p2 is not None:
+                    prob2 = verificar(p2, n, c) or _postura(c, p2, k)
+                    if not prob2:
+                        log("🩹 Editor de postura: la placa tibia ahora toma partido")
+                        p, prob = p2, []
         if not prob:
             try:   # 11/12 (dueño): un insulto no descarta la placa: va tachado (r**a)
                 from . import insultos
