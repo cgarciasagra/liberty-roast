@@ -91,7 +91,12 @@ def _postura(c, p, contrato=None):
         g = {"beats": [{"visual": k, "voz": str(p.get(k))} for k in ("titulo", "titular", "frase", "contexto", "etiqueta", "valor", "opcion_a", "opcion_b")
                        if p.get(k)] + [{"visual": "pregunta", "voz": str(p.get("pregunta") or "")}],
              "caption": p.get("caption", "")}
-        return guionista.revision_postura(c, canal.persona(c), g, contrato)
+        nota = ("FORMAT: a social image post. It always ends with a question for the comments: that is NOT neutrality if the question is "
+                "loaded toward our side (e.g. 'Workers first or globalists first?'). Judge the stance of the title, the options and the caption."
+                if _ingles() else
+                "FORMATO: una placa para redes. Siempre termina con una pregunta para los comentarios: eso NO es neutralidad si la pregunta "
+                "está cargada hacia nuestro lado (ej. '¿Primero los que trabajan o la casta?'). Juzgá la postura del título, las opciones y el texto.")
+        return guionista.revision_postura(c, canal.persona(c), g, contrato, nota)
     except Exception as e:
         log("Postura de la placa no revisada:", str(e)[:150])
         return []
@@ -291,9 +296,15 @@ def escribir(est, cands, tipo, c):
         ke = ke if 0 <= ke < len(cands) else 0
         log("🧭 Ángulo de la placa: [%d] contra %s · %s" % (ke, str(k.get("blanco"))[:60], str(k.get("chicana"))[:100]))
         ct = (("ANGLE ALREADY DECIDED (non-negotiable): use news [%d]. We hit: %s. Verified fact: %s. The jab: %s. Our stance: %s. "
-               "Do NOT write the neutral version: %s" if _ingles() else
+               "Do NOT write the neutral version: %s. FORMAT RULES THAT KEEP THE STANCE: the title says our stance or the jab, never "
+               "'supporters say / critics say'; in a 'versus' the two options are LOADED (ours sounds right, the rival's sounds bad, e.g. "
+               "'American workers' vs 'Globalist donors'); the question is either-or and loaded, never 'what do you think?'; the caption's "
+               "first line takes our side." if _ingles() else
                "ÁNGULO YA DECIDIDO (innegociable): usá la noticia [%d]. Le pegamos a: %s. Hecho verificado: %s. La chicana: %s. "
-               "Nuestra postura: %s. NO escribas la versión neutral: %s")
+               "Nuestra postura: %s. NO escribas la versión neutral: %s. REGLAS DE FORMATO QUE SOSTIENEN LA POSTURA: el título dice "
+               "nuestra postura o la chicana, nunca 'unos dicen / otros dicen'; en un 'versus' las dos opciones van CARGADAS (la nuestra "
+               "suena bien y la del rival suena mal, ej. 'Los que laburan' contra 'La casta'); la pregunta es de A o B y cargada, nunca "
+               "'¿vos qué opinás?'; la primera línea del texto de la publicación toma partido.")
               % (ke, k.get("blanco"), k.get("hecho"), k.get("chicana"), k.get("tesis"), k.get("neutral_si")))
     for intento in range(3):
         partes = ["NOTICIAS, ordenadas por POTENCIAL (frescura, cuántos diarios la cubren, polémica, lo que está en auge). "

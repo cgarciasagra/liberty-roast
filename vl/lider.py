@@ -39,7 +39,7 @@ LIDER = {
     "patron": r"\bmilei\b|\bjavier milei\b|cadena nacional|presidente de la naci[oó]n",
     # Casa Rosada sube también las conferencias del vocero: por eso va con el filtro del título, no como canal propio
     "propios": {},
-    "canales": {"Casa Rosada": "@casarosada", "LN+": "@LNmas", "TN": "@todonoticias", "A24": "@A24com", "Neura": "UC-40U87JsevMIMn7PMw4jPw",
+    "canales": {"Casa Rosada": "@casarosada", "TN": "@todonoticias", "A24": "@A24com", "Neura": "UC-40U87JsevMIMn7PMw4jPw",
                 "Carajo": "UC4mdhKZXjrKoq5aVG6juHEg", "La Derecha Diario TV": "UCicmqOz0mgEUY_NqgEbWy1A"},
 }
 from . import pais as _pais

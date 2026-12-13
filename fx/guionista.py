@@ -1496,10 +1496,12 @@ POSTURA = {
 }
 
 
-def revision_postura(c, p, g, contrato=None):
-    """Lista de problemas (vacía = toma partido). Si la IA no responde, queda el control por frases (_tibio)."""
+def revision_postura(c, p, g, contrato=None, nota=""):
+    """Lista de problemas (vacía = toma partido). Si la IA no responde, queda el control por frases (_tibio).
+    nota: cómo leer el formato (13/12: una placa termina siempre con una pregunta; eso no la hace neutral)."""
     en = p["idioma"] == "en"
-    plano = (("AGREED ANGLE (the script must hit %s with: %s)\n" if en else "ÁNGULO ACORDADO (el guion tiene que pegarle a %s con: %s)\n")
+    plano = (nota + "\n") if nota else ""
+    plano += (("AGREED ANGLE (the script must hit %s with: %s)\n" if en else "ÁNGULO ACORDADO (el guion tiene que pegarle a %s con: %s)\n")
              % (contrato.get("blanco"), contrato.get("hecho"))) if contrato and contrato.get("blanco") else ""
     plano += "\n".join("[%s] %s" % (b.get("visual"), b.get("voz") or ("CLIP " + str(b.get("clip")))) for b in g.get("beats", []))
     plano += "\nCAPTION: " + str(g.get("caption") or "") + "\nTESIS: " + str(g.get("tesis") or "")
