@@ -1,0 +1,58 @@
+{
+"id": "the-charlie-kirk-sho-1-20261213-181523",
+"fecha": "2026-12-13T18:15:23-03:00",
+"programa": "The Charlie Kirk Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 13, 2026",
+"resumen": "Charlie Kirk discuss the role of Christians in the public square, arguing that faith must influence government, morality, and culture rather than retreating from society.",
+"hablantes": [
+"Charlie Kirk (the host)"
+],
+"argumentos": [
+{
+"tesis": "Christians must actively engage in the public square and government instead of retreating.",
+"quien": "Charlie Kirk",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "01:24",
+"fin": "01:42",
+"quien": "the host",
+"cita": "es que, aunque puede creer que tenemos separación de la Iglesia y el Estado, un poco más complicado que eso, nadie cree, incluyendo Bill Maher, a su crédito, que tenemos separación de la moralidad y el Estado. Y, por lo tanto, pide la pregunta, ¿con qué estándar dices que eso es bueno? ¿Con qué estándar dices que eso es malo?",
+"tipo": "outrage",
+"tema": "Separation of church, state, and morality",
+"por_que_explota": "Challenges the secular narrative by pointing out that laws are always based on a moral standard.",
+"respuesta_posible": "Even Bill Maher gets it: you can't separate morality from government.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 84.0,
+"fin_s": 102.0,
+"clip": "clip-the-charlie-kirk-sho-1-20261213-1815-0"
+},
+{
+"inicio": "00:24",
+"fin": "00:49",
+"quien": "the host",
+"cita": "Mira, es muy difícil, hay tanta maldición y mentira que infusa a nuestro gobierno, pero la otra alternativa es esta es la alternativa como si nos retiráramos del cuadro público correr a las montañas y vivir en nuestras comunidades de homeschooling que yo apoyo, por cierto, para criar niños pero, me encanta homeschooling pero no tener contacto con el mundo exterior y aquí está el balance necesitamos estar en el mundo, pero no del mundo",
+"tipo": "jab",
+"tema": "Christian engagement in the public square",
+"por_que_explota": "Resonates with conservative Christian audiences who debate cultural retreat versus political engagement.",
+"respuesta_posible": "Spot on. Retreating isn't an option when the left is taking over every institution.",
+"nota": 7,
+"linea": 8,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 24.0,
+"fin_s": 49.0,
+"clip": "clip-the-charlie-kirk-sho-1-20261213-1815-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
