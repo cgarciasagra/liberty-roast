@@ -114,6 +114,21 @@ def grabar(g, rid, c, sin_voz=False):
     for i, b in enumerate(g["beats"]):
         if b.get("visual") == "clip":
             mp3, d, pw = _clip_corto(b, rid, i, t, c)
+            if not sin_voz:     # 13/12 (dueño): clip en otro idioma → doblaje de noticiero (original bajo, traducción arriba)
+                try:
+                    from . import doblaje
+                    txt = b.get("texto_parte") or " ".join(w["w"] for w in pw)
+                    if doblaje.hace_falta(c, p["idioma"], txt):
+                        r = doblaje.doblar(c, mp3, txt, p["idioma"], voz_id, rid, i, b.get("quien", ""))
+                        if r:
+                            d, tr, wavd = r
+                            pal = _tiempos_reales(wavd, tr, duracion(wavd))
+                            pw = [{"w": w, "a": round(t + doblaje.RETRASO_S + x, 3), "b": round(t + doblaje.RETRASO_S + y, 3)}
+                                  for w, x, y in pal]
+                            b["doblado"] = {"original": txt, "traduccion": tr}
+                            os.remove(wavd)
+                except Exception as e:
+                    log("🌐 Doblaje no aplicado (va el audio original con subtítulos):", str(e)[:120])
             partes.append((mp3, t))
             palabras += [dict(w, ajena=True) for w in pw]
             tiempos.append((t, d))

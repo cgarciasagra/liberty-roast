@@ -1152,7 +1152,10 @@ def _nombrar_en_gancho(g0, en=False):
     partes = _partes_nombre(p0)
     if not partes:
         return
-    pal = str(g0.get("pantalla") or "").split()[:6]
+    # 13/12 (muestra de Roasted: «BIDEN: VANCE: THEY CALLED IT…»): si el texto ya arrancaba con otro «APELLIDO:», se reemplaza
+    # ese nombre (la imagen cambió de persona), nunca se apilan dos
+    sin_prefijo = re.sub(r"^\s*[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ .'-]{1,24}:\s*", "", str(g0.get("pantalla") or ""))
+    pal = sin_prefijo.split()[:6]
     g0["pantalla"] = (partes[-1].upper() + (": " + " ".join(pal) if pal else "")).strip()
     log("Gancho: muestra a %s y no lo nombraba → en pantalla «%s»" % (p0, g0["pantalla"]))
 

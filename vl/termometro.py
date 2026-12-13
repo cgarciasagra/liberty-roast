@@ -28,10 +28,19 @@ _pais.aplicar(globals(), "termometro")   # 12/12: canal de otro país → sus da
 
 
 def _id_canal(ref, cache):
-    """Acepta 'UC…' (ID) o '@usuario'. Busca el ID una sola vez y lo recuerda."""
+    """Acepta 'UC…' (ID), '@usuario' o el NOMBRE del canal (13/12, Sin Pelos USA: se configura por nombre y el sistema
+    busca el canal en YouTube; así no se depende de adivinar el @). Busca el ID una sola vez y lo recuerda."""
     if re.fullmatch(r"UC[\w-]{22}", ref):
         return ref
     if ref in cache:
+        return cache[ref]
+    if not ref.startswith(("@", "/", "channel/", "c/", "user/")):
+        h = requests.get("https://www.youtube.com/results", params={"search_query": ref, "sp": "EgIQAg=="},
+                         headers=noticias.UA, timeout=25, cookies={"CONSENT": "YES+1"}).text
+        m = re.search(r'"channelId":"(UC[\w-]{22})"', h)
+        if not m:
+            raise RuntimeError("no encontré el canal " + ref)
+        cache[ref] = m.group(1)
         return cache[ref]
     h = requests.get("https://www.youtube.com/" + ref.lstrip("/"), headers=noticias.UA, timeout=25,
                      cookies={"CONSENT": "YES+1"}).text

@@ -14,7 +14,7 @@ html,body{width:1080px;height:1350px;overflow:hidden}
 #bg{position:absolute;inset:0;background:radial-gradient(1000px 800px at 50% 30%,var(--bg2),var(--bg1) 72%);z-index:-2}
 #foto{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2;filter:saturate(1.1) contrast(1.05)}
 #foto:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.35) 40%,rgba(0,0,0,.85))}
-.frase{font-family:Anton;text-transform:uppercase;line-height:1.02;font-size:130px;text-shadow:0 8px 0 rgba(0,0,0,.45)}
+.frase{font-family:Anton;text-transform:uppercase;line-height:1.12;font-size:130px;text-shadow:0 8px 0 rgba(0,0,0,.45)}
 .frase b{color:var(--ac);font-weight:400}
 #rayas{position:absolute;inset:-300px;background:repeating-linear-gradient(115deg,var(--soft) 0 40px,transparent 40px 120px);z-index:-1}
 #top{display:flex;align-items:center;justify-content:space-between}
@@ -93,8 +93,15 @@ html,body{width:1080px;height:1350px;overflow:hidden}
 #pie .te{font-family:Anton;font-size:34px;letter-spacing:2px;background:#fff;color:var(--ink);padding:8px 26px;border-radius:40px;opacity:1}
 .min #tag,.min #pie .te{display:none}
 .min.confoto #cuerpo{justify-content:flex-end;padding-bottom:10px}
-.min.confoto #foto:after{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.78) 68%,rgba(0,0,0,.95))}
-.min .frase{font-size:110px;line-height:1.0}
+/* 13/12 (devolución del dueño): degradado suave que cubre la mitad de abajo (el texto blanco se lee sobre cualquier foto),
+   márgenes seguros a los costados (el texto nunca toca el borde), interlineado 1,14 y el @ limpio sin el logo con letras */
+.min.confoto #foto:after{background:linear-gradient(180deg,rgba(0,0,0,.30),rgba(0,0,0,0) 16%,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 54%,rgba(0,0,0,.86) 72%,rgba(0,0,0,.96))}
+#P.min{padding-left:76px;padding-right:76px}
+.min .frase{font-size:110px;line-height:1.14;max-width:900px;margin:0 auto}
+.min #logo{display:none}
+.min #marca{font-family:Mont,sans-serif;font-weight:800;font-size:32px;letter-spacing:.5px;opacity:1;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+#foto .ext{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(22px) brightness(.6)}
+#foto img.fr{position:absolute;display:block}
 .min #pie{font-size:22px;opacity:.75}
 #duelo{position:absolute;inset:0;z-index:-2;background:#050505}
 /* 11/12 (dueño): ESCENA. Protagonista recortado adelante, el criticado atrás (más chico y apagado), el lugar de fondo */
@@ -127,11 +134,26 @@ const EN=S.idioma==='en';   // 12/12: misma placa para todos los canales
 document.getElementById('tag').textContent=S.tag||(EN?'WHAT DO YOU THINK?':'¿VOS QUÉ DECÍS?');
 // 13/12 (dueño): la cuenta ya va arriba con el logo; abajo solo la fuente, limpia
 document.getElementById('fuente').textContent=S.fuente?(EN?'Source: ':'Fuente: ')+S.fuente:'';
-if(S.foto){const f=document.getElementById('foto');f.style.backgroundImage='url('+S.foto+')';document.getElementById('rayas').style.opacity=.25}
+if(S.foto){const f=document.getElementById('foto');document.getElementById('rayas').style.opacity=.25;
+  if(S.foto_cara){
+    // 13/12 (dueño): aire arriba de la cabeza (~10 %). Si la foto viene muy cerrada arriba, se aleja un poco y el hueco
+    // se rellena con la misma foto desenfocada (fondo extendido): nunca se corta el pelo ni la frente.
+    const ex=document.createElement('div');ex.className='ext';ex.style.backgroundImage='url('+S.foto+')';f.appendChild(ex);
+    const im=new Image();im.className='fr';im.src=S.foto;f.appendChild(im);
+    im.addEventListener('load',()=>{const W=1080,H=1350,iw=im.naturalWidth,ih=im.naturalHeight,c=S.foto_cara;
+      let s=Math.max(W/iw,H/ih);const cabeza=(c[1]-c[3]*0.5-c[3]*0.35)*ih;   // la frente + el pelo
+      let top=H*0.10-cabeza*s;
+      if(top>0){const s2=Math.max(W/iw*0.86,s*0.86);s=s2;top=Math.min(H*0.10-cabeza*s,H*0.10)}
+      top=Math.min(Math.max(top,H-ih*s),top>0?top:0);
+      let left=W/2-c[0]*iw*s;left=Math.min(0,Math.max(W-iw*s,left));if(iw*s<W)left=(W-iw*s)/2;
+      Object.assign(im.style,{width:iw*s+'px',height:ih*s+'px',left:left+'px',top:top+'px'})});
+  } else f.style.backgroundImage='url('+S.foto+')'}
 const esc=s=>String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const acento=s=>esc(s).replace(/\*([^*]+)\*/g,'<b>$1</b>');
 function h(cls,html){const e=document.createElement('div');e.className=cls;e.innerHTML=html;C.appendChild(e);return e}
-function aj(el,maxW,maxH,ini,min){let f=ini;el.style.fontSize=f+'px';while(f>min&&(el.scrollHeight>maxH||el.scrollWidth>maxW)){f-=3;el.style.fontSize=f+'px'}}
+function aj(el,maxW,maxH,ini,min,maxL){let f=ini;el.style.fontSize=f+'px';
+  const lin=()=>Math.round(el.scrollHeight/(f*(parseFloat(getComputedStyle(el).lineHeight)/f||1.14)));
+  while(f>min&&(el.scrollHeight>maxH||el.scrollWidth>maxW||(maxL&&lin()>maxL))){f-=3;el.style.fontSize=f+'px'}}
 const AJ=[],AJ2=[];
 const MIN=S.tipo!=='tierlist'&&S.tipo!=='turrolist'&&S.simple!==false;if(MIN){P.classList.add('min');if(S.foto)P.classList.add('confoto')}
 const HMAX=(S.foto||S.duelo)?440:720;
@@ -200,7 +222,7 @@ if(S.tipo==='versus'){
   const v=document.createElement('div');v.className='circ';v.textContent='VS';w.appendChild(v);
 } else if(S.tipo==='frase'){
   if(S.titulo&&!MIN)AJ.push([h('tit',acento(S.titulo)),950,200,64,40]);
-  AJ.push([h('frase',acento(S.frase||S.titulo)),960,MIN?HMAX:560,MIN?120:130,54]);
+  AJ.push([h('frase',acento(S.frase||S.titulo)),MIN?900:960,MIN?HMAX:560,MIN?120:130,54,MIN?3:0]);
 } else if(S.tipo==='tierlist'){
   C.classList.add('tl');
   if(S.titulo){const ti=h('tit',acento(S.titulo));C.insertBefore(ti,C.firstChild);AJ.push([ti,950,130,86,46])}
@@ -220,7 +242,7 @@ if(S.tipo==='versus'){
     g.appendChild(d)});
   if(S.voto)h('voto','<span>'+esc(S.voto)+'</span>'+(S.puestos||[]).slice(0,4).map(x=>'<b>'+x.n+'</b>').join(''));
 } else if(MIN){
-  AJ.push([h('frase',acento(S.titulo||S.titular)),960,HMAX,120,54]);
+  AJ.push([h('frase',acento(S.titulo||S.titular)),900,HMAX,120,54,3]);
 } else {
   const p=h('papel','<div class="cab">'+esc(S.medio||(EN?'News':'Diario'))+'<span>'+(EN?'TODAY':'HOY')+'</span></div><div class="h"><mark>'+esc(S.titular||S.titulo)+'</mark></div>');
   AJ.push([p.querySelector('.h'),880,520,76,40]);

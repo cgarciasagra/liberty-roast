@@ -35,8 +35,38 @@ def _vistos():
         return []
 
 
+FEEDS = os.path.join(DATOS, "podcasts_feeds.json")
+
+
+def feed(p):
+    """La dirección del feed. 13/12 (Sin Pelos USA): un programa se puede configurar por NOMBRE ("buscar": "...") y el
+    sistema encuentra su feed en el directorio de Apple Podcasts (el mismo que usan Spotify y las apps), una sola vez."""
+    if p.get("feed"):
+        return p["feed"]
+    q = (p.get("buscar") or p.get("nombre") or "").strip()
+    try:
+        cache = json.load(open(FEEDS, encoding="utf-8"))
+    except Exception:
+        cache = {}
+    if q in cache:
+        return cache[q]
+    r = requests.get("https://itunes.apple.com/search", params={"entity": "podcast", "limit": 8, "term": q}, headers=UA, timeout=30)
+    r.raise_for_status()
+    res = [x for x in r.json().get("results", []) if x.get("feedUrl")]
+    from .comun import norm
+    exactos = [x for x in res if norm(q) in norm(x.get("collectionName", "")) or norm(x.get("collectionName", "")) in norm(q)]
+    if not (exactos or res):
+        raise RuntimeError("no encontré el podcast " + q)
+    url = (exactos or res)[0]["feedUrl"]
+    cache[q] = url
+    os.makedirs(DATOS, exist_ok=True)
+    json.dump(cache, open(FEEDS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    log("🎧 Feed encontrado para %s: %s" % (q, (exactos or res)[0].get("collectionName")))
+    return url
+
+
 def episodios(p, horas=36):
-    r = requests.get(p["feed"], headers=UA, timeout=40)
+    r = requests.get(feed(p), headers=UA, timeout=40)
     r.raise_for_status()
     out = []
     for it in ET.fromstring(r.content).iter("item"):

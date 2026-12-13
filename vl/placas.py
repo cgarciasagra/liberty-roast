@@ -61,7 +61,13 @@ rival would share happily is a failure.
 The image is read in 3 seconds: BIG photo of the person + ONE short line (max 12 words in the whole image) + the logo. The title is
 that single line: stance, irony or the number that hits, understandable on its own. No repeated words between title and label. In a 'dato' post the TITLE says what the number is, with our stance (the label is not shown).
 The question goes in the caption, not in the image. Every number and fact must be in the news or the verified data: outrage yes,
-lies never, no insults, no unproven accusations. All text in ENGLISH.""",
+lies never, no insults, no unproven accusations. All text in ENGLISH.
+TONE (13/12, owner): sharp editorial column, not internet trolling. NEVER internet slang, old memes or childish jabs ("cry harder",
+"owned", "mic drop", "cope", "seethe", "snowflake", "libtard", "triggered", "L", "ratio"). The jab is INTELLIGENT IRONY or a CONTRAST
+that hits in 2 seconds: promise vs reality, what they said vs what happened, who wins vs who pays. Plain standard English, no
+insider references. The line has 8 to 11 words in 2 or 3 lines; mark with *asterisks* only 1 or 2 key words (they go in yellow).
+CAPTION: first line takes our side with the context in one sentence; it CLOSES with an open, tense question that pushes people to
+argue in the comments (either-or works best).""",
     "es": """Diseñás placas políticas virales (1080x1350) para %(n)s. NUESTRO LADO: %(pub)s RIVALES: %(riv)s
 Somos una página PARTIDARIA, no un medio. Cada placa toma NUESTRO partido: que los nuestros la compartan con bronca y que el rival
 salte a discutir. NUNCA tono neutral de agencia ("según reportes", "genera debate", "X habló de Y").
@@ -71,7 +77,13 @@ que el rival compartiría feliz es un fracaso.
 La imagen se lee en 3 segundos: FOTO GRANDE de la persona + UNA frase corta (máximo 12 palabras en toda la imagen) + el logo. El
 título es esa única frase: postura, ironía o el número que pega, y se entiende sola. Sin palabras repetidas entre título y etiqueta. En un 'dato' el TÍTULO dice qué es el número, con postura (la etiqueta no se ve).
 La pregunta va en el texto de la publicación, no en la imagen. Todo número y hecho tiene que estar en la noticia o en los datos
-verificados: indignación sí, mentira nunca, sin insultos ni acusaciones sin prueba. Español neutro, tuteo.""",
+verificados: indignación sí, mentira nunca, sin insultos ni acusaciones sin prueba. Español neutro, tuteo.
+TONO (13/12, dueño): columna editorial filosa, no troleo de internet. NUNCA jerga de internet, memes viejos ni burlas infantiles
+("lloren", "ardidos", "chillen", "zurdos llorones", "owned", "jaque mate"). La chicana es IRONÍA INTELIGENTE o un CONTRASTE que se
+entiende en 2 segundos: promesa vs realidad, lo que dijeron vs lo que pasó, quién gana vs quién paga. Español claro, sin referencias
+internas. La frase tiene de 8 a 11 palabras en 2 o 3 líneas; marcá con *asteriscos* solo 1 o 2 palabras clave (van en amarillo).
+TEXTO DE LA PUBLICACIÓN: la primera línea toma partido y da el contexto en una oración; CIERRA con una pregunta abierta y tensa que
+empuje a discutir en los comentarios (la de "¿esto o aquello?" es la que mejor funciona).""",
 }
 
 
@@ -144,14 +156,16 @@ ESTRATEGA_P = {
            "From the news below, pick the ONE where we can hit a rival hardest with a VERIFIED fact from that same news (never invent). "
            "A story that only hurts our side is skipped unless a fact in it flips it. You only decide; you do not write the post.\n"
            "Return ONLY JSON: {\"viable\": true|false, \"elegida\": <news number>, \"blanco\": \"<who we hit>\", "
-           "\"hecho\": \"<the exact fact from that news>\", \"chicana\": \"<the jab, max 12 words>\", \"tesis\": \"<our stance, 1 sentence>\", "
+           "\"hecho\": \"<the exact fact from that news>\", \"chicana\": \"<the jab, max 11 words: intelligent irony or promise-vs-reality "
+           "contrast, NEVER internet slang like cry harder/owned/cope>\", \"tesis\": \"<our stance, 1 sentence>\", "
            "\"neutral_si\": \"<the neutral version to avoid>\", \"motivo\": \"<if not viable>\"}\n\nNEWS:\n%(lista)s"),
     "es": ("Sos el estratega político de %(n)s. NUESTRO LADO: %(pub)s RIVALES: %(riv)s\n"
            "De las noticias de abajo, elegí LA que permite pegarle más fuerte a un rival con un hecho VERIFICADO de esa misma noticia "
            "(nunca inventes). Una noticia que solo perjudica a los nuestros se saltea, salvo que un hecho de ella la dé vuelta. "
            "Solo decidís; no escribís la placa.\n"
            "Devolvé SOLO JSON: {\"viable\": true|false, \"elegida\": <número de noticia>, \"blanco\": \"<a quién le pegamos>\", "
-           "\"hecho\": \"<el hecho exacto de esa noticia>\", \"chicana\": \"<el golpe, máx 12 palabras>\", \"tesis\": \"<nuestra postura, 1 oración>\", "
+           "\"hecho\": \"<el hecho exacto de esa noticia>\", \"chicana\": \"<el golpe, máx 11 palabras: ironía inteligente o contraste "
+           "promesa vs realidad, NUNCA jerga de internet tipo lloren/ardidos>\", \"tesis\": \"<nuestra postura, 1 oración>\", "
            "\"neutral_si\": \"<la versión neutral a evitar>\", \"motivo\": \"<si no es viable>\"}\n\nNOTICIAS:\n%(lista)s"),
 }
 
@@ -194,6 +208,12 @@ FORMATO_P = """Devolvé SOLO un JSON:
 Usá el tipo indicado. 'dato' y 'comparacion' SOLO si la noticia trae los números; si no los trae, usá 'versus'."""
 
 
+def _un_acento(t):
+    """Solo el PRIMER resaltado queda en amarillo (13/12: 1 o 2 palabras clave guían la vista; más, compiten)."""
+    vistos = []
+    return re.sub(r"\*([^*]+)\*", lambda m: ("*%s*" % m.group(1)) if not vistos.append(1) and len(vistos) == 1 else m.group(1), t)
+
+
 def verificar(p, n, c):
     # 11/12: la frase principal de una placa "titular" o "frase" va en esos campos (el título suele ir vacío): antes el control
     # de "nombrar a un protagonista conocido" miraba solo el título y rechazaba placas que sí nombraban a Milei
@@ -210,6 +230,14 @@ def verificar(p, n, c):
     _linea = str(p.get("frase") if p.get("tipo") == "frase" else (p.get("titulo") or p.get("titular") or "")).replace("*", "")
     if p.get("tipo") in ("frase", "titular") and not (4 <= len(_linea.split()) <= 12):
         prob.append("La placa lleva UNA sola frase de 4 a 12 palabras (esta tiene %d): cortala, que se lea en 2 segundos." % len(_linea.split()))
+    # 13/12 (devolución del dueño sobre "CRY HARDER, DAVOS"): jerga de internet y burlas infantiles bajan la placa a troleo
+    if re.search(r"\b(cry harder|owned|mic drop|cope|seethe|snowflakes?|libtards?|triggered|ratio'?d?|lloren( m[aá]s)?|ardid[oa]s|"
+                 r"chillen|zurdos? llorones?|jaque mate)\b", " ".join(str(p.get(k) or "") for k in ("titulo", "titular", "frase", "caption", "opcion_a", "opcion_b")), re.I):
+        prob.append("Jerga de internet o burla infantil (ej. 'cry harder', 'lloren'): cambiala por ironía inteligente o un contraste "
+                    "promesa vs realidad que se entienda en 2 segundos.")
+    if len(re.findall(r"\*[^*]+\*", str(p.get("frase") or p.get("titulo") or p.get("titular") or ""))) > 1:
+        p["frase" if p.get("frase") else ("titulo" if p.get("titulo") else "titular")] = _un_acento(
+            str(p.get("frase") or p.get("titulo") or p.get("titular")))
     if p.get("tipo") in ("dato", "comparacion", "versus") and len(str(p.get("titulo", "")).replace("*", "").split()) > 8:
         prob.append("El título de la placa tiene que tener como mucho 8 palabras.")
     todo = " ".join(str(p.get(k, "")) for k in ("titulo", "titular", "frase", "pregunta", "caption", "etiqueta")).lower()
@@ -868,7 +896,14 @@ def producir(prueba=False, muestra=False, ya=False):
     if escena:
         fondo, credito = ("escena" if escena.get("b") else "protagonista"), escena["credito"]
     otros = len(n.get("fuentes", [])) - 1
-    spec = dict(p, tema=tema, foto=foto, duelo=duelo, escena=escena, credito=credito, marca=c["marca"], usuario=c.get("usuario_instagram", ""), tag=random.choice(TAGS), medio=n["fuente"],
+    foto_cara = None
+    if foto:      # 13/12: la cara de la foto, para dejarle aire arriba (antes se cortaba la frente)
+        try:
+            from . import imagenes
+            foto_cara = imagenes.cara(os.path.join(MOTOR, foto))
+        except Exception:
+            pass
+    spec = dict(p, tema=tema, foto=foto, foto_cara=foto_cara, duelo=duelo, escena=escena, credito=credito, marca=c["marca"], usuario=c.get("usuario_instagram", ""), tag=random.choice(TAGS), medio=n["fuente"],
                 fuente=n["fuente"] + (" y %d más" % otros if otros > 0 and not _ingles() else ""))
     if tl:
         spec["fuente"] = n["fuente"]
