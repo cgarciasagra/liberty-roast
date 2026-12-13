@@ -4265,6 +4265,393 @@
     }
    ],
    "issue": 40
+  },
+  "20261213-022016-senator-mark-kelly-went-on-cnn": {
+   "id": "20261213-022016-senator-mark-kelly-went-on-cnn",
+   "estado": "muestra",
+   "creado": "2026-12-13T02:33:24-03:00",
+   "programado": "2026-12-13T02:20:58-03:00",
+   "hora": "02:15",
+   "noticia": {
+    "id": "fx-senator-mark-kelly-went-on-cnn-and-pushe",
+    "titulo": "Democrat Senator Mark Kelly Melts Down on CNN With Wild Conspiracy",
+    "fuente": "The Jim Acosta Show, podcast",
+    "fuentes": [
+     "The Jim Acosta Show, podcast"
+    ],
+    "link": "",
+    "tema": "Wild accusations against the Trump administration"
+   },
+   "guion": {
+    "formato": "crash-out-en-debate",
+    "estructura": "crash-out-en-debate",
+    "fuente_id": "M5",
+    "noticia": null,
+    "tesis": "Senator Mark Kelly went on CNN and pushed an unhinged conspiracy theory that federal law enforcement is shooting citizens in the streets, exposing how desperate progressive Democrats are to attack military and border security reforms.",
+    "argumentos": [
+     "Democrat Mark Kelly claimed on CNN that federal agents are raiding homes without warrants and shooting U.S. citizens in the streets.",
+     "When establishment Democrats cannot defend soft-on-crime policies or open borders, they resort to hysterical Hollywood fiction."
+    ],
+    "datos_usados": [
+     "US unemployment rate (BLS): 4.0% in November 2026"
+    ],
+    "personas": [
+     "mark-kelly"
+    ],
+    "beats": [
+     {
+      "visual": "gancho",
+      "voz": "Senator Mark Kelly claims police are hunting citizens in American streets.",
+      "pantalla": "WILD CONSPIRACY",
+      "acentos": [
+       "WILD",
+       "CONSPIRACY"
+      ],
+      "etiqueta": "THE RECEIPTS",
+      "actuacion": "deadpan disbelief, sharp start",
+      "imagen": {
+       "persona": "mark-kelly",
+       "lugar": "television interview studio set",
+       "persona2": "pete-hegseth"
+      }
+     },
+     {
+      "visual": "frase",
+      "voz": "Appearing on CNN, Democrat Mark Kelly lost his mind, accusing federal officers of launching wild movie-villain raids.",
+      "pantalla": "MELTDOWN ON CNN",
+      "acentos": [
+       "MELTDOWN"
+      ],
+      "actuacion": "mocking tone, building tension",
+      "imagen": {
+       "persona": "mark-kelly",
+       "lugar": "us senate hallway"
+      }
+     },
+     {
+      "visual": "clip",
+      "clip": "clip-the-jim-acosta-show-0-20261213-0057-0",
+      "tramo": "1-3",
+      "pantalla": "KELLY'S UNHINGED RANT",
+      "texto_parte": "And this administration has violated a lot of other people's rights too. Not just freedom of speech, but going into people's homes without warrants, shooting people in the streets, U.S. citizens, or just being in a place. People are fed up with it.",
+      "_corte": [
+       0.0,
+       18.8
+      ],
+      "_nombrados": [],
+      "voz": "«KELLY'S UNHINGED RANT»"
+     },
+     {
+      "visual": "frase",
+      "voz": "Shooting people in broad daylight? When progressive Democrats lose control of the border narrative, they stop offering policy and start writing bad Hollywood fanfiction.",
+      "pantalla": "PURE HOLLYWOOD FICTION",
+      "acentos": [
+       "HOLLYWOOD",
+       "FICTION"
+      ],
+      "actuacion": "smug commentary, fast pace",
+      "imagen": {
+       "escena": "hyperrealistic cinematic photo of federal agents standing at a secure border checkpoint maintaining order"
+      }
+     },
+     {
+      "visual": "dato",
+      "voz": "While Kelly panics, official data shows the economy holding steady, with unemployment at four percent.",
+      "dato": {
+       "valor": "4.0%",
+       "label": "US Unemployment Rate",
+       "fuente": "BLS (November 2026)"
+      },
+      "actuacion": "calm, fact-based delivery",
+      "imagen": {
+       "escena": "busy financial district sidewalk with American workers walking past skyscrapers"
+      }
+     },
+     {
+      "visual": "golpe",
+      "voz": "When you have zero results for working families, pure paranoia is all you have left.",
+      "pantalla": "PURE PARANOIA",
+      "sello": "ROASTED",
+      "actuacion": "punchy, sharp, landing on last word",
+      "imagen": {
+       "persona": "mark-kelly",
+       "lugar": "capitol hill press conference podium"
+      }
+     },
+     {
+      "visual": "cierre",
+      "voz": "Should federal law enforcement secure our streets or follow Mark Kelly's fantasy script? Pick one.",
+      "pantalla": "ENFORCE LAW OR PANIC?",
+      "actuacion": "deadpan, challenging close",
+      "imagen": {
+       "escena": "night view of the United States Capitol building illuminated under a clear sky"
+      }
+     }
+    ],
+    "portada": {
+     "texto": "KELLY'S CNN MELTDOWN",
+     "acento": "MELTDOWN",
+     "arriba": "United States Senate chamber podium at night",
+     "tachado": "CIVIL RIGHTS CLAIM"
+    },
+    "caption": "Senator Mark Kelly went on CNN and claimed federal agents are executing citizens in the streets. When soft-on-crime policies fail, unhinged fiction is all they have left.",
+    "hashtags": [
+     "#MarkKelly",
+     "#CNN",
+     "#BorderSecurity",
+     "#RoastedByLiberty"
+    ],
+    "titulo_youtube": "Democrat Senator Mark Kelly Melts Down on CNN With Wild Conspiracy",
+    "postura": {
+     "puntaje": 9.0,
+     "contra": "Mark Kelly"
+    },
+    "pos_clip": "medio",
+    "_v2": true
+   },
+   "estilo": {
+    "formato": "crash-out-en-debate",
+    "tono": "crash-out-en-debate",
+    "motor": "v2",
+    "idea": {
+     "formato": "crash-out-en-debate",
+     "estructura": "crash-out-en-debate",
+     "fuente": "M5",
+     "clip": "clip-the-jim-acosta-show-0-20261213-0057-0",
+     "gancho_voz": "Mark Kelly just claimed law enforcement is shooting U.S. citizens in the streets.",
+     "gancho_pantalla": "WILD CONSPIRACY",
+     "conflicto": "Senator Mark Kelly went on a wild rant claiming the current administration is sending agents into homes without warrants and shooting citizens.",
+     "giro": "When establishment politicians lose control of the narrative, they abandon reality and invent Hollywood action movie scripts.",
+     "remate": "When you have zero actual results to show voters, all you have left is panic and pure fiction.",
+     "por_que_comentan_los_rivales": "The left will defend these unhinged claims to attack Pete Hegseth and military reforms.",
+     "por_que_comparten_los_propios": "Conservatives will share this to expose how completely detached from reality establishment senators have become.",
+     "datos": [
+      "US unemployment rate (BLS): 4.0% in November 2026"
+     ]
+    },
+    "jefe": {
+     "puntajes": [
+      {
+       "i": 0,
+       "total": 76,
+       "motivo": "Solid foreign aid critique, high share potential among patriots, well backed."
+      },
+      {
+       "i": 1,
+       "total": 60,
+       "motivo": "Good radio roast, but lacks a major national policy angle compared to others."
+      },
+      {
+       "i": 2,
+       "total": 78,
+       "motivo": "Great tax rate angle, hits working people hard, perfect for blue-to-red state migration discussions."
+      },
+      {
+       "i": 3,
+       "total": 84,
+       "motivo": "Top tier edge and rival comment potential. Mark Kelly pushing wild conspiracy theories about law enforcement."
+      },
+      {
+       "i": 4,
+       "total": 65,
+       "motivo": "Media bias point, but similar to previous media critiques in our archive."
+      },
+      {
+       "i": 5,
+       "total": 73,
+       "motivo": "Ayanna Pressley on Don Lemon bashing allies, good trigger potential for the progressive left."
+      }
+     ],
+     "elegida": 3,
+     "gancho_voz_mejorado": "Senator Mark Kelly just claimed law enforcement is hunting U.S. citizens in the streets.",
+     "gancho_pantalla_mejorado": "WILD CONSPIRACY",
+     "notas_para_el_guionista": "Use the real clip of Mark Kelly making his wild claims. Follow up with hyper-realistic, cinematic footage of federal agents upholding the law and protecting American communities to contrast his panic with reality. Remind viewers of the proven border security and law enforcement backing under Trump."
+    }
+   },
+   "motor_guion": "gemini-3.5-flash",
+   "voz": "gemini:Alnilam",
+   "tema_visual": "v2",
+   "duracion": 50.85,
+   "potencial": null,
+   "caption": "Senator Mark Kelly went on CNN and claimed federal agents are executing citizens in the streets. When soft-on-crime policies fail, unhinged fiction is all they have left.\n\n📰 Source: The Jim Acosta Show, podcast\n🎧 Audio: The Jim Acosta Show, podcast · Dec 12, 2026\n\n#MarkKelly #CNN #BorderSecurity #Trump #RoastedByLiberty",
+   "titulo_youtube": "Democrat Senator Mark Kelly Melts Down on CNN With Wild Conspiracy",
+   "trial": false,
+   "musica": "energy.mp3",
+   "brazos": [
+    [
+     "formato",
+     "crash-out-en-debate"
+    ],
+    [
+     "hora",
+     "02:15"
+    ],
+    [
+     "voz",
+     "gemini:Alnilam"
+    ],
+    [
+     "estructura",
+     "crash-out-en-debate"
+    ],
+    [
+     "pos_clip",
+     "medio"
+    ],
+    [
+     "hablante",
+     "figura"
+    ],
+    [
+     "duracion",
+     "largo"
+    ],
+    [
+     "motor",
+     "v2"
+    ]
+   ],
+   "prueba": false,
+   "portada": true,
+   "ranking_clips": [
+    {
+     "id": "clip-breaking-points-1-20261211-1827-0",
+     "puntaje": 11.0,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -1.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Thomas Massie",
+     "linea_ia": 8,
+     "horas": 35.8
+    },
+    {
+     "id": "clip-breaking-points-2-20261211-1827-0",
+     "puntaje": 11.0,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -1.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Thomas Massie",
+     "linea_ia": 8,
+     "horas": 35.8
+    },
+    {
+     "id": "clip-the-jim-acosta-show-0-20261213-0057-0",
+     "puntaje": 11.0,
+     "elegido": true,
+     "nota": 9.0,
+     "antiguedad": -0.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Mark Kelly",
+     "linea_ia": 10,
+     "horas": 7.8
+    },
+    {
+     "id": "clip-the-sean-hannity-sho-0-20261212-0043-0",
+     "puntaje": 10.5,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -1.0,
+     "rinde": 0.0,
+     "quien": 0.0,
+     "linea": 0.5,
+     "cruce": 1.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "conductor",
+     "quien_nombre": "",
+     "linea_ia": 9,
+     "horas": 28.7
+    },
+    {
+     "id": "clip-the-don-lemon-show-0-20261212-1220-0",
+     "puntaje": 10.5,
+     "elegido": false,
+     "nota": 9.0,
+     "antiguedad": -0.5,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Ayanna Pressley",
+     "linea_ia": 10,
+     "horas": 14.3
+    },
+    {
+     "id": "clip-the-don-lemon-show-0-20261212-1220-1",
+     "puntaje": 10.5,
+     "elegido": false,
+     "nota": 9.0,
+     "antiguedad": -0.5,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Ayanna Pressley",
+     "linea_ia": 8,
+     "horas": 14.3
+    },
+    {
+     "id": "clip-meidastouch-0-20261212-1822-0",
+     "puntaje": 10.0,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -0.0,
+     "rinde": 0.0,
+     "quien": 0.0,
+     "linea": 0.0,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "conductor",
+     "quien_nombre": "",
+     "linea_ia": 7,
+     "horas": 10.3
+    },
+    {
+     "id": "clip-the-sean-hannity-sho-0-20261212-0044-0",
+     "puntaje": 10.0,
+     "elegido": false,
+     "nota": 9.0,
+     "antiguedad": -1.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Marco Rubio",
+     "linea_ia": 8,
+     "horas": 28.7
+    }
+   ],
+   "issue": 42
   }
  },
  "brazos": {
@@ -4326,7 +4713,7 @@
    "largo": {
     "ok": 4.6631,
     "mal": 3.3368999999999995,
-    "usos": 8,
+    "usos": 9,
     "sembrado": true
    },
    "extendido": {
@@ -4453,7 +4840,7 @@
    "gemini:Alnilam": {
     "ok": 0.171,
     "mal": 0.229,
-    "usos": 6
+    "usos": 7
    }
   },
   "tema": {
@@ -4537,7 +4924,7 @@
    "23:30": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 3
+    "usos": 4
    }
   },
   "angulo": {
@@ -4650,13 +5037,18 @@
     "ok": 0.0,
     "mal": 0.0,
     "usos": 1
+   },
+   "crash-out-en-debate": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 1
    }
   },
   "motor": {
    "v2": {
     "ok": 0.0855,
     "mal": 0.1145,
-    "usos": 6
+    "usos": 7
    }
   },
   "estructura": {
@@ -4873,7 +5265,7 @@
    "crash-out-en-debate": {
     "ok": 4.0,
     "mal": 0.0,
-    "usos": 0,
+    "usos": 1,
     "sembrado": true
    },
    "bodycam-sentido-comun": {
@@ -4912,7 +5304,7 @@
    "medio": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 3
+    "usos": 4
    },
    "cierre": {
     "ok": 0.0,
@@ -4924,7 +5316,7 @@
    "figura": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 3
+    "usos": 4
    }
   }
  },
@@ -5863,6 +6255,127 @@
    ],
    "fondo": "foto",
    "issue": 39
+  },
+  "placa-20261213-021541-president-trump-on-senat": {
+   "id": "placa-20261213-021541-president-trump-on-senat",
+   "estado": "muestra",
+   "creado": "2026-12-13T02:15:56-03:00",
+   "programado": "2026-12-13T02:14:18-03:00",
+   "hora": "02:14",
+   "tipo": "titular",
+   "motor": "plantilla",
+   "placa": {
+    "elegida": 0,
+    "tipo": "titular",
+    "titular": "President Trump on Senate bill to avert government shutdown",
+    "titulo": "",
+    "pregunta": "¿Esto te parece bien o mal?",
+    "caption": "President Trump on Senate bill to avert government shutdown 👀\n\nWhat do you think? 👇",
+    "_plantilla": true
+   },
+   "caption": "President Trump on Senate bill to avert government shutdown 👀\n\nWhat do you think? 👇\n\n📰 Source: 5 EYEWITNESS NEWS, KTVN, Українські Національні Новини (УНН)\n\n#Trump #Politics #Democrats #News #RoastedByLiberty",
+   "prueba": false,
+   "noticia": {
+    "id": "5598aba5b0",
+    "titulo": "President Trump on Senate bill to avert government shutdown",
+    "fuente": "5 EYEWITNESS NEWS",
+    "fuentes": [
+     "5 EYEWITNESS NEWS",
+     "KTVN",
+     "Українські Національні Новини (УНН)",
+     "WJAR",
+     "Business Standard",
+     "The Annapurna Express",
+     "Benzinga",
+     "TradingView",
+     "C-SPAN",
+     "bloomingbit",
+     "WSTM",
+     "CBS News",
+     "CU Today",
+     "Daily Finland",
+     "The Straits Times",
+     "The Business Standard",
+     "FOX One",
+     "Al Jazeera",
+     "CNBC",
+     "PinkNews",
+     "Yahoo",
+     "Time Magazine",
+     "The Washington Post",
+     "NBC News",
+     "سانا",
+     "InformNNY.com",
+     "WV News",
+     "KSN.com",
+     "myMotherLode.com",
+     "News24",
+     "ANI News",
+     "WMAL",
+     "ABC News - Breaking News, Latest News and Videos",
+     "KRXI2",
+     "WBRZ",
+     "KOAT",
+     "International Business Times",
+     "Washington Examiner",
+     "The Jerusalem Post",
+     "WISN",
+     "PBS",
+     "Anadolu Ajansı",
+     "The Independent",
+     "The Hill",
+     "Investing.com",
+     "WCIV",
+     "WSYX",
+     "WSBT",
+     "BBC",
+     "WMBF",
+     "USA Today",
+     "Bloomberg",
+     "ThePrint",
+     "Bozeman Daily Chronicle",
+     "Arise News",
+     "GV Wire",
+     "TODAY.com",
+     "WKYC",
+     "Shanghai Metals Market",
+     "联合早报",
+     "NewsNation",
+     "3News",
+     "NPR",
+     "LawStreet Journal",
+     "GBC Ghana Online",
+     "WOODTV.com",
+     "The Whistler Newspaper",
+     "Türkiye Today"
+    ],
+    "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQSjNMbmtuLXhDZ2lnZ2FHamt0SDh2ejR2bHU0dll4a2w4RUQ2a1JLSVdLbXdWMDFmRFFtbHY0SGlvbHc5ZExYaUxNcUJqaHR2a20wMFl0UENuVnRSZmZMWk5JNnZ5T2hjVkNPdFg0TlA3cDk4TEdyVmJZYXVnNlFnRHV3WFFBMlg4RkUwUS1WS3FLSEduVGZmeWlIWEw1U24xRGtTOTFxSGJLOF93Nm9MX0JXS2JCLUxLeEtSTmF5MTFIbWF6QUtLVDFXRURoQQ?oc=5",
+    "tema": "politica"
+   },
+   "brazos": [
+    [
+     "placa_tipo",
+     "titular"
+    ],
+    [
+     "placa_fondo",
+     "foto"
+    ],
+    [
+     "placa_dia",
+     "finde"
+    ],
+    [
+     "tema",
+     "politica"
+    ],
+    [
+     "tema_visual",
+     "alerta"
+    ]
+   ],
+   "fondo": "foto",
+   "issue": 41
   }
  },
  "fotos_pedidas": {
