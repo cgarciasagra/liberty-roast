@@ -212,7 +212,7 @@ def material(c, est, prioridad=None):
     mats["trampas"] = list(p.get("trampas") or [])
     try:
         from . import biblioteca
-        temas = " ".join(m.get("tema", "") for m in mats["momentos"][:10]) + " " + " ".join(n.get("titulo", "") for n in mats["noticias"][:5])
+        temas = " ".join(str(m.get("tema") or "") for m in mats["momentos"][:10]) + " " + " ".join(str(n.get("titulo") or "") for n in mats["noticias"][:5])
         mats["biblioteca"] = biblioteca.para_el_guion(p["idioma"], temas)
         mats["chicanas"] = [x.get("texto", "") for x in biblioteca.chicanas(400)] + [x.get("texto", "") + " " + x.get("dato", "") for x in biblioteca.dichos(400)]
         mats["estructuras"] = biblioteca.ids_estructuras()
@@ -221,13 +221,18 @@ def material(c, est, prioridad=None):
         mats["biblioteca"], mats["chicanas"], mats["estructuras"] = "", [], []
     try:   # 12/12 (dueño): lo que tira el rival se contesta con hechos buscados en la web, con fuente (fx/rebatir.py)
         from . import rebatir
-        _tm = " ".join(m.get("tema", "") for m in mats["momentos"][:10]) + " " + " ".join(n.get("titulo", "") for n in mats["noticias"][:5])
+        _tm = " ".join(str(m.get("tema") or "") for m in mats["momentos"][:10]) + " " + " ".join(str(n.get("titulo") or "") for n in mats["noticias"][:5])
         mats["respuestas"], mats["datos_respuesta"] = rebatir.para_el_guion(_tm)
     except Exception as ex:
         mats["respuestas"], mats["datos_respuesta"] = "", []
         log("Respuestas al rival no disponibles:", str(ex)[:100])
-    if prioridad:   # 13/12: una OLA (vl/ola.py) trae su noticia obligatoria: va primera y el reel es sobre ese tema
-        mats["noticias"] = [prioridad] + [n for n in mats["noticias"] if n.get("id") != prioridad.get("id")][:7]
+    if prioridad:   # 13/12: una OLA / NOTICIA BOMBA / LÍDER EN VIVO trae su noticia obligatoria: el reel es SOLO sobre ese tema
+        # 13/12 (primera bomba real: se detectó la noticia y el reel salió sobre otra cosa): con el resto de los diarios y de
+        # los fragmentos de radio a mano, la IA y la regla "la cita con video primero" elegían otro tema. Ahora el material
+        # es solo la noticia obligatoria y, si hay, el fragmento de radio del MISMO tema que encontró quien la detectó.
+        co = prioridad.get("clip_obligatorio")
+        mats["noticias"] = [prioridad]
+        mats["momentos"] = [m for m in mats["momentos"] if co and m.get("clip") == co]
         mats["prioridad"] = prioridad
     return mats
 
@@ -529,10 +534,10 @@ def _pitch(c, p, mats, formato, adn, mem, estructura=None):
         txt += [mem, ""]
     if mats.get("prioridad"):
         n = mats["prioridad"]
-        txt += [("MANDATORY TOPIC (a video about it is exploding right now: ALL 6 ideas are about THIS story, using N1 and, if there "
-                 "is one, the clip of the same topic): " if en else
-                 "TEMA OBLIGATORIO (un video sobre esto está explotando ahora: las 6 ideas son sobre ESTA noticia, con N1 y, si "
-                 "hay, el fragmento del mismo tema): ") + n.get("titulo", "")]
+        txt += [("MANDATORY TOPIC (this story is exploding right now: ALL 6 ideas are about THIS story, built on the only item in "
+                 "TODAY'S NEWS and, if there is one, the clip of the same topic; 'fuente' = that news item or that clip): " if en else
+                 "TEMA OBLIGATORIO (esta noticia está explotando ahora: las 6 ideas son sobre ESTA noticia, armadas con la única nota "
+                 "de NOTICIAS DE HOY y, si hay, el fragmento del mismo tema; 'fuente' = esa nota o ese fragmento): ") + n.get("titulo", "")]
         if n.get("pista_video"):
             txt += [("What the exploding video says (angle only, never a source of facts): " if en else
                      "Qué dice el video que explotó (solo para el ángulo, nunca como fuente de datos): ") + str(n["pista_video"])[:1200]]
@@ -1514,7 +1519,9 @@ POSTURA = {
            "1. It takes a clear side: it defends ours or hits a rival (or someone who attacks our side) with sharp irony or a verified contradiction.\n"
            "2. WIN FOR OUR SIDE: a viewer from our side gets a clear fact or punchline they feel proud to share (\"finally someone said it\").\n"
            "3. TRIGGER FOR RIVALS: a viewer from the rival side feels their position is directly challenged and wants to reply.\n"
-           "4. Sharp close: it ends on a punchline or a concrete dilemma/trap question (never begging for likes, comments or shares).\n"
+           "4. Sharp close: it ends on a punchline or a concrete dilemma/trap question (never begging for likes, comments or shares). "
+           "A closing either-or question is NOT neutral by itself: judge the side the script took BEFORE it. It is neutral only if "
+           "the script never took a side and leaves the viewer to decide ('what do you think?').\n"
            "5. It is NOT a neutral summary: no 'X discussed Y', 'the debate continues', 'supporters say / critics say', no "
            "presenting both views as equal.\n"
            "If the material gives no rival or no angle for our side, say so in 'angulo' and propose the sharpest honest angle "
@@ -1528,7 +1535,9 @@ POSTURA = {
            "1. Toma partido claro: defiende a los nuestros o le pega a un rival (o a quien ataca a los nuestros) con ironía filosa o una contradicción verificada.\n"
            "2. ORGULLO EN LOS PROPIOS: un espectador de nuestro lado recibe un dato o remate que le da orgullo compartir (\"por fin alguien lo dice\").\n"
            "3. LOS CONTRARIOS SALTAN: un espectador del lado rival siente tocada su postura y quiere contestar.\n"
-           "4. Cierre filoso: termina en un remate o en un dilema/pregunta trampa concreta (nunca pidiendo likes, comentarios ni compartidos).\n"
+           "4. Cierre filoso: termina en un remate o en un dilema/pregunta trampa concreta (nunca pidiendo likes, comentarios ni compartidos). "
+           "Una pregunta de cierre NO es neutral por sí sola: juzgá el bando que tomó el guion ANTES de ella. Solo es neutral si el "
+           "guion nunca tomó partido y deja que el espectador decida ('¿vos qué pensás?').\n"
            "5. NO es un resumen neutral: nada de 'X habló de Y', 'sigue el debate', 'unos dicen / otros dicen', ni las dos "
            "posturas como si valieran lo mismo.\n"
            "Si el material no trae rival ni ángulo para nuestro lado, decilo en 'angulo' y proponé el ángulo más filoso y honesto "
@@ -1739,6 +1748,15 @@ def escribir(c, est, forzar_formato=None, prioridad=None):
         biblioteca.sembrar(est)
         estructura = vl_aprender.elegir(est, "estructura", mats["estructuras"], 0.15)
     ideas, m1 = _pitch(c, p, mats, formato, adn, mem, estructura)
+    if prioridad and ideas:   # 13/12: con tema obligatorio solo valen las ideas armadas sobre esa noticia o su fragmento
+        co = str(prioridad.get("clip_obligatorio") or "")
+        sobre = [i for i in ideas if re.search(r"\bN\d", str(i.get("fuente") or "").upper())   # la única noticia del material
+                 or (co and str(i.get("clip") or "").strip() == co)]
+        if len(sobre) < len(ideas):
+            log("🎯 Tema obligatorio: descarto %d idea(s) que no eran sobre «%s»" % (len(ideas) - len(sobre), prioridad.get("titulo", "")[:70]))
+        ideas = sobre
+        if not ideas:
+            raise RuntimeError("ninguna idea fue sobre el tema obligatorio")
     if not ideas:
         raise RuntimeError("la IA no propuso ideas")
     jefe = {}
@@ -1830,13 +1848,26 @@ def escribir(c, est, forzar_formato=None, prioridad=None):
                 problemas = revision_postura(c, p, g, contrato)
                 if problemas:      # 13/12: tibio → lo reescribe el editor de postura (solo el tono) y se vuelve a revisar
                     g3 = dar_postura(c, p, g, problemas, contrato)
-                    if g3 is not None:
+                    if g3 is None:
+                        log("🩹 Editor de postura: la IA no devolvió un guion; se reescribe en el próximo intento")
+                    else:
                         p3 = verificar(g3, mats, c, p, dur)
+                        if p3 and not all(_blando(x, g3, mats, dur) for x in p3):
+                            # 13/12: al darle filo a veces mete un dato o una frase que no pasa el verificador: el corrector
+                            # lo arregla sin tocar el tono (antes ahí se perdía todo el trabajo del editor sin dejar rastro)
+                            g4 = corregir(c, p, g3, p3, mats)
+                            p4 = verificar(g4, mats, c, p, dur) if g4 is not None else p3
+                            if len(p4) < len(p3):
+                                g3, p3 = g4, p4
                         if not p3 or all(_blando(x, g3, mats, dur) for x in p3):
                             p3 = revision_postura(c, p, g3, contrato)
                             if not p3:
                                 log("🩹 Editor de postura: el guion tibio ahora toma partido")
                                 g, problemas = g3, []
+                            else:
+                                log("🩹 Editor de postura: lo reescribió pero sigue tibio (%s)" % p3[0][:120])
+                        else:
+                            log("🩹 Editor de postura: su versión no pasó el verificador (%s)" % " | ".join(p3[:2])[:160])
             if not problemas:
                 problemas = revision_legal(c, p, g, mats)
             if not problemas:
