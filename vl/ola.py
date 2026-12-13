@@ -145,7 +145,7 @@ def main():
         guardar_json(ARCHIVO, reg)
         return
     r = est["reels"][rid]
-    if o.get("saltear_silencio", True) and c["aprobacion"]["modo"] != "aprobar" and not publicar._es_plan_b(r):
+    if o.get("saltear_silencio", True) and c["aprobacion"]["modo"] != "aprobar" and not publicar._es_plan_b(r) and not r.get("frenado_por_revisor"):
         r["estado"], r["programado"] = "aprobado", iso()      # una ola no espera: si llega tarde, ya no sirve
     guardar_estado(est)
     reg["hechas"] = (reg["hechas"] + [{"fecha": iso(), "video": v["id"], "canal": v["canal"], "titulo": v["titulo"],

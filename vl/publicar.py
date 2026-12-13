@@ -146,7 +146,7 @@ def _cuerpo(r, url_video):
         ] + _por_que_fragmento(r) + _linea_guionista(r) + _seccion_respuestas(r) + [
         "", "**Guion:**", "```", guion, "```",
         "**Texto de la publicación:**", "```", r["caption"], "```",
-        ] + _en_castellano(r) + _seccion_portada(r) + ["---",
+        ] + _en_castellano(r) + _seccion_revisor(r) + _seccion_gancho_b(r) + _seccion_portada(r) + ["---",
         "Revisá que el dato sea correcto antes de que salga. Respondé: `publicar` · `ahora` · `descartar: motivo` · "
         "y si algo está mal aunque lo publiques: `aprender: lo que hay que corregir` (queda como regla para siempre)",
         "💡 **Cómo enseñarle:** `descartar: motivo` y `aprender: …` quedan los dos como reglas para siempre. Escribilo como te salga "
@@ -204,6 +204,30 @@ def _seccion_respuestas(r):
     return out
 
 
+def _seccion_revisor(r):
+    try:
+        from fx import revisor
+        return revisor.seccion_aviso(r)
+    except Exception:
+        return []
+
+
+def _seccion_gancho_b(r):
+    """13/12 (dueño): el mismo reel con otro gancho (fx/ganchos.py). En Instagram salen los dos como reels de prueba y el que
+    rinde llega a tus seguidores; Facebook y YouTube reciben el A."""
+    vb = r.get("variante_b") or {}
+    if not vb.get("id"):
+        return []
+    try:
+        url = github.url_asset(vb["id"] + ".mp4")
+    except Exception:
+        url = None
+    return ["", "**🅰️🅱️ Prueba de dos ganchos** (en Instagram salen los dos como reels de prueba; el que más retiene llega a tus "
+                "seguidores):", "- A (%s): «%s»" % (vb.get("tipo_a") or "-", (r["guion"]["beats"][0].get("voz") or "")[:140]),
+            "- B (%s): «%s»%s" % (vb.get("tipo_b") or "-", vb.get("voz", "")[:140], (" · [ver el video B](%s)" % url) if url else ""),
+            "Si el B no te gusta: `sin b` (sale solo el A)."]
+
+
 def _seccion_portada(r):
     """12/12 (dueño): la portada viaja en el mismo mail que el reel, para aprobar uno y el otro no."""
     if not r.get("portada"):
@@ -233,6 +257,12 @@ def subir_pendientes():
         jpg = mp4.replace(".mp4", ".jpg")
         if os.path.exists(jpg):
             github.subir_asset(jpg)
+        vb = r.get("variante_b") or {}
+        if vb.get("id") and os.path.exists(os.path.join(SALIDA, vb["id"] + ".mp4")):
+            try:
+                github.subir_asset(os.path.join(SALIDA, vb["id"] + ".mp4"))
+            except Exception as e:
+                log("Video B no subido (sale solo el A):", str(e)[:150]); r.pop("variante_b", None)
         if r["estado"] == "muestra":
             iss = github.crear_issue("🧪 MUESTRA (no se publica) · " + r["noticia"]["titulo"][:70],
                                      "**Esto es una muestra: no se publica nunca.**\n\n" + _cuerpo(r, a["browser_download_url"]).split("\n---\n")[0], ["aviso"])
@@ -280,6 +310,9 @@ def leer_respuestas(est):
                             _rechazar_portada(r, linea, str(com.get("id")))
                         txt = "\n".join(lineas[:k] + lineas[k + 1:]).strip()
                         break
+                if re.search(r"(?im)^\s*sin\s+b\b", txt) and r.get("variante_b") and not r["variante_b"].get("sin_b"):
+                    r["variante_b"]["sin_b"] = "el dueño pidió solo el A"     # 13/12: prueba de dos ganchos cancelada
+                    log("Gancho B cancelado por el dueño:", r["id"])
                 if not txt:
                     continue
                 if DESCARTAR.search(txt):
@@ -406,6 +439,10 @@ def publicar_listos():
         if r["estado"] == "aprobado" and _es_plan_b(r) and not r.get("ok_dueno") and not r.get("publicado"):
             r["estado"] = "pendiente"
             log("Plan B sin tu OK: vuelve a esperar tu respuesta", r["id"])
+        # 13/12: lo que el revisor del video frenó por un problema grave tampoco sale sin el OK del dueño
+        if r["estado"] == "aprobado" and r.get("frenado_por_revisor") and not r.get("ok_dueno") and not r.get("publicado"):
+            r["estado"] = "pendiente"
+            log("El revisor del video encontró un problema grave: espera tu respuesta", r["id"])
     listos = sorted([r for r in est["reels"].values() if r["estado"] == "aprobado" and desde_iso(r["programado"]) <= margen],
                     key=lambda r: r["programado"])
     if not listos:
@@ -444,15 +481,46 @@ def publicar_listos():
         # y en YouTube. Antes, un error de Instagram dejaba el reel sin publicar en ninguna parte.
         # Lo que ya salió queda anotado (media_id / facebook_id / youtube_id) y nunca se vuelve a subir: sin duplicados.
         errores = {}
+        vb = r.get("variante_b") or {}
+        ab = bool(vb.get("id")) and not vb.get("sin_b") and (c.get("ab_ganchos") or {}).get("activo", False)
         if not r.get("media_id"):
             try:
-                res = meta.publicar_instagram(local, r["caption"], tok, trial=r.get("trial", False), ia=c["meta"]["marcar_como_ia"],
-                                              thumb_ms=300, url_publica=url_pub, cover_url=url_portada)
+                if ab:      # 13/12: prueba de dos ganchos → el A también sale como reel de prueba (mismo público que el B)
+                    try:
+                        res = meta.publicar_instagram(local, r["caption"], tok, trial=True, ia=c["meta"]["marcar_como_ia"], thumb_ms=300,
+                                                      url_publica=url_pub, cover_url=url_portada, estricto=True)
+                    except meta.ErrorMeta as e:
+                        if "prueba" not in str(e):
+                            raise
+                        log("Instagram no acepta reels de prueba en esta cuenta: sale el A normal y no se prueba el B (%s)" % str(e)[:120])
+                        vb["sin_b"], ab = "instagram no acepta reels de prueba", False
+                        res = meta.publicar_instagram(local, r["caption"], tok, trial=False, ia=c["meta"]["marcar_como_ia"],
+                                                      thumb_ms=300, url_publica=url_pub, cover_url=url_portada)
+                else:
+                    res = meta.publicar_instagram(local, r["caption"], tok, trial=r.get("trial", False), ia=c["meta"]["marcar_como_ia"],
+                                                  thumb_ms=300, url_publica=url_pub, cover_url=url_portada)
                 r.update({"media_id": res["id"], "permalink": res.get("permalink"), "trial": res["trial"]})
                 log("Publicado en Instagram:", res.get("permalink"))
             except Exception as e:
                 errores["Instagram"] = str(e)[:300]
                 log("Instagram falló:", e); traceback.print_exc()
+        if ab and r.get("media_id") and r.get("trial") and not vb.get("media_id"):
+            try:     # el B: SOLO como reel de prueba (nunca un segundo reel casi igual en el perfil)
+                local_b = os.path.join(SALIDA, vb["id"] + ".mp4")
+                if not os.path.exists(local_b) and github.activo():
+                    github.bajar_asset(vb["id"] + ".mp4", local_b)
+                try:
+                    url_b = github.url_asset(vb["id"] + ".mp4") if github.activo() else None
+                except Exception:
+                    url_b = None
+                rb = meta.publicar_instagram(local_b, r["caption"], tok, trial=True, ia=c["meta"]["marcar_como_ia"], thumb_ms=300,
+                                             url_publica=url_b, cover_url=url_portada, estricto=True)
+                vb.update({"media_id": rb["id"], "permalink": rb.get("permalink"), "publicado": iso()})
+                r["variante_b"] = vb
+                log("🅱️ Gancho B publicado como reel de prueba:", rb.get("permalink"))
+            except Exception as e:
+                vb["sin_b"] = str(e)[:200]; r["variante_b"] = vb
+                log("Gancho B no publicado (el A sigue normal):", str(e)[:200])
         if c["meta"]["publicar_en_facebook"] and not r.get("facebook_id"):
             try:
                 _fb = meta.publicar_facebook(_con_portada(local, portada) if r.get("portada") else local, r["caption"], tok)

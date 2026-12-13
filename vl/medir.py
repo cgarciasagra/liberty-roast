@@ -59,6 +59,18 @@ def _etapas_de(est, r, h, tok):
                     r["youtube_" + etapa] = youtube.metricas(r["youtube_id"])
                 except Exception as e:
                     log("YouTube métricas:", e)
+            vb = r.get("variante_b") or {}
+            if vb.get("media_id") and k not in vb:     # 13/12: el gancho B (reel de prueba) se mide igual que el A
+                try:
+                    vb[k] = meta.metricas(vb["media_id"], tok) or {}
+                except Exception as e:
+                    log("Métricas del gancho B:", str(e)[:120]); vb[k] = {}
+                if etapa == "24h":
+                    try:
+                        from fx import ganchos
+                        ganchos.evaluar(est, r)
+                    except Exception as e:
+                        log("Prueba de ganchos no evaluada:", str(e)[:120])
             log("Métricas %s de %s: %s" % (etapa, r["id"], r[k]))
             n += 1
             if etapa in ("24h", "72h"):

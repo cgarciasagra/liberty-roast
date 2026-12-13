@@ -119,7 +119,9 @@ def token_pagina():
 # ---------------------------------------------------------------------------
 # PUBLICAR
 # ---------------------------------------------------------------------------
-def publicar_instagram(video, caption, token, trial=False, ia=False, thumb_ms=1500, url_publica=None, cover_url=None):
+def publicar_instagram(video, caption, token, trial=False, ia=False, thumb_ms=1500, url_publica=None, cover_url=None, estricto=False):
+    """estricto (13/12, prueba de dos ganchos): si Instagram no acepta el reel de prueba, NO se publica como reel normal
+    (sería un segundo reel casi igual en el perfil): se avisa con un error y listo."""
     from .comun import limitar_hashtags
     caption = limitar_hashtags(caption)   # Instagram: máximo 5 hashtags
     c = cfg()["meta"]
@@ -141,6 +143,8 @@ def publicar_instagram(video, caption, token, trial=False, ia=False, thumb_ms=15
             log("Instagram no aceptó la portada, sigo con un cuadro del video:", e)
             params.pop("cover_url", None); params["thumb_offset"] = str(int(thumb_ms))
             cont = llamar("POST", "%s/media" % ig, token, params)
+        elif trial and estricto and "is_ai_generated" not in str(e):
+            raise ErrorMeta("Instagram no aceptó el reel de prueba: %s" % str(e)[:200])
         elif trial or ia:
             log("Instagram rechazó una opción (trial/IA), reintento sin ella:", e)
             params.pop("trial_params", None)

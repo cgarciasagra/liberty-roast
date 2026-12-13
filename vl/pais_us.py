@@ -436,3 +436,15 @@ PAIS["guion"] = {
 }
 INGLES["guion"] = {"INGLES": re.compile(r"(?!x)x"),       # en un canal en inglés el inglés no es un error
                    "PROTAGONISTAS_EJ": "Trump, Vance, the Democrats, Newsom, AOC, the left, CNN…"}
+
+# 13/12 (dueño): Trump hablando en vivo es la prioridad de armado rápido (vl/lider.py). La Casa Blanca sube también las
+# conferencias de la vocera: todos los canales van con el filtro del título (tiene que nombrar a Trump).
+PAIS["lider"] = {"LIDER": {
+    "nombre": "Donald Trump",
+    "slug": "donald-trump",
+    "patron": r"\btrump\b|\bpresident trump\b|\bpresidente trump\b",
+    "propios": {},
+    "canales": {"White House": "@WhiteHouse", "Forbes Breaking News": "@ForbesBreakingNews", "RSBN": "@RSBNetwork",
+                "Fox News": "@FoxNews", "Fox Business": "@FoxBusiness", "C-SPAN": "@cspan", "NBC News": "@NBCNews",
+                "Benny Johnson": "@BennyJohnson"},
+}}

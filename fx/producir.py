@@ -67,9 +67,34 @@ def producir_uno(c, est, hora, programado, muestra=False, prioridad=None, extra=
     n = _noticia_de(g, info, c)
     spec, usados = visual.armar_spec(rid, g, tiempos, palabras, fin, c, noticia=n)
     audio = os.path.join(SALIDA, rid + ".m4a")
+    random.seed(rid)                 # 13/12: la variante B usa la MISMA música en el mismo punto (solo cambia el gancho)
     musica = vp.armar_audio(partes, sonidos(spec), fin, audio, c)
     video = os.path.join(SALIDA, rid + ".mp4")
     seg = render.render(rid, spec, audio, video, portada=video.replace(".mp4", ".jpg"))
+    revision = None
+    try:      # 13/12 (dueño): una IA mira y escucha el video TERMINADO antes de que te llegue (fx/revisor.py)
+        from . import revisor
+        revision = revisor.revisar(c, p, g, video, tiempos)
+    except Exception as e:
+        log("Revisor del video no disponible:", str(e)[:150])
+    variante = None
+    if g.get("gancho_b"):            # 13/12 (dueño): dos ganchos por video (fx/ganchos.py)
+        try:
+            from . import ganchos
+            x = ganchos.armar_variante(c, rid, g, partes, palabras, tiempos, fin, spec, g["gancho_b"]) if ganchos.activo(c) else None
+            if x:
+                rid_b, spec_b, partes_b, fin_b = x
+                audio_b = os.path.join(SALIDA, rid_b + ".m4a")
+                random.seed(rid)
+                vp.armar_audio(partes_b, sonidos(spec_b), fin_b, audio_b, c)
+                render.render(rid_b, spec_b, audio_b, os.path.join(SALIDA, rid_b + ".mp4"))
+                for f_ in (audio_b, partes_b[0][0]):
+                    if os.path.exists(f_):
+                        os.remove(f_)
+                variante = dict(g["gancho_b"], id=rid_b, duracion=fin_b)
+                log("🅱️ Video B listo (%s): %s" % (rid_b, g["gancho_b"]["voz"][:90]))
+        except Exception as e:
+            log("Video B no armado (sale con un solo gancho):", str(e)[:200])
     for a, _ in partes:
         if os.path.exists(a) and "/clips/" not in a.replace("\\", "/"):
             os.remove(a)
@@ -113,6 +138,13 @@ def producir_uno(c, est, hora, programado, muestra=False, prioridad=None, extra=
         "trial": bool(c.get("trial_reels", {}).get("activo")) and random.SystemRandom().random() < c.get("trial_reels", {}).get("proporcion", 0),
         "musica": musica, "brazos": brazos, "prueba": False, "portada": True, "ranking_clips": ranking_clips,
     }
+    if variante:
+        est["reels"][rid]["variante_b"] = variante
+    if revision:
+        est["reels"][rid]["revision_video"] = revision
+        if revision.get("graves") and not muestra:      # un problema grave nunca sale solo: espera el OK del dueño
+            est["reels"][rid]["frenado_por_revisor"] = True
+            est["reels"][rid]["estado"] = "pendiente"
     if extra:
         est["reels"][rid].update(extra)
     if n.get("id") and not muestra:

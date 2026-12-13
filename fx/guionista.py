@@ -1619,7 +1619,12 @@ def escribir(c, est, forzar_formato=None, prioridad=None):
         raise RuntimeError("la IA no propuso ideas")
     jefe = {}
     try:
-        jefe = _jefe(c, p, ideas, mem)
+        try:     # 13/12: qué tipos de gancho ganaron las pruebas A/B en este canal
+            from . import ganchos
+            _ab = ganchos.resumen(est, p["idioma"])
+        except Exception:
+            _ab = ""
+        jefe = _jefe(c, p, ideas, (mem + "\n\n" + _ab) if _ab else mem)
     except Exception as e:
         log("Jefe de contenido no disponible (%s): elijo la primera idea" % str(e)[:100])
     k = jefe.get("elegida", 0)
@@ -1698,6 +1703,13 @@ def escribir(c, est, forzar_formato=None, prioridad=None):
                 if contrato:
                     g["angulo"] = {k: contrato.get(k) for k in ("blanco", "hecho", "chicana", "tesis")}
                 direccion_de_arte(c, p, g, contrato)
+                if not mats.get("prioridad"):     # 13/12: el gancho B para la prueba (las olas y el líder en vivo no esperan)
+                    try:
+                        from . import ganchos
+                        if ganchos.activo(c):
+                            g["gancho_b"] = ganchos.proponer(c, p, g, mats, dur, contrato, est)
+                    except Exception as e:
+                        log("Gancho B no armado:", str(e)[:150])
                 g["pos_clip"] = pos_clip_real(g)
                 if mats.get("_pos_clip") and g["pos_clip"] and g["pos_clip"] != mats["_pos_clip"]:
                     log("📍 Se pidió la cita en %s y quedó en %s: se aprende de donde quedó" % (mats["_pos_clip"], g["pos_clip"]))
