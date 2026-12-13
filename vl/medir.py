@@ -40,9 +40,43 @@ def ajustar_frecuencia(c, est):
         log("Frecuencia: %d → %d reels por día (alcance mediano %d vs %d)" % (actual, nuevo, m_rec, m_ant))
 
 
+def _gancho_pendiente(r, h):
+    """¿Tiene una prueba de ganchos lista para leerse? (a las 3 h: en política la noticia no espera 24 h)."""
+    vb = r.get("variante_b") or {}
+    return h >= HORAS_GANCHO and not vb.get("leido_3h") and bool(vb.get("media_id") or r.get("youtube_gancho"))
+
+
+HORAS_GANCHO = 3
+
+
+def _ganchos_3h(est, r, tok):
+    """13/12: la prueba de ganchos se lee a las 3 h (no a las 24). Lo que se compara es RETENCIÓN (cuánto del video mira
+    cada persona), que se estabiliza con unos cientos de vistas; no hace falta esperar a que el reel termine de crecer."""
+    from fx import ganchos
+    vb = r.get("variante_b") or {}
+    vb["leido_3h"] = iso(); r["variante_b"] = vb
+    if vb.get("media_id") and r.get("media_id"):
+        try:
+            r["metricas_3h"] = meta.metricas(r["media_id"], tok) or {}
+            vb["metricas_3h"] = meta.metricas(vb["media_id"], tok) or {}
+            ganchos.evaluar(est, r, "metricas_3h")
+        except Exception as e:
+            log("Prueba de ganchos de Instagram no leída:", str(e)[:120])
+    if r.get("youtube_gancho") and r.get("youtube_id") and youtube.activo():
+        try:     # YouTube: velocidad de las primeras 3 h contra los Shorts anteriores del canal a la misma hora
+            r["youtube_3h"] = youtube.metricas(r["youtube_id"]) or {}
+            v = r["youtube_3h"].get("viewCount")
+            ganchos.registrar_yt(est, r, float(v) if v is not None else None)
+        except Exception as e:
+            log("Gancho de YouTube no registrado:", str(e)[:120])
+    return 1
+
+
 def _etapas_de(est, r, h, tok):
     """Mide y acredita las etapas que ya vencieron (24 h, 72 h, 7 días) de UN reel. Devuelve cuántas midió."""
     n = 0
+    if _gancho_pendiente(r, h):
+        n += _ganchos_3h(est, r, tok)
     for etapa, horas in (("24h", 24), ("72h", 72), ("7d", 168)):
         k = "metricas_" + etapa
         if h >= horas and k not in r:
@@ -59,28 +93,12 @@ def _etapas_de(est, r, h, tok):
                     r["youtube_" + etapa] = youtube.metricas(r["youtube_id"])
                 except Exception as e:
                     log("YouTube métricas:", e)
-                if etapa == "24h" and r.get("youtube_gancho"):    # 13/12: el aprendizaje de ganchos de YouTube (video contra video)
-                    try:
-                        from fx import ganchos
-                        an = youtube.analitica(r["youtube_id"], r.get("youtube_t") or r.get("publicado") or iso())
-                        nota = an.get("averageViewPercentage")
-                        if nota is None:
-                            nota = (r.get("youtube_24h") or {}).get("viewCount")
-                        ganchos.registrar_yt(est, r, float(nota) if nota is not None else None)
-                    except Exception as e:
-                        log("Gancho de YouTube no registrado:", str(e)[:120])
             vb = r.get("variante_b") or {}
             if vb.get("media_id") and k not in vb:     # 13/12: el gancho B (reel de prueba) se mide igual que el A
                 try:
                     vb[k] = meta.metricas(vb["media_id"], tok) or {}
                 except Exception as e:
                     log("Métricas del gancho B:", str(e)[:120]); vb[k] = {}
-                if etapa == "24h":
-                    try:
-                        from fx import ganchos
-                        ganchos.evaluar(est, r)
-                    except Exception as e:
-                        log("Prueba de ganchos no evaluada:", str(e)[:120])
             log("Métricas %s de %s: %s" % (etapa, r["id"], r[k]))
             n += 1
             if etapa in ("24h", "72h"):
@@ -95,7 +113,8 @@ def etapas():
     est = leer_estado()
     pub = [r for r in est["reels"].values() if r["estado"] == "publicado" and (r.get("media_id") or r.get("facebook_id") or r.get("youtube_id"))]
     hs = lambda r: (ahora() - desde_iso(r["publicado"])).total_seconds() / 3600
-    vencidas = [r for r in pub if any(hs(r) >= x and "metricas_" + et not in r for et, x in (("24h", 24), ("72h", 72), ("7d", 168)))]
+    vencidas = [r for r in pub if _gancho_pendiente(r, hs(r)) or
+                any(hs(r) >= x and "metricas_" + et not in r for et, x in (("24h", 24), ("72h", 72), ("7d", 168)))]
     if not vencidas:
         return 0
     tok = meta.token_pagina()

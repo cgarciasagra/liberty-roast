@@ -219,7 +219,7 @@ def subir_reel_borrador(video, descripcion, token):
     return vid
 
 
-def crear_prueba_ab(control_id, otros, token, nombre, minutos=60):
+def crear_prueba_ab(control_id, otros, token, nombre, minutos=30):
     """La prueba A/B oficial de Facebook: muestra cada versión a una parte del público y publica sola la ganadora.
     Optimiza por tiempo visto (lo que mide un gancho). Devuelve el id de la prueba."""
     pid = cfg()["meta"]["pagina_id"]

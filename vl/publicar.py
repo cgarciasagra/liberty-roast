@@ -213,8 +213,7 @@ def _seccion_revisor(r):
 
 
 def _seccion_gancho_b(r):
-    """13/12 (dueño): el mismo reel con otro gancho (fx/ganchos.py). En Instagram salen los dos como reels de prueba y el que
-    rinde llega a tus seguidores; Facebook y YouTube reciben el A."""
+    """13/12 (dueño): el mismo reel con otro gancho (fx/ganchos.py). Todo sale al instante; la prueba se lee a las 3 h."""
     vb = r.get("variante_b") or {}
     if not vb.get("id"):
         return []
@@ -222,8 +221,9 @@ def _seccion_gancho_b(r):
         url = github.url_asset(vb["id"] + ".mp4")
     except Exception:
         url = None
-    return ["", "**🅰️🅱️ Prueba de dos ganchos** (en Instagram salen los dos como reels de prueba; el que más retiene llega a tus "
-                "seguidores):", "- A (%s): «%s»" % (vb.get("tipo_a") or "-", (r["guion"]["beats"][0].get("voz") or "")[:140]),
+    return ["", "**🅰️🅱️ Prueba de dos ganchos** (nada espera: el A sale al instante; en Instagram el B va como reel de prueba "
+                "a gente que no te sigue, Facebook prueba los dos y publica el ganador, YouTube usa el que su público prefiere; "
+                "a las 3 h se sabe cuál retuvo más):", "- A (%s): «%s»" % (vb.get("tipo_a") or "-", (r["guion"]["beats"][0].get("voz") or "")[:140]),
             "- B (%s): «%s»%s" % (vb.get("tipo_b") or "-", vb.get("voz", "")[:140], (" · [ver el video B](%s)" % url) if url else ""),
             "Si el B no te gusta: `sin b` (sale solo el A)."]
 
@@ -428,8 +428,8 @@ def _fb_ab_bloqueado(est):
 
 def revisar_pruebas_fb(est, tok=None):
     """13/12: cuando termina la prueba de ganchos de Facebook, el ganador ya está publicado: queda como EL reel de Facebook
-    (métricas, comentarios, portada) y el resultado suma al aprendizaje de Facebook. Si a las 26 h no hubo ganador, se
-    publica el A normal (nunca queda sin salir)."""
+    (métricas, comentarios, portada) y el resultado suma al aprendizaje de Facebook. Si a las 2 h no hubo ganador, se
+    publica el A normal (nunca queda sin salir; en política la noticia no espera)."""
     pend = [r for r in est["reels"].values() if (r.get("variante_b") or {}).get("fb_test") and not r.get("facebook_id")]
     if not pend:
         return 0
@@ -453,7 +453,7 @@ def revisar_pruebas_fb(est, tok=None):
             except Exception as e:
                 log("Portada de Facebook no puesta:", str(e)[:120])
             n += 1
-        elif (ahora() - desde_iso(fb["t"])).total_seconds() > 26 * 3600:
+        elif (ahora() - desde_iso(fb["t"])).total_seconds() > 2 * 3600:
             log("La prueba de Facebook de %s no declaró ganador: sale el A normal" % r["id"])
             vb["fb_test"]["sin_ganador"] = True
             try:
@@ -537,26 +537,16 @@ def publicar_listos():
         ab_otras = bool(vb.get("id")) and vb.get("sin_b") != "el dueño pidió solo el A" and (c.get("ab_ganchos") or {}).get("activo", False)
         if not r.get("media_id"):
             try:
-                if ab:      # 13/12: prueba de dos ganchos → el A también sale como reel de prueba (mismo público que el B)
-                    try:
-                        res = meta.publicar_instagram(local, r["caption"], tok, trial=True, ia=c["meta"]["marcar_como_ia"], thumb_ms=300,
-                                                      url_publica=url_pub, cover_url=url_portada, estricto=True)
-                    except meta.ErrorMeta as e:
-                        if "prueba" not in str(e):
-                            raise
-                        log("Instagram no acepta reels de prueba en esta cuenta: sale el A normal y no se prueba el B (%s)" % str(e)[:120])
-                        vb["sin_b"], ab = "instagram no acepta reels de prueba", False
-                        res = meta.publicar_instagram(local, r["caption"], tok, trial=False, ia=c["meta"]["marcar_como_ia"],
-                                                      thumb_ms=300, url_publica=url_pub, cover_url=url_portada)
-                else:
-                    res = meta.publicar_instagram(local, r["caption"], tok, trial=r.get("trial", False), ia=c["meta"]["marcar_como_ia"],
-                                                  thumb_ms=300, url_publica=url_pub, cover_url=url_portada)
+                # 13/12 (dueño: "en política 24 h es demasiado"): con prueba de ganchos el A sale NORMAL al instante (seguidores
+                # incluidos; un reel de prueba tarda hasta 3 días en llegarles). El B va como reel de prueba a no seguidores.
+                res = meta.publicar_instagram(local, r["caption"], tok, trial=False if ab else r.get("trial", False),
+                                              ia=c["meta"]["marcar_como_ia"], thumb_ms=300, url_publica=url_pub, cover_url=url_portada)
                 r.update({"media_id": res["id"], "permalink": res.get("permalink"), "trial": res["trial"]})
                 log("Publicado en Instagram:", res.get("permalink"))
             except Exception as e:
                 errores["Instagram"] = str(e)[:300]
                 log("Instagram falló:", e); traceback.print_exc()
-        if ab and r.get("media_id") and r.get("trial") and not vb.get("media_id"):
+        if ab and r.get("media_id") and not vb.get("media_id"):
             try:     # el B: SOLO como reel de prueba (nunca un segundo reel casi igual en el perfil)
                 local_b = os.path.join(SALIDA, vb["id"] + ".mp4")
                 if not os.path.exists(local_b) and github.activo():
@@ -582,7 +572,7 @@ def publicar_listos():
                     github.bajar_asset(vb["id"] + ".mp4", local_b)
                 da = meta.subir_reel_borrador(_con_portada(local, portada) if r.get("portada") else local, r["caption"], tok)
                 db = meta.subir_reel_borrador(_con_portada(local_b, portada) if r.get("portada") else local_b, r["caption"], tok)
-                tid = meta.crear_prueba_ab(da, [db], tok, "Ganchos %s" % r["id"], minutos=int((c.get("ab_ganchos") or {}).get("fb_minutos", 60)))
+                tid = meta.crear_prueba_ab(da, [db], tok, "Ganchos %s" % r["id"], minutos=int((c.get("ab_ganchos") or {}).get("fb_minutos", 30)))
                 vb["fb_test"] = {"id": tid, "a": da, "b": db, "t": iso()}
                 r["variante_b"] = vb
                 log("🅰️🅱️ Facebook: prueba de ganchos creada (%s); Facebook publica solo el ganador" % tid)

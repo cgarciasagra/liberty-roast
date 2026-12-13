@@ -9,14 +9,14 @@ Diseño (para que la comparación sea limpia y el sistema aprenda rápido):
      pregunta o una contradicción…), con el mismo ángulo, solo con hechos del guion. Pasa por el MISMO verificador.
   2. Se arma el video B cambiando SOLO el gancho: misma voz (se graba solo esa frase), mismas imágenes, misma música, mismo
      resto del video corrido en el tiempo. Así, si B rinde distinto, es por el gancho y no por otra cosa.
-  3. En Instagram los DOS salen como "reels de prueba" (trial reels: solo los ven personas que NO te siguen, así los dos
-     compiten ante el mismo tipo de público). Instagram muestra a tus seguidores el que rinde (graduación automática).
-     Facebook y YouTube reciben el A enseguida (no esperan la prueba). Si Instagram no acepta la prueba, el A sale normal
-     y el B no se publica (nunca dos reels casi iguales en tu perfil).
-  4. A las 24 h se comparan: cuánto del video se vio y cuántos lo pasaron al principio. El ganador suma a su TIPO de
-     gancho; el redactor (y el jefe) ven qué tipos ganan en ESTE canal y escriben más de esos.
+  3. (13/12, dueño: "en política 24 h es demasiado") NADA ESPERA: en Instagram el A sale normal al instante (seguidores
+     incluidos) y el B como "reel de prueba" (solo no seguidores; nunca dos reels casi iguales en tu perfil).
+  4. A las 3 h se comparan: cuánto del video se vio y cuántos lo pasaron al principio (retención: se estabiliza con unos
+     cientos de vistas). El A juega con ventaja (sus seguidores miran más): si el B lo iguala gana el B; el A gana solo
+     por más de 10 %; en el medio es empate y no se anota. El ganador suma a su TIPO de gancho; el redactor (y el jefe)
+     ven qué tipos ganan en ESTE canal y escriben más de esos.
   5. (13/12, dueño: "son públicos diferentes, deberían aprender por separado") CADA RED PRUEBA Y APRENDE POR SU LADO:
-     - Instagram: A y B como reels de prueba (arriba).
+     - Instagram: A normal y B como reel de prueba (arriba).
      - Facebook: la prueba A/B propia de Facebook (los dos como borrador, Facebook los muestra a grupos distintos de tu público
        y publica solo el ganador). Si la app no tiene permiso, sale el A y Facebook aprende video contra video.
      - YouTube: no tiene prueba para Shorts: sale el gancho que el YouTube de este canal viene prefiriendo (y 1 de cada 4
@@ -154,15 +154,24 @@ def _nota(m, dur):
     return round(ret * 100 + (100 - float(skip if skip is not None else 50)) * 0.6, 1)
 
 
-def evaluar(est, r):
-    """A las 24 h: ¿qué gancho retuvo más? Queda en el reel y en est['ganchos_ab'] (lo que lee el redactor de ganchos)."""
+VENTAJA_A = 1.10    # el A sale normal (lo ven los seguidores, que miran más); el B solo no seguidores: el A tiene que ganar por >10 %
+
+
+def evaluar(est, r, clave="metricas_3h"):
+    """A las 3 h: ¿qué gancho retuvo más? Queda en el reel y en est['ganchos_ab'] (lo que lee el redactor de ganchos).
+    Justo: el A juega con ventaja (seguidores), así que si el B lo iguala, gana el B; el A gana solo si saca >10 %;
+    en el medio es empate y no se anota (no se aprende de un resultado dudoso)."""
     vb = r.get("variante_b") or {}
-    if vb.get("resultado") or not vb.get("metricas_24h") or not r.get("metricas_24h"):
+    if vb.get("resultado") or not vb.get(clave) or not r.get(clave):
         return None
-    na, nb = _nota(r["metricas_24h"], r.get("duracion")), _nota(vb["metricas_24h"], vb.get("duracion") or r.get("duracion"))
+    na, nb = _nota(r[clave], r.get("duracion")), _nota(vb[clave], vb.get("duracion") or r.get("duracion"))
     if na is None or nb is None:
         return None
-    gan = "a" if na >= nb else "b"
+    gan = "b" if nb >= na else ("a" if na > nb * VENTAJA_A else None)
+    if gan is None:
+        vb["resultado"] = {"a": na, "b": nb, "ganador": "empate", "t": iso()}
+        log("🅰️🅱️ %s: empate de ganchos (%s %.0f contra %s %.0f), no se anota" % (r["id"], vb.get("tipo_a"), na, vb.get("tipo_b"), nb))
+        return None
     vb["resultado"] = {"a": na, "b": nb, "ganador": gan, "t": iso()}
     est.setdefault("ganchos_ab", []).append({"reel": r["id"], "tipo_a": vb.get("tipo_a"), "tipo_b": vb.get("tipo_b"), "ganador": gan,
                                              "a": na, "b": nb, "gancho_a": (r["guion"]["beats"][0].get("voz") or "")[:120],
@@ -237,10 +246,10 @@ def registrar_yt(est, r, nota):
     lado = r.get("youtube_gancho")
     if nota is None or not lado or vb.get("yt_registrado"):
         return
-    prev = [x for x in (est.get("yt_notas") or [])][-20:]
-    gano = (not prev) or nota >= sorted(prev)[len(prev) // 2]
-    observar(est, "yt", vb.get("tipo_" + lado), gano, r["id"])
-    est["yt_notas"] = (prev + [nota])[-40:]
+    prev = [x for x in (est.get("yt_notas_3h") or [])][-20:]
+    if len(prev) >= 3:      # con menos de 3 Shorts de referencia no hay contra qué comparar: solo se guarda
+        observar(est, "yt", vb.get("tipo_" + lado), nota >= sorted(prev)[len(prev) // 2], r["id"])
+    est["yt_notas_3h"] = (prev + [nota])[-40:]
     vb["yt_registrado"] = True
 
 
