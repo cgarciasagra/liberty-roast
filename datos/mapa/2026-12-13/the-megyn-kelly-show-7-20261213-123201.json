@@ -1,0 +1,59 @@
+{
+"id": "the-megyn-kelly-show-7-20261213-123201",
+"fecha": "2026-12-13T12:32:01-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 13, 2026",
+"resumen": "Megyn Kelly interviews J.D. Vance on his new book, discussing political coalitions, media hypocrisy like the New York Times, his conversion to Catholicism, and family life.",
+"hablantes": [
+"Megyn Kelly (the host)",
+"J.D. Vance (a guest)"
+],
+"argumentos": [
+{
+"tesis": "Traditional institutions and faith provide stability against progressive cultural chaos.",
+"quien": "J.D. Vance",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "07:44",
+"fin": "08:13",
+"quien": "the host",
+"cita": "me encanta, siempre hay un príncipe masculino ahí, sabes exactamente lo que vas a conseguir no va a haber una homilia sobre aceptar a los niños trans como vi en la iglesia y vas a la iglesia en Nueva York City o vas a la iglesia mientras estás en vacaciones en Francia vas a la iglesia en Ohio Rural y son las mismas lecciones.",
+"tipo": "jab",
+"tema": "Traditional values vs progressive church trends",
+"por_que_explota": "It mocks progressive sermon trends in urban churches, which delights traditionalists and outrages leftists.",
+"respuesta_posible": "Based Megyn calling out woke churches.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 464.0,
+"fin_s": 493.0,
+"clip": "clip-the-megyn-kelly-show-7-20261213-1232-0"
+},
+{
+"inicio": "01:51",
+"fin": "02:02",
+"quien": "the host",
+"cita": "Si no corres, representas más la banda no intervencionalista. Y todos los Times de Nueva York están predictando que esto sería un desastre. Va a causar un caos regional. Va a romper la coalición de Trump.",
+"tipo": "jab",
+"tema": "Media panic over America First politics",
+"por_que_explota": "Exposes how legacy media panics over the non-interventionist America First movement.",
+"respuesta_posible": "The NYT is terrified of America First leadership.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 111.0,
+"fin_s": 122.0,
+"clip": "clip-the-megyn-kelly-show-7-20261213-1232-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

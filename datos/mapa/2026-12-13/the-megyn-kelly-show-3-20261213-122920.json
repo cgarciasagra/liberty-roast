@@ -1,0 +1,100 @@
+{
+"id": "the-megyn-kelly-show-3-20261213-122920",
+"fecha": "2026-12-13T12:29:20-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 13, 2026",
+"resumen": "Megyn Kelly y JD Vance discuten sobre la cobertura sesgada de los medios progresistas, la política de deportaciones y seguridad fronteriza de la administración Trump, la animosidad judicial y el arresto de Don Lemon tras irrumpir en una iglesia.",
+"hablantes": [
+"Megyn Kelly (the host)",
+"JD Vance (a guest)"
+],
+"argumentos": [
+{
+"tesis": "The Democratic party's only true unifying platform is hatred of Donald Trump rather than constructive legislation.",
+"quien": "JD Vance",
+"postura": "pro_trump",
+"datos_citados": []
+},
+{
+"tesis": "Deportations and law-and-order policies are actively saving American lives and restoring democratic sovereignty.",
+"quien": "JD Vance",
+"postura": "pro_trump",
+"datos_citados": [
+"2.2 millones de deportaciones",
+"675.000 deportaciones actuales"
+]
+}
+],
+"momentos": [
+{
+"inicio": "14:49",
+"fin": "15:21",
+"quien": "JD Vance",
+"cita": "Alguien que espera que los demócratas ganen y veas un montón de legislación bipartisana? Tienes que parar de tomar los drogas porque eso no va a pasar. Los demócratas no están interesados, dicen que no están interesados, en hacer cualquier gran legislación bipartisana para los americanos. ¿En qué están interesados? Impeachment.",
+"tipo": "jab",
+"tema": "Democratic obsession with impeachment over legislation",
+"por_que_explota": "Muestra a Vance destapando sin filtros la única agenda real del partido demócrata: odio a Trump y juicios políticos insulsos, enfureciendo a los progresistas al exponer sus verdaderas intenciones.",
+"respuesta_posible": "Vance just handed the left a reality check: they don't want laws, they just want endless witch hunts.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 889.0,
+"fin_s": 921.0,
+"clip": "clip-the-megyn-kelly-show-3-20261213-1229-0"
+},
+{
+"inicio": "15:44",
+"fin": "16:17",
+"quien": "JD Vance",
+"cita": "La única cosa que tienen es que odian a Donald Trump. Eso es lo que unifica su partido. Odian la administración de Trump. Eso es lo que unifica su partido y eso es lo que su agenda legislativa parecería si les diéramos poder.",
+"tipo": "domada",
+"tema": "What unites the modern Democratic party",
+"por_que_explota": "Desnuda por completo el vacío ideológico de la izquierda actual ante una audiencia independiente que detesta el sectarismo político.",
+"respuesta_posible": "When your entire platform is built on pure TDS (Trump Derangement Syndrome), you have nothing left to offer America.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 944.0,
+"fin_s": 977.0,
+"clip": "clip-the-megyn-kelly-show-3-20261213-1229-1"
+},
+{
+"inicio": "17:09",
+"fin": "17:21",
+"quien": "Megyn Kelly",
+"cita": "El más tonto en la televisión. Sí, y eso dice algo. Está arrestado porque estornudó una iglesia en medio de un servicio de domingo, Sí.",
+"tipo": "humor",
+"tema": "Don Lemon arrested after church incident",
+"por_que_explota": "Ironiza directamente sobre figuras de la izquierda mediática que caen en desgracia ante la ley tras saltarse los límites del respeto elemental.",
+"respuesta_posible": "Play stupid games in a church, win stupid legal consequences.",
+"nota": 9,
+"linea": 9,
+"cruce": true,
+"se_entiende_solo": true,
+"inicio_s": 1029.0,
+"fin_s": 1041.0
+},
+{
+"inicio": "02:35",
+"fin": "02:54",
+"quien": "JD Vance",
+"cita": "Siempre son solo gritar, angustiados todo el tiempo, eres el Gestapo, eres el fascista, y es justísimo. Y hace que los americanos sean un desastre real. Es por eso que probablemente tengas, no sé, cinco veces más espectadores, cien veces más espectadores que el show de CNN, porque la gente está llena de mierda. Perdón, no sé si soy capaz de decir eso.",
+"tipo": "jab",
+"tema": "Media hysteria and CNN ratings defeat",
+"por_que_explota": "Ataca frontalmente a los medios hegemónicos y a CNN comparándolos con el éxito arrollador de los podcasts independientes libres de progresismo.",
+"respuesta_posible": "When the mainstream media cries 'Gestapo' 24/7, nobody's listening anymore—except their zero viewers at CNN.",
+"nota": 9,
+"linea": 10,
+"cruce": true,
+"se_entiende_solo": true,
+"inicio_s": 155.0,
+"fin_s": 174.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

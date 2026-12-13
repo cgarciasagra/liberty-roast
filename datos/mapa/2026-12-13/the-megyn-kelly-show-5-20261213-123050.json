@@ -1,0 +1,81 @@
+{
+"id": "the-megyn-kelly-show-5-20261213-123050",
+"fecha": "2026-12-13T12:30:50-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 13, 2026",
+"resumen": "Megyn Kelly interviews Vice President JD Vance on her show, covering Vogue's glowing coverage of Gavin Newsom, family life and a potential 2028 presidential run, and the Trump administration's foreign policy and regional peace plan in the Middle East.",
+"hablantes": [
+"Megyn Kelly",
+"JD Vance"
+],
+"argumentos": [
+{
+"tesis": "The media's sycophantic coverage of left-wing politicians like Gavin Newsom is completely detached from reality and reads like totalitarian state propaganda.",
+"quien": "Megyn Kelly",
+"postura": "pro_trump",
+"datos_citados": []
+},
+{
+"tesis": "The administration's focus must remain entirely on current governance and delivering wins for the American people rather than getting sucked into premature 2028 election speculation.",
+"quien": "JD Vance",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "00:28",
+"fin": "01:04",
+"quien": "Megyn Kelly",
+"cita": "Esta es la línea principal de su pieza. Vamos a dejar esto de vuelta. Es embarrasamente hermoso. Su cabello, con la cinta, a la facilidad de su propia eminencia cuando entrega su final estado de la adreza. Debe llevar a Trump a la mierda. Newsom... Eso es lo que Pravda habría escrito sobre Stalin.",
+"tipo": "jab",
+"tema": "Vogue magazine gushing over Gavin Newsom",
+"por_que_explota": "Mocks the legacy media's blatant bias and sycophancy toward progressive darlings like Gavin Newsom, comparing it to Soviet-era state propaganda.",
+"respuesta_posible": "Even Pravda wouldn't have gone this hard for Stalin. The regime media is completely shameless.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 28.0,
+"fin_s": 64.0,
+"clip": "clip-the-megyn-kelly-show-5-20261213-1230-0"
+},
+{
+"inicio": "08:55",
+"fin": "09:17",
+"quien": "JD Vance",
+"cita": "Bueno, él está en la G7, está a punto de ir a la cena en Switzerland, así que me llamó para chequear cómo están las cosas. ¿Cuál presidente? ¿Cuál es la noticia? Bueno, conocí cuál llamada. Me dije, espera un segundo, ¿me habéis tapado ahí? No pensé que estabas ahí.",
+"tipo": "fight",
+"tema": "Trump calling Vance during the interview",
+"por_que_explota": "A live, unscripted moment where President Trump calls into the interview, catching Vance off guard and highlighting the close working relationship between the two.",
+"respuesta_posible": "When the boss calls right in the middle of the interview just to check in. Absolute boss move.",
+"nota": 9,
+"linea": 10,
+"cruce": true,
+"se_entiende_solo": true,
+"inicio_s": 535.0,
+"fin_s": 557.0,
+"clip": "clip-the-megyn-kelly-show-5-20261213-1230-1"
+},
+{
+"inicio": "01:19",
+"fin": "02:05",
+"quien": "JD Vance",
+"cita": "Mira, te daré la respuesta que he dado a otras personas, Megan, que es... Es tan lejos en el futuro... No quiero la respuesta que has dado a otras personas. [...] Tengo que enfocarme en este trabajo o voy a dañar a mucha gente que depende de mí.",
+"tipo": "confession",
+"tema": "JD Vance on 2028 speculation and focusing on the job",
+"por_que_explota": "Shows Vance completely dodging the DC media's obsession with future elections and grounding his focus on actual governance, annoying journalists who want a 2028 soundbite.",
+"respuesta_posible": "Vance refuses to play the DC media's 2028 game. He's actually doing the job.",
+"nota": 8,
+"linea": 9,
+"cruce": true,
+"se_entiende_solo": true,
+"inicio_s": 79.0,
+"fin_s": 125.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

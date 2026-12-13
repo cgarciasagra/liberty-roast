@@ -1,0 +1,85 @@
+{
+"id": "the-megyn-kelly-show-2-20261213-122842",
+"fecha": "2026-12-13T12:28:42-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 13, 2026",
+"resumen": "Megyn Kelly interviews J.D. Vance on his journey from Rust Belt upbringing to the White House, discussing DC absurdity, progressive equity policies, and media hypocrisy.",
+"hablantes": [
+"Megyn Kelly (the host)",
+"J.D. Vance (a guest)"
+],
+"argumentos": [
+{
+"tesis": "Equity policies enforced by the left result in reverse discrimination against hardworking Americans.",
+"quien": "J.D. Vance",
+"postura": "pro_trump",
+"datos_citados": [
+"50 años de discriminación en base a la ley"
+]
+},
+{
+"tesis": "Washington is an insincere bubble full of massive egos where people pretend to care about things they don't.",
+"quien": "J.D. Vance",
+"postura": "pro_trump",
+"datos_citados": [
+"100 people who get up every morning... and think that they are the President of the United States"
+]
+}
+],
+"momentos": [
+{
+"inicio": "02:55",
+"fin": "03:46",
+"quien": "J.D. Vance",
+"cita": "So literally Oprah Winfrey could say she has this ranch out in Montecito and that she wanted to take advantage of the program and she would get it and some struggling farmer or rancher in Appalachia would be denied if he happened to be white. It was insane and discrimination on the basis of race is illegal.",
+"tipo": "outrage",
+"tema": "Discriminatory farm aid and equity policies",
+"por_que_explota": "Exposes how left-wing 'equity' policies actively discriminate against struggling working-class Americans based on skin color to benefit elites like Oprah.",
+"respuesta_posible": "Progressive equity means punishing a struggling white farmer in Appalachia while handing out cash to billionaires.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 175.0,
+"fin_s": 226.0,
+"clip": "clip-the-megyn-kelly-show-2-20261213-1228-0"
+},
+{
+"inicio": "17:22",
+"fin": "18:00",
+"quien": "J.D. Vance",
+"cita": "A friend of mine is a think tank intellectual. He told me once about the United States Senate when I was thinking about running for the Senate. He said that the thing to understand about the United States Senate is that they're 100 people who get up every morning, look in the mirror and think that they are the President of the United States. And that is absolutely true. But enough about Ted Cruz.",
+"tipo": "humor",
+"tema": "Massive egos in the US Senate",
+"por_que_explota": "Delivers a brutal, hilarious roast of swamp politicians and senators taking themselves way too seriously.",
+"respuesta_posible": "J.D. Vance destroys Washington egos with one punchline about the Senate.",
+"nota": 9,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1042.0,
+"fin_s": 1080.0,
+"clip": "clip-the-megyn-kelly-show-2-20261213-1228-1"
+},
+{
+"inicio": "11:21",
+"fin": "12:18",
+"quien": "J.D. Vance",
+"cita": "He says you know JD you missed a very important phone call... And because we're in the hotel room with my 7 year old kid, he's talking about his Pokemon cards, so I'm trying to have this conversation with the President of the United States offering me the VP slot and in the background my 7 year old talking about Pikachu.",
+"tipo": "humor",
+"tema": "Getting the VP offer while kids talk Pokemon",
+"por_que_explota": "Humanizes the high-stakes political moment with a hilarious, highly relatable family chaos detail.",
+"respuesta_posible": "Getting the VP nod from Trump while your kid talks about Pikachu is peak dad energy.",
+"nota": 8,
+"linea": 8,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 681.0,
+"fin_s": 738.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

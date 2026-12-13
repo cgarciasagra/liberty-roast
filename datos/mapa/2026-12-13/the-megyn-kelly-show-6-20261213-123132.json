@@ -1,0 +1,84 @@
+{
+"id": "the-megyn-kelly-show-6-20261213-123132",
+"fecha": "2026-12-13T12:31:32-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 13, 2026",
+"resumen": "Megyn Kelly interviews Vice President J.D. Vance about the Iran peace deal, addressing friction from neoconservatives like Mark Levin and John Podhoretz, as well as pushback from the non-interventionist MAGA base.",
+"hablantes": [
+"Megyn Kelly",
+"The host",
+"J.D. Vance"
+],
+"argumentos": [
+{
+"tesis": "The Iran deal achieved core American objectives by destroying their nuclear and conventional capabilities without requiring a disastrous ground war.",
+"quien": "J.D. Vance",
+"postura": "pro_trump",
+"datos_citados": [
+"Brent Crude is around $73 per barrel"
+]
+},
+{
+"tesis": "The deal is a strategic disaster and a retreat from American deterrence in the Middle East.",
+"quien": "John Podhoretz",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "19:28",
+"fin": "19:56",
+"quien": "Megyn Kelly",
+"cita": "that's their original crew of Never Trump. crew. They hated him. Hated him. I was there. I had those people coming on my show saying, absolutely not, never Trump. And then they embraced him like a bear hug just as soon as he decided he was going to attack Iran and was cozying up with Israel and that's their main issue. And now they're starting to get a little wobbly and I wonder whether the president sees maybe his new best friends aren't quite as in love with him and loyal as he thought.",
+"tipo": "jab",
+"tema": "Neoconservatives and Never Trumpers loyalty to Trump",
+"por_que_explota": "Exposes the opportunistic flip-flopping of the establishment Never Trump crowd who only love Trump when he goes to war for Israel, outraging both populist MAGA and principled conservatives.",
+"respuesta_posible": "Nailing the neocons for turning on Trump the second he actually brings peace instead of endless wars.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1168.0,
+"fin_s": 1196.0,
+"clip": "clip-the-megyn-kelly-show-6-20261213-1231-0"
+},
+{
+"inicio": "13:38",
+"fin": "13:51",
+"quien": "J.D. Vance",
+"cita": "Trust but verify. I'd say just verify. Just verify. That's good. What the president says is, we don't trust anybody. And I think that's exactly right. He said, we don't trust our allies. No confiamos en nuestros enemigos, confiamos en la acción. Y eso es a lo que tenemos que enfocarnos.",
+"tipo": "stat",
+"tema": "Trump administration foreign policy verification over trust",
+"por_que_explota": "Shows the hardheaded realism of the Trump-Vance foreign policy, rejecting blind faith in both enemies and so-called allies.",
+"respuesta_posible": "This is America First: zero trust, absolute verification, zero endless wars.",
+"nota": 9,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 818.0,
+"fin_s": 831.0,
+"clip": "clip-the-megyn-kelly-show-6-20261213-1231-1"
+},
+{
+"inicio": "06:44",
+"fin": "07:23",
+"quien": "a guest",
+"cita": "I honestly don't know if it could be worse America is going to be in a strategically tactically and militarily worse position than it was under Biden, he made a choice to test America's resolve and he has choked, he has chickened out he has bled himself dry Trump, the crazy lunatic psychotic who doesn't care about lives and will do anything could not bear the idea of putting a boot on the ground anywhere in Iran",
+"tipo": "outrage",
+"tema": "Establishment critic attacks Trump's Iran deal",
+"por_que_explota": "Outrages the MAGA audience by showcasing elite warmongers whining that Trump refused to send ground troops into a bloody Middle Eastern quagmire.",
+"respuesta_posible": "They are literally mad that Trump didn't start World War III for them.",
+"nota": 9,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 404.0,
+"fin_s": 443.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

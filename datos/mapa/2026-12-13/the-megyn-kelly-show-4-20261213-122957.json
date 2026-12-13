@@ -1,0 +1,59 @@
+{
+"id": "the-megyn-kelly-show-4-20261213-122957",
+"fecha": "2026-12-13T12:29:57-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 13, 2026",
+"resumen": "Megyn Kelly interviews a high-ranking administration official on policy, foreign affairs, nuclear proliferation, and the media landscape, highlighting the administration's wins on the economy and voter ID.",
+"hablantes": [
+"Megyn Kelly",
+"a guest"
+],
+"argumentos": [
+{
+"tesis": "Voter ID laws are essential for protecting election integrity and stopping illegal votes.",
+"quien": "Megyn Kelly",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "14:40",
+"fin": "15:13",
+"quien": "Megyn Kelly",
+"cita": "Y escuchan a la gente decir todo el tiempo, y me encanta este argumento, dirán, bueno, si miras este precinto, solo tres aliens ilegales votaron en esta elección. Primero, esos tres aliens ilegales son demasiado muchos. Y segundo si no es un gran problema entonces qu no nos permiten chequear el ID y ejercir algunas precauciones b para evitar que los aliens ilegales voten",
+"tipo": "contradiction",
+"tema": "Voter ID hypocrisy and election integrity",
+"por_que_explota": "Exposes the total absurdity of the left claiming illegal voting never happens while simultaneously fighting tooth and nail against basic voter ID laws.",
+"respuesta_posible": "They tell you illegals voting is a conspiracy, but the second you ask for an ID, they act like it's the end of democracy.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 880.0,
+"fin_s": 913.0,
+"clip": "clip-the-megyn-kelly-show-4-20261213-1230-0"
+},
+{
+"inicio": "18:25",
+"fin": "19:04",
+"quien": "Megyn Kelly",
+"cita": "La pregunta número uno que mi audiencia me ha pedido preguntarte... Dicen que los republicanos son malos en mensajes... Quieren saber qué va a hacer la administración para que sus argumentos se pongan más fuertes sobre la inmigración y sobre el progreso que han hecho.",
+"tipo": "jab",
+"tema": "GOP messaging failures vs legacy media",
+"por_que_explota": "Speaks directly to the frustration of conservative audiences who see massive policy wins buried by a hostile legacy media.",
+"respuesta_posible": "Spot on. The GOP has the results, but the mainstream media would rather invent sob stories than report reality.",
+"nota": 9,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1105.0,
+"fin_s": 1144.0,
+"clip": "clip-the-megyn-kelly-show-4-20261213-1230-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,102 @@
+{
+"id": "the-megyn-kelly-show-1-20261213-122803",
+"fecha": "2026-12-13T12:28:03-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 13, 2026",
+"resumen": "Megyn Kelly interviews JD Vance on her podcast, discussing family policies, the media's framing of political candidates like Kamala Harris, energy policy, and the Democratic party's cynical handling of Joe Biden's cognitive decline.",
+"hablantes": [
+"Megyn Kelly",
+"JD Vance"
+],
+"argumentos": [
+{
+"tesis": "American society and public policy have become deeply anti-family and hostile to working parents.",
+"quien": "JD Vance",
+"postura": "pro_trump",
+"datos_citados": [
+"falling birth rates",
+"housing prices being too expensive"
+]
+},
+{
+"tesis": "Kamala Harris and the Democratic party's record on the economy, energy, and the border is disastrous for working-class Americans.",
+"quien": "JD Vance",
+"postura": "pro_trump",
+"datos_citados": [
+"Kamala Harris was the most liberal senator in the country"
+]
+}
+],
+"momentos": [
+{
+"inicio": "08:38",
+"fin": "09:30",
+"quien": "JD Vance",
+"cita": "The same people lecturing you right now on this issue, this comment, this throwaway comment, or whatever the position, are the same people pushing through the revised Title IX that's going to force my daughter and eventually yours... to shower with biological boys... and that are bien mutilando a personas como Chloe Cole",
+"tipo": "outrage",
+"tema": "Title IX, radical gender policies, and hypocrisy",
+"por_que_explota": "It directly exposes the left's radical gender policies in schools and highlights the hypocrisy of the legacy media lecturing conservatives while supporting the mutilation of minors.",
+"respuesta_posible": "Spot on. The left wants to lecture about families while destroying parental rights and girls' sports.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 518.0,
+"fin_s": 570.0,
+"clip": "clip-the-megyn-kelly-show-1-20261213-1228-0"
+},
+{
+"inicio": "14:10",
+"fin": "15:05",
+"quien": "JD Vance",
+"cita": "We had dinner and, you know, for three weeks the media was honest about Joe Biden and they were honest in the service of cynical politics. They lied for years about Joe Biden's mental acuity and they decided to be honest because they knew that they could force him out of the race.",
+"tipo": "contradiction",
+"tema": "Media dishonesty on Joe Biden's mental state",
+"por_que_explota": "It catches the mainstream media red-handed admitting they lied for years until it became politically convenient to dump Biden.",
+"respuesta_posible": "The legacy media playbook: lie until you get new marching orders.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 850.0,
+"fin_s": 905.0,
+"clip": "clip-the-megyn-kelly-show-1-20261213-1228-1"
+},
+{
+"inicio": "17:31",
+"fin": "18:19",
+"quien": "JD Vance",
+"cita": "Kamala Harris mentió, Megan, durante un termino presidencial sobre la eficacia mental de Joe Biden. Ella solo dijo la verdad cuando vio una oportunidad de dejarlo de lado y el Partido Democrático todo el tiempo vio una oportunidad de dejarlo de lado para salvajear sus prospectos políticos.",
+"tipo": "jab",
+"tema": "Kamala Harris covering up Biden's decline",
+"por_que_explota": "Outrages voters by pointing out how Vice President Kamala Harris was complicit in covering up the greatest political cover-up in modern history.",
+"respuesta_posible": "Kamala knew all along and covered it up until it helped her own career.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1051.0,
+"fin_s": 1099.0
+},
+{
+"inicio": "12:11",
+"fin": "13:06",
+"quien": "JD Vance",
+"cita": "This is a guy, Megan, who got his first law firm job from his daddy's law firm, who inherited the governorship from his daddy, who's never had to work for anything his entire life. And what he said about me is despicable.",
+"tipo": "domada",
+"tema": "Exposing elite hypocrisy of Kentucky Governor Andy Beshear",
+"por_que_explota": "Flips the narrative on legacy politicians who pretend to be blue-collar champions while being born with a silver spoon.",
+"respuesta_posible": "Nothing screams 'man of the people' quite like inheriting your dad's law firm and governorship.",
+"nota": 9,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 731.0,
+"fin_s": 786.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
