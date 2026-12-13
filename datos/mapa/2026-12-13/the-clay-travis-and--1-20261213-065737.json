@@ -1,0 +1,43 @@
+{
+"id": "the-clay-travis-and--1-20261213-065737",
+"fecha": "2026-12-13T06:57:37-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "Clay Travis y Buck Sexton entrevistan a la actriz y cantante Jana Kramer sobre películas navideñas, proyectos con Angel Studios y hacen una divertida revelación sobre el pasado de Tucker Carlson en Dancing with the Stars.",
+"hablantes": [
+"Clay Travis",
+"Buck Sexton",
+"Jana Kramer"
+],
+"argumentos": [
+{
+"tesis": "Love Actually es una película clásica de Navidad aunque tenga subtramas oscuras.",
+"quien": "Clay Travis",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "14:02",
+"fin": "14:47",
+"quien": "Buck Sexton",
+"cita": "Tucker Carlson did Dancing with the Stars. Oh, yeah. First guy voted off. Yes, he did. Man, I had no idea. That is not in his top bio.",
+"tipo": "humor",
+"tema": "Tucker Carlson en Dancing with the Stars",
+"por_que_explota": "Muestra un dato desconocido y gracioso sobre una figura de peso conservador, ideal para reírse entre amigos.",
+"respuesta_posible": "¡Nadie recuerda los pasos prohibidos de Tucker en 2006! Ni ChatGPT se atrevió a tanto.",
+"nota": 7,
+"linea": 6,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 842.0,
+"fin_s": 887.0,
+"clip": "clip-the-clay-travis-and--1-20261213-0657-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

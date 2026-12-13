@@ -1,0 +1,64 @@
+{
+"id": "the-clay-travis-and--0-20261213-065706",
+"fecha": "2026-12-13T06:57:06-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 12, 2026",
+"resumen": "Clay Travis y Buck Sexton analizan estadísticas de crímenes en EE.UU. por razas, destacando cifras sobre homicidios, y luego comentan de forma divertida el viral ataque de un cocodrilo a un canadiense de 69 años en México.",
+"hablantes": [
+"Clay Travis",
+"Buck Sexton"
+],
+"argumentos": [
+{
+"tesis": "Las estadísticas oficiales de criminalidad por raza en Estados Unidos revelan disparidades masivas que los medios ignoran.",
+"quien": "Clay Travis",
+"postura": "pro_trump",
+"datos_citados": [
+"115 asiáticos encarcelados por asesinato en todo el país",
+"137 indios americanos",
+"27 hawaianos y de islas del pacífico",
+"5,341 arrestados negros por asesinato (58% del total)"
+]
+}
+],
+"momentos": [
+{
+"inicio": "04:15",
+"fin": "04:50",
+"quien": "Clay Travis",
+"cita": "¿115? Sí. Out of 300 and call it 40 million people. Yes. That is astonishing. There were more American Indians charged with murder than Asians. 137. A lot of crime on reservations, by the way. That's actually not surprising. Hawaiian Pacific Islander, 27 murders. Black, 5,341 arrested black murderers. Eso es 58% de todos los arrestos de asesinato.",
+"tipo": "stat",
+"tema": "Estadísticas oficiales de arrestos por homicidio en EE.UU.",
+"por_que_explota": "Muestra datos duros y oficiales sobre crímenes que los medios progresistas y demócratas prefieren ignorar o maquillar.",
+"respuesta_posible": "Los datos no mienten, pero la izquierda prefiere culpar al sistema antes que mirar los números reales.",
+"nota": 9,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 255.0,
+"fin_s": 290.0,
+"clip": "clip-the-clay-travis-and--0-20261213-0657-0"
+},
+{
+"inicio": "08:00",
+"fin": "08:35",
+"quien": "a guest",
+"cita": "grab the water grab the water and I'm going to do a little tread water for five minutes and I just had a feeling a weird feeling I listened to my intuition turned my head and I saw eyes and forehead and I immediately knew that it was croc beating right toward me then I started to holler gator gator to get other people's attention and just then he snapped out of the water like lightning it was on my hand",
+"tipo": "humor",
+"tema": "Testimonio épico de turista atacado por un cocodrilo",
+"por_que_explota": "El tono hiper tranquilo del abuelo canadiense contando casi ser devorado en la playa divierte y genera comentarios masivos.",
+"respuesta_posible": "Este abuelo canadiense tiene más agallas que todo el gabinete demócrata junto.",
+"nota": 7,
+"linea": 5,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 480.0,
+"fin_s": 515.0,
+"clip": "clip-the-clay-travis-and--0-20261213-0657-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
