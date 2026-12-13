@@ -371,7 +371,49 @@
     "horas": 48,
     "podcasts_por_vuelta": 4,
     "nota_minima_radio": 7,
-    "_explicacion": "Clips reales: cada 6 horas el sistema escucha episodios nuevos de los podcasts de config.json → podcasts (a favor y en contra) y deja listas las mejores frases."
+    "_explicacion": "Clips reales: cada 6 horas el sistema escucha episodios nuevos de los podcasts de config.json → podcasts (a favor y en contra) y deja listas las mejores frases.",
+    "youtube_auto": true,
+    "video": true,
+    "video_bloqueadas": [],
+    "_fuentes": "13/12: fuentes PRIMARIAS de video para citar (programas y canales oficiales). Las revisa el ayudante de la notebook de 17 a 4 (hora argentina). Los creadores que editan contenido ajeno no se citan: se estudian en fx.biblioteca. Las audiencias y discursos oficiales del gobierno de EE.UU. son de dominio público.",
+    "fuentes": [
+      {
+        "nombre": "The White House",
+        "url": "https://www.youtube.com/@WhiteHouse/videos",
+        "bando": "afin",
+        "tipo": "oficial"
+      },
+      {
+        "nombre": "Forbes Breaking News (audiencias del Congreso)",
+        "url": "https://www.youtube.com/@ForbesBreakingNews/videos",
+        "bando": "",
+        "tipo": "tv"
+      },
+      {
+        "nombre": "Fox News",
+        "url": "https://www.youtube.com/@FoxNews/videos",
+        "bando": "afin",
+        "tipo": "tv"
+      },
+      {
+        "nombre": "MSNBC",
+        "url": "https://www.youtube.com/@msnbc/videos",
+        "bando": "opositor",
+        "tipo": "tv"
+      },
+      {
+        "nombre": "CNN",
+        "url": "https://www.youtube.com/@CNN/videos",
+        "bando": "opositor",
+        "tipo": "tv"
+      },
+      {
+        "nombre": "The View",
+        "url": "https://www.youtube.com/@TheView/videos",
+        "bando": "opositor",
+        "tipo": "tv"
+      }
+    ]
   },
   "_pausado": "Arranca pausado hasta que crees la página de Facebook e Instagram y cargues las claves. Después cambiá a false.",
   "radios": [],
