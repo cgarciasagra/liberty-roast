@@ -5650,7 +5650,7 @@
    "receipt-smackdown": {
     "ok": 4.0,
     "mal": 0.0,
-    "usos": 1,
+    "usos": 0,
     "sembrado": true
    },
    "hearing-grill-perjury": {
@@ -5816,6 +5816,11 @@
    "fecha": "2026-12-10T21:30:19-03:00",
    "tipo": "v2_sin_guion",
    "detalle": "el verificador rechazó 3 guiones: the number 43 does not appear in the material: remove it or use an exact one"
+  },
+  {
+   "fecha": "2026-12-13T08:29:50-03:00",
+   "tipo": "v2_sin_guion",
+   "detalle": "el verificador rechazó todos los guiones: before the quote, introduce who speaks: say podcast (and the show) in the block right before it"
   }
  ],
  "usadas": [
