@@ -90,3 +90,25 @@ def _motivo(t):
     """El motivo del descarte sin el mail citado (las respuestas por mail lo traen pegado)."""
     from vl import github
     return github.motivo(t)
+
+
+def angulos_para_el_estratega(est, idioma="es"):
+    """13/12: qué ÁNGULOS (a quién le pegamos y con qué chicana) rindieron en ESTE canal, con sus números reales.
+    El estratega decide el ángulo de cada reel; así aprende de los propios resultados y no solo de reglas."""
+    rk = [x for x in ranking(est) if (x[2].get("guion") or {}).get("angulo")]
+    if len(rk) < 3:
+        return ""
+    en = idioma == "en"
+    L = [("ANGLES THAT WORKED ON THIS CHANNEL (real numbers; repeat the TYPE of target and jab, never the words):" if en else
+          "ÁNGULOS QUE FUNCIONARON EN ESTE CANAL (números reales; repetí el TIPO de blanco y de chicana, nunca las palabras):")]
+    for _, rid, r, f in rk[:4]:
+        a = r["guion"]["angulo"]
+        L.append(("- vs %s · jab: %s → %d views, %d%% watched, %d comments, %d shares" if en else
+                  "- contra %s · chicana: %s → %d vistas, %d%% visto, %d comentarios, %d compartidos")
+                 % (a.get("blanco"), a.get("chicana"), f["vistas"], f["ret"], f["com"], f["sh"]))
+    if len(rk) >= 6:
+        L.append("ANGLES THAT FLOPPED (avoid that type):" if en else "ÁNGULOS QUE NO RINDIERON (evitá ese tipo):")
+        for _, rid, r, f in rk[-3:]:
+            a = r["guion"]["angulo"]
+            L.append("- %s · %s → %d %s" % (a.get("blanco"), a.get("chicana"), f["vistas"], "views" if en else "vistas"))
+    return "\n".join(L)

@@ -881,7 +881,7 @@ ESTRATEGA = {
            "If the material offers no honest way to hit a rival (e.g. the story only hurts our side and no fact flips it), set "
            "\"viable\": false. Return ONLY JSON: {\"viable\": true|false, \"blanco\": \"\", \"hecho\": \"\", "
            "\"chicana\": \"\", \"tesis\": \"\", \"neutral_si\": \"\", \"motivo\": \"<if not viable>\"}\n\n"
-           "IDEA:\n%(idea)s\n\nMATERIAL OF THIS IDEA:\n%(mat)s"),
+           "%(aprendido)s\n\nIDEA:\n%(idea)s\n\nMATERIAL OF THIS IDEA:\n%(mat)s"),
     "es": ("Sos el estratega político de %(n)s. NUESTRO LADO: %(pub)s RIVALES: %(riv)s\n"
            "Antes de que nadie escriba, decidí el ÁNGULO de esta idea de reel. Solo decidís; no escribís el guion.\n"
            "- 'blanco': A QUIÉN le pegamos (un rival, o alguien que ataca a los nuestros). Nunca a los nuestros ni a alguien neutral.\n"
@@ -892,7 +892,7 @@ ESTRATEGA = {
            "Si el material no da una forma honesta de pegarle a un rival (por ejemplo, la noticia solo perjudica a los nuestros y "
            "ningún hecho la da vuelta), poné \"viable\": false. Devolvé SOLO JSON: {\"viable\": true|false, \"blanco\": \"\", "
            "\"hecho\": \"\", \"chicana\": \"\", \"tesis\": \"\", \"neutral_si\": \"\", \"motivo\": \"<si no es viable>\"}\n\n"
-           "IDEA:\n%(idea)s\n\nMATERIAL DE ESTA IDEA:\n%(mat)s"),
+           "%(aprendido)s\n\nIDEA:\n%(idea)s\n\nMATERIAL DE ESTA IDEA:\n%(mat)s"),
 }
 
 
@@ -918,7 +918,8 @@ def _estratega(c, p, mats, idea):
     """El contrato de ángulo de la idea (dict), o None si la IA no respondió (se escribe igual, como antes)."""
     en = p["idioma"] == "en"
     pr = ESTRATEGA["en" if en else "es"] % {"n": p["nombre"], "pub": p["publico"], "riv": p["rival"],
-                                             "idea": json.dumps(idea, ensure_ascii=False)[:3000], "mat": _material_de_idea(mats, idea)}
+                                             "idea": json.dumps(idea, ensure_ascii=False)[:3000], "mat": _material_de_idea(mats, idea),
+                                             "aprendido": mats.get("_angulos") or ""}
     try:
         r = ia.json_(c, pr, tipo="rapido", temperatura=0.4)
         r = r[0] if isinstance(r, tuple) else r
@@ -938,6 +939,76 @@ def _contrato_txt(k, en):
     return ("ÁNGULO YA DECIDIDO POR EL ESTRATEGA (innegociable; todo el guion sirve a esto):\n"
             "- Le pegamos a: %s\n- Con este hecho verificado: %s\n- La chicana: %s\n- Nuestra postura: %s\n- NO escribas la versión neutral: %s"
             % (k.get("blanco"), k.get("hecho"), k.get("chicana"), k.get("tesis"), k.get("neutral_si")))
+
+
+# 13/12 (dueño: "esa estrategia aplicala al resto, por ejemplo a las imágenes"): la imagen de cada bloque la decide un
+# DIRECTOR DE ARTE sobre el guion ya aprobado, sabiendo qué puede y qué no puede la IA de imágenes. Antes la elegía el
+# guionista entre cien reglas y la verificación descartaba muchas (muestra de Massie: 7 imágenes descartadas, ~10 minutos).
+DIRECTOR = {
+    "en": ("You are the art director of %(n)s, a partisan short-video channel. The script below is approved. Decide the IMAGE of "
+           "each non-clip block so the viewer feels the jab. The angle: we hit %(blanco)s · %(chicana)s.\n"
+           "RULES (the image tools only manage this):\n"
+           "- The HOOK block (index 0) shows the face of the person it talks about: 'persona' = their slug (lowercase-hyphen full "
+           "name, e.g. 'gavin-newsom'), plus 'lugar'.\n"
+           "- A block that names a real person: 'persona' = that slug, 'lugar' = a background WITHOUT people (e.g. 'us senate chamber "
+           "empty'). If it criticizes someone else, 'persona2' = the criticized one.\n"
+           "- A block without a person: 'escena' = ONE concrete photographable thing, hyperrealistic, with NO people, NO faces, NO flags, "
+           "NO maps, NO text/letters/signs, NO logos (the image AI draws those wrong and the check rejects them). Best: a physical "
+           "metaphor of the jab (e.g. 'empty gas pump nozzle on dry asphalt'), and 'objeto' = that one object.\n"
+           "- Never abstract or 'concept art'. Never a generic 'politicians debating'. Each image shows what THAT block says.\n"
+           "Return ONLY JSON: {\"imagenes\": [{\"i\": <block index>, \"imagen\": {\"persona\": \"\", \"persona2\": \"\", "
+           "\"lugar\": \"\", \"escena\": \"\", \"objeto\": \"\"}}]}\n\nBLOCKS:\n%(bloques)s"),
+    "es": ("Sos el director de arte de %(n)s, un canal partidario de video corto. El guion de abajo ya está aprobado. Decidí la "
+           "IMAGEN de cada bloque que no es clip para que se sienta la chicana. El ángulo: le pegamos a %(blanco)s · %(chicana)s.\n"
+           "REGLAS (es lo único que las herramientas de imagen hacen bien):\n"
+           "- El GANCHO (bloque 0) muestra la cara de la persona de la que habla: 'persona' = su slug (nombre completo en minúsculas "
+           "con guiones, ej. 'axel-kicillof'), y 'lugar'.\n"
+           "- Un bloque que nombra a una persona real: 'persona' = ese slug, 'lugar' = un fondo SIN gente (en inglés, ej. 'argentine "
+           "congress chamber empty'). Si critica a otro, 'persona2' = el criticado.\n"
+           "- Un bloque sin persona: 'escena' (en inglés) = UNA cosa concreta y fotografiable, hiperrealista, SIN gente, SIN caras, SIN "
+           "banderas, SIN mapas, SIN textos ni carteles, SIN logos (la IA de imágenes los dibuja mal y la verificación los rechaza). "
+           "Lo mejor: una metáfora física de la chicana (ej. 'empty shopping cart in a supermarket aisle'), y 'objeto' = ese objeto.\n"
+           "- Nunca abstracto ni 'arte conceptual'. Nunca 'políticos debatiendo' genérico. Cada imagen muestra lo que dice ESE bloque.\n"
+           "Devolvé SOLO JSON: {\"imagenes\": [{\"i\": <índice del bloque>, \"imagen\": {\"persona\": \"\", \"persona2\": \"\", "
+           "\"lugar\": \"\", \"escena\": \"\", \"objeto\": \"\"}}]}\n\nBLOQUES:\n%(bloques)s"),
+}
+
+
+def direccion_de_arte(c, p, g, contrato=None):
+    """Reemplaza la imagen de cada bloque (no clip) por la del director de arte. Si la IA no responde, quedan las del guionista."""
+    en = p["idioma"] == "en"
+    beats = g.get("beats") or []
+    bloques = "\n".join("[%d] (%s) %s" % (i, b.get("visual"), b.get("voz") or "") for i, b in enumerate(beats) if b.get("visual") != "clip")
+    k = contrato or {}
+    try:
+        r = ia.json_(c, DIRECTOR["en" if en else "es"] % {"n": p["nombre"], "blanco": k.get("blanco") or "-",
+                                                          "chicana": k.get("chicana") or "-", "bloques": bloques}, tipo="rapido", temperatura=0.5)
+        r = r[0] if isinstance(r, tuple) else r
+    except Exception as e:
+        log("Director de arte no disponible (%s): quedan las imágenes del guionista" % str(e)[:100])
+        return 0
+    n = 0
+    for x in (r.get("imagenes") if isinstance(r, dict) else None) or []:
+        try:
+            i = int(x.get("i"))
+        except (TypeError, ValueError, AttributeError):
+            continue
+        im = x.get("imagen")
+        if not (0 <= i < len(beats)) or beats[i].get("visual") == "clip" or not isinstance(im, dict):
+            continue
+        nueva = {kk: str(v).strip() for kk, v in im.items() if kk in ("persona", "persona2", "lugar", "escena", "objeto", "choque") and str(v or "").strip()}
+        if not (nueva.get("persona") or nueva.get("escena")):
+            continue
+        if nueva.get("persona") and not nueva.get("lugar"):
+            nueva["lugar"] = ((beats[i].get("imagen") or {}).get("lugar") or "")
+        viejo = beats[i].get("imagen") if isinstance(beats[i].get("imagen"), dict) else {}
+        if viejo.get("choque") and "choque" not in nueva:
+            nueva["choque"] = viejo["choque"]
+        beats[i]["imagen"] = nueva
+        n += 1
+    if n:
+        log("🎨 Dirección de arte: %d bloques con imagen decidida sobre el ángulo" % n)
+    return n
 
 
 def _escribir(c, p, mats, idea, jefe, adn, mem, dur, problemas=None, previo=None, contrato=None):
@@ -1533,6 +1604,10 @@ def escribir(c, est, forzar_formato=None, prioridad=None):
                        "ganchos": [r.get("gancho", "") for r in ult]}
     dur = tuple(((c.get("fx") or {}).get("palabras") or {}).get(p["idioma"], [70, 135] if p["idioma"] == "es" else [65, 125]))
     adn = aprender.adn_para_el_prompt(est, p["idioma"])
+    try:
+        mats["_angulos"] = aprender.angulos_para_el_estratega(est, p["idioma"])
+    except Exception as e:
+        log("Ángulos aprendidos no disponibles:", str(e)[:100])
     mem = memoria.para_el_prompt(p["idioma"])
     estructura = None
     if mats.get("estructuras"):
@@ -1622,6 +1697,7 @@ def escribir(c, est, forzar_formato=None, prioridad=None):
             if not problemas:
                 if contrato:
                     g["angulo"] = {k: contrato.get(k) for k in ("blanco", "hecho", "chicana", "tesis")}
+                direccion_de_arte(c, p, g, contrato)
                 g["pos_clip"] = pos_clip_real(g)
                 if mats.get("_pos_clip") and g["pos_clip"] and g["pos_clip"] != mats["_pos_clip"]:
                     log("📍 Se pidió la cita en %s y quedó en %s: se aprende de donde quedó" % (mats["_pos_clip"], g["pos_clip"]))
