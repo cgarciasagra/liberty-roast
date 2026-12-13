@@ -1056,8 +1056,15 @@ def _escribir(c, p, mats, idea, jefe, adn, mem, dur, problemas=None, previo=None
 _NUM = re.compile(r"(?<![\w])(\d{1,3}(?:[.,]\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?)\s*(%|por ciento|percent)?")
 
 
+# 13/12 (muestra de Vara perdida): "AM 750", "Radio 10", "G20", "F-35", "Covid-19" son NOMBRES, no cifras: el verificador
+# los tomaba como números inventados ("el número 750 no está en el material") y como "demasiadas cifras habladas".
+_NOMBRE_CON_NUM = re.compile(r"\b(?:AM|FM|Radio|Canal|Channel|Cadena|Fox|TV|C|G|F|B|Agenda|Covid|COVID|Air Force|Título|Title|"
+                             r"Artículo|Article|Ley|Bill|Prop|Proposition|Section|Sección)[\s-]?\d+(?:[.,]\d+)*\b")
+
+
 def _nums(t):
     out = set()
+    t = _NOMBRE_CON_NUM.sub(" ", t or "")
     for m in _NUM.finditer(t or ""):
         x = m.group(1)
         if re.match(r"^\d{1,3}([.,]\d{3})+$", x) and not re.match(r"^\d{1,3},\d{1,2}$", x):
@@ -1534,14 +1541,53 @@ CORRECTOR = {
            "demás, está bien:\n%(pr)s\n\nArreglá SOLO eso con el cambio más chico posible: no reescribas, no cambies el ángulo, "
            "el gancho ni las chicanas que no estén en la lista. Reglas: un número o dato que no está en el MATERIAL se saca o se "
            "dice sin el número (nunca inventes otro); si falta presentar a alguien o nombrar a alguien, agregá su apellido o "
-           "quién es en pocas palabras; respetá los largos que pide el problema. Devolvé el guion COMPLETO en el mismo JSON.\n\n"
+           "quién es en pocas palabras; respetá los largos que pide el problema. El TONO no se toca: somos un canal PARTIDARIO; "
+           "dejá la postura, las chicanas y la ironía exactamente como están, nunca las suavices ni las vuelvas neutrales. "
+           "Devolvé el guion COMPLETO en el mismo JSON.\n\n"
            "MATERIAL:\n%(m)s\n\nGUION:\n%(g)s"),
     "en": ("You are the COPY EDITOR of %(n)s's writers' room. The checker found these problems in a script that is otherwise fine:\n"
            "%(pr)s\n\nFix ONLY that with the smallest possible change: do not rewrite, do not change the angle, the hook or the jabs "
            "that are not on the list. Rules: a number or fact that is not in the MATERIAL is removed or said without the number (never "
            "invent another); if someone must be introduced or named, add their last name or who they are in a few words; keep the "
-           "lengths the problem asks for. Return the COMPLETE script in the same JSON.\n\nMATERIAL:\n%(m)s\n\nSCRIPT:\n%(g)s"),
+           "lengths the problem asks for. The TONE is untouchable: we are a PARTISAN channel; keep the stance, the jabs and the irony "
+           "exactly as they are, never soften or neutralize them. Return the COMPLETE script in the same JSON.\n\nMATERIAL:\n%(m)s\n\nSCRIPT:\n%(g)s"),
 }
+
+
+DAR_POSTURA = {
+    "es": ("Sos el EDITOR DE POSTURA de %(n)s, un canal PARTIDARIO. Este guion se rechazó por tibio:\n%(pr)s\n\nÁNGULO ACORDADO: "
+           "%(ang)s\n\nReescribí SOLO lo que se dice (voz) y los textos en pantalla de los bloques que NO son clip, para que tome "
+           "partido claro y le pegue al blanco con la chicana: nada de 'unos dicen / otros dicen', 'debate', 'polémica' ni tono de "
+           "agencia; ironía y remate filoso. Mismos hechos y números (nunca inventes), mismos bloques en el mismo orden, mismo "
+           "largo (±10 %%%%), los clips y las citas no se tocan. Devolvé el guion COMPLETO en el mismo JSON.\n\nGUION:\n%(g)s"),
+    "en": ("You are the STANCE EDITOR of %(n)s, a PARTISAN channel. This script was rejected for being lukewarm:\n%(pr)s\n\n"
+           "AGREED ANGLE: %(ang)s\n\nRewrite ONLY the spoken lines (voz) and on-screen texts of the blocks that are NOT clips so it "
+           "clearly takes a side and hits the target with the jab: no 'supporters say / critics say', 'debate', 'controversy' or "
+           "wire-service tone; irony and a sharp punchline. Same facts and numbers (never invent), same blocks in the same order, "
+           "same length (±10 %%%%), clips and quotes untouched. Return the COMPLETE script in the same JSON.\n\nSCRIPT:\n%(g)s"),
+}
+
+
+def dar_postura(c, p, g, problemas, contrato=None):
+    """13/12 (muestra de Vara: el guion salía tibio y se tiraba entero): decidir → hacer → revisar → CORREGIR también la
+    postura. Un editor reescribe solo el tono de lo que se dice (no los hechos ni la estructura) y se vuelve a revisar."""
+    en = p["idioma"] == "en"
+    k = contrato or {}
+    ang = " · ".join("%s: %s" % (x, k.get(x)) for x in ("blanco", "hecho", "chicana", "tesis") if k.get(x)) or "-"
+    try:
+        r = ia.json_(c, (DAR_POSTURA["en" if en else "es"] % {"n": p["nombre"], "pr": "\n".join(problemas[:3]), "ang": ang,
+                                                               "g": json.dumps(g, ensure_ascii=False)[:12000]}).replace("%%", "%"),
+                     tipo="rapido", temperatura=0.5)
+        r = r[0] if isinstance(r, tuple) else r
+    except Exception as e:
+        log("Editor de postura no disponible:", str(e)[:120])
+        return None
+    if not isinstance(r, dict) or not isinstance(r.get("beats"), list) or len(r["beats"]) != len(g.get("beats") or []):
+        return None
+    for a, b in zip(g["beats"], r["beats"]):      # los clips y las citas no se tocan nunca
+        if a.get("visual") == "clip" and isinstance(b, dict):
+            b.clear(); b.update(a)
+    return r
 
 
 def corregir(c, p, g, problemas, mats):
@@ -1746,6 +1792,15 @@ def escribir(c, est, forzar_formato=None, prioridad=None):
                 problemas = []      # un gancho mejorable o el largo apenas corrido no tumban un reel que pasó los demás controles
             if not problemas:
                 problemas = revision_postura(c, p, g, contrato)
+                if problemas:      # 13/12: tibio → lo reescribe el editor de postura (solo el tono) y se vuelve a revisar
+                    g3 = dar_postura(c, p, g, problemas, contrato)
+                    if g3 is not None:
+                        p3 = verificar(g3, mats, c, p, dur)
+                        if not p3 or all(_blando(x, g3, mats, dur) for x in p3):
+                            p3 = revision_postura(c, p, g3, contrato)
+                            if not p3:
+                                log("🩹 Editor de postura: el guion tibio ahora toma partido")
+                                g, problemas = g3, []
             if not problemas:
                 problemas = revision_legal(c, p, g, mats)
             if not problemas:

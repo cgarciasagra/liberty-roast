@@ -45,6 +45,15 @@ def proximo_horario(c, est):
             return dt.strftime("%H:%M"), max(dt, ahora() + datetime.timedelta(minutes=10))
     except Exception as e:
         log("Rescate no revisado:", str(e)[:120])
+    try:   # 13/12: horario que GitHub dejó pasar (arrancó tarde) → se recupera ya, sale apenas esté listo
+        from . import agenda
+        at = agenda.atrasado(c, est)
+        if at:
+            h, dt = at
+            log("Recupero el horario de las %s: la tarea programada arrancó tarde y quedó sin reel" % h)
+            return h, max(dt, ahora() + datetime.timedelta(minutes=10))
+    except Exception as e:
+        log("Horarios atrasados no revisados:", str(e)[:120])
     ocupados = {r["programado"][:16] for r in est["reels"].values() if r["estado"] in ("pendiente", "aprobado", "publicado")}
     base = ahora() + datetime.timedelta(minutes=25)
     for dias in range(2):
@@ -1039,7 +1048,8 @@ def main():
         hora, dt = proximo_horario(c, est)
         if not hora:
             log("No hay horarios libres en las próximas horas."); return None
-        if (dt - ahora()).total_seconds() > 2 * 3600:
+        from .agenda import TOPE_HORAS
+        if (dt - ahora()).total_seconds() > TOPE_HORAS * 3600:
             log("El próximo horario (%s) está lejos: lo produzco más tarde, con noticias más frescas." % dt.strftime("%d/%m %H:%M")); return None
     from . import voz as voz_mod
     try:

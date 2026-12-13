@@ -101,6 +101,54 @@ def rescate(c, est):
             return slot, desde_iso(r["programado"])
     return None
 
+ATRASO_MAX = 100    # 13/12 (día sin reels): GitHub arrancó las tareas programadas hasta 1 h 30 tarde y el horario se perdía
+TOPE_HORAS = 3      # se produce hasta 3 h antes (antes 2): un hueco de GitHub de 3 h ya no deja un horario sin reel
+
+
+def _cerca(fechas, dt, antes_min, despues_min):
+    return any(-antes_min * 60 <= (f - dt).total_seconds() <= despues_min * 60 for f in fechas)
+
+
+def atrasado(c, est):
+    """(hora, dt) de un horario de HOY que pasó hace menos de ATRASO_MAX minutos (o está a menos de 25) y quedó sin reel
+    porque la tarea programada arrancó tarde. Se recupera: se produce ya y sale apenas esté listo. None si no hace falta.
+    No recupera si ya hay un reel cerca de ese horario (pendiente, aprobado o publicado), para no salir dos pegados."""
+    h = ahora()
+    fechas = []
+    for r in est.get("reels", {}).values():
+        if r.get("estado") in ("pendiente", "aprobado", "publicado") and r.get("programado"):
+            try:
+                fechas.append(desde_iso(r["programado"]))
+            except Exception:
+                pass
+    for hr in horarios_activos(c, est):
+        hh, mm = map(int, hr.split(":"))
+        dt = h.replace(hour=hh, minute=mm, second=0, microsecond=0)
+        falta = (dt - h).total_seconds()
+        if -ATRASO_MAX * 60 <= falta < 25 * 60 and not _cerca(fechas, dt, 60, ATRASO_MAX + 60):
+            return hr, dt
+    return None
+
+
+def placa_atrasada(c, est):
+    """Lo mismo para las placas (13/12: la de las 10:30 se perdió porque la tarea arrancó 1 h 25 tarde)."""
+    h = ahora()
+    fechas = []
+    for x in est.get("placas", {}).values():
+        if x.get("estado") not in ("descartado", "borrado", "error", "muestra") and x.get("programado"):
+            try:
+                fechas.append(desde_iso(x["programado"]))
+            except Exception:
+                pass
+    for hr in c.get("placas", {}).get("horarios", []):
+        hh, mm = map(int, hr.split(":"))
+        dt = h.replace(hour=hh, minute=mm, second=0, microsecond=0)
+        falta = (dt - h).total_seconds()
+        if -ATRASO_MAX * 60 <= falta < 20 * 60 and not _cerca(fechas, dt, 60, ATRASO_MAX + 60):
+            return hr, dt
+    return None
+
+
 def hace_falta(c=None, est=None):
     c, est = c or cfg(), est or leer_estado()
     if c.get("pausado"):
@@ -114,8 +162,14 @@ def hace_falta(c=None, est=None):
             return True, "un descarte de último momento dejó vacío un horario: produzco el reemplazo ya"
     except Exception as e:
         log("Agenda: no pude revisar los rescates:", str(e)[:120])
+    try:
+        at = atrasado(c, est)
+        if at:
+            return True, "el horario de las %s quedó sin reel (GitHub arrancó tarde): lo recupero ya" % at[0]
+    except Exception as e:
+        log("Agenda: no pude revisar horarios atrasados:", str(e)[:120])
     ocupados = {r["programado"][:16] for r in est.get("reels", {}).values() if r.get("estado") in ("pendiente", "aprobado", "publicado")}
-    base, tope = ahora() + datetime.timedelta(minutes=25), ahora() + datetime.timedelta(hours=2)
+    base, tope = ahora() + datetime.timedelta(minutes=25), ahora() + datetime.timedelta(hours=TOPE_HORAS)
     for dias in range(2):
         d = (ahora() + datetime.timedelta(days=dias)).date()
         for h in horarios_activos(c, est):
@@ -137,8 +191,14 @@ def placa_falta(c=None, est=None):
     for h in P.get("horarios", []):
         hh, mm = map(int, h.split(":"))
         d = ahora().replace(hour=hh, minute=mm, second=0, microsecond=0)
-        if ahora() + datetime.timedelta(minutes=25) <= d <= ahora() + datetime.timedelta(hours=2, minutes=30) and iso(d)[:16] not in ocupados:
+        if ahora() + datetime.timedelta(minutes=25) <= d <= ahora() + datetime.timedelta(hours=TOPE_HORAS) and iso(d)[:16] not in ocupados:
             return True, "placa de las %s sin armar" % h
+    try:
+        at = placa_atrasada(c, est)
+        if at:
+            return True, "la placa de las %s quedó sin armar (GitHub arrancó tarde): la recupero ya" % at[0]
+    except Exception as e:
+        log("Agenda: no pude revisar placas atrasadas:", str(e)[:120])
     return False, "placas al día"
 
 

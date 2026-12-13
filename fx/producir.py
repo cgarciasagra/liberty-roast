@@ -168,7 +168,8 @@ def main():
         hora, dt = vp.proximo_horario(c, est)
         if not hora:
             log("No hay horarios libres en las próximas horas."); return None
-        if (dt - ahora()).total_seconds() > 2 * 3600:
+        from vl.agenda import TOPE_HORAS
+        if (dt - ahora()).total_seconds() > TOPE_HORAS * 3600:
             log("El próximo horario (%s) está lejos: lo produzco más tarde, con material más fresco." % dt.strftime("%d/%m %H:%M")); return None
     try:
         rid = producir_uno(c, est, hora, dt, muestra=(arg == "muestra"))

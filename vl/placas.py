@@ -90,13 +90,17 @@ def _dar_postura(c, p, k, prob):
     lleva la postura (título, opciones, pregunta, texto) con el ángulo acordado, sin tocar los hechos."""
     en = _ingles()
     ang = ("blanco: %s · hecho: %s · chicana: %s · tesis: %s" % (k.get("blanco"), k.get("hecho"), k.get("chicana"), k.get("tesis"))) if k else "-"
-    pr = (("You are the STANCE EDITOR of a partisan page (%s). This image post was rejected for being neutral:\n%s\n\nAGREED ANGLE: %s\n\n"
+    pr = (("You are the STANCE EDITOR of a partisan page (%s). This image post was rejected for:\n%s\n\nAGREED ANGLE: %s\n\n"
+           "Fix EVERY listed problem with the smallest change (word limits: cut; a claim or attribution that is not in the news: remove "
+           "it; the first sentence must name a known protagonist) and make sure it takes our side. "
            "Rewrite ONLY the fields that carry the stance (contexto, titulo, titular, frase, opcion_a, opcion_b, pregunta, caption) so it "
            "clearly takes our side and hits the target with the jab: title = our stance or the jab, never 'supporters say / critics say'; "
            "versus options are LOADED (ours sounds right, the rival's sounds bad); the question is either-or and loaded; the caption's "
            "first line takes our side. Keep the same facts and numbers (never invent), the same tipo and the same lengths. "
            "Return the COMPLETE post in the same JSON.\n\nPOST:\n%s") if en else
-          ("Sos el EDITOR DE POSTURA de una página partidaria (%s). Esta placa se rechazó por neutral:\n%s\n\nÁNGULO ACORDADO: %s\n\n"
+          ("Sos el EDITOR DE POSTURA de una página partidaria (%s). Esta placa se rechazó por:\n%s\n\nÁNGULO ACORDADO: %s\n\n"
+           "Arreglá CADA problema de la lista con el cambio más chico (límites de palabras: recortá; algo atribuido a alguien que no "
+           "está en la noticia: sacalo; la primera frase nombra a un protagonista conocido) y asegurate de que tome partido. "
            "Reescribí SOLO los campos que llevan la postura (contexto, titulo, titular, frase, opcion_a, opcion_b, pregunta, caption) para "
            "que tome partido claro y le pegue al blanco con la chicana: título = nuestra postura o la chicana, nunca 'unos dicen / otros "
            "dicen'; las opciones de un versus van CARGADAS (la nuestra suena bien, la del rival suena mal); la pregunta es de A o B y "
@@ -399,13 +403,13 @@ def escribir(est, cands, tipo, c):
         prob = verificar(p, n, c)
         if not prob:
             prob = _postura(c, p, k)
-            if prob:          # 13/12: tibia → la reescribe el editor de postura (no el mismo redactor) y se vuelve a revisar
-                p2 = _dar_postura(c, p, k, prob)
-                if p2 is not None:
-                    prob2 = verificar(p2, n, c) or _postura(c, p2, k)
-                    if not prob2:
-                        log("🩹 Editor de postura: la placa tibia ahora toma partido")
-                        p, prob = p2, []
+        if prob:          # 13/12: con problemas (detalles o tibia) → la corrige el editor (no el mismo redactor) y se vuelve a revisar
+            p2 = _dar_postura(c, p, k, prob)
+            if p2 is not None:
+                prob2 = verificar(p2, n, c) or _postura(c, p2, k)
+                if not prob2:
+                    log("🩹 Editor de placas: corregida sin escribirla de nuevo (%s)" % prob[0][:80])
+                    p, prob = p2, []
         if not prob:
             try:   # 11/12 (dueño): un insulto no descarta la placa: va tachado (r**a)
                 from . import insultos
@@ -795,6 +799,15 @@ def producir(prueba=False, muestra=False, ya=False):
             d = ahora().replace(hour=hh, minute=mm, second=0, microsecond=0)
             if ahora() + datetime.timedelta(minutes=20) <= d <= ahora() + datetime.timedelta(hours=3) and iso(d)[:16] not in ocupados:
                 hora, dt = h, d; break
+        if not hora and not ya:    # 13/12: la placa que GitHub dejó pasar (arrancó tarde) se recupera y sale en 10 minutos
+            try:
+                from . import agenda
+                at = agenda.placa_atrasada(c, est)
+                if at:
+                    hora, dt = at[0], max(at[1], (ahora() + datetime.timedelta(minutes=10)).replace(second=0, microsecond=0))
+                    log("Recupero la placa de las %s: la tarea programada arrancó tarde" % at[0])
+            except Exception as e:
+                log("Placas atrasadas no revisadas:", str(e)[:120])
         if not hora:
             log("No hay horario de placa en las próximas 3 horas."); return None
         datos = leer_json(NOTICIAS, {"items": []})
