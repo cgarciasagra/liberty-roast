@@ -432,6 +432,11 @@ RETENCION_ES = """CÓMO SE GANA LA RETENCIÓN (esto es lo que separa 300 vistas 
   · Acusación concreta y verdadera: "Te mintió en vivo y lo grabamos."
 - BUCLE ABIERTO: en los primeros 3 segundos abrí una pregunta que recién se cierra al final ("y lo mejor es lo que pasó después").
 - ESCALADA: cada bloque sube la apuesta (escena → choque → giro → remate). Si un bloque no suma tensión, se borra.
+- UN SOLO MOTOR: elegí UNO que sirva a este material (choque con el audio del rival, contradicción de datos, escena con
+  consecuencia o giro irónico) y armá todo alrededor. Meter todos los recursos juntos rompe el ritmo y suena a fórmula.
+- QUE NO SUENE A PLANTILLA: no repitas conectores, muletillas ni la misma estructura de frase dentro del guion; mezclá
+  frases muy cortas con alguna más larga, como habla una persona. Las fórmulas de gancho son ejemplos, no moldes para copiar.
+- NO EXPLIQUES EL CHISTE: soltá la ironía y seguí. Si después del golpe viene "o sea..." o "es decir...", se borra.
 PSICOLOGÍA (por qué alguien NO desliza):
 - CURIOSIDAD: el cerebro no tolera una pregunta abierta. Prometé algo concreto y pagalo recién al final.
 - HISTORIAS, NO ESTADÍSTICAS: una persona en una escena (un jubilado en la fila, Kicillof en un acto, Duggan al aire) pega
@@ -470,6 +475,11 @@ RETENCION_EN = """HOW RETENTION IS WON (this is what separates 300 views from 30
   · Concrete, true accusation: "He said it live. We have the tape."
 - OPEN LOOP: in the first 3 seconds open a question that only closes at the end ("and it gets worse").
 - ESCALATION: every block raises the stakes (fact → hypocrisy → punchline). If a block adds no tension, cut it.
+- ONE ENGINE: pick ONE that fits this material (clash with the rival's audio, contradiction in the facts, a scene with
+  consequences, or an ironic twist) and build everything around it. Stacking every device kills the rhythm and sounds canned.
+- NO TEMPLATE FEEL: never repeat connectors, filler words or the same sentence shape within the script; mix very short
+  lines with a longer one, like a real person talks. The hook formulas are examples, not molds to copy.
+- DON'T EXPLAIN THE JOKE: land the irony and move on. If the jab is followed by "in other words..." or "basically...", cut it.
 - RECEIPTS: when we have the rival's real audio, let them hang themselves with their own voice. Then the answer with ONE fact.
 - PUNCHLINE: the last line is the sharpest; short, strongest word last.
 - LOOP: the last line connects back to the first one so people rewatch.
