@@ -993,12 +993,25 @@ TIBIO_ES = (r"\bseg[uú]n (reportes|informes|fuentes|medios|la prensa|infobae|cl
             r"\breportes? de prensa\b", r"\bgenera (debate|pol[eé]mica|posturas)\b", r"\bqu[eé] impacto (tendr[aá]|tiene|tienen|podr[ií]a)",
             r"\bdiversas opiniones\b", r"\bse(ñ|n)alan que\b", r"\bse pronunci[oó] (sobre|tras)\b", r"\brepudi[oó] (los hechos|lo ocurrido)\b")
 
+# 13/12: lo mismo en inglés (la 2ª muestra de Roasted salió "neutral": "sparks debate", "critics argue… supporters maintain").
+TIBIO_EN = (r"\b(continues? to |)sparks? (debate|controversy|discussion)", r"\breflect(s|ing) (the |)broader debates?",
+            r"\bcritics (argue|say|claim)\b.*\bsupporters (argue|say|maintain|claim)", r"\bsupporters (argue|maintain|say)\b",
+            r"\bdivided (viewpoints|opinions)\b", r"\bcontrasting (approaches|views)\b", r"\bongoing (dialogue|debate|discussion)\b",
+            r"\baccording to (reports|sources|media)\b", r"\breiterated (her|his|their) position\b", r"\bhighlighting (the |)ongoing\b",
+            r"\bboth sides\b", r"\bremains to be seen\b", r"\bmixed reactions\b")
 
-def _tibio(g):
-    todo = norm(" ".join(str(b.get("voz") or "") + " " + str(b.get("pantalla") or "") for b in (g.get("beats") or [])[:4]))
-    for pat in TIBIO_ES:
+
+def _tibio(g, en=False):
+    beats = (g.get("beats") or []) if en else (g.get("beats") or [])[:4]
+    todo = norm(" ".join(str(b.get("voz") or "") + " " + str(b.get("pantalla") or "") for b in beats) +
+                (" " + str(g.get("caption") or "") if en else ""))
+    for pat in (TIBIO_EN if en else TIBIO_ES):
         m = re.search(norm(pat), todo)
         if m:
+            if en:
+                return ("Wire-service tone ('%s'): we are a PARTISAN channel, not a news outlet. Take a side against the Democrats/"
+                        "the left with a jab: flip what they said with irony or a fact that contradicts it, so they react. "
+                        "Never 'both sides', never 'critics argue / supporters maintain'." % m.group(0))
             return ("Tono de agencia ('%s'): somos un canal PARTIDARIO, no informativo. Tomá partido con chicana: dalo vuelta "
                     "con ironía o con un dato que lo contradiga, para que el opositor reaccione." % m.group(0))
     return None
@@ -1079,10 +1092,9 @@ def verificar(g, mats, c, p, dur):
     if beats[0].get("visual") != "gancho":
         beats[0]["visual"] = "gancho"
     _nombrar_en_gancho(beats[0], en)
-    if not en:
-        t = _tibio(g)
-        if t:
-            pr.append(t)
+    t = _tibio(g, en)      # 13/12: también en inglés (Roasted)
+    if t:
+        pr.append(t)
     if len((beats[0].get("voz") or "").split()) > 14:
         pr.append("the spoken hook is too long: max 12 words" if en else "el gancho hablado es largo: máximo 12 palabras")
     if len((beats[0].get("pantalla") or "").split()) > 8:

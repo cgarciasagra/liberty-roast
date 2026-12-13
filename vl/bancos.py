@@ -143,11 +143,22 @@ def es_la_persona(im, nombre):
         buf = BytesIO()
         x = im.copy(); x.thumbnail((768, 768)); x.convert("RGB").save(buf, "JPEG", quality=85)
         datos = base64.b64encode(buf.getvalue()).decode()
-        pedido = ("¿Esta foto muestra claramente a %s (figura pública ARGENTINA de la política o los medios; ojo con homónimos de otros países)? Si no se ve bien la cara, "
-                  "o es otra persona, o es un cartel, un dibujo o un grupo donde no se distingue, respondé NO. Respondé solo SI o NO." % nombre)
+        refs = referencias(nombre)
+        if refs:      # 13/12 (dueño): se coteja contra fotos de referencia de esa persona, no solo contra lo que "sabe" la IA
+            pedido = ("La PRIMERA foto es la que queremos usar. Las otras %d son fotos de REFERENCIA de %s (de Wikipedia/Wikidata). "
+                      "Compará la CARA (rasgos, forma de la cara, ojos, nariz, boca, orejas, línea del pelo), no la ropa ni el fondo. "
+                      "¿La primera foto muestra claramente a la MISMA persona? Si no se ve bien la cara, si es otra persona parecida, "
+                      "un cartel, un dibujo o un grupo donde no se distingue, respondé NO. Respondé solo SI o NO." % (len(refs), nombre))
+        else:
+            from fx import canal
+            pais = {"us": "de EE.UU.", "ar": "ARGENTINA"}.get(canal.pais(cfg()), "")
+            pedido = ("¿Esta foto muestra claramente a %s (figura pública %s de la política o los medios; ojo con homónimos de otros países)? Si no se ve bien la cara, "
+                      "o es otra persona, o es un cartel, un dibujo o un grupo donde no se distingue, respondé NO. Respondé solo SI o NO." % (nombre, pais))
+        partes = [{"inlineData": {"mimeType": "image/jpeg", "data": datos}}] + \
+                 [{"inlineData": {"mimeType": "image/jpeg", "data": x}} for x in refs] + [{"text": pedido}]
         for modelo in cfg()["ia"]["modelos_gemini"][:3]:
             r = requests.post("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo,
-                              json={"contents": [{"parts": [{"inlineData": {"mimeType": "image/jpeg", "data": datos}}, {"text": pedido}]}],
+                              json={"contents": [{"parts": partes}],
                                     "generationConfig": {"temperature": 0}},
                               headers={"x-goog-api-key": key}, timeout=60)
             if r.status_code != 200:
@@ -157,6 +168,60 @@ def es_la_persona(im, nombre):
     except Exception as e:
         log("No pude verificar la foto de %s: %s" % (nombre, str(e)[:100]))
     return None
+
+
+_REFS = {}
+
+
+def referencias(nombre, n=2):
+    """13/12 (dueño: "las imágenes deben ser cotejadas con otras, aunque tengan derechos, solo para corroborarlas; no se puede
+    publicar fotos de alguien que no es"). Fotos de REFERENCIA de una persona para comparar caras: la foto principal de su
+    artículo de Wikipedia y la de Wikidata. Se usan SOLO para comparar (nunca se publican ni se guardan en el repositorio),
+    así que su licencia no importa. Devuelve [jpeg en base64] (hasta n), o [] si no se encontró a esa persona."""
+    if nombre in _REFS:
+        return _REFS[nombre]
+    out, vistos = [], set()
+    try:
+        import base64
+        from io import BytesIO
+        from PIL import Image
+        from fx import canal
+        from .comun import cfg
+        langs = ["en", "es"] if canal.pais(cfg()) == "us" else ["es", "en"]
+        ape = norm(nombre).split()[-1]
+        urls = []
+        for lang in langs:
+            j = requests.get("https://%s.wikipedia.org/w/api.php" % lang, headers=UA, timeout=25,
+                             params={"action": "query", "titles": nombre, "redirects": 1, "prop": "pageimages|pageprops",
+                                     "piprop": "thumbnail|name", "pithumbsize": 500, "format": "json"}).json()
+            for pag in ((j.get("query") or {}).get("pages") or {}).values():
+                if "missing" in pag or ape not in norm(pag.get("title", "")) or "disambiguation" in (pag.get("pageprops") or {}):
+                    continue
+                if pag.get("thumbnail", {}).get("source") and pag.get("pageimage") not in vistos:
+                    urls.append(pag["thumbnail"]["source"]); vistos.add(pag.get("pageimage"))
+                qid = (pag.get("pageprops") or {}).get("wikibase_item")
+                if qid:
+                    w = requests.get("https://www.wikidata.org/w/api.php", headers=UA, timeout=25,
+                                     params={"action": "wbgetclaims", "entity": qid, "property": "P18", "format": "json"}).json()
+                    for cl in (w.get("claims") or {}).get("P18", [])[:2]:
+                        f = ((cl.get("mainsnak") or {}).get("datavalue") or {}).get("value")
+                        if f and f.replace(" ", "_") not in {str(v).replace(" ", "_") for v in vistos}:
+                            urls.append("https://commons.wikimedia.org/wiki/Special:FilePath/%s?width=500" % f.replace(" ", "_"))
+                            vistos.add(f)
+            if len(urls) >= n:
+                break
+        for u in urls[:n]:
+            try:
+                r = requests.get(u, headers=UA, timeout=30)
+                im = Image.open(BytesIO(r.content)).convert("RGB"); im.thumbnail((384, 384))
+                buf = BytesIO(); im.save(buf, "JPEG", quality=82)
+                out.append(base64.b64encode(buf.getvalue()).decode())
+            except Exception:
+                pass
+    except Exception as e:
+        log("Sin fotos de referencia de %s (%s)" % (nombre, str(e)[:100]))
+    _REFS[nombre] = out
+    return out
 
 
 def _wikipedia(q):

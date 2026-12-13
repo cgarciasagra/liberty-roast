@@ -617,7 +617,7 @@ def producir(prueba=False, muestra=False, ya=False):
     else:
         os.environ.pop("VL_PRUEBA", None)
     P = c.get("placas", {})
-    if (c.get("pausado") or not P.get("activo", True)) and not prueba:
+    if (c.get("pausado") or not P.get("activo", True)) and not (prueba or muestra):   # 13/12: las muestras salen aunque el canal esté pausado (nunca se publican)
         log("Placas desactivadas."); return None
     est.setdefault("placas", {})
     if muestra:

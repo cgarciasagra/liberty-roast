@@ -901,11 +901,23 @@ def _mirar(im, cat, texto, clave, c, memo, cuenta):
         ref = _referencia(clave, cat, im)
         if ref:
             partes.append({"inlineData": {"mimeType": "image/jpeg", "data": _b64(ref, 384)}})
+        # 13/12 (dueño: "las imágenes deben ser cotejadas con otras… no se puede publicar fotos de alguien que no es"):
+        # además de la foto propia, fotos de REFERENCIA de Wikipedia/Wikidata (solo para comparar; nunca se publican).
+        from .bancos import referencias
+        externas = referencias(nombre)
+        for x in externas:
+            partes.append({"inlineData": {"mimeType": "image/jpeg", "data": x}})
+        if not ref and not externas:
+            log("🔍 Foto %s: no hay ninguna foto de referencia de %s para cotejar la cara: no se usa" % (im, nombre))
+            return None
+        n_ref = (1 if ref else 0) + len(externas)
         pedido = ("La PRIMERA foto se va a mostrar en un video mientras se habla de %s. %s"
                   "¿La primera foto muestra CLARAMENTE a %s (no a otra persona, no un homónimo, no un cartel ni un dibujo)? "
                   "Además, ¿hay algo ofensivo o de mal gusto (víctimas, desaparecidos, memoriales, muerte, heridos, niños, desnudos), o la foto está espejada o al revés (letras o carteles invertidos)? Si es así, ofensiva=true. "
                   "Respondé SOLO un JSON {\"es\": true|false, \"ofensiva\": true|false, \"motivo\": \"...\"}."
-                  % (nombre, ("La SEGUNDA foto es una foto segura de %s: compará las caras. " % nombre) if ref else "", nombre))
+                  % (nombre, ("Las otras %d fotos son fotos de REFERENCIA seguras de %s: compará la CARA (rasgos, forma de la cara, ojos, "
+                              "nariz, boca, orejas, línea del pelo), no la ropa ni el fondo; si no es la misma cara, es NO. " % (n_ref, nombre)),
+                     nombre))
     else:
         pedido = ("Esta foto se va a mostrar en un video de humor político mientras la voz dice: «%s».\n"
                   "¿La foto ILUSTRA de forma directa y reconocible lo que se dice (la persona, el lugar, el objeto o la situación)? "
