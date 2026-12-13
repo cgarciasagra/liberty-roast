@@ -119,8 +119,11 @@ def token_pagina():
 # ---------------------------------------------------------------------------
 # PUBLICAR
 # ---------------------------------------------------------------------------
-def publicar_instagram(video, caption, token, trial=False, ia=False, thumb_ms=1500, url_publica=None, cover_url=None, estricto=False):
-    """estricto (13/12, prueba de dos ganchos): si Instagram no acepta el reel de prueba, NO se publica como reel normal
+def publicar_instagram(video, caption, token, trial=False, ia=False, thumb_ms=1500, url_publica=None, cover_url=None, estricto=False,
+                       graduar=True):
+    """graduar=False (13/12, gancho B): el reel de prueba NUNCA pasa solo a tus seguidores ni a tu perfil (si rinde bien,
+    Instagram lo "gradúa" y quedarían dos videos casi iguales en tu muro).
+    estricto (13/12, prueba de dos ganchos): si Instagram no acepta el reel de prueba, NO se publica como reel normal
     (sería un segundo reel casi igual en el perfil): se avisa con un error y listo."""
     from .comun import limitar_hashtags
     caption = limitar_hashtags(caption)   # Instagram: máximo 5 hashtags
@@ -135,7 +138,7 @@ def publicar_instagram(video, caption, token, trial=False, ia=False, thumb_ms=15
         params["cover_url"] = cover_url
         params.pop("thumb_offset", None)
     if trial:
-        params["trial_params"] = json.dumps({"graduation_strategy": "SS_PERFORMANCE"})
+        params["trial_params"] = json.dumps({"graduation_strategy": "SS_PERFORMANCE" if graduar else "MANUAL"})
     try:
         cont = llamar("POST", "%s/media" % ig, token, params)
     except ErrorMeta as e:

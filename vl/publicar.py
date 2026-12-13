@@ -556,7 +556,7 @@ def publicar_listos():
                 except Exception:
                     url_b = None
                 rb = meta.publicar_instagram(local_b, r["caption"], tok, trial=True, ia=c["meta"]["marcar_como_ia"], thumb_ms=300,
-                                             url_publica=url_b, cover_url=url_portada, estricto=True)
+                                             url_publica=url_b, cover_url=url_portada, estricto=True, graduar=False)
                 vb.update({"media_id": rb["id"], "permalink": rb.get("permalink"), "publicado": iso()})
                 r["variante_b"] = vb
                 log("🅱️ Gancho B publicado como reel de prueba:", rb.get("permalink"))
