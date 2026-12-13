@@ -1,6 +1,6 @@
 # Lo que aprendió Vara Libertaria
 
-_Actualizado: 13/12/2026 17:04_
+_Actualizado: 13/12/2026 20:43_
 
 **Reels publicados:** 8 · **Reels por día ahora:** 3
 
@@ -8,8 +8,8 @@ _Actualizado: 13/12/2026 17:04_
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| democratas | 6 | 51% |
-| politica | 3 | 50% |
+| democratas | 6 | 63% |
+| politica | 3 | 41% |
 | inmigracion | 1 | 40% |
 | economia | 1 | 40% |
 
@@ -17,70 +17,70 @@ _Actualizado: 13/12/2026 17:04_
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| burla_exagerada | 1 | 54% |
-| dato_frio | 1 | 53% |
-| relato_suspenso | 4 | 51% |
-| ironia_seca | 4 | 42% |
+| burla_exagerada | 1 | 60% |
+| relato_suspenso | 4 | 54% |
+| ironia_seca | 4 | 46% |
+| dato_frio | 1 | 44% |
 | cargada_futbolera | 2 | 40% |
 
 ## Tipo de gancho
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| spoiler | 1 | 53% |
+| pregunta_incomoda | 3 | 58% |
 | mientras_tanto | 2 | 50% |
-| pregunta_incomoda | 3 | 49% |
-| dato_shock | 3 | 46% |
-| te_acordas | 3 | 42% |
+| dato_shock | 3 | 48% |
+| spoiler | 1 | 44% |
+| te_acordas | 3 | 43% |
 
 ## Cierre
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| pregunta_directa | 4 | 54% |
-| eleccion_binaria | 3 | 48% |
-| desafio_dato | 2 | 42% |
+| pregunta_directa | 4 | 59% |
+| eleccion_binaria | 3 | 50% |
 | dedicatoria | 2 | 40% |
+| desafio_dato | 2 | 39% |
 
 ## Duración
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| corto | 6 | 53% |
+| corto | 6 | 67% |
 | medio | 2 | 50% |
-| largo | 11 | 39% |
+| largo | 11 | 35% |
 
 ## Horarios
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| 22:30 | 3 | 54% |
-| 23:30 | 6 | 53% |
-| 20:00 | 2 | 52% |
+| 22:30 | 3 | 60% |
+| 20:00 | 2 | 54% |
+| 14:30 | 5 | 52% |
 | 10:00 | 4 | 50% |
-| 14:30 | 5 | 44% |
+| 23:30 | 6 | 44% |
 
 ## Voz
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| gemini:Puck | 5 | 57% |
-| gemini:Fenrir | 3 | 51% |
+| gemini:Puck | 5 | 68% |
+| gemini:Alnilam | 9 | 54% |
 | gemini:Orus | 0 | 50% |
 | gemini:Sadachbia | 1 | 50% |
-| gemini:Alnilam | 9 | 45% |
-| gemini:Charon | 3 | 42% |
+| gemini:Charon | 3 | 43% |
+| gemini:Fenrir | 3 | 43% |
 
 ## Estilo visual
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| diario | 3 | 54% |
+| diario | 3 | 60% |
 | leon | 2 | 52% |
-| neon | 1 | 52% |
 | pizarra | 1 | 50% |
-| alerta | 2 | 49% |
-| americana | 2 | 44% |
+| americana | 2 | 48% |
+| alerta | 2 | 48% |
+| neon | 1 | 47% |
 
 ## Quién habla en el fragmento (figura reconocida / nombre desconocido / panelista)
 
@@ -99,8 +99,8 @@ _Actualizado: 13/12/2026 17:04_
 
 ## Los 5 mejores reels
 
-- **0.61** · "Did you hear what New York City Mayor Zohran Mamdani just announced about President Trump?" · alcance 106 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/Dgq5hx4MjQ7/)
-- **0.60** · "Daniel Penny just called out AOC for hiding like a rat." · alcance 101 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgqeL5dNapc/)
-- **0.58** · "Did you hear what Donald Trump just said to New York?" · alcance 51 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgqAGS8ofoN/)
-- **0.56** · "Spoiler alert: Democrats are definitely not going to like how this succession battle starts." · alcance 4 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgrHOaqBhf2/)
-- **0.46** · "Did you hear what the Democrats just admitted on Pod Save America about voters?" · alcance 111 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgsnialBUEI/)
+- **0.80** · "Did you hear what New York City Mayor Zohran Mamdani just announced about President Trump?" · alcance 106 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/Dgq5hx4MjQ7/)
+- **0.80** · "Did you hear what Donald Trump just said to New York?" · alcance 51 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgqAGS8ofoN/)
+- **0.79** · "Daniel Penny just called out AOC for hiding like a rat." · alcance 101 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgqeL5dNapc/)
+- **0.61** · "Clay Travis exposes who actually pays federal income taxes." · alcance 49 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgxzbRlTjFp/)
+- **0.39** · "Did you hear what was said about AOC and Chuck Schumer's Senate seat? Listen." · alcance 137 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgsmjyoshIH/)
