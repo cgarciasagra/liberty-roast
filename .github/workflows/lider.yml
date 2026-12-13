@@ -3,7 +3,7 @@ name: Liberty Roast · Líder en vivo
 # hablando termina en segundos. Tiene su propio turno: nunca hace esperar ni cancela a las demás tareas.
 on:
   schedule:
-    - cron: "3-59/10 * * * *"
+    - cron: "3,13,23,33,43,53 * * * *"   # lista explícita: con "3-59/10" GitHub nunca la disparó
   workflow_dispatch:
     inputs:
       tarea:
