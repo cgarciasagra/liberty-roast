@@ -1,0 +1,99 @@
+{
+ "tema": "Candidato político cambiando la forma de decir su nombre antes y después de ganar",
+ "es_politico": true,
+ "gancho": {
+  "texto": "My name is Abdul El-Sayed.",
+  "visual": "Pantalla dividida con video en blanco y negro arriba mostrando al político hablando antes de ganar y abajo a color celebrando",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Expone de inmediato la contradicción en la identidad del político entre su campaña y su victoria."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Muestra al político diciendo su nombre abreviado antes de ganar."
+  },
+  {
+   "seg": 2,
+   "funcion": "giro",
+   "que_pasa": "Transición a la celebración después de ganar."
+  },
+  {
+   "seg": 5,
+   "funcion": "remate",
+   "que_pasa": "Revela el nombre completo con acento diferente."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 9,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Voz real del protagonista en dos momentos distintos"
+ },
+ "recursos": [
+  "pantalla dividida",
+  "efecto blanco y negro arriba",
+  "subtítulos dinámicos amarillos",
+  "bandera de estados unidos de fondo"
+ ],
+ "tono": "Sarcástico, indignado y revelador",
+ "remate": "Abdulrahman Mohamed El-Sayed.",
+ "que_comentan": "La gente señala que se quitó la máscara tras ganar, mencionando tácticas de engaño y burla hacia los votantes.",
+ "formula": "Antes de ganar vs Después de ganar: la máscara se cae con sus propias palabras.",
+ "por_que_funciono": "Porque usa las propias palabras y la actitud del político en dos momentos clave para evidenciar un cambio radical de fachada ante los votantes.",
+ "chicanas": [],
+ "transcripcion": "[0:00] My name is Abdul El-Sayed. [0:02] My name is Abdulrahman Mohamed El-Sayed.",
+ "publico": {
+  "que_dispara": "El evidente cambio en la presentación del nombre y actitud del político tras asegurar la victoria.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Votantes y conservadores en los comentarios",
+    "que_los_enoja": "Sienten que fueron engañados por un político que ocultó su verdadera identidad y agenda hasta ganar.",
+    "nivel": 10
+   }
+  ],
+  "que_contestan_los_rivales": "",
+  "pelea": "Ciudadanos autoconvocados contra políticos engañosos y el peligro de la infiltración ideológica.",
+  "palabras_del_publico": [
+   "It only took 25 years to forget",
+   "Michiganistan You all got suckered",
+   "The chameleon now shows his true colours",
+   "Trojan horse in our society",
+   "Did I just witness Taqiyya in real time?"
+  ],
+  "que_se_compartes": "La evidencia en video de cómo cambian los políticos una vez que consiguen el poder.",
+  "humor": "Ácido y burlón sobre cómo se quitan la máscara instantáneamente al ganar."
+ },
+ "miniatura": {
+  "texto": "after winning Abdulrahman Mohamed El-Sayed. ABDUL vs SENATE THANK YOU MICHIGAN",
+  "palabras": 11,
+  "cara": "Abdul El-Sayed sonriendo y gesticulando en el atril",
+  "encuadre": "Collage vertical con la mitad superior en blanco y negro y la inferior a color con banderas de fondo",
+  "colores": "Blanco, negro, azul, rojo y amarillo",
+  "recursos": [
+   "texto superpuesto",
+   "bandera estadounidense",
+   "atril oficial"
+  ],
+  "por_que_hace_tocar": "Genera curiosidad inmediata por el contraste visual y la transformación evidente entre las dos versiones del candidato."
+ },
+ "id": "wk6IiF1hTv8",
+ "canal": "The Daily Wire",
+ "canal_id": "UCaeO5vkdj5xOQHp4UmIN6dw",
+ "bando": "afin",
+ "titulo": "He knows what he's doing...",
+ "fecha": "2026-11-05T19:13:59Z",
+ "vistas": 429375,
+ "likes": 3032,
+ "comentarios": 616,
+ "dur": 10,
+ "formato": "corto",
+ "x": 10.82,
+ "x_debate": 0.91,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=wk6IiF1hTv8",
+ "analizado": "2026-12-13T00:23:25-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

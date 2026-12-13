@@ -1,0 +1,137 @@
+{
+ "tema": "Donald Trump cometiendo un error en el nombre de la canción de Paul Anka durante una condecoración",
+ "es_politico": true,
+ "gancho": {
+  "texto": "So first, we honor a man whose legendary career spans more than seven decades, Paul Anka.",
+  "visual": "Donald Trump hablando desde el atril presidencial con corbata morada, subtítulos grandes de CNN en pantalla",
+  "tipo": "conflicto",
+  "por_que_engancha": "Muestra a una figura pública importante leyendo un discurso donde se equivocará más adelante, generando expectativa inmediata en el espectador."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Trump comienza alabando la carrera de Paul Anka y menciona algunas de sus canciones."
+  },
+  {
+   "seg": 25,
+   "funcion": "prueba",
+   "que_pasa": "Se ve a Paul Anka de pie en silencio escuchando el discurso."
+  },
+  {
+   "seg": 45,
+   "funcion": "giro",
+   "que_pasa": "Paul Anka toma el micrófono y corrige públicamente a Trump sobre el título de su propia canción."
+  },
+  {
+   "seg": 112,
+   "funcion": "remate",
+   "que_pasa": "Trump le coloca la medalla a Anka mientras este le agradece la amistad y los recuerdos."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 84,
+  "cortes_por_10s": 1,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Voz institucional y de archivo de Donald Trump y Paul Anka en acto oficial."
+ },
+ "recursos": [
+  "Zócalos de CNN",
+  "Primer plano de atril presidencial",
+  "Fotografía de archivo en la pared",
+  "Medalla oficial de premiación"
+ ],
+ "tono": "Incómodo y sorpresivo",
+ "remate": "Paul Anka agradece la amistad y el reconocimiento presidencial.",
+ "que_comentan": "La audiencia se divide entre criticar a Paul Anka por asociarse con Trump, burlarse del error de Trump con el nombre de la canción, y lamentar que su música favorita esté arruinada.",
+ "formula": "Figura pública comete un error menor en vivo y el homenajeado lo corrige sutilmente frente a todos",
+ "por_que_funciono": "Combina la vergüenza ajena de un desliz presidencial en televisión nacional con la reacción en directo del propio afectado corrigiéndole.",
+ "chicanas": [
+  {
+   "texto": "Not to correct you, Mr. President, my dear and old friend, 'Put Your Head on My Shoulder' used to be our song.",
+   "autor": "Paul Anka",
+   "blanco": "Donald Trump",
+   "minuto": "0:45",
+   "contexto": "Anka sube al estrado y corrige a Trump amablemente tras un error en el título de la canción.",
+   "tipo": "dato_letal",
+   "por_que_funciona": "Deja en evidencia al presidente en su propio evento con una corrección educada pero fulminante."
+  }
+ ],
+ "transcripcion": "[0:00] So first, we honor a man whose legendary career spans more than seven decades, Paul Anka.\n[0:06] Seven decades. Paul has crafted more than 900 songs, written the most famous theme in late night television history, and for Johnny Carson's Tonight Show, and given us some of the biggest hits of all time, including chart-topping breakout hit 'Diana' when he was just 15 years old, as well as 'Put Your Hand on My Shoulder.'\n[0:27] And of course, he wrote the lyrics of Frank Sinatra's 'My Way.' That's pretty big stuff.\n[0:32] And I just want to say he's a special friend of mine. He's performed for me and friends of mine at Mar-a-Lago and all over the country, many, many times. And there are few people that can hold a candle to Paul Anka.\n[0:45] Not to correct you, Mr. President, my dear and old friend, 'Put Your Head on My Shoulder' used to be our song.\n[0:53] But when I entered the room and I felt the amazing honor which I've been here many times before, I recognize the photo of you and I, Mr. President, back there when we first met back in the 60s, and to come full circle to this very important day in my life, I must thank you.\n[1:12] I've cherished our friendship. I'm honored for what's about to be bestowed upon me along with my fellow artists, who are very, very dear to me, also. So I thank you for this moment.",
+ "afirmaciones": [
+  {
+   "texto": "Paul has crafted more than 900 songs",
+   "quien": "Donald Trump",
+   "minuto": "0:08",
+   "dato": "900 songs",
+   "se_puede_contrastar": true,
+   "con_que": "Registros de BMI y discografía oficial de Paul Anka"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "Paul Anka es una leyenda viva de la música con más de siete décadas de trayectoria y cientos de composiciones.",
+   "quien": "Donald Trump",
+   "datos_citados": [
+    "Más de 7 décadas de carrera",
+    "Más de 900 canciones escritas",
+    "Éxitos como 'Diana' y 'My Way'"
+   ]
+  }
+ ],
+ "publico": {
+  "que_dispara": "El enfado de la base demócrata e independiente con Paul Anka por aceptar un reconocimiento de Donald Trump y la mofa por el error en el nombre de la canción.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Espectadores liberales e independientes",
+    "que_los_enoja": "Que Paul Anka se muestre cercano y agradecido con Donald Trump",
+    "nivel": 8
+   }
+  ],
+  "que_contestan_los_rivales": "Burlarse de que Trump no conoce las canciones ni el nombre real de los artistas que condecora.",
+  "pelea": "Simpatizantes de Trump celebrando la condecoración frente a críticos de izquierda que cancelan y critican la trayectoria de Paul Anka.",
+  "palabras_del_publico": [
+   "Put my hand in your wallet",
+   "Very nice, now release the files!",
+   "Well there goes my Paul Anka collection into the gar-baage.",
+   "My skin just crawled",
+   "I’m a victim of disappointment in Paul Anka!",
+   "Does trump know he’s Canadian?",
+   "Brain is MUSH",
+   "Put your hand in my pocket!"
+  ],
+  "que_se_comparten": "El fragmento exacto donde Paul Anka corrige a Trump con total elegancia y la incomodidad posterior de Trump.",
+  "humor": "Chistes sobre cambiar las letras de las canciones a versiones políticas como 'Put my hand in your wallet' o 'Put the wall on my border'."
+ },
+ "miniatura": {
+  "texto": "Paul Anka corrects Trump on name of his iconic song",
+  "palabras": 10,
+  "cara": "Donald Trump hablando serio en el atril y Paul Anka de fondo",
+  "encuadre": "Plano medio corto en un salón oficial con decoración dorada",
+  "colores": "Azul marino, dorado, rojo del logotipo de CNN",
+  "recursos": [
+   "Logotipo de CNN",
+   "Texto superpuesto en blanco sobre fondo negro"
+  ],
+  "por_que_hace_tocar": "Genera curiosidad inmediata por ver el enfrentamiento o la corrección incómoda entre un presidente y un músico legendario."
+ },
+ "id": "5Szd0FVU-XU",
+ "canal": "CNN",
+ "canal_id": "UCupvZG-5ko_eiXAupbDfxWw",
+ "bando": "opositor",
+ "titulo": "Paul Anka corrects Trump on name of his iconic song",
+ "fecha": "2026-12-07T22:50:38Z",
+ "vistas": 947446,
+ "likes": 3685,
+ "comentarios": 1609,
+ "dur": 85,
+ "formato": "corto",
+ "x": 18.9,
+ "x_debate": 0.63,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=5Szd0FVU-XU",
+ "analizado": "2026-12-13T00:23:33-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

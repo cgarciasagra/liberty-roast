@@ -1,0 +1,96 @@
+{
+ "tema": "Falta de disciplina y responsabilidad parental tras el incidente de un niño de 6 años disparando a una maestra",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Where is the weapon?",
+  "visual": "Video de cámara corporal en el aula, con un tuit de Ben Shapiro visible en pantalla y subtítulos automáticos en primer plano.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Combina imágenes impactantes de un niño pequeño insultando a la policía en una escuela con la autoridad de un comentarista conocido, generando shock inmediato."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Audio e imagen del niño gritando groserías a la policía en el aula."
+  },
+  {
+   "seg": 9,
+   "funcion": "contexto",
+   "que_pasa": "Ben Shapiro aparece en plano explicando la situación del niño que disparó a su maestra."
+  },
+  {
+   "seg": 14,
+   "funcion": "remate",
+   "que_pasa": "Shapiro concluye de manera tajante que la culpa no es sistémica, sino de los padres horribles."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 25,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Firme, analítica y directa."
+ },
+ "recursos": [
+  "captura de tuit",
+  "video de cámara corporal",
+  "talking head"
+ ],
+ "tono": "Indignado, realista y directo",
+ "remate": "It's because this kid had an awful mom and a horrendous dad.",
+ "que_comentan": "La absoluta falta de disciplina actual, la necesidad de que los padres vayan a la cárcel y el fracaso de la crianza moderna.",
+ "formula": "Mostrar caos real en video + Dar la contra a la excusa sistémica + Apuntar directamente a los padres como únicos culpables con un remate seco.",
+ "por_que_funciono": "Porque aborda un tema de descomposición social evidente usando imágenes crudas y una conclusión de sentido común que resuelta obvia para la audiencia conservadora.",
+ "chicanas": [],
+ "transcripcion": "[0:00] Where is the weapon?\n[0:01] On the floor.\n[0:02] F*ck you!\n[0:05] That's not how we speak to each other.\n[0:07] B*tch!\n[0:09] That right there is video of a six-year-old kid who just shot his teacher in the chest.\n[0:14] It's not coming from nowhere and it's not the result of systemic discrimination against black kids.\n[0:18] It's not because 150 years ago slavery happened or because of Jim Crow.\n[0:21] It's because this kid had an awful mom and a horrendous dad.",
+ "publico": {
+  "que_dispara": "El comportamiento salvaje del niño y la total ausencia de valores y disciplina en el hogar.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "La audiencia conservadora e independiente",
+    "que_los_enoja": "La falta absoluta de rendición de cuentas de los padres y la excusa de la cultura o el racismo ante delitos cometidos por menores.",
+    "nivel": 10
+   }
+  ],
+  "que_contestan_los_rivales": "Silencio o desvío hacia control de armas y racismo sistémico.",
+  "pelea": "Responsabilidad personal y disciplina tradicional versus justificaciones progresistas y 'gentle parenting'.",
+  "palabras_del_publico": [
+   "Lock up the parents",
+   "generational lack of accountability",
+   "This is where gentle parenting gets you",
+   "Disgusting child"
+  ],
+  "que_se_compartes": "El clip completo por la crudeza de la situación y la claridad de la conclusión de Shapiro.",
+  "humor": "Ácido e incrédulo ante la decadencia de la educación moderna."
+ },
+ "miniatura": {
+  "texto": "This newly-emerged body camera footage of a six-year-old black child screaming at the cops after shooting a teacher is shocking, of course. But if you're wonder who to blame, the answer is perfectly obvious: the parents.",
+  "palabras": 37,
+  "cara": "Ninguna cara visible del rostro del niño (difuminado), se ve a una oficial en el aula.",
+  "encuadre": "Plano medio dentro de un salón de clases con un tuit superpuesto.",
+  "colores": "Tonos apagados de aula escolar, luz fluorescente.",
+  "recursos": [
+   "tuit superpuesto",
+   "captura de video policial"
+  ],
+  "por_que_hace_tocar": "La combinación de un niño de 6 años disparando a un maestro junto con el tuit de Ben Shapiro genera curiosidad indignada instantánea."
+ },
+ "id": "Oa9KTTTQZkU",
+ "canal": "Ben Shapiro",
+ "canal_id": "UCnQC_G5Xsjhp9fEJKuIcrSw",
+ "bando": "afin",
+ "titulo": "Here's the REAL reason a 6-year-old shot his teacher",
+ "fecha": "2026-10-08T19:45:08Z",
+ "vistas": 166789,
+ "likes": 6312,
+ "comentarios": 655,
+ "dur": 26,
+ "formato": "corto",
+ "x": 2.95,
+ "x_debate": 2.09,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=Oa9KTTTQZkU",
+ "analizado": "2026-12-13T00:23:20-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

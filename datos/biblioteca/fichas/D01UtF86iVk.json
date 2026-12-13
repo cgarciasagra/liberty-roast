@@ -1,0 +1,136 @@
+{
+ "tema": "El absurdo de la cultura de cafeterías moderna y el wokismo corporativo",
+ "es_politico": false,
+ "gancho": {
+  "texto": "Hey, welcome to Starbucks! What can I get you today?",
+  "visual": "Exterior de un Starbucks a la calle con clientes sentados en mesas exteriores.",
+  "tipo": "otro",
+  "por_que_engancha": "Presenta una situación cotidiana exagerada pero reconocible al instante con un toque cómico."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El barista recibe al cliente con una actitud excesivamente pretenciosa."
+  },
+  {
+   "seg": 1,
+   "funcion": "contexto",
+   "que_pasa": "El barista enumera una lista interminable de tipos de café y leches de avena."
+  },
+  {
+   "seg": 17,
+   "funcion": "conflicto",
+   "que_pasa": "El cliente solo quiere un café negro simple, lo que confunde por completo al barista."
+  },
+  {
+   "seg": 47,
+   "funcion": "escalada",
+   "que_pasa": "El barista consulta con una compañera si es legal servir café negro sin agregados."
+  },
+  {
+   "seg": 104,
+   "funcion": "giro",
+   "que_pasa": "El barista exige el nombre del cliente para el pedido a pesar de ser solo un café básico."
+  },
+  {
+   "seg": 131,
+   "funcion": "remate",
+   "que_pasa": "El barista le entrega el vaso con un nombre inventado y absurdo ('FLERB')."
+  },
+  {
+   "seg": 136,
+   "funcion": "cierre",
+   "que_pasa": "El barista se niega a aceptar el dinero del cliente llamándolo 'dinero sucio'."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 152,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": false,
+  "subtitulos": false,
+  "voz": "diálogo en off y sincrónico de actores"
+ },
+ "recursos": [
+  "sátira",
+  "sketch humorístico",
+  "primer plano de café",
+  "logo del Babylon Bee"
+ ],
+ "tono": "sátira humorística",
+ "remate": "I don't want your filthy money.",
+ "que_comentan": "Los usuarios destacan que el sketch refleja exactamente la realidad absurda de ir a Starbucks hoy en día y elogian el detalle del pelo azul del barista.",
+ "formula": "Mostrar una situación de consumo cotidiano llevada al extremo absurdo de la pretensión moderna para generar identificación y risa.",
+ "por_que_funciono": "Toca una fibra universal de frustración con el servicio al cliente moderno y las modas corporativas ridículas, usando un humor seco y reconocible.",
+ "chicanas": [
+  {
+   "texto": "seven different types of oat milk to be exact, all from different oat cows",
+   "autor": "Barista",
+   "blanco": "Modas veganas y ecologistas extremas",
+   "minuto": "0:13",
+   "contexto": "Ofreciendo leches alternativas al cliente",
+   "tipo": "exageracion",
+   "por_que_funciona": "Ridiculiza la obsesión moderna con las opciones de origen vegetal y la pretensión culinaria."
+  },
+  {
+   "texto": "I don't want your filthy money.",
+   "autor": "Barista",
+   "blanco": "Activismo corporativo hipócrita",
+   "minuto": "1:37",
+   "contexto": "Negándose a cobrarle al cliente al finalizar la interacción",
+   "tipo": "ironia",
+   "por_que_funciona": "Muestra la desconexión total entre la pose moral de la empresa y la transacción comercial básica."
+  }
+ ],
+ "transcripcion": "[0:00] Hey, welcome to Starbucks! What can I get you today? We have several different types of coffee. We have mochaccinos, cappuccinos, frappuccinos, lattes, non-dairy soy milk, and oat milk. Seven different types of oat milk to be exact, all from different oat cows. [0:17] I just want a coffee. Just black. [0:19] Yeah, so we have several different types of coffee, that's correct. Which one would you like? Just a coffee, nothing else. [0:25] And with what kind of oat milk? [0:28] No oat milk. No any kind of milk-like substance. Just coffee in a cup. [0:34] With what kind of flavoring? Coffee flavoring? [0:37] Just you just take the coffee that's in that carafe and pour it in a cup and then give it to me. [0:44] And that's safe to drink? [0:46] Yeah. [0:47] Uh hold on a minute. [0:49] Candice, is this legal? Can we do that? Did you hear him? [0:53] No, he wants the coffee in a cup. [0:55] Okay, I guess I'll just pour you a coffee with nothing else. [1:00] Right. [1:02] Okay. [1:04] Um, your funeral. Can I get a name for the order, please? [1:07] You don't need my name. You just put it in the cup. You put coffee in a cup and you hand it to me. [1:12] This is really unusual. I feel a lot more comfortable with your name. [1:16] You don't need to do that. You just pour it in a cup and hand it to me. [1:21] Look, I I just need your name, okay? [1:23] You don't need my name. What is your name? [1:25] Okay, fine. It's Steve. [1:26] [Writing on cup] [1:30] [Handing cup] [1:32] [Cup reads: FLERB] [1:34] Goodbye. [1:35] Uh don't I need to pay for this? [1:37] I don't want your filthy money.",
+ "publico": {
+  "que_dispara": "El absurdo proceso de pedir un café simple en una cafetería moderna y la pretensión del personal.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Consumidores y espectadores",
+    "que_los_enoja": "Que pedir un simple café negro en Starbucks sea tratado como algo insólito, además de los precios altos y el café quemado.",
+    "nivel": 7
+   }
+  ],
+  "que_contestan_los_rivales": "No aplica.",
+  "pelea": "Clientes frustrados con la cultura pretenciosa de las grandes cadenas de café frente a la experiencia corporativa estandarizada.",
+  "palabras_del_publico": [
+   "This isn't satire, it's a documentary.",
+   "The blue hair is the perfect touch.",
+   "Starbucks deliberately burns the coffee so you have to pay for their extras",
+   "Poor Flerb!"
+  ],
+  "que_se_comparte": "El sketch completo por reflejar exactamente experiencias reales vividas en cafeterías.",
+  "humor": "Sátira basada en la exageración de estereotipos culturales urbanos y corporativos."
+ },
+ "miniatura": {
+  "texto": "JUST A COFFEE?!",
+  "palabras": 3,
+  "cara": "Barista con pelo azul y expresión de incredulidad y enojo mirando al cliente.",
+  "encuadre": "Plano medio corto en el mostrador de una cafetería.",
+  "colores": "Tonos marrones de cafetería cálida con letras amarillas grandes en el texto.",
+  "recursos": [
+   "Texto grande en amarillo",
+   "contraste de expresiones faciales"
+  ],
+  "por_que_hace_tocar": "Genera curiosidad inmediata por la reacción exagerada ante una petición tan simple como pedir un café."
+ },
+ "id": "D01UtF86iVk",
+ "canal": "The Babylon Bee",
+ "canal_id": "UCyl5V3-J_Bsy3x-EBCJwepg",
+ "bando": "afin",
+ "titulo": "Starbucks Worker Freezes As Man Orders Something Called A 'Black Coffee'",
+ "fecha": "2026-11-11T23:15:11Z",
+ "vistas": 668739,
+ "likes": 11806,
+ "comentarios": 1642,
+ "dur": 113,
+ "formato": "corto",
+ "x": 20.38,
+ "x_debate": 0.58,
+ "tipo_medio": "humor",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=D01UtF86iVk",
+ "analizado": "2026-12-13T00:25:30-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}
