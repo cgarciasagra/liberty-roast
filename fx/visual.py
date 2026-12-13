@@ -378,12 +378,25 @@ class Elector:
             if not v or not os.path.exists(ruta):
                 return None
             m = {"src": ruta, "tipo": "foto", "credito": v.get("credito", ""), "_k": k}
+            cara = None
             try:
                 cara = self.im.cara(ruta)
                 if cara:
                     m["foco"] = [cara[0], cara[1]]
             except Exception:
                 pass
+            if not cara:
+                # 13/12: una foto guardada sin ninguna cara visible (así entró la planta "salvia" por Agustín Salvia) se
+                # vuelve a mirar: si la IA no confirma que es la persona, se descarta para siempre y no se usa.
+                try:
+                    from PIL import Image
+                    ok = bancos.es_la_persona(Image.open(ruta).convert("RGB"), nombre)
+                except Exception:
+                    ok = None
+                if ok is not True:
+                    bancos.descartar(k, "sin cara visible y la IA no confirmó que sea %s" % nombre)
+                    self.sin_cara.add(nombre)
+                    return None
             log("🧑 Cara de %s: %s" % (nombre, v.get("credito", "")[:70]))
             return m
         except Exception as e:

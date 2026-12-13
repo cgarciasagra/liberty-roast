@@ -308,11 +308,31 @@ def _pexels(q):
     return out or None
 
 
+DESCARTADAS = os.path.join(RAIZ, "datos", "fotos_descartadas.json")
+
+
+def descartadas():
+    try:
+        return json.load(open(DESCARTADAS, encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def descartar(k, motivo):
+    """13/12 (salió una planta, la salvia, como cara de Agustín Salvia): una foto guardada que resultó no ser la persona
+    queda descartada para siempre y la próxima vez se busca otra (o va el nombre con monograma)."""
+    d = descartadas()
+    d[k] = motivo[:200]
+    os.makedirs(os.path.dirname(DESCARTADAS), exist_ok=True)
+    json.dump(d, open(DESCARTADAS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    log("🗑️ Foto %s descartada para siempre: %s" % (k, motivo[:120]))
+
+
 def variantes(q):
-    """Las fotos ya bajadas para una búsqueda (la principal y sus alternativas -2, -3…)."""
+    """Las fotos ya bajadas para una búsqueda (la principal y sus alternativas -2, -3…), sin las descartadas."""
     base = "auto-" + slug(q, 40)
-    ind = catalogo()
-    return [k for k in ind if (k == base or re.match(re.escape(base) + r"-\d+$", k))
+    ind, fuera = catalogo(), descartadas()
+    return [k for k in ind if (k == base or re.match(re.escape(base) + r"-\d+$", k)) and k not in fuera
             and os.path.exists(os.path.join(RAIZ, ind[k]["archivo"]))]
 
 
@@ -441,9 +461,15 @@ def _bajar(q, ind, excluir=(), n_ya=0, motores=None, persona=None):
     persona = persona or _es_persona(q)
     revisadas = 0
     for p, im, cand in sorted(bajadas, key=lambda x: -x[0]):
-        if persona and es_la_persona(im, persona) is False:
-            log("🎯 Foto descartada: no es %s (%s)" % (persona, cand.get("pagina", "")[:80]))
-            continue
+        if persona:
+            # 13/12: antes solo se descartaba si la IA decía "no"; si no podía verificar (sin cupo, error) la foto pasaba
+            # igual, y así entró una planta (la salvia) como cara de Agustín Salvia. La cara de una persona real se usa
+            # SOLO si la IA confirma que es ella; si no, va su nombre con monograma (nunca la cara equivocada).
+            ok = es_la_persona(im, persona)
+            if ok is not True:
+                log("🎯 Foto descartada: %s %s (%s)" % ("no es" if ok is False else "no se pudo confirmar que sea", persona,
+                                                       cand.get("pagina", "")[:80]))
+                continue
         if revisadas < 3:
             revisadas += 1
             if es_apta(im, q) is False:
