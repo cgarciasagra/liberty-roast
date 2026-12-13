@@ -1,0 +1,118 @@
+{
+ "tema": "Elon Musk vs government contracts and NASA efficiency",
+ "es_politico": true,
+ "gancho": {
+  "texto": "75% of his wealth is dependent on taxpayers. That's wildly inaccurate.",
+  "visual": "A person speaking into a microphone with city skyline backdrop and text overlay 'GIVE ELON NASA'",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Directly confronts a common false claim about Elon Musk's wealth with a blunt correction right at the start."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Debunks the claim that 75% of Musk's wealth depends on taxpayers."
+  },
+  {
+   "seg": 5,
+   "funcion": "prueba",
+   "que_pasa": "Reads Elon's tweet explaining that Tesla has no government contracts and Trump ended federal EV incentives."
+  },
+  {
+   "seg": 20,
+   "funcion": "prueba",
+   "que_pasa": "Cites SpaceX contracts as the best product at the lowest price, making up less than 10% of revenue."
+  },
+  {
+   "seg": 40,
+   "funcion": "giro",
+   "que_pasa": "Compares SpaceX's quarterly revenue to NASA's entire annual budget."
+  },
+  {
+   "seg": 55,
+   "funcion": "remate",
+   "que_pasa": "Suggests canceling NASA and giving all the money to Elon to run it instead."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 62,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Conversational, direct, punchy conservative talk radio style."
+ },
+ "recursos": [
+  "Split screen with speaker on top and Elon Musk walking with security on bottom",
+  "Bold text captions highlighting key words",
+  "Rocket graphic in text overlay"
+ ],
+ "tono": "Sarcástico, indignado, pragmático",
+ "remate": "So, if anything, we should actually cancel NASA and give all of the NASA money to Elon and let him run it.",
+ "que_comentan": "The audience is outraged at left-wing attacks on Musk, pointing out SpaceX's superior efficiency compared to bloated government agencies like NASA, and calling out politicians for hypocrisy.",
+ "formula": "Debunk false mainstream media claim with direct receipts -> contrast private sector efficiency with government waste -> drop a smug, extreme punchline solution.",
+ "por_que_funciono": "It takes a widely repeated left-wing talking point, destroys it with actual revenue facts, and contrasts private sector competence against government bureaucracy in a humorous and satisfying way.",
+ "chicanas": [
+  {
+   "texto": "So, if anything, we should actually cancel NASA and give all of the NASA money to Elon and let him run it",
+   "autor": "Clay & Buck",
+   "blanco": "NASA / Government bureaucracy",
+   "minuto": "0:55",
+   "contexto": "Comparing SpaceX revenue exceeding NASA's budget.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Uses hyperbole to highlight the massive disparity in efficiency between private enterprise and government agencies."
+  }
+ ],
+ "transcripcion": "[0:00] 75% of his wealth is dependent on taxpayers.\n[0:04] That's wildly inaccurate.\n[0:06] Uh Elon just tweeted two hours ago, Buck, Tesla has no government contracts.\n[0:11] President Trump ended all federal incentives for electric vehicles for those of you who don't know.\n[0:17] And he I'm reading from uh from Elon here.\n[0:20] SpaceX contracts with the government are both the best product and the lowest price.\n[0:26] Government revenue will be less than 10% of SpaceX revenue this quarter, less than 5% a year from now.\n[0:35] Happy to cancel any contracts the government doesn't want, just say the word.\n[0:40] I also thought this was interesting.\n[0:41] You talk about the success versus government.\n[0:45] SpaceX this quarter's revenue, Elon says, will be substantially higher than NASA's entire annual budget.\n[0:55] So, if anything, we should actually cancel NASA and give all of the NASA money to Elon and let him run it.",
+ "publico": {
+  "que_dispara": "The false narrative from Democrats and legacy media claiming Elon Musk's companies survive entirely on taxpayer handouts.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Viewers / Conservatives",
+    "que_los_enoja": "Democratic politicians trying to nationalize or attack Elon Musk's companies while using them for essential tasks like Starlink and space travel.",
+    "nivel": 9
+   }
+  ],
+  "que_contestan_los_rivales": "The left claims his wealth and businesses rely on government subsidies and contracts.",
+  "pelea": "Private innovation and efficiency vs. bloated government bureaucracy and leftist hypocrisy.",
+  "palabras_del_publico": [
+   "democrat ghouls",
+   "TAXES THE RICH",
+   "NASA can't even launch",
+   "MARXISTS",
+   "Cancel NASA",
+   "national treasure"
+  ],
+  "que_se_comparte": "The comparison between SpaceX's revenue and NASA's budget, along with the idea of defunding NASA and letting Elon take over.",
+  "humor": "Sarcastic remarks about politicians having secondary homes and relying on private companies they pretend to hate."
+ },
+ "miniatura": {
+  "texto": "GIVE ELON NASA",
+  "palabras": 3,
+  "cara": "Elon Musk looking side-eye/skeptical alongside the speaker looking intense",
+  "encuadre": "Split screen: top half talk show host pointing with microphone, bottom half Elon Musk walking in a hallway",
+  "colores": "Black, white, blue, with glowing rocket graphic",
+  "recursos": [
+   "Rocket icon",
+   "Bold white and black text box"
+  ],
+  "por_que_hace_tocar": "Combines a provocative, counter-intuitive premise ('Give Elon NASA') with a recognizable image of Elon Musk looking unimpressed."
+ },
+ "id": "zjMmclq7FGw",
+ "canal": "Clay & Buck",
+ "canal_id": "UCt6J-LE3g25VPn530Td8Ttw",
+ "bando": "afin",
+ "titulo": "#ElonMusk's Blunt Response to Claims He's Bankrolled by Taxpayers",
+ "fecha": "2026-11-06T23:00:17Z",
+ "vistas": 66329,
+ "likes": 2080,
+ "comentarios": 104,
+ "dur": 64,
+ "formato": "corto",
+ "x": 40.62,
+ "x_debate": 0.59,
+ "tipo_medio": "radio",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=zjMmclq7FGw",
+ "analizado": "2026-12-13T06:23:29-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

@@ -1,129 +1,198 @@
 {
  "estructuras": [
   {
-   "id": "meme-split-contraste",
-   "nombre": "Split Screen de Contraste Absurdo (Narrativa vs Realidad)",
-   "cuando_usar": "Cuando un vocero progre, burócrata de DC o medio hegemónico sostiene un relato delirante que se cae a pedazos al ponerle al lado la realidad cruda o un meme evidente.",
+   "id": "receipt-smackdown",
+   "nombre": "The Receipt Smackdown (Domada con Datos)",
+   "cuando_usar": "Cuando un vocero demócrata, medio hegemónico o activista progre suelta un relato económico o social incomprobable que se desmorona con datos oficiales en mano.",
    "pasos": [
-    "0-3s: Gancho visual en pantalla partida o corte de impacto mostrando el relato oficial o la pose progresista.",
-    "4-15s: Contraste visual demoledor en la otra mitad de la pantalla (ej. discurso de campaña vs festejo real, o disturbios urbanos vs orden absoluto).",
-    "16-25s: Aceleración rítmica con subtítulos dinámicos de alto contraste exponiendo la ridiculez sin necesidad de sobreexplicar.",
-    "26-30s: Remate seco con remate irónico o placa corta de marca."
+    "0-3s: Cita textual del rival o clip de 2 segundos con afirmación escandalosa ('75% of his wealth is subsidized', 'Jobs are booming').",
+    "3-12s: Golpe seco de realidad: zócalo en rojo con el dato duro o documento oficial que demuestra que mienten.",
+    "12-25s: Contraste visual rápido (pantalla dividida o B-roll) entre la burocracia estatal ineficiente y la realidad del laburante.",
+    "25-35s: Smug punchline: remate irónico y filoso usando el propio absurdo del rival contra él."
    ],
-   "gancho_modelo": "On-screen text: 'The media told you this was peaceful / What actually happened'",
-   "duracion_ideal": "25-35",
-   "recursos": [
-    "Split-screen vertical (arriba/abajo o lado a lado)",
-    "Subtítulos dinámicos en amarillo y blanco de alto contraste",
-    "Música de meme o tensión que corta en seco con sonido cómico o golpe sordo"
-   ],
-   "ejemplos": [
-    "ESCGlq9410M",
-    "wk6IiF1hTv8",
-    "eXWlCXdQYT0"
-   ],
-   "canales": 2,
-   "fuerza": 42.63,
-   "provoca": "Compartidos inmediatos del público afín por la evidencia inapelable y risa burlona hacia el rival expuesto."
-  },
-  {
-   "id": "arrinconada-audiencia-congreso",
-   "nombre": "Arrinconada Bajo Juramento (El Balbuceo del Pez Gordo)",
-   "cuando_usar": "Cuando un funcionario de Washington, juez o CEO corporativo arrogante es acorralado en una comisión del Congreso y no puede contestar un simple 'sí o no'.",
-   "pasos": [
-    "0-4s: Pregunta quirúrgica y agresiva del interrogador cortando el micrófono o exigiendo un 'Yes or No'.",
-    "5-18s: Escalada de evasivas del interrogado; zoom digital in a los ojos o manos del interrogado mientras titubea.",
-    "19-35s: Exhibición del documento comprometedor o contradicción legal en pantalla (las 'receipts').",
-    "36-45s: Silencio incómodo o intento ridículo de zafar ('Megaspeed') rematado con zócalo lapidario."
-   ],
-   "gancho_modelo": "On-screen text: 'WATCH: CEO realizes he just committed perjury on live TV'",
+   "gancho_modelo": "They swear this is true, but the actual balance sheet will make your head explode: '75% of his wealth comes from taxpayers. That is wildly inaccurate.'",
    "duracion_ideal": "35-45",
    "recursos": [
-    "Split screen entre el legislador que interroga y el testigo acorralado",
-    "Zoom dinámico al rostro cuando duda",
-    "Subtítulos palabra por palabra resaltando las mentiras o evasivas",
-    "Zócalo inferior estilo breaking news del Capitolio"
+    "Split-screen con el orador arriba y la prueba abajo",
+    "Subtítulos dinámicos de alto impacto con palabras clave resaltadas en amarillo o rojo",
+    "Gráfico oficial o balance financiero en pantalla con zoom in"
+   ],
+   "ejemplos": [
+    "zjMmclq7FGw",
+    "tfuZsdivKfE"
+   ],
+   "canales": 2,
+   "fuerza": 23.37,
+   "provoca": "Compartidos masivos de la base afín reafirmando que los medios mienten; comentarios furiosos de la izquierda intentando mover los postes del arco ('capital flight isn't real', 'subsidies still count')."
+  },
+  {
+   "id": "hearing-grill-perjury",
+   "nombre": "The Congressional Trap (La Trampa del Sí o No)",
+   "cuando_usar": "En audiencias del Congreso donde un burócrata, CEO corporativo o funcionario progre intenta esquivar una pregunta directa con sarasa técnica.",
+   "pasos": [
+    "0-4s: Interrupción tajante del legislador exigiendo 'yes or no' en medio de una respuesta evasiva.",
+    "4-15s: Escalada de tensión: el interrogado tartamudea, mira sus notas o tira una excusa ridícula.",
+    "15-28s: El interrogador aprieta con una repetición lapidaria o advertencia de perjurio.",
+    "28-35s: Remate con primer plano al rostro congelado del funcionario dándose cuenta de que quedó expuesto."
+   ],
+   "gancho_modelo": "Watch the exact millisecond this DC bureaucrat realizes he walked right into a perjury trap: 'I'm sorry, let me make sure I understand here: is that a true statement, yes or no?'",
+   "duracion_ideal": "30-40",
+   "recursos": [
+    "Split-screen dinámico entre interrogador e interrogado",
+    "Efecto de freeze frame o zoom brusco cuando el rival se traba",
+    "Subtítulo palabra por palabra resaltando balbuceos ('MEGASPEED', 'Truthful statement')"
    ],
    "ejemplos": [
     "ZUsKmGbq9fY",
-    "yNPOYY_L7Q0",
-    "ZTaRt2Cyrec",
-    "A6p-lxI7hUw"
+    "A6p-lxI7hUw",
+    "WeSkWxdAhoI"
    ],
-   "canales": 2,
-   "fuerza": 21.55,
-   "provoca": "Furia en los comentarios contra la impunidad de la élite de DC y satisfacción de verlos transpirar."
+   "canales": 3,
+   "fuerza": 21.74,
+   "provoca": "Indignación compartida de la clase trabajadora contra la impunidad de la casta corporativa y estatal de DC; comentarios burlándose del 'buffering' mental del acusado."
   },
   {
-   "id": "alerta-justicia-inminente",
-   "nombre": "Alerta de Factura Histórica (Breaking News + Fin de la Impunidad)",
-   "cuando_usar": "Cuando se confirma un fallo judicial aplastante, una sentencia militar largamente postergada o el derrumbe judicial definitivo de un enemigo del sentido común.",
+   "id": "absurdist-cultural-satire",
+   "nombre": "The Babylon Mirror (Sátira del Absurdo Woke)",
+   "cuando_usar": "Para ridiculizar mandatos corporativos woke, la fragilidad urbana progre o delirios ideológicos llevándolos al extremo lógico sin discutir: solo mostrándolos.",
    "pasos": [
-    "0-5s: Rótulo de alerta máxima con dato duro incontrastable (ej. apelación rechazada tras 17 años de gasto fiscal).",
-    "6-20s: El desglose del costo para el contribuyente y las chicanas de abogados activistas que lo dilataron.",
-    "21-40s: Hechos sin anestesia de cómo se ejecutará la medida o se aplicará la ley.",
-    "41-50s: Remate editorial lapidario: 'Justice delayed is justice denied, but the bill always comes due'."
+    "0-4s: Situación cotidiana reconocible (pedir un café, una entrevista de trabajo, un simulacro) planteada con total seriedad.",
+    "4-18s: Escalada de exigencias absurdas del personaje progre frente a una persona común totalmente desconcertada.",
+    "18-30s: Quiebre total con un giro cómico donde el sentido común choca contra la ideología.",
+    "30-45s: Punchline seco que deja en ridículo la pose moral del sistema."
    ],
-   "gancho_modelo": "On-screen text: 'BREAKING: Court shuts down 17-year delay. The bill finally came due.'",
+   "gancho_modelo": "We asked AI to simulate what would actually happen if progressive urbanites had to survive 24 hours without DoorDash and blue-collar workers.",
    "duracion_ideal": "40-50",
    "recursos": [
-    "Placa animada de FOX/Breaking Alert con sonido de teletipo",
-    "Zócalos en rojo y dorado con datos numéricos",
-    "Fotos de archivo de expedientes y caras de los involucrados"
+    "Actuación deadpan o simulación visual de alta calidad",
+    "Efectos de sonido de frenazo o silencio incómodo para marcar el remate",
+    "Texto superior provocador estilo meme en mayúsculas"
+   ],
+   "ejemplos": [
+    "OdxH1KZbjOY",
+    "D01UtF86iVk",
+    "aYJdfO0Xqa4"
+   ],
+   "canales": 3,
+   "fuerza": 19.05,
+   "provoca": "Carcajadas y complicidad inmediata de la audiencia anti-woke ('esto no es sátira, es un documental'); quejas del rival acusando al canal de 'caricaturizar'."
+  },
+  {
+   "id": "overdue-justice-reckoning",
+   "nombre": "The Delayed Reckoning (Factura de la Justicia)",
+   "cuando_usar": "Cuando finalmente se ejecuta una condena, cierre judicial o castigo contra un criminal o terrorista tras años de trabas judiciales de la izquierda.",
+   "pasos": [
+    "0-3s: Alerta roja de última hora anunciando la resolución ineludible y definitiva.",
+    "3-15s: El dato que enfurece: cuántos años y millones de dólares de los contribuyentes costaron las apelaciones de abogados activistas.",
+    "15-35s: Los hechos concretos del crimen sin anestesia, silenciando el llanto de los defensores del victimario.",
+    "35-45s: Remate patriótico: 'Justice delayed is justice denied, but today the bill came due'."
+   ],
+   "gancho_modelo": "It took 17 years and millions of YOUR tax dollars in endless activist appeals, but today the firing squad finally did what DC bureaucrats refused to do.",
+   "duracion_ideal": "45-55",
+   "recursos": [
+    "Zócalo de Breaking News / Fox Alert con tipografía dorada y roja",
+    "Documentos oficiales con cifras de costos tachadas en rojo",
+    "Tomas de archivo del penal o tribunal sin censura visual innecesaria"
    ],
    "ejemplos": [
     "36mS_U2YpVo",
     "WT0JSI8h_nw",
-    "kHysud6qDdY",
-    "kIwIjCNxTRw"
+    "kHysud6qDdY"
    ],
-   "canales": 2,
-   "fuerza": 19.68,
-   "provoca": "Comentarios de desahogo patriota ('Finally!', 'Good riddance') y debate furioso de activistas del bando rival."
+   "canales": 1,
+   "fuerza": 20.9,
+   "provoca": "Celebración de los contribuyentes en comentarios ('Good riddance', 'Took too long'); debate ardiente con progresistas que saltan a defender 'human rights' de asesinos confesos."
   },
   {
-   "id": "roast-corporativo-desconectado",
-   "nombre": "Roast al Burócrata / CEO Desconectado",
-   "cuando_usar": "Cuando una mega corporación woke, una aerolínea o una cadena de comida rápida lanza un comunicado ridículo, un producto intragable o un video corporativo donde el jefe no puede ocultar su desprecio por el cliente.",
+   "id": "slack-jawed-narrative-crash",
+   "nombre": "The Narrative Short-Circuit (Cortocircuito en Vivo)",
+   "cuando_usar": "Cuando un periodista de mainstream media se queda literalmente mudo o paralizado al enterarse de un dato que destruye su relato identitario o partidista.",
    "pasos": [
-    "0-4s: Presentación mordaz del ejecutivo o burócrata intentando vender una fantasía.",
-    "5-18s: Clip del desastre: el sujeto haciendo el ridículo o mostrando asco genuino por lo que vende/promueve.",
-    "19-35s: Comentario punzante a cámara desarmando la soberbia de Recursos Humanos o del directorio millonario.",
-    "36-45s: Comparación cultural demoledora (ej. meme o archivo) y remate de sentido común de clase trabajadora."
+    "0-4s: Rostro atónito del presentador con la boca abierta mientras su invitado o colega suelta una bomba imprevista.",
+    "4-15s: Clip original donde se escucha el dato prohibido (el votante era negro, el manifestante era de ellos, el número no da).",
+    "15-30s: Voz en off o presentador analizando con ironía quirúrgica los engranajes mentales del periodista tildado.",
+    "30-40s: Smug closure: 'If they didn't have double standards, they'd have no standards at all'."
    ],
-   "gancho_modelo": "Voiceover/Text: 'Watch this billionaire CEO try to pretend he actually consumes what he sells you...'",
+   "gancho_modelo": "Watch the exact second CBS anchors went completely slack-jawed live on air when their favorite racial narrative crashed directly into reality.",
    "duracion_ideal": "35-45",
    "recursos": [
-    "Corte de video corporativo filtrado o promocional fallido",
-    "Efectos de sonido de cringe (silbido de grillo, corte abrupto)",
-    "Primer plano del presentador disparando punchlines directos"
+    "Zoom lento al rostro desfigurado del conductor de noticias",
+    "Efecto de sonido de error de Windows o 'buffering'",
+    "Recuadro con el titular corporativo original contrastado con el dato real"
    ],
    "ejemplos": [
-    "Dxizv3tu-Lg",
-    "aYJdfO0Xqa4",
-    "D01UtF86iVk"
+    "pLyvJLT3C_8",
+    "RazKtx1jqYc"
    ],
-   "canales": 3,
-   "fuerza": 17.96,
-   "provoca": "Solidaridad masiva del público laburante harto del cinismo corporativo y la cultura de RRHH."
+   "canales": 2,
+   "fuerza": 12.59,
+   "provoca": "Viralización voraz por la vergüenza ajena ('Watch her soul leave her body'); acusaciones de los defensores de los medios diciendo que se sacó de contexto."
   },
   {
-   "id": "man-on-the-street-mayeutica",
-   "nombre": "La Pregunta Simple que Quema Cerebros (Man-on-the-Street)",
-   "cuando_usar": "Al confrontar a activistas progresistas o votantes alienados con sus propias contradicciones usando una pregunta de sentido común que no pueden contestar con sus consignas aprendidas.",
+   "id": "mask-slip-before-after",
+   "nombre": "The Mask Slip (El Salto de la Falsa Fachada)",
+   "cuando_usar": "Para evidenciar cómo un político demócrata cambia de discurso de forma grotesca: moderado y patriota antes de ganar, radical y desatado después.",
    "pasos": [
-    "0-4s: Pregunta directa e inocente a un manifestante o figura pública.",
-    "5-15s: El entrevistado responde con un eslogan vacío o muestra un cartel con un error garrafal de cálculo.",
-    "16-30s: El entrevistador señala amablemente el fallo lógico con un dato obvio; silencio o cortocircuito mental del sujeto.",
-    "31-40s: Zoom al rostro confundido y remate humorístico seco sin insultar."
+    "0-3s: Pantalla partida: izquierda en blanco y negro (campaña humilde), derecha a todo color (celebración triunfal descarada).",
+    "3-12s: Video 1: el tipo jurando que es centrista y ama los valores tradicionales.",
+    "12-22s: Video 2: el mismo tipo festejando con activistas de extrema izquierda gritando su verdadera agenda.",
+    "22-30s: Cierre tajante: 'The chameleon dropped the mask the second he got your vote. Michigan, you got suckered'."
    ],
-   "gancho_modelo": "On-screen text: 'We asked one simple question to protestors... watch the meltdown.'",
+   "gancho_modelo": "Before the election vs. five minutes after the polls closed. The mask didn't just slip—it fell completely off.",
+   "duracion_ideal": "25-35",
+   "recursos": [
+    "Split-screen vertical con división clara 'BEFORE' / 'AFTER'",
+    "Transición de audio limpia que hace chocar ambas frases",
+    "Subtítulos dinámicos en amarillo sobre fondo negro"
+   ],
+   "ejemplos": [
+    "wk6IiF1hTv8",
+    "yNPOYY_L7Q0"
+   ],
+   "canales": 2,
+   "fuerza": 11.01,
+   "provoca": "Furia de votantes estafados ('Trojan horse', 'They played us'); defensas forzadas de fanáticos partidistas justificando el giro."
+  },
+  {
+   "id": "organic-bluecollar-rant",
+   "nombre": "The Cab Rant (El Grito del Ciudadano de a Pie)",
+   "cuando_usar": "Para canalizar el hartazgo popular usando el video casero y visceral de un trabajador indignado con el gasto público, la inflación o los caprichos de DC.",
+   "pasos": [
+    "0-3s: Presentador señalando el celular: 'This is the most viral video in America right now, and you're about to see why'.",
+    "3-25s: El tipo común adentro de su camioneta diciendo a los gritos y con verdades llanas lo que los políticos de traje no se animan a admitir.",
+    "25-45s: Breve validación editorial: 'He's 100% right. Government forgot they are servants, not rulers'."
+   ],
+   "gancho_modelo": "Every single politician in Washington needs to be forced to watch this 30-second truck rant before touching another dime of our money.",
+   "duracion_ideal": "45-55",
+   "recursos": [
+    "Formato reacción con el conductor arriba en plano medio y el video viral abajo",
+    "Subtítulos en blanco y amarillo estilo CapCut enfatizando insultos o frases lapidarias",
+    "Sonido original sin música invasiva para mantener la crudeza"
+   ],
+   "ejemplos": [
+    "J7e7ZzE20Ic",
+    "7GayrzAmmVg"
+   ],
+   "canales": 2,
+   "fuerza": 7.7,
+   "provoca": "Identificación absoluta del público trabajador ('He speaks for all of us', 'We the people'); comentarios del bando rival tachándolo de 'ignorant MAGA'."
+  },
+  {
+   "id": "socratic-street-roast",
+   "nombre": "The Socratic Street Roast (Pregunta Calle a Partisanos)",
+   "cuando_usar": "En manifestaciones o eventos políticos para hacerle una pregunta básica y sin mala fe aparente a un fanático, dejando que su propia lógica se prenda fuego.",
+   "pasos": [
+    "0-3s: Micrófono al manifestante que lleva un cartel o remera ridícula: 'Quick question: what does that actually mean?'",
+    "3-15s: El entrevistado arranca canchero y seguro con el eslogan que vio en TikTok.",
+    "15-28s: El entrevistador mete una repregunta lógica ultra simple que desarma la contradicción matemática o histórica.",
+    "28-35s: Silencio incómodo del fanático, mirada perdida y corte de edición en seco."
+   ],
+   "gancho_modelo": "We asked liberal protesters carrying this exact sign to explain basic math for 10 seconds. It went about as well as you'd expect.",
    "duracion_ideal": "30-40",
    "recursos": [
-    "Cámara en mano de alta definición en exteriores",
-    "Micrófono de mano visible estilo callejero",
-    "Subtítulos dinámicos que marcan las contradicciones palabra por palabra",
-    "Corte seco a la mirada perdida del entrevistado"
+    "Plano cerrado a la remera o cartel con el error evidente",
+    "Zoom digital progresivo a los ojos del manifestante procesando el error",
+    "Subtítulos con signos de interrogación gigantes y efectos de sonido cómicos discretos"
    ],
    "ejemplos": [
     "5QBt7YCrMg8",
@@ -131,325 +200,285 @@
     "6o73cZMGQvg"
    ],
    "canales": 1,
-   "fuerza": 11.65,
-   "provoca": "Mofas virales compartidas orgánicamente; la audiencia propia se ríe de la falta de preparación de la militancia rival."
+   "fuerza": 10.56,
+   "provoca": "Miles de compartidos burlándose de la falta de formación de los activistas; respuestas furiosas acusando de editar sólo a los desinformados."
   },
   {
-   "id": "desarme-en-un-renglon",
-   "nombre": "Desarme en Un Renglón (La Pregunta Trampa que se Vuelve en Contra)",
-   "cuando_usar": "Cuando un periodista militante o un estudiante universitario lanza una pregunta retórica cargada de mala fe para tender una emboscada dialéctica y el orador lo da vuelta en cinco segundos.",
+   "id": "elite-hypocrisy-shakedown",
+   "nombre": "The Private Jet Hypocrisy (Ricos Llorando Opresión)",
+   "cuando_usar": "Cuando una celebridad de Hollywood, mega-CEO o político progre multimillonario se victimiza o da lecciones morales mientras vive con lujos obscenos.",
    "pasos": [
-    "0-5s: El rival lanza la acusación cargada de veneno ('How can you claim X when Y?').",
-    "6-15s: Silencio de un segundo, sonrisa confiada y reencuadre demoledor que cambia el eje del debate.",
-    "16-30s: Descarga rápida de hechos o lógica elemental que desarma el framing tramposo del rival.",
-    "31-38s: Aplauso espontáneo de la sala o remate lapidario del disertante mirando al público."
+    "0-4s: Gancho punzante presentando a la figura con su fortuna estimada frente a su queja más reciente.",
+    "4-15s: Clip de la celebridad quejándose de lo dura que es su vida o sermoneando al ciudadano común sobre sacrificios.",
+    "15-28s: Fotos o clips indiscretos de su fiesta privada, mansión o chofer esperando con el motor encendido.",
+    "28-38s: Remate descarado: 'Own your choices. You're not oppressed, you're just out of touch'."
    ],
-   "gancho_modelo": "On-screen text: 'He thought he trapped him with this question. Big mistake.'",
-   "duracion_ideal": "30-40",
-   "recursos": [
-    "Tomas de micrófono alternadas (atacante vs ponente)",
-    "Subtítulo en amarillo centrado en la respuesta clave",
-    "Audio ambiente con la reacción atónita de la audiencia"
-   ],
-   "ejemplos": [
-    "MgaRzGVXvGs",
-    "XN2GnOgZnpo",
-    "DJCrAB5pLb8"
-   ],
-   "canales": 2,
-   "fuerza": 14.38,
-   "provoca": "Euforia en los comentarios del público propio alabando la rapidez mental y la valentía del orador."
-  },
-  {
-   "id": "revelacion-exclusiva-vestuario",
-   "nombre": "La Confidencia Prohibida (Detrás de Escena del Poder)",
-   "cuando_usar": "Para contar una conversación privada, lo que realmente dijo un líder en una reunión a puertas cerradas o un video filtrado de seguridad que los medios masivos no se animan a poner al aire.",
-   "pasos": [
-    "0-4s: Declaración frontal a cámara prometiendo algo que nadie más mostró: 'You want to know what he actually said?'",
-    "5-15s: Contexto urgente con imagen estática o metraje inédito grabado con cámara de seguridad o celular.",
-    "16-35s: Exposición del hecho crudo sin la narrativa curada de las cadenas tradicionales.",
-    "36-45s: Conclusión existencial o geopolítica irónica sobre la decadencia del establishment."
-   ],
-   "gancho_modelo": "Host to camera: 'We’re about to show you footage Washington doesn’t want you to see.'",
+   "gancho_modelo": "She has a 400-million-dollar net worth and three private estates, but she just went on national TV to explain how America is holding her back.",
    "duracion_ideal": "35-45",
    "recursos": [
-    "Plano medio cerrado del host hablando directo a cámara con micrófono",
-    "CCTV o material sin editar con sello de 'RAW FOOTAGE'",
-    "Texto grande en pantalla con palabras de una sola sílaba resaltadas"
-   ],
-   "ejemplos": [
-    "XqVXWQOaipg",
-    "O2kWF5ThVe8",
-    "EaTxmKLvOGI"
-   ],
-   "canales": 1,
-   "fuerza": 9.34,
-   "provoca": "Comentarios de conspiración confirmada y reposteos masivos por sensación de acceso VIP a la verdad."
-  },
-  {
-   "id": "relato-triunfal-vs-grafico",
-   "nombre": "El Triunfalismo vs El Gráfico Duro (Fact-Check Instantáneo)",
-   "cuando_usar": "Cuando un funcionario demócrata o vocero de la Casa Blanca sale a celebrar que 'la economía nunca estuvo mejor' o que 'el crimen bajó', justo antes de publicar los números oficiales reales.",
-   "pasos": [
-    "0-4s: El clip del político en el podio inflando el pecho con una afirmación grandilocuente.",
-    "5-8s: Gráfico oficial del gobierno que dice exactamente lo opuesto irrumpiendo en pantalla.",
-    "9-25s: Desglose quirúrgico de los 3 datos que demuestran la mentira (desempleo, inflación, deuda).",
-    "26-32s: Remate sarcástico: 'They really thought you wouldn't check the numbers'."
-   ],
-   "gancho_modelo": "On-screen text: 'The White House claimed this today... wait till you see the real numbers.'",
-   "duracion_ideal": "28-35",
-   "recursos": [
-    "Clip de podio oficial con corbata y banderas",
-    "Gráficos de barras o curvas financieras con números en rojo",
-    "Sonido de chicharra de error o corte abrupto de audio"
-   ],
-   "ejemplos": [
-    "tfuZsdivKfE",
-    "E6Zl-UZZUOo",
-    "dc5BoGLiJ5E"
-   ],
-   "canales": 2,
-   "fuerza": 9.7,
-   "provoca": "Indignación por el engaño sistemático y citas constantes de las cifras reales en los comentarios."
-  },
-  {
-   "id": "hipocresia-de-celebridad",
-   "nombre": "La Máscara de la Celebridad (Discurso Woke vs Vida Real)",
-   "cuando_usar": "Cuando una estrella de Hollywood o un multimillonario progresista da lecciones morales sobre cambio climático, opresión o justicia social mientras vive en el lujo más desenfrenado e hipócrita.",
-   "pasos": [
-    "0-5s: Presentación irónica del personaje y su supuesta causa solidaria o queja de victimismo.",
-    "6-18s: La prueba indiscutible: fotos de su fiesta privada, jet privado, mansión o actitud prepotente.",
-    "19-35s: Monólogo afilado y sin piedad que destroza el doble estándar con sentido común de laburante.",
-    "36-45s: Punchline burlón sobre cómo los ricos le piden sacrificios a la clase media que ellos jamás harían."
-   ],
-   "gancho_modelo": "Host to camera: 'She just lectured you on privilege from an 80-foot superyacht. Let's look at the receipts.'",
-   "duracion_ideal": "40-50",
-   "recursos": [
-    "Plano frontal en estudio con gesticulación expresiva",
-    "Fotografías fijas de alta resolución con zócalos de costos/precios",
-    "Citas textuales del artista puestas en contraste con sus actos"
+    "Estudio de podcast o desk con micrófono a la vista",
+    "Recortes de notas de farándula con cifras en dólares gigantescas",
+    "Contraste visual de la queja con fotos de sus mansiones"
    ],
    "ejemplos": [
     "3k1mIgfz1LI",
-    "JbpUemlqVLo",
     "eAnGgXw2Cxw",
-    "vudqaSus58s"
-   ],
-   "canales": 1,
-   "fuerza": 19.67,
-   "provoca": "Gran desahogo contra el complejo de superioridad de Hollywood; comentarios defendiendo el sentido común frente a los snobs."
-  },
-  {
-   "id": "crash-out-en-debate",
-   "nombre": "El Crash-Out en Vivo (El Político que Pierde los Estribos)",
-   "cuando_usar": "Cuando a un candidato o panelista progre se le caen los papeles en un debate televisivo, empieza a tartamudear, culpa a los moderadores o entra en cólera ante una pregunta incómoda.",
-   "pasos": [
-    "0-4s: Zócalo de advertencia 'CRASH OUT: Candidate loses it completely on live television'.",
-    "5-18s: El momento exacto de la implosión: tartamudeo, acusaciones histéricas o escape verbal.",
-    "19-28s: El rostro imperturbable del oponente o moderador observando el bochorno.",
-    "29-38s: Conclusión rápida: cuando no tenés argumentos ni datos, lo único que te queda es gritar."
-   ],
-   "gancho_modelo": "On-screen text: 'MUST WATCH: Watch this candidate completely fall apart 10 seconds in.'",
-   "duracion_ideal": "30-40",
-   "recursos": [
-    "Split screen de debate en estudio local o nacional",
-    "Rótulo superior rojo 'MUST WATCH / TOTAL MELTDOWN'",
-    "Subtítulos dinámicos que aceleran el ritmo a medida que el político se exaspera"
-   ],
-   "ejemplos": [
-    "8HrJXBCDLk8",
-    "WeSkWxdAhoI",
-    "ZEmUnCzJo1w"
-   ],
-   "canales": 1,
-   "fuerza": 10.71,
-   "provoca": "Vergüenza ajena masiva, viralización inmediata por morbo y burlas hacia la falta de preparación de la clase política."
-  },
-  {
-   "id": "bodycam-sentido-comun",
-   "nombre": "Bodycam y Sentido Común (La Realidad Cruda sin Filtro Woke)",
-   "cuando_usar": "Frente a videos de cámaras corporales policiales o escolares donde las narrativas progresistas de victimización se desmoronan ante la falta absoluta de disciplina y responsabilidad individual.",
-   "pasos": [
-    "0-4s: Comienzo in media res con imagen cruda de cámara policial o de seguridad y audio ambiental de alta tensión.",
-    "5-15s: Exposición de la conducta destructiva o ilegal sin editar ni suavizar.",
-    "16-25s: Confrontación de la excusa progre clásica ('gentle parenting', 'falta de contención') con la verdad evidente.",
-    "26-32s: Remate moral seco: exigir responsabilidad a los verdaderos culpables (ej. padres o criminales)."
-   ],
-   "gancho_modelo": "On-screen text: 'They’ll blame everything except the people actually responsible. Watch this.'",
-   "duracion_ideal": "25-35",
-   "recursos": [
-    "Video de cámara corporal (dashcam o bodycam) con zócalo explicativo sobrio",
-    "Corte abrupto a captura de tuit o titular que resume la postura moral",
-    "Voz en off seria, sin gritos, apelando a la cordura básica"
-   ],
-   "ejemplos": [
-    "Oa9KTTTQZkU",
-    "psEiMd8_1KY"
+    "Dxizv3tu-Lg"
    ],
    "canales": 2,
-   "fuerza": 10.7,
-   "provoca": "Fuerte identificación de padres de familia conservadores; miles de comentarios exigiendo ley, orden y crianza responsable."
+   "fuerza": 14.23,
+   "provoca": "Indignación popular transversal contra la desconexión de las élites; progresistas intentando desviar el foco argumentando 'systemic issues affect everyone'."
   },
   {
-   "id": "monologo-visceral-desahogo",
-   "nombre": "El Desahogo Sin Filtro (Basta de Paños Tibios)",
-   "cuando_usar": "Cuando la paciencia de la ciudadanía se agota tras una medida ridícula de Washington o una elección donde los medios intentan minimizar una victoria aplastante de la gente común.",
+   "id": "surveillance-state-whistleblower",
+   "nombre": "The Big Brother Warning (La Trampa del Control Estatal)",
+   "cuando_usar": "Para alertar sobre normativas gubernamentales o acuerdos corporativos que meten sensores, kill-switches o rastreo obligatorio en la vida del ciudadano.",
    "pasos": [
-    "0-4s: Arrojar una pregunta o titular provocador al presentador principal para activar su respuesta.",
-    "5-20s: Descarga visceral a cámara, con tono de bronca genuina y frases cortantes que rompen todo tabú diplomático.",
-    "21-35s: Exposición del doble discurso de los lobbistas y burócratas partidarios que viven del sistema.",
-    "36-45s: Cierre celebratorio o llamado a no aflojar: 'The American people have spoken'."
+    "0-3s: Gancho paranoico pero fundamentado: 'Ford just filed a patent that will make you want to drive a 1998 truck forever'.",
+    "3-15s: Explicación de la letra chica: la ley o regulación que metieron en silencio en un paquete de gastos.",
+    "15-30s: El peligro real: el auto frenando solo, la cuenta congelada o el gobierno monitoreando tu movilidad.",
+    "30-40s: Llamado al sentido común: 'If I can't fix it myself and turn it off, it's not a car—it's a rolling prison'."
    ],
-   "gancho_modelo": "Host looking directly into camera: 'I’m completely done being polite about what DC is doing to our wallets.'",
+   "gancho_modelo": "DC politicians just snuck this surveillance mandate into the latest omnibus bill, and it turns your own car into a federal informant.",
    "duracion_ideal": "35-45",
    "recursos": [
-    "Primer plano cerrado del orador con fondo oscuro o estudio de noticias",
-    "Rótulos con tipografía de alto impacto en mayúsculas",
-    "Cortes dinámicos cada 3-4 segundos para mantener la respiración y el ritmo ágil"
+    "Copia del texto legislativo o patente oficial con resaltador amarillo digital",
+    "Metraje B-roll de tableros con sensores parpadeando o pantallas bloqueadas",
+    "Gráficos con tipografía austera y urgente"
    ],
    "ejemplos": [
-    "E0tFge5JQT4",
-    "G_K5KZkTwfM",
-    "tQYN4IC_4zw"
+    "x439n6gzAkI",
+    "jmlUeSiOv7w"
    ],
    "canales": 1,
-   "fuerza": 9.01,
-   "provoca": "Catarsis colectiva en los comentarios; miles de 'Say it louder for the people in the back!'."
+   "fuerza": 16.04,
+   "provoca": "Comentarios de camioneros y conductores defendiendo autos viejos mecánicos ('They will never take my manual'); acusaciones del establishment de infundir 'teorías de conspiración'."
+  },
+  {
+   "id": "leaked-talking-points",
+   "nombre": "The Caught-on-Paper Leak (Las Notas Secretas Filtradas)",
+   "cuando_usar": "Cuando los fotógrafos capturan las notas manuscritas o el teleprompter de un político o empresario titubeando ante el Senado.",
+   "pasos": [
+    "0-3s: 'If you zoom in right here, you see the exact panic lines his PR team wrote for him'.",
+    "3-12s: Zoom in extremo a la hoja arrugada donde figura la respuesta exacta y robótica.",
+    "12-25s: Corte al audio del tipo repitiendo esa misma línea mecánica palabra por palabra como un loro.",
+    "25-35s: Punchline: 'They don't even believe their own lies without a script'."
+   ],
+   "gancho_modelo": "Press photographers caught the exact handwritten cheat-sheet this CEO brought to Congress. Look what he was instructed NEVER to say.",
+   "duracion_ideal": "30-40",
+   "recursos": [
+    "Fotografía en altísima resolución con zoom digital progresivo",
+    "Círculo rojo focalizando el párrafo comprometedor",
+    "Sincronización exacta entre el texto escrito y el audio de la audiencia"
+   ],
+   "ejemplos": [
+    "yNPOYY_L7Q0",
+    "XqVXWQOaipg"
+   ],
+   "canales": 2,
+   "fuerza": 10.61,
+   "provoca": "Fascinación y morbo voyeurista de la audiencia; comentarios mofándose de los asesores de imagen que cobran millones por slogans fallidos."
+  },
+  {
+   "id": "campus-qna-clapback",
+   "nombre": "The Rapid Q&A Takedown (Clapback Universitario)",
+   "cuando_usar": "En conferencias públicas donde un estudiante o activista progre hace una pregunta hostil cargada de acusaciones morales.",
+   "pasos": [
+    "0-5s: Pregunta desafiante del estudiante en el micrófono con tono condescendiente.",
+    "5-10s: Silencio del orador, sonrisa irónica y reacomodamiento del micrófono.",
+    "10-25s: Ráfaga de datos concretos, hechos históricos o silogismo lógico irrebatible que anula la premisa de la pregunta.",
+    "25-35s: El orador cierra con una sola frase seca; estallido de aplausos del público."
+   ],
+   "gancho_modelo": "A college activist tried to trap him with this loaded question. He didn't even blink before dismantling the premise in 15 seconds.",
+   "duracion_ideal": "30-40",
+   "recursos": [
+    "Plano y contraplano dinámico entre el atril y el micrófono del público",
+    "Subtítulos dinámicos que aceleran el ritmo en la réplica",
+    "Sin música de fondo durante la respuesta para darle peso a la voz"
+   ],
+   "ejemplos": [
+    "DJCrAB5pLb8",
+    "XN2GnOgZnpo",
+    "MgaRzGVXvGs"
+   ],
+   "canales": 2,
+   "fuerza": 14.37,
+   "provoca": "Euforia de la audiencia libertaria y conservadora festejando la domada oratoria; quejas del bando universitario diciendo que 'no lo dejó terminar de hablar'."
+  },
+  {
+   "id": "unhinged-self-own-stare",
+   "nombre": "The Silent Deadpan Roast (El Auto-Gol Progre sin Filtro)",
+   "cuando_usar": "Cuando activistas de izquierda suben un video propio tan delirante, eufórico o extremista que no hace falta refutarlo, solo mostrarlo.",
+   "pasos": [
+    "0-8s: El clip original de los activistas gritando desquiciados o festejando aberraciones con orgullo desmedido.",
+    "8-12s: Corte seco a la cara del comentarista mirándolos fijamente con total inexpresividad o ceño fruncido en silencio.",
+    "12-25s: Dos oraciones cortas: 'No comments needed. This is the modern Democratic Party. Good luck explaining that to normal voters'.",
+    "25-30s: Remate final con placa o pregunta directa a cámara."
+   ],
+   "gancho_modelo": "I'm not even going to edit this. Listen to what they are literally screaming in the streets and tell me these people are well.",
+   "duracion_ideal": "25-30",
+   "recursos": [
+    "Corte seco sin transición entre la histeria y el silencio del estudio",
+    "Subtítulos en amarillo brillante capturando cada grito del clip original",
+    "Mirada fija a lente rompiendo la cuarta pared"
+   ],
+   "ejemplos": [
+    "ooOCkk1O6b4",
+    "lay7tmWu5aE"
+   ],
+   "canales": 1,
+   "fuerza": 18.52,
+   "provoca": "Espanto y rechazo visceral en la audiencia moderada y de derecha ('These people are nuts'); intentos del rival de catalogar a los activistas como 'fringe actors'."
+  },
+  {
+   "id": "sports-style-blowout-celebration",
+   "nombre": "The Blowout Celebration (Relato Deportivo de la Derrota)",
+   "cuando_usar": "Cuando un peso pesado del establishment progre o un candidato apadrinado por millones pierde estrepitosamente una elección o votación clave.",
+   "pasos": [
+    "0-3s: Entrada hiperventilada estilo relator de boxeo: 'Down goes Mike Rogers! Down goes the establishment!'",
+    "3-15s: Placa con la cifra demencial de millones que gastaron en pauta publicitaria para terminar perdiendo.",
+    "15-30s: Tomas de los búnkeres opositores con caras largas y funeral partidario.",
+    "30-40s: Brindis o remate canchero en estudio: 'All that corporate donor cash, and you couldn't buy a single real vote'."
+   ],
+   "gancho_modelo": "They spent 40 million dollars to manufacture a victory. Watch the exact moment the corporate political machine suffered total engine failure.",
+   "duracion_ideal": "35-45",
+   "recursos": [
+    "Gráficos estilo marcador deportivo con cifras de votos y gastos",
+    "Cortes dinámicos con música épica o fanfarria irónica",
+    "Utilización de atrezo (tazas de café, brindis irónico)"
+   ],
+   "ejemplos": [
+    "G_K5KZkTwfM",
+    "vkFWCM0crbw"
+   ],
+   "canales": 1,
+   "fuerza": 12.61,
+   "provoca": "Schadenfreude puro en la base propia; llanto del bando perdedor acusando interferencias, desinformación o falta de fondos de base."
   }
  ],
  "reglas_de_oro": [
-  "Arrancá in media res en el segundo cero: no digas 'hola', no te presentes; meté el gancho verbal o el error del rival en la primera sílaba.",
-  "El rival tiene que equivocarse por boca propia: usá sus propios clips y citas literales antes de tirar el roast, jamás inventes lo que dijeron.",
-  "Subtítulos dinámicos palabra por palabra: texto grande al medio con colores amarillo y blanco de alto impacto para retener scrollers mudos.",
-  "Split-screen es el rey de la retención: contraponer la cara del que habla con la prueba o el meme duplica el tiempo de permanencia.",
-  "Zoom in al momento del cringe: cuando el político titubea, miente o se contradice, meté un reencuadre digital a los ojos para amplificar el impacto.",
-  "Un solo enemigo y un solo tema por reel: no mezcles inflación con política exterior; pegale a un solo blanco con precisión de francotirador.",
-  "El remate debe ser lapidario: el final no es una despedida, es una frase seca que confirma el sentido común y deja pagando al rival.",
-  "Los datos duros matan el relato: ante una frase optimista de un burócrata, estampá en pantalla el gráfico del IPC o el costo en dólares sin intermediarios.",
-  "Tono 'Gutfeld/Babylon Bee': no te quejes como víctima indignada; burlate con suficiencia, elegancia e ironía de la estupidez colectivista.",
-  "Ritmo de corte constante: cada 3 a 5 segundos debe haber un estímulo visual (cambio de plano, insert de archivo, B-roll o zoom de cámara).",
-  "Tratalo como el sentido común de la gente común: apelá a la experiencia del laburante frente al delirio de las élites académicas y de DC.",
-  "El zócalo superior (header text) es innegociable: poné siempre un rótulo fijo que plantee el conflicto o la burla antes de que empiece a correr el video."
+  "Arrancá in media res en el segundo cero: prohibido saludar, decir 'welcome back' o dar contexto previo. La primera palabra tiene que ser el conflicto o la contradicción.",
+  "El enemigo tiene que hablar primero: dejá que el político progre o presentador de MSNBC suelte su mentira más insolente durante 2 a 4 segundos antes de destruirlo.",
+  "No adjetives con furia, mostrá la prueba: un documento del gobierno, balance contable o patente vale diez veces más que cualquier insulto.",
+  "El remate siempre es smug (canchero y sobrador): no cierres enojado; cerrá con la tranquilidad del que tiene los datos y el sentido común de su lado.",
+  "Mantené el corte visual cada 2.5 a 4 segundos: zoom digital in/out, cambio a split-screen o aparición de gráficos para retener la mirada antes del scroll.",
+  "Subtitulado quirúrgico y dinámico: tipografía negrita (Bold Sans), tamaño grande, resaltando palabras calientes en amarillo, rojo o cian sobre fondo contrastante.",
+  "Usá el ridículo antes que el odio: la izquierda queda desarmada cuando el público se ríe de su desconexión con la realidad más que cuando se indigna.",
+  "Hablale al sentido común del laburante: contrastá siempre la teoría universitaria o burocrática de Washington con la realidad del que paga el tanque de nafta o compra en el súper.",
+  "Cortá el video en el punto más alto del punchline: no metas 5 segundos de despedida pidiendo likes, dejá que el algoritmo lo repita en bucle.",
+  "El sonido manda: balanceá el audio para que la voz del orador suene limpia, seca y al frente, bajando la música de tensión en el momento exacto del remate."
  ],
  "ganchos": [
   {
-   "patron": "Dato shock / Primicia judicial que desmantela una mentira histórica",
-   "fuerza": 42.91
+   "patron": "Cita textual del rival + desmentida tajante con cifra oficial en los primeros 3 segundos",
+   "fuerza": 40.62
   },
   {
-   "patron": "Split screen de expectativa ridícula vs realidad cruda en 2 segundos",
-   "fuerza": 38.96
-  },
-  {
-   "patron": "Interrogatorio hostil bajo juramento exigiendo un 'Yes or No' que no pueden dar",
+   "patron": "Interrupción de audiencia o debate con orden de contestar sí o no",
    "fuerza": 36.4
   },
   {
-   "patron": "Pregunta de sentido común a un militante que le provoca cortocircuito mental",
-   "fuerza": 22.68
+   "patron": "Advertencia de censura o contenido incómodo ('They don't want you to see this')",
+   "fuerza": 24.22
   },
   {
-   "patron": "La máscara se cayó: contrastar lo que dijeron en campaña con lo que hacen con el poder",
-   "fuerza": 18.89
+   "patron": "Pregunta callejera simple que descoloca un eslogan ideológico de remera o cartel",
+   "fuerza": 12.58
   },
   {
-   "patron": "Desafío a la vanidad o mentira evidente de una figura del establishment",
-   "fuerza": 14.38
+   "patron": "Zoom a notas privadas o apuntes de un pez gordo atrapado en cámara",
+   "fuerza": 11.2
   },
   {
-   "patron": "El colapso en vivo (Crash-out): candidato fuera de control en un debate público",
-   "fuerza": 12.72
+   "patron": "Validación de un descargo popular viral ('Listen to what this working guy just said')",
+   "fuerza": 10.93
   },
   {
-   "patron": "Filtración de notas privadas o cámaras de seguridad nunca antes vistas",
-   "fuerza": 10.42
+   "patron": "Antes vs. Después inmediato mostrando la caída de la careta electoral",
+   "fuerza": 10.82
   },
   {
-   "patron": "El relato triunfalista oficial desmentido de inmediato con un gráfico en rojo",
-   "fuerza": 9.7
-  },
-  {
-   "patron": "La confidencia prohibida: 'You want to know what they actually said behind closed doors?'",
-   "fuerza": 9.34
+   "patron": "Silencio y rostro petrificado de un conductor de noticias corporativo ante un dato imprevisto",
+   "fuerza": 14.72
   }
  ],
  "errores": [
-  "Arrancar saludando a la audiencia o pidiendo que te sigan antes de dar la información.",
-  "Usar introducciones institucionales con logos animados lentos de más de 1 segundo.",
-  "Victimizarse o llorar por el sesgo mediático en lugar de roastizar al rival con sus propias palabras.",
-  "Hacer videos de más de 60 segundos cuando el punchline se resolvía en 25.",
-  "Poner textos en pantalla minúsculos que no se pueden leer en un teléfono sin detener el video.",
-  "Insultar sin mostrar pruebas: la burla sin los 'receipts' parece agresión vacía y pierde autoridad moral.",
-  "Usar música triste o dramática en lugar de remates con humor seco, ironía o silencio cómico.",
-  "Dejar pausas vacías de respiración o titubeos del presentador en la edición final."
+  "Arrancar con intros de canal, animaciones con el logo de 'Roasted by Liberty' o saludos protocolares.",
+  "Usar lenguaje técnico académico o quejas abstractas sin anclarlas a la billetera o la libertad individual del ciudadano común.",
+  "Insultar sin poner primero el clip que justifica el roast: si no ven la soberbia del rival, el conductor parece un resentido.",
+  "Dejar clips del oponente de más de 8 segundos sin interrupción ni intervención gráfica: perdés la retención y le regalás tu plataforma al rival.",
+  "Pedir suscripciones o 'follow for more' a mitad del reel rompiendo el ritmo del gancho o del remate.",
+  "Usar música triste o victimizante: nuestra línea es satírica, filosa y ganadora, nunca derrotista.",
+  "Videos verticales borrosos o grabaciones de pantallas de televisión con reflejos de lámparas caseras."
  ],
  "reglas_miniatura": [
-  "Máximo 3 a 5 palabras en letras gigantes de imprenta: deben entenderse en un segundo al scrollear en el feed.",
-  "Contraste de colores de alto impacto: texto en amarillo vibrante o blanco con reborde negro sólido sobre fondos oscuros.",
-  "Expresión facial exagerada y congelada: el momento exacto del pánico, la soberbia, el bostezo o la risa burlona del protagonista.",
-  "Encuadre plano medio corto o primer plano cerrado: las caras tienen que ocupar al menos el 50% de la superficie visual.",
-  "Uso del split-screen visual en la portada: poner al host confiado de un lado y al rival acorralado o al meme del otro.",
-  "Zócalo de alerta informativa: cajas rojas o amarillas con términos magnéticos como 'WATCH', 'SAVAGE', 'CAUGHT' o 'MELTDOWN'.",
-  "Flechas o círculos rojos discretos sólo si señalan un documento comprometedor, una cifra manuscrita o un detalle ridículo.",
-  "Nunca uses imágenes genéricas de bancos de fotos: la miniatura debe ser una captura real y cruda del video donde pasa el hecho."
+  "Texto de 3 a 5 palabras como máximo: usar frases cortas, directas y en mayúsculas sostenidas ('CAUGHT ON TAPE', 'GIVE ELON NASA', 'SAVAGE').",
+  "Expresiones faciales polarizadas: el rival descolocado, con la boca abierta o mirada desencajada; el conductor con gesto analítico, irónico o sonrisa de 'te agarré'.",
+  "Encuadre split-screen vertical: mitad superior con la reacción del presentador al micrófono, mitad inferior con el evento o personaje expuesto.",
+  "Colores de altísimo contraste: textos en blanco y amarillo brillante con sombras o recuadros negros sobre fondos azul marino o rojo furioso.",
+  "Elementos gráficos focalizadores: flechas rojas gruesas, círculos amarillos destacando documentos o emojis de diana/fuego sin saturar la composición.",
+  "Evitar sobrecargar con más de dos personas: la mente del usuario tiene que decodificar el conflicto en menos de 0.2 segundos al deslizar el feed.",
+  "Rostros en primer plano cerrado: los ojos de los protagonistas deben ocupar el tercio superior de la imagen para transmitir la emoción cruda.",
+  "Cero clickbait vacío: lo que promete el texto de la portada tiene que explotar en los primeros 5 segundos del video sin demoras."
  ],
  "disparadores": [
-  "La bronca por el derroche fiscal de Washington coddleando criminales o burócratas durante décadas.",
-  "El odio visceral a la hipocresía de los multimillonarios y celebridades woke que no viven bajo sus propias reglas.",
-  "La vergüenza ajena de ver a un político de carrera incapaz de contestar una pregunta elemental de historia o economía.",
-  "El hartazgo de la clase trabajadora frente a la burocracia corporativa, las modas de Recursos Humanos y el lenguaje orwelliano.",
-  "El placer de ver a un host conservador desarmar una trampa mediática en cinco segundos con una sonrisa socarrona.",
-  "El colapso de las explicaciones progresistas de crianza frente a la evidencia cruda de cámaras corporales.",
-  "La satisfacción de la justicia poética cuando a un vocero del relato se le caen los números oficiales en la cara."
+  "El derroche de millones de dólares de impuestos bancando burócratas o protegiendo a criminales mediante apelaciones eternas.",
+  "La desconexión total entre los ejecutivos millonarios de grandes corporaciones y la vida real de los empleados y consumidores comunes.",
+  "Políticos o celebridades woke que predican igualdad y austeridad mientras viajan en jets privados y levantan muros en sus mansiones.",
+  "Leyes ocultas en paquetes legislativos de miles de páginas que meten espionaje o trabas a la propiedad privada y a los vehículos nafteros.",
+  "La censura y el silenciamiento de figuras independientes por parte de la casta de medios tradicionales.",
+  "El 'doble estándar' flagrante: lo que para un conservador es delito federal o motivo de cancelación, para un demócrata es pasado por alto por la prensa."
  ],
  "indignacion": [
   {
    "bando": "afines",
-   "que_los_enoja": "Que los burócratas de DC y las cadenas progresistas los traten como tontos negando la inflación, el crimen y la frontera mientras financian agendas ideológicas con sus impuestos.",
-   "como_usarlo": "Presentá la cifra oficial exacta del gasto o el gráfico demoledor del IPC inmediatamente después de la declaración oficial donde dicen que todo marcha bien."
+   "que_los_enoja": "Que los traten de estúpidos desde Washington y los noticieros de Nueva York, diciéndoles que la economía anda perfecta mientras no llegan a fin de mes.",
+   "como_usarlo": "Contrastá las declaraciones triunfalistas de voceros demócratas con los números reales de inflación, costo del diésel y gráficos oficiales de la Reserva Federal."
   },
   {
    "bando": "afines",
-   "que_los_enoja": "La doble vara judicial y cultural: la impunidad de las élites frente al rigor implacable contra el ciudadano de a pie.",
-   "como_usarlo": "Mostrá en pantalla el contraste de dos casos idénticos o la foto del político haciendo lo que le prohibió hacer al resto de la población."
+   "que_los_enoja": "La impunidad con la que los criminales y terroristas son protegidos por tecnicismos legales de ONGs progresistas financiadas con fondos públicos.",
+   "como_usarlo": "Detallá los años transcurridos, los nombres de los jueces y el costo exacto del litigio judicial frente al dolor silenciado de las familias de las víctimas."
   },
   {
    "bando": "opositores",
-   "que_los_enoja": "Sentirse expuestos por sus propias contradicciones lógicas frente a cámaras y quedar en ridículo ante millones.",
-   "como_usarlo": "Hacé preguntas abiertas de sentido común en la calle o citá literalmente sus textos sin editorializar para que el propio público vea el error."
+   "que_los_enoja": "Ver que sus figuras intelectuales y medios favoritos quedan en ridículo al no poder sostener un debate elemental con números o lógica pura.",
+   "como_usarlo": "Mostrá los clips textuales de sus propios líderes contradiciéndose sin agregar una sola palabra fuera de lugar: dejá que el hecho hable solo."
   },
   {
    "bando": "opositores",
-   "que_los_enoja": "Que la derecha no pida disculpas ni retroceda ante las acusaciones habituales de racismo o intolerancia.",
-   "como_usarlo": "Respondé a las acusaciones morales con datos estadísticos duros, calma absoluta y un remate irónico que descarte el chantaje emocional."
+   "que_los_enoja": "El éxito indiscutible del sector privado y de innovadores como Elon Musk frente al fracaso y estancamiento de las agencias gubernamentales hiperreguladas.",
+   "como_usarlo": "Exponé la diferencia de costos entre los lanzamientos privados y los programas del estado con cronómetros y balances auditados en pantalla."
   }
  ],
  "respuestas_del_rival": [
-  "Desviar la discusión hacia la 'falta de humanidad' o el tono insensible en lugar de refutar los datos presentados.",
-  "Acusar de 'desinformación' o 'teoría de la conspiración' a cualquier documento oficial o video sin editar que no encaje en su relato.",
-  "Intentar cambiar de tema trayendo a colación controversias de Donald Trump ante cualquier falla de la administración demócrata.",
-  "Reclamar contexto infinito para justificar por qué un funcionario no pudo responder un simple 'sí o no' bajo juramento.",
-  "Alegar discriminación sistémica para excusar delitos comunes capturados con nitidez por cámaras corporales.",
-  "Burlarse de la estética conservadora o tildarlo de propaganda de bajo presupuesto cuando no pueden desmentir el fondo del mensaje."
+  "You are taking this out of context! That's not what he meant.",
+  "Billionaires need to pay their fair share anyway, who cares about the exact percentage.",
+  "This is dangerous disinformation and it threatens our democracy.",
+  "You only interviewed the crazy people on the street, not the actual experts.",
+  "Capital flight is a corporate myth, rich people will never actually leave.",
+  "The legal system is protecting constitutional human rights, not terrorists.",
+  "He's a convicted felon and MAGA extremist so nothing he says matters."
  ],
  "palabras_del_publico": [
-  "Good. Finally.",
-  "Justice delayed is justice denied.",
-  "The chameleon shows his true colors.",
-  "This isn't satire, it's a documentary.",
-  "Lock up the parents.",
-  "Living in a GTA parody.",
-  "Caught ya with your hands in the cookie jar.",
-  "You can see the gears turning in his head right before he panicked.",
-  "Say it louder for the people in the back!",
-  "Generational lack of accountability.",
-  "The receipts are in.",
-  "Clown world.",
-  "Money laundering in broad daylight.",
-  "Source: trust me bro."
+  "Democrat ghouls",
+  "Tax the rich",
+  "Justice delayed is justice denied",
+  "Good riddance to trash",
+  "Brain went into buffering mode",
+  "We the people",
+  "Government is the problem. Always.",
+  "National treasure",
+  "Trojan horse",
+  "They played us",
+  "Free range human cattle on a giant tax farm",
+  "If they didn't have double standards they'd have no standards at all",
+  "This isn't satire, it's a documentary",
+  "Own your life choices",
+  "Running out of fuel and water"
  ],
- "fecha": "2026-12-13T00:27:47-03:00",
- "fichas": 92,
- "con_publico": 14,
+ "fecha": "2026-12-13T06:25:55-03:00",
+ "fichas": 102,
+ "con_publico": 30,
  "modelo": "gemini-3.7-flash"
 }
