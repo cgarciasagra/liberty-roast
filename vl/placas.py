@@ -158,6 +158,8 @@ ESTRATEGA_P = {
            "Return ONLY JSON: {\"viable\": true|false, \"elegida\": <news number>, \"blanco\": \"<who we hit>\", "
            "\"hecho\": \"<the exact fact from that news>\", \"chicana\": \"<the jab, max 11 words: intelligent irony or promise-vs-reality "
            "contrast, NEVER internet slang like cry harder/owned/cope>\", \"tesis\": \"<our stance, 1 sentence>\", "
+           "\"disparo_propios\": \"<why our side shares it proudly, 1 line>\", \"disparo_rivales\": \"<why rivals feel forced to reply, 1 line>\", "
+           "\"dilema_cierre\": \"<either-or question for the caption, max 12 words>\", "
            "\"neutral_si\": \"<the neutral version to avoid>\", \"motivo\": \"<if not viable>\"}\n\nNEWS:\n%(lista)s"),
     "es": ("Sos el estratega político de %(n)s. NUESTRO LADO: %(pub)s RIVALES: %(riv)s\n"
            "De las noticias de abajo, elegí LA que permite pegarle más fuerte a un rival con un hecho VERIFICADO de esa misma noticia "
@@ -166,6 +168,8 @@ ESTRATEGA_P = {
            "Devolvé SOLO JSON: {\"viable\": true|false, \"elegida\": <número de noticia>, \"blanco\": \"<a quién le pegamos>\", "
            "\"hecho\": \"<el hecho exacto de esa noticia>\", \"chicana\": \"<el golpe, máx 11 palabras: ironía inteligente o contraste "
            "promesa vs realidad, NUNCA jerga de internet tipo lloren/ardidos>\", \"tesis\": \"<nuestra postura, 1 oración>\", "
+           "\"disparo_propios\": \"<por qué los nuestros la comparten con orgullo, 1 línea>\", \"disparo_rivales\": \"<por qué el rival salta "
+           "a discutir, 1 línea>\", \"dilema_cierre\": \"<pregunta disyuntiva para el texto de la publicación, máx 12 palabras>\", "
            "\"neutral_si\": \"<la versión neutral a evitar>\", \"motivo\": \"<si no es viable>\"}\n\nNOTICIAS:\n%(lista)s"),
 }
 
@@ -369,6 +373,9 @@ def escribir(est, cands, tipo, c):
                "suena bien y la del rival suena mal, ej. 'Los que laburan' contra 'La casta'); la pregunta es de A o B y cargada, nunca "
                "'¿vos qué opinás?'; la primera línea del texto de la publicación toma partido.")
               % (ke, k.get("blanco"), k.get("hecho"), k.get("chicana"), k.get("tesis"), k.get("neutral_si")))
+        if k.get("dilema_cierre"):     # 13/12: la pregunta de debate del texto ya la propone el estratega
+            ct += ((" Close the caption with this question (or a sharper one): %s" if _ingles() else
+                    " Cerrá el texto de la publicación con esta pregunta (o una más filosa): %s") % k["dilema_cierre"])
     for intento in range(3):
         partes = ["NOTICIAS, ordenadas por POTENCIAL (frescura, cuántos diarios la cubren, polémica, lo que está en auge). "
                   "Elegí la que más debate genere empezando por las de arriba: bajá en la lista solo si otra genera claramente más debate:"]

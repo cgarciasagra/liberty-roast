@@ -481,6 +481,8 @@ window.render=function(t){
       m.mi.style.backgroundPosition=(v.cols>1?c/(v.cols-1)*100:0)+'% '+(v.filas>1?r/(v.filas-1)*100:0)+'%';m.mi.style.transform='scale('+(1+0.04*u)+')'}
     else{const mv=j%4;m.mi.style.transform=mv===0?'scale('+(1+0.08*u)+')':mv===1?'scale('+(1.08-0.08*u)+')':'scale(1.06) translateX('+((mv===2?-2:2)*(1-2*u))+'%)'}});
    if(cr){const CG=document.getElementById('credG');if(CG.textContent!==cr)CG.textContent=cr;CG.style.opacity=1}}
+  // 13/12: el cierre de marca va limpio (antes quedaba "AI-generated image" o el crédito de la última foto encima del logo)
+  if(B.length&&t>B[B.length-1].b.t1+0.15)document.getElementById('credG').style.opacity=0;
   B.forEach((o,i)=>{const on=i===act;o.el.style.display=on?'block':'none';if(on)mostrar(o,t);if(on&&o.slam&&t>=o.slam&&t<o.slam+.25)shake=1-(t-o.slam)/.25});
   const a=B[act].b, dt=t-a.t0;
   const punch=a.t0>0&&dt<.3?1+(SERIO?.015:.07)*(1-ease(dt/.3)):1;
@@ -501,7 +503,8 @@ window.render=function(t){
   document.getElementById('rayas').style.transform='translateX('+((t*40+G.k*60)%120)+'px)';
   // subtítulos
   let bi=-1;bloques.forEach((bl,k)=>{if(t>=W[bl[0]].a-0.05)bi=k});
-  subEls.forEach((d,k)=>{const on=k===bi&&t<=W[bloques[k][bloques[k].length-1]].b+0.6;d.style.display=on?'block':'none';
+  // 13/12: el último subtítulo queda hasta que termina la voz (antes la pregunta final desaparecía antes de la última palabra)
+  subEls.forEach((d,k)=>{const on=k===bi&&t<=W[bloques[k][bloques[k].length-1]].b+(k===bloques.length-1?1.4:0.6);d.style.display=on?'block':'none';
     if(on){const q=prog(t,W[bloques[k][0]].a-0.05,.09);d.style.transform='scale('+(0.85+0.15*ease(q))+')';
       bloques[k].forEach((wi,j)=>{const s=d.querySelectorAll('.s')[j],dicha=t>=W[wi].a&&t<W[wi].b+0.05;s.classList.toggle('on',dicha);s.style.transform=dicha?'scale(1.06)':'scale(1)'})}});
 };

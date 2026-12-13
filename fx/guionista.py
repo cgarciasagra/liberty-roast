@@ -875,23 +875,34 @@ ESTRATEGA = {
            "Before anyone writes, decide the ANGLE of this reel idea. You only decide; you do not write the script.\n"
            "- 'blanco': WHO we hit (a rival, or someone attacking our side). Never our own side, never a neutral bystander.\n"
            "- 'hecho': the ONE verified fact from the material below that exposes them (copy it exactly; never invent).\n"
-           "- 'chicana': the jab, one line, max 15 words, built on that fact (irony or contradiction, no insults).\n"
+           "- 'chicana': the jab, one line, max 15 words, built on that fact (irony or promise-vs-reality contrast, no insults or internet slang).\n"
            "- 'tesis': our stance in one sentence.\n"
+           "- 'disparo_propios': what makes OUR audience feel vindicated (\"we were right\") and eager to share it (1 line).\n"
+           "- 'disparo_rivales': the exact contradiction or claim that forces the RIVAL audience to jump in and argue (1 line).\n"
+           "- 'dilema_cierre': a sharp either-or or trap question for the end that forces viewers to pick a side, without asking for "
+           "comments or likes (max 12 words).\n"
            "- 'neutral_si': the specific neutral version the writer must avoid for THIS story (1 line).\n"
            "If the material offers no honest way to hit a rival (e.g. the story only hurts our side and no fact flips it), set "
            "\"viable\": false. Return ONLY JSON: {\"viable\": true|false, \"blanco\": \"\", \"hecho\": \"\", "
-           "\"chicana\": \"\", \"tesis\": \"\", \"neutral_si\": \"\", \"motivo\": \"<if not viable>\"}\n\n"
+           "\"chicana\": \"\", \"tesis\": \"\", \"disparo_propios\": \"\", \"disparo_rivales\": \"\", \"dilema_cierre\": \"\", "
+           "\"neutral_si\": \"\", \"motivo\": \"<if not viable>\"}\n\n"
            "%(aprendido)s\n\nIDEA:\n%(idea)s\n\nMATERIAL OF THIS IDEA:\n%(mat)s"),
     "es": ("Sos el estratega político de %(n)s. NUESTRO LADO: %(pub)s RIVALES: %(riv)s\n"
            "Antes de que nadie escriba, decidí el ÁNGULO de esta idea de reel. Solo decidís; no escribís el guion.\n"
            "- 'blanco': A QUIÉN le pegamos (un rival, o alguien que ataca a los nuestros). Nunca a los nuestros ni a alguien neutral.\n"
            "- 'hecho': el ÚNICO hecho verificado del material de abajo que lo deja expuesto (copialo tal cual; nunca inventes).\n"
-           "- 'chicana': el golpe, una línea, máximo 15 palabras, armado sobre ese hecho (ironía o contradicción, sin insultos).\n"
+           "- 'chicana': el golpe, una línea, máximo 15 palabras, armado sobre ese hecho (ironía o contraste promesa vs. realidad, sin "
+           "insultos ni jerga de internet).\n"
            "- 'tesis': nuestra postura en una oración.\n"
+           "- 'disparo_propios': qué hace que NUESTRO público sienta \"teníamos razón\" y ganas de mandárselo a alguien (1 línea).\n"
+           "- 'disparo_rivales': qué contradicción o afirmación exacta va a hacer saltar al RIVAL a contestar en los comentarios (1 línea).\n"
+           "- 'dilema_cierre': una disyuntiva o pregunta trampa para el final que obligue a elegir bando, sin pedir comentarios ni likes "
+           "(máx 12 palabras).\n"
            "- 'neutral_si': la versión neutral concreta que el guionista tiene que evitar en ESTA historia (1 línea).\n"
            "Si el material no da una forma honesta de pegarle a un rival (por ejemplo, la noticia solo perjudica a los nuestros y "
            "ningún hecho la da vuelta), poné \"viable\": false. Devolvé SOLO JSON: {\"viable\": true|false, \"blanco\": \"\", "
-           "\"hecho\": \"\", \"chicana\": \"\", \"tesis\": \"\", \"neutral_si\": \"\", \"motivo\": \"<si no es viable>\"}\n\n"
+           "\"hecho\": \"\", \"chicana\": \"\", \"tesis\": \"\", \"disparo_propios\": \"\", \"disparo_rivales\": \"\", "
+           "\"dilema_cierre\": \"\", \"neutral_si\": \"\", \"motivo\": \"<si no es viable>\"}\n\n"
            "%(aprendido)s\n\nIDEA:\n%(idea)s\n\nMATERIAL DE ESTA IDEA:\n%(mat)s"),
 }
 
@@ -935,10 +946,16 @@ def _contrato_txt(k, en):
     if en:
         return ("ANGLE ALREADY DECIDED BY THE STRATEGIST (non-negotiable; the whole script serves this):\n"
                 "- We hit: %s\n- With this verified fact: %s\n- The jab: %s\n- Our stance: %s\n- Do NOT write the neutral version: %s"
-                % (k.get("blanco"), k.get("hecho"), k.get("chicana"), k.get("tesis"), k.get("neutral_si")))
+                % (k.get("blanco"), k.get("hecho"), k.get("chicana"), k.get("tesis"), k.get("neutral_si"))
+                + ("\n- Our audience must feel: %s" % k["disparo_propios"] if k.get("disparo_propios") else "")
+                + ("\n- The rival audience must want to reply to: %s" % k["disparo_rivales"] if k.get("disparo_rivales") else "")
+                + ("\n- Possible close (a dilemma; or end on the punchline if it hits harder): %s" % k["dilema_cierre"] if k.get("dilema_cierre") else ""))
     return ("ÁNGULO YA DECIDIDO POR EL ESTRATEGA (innegociable; todo el guion sirve a esto):\n"
             "- Le pegamos a: %s\n- Con este hecho verificado: %s\n- La chicana: %s\n- Nuestra postura: %s\n- NO escribas la versión neutral: %s"
-            % (k.get("blanco"), k.get("hecho"), k.get("chicana"), k.get("tesis"), k.get("neutral_si")))
+            % (k.get("blanco"), k.get("hecho"), k.get("chicana"), k.get("tesis"), k.get("neutral_si"))
+            + ("\n- Los nuestros tienen que sentir: %s" % k["disparo_propios"] if k.get("disparo_propios") else "")
+            + ("\n- Al rival lo tiene que hacer saltar: %s" % k["disparo_rivales"] if k.get("disparo_rivales") else "")
+            + ("\n- Cierre posible (una disyuntiva; o el remate, si pega más): %s" % k["dilema_cierre"] if k.get("dilema_cierre") else ""))
 
 
 # 13/12 (dueño: "esa estrategia aplicala al resto, por ejemplo a las imágenes"): la imagen de cada bloque la decide un
@@ -1483,26 +1500,32 @@ def revision_legal(c, p, g, mats):
 # puntuales. Un editor con IA lee el guion entero y decide si toma partido. Si no, vuelve a escribirse con el motivo.
 POSTURA = {
     "en": ("You are the executive editor of %(n)s, a PARTISAN short-video channel. OUR SIDE: %(pub)s RIVALS: %(riv)s\n"
-           "Judge ONLY the stance of this script (facts and legal issues are checked elsewhere). Answer YES only if ALL hold:\n"
-           "1. It takes a clear side: it defends ours or hits a rival (or someone who attacks our side) with a jab or irony.\n"
-           "2. A viewer from the rival side would feel the need to reply; a viewer from ours would want to share it.\n"
-           "3. It is NOT a neutral summary: no 'X discussed Y', 'the debate continues', 'supporters say / critics say', no "
+           "Judge ONLY the emotional punch and stance of this script (facts and legal issues are checked elsewhere). Answer YES only if ALL hold:\n"
+           "1. It takes a clear side: it defends ours or hits a rival (or someone who attacks our side) with sharp irony or a verified contradiction.\n"
+           "2. WIN FOR OUR SIDE: a viewer from our side gets a clear fact or punchline they feel proud to share (\"finally someone said it\").\n"
+           "3. TRIGGER FOR RIVALS: a viewer from the rival side feels their position is directly challenged and wants to reply.\n"
+           "4. Sharp close: it ends on a punchline or a concrete dilemma/trap question (never begging for likes, comments or shares).\n"
+           "5. It is NOT a neutral summary: no 'X discussed Y', 'the debate continues', 'supporters say / critics say', no "
            "presenting both views as equal.\n"
            "If the material gives no rival or no angle for our side, say so in 'angulo' and propose the sharpest honest angle "
            "using only facts in the script.\n"
            "Return ONLY JSON: {\"toma_partido\": true|false, \"contra\": \"<who it hits, or ''>\", \"puntaje\": <0-10 "
-           "partisanship>, \"motivo\": \"<1 line, why>\", \"angulo\": \"<if false: 1-2 lines, how to rewrite it with a side>\"}\n\n"
+           "emotional & partisan punch>, \"motivo\": \"<1 line, why>\", \"angulo\": \"<if false: 1-2 lines, how to rewrite it so our side "
+           "cheers and rivals argue>\"}\n\n"
            "SCRIPT:\n%(g)s"),
     "es": ("Sos el editor jefe de %(n)s, un canal de video corto PARTIDARIO. NUESTRO LADO: %(pub)s RIVALES: %(riv)s\n"
-           "Juzgá SOLO la postura de este guion (los datos y lo legal se revisan aparte). Respondé SÍ solo si se cumple TODO:\n"
-           "1. Toma partido claro: defiende a los nuestros o le pega a un rival (o a quien ataca a los nuestros) con chicana o ironía.\n"
-           "2. Un espectador del lado rival sentiría que tiene que contestar; uno del nuestro lo querría compartir.\n"
-           "3. NO es un resumen neutral: nada de 'X habló de Y', 'sigue el debate', 'unos dicen / otros dicen', ni las dos "
+           "Juzgá SOLO el impacto emocional y la postura de este guion (los datos y lo legal se revisan aparte). Respondé SÍ solo si se cumple TODO:\n"
+           "1. Toma partido claro: defiende a los nuestros o le pega a un rival (o a quien ataca a los nuestros) con ironía filosa o una contradicción verificada.\n"
+           "2. ORGULLO EN LOS PROPIOS: un espectador de nuestro lado recibe un dato o remate que le da orgullo compartir (\"por fin alguien lo dice\").\n"
+           "3. LOS CONTRARIOS SALTAN: un espectador del lado rival siente tocada su postura y quiere contestar.\n"
+           "4. Cierre filoso: termina en un remate o en un dilema/pregunta trampa concreta (nunca pidiendo likes, comentarios ni compartidos).\n"
+           "5. NO es un resumen neutral: nada de 'X habló de Y', 'sigue el debate', 'unos dicen / otros dicen', ni las dos "
            "posturas como si valieran lo mismo.\n"
            "Si el material no trae rival ni ángulo para nuestro lado, decilo en 'angulo' y proponé el ángulo más filoso y honesto "
            "usando solo hechos del guion.\n"
            "Devolvé SOLO JSON: {\"toma_partido\": true|false, \"contra\": \"<a quién le pega, o ''>\", \"puntaje\": <0-10 de "
-           "postura>, \"motivo\": \"<1 línea, por qué>\", \"angulo\": \"<si es false: 1-2 líneas, cómo reescribirlo con postura>\"}\n\n"
+           "impacto y postura>, \"motivo\": \"<1 línea, por qué>\", \"angulo\": \"<si es false: 1-2 líneas, cómo reescribirlo para que "
+           "festejen los propios y salten los contrarios>\"}\n\n"
            "GUION:\n%(g)s"),
 }
 

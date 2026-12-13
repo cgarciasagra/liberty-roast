@@ -22,13 +22,16 @@ PEDIDO = {
 with the approved script next to it. Check:
 1. Every face matches the person the script names at that moment (a WRONG PERSON is grave).
 2. The hook (first 3 s): the protagonist's face is visible and NOT covered by text (covered face in the hook is grave).
-3. Text on screen is readable (size, contrast) and not cut off at the edges.
-4. Each image matches what is being said at that moment; nothing contradicts it (contradiction is grave).
+3. Text on screen is readable (size, contrast), spelled correctly (no typos or missing spaces) and not cut off at the edges.
+4. Each image and each on-screen date/headline matches what is being said at that exact moment; no unrelated agency, uniform,
+   official or scene (a person from an unrelated office shown as part of the story, or a date that contradicts the voice, is grave).
 5. No garbled flags, emblems, maps, letters or signs in AI images; no distorted faces or hands.
-6. Subtitles match the voice. 7. Audio: no cuts, no silence gaps, music never covers the voice (a cut or covered voice is grave).
-8. The real clip (quote) plays complete and with its speaker.
+6. Subtitles stay synced with the voice and do NOT disappear before the last spoken word ends (an early cut is grave).
+7. Audio: no cuts, no silence gaps, music never covers the voice (a cut or covered voice is grave).
+8. The final brand/outro frame is clean (no leftover "AI-generated image" labels or B-roll captions).
+9. The real clip (quote) plays complete and with its speaker.
 Be strict but fair: report only real problems you can SEE or HEAR, with the second.
-Return ONLY JSON: {"nota": <0-10 overall quality>, "problemas": [{"t": <second>, "tipo": "<persona|cara_tapada|texto|imagen|ia_mal|subtitulo|audio|clip>", "grave": true|false, "detalle": "<1 line>"}], "lo_mejor": "<1 line>"}
+Return ONLY JSON: {"nota": <0-10 overall quality>, "problemas": [{"t": <second>, "tipo": "<persona|cara_tapada|texto|imagen|ia_mal|subtitulo|audio|cierre_sucio|clip>", "grave": true|false, "detalle": "<1 line>"}], "lo_mejor": "<1 line>"}
 
 SCRIPT (block times in seconds):
 %(guion)s""",
@@ -36,13 +39,17 @@ SCRIPT (block times in seconds):
 guion aprobado al lado. Controlá:
 1. Cada cara corresponde a la persona que el guion nombra en ese momento (PERSONA EQUIVOCADA es grave).
 2. El gancho (primeros 3 s): se ve la cara del protagonista y el texto NO la tapa (cara tapada en el gancho es grave).
-3. El texto en pantalla se lee (tamaño, contraste) y no queda cortado en los bordes.
-4. Cada imagen corresponde a lo que se dice en ese momento; nada lo contradice (una contradicción es grave).
+3. El texto en pantalla se lee (tamaño, contraste), no tiene errores de ortografía ni palabras pegadas y no queda cortado en los bordes.
+4. Cada imagen y cada cartel de fecha o titular corresponde exactamente a lo que se dice en ese segundo; sin organismos, uniformes,
+   funcionarios ni escenas sin relación (alguien de otro organismo mostrado como parte de la historia, o una fecha que contradice la
+   voz, es grave).
 5. Sin banderas, escudos, mapas, letras ni carteles mal dibujados en las imágenes IA; sin caras o manos deformes.
-6. Los subtítulos coinciden con la voz. 7. Audio: sin cortes, sin silencios, la música nunca tapa la voz (voz cortada o tapada es grave).
-8. La cita real (clip) suena completa y con quien la dice.
+6. Los subtítulos van sincronizados con la voz y NO desaparecen antes de que termine la última palabra hablada (cortado antes es grave).
+7. Audio: sin cortes, sin silencios, la música nunca tapa la voz (voz cortada o tapada es grave).
+8. El cuadro final de la marca/cierre está limpio (sin etiquetas sueltas como "Imagen generada con IA" ni textos de apoyo).
+9. La cita real (clip) suena completa y con quien la dice.
 Sé exigente pero justo: solo problemas reales que VEAS o ESCUCHES, con el segundo.
-Devolvé SOLO JSON: {"nota": <0-10 calidad general>, "problemas": [{"t": <segundo>, "tipo": "<persona|cara_tapada|texto|imagen|ia_mal|subtitulo|audio|clip>", "grave": true|false, "detalle": "<1 línea>"}], "lo_mejor": "<1 línea>"}
+Devolvé SOLO JSON: {"nota": <0-10 calidad general>, "problemas": [{"t": <segundo>, "tipo": "<persona|cara_tapada|texto|imagen|ia_mal|subtitulo|audio|cierre_sucio|clip>", "grave": true|false, "detalle": "<1 línea>"}], "lo_mejor": "<1 línea>"}
 
 GUION (segundos de cada bloque):
 %(guion)s""",
