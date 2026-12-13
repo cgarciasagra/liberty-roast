@@ -124,7 +124,7 @@ jobs:
             placa)          python -m vl.placas producir ;;
             publicar)       python -m vl.publicar publicar; python -m vl.placas publicar; python -m vl.comentarios || true ;;
             ola)            python -m vl.ola ;;
-            auto)           python -m vl.publicar publicar; python -m vl.placas publicar
+            auto)           python -m vl.publicar publicar; python -m vl.placas publicar; python -m vl.medir etapas || true   # 13/12: el aprendizaje acredita cada reel apenas vence su etapa
                             python -m vl.tomas leer || true
                             VL_COMENT_HORAS=8 python -m vl.comentarios || true
                             if python -m vl.agenda; then
