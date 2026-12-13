@@ -25,7 +25,7 @@ on:
       tarea:
         description: "¿Qué hacer?"
         type: choice
-        options: [diagnostico, auditar-fotos, tomas, autorizar-youtube, autorizar-youtube-codigo, auto, comentarios-rapido, muestra, radar, estudio, ola, semanal, termometro, producir, producir-ahora, placa, publicar, medir, comentarios, fotos, borrar, clips]
+        options: [diagnostico, placa-turro, revision, stock-turro, rebatir, corregir, placa-muestra, escenas, stock, pulso, auditar-fotos, tomas, autorizar-youtube, autorizar-youtube-codigo, auto, comentarios-rapido, muestra, radar, estudio, ola, semanal, termometro, producir, producir-ahora, placa, publicar, medir, comentarios, fotos, borrar, clips]
         default: diagnostico
       objetivo:
         description: "Para 'borrar': número de issue o id · Para 'autorizar-youtube-codigo': la dirección que dejó Google (oauthplayground/?code=...)"
@@ -87,7 +87,7 @@ jobs:
       - name: Instalar herramientas
         run: |
           case "${{ steps.t.outputs.tarea }}" in
-            producir*|placa|muestra|diagnostico|fotos|clips|semanal|tomas)
+            producir*|placa|placa-turro|placa-muestra|muestra|corregir|diagnostico|fotos|clips|semanal|revision|tomas|stock|stock-turro)
               sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
               pip install -q -r requirements.txt ;;
             publicar|comentarios-rapido)   # publican: la portada al principio del video necesita ffmpeg
@@ -110,6 +110,14 @@ jobs:
             producir)       (python -m fx.producir || python -m vl.producir) && python -m vl.publicar subir ;;
             producir-ahora) (python -m fx.producir ahora || python -m vl.producir ahora) && python -m vl.publicar subir ;;
             muestra)        python -m vl.placas muestra; python -m fx.producir muestra && python -m vl.publicar subir ;;
+            placa-muestra)  python -m vl.placas muestra ;;   # solo una placa de muestra (no se publica)
+            placa-turro)    python -m vl.placas turro-ya ;;   # THE CLOWN LIST de esta semana ya
+            stock-turro)    python -m fx.stock turro; VL_FOTOS_SEG=900 python -m vl.fotos preparar ;;   # fotos actuales de los rivales para la Clown List
+            stock)          python -m fx.stock aplicar; python -m fx.stock bajar; VL_FOTOS_SEG=1500 python -m vl.fotos preparar ;;
+            escenas)        python -m fx.escenas aplicar; python -m fx.escenas bajar ;;
+            rebatir)        timeout 600 python -m fx.rebatir; python -m fx.rebatir estado ;;   # respuestas con fuente a lo que dice el rival
+            pulso)          python -m vl.pulso ;;
+            corregir)       VL_OBJETIVO="$OBJ" python -m vl.corregir ;;
             borrar)         VL_OBJETIVO="${{ github.event.inputs.objetivo }}" python -m vl.borrar ;;
             autorizar-youtube)        python -m vl.autorizar ;;
             autorizar-youtube-codigo) echo "::add-mask::$OBJ"; VL_OBJETIVO="$OBJ" python -m vl.autorizar codigo ;;
@@ -127,7 +135,8 @@ jobs:
                               sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
                               pip install -q -r requirements.txt && python -m vl.placas producir
                             fi ;;
-            semanal)        python -m vl.semanal ;;
+            semanal)        python -m vl.semanal; python -m vl.revision ;;   # domingo: resumen + revisión semanal de los números (reglas solas)
+            revision)       python -m vl.revision forzar ;;
             medir)          python -m vl.medir; python -m vl.placas medir ;;
             comentarios)    python -m vl.comentarios; python -m vl.medir; python -m vl.placas medir ;;
             # GitHub cancela la tarea que estaba ESPERANDO turno cuando llega otra al mismo grupo: si esta pasada rápida
