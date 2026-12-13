@@ -161,6 +161,7 @@ def agrupar(notas, c, aprendido=None, termo=None):
             continue
         for g in grupos:
             if _parecidas(g["titulo"], n["titulo"]):
+                g["_notas"].append((n["fuente"], n["fecha"]))
                 if n["fuente"] not in g["fuentes"]:
                     g["fuentes"].append(n["fuente"])
                     g["otros_titulos"].append(n["titulo"])
@@ -172,8 +173,15 @@ def agrupar(notas, c, aprendido=None, termo=None):
         else:
             grupos.append({"titulo": n["titulo"], "resumen": n["resumen"], "fuente": n["fuente"], "link": n["link"],
                            "fecha": (n["fecha"] or ahora()).astimezone(ahora().tzinfo).isoformat(timespec="seconds"),
-                           "fuentes": [n["fuente"]], "otros_titulos": []})
+                           "fuentes": [n["fuente"]], "otros_titulos": [], "_notas": [(n["fuente"], n["fecha"])]})
+    hace3 = ahora() - datetime.timedelta(hours=3)
     for g in grupos:
+        # 13/12 (noticia bomba, vl/bomba.py): cuándo salió la PRIMERA nota del tema y cuántos medios distintos lo
+        # publicaron en las últimas 3 horas. Un tema nuevo que muchos medios cubren a la vez es lo que explota.
+        ns = g.pop("_notas", [])
+        fs = [f for _, f in ns if f]
+        g["primera"] = min(fs).astimezone(ahora().tzinfo).isoformat(timespec="seconds") if fs else g["fecha"]
+        g["medios_3h"] = len({norm(fu) for fu, f in ns if f and f >= hace3})
         g["fuentes"].sort(key=lambda f: -_peso_medio(f))
         txt = g["titulo"] + " " + g["resumen"] + " " + " ".join(g["otros_titulos"])
         g["id"] = hashlib.sha1(norm(g["titulo"]).encode()).hexdigest()[:10]

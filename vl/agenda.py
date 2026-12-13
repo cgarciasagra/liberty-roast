@@ -97,9 +97,56 @@ def rescate(c, est):
             falta = (desde_iso(r["programado"]) - h).total_seconds()
         except Exception:
             continue
-        if -RESCATE_MIN * 60 <= falta <= 25 * 60:
+        if -RESCATE_MIN * 60 <= falta <= 25 * 60 and not cubierto(est, desde_iso(r["programado"])):
             return slot, desde_iso(r["programado"])
     return None
+
+URGENTES = ("ola", "lider", "bomba")
+CEDE_ANTES_MIN = 90    # 13/12 (dueño: "llegar antes que los demás"): un horario fijo que cae hasta 90 min después de un urgente
+CEDE_DESPUES_MIN = 20  # (o hasta 20 min antes) se cede: el urgente ya ocupó ese lugar en el muro, no salen dos pegados
+
+
+def es_urgente(r):
+    return any(r.get(k) for k in URGENTES)
+
+
+def cubierto(est, dt):
+    """True si un reel urgente (ola, líder en vivo, noticia bomba) sale cerca de este horario fijo y ya lo ocupa."""
+    for r in est.get("reels", {}).values():
+        if es_urgente(r) and r.get("estado") in ("pendiente", "aprobado", "publicado") and r.get("programado"):
+            try:
+                d = (dt - desde_iso(r["programado"])).total_seconds() / 60
+            except Exception:
+                continue
+            if -CEDE_DESPUES_MIN <= d <= CEDE_ANTES_MIN:
+                return True
+    return False
+
+
+def ceder(est, momento=None):
+    """Sale un urgente: el reel de horario fijo que iba a salir poco después cede su lugar (se descarta, no se mueve:
+    correrlo de horario lo publicaría con la noticia vieja). Devuelve cuántos cedieron."""
+    m = momento or ahora()
+    n = 0
+    for r in est.get("reels", {}).values():
+        if es_urgente(r) or r.get("estado") not in ("pendiente", "aprobado") or r.get("tipo") == "semanal" or not r.get("programado"):
+            continue
+        try:
+            d = (desde_iso(r["programado"]) - m).total_seconds() / 60
+        except Exception:
+            continue
+        if -CEDE_DESPUES_MIN <= d <= CEDE_ANTES_MIN:
+            r["estado"], r["motivo"] = "reemplazado", "salió un reel urgente a las %s y ocupa este horario" % m.strftime("%H:%M")
+            log("Agenda: el reel de las %s cede su lugar al urgente" % r["programado"][11:16])
+            try:
+                from . import github
+                if r.get("issue") and github.activo():
+                    github.comentar(r["issue"], "⏩ " + r["motivo"]); github.cerrar(r["issue"], ["descartado"])
+            except Exception:
+                pass
+            n += 1
+    return n
+
 
 ATRASO_MAX = 100    # 13/12 (día sin reels): GitHub arrancó las tareas programadas hasta 1 h 30 tarde y el horario se perdía
 TOPE_HORAS = 3      # se produce hasta 3 h antes (antes 2): un hueco de GitHub de 3 h ya no deja un horario sin reel
@@ -125,7 +172,7 @@ def atrasado(c, est):
         hh, mm = map(int, hr.split(":"))
         dt = h.replace(hour=hh, minute=mm, second=0, microsecond=0)
         falta = (dt - h).total_seconds()
-        if -ATRASO_MAX * 60 <= falta < 25 * 60 and not _cerca(fechas, dt, 60, ATRASO_MAX + 60):
+        if -ATRASO_MAX * 60 <= falta < 25 * 60 and not _cerca(fechas, dt, 60, ATRASO_MAX + 60) and not cubierto(est, dt):
             return hr, dt
     return None
 
@@ -175,7 +222,7 @@ def hace_falta(c=None, est=None):
         for h in horarios_activos(c, est):
             hh, mm = map(int, h.split(":"))
             dt = datetime.datetime(d.year, d.month, d.day, hh, mm, tzinfo=ahora().tzinfo)
-            if dt >= base and iso(dt)[:16] not in ocupados:
+            if dt >= base and iso(dt)[:16] not in ocupados and not cubierto(est, dt):
                 return (dt <= tope), "próximo horario libre: %s" % dt.strftime("%d/%m %H:%M")
     return False, "sin horarios libres"
 

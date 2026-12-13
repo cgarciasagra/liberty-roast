@@ -2,7 +2,7 @@
 """
 MODO OLA · si un video de un referente (a favor o en contra) se está disparando AHORA, sale ya un reel
 sobre ese tema, con nuestro estilo y con la noticia de los diarios que lo respalda (los datos siempre salen de la noticia).
-Corre cada 2 horas. Es liviano: solo mira los feeds públicos de YouTube; instala las herramientas de video
+Corre cada 30 minutos (vl/urgente.py, en el turno propio del líder en vivo; antes cada 2 horas). Es liviano: solo mira los feeds públicos de YouTube; instala las herramientas de video
 únicamente si encontró una ola. Máximo config "ola.max_por_dia" (por defecto 2) para no saturar.
 """
 import os, json, shutil, subprocess, statistics
@@ -147,12 +147,18 @@ def main():
     r = est["reels"][rid]
     if o.get("saltear_silencio", True) and c["aprobacion"]["modo"] != "aprobar" and not publicar._es_plan_b(r) and not r.get("frenado_por_revisor"):
         r["estado"], r["programado"] = "aprobado", iso()      # una ola no espera: si llega tarde, ya no sirve
+    try:   # 13/12: el horario fijo que iba a salir enseguida le cede el lugar (no salen dos pegados)
+        from . import agenda
+        agenda.ceder(est)
+    except Exception as e:
+        log("Ola: no pude liberar el horario cercano (%s)" % str(e)[:100])
     guardar_estado(est)
     reg["hechas"] = (reg["hechas"] + [{"fecha": iso(), "video": v["id"], "canal": v["canal"], "titulo": v["titulo"],
                                        "x": v["x"], "reel": rid, "noticia": n["titulo"]}])[-100:]
     guardar_json(ARCHIVO, reg)
     publicar.subir_pendientes()
     publicar.publicar_listos()
+    return True
 
 
 if __name__ == "__main__":

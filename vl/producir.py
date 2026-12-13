@@ -54,6 +54,7 @@ def proximo_horario(c, est):
             return h, max(dt, ahora() + datetime.timedelta(minutes=10))
     except Exception as e:
         log("Horarios atrasados no revisados:", str(e)[:120])
+    from . import agenda
     ocupados = {r["programado"][:16] for r in est["reels"].values() if r["estado"] in ("pendiente", "aprobado", "publicado")}
     base = ahora() + datetime.timedelta(minutes=25)
     for dias in range(2):
@@ -61,7 +62,7 @@ def proximo_horario(c, est):
         for h in horarios_activos(c, est):
             hh, mm = map(int, h.split(":"))
             dt = datetime.datetime(d.year, d.month, d.day, hh, mm, tzinfo=ahora().tzinfo)
-            if dt >= base and iso(dt)[:16] not in ocupados:
+            if dt >= base and iso(dt)[:16] not in ocupados and not agenda.cubierto(est, dt):   # 13/12: un urgente ya ocupó ese lugar
                 return h, dt
     return None, None
 

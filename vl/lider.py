@@ -403,6 +403,11 @@ def main(solo_detectar=False):
     r = est["reels"][rid]
     if c["aprobacion"]["modo"] != "aprobar" and not publicar._es_plan_b(r) and not r.get("frenado_por_revisor"):
         r["estado"], r["programado"] = "aprobado", iso()     # el líder en vivo no espera turno: llegar primero es todo
+    try:   # 13/12: el horario fijo que iba a salir enseguida le cede el lugar (no salen dos pegados)
+        from . import agenda
+        agenda.ceder(est)
+    except Exception as e:
+        log("Líder en vivo: no pude liberar el horario cercano (%s)" % str(e)[:100])
     guardar_estado(est)
     reg["hechos"] = (reg["hechos"] + [{"fecha": iso(), "video": v["id"], "reel": rid, "clip": cid}])[-200:]
     guardar_json(ARCHIVO, reg)
