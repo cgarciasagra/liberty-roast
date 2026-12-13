@@ -177,6 +177,16 @@ def atrasado(c, est):
     return None
 
 
+MAX_RECHAZOS_PLACA = 3   # 13/12 (dueño): "una vez que la rechazo, que vuelva a generar hasta 3"
+
+
+def rechazos_placa(est, dt):
+    """Cuántas placas de ese horario descartó el dueño. Con 3, ese horario se da por perdido (no se insiste más)."""
+    clave = iso(dt)[:16]
+    return sum(1 for x in est.get("placas", {}).values()
+               if x.get("estado") == "descartado" and str(x.get("programado") or "")[:16] == clave)
+
+
 def placa_atrasada(c, est):
     """Lo mismo para las placas (13/12: la de las 10:30 se perdió porque la tarea arrancó 1 h 25 tarde)."""
     h = ahora()
@@ -191,7 +201,8 @@ def placa_atrasada(c, est):
         hh, mm = map(int, hr.split(":"))
         dt = h.replace(hour=hh, minute=mm, second=0, microsecond=0)
         falta = (dt - h).total_seconds()
-        if -ATRASO_MAX * 60 <= falta < 20 * 60 and not _cerca(fechas, dt, 60, ATRASO_MAX + 60):
+        if -ATRASO_MAX * 60 <= falta < 20 * 60 and not _cerca(fechas, dt, 60, ATRASO_MAX + 60) \
+                and rechazos_placa(est, dt) < MAX_RECHAZOS_PLACA:
             return hr, dt
     return None
 
@@ -239,7 +250,12 @@ def placa_falta(c=None, est=None):
         hh, mm = map(int, h.split(":"))
         d = ahora().replace(hour=hh, minute=mm, second=0, microsecond=0)
         if ahora() + datetime.timedelta(minutes=25) <= d <= ahora() + datetime.timedelta(hours=TOPE_HORAS) and iso(d)[:16] not in ocupados:
-            return True, "placa de las %s sin armar" % h
+            r = rechazos_placa(est, d)
+            if r >= MAX_RECHAZOS_PLACA:
+                log("Agenda (placas): la de las %s ya la rechazaste %d veces: ese horario queda sin placa" % (h, r))
+                continue
+            return True, ("placa de las %s sin armar" % h) if not r else \
+                ("rechazaste la placa de las %s (%d de %d): armo otra" % (h, r, MAX_RECHAZOS_PLACA))
     try:
         at = placa_atrasada(c, est)
         if at:

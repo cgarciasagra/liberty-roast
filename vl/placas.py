@@ -993,8 +993,16 @@ def publicar():
                     x.get("tipo") or (x.get("placa") or {}).get("tipo", ""), {"ok": 0, "mal": 0, "usos": 0})["mal"] += 0.5
             except Exception:
                 pass
-            github.comentar(x["issue"], "🗑️ Descartada. La IA lo va a tener en cuenta en las próximas placas.")
+            github.comentar(x["issue"], "🗑️ Descartada. La IA lo va a tener en cuenta en las próximas placas "
+                            "(si quedan intentos, se arma otra para ese horario).")
             github.cerrar(x["issue"], ["descartado"])
+            try:   # 13/12 (dueño): el motivo de un descarte es una regla para siempre, no solo para las 6 últimas placas
+                m_ = github.motivo(x.get("motivo_descarte") or "")
+                if m_ and m_ != "sin motivo":
+                    from . import lecciones
+                    lecciones.agregar("El dueño descartó una placa por esto (no repetir este error): " + m_, "descarte de " + x["id"])
+            except Exception as e:
+                log("Descarte de placa no guardado como lección:", str(e)[:120])
         elif dec:
             x["estado"] = "aprobado"
             if dec == "ahora":
