@@ -16,12 +16,12 @@ jobs:
     permissions:
       contents: write
     env:
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY4 || secrets.GEMINI_API_KEY }}   # 13/12: clave propia de Roasted (cuenta de Google aparte)
       GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
       GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID1 || secrets.CLOUDFLARE_ACCOUNT_ID }}   # 13/12: cuenta de Cloudflare propia de Roasted
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN1 || secrets.CLOUDFLARE_API_TOKEN }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       VL_SHARD: ${{ matrix.shard }}
       VL_SHARDS: 5
