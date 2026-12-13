@@ -34,7 +34,7 @@ PESOS = {"reach": 0.25, "shares": 0.18, "no_salteo": 0.15, "visto": 0.15, "comme
          "opositores": 0.15}
 # "opositores" (11/12, etapa 3): comentarios de opositores y agresivos por cada mil alcanzados. Cuando el rival salta a
 # discutir, el algoritmo muestra el reel a más gente. Los reels viejos no tienen el dato: para ellos no cuenta.
-VERSION = 3          # 3 (11/12): el recálculo vuelve a contar los descartes del dueño · al cambiar la forma de puntuar se recalcula todo el historial (ver recalcular)
+VERSION = 4          # 4 (13/12): el puntaje pasa a ser vistas totales + compartidos (el del PAMI valía 0,56) · 3 (11/12): el recálculo vuelve a contar los descartes del dueño · al cambiar la forma de puntuar se recalcula todo el historial (ver recalcular)
 
 
 def hora_normal(hora, c=None):
@@ -164,8 +164,43 @@ def puntaje_fb(estado, reel, etapa):
     return round(sum(w * (_percentil(s[k], [x[k] for x in hist]) if len(hist) >= 3 else 0.5) for k, w in PESOS_FB.items()), 4)
 
 
+def _vistas_totales(r, etapa):
+    """Vistas sumadas de Instagram + Facebook + YouTube y compartidos de Instagram + Facebook (None si no hay datos)."""
+    ig, fb, yt = r.get("metricas_" + etapa) or {}, r.get("fb_" + etapa) or {}, r.get("youtube_" + etapa) or {}
+    if not isinstance(fb, dict):
+        fb = {}
+    v = int(ig.get("views") or ig.get("plays") or 0) + int(fb.get("views") or 0) + int(yt.get("viewCount") or 0)
+    if not (ig or fb or yt) or v <= 0:
+        return None
+    return v, int(ig.get("shares") or 0) + int(fb.get("shares") or 0)
+
+
 def puntaje(estado, reel, etapa):
-    """Puntaje del reel combinando redes.
+    """13/12 (dueño: "el sistema no aprende de lo que le va bien"): el reel del PAMI hizo 81.000 vistas y 2.300 compartidos
+    y el puntaje viejo le daba 0,56, casi lo mismo que a uno de 300 vistas (comparaba tasas por alcance y percentiles, y
+    YouTube, donde todos tienen ~1.300, pesaba 60%). Ahora el puntaje es lo que PAGA y lo que hace crecer:
+      - 80%: vistas totales (Instagram + Facebook + YouTube) contra la mediana de los últimos reels, en escala logarítmica
+             (igual a la mediana = 0,5 · 10 veces la mediana = 0,9 · un décimo = 0,1);
+      - 20%: compartidos por vista, comparado con los otros reels.
+    Así un éxito grande enseña mucho y uno flojo resta, que es lo que tiene que aprender."""
+    yo = _vistas_totales(reel, etapa)
+    if not yo:
+        return 0.5
+    v, comp = yo
+    otros = [x for x in (_vistas_totales(r, etapa) for r in sorted(estado["reels"].values(), key=lambda r: r.get("publicado", ""))
+                         if r is not reel) if x][-60:]
+    if len(otros) < 3:
+        return 0.5
+    vs = sorted(o[0] for o in otros)
+    med = vs[len(vs) // 2] if len(vs) % 2 else (vs[len(vs) // 2 - 1] + vs[len(vs) // 2]) / 2.0
+    r = math.log10((v + 1.0) / (med + 1.0))
+    p_vistas = 1.0 / (1.0 + math.exp(-2.2 * r))
+    p_comp = _percentil(comp / max(1, v), [o[1] / max(1, o[0]) for o in otros])
+    return round(0.8 * p_vistas + 0.2 * p_comp, 4)
+
+
+def puntaje_viejo(estado, reel, etapa):
+    """Puntaje anterior al 13/12 (tasas por alcance y percentiles por red). Queda solo como referencia.
     - Instagram y Facebook se promedian; Facebook pesa más porque es la que paga (config.json → aprender_plataformas.facebook,
       1.5 = vale una vez y media lo que Instagram). Antes Facebook no contaba para nada en el aprendizaje.
     - YouTube recomienda política a quien no te sigue (Instagram casi no): si el reel salió en YouTube, sus vistas pesan más

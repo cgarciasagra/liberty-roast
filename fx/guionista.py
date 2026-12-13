@@ -169,7 +169,7 @@ def material(c, est, prioridad=None):
                                          "tipo": "video", "por_que": mo.get("por_que_pega", ""),
                                          "nota": min(9.5, 6 + float(d.get("x_promedio") or 1) / 5), "cuando": str(e.get("fecha", ""))[:10],
                                          "audio": False})
-        mats["pistas"] = estudio.para_el_guion(e, c=c, formato="corto")
+        mats["pistas"] = estudio.para_el_guion(e, c=c)
     except Exception as ex:
         log("Estudio de referentes no disponible:", str(ex)[:100])
     try:
@@ -227,9 +227,8 @@ def material(c, est, prioridad=None):
         mats["respuestas"], mats["datos_respuesta"] = "", []
         log("Respuestas al rival no disponibles:", str(ex)[:100])
     if prioridad:   # 13/12: una OLA / NOTICIA BOMBA / LÍDER EN VIVO trae su noticia obligatoria: el reel es SOLO sobre ese tema
-        # 13/12 (primera bomba real: se detectó la noticia y el reel salió sobre otra cosa): con el resto de los diarios y de
-        # los fragmentos de radio a mano, la IA y la regla "la cita con video primero" elegían otro tema. Ahora el material
-        # es solo la noticia obligatoria y, si hay, el fragmento de radio del MISMO tema que encontró quien la detectó.
+        # (primera bomba real: se detectó la noticia y el reel salió sobre otra cosa). El material es solo esa noticia y,
+        # si hay, el fragmento de radio del MISMO tema que encontró quien la detectó.
         co = prioridad.get("clip_obligatorio")
         mats["noticias"] = [prioridad]
         mats["momentos"] = [m for m in mats["momentos"] if co and m.get("clip") == co]
@@ -437,11 +436,6 @@ RETENCION_ES = """CÓMO SE GANA LA RETENCIÓN (esto es lo que separa 300 vistas 
   · Acusación concreta y verdadera: "Te mintió en vivo y lo grabamos."
 - BUCLE ABIERTO: en los primeros 3 segundos abrí una pregunta que recién se cierra al final ("y lo mejor es lo que pasó después").
 - ESCALADA: cada bloque sube la apuesta (escena → choque → giro → remate). Si un bloque no suma tensión, se borra.
-- UN SOLO MOTOR: elegí UNO que sirva a este material (choque con el audio del rival, contradicción de datos, escena con
-  consecuencia o giro irónico) y armá todo alrededor. Meter todos los recursos juntos rompe el ritmo y suena a fórmula.
-- QUE NO SUENE A PLANTILLA: no repitas conectores, muletillas ni la misma estructura de frase dentro del guion; mezclá
-  frases muy cortas con alguna más larga, como habla una persona. Las fórmulas de gancho son ejemplos, no moldes para copiar.
-- NO EXPLIQUES EL CHISTE: soltá la ironía y seguí. Si después del golpe viene "o sea..." o "es decir...", se borra.
 PSICOLOGÍA (por qué alguien NO desliza):
 - CURIOSIDAD: el cerebro no tolera una pregunta abierta. Prometé algo concreto y pagalo recién al final.
 - HISTORIAS, NO ESTADÍSTICAS: una persona en una escena (un jubilado en la fila, Kicillof en un acto, Duggan al aire) pega
@@ -480,11 +474,6 @@ RETENCION_EN = """HOW RETENTION IS WON (this is what separates 300 views from 30
   · Concrete, true accusation: "He said it live. We have the tape."
 - OPEN LOOP: in the first 3 seconds open a question that only closes at the end ("and it gets worse").
 - ESCALATION: every block raises the stakes (fact → hypocrisy → punchline). If a block adds no tension, cut it.
-- ONE ENGINE: pick ONE that fits this material (clash with the rival's audio, contradiction in the facts, a scene with
-  consequences, or an ironic twist) and build everything around it. Stacking every device kills the rhythm and sounds canned.
-- NO TEMPLATE FEEL: never repeat connectors, filler words or the same sentence shape within the script; mix very short
-  lines with a longer one, like a real person talks. The hook formulas are examples, not molds to copy.
-- DON'T EXPLAIN THE JOKE: land the irony and move on. If the jab is followed by "in other words..." or "basically...", cut it.
 - RECEIPTS: when we have the rival's real audio, let them hang themselves with their own voice. Then the answer with ONE fact.
 - PUNCHLINE: the last line is the sharpest; short, strongest word last.
 - LOOP: the last line connects back to the first one so people rewatch.
@@ -534,10 +523,10 @@ def _pitch(c, p, mats, formato, adn, mem, estructura=None):
         txt += [mem, ""]
     if mats.get("prioridad"):
         n = mats["prioridad"]
-        txt += [("MANDATORY TOPIC (this story is exploding right now: ALL 6 ideas are about THIS story, built on the only item in "
-                 "TODAY'S NEWS and, if there is one, the clip of the same topic; 'fuente' = that news item or that clip): " if en else
-                 "TEMA OBLIGATORIO (esta noticia está explotando ahora: las 6 ideas son sobre ESTA noticia, armadas con la única nota "
-                 "de NOTICIAS DE HOY y, si hay, el fragmento del mismo tema; 'fuente' = esa nota o ese fragmento): ") + n.get("titulo", "")]
+        txt += [("MANDATORY TOPIC (a video about it is exploding right now: ALL 6 ideas are about THIS story, using N1 and, if there "
+                 "is one, the clip of the same topic): " if en else
+                 "TEMA OBLIGATORIO (un video sobre esto está explotando ahora: las 6 ideas son sobre ESTA noticia, con N1 y, si "
+                 "hay, el fragmento del mismo tema): ") + n.get("titulo", "")]
         if n.get("pista_video"):
             txt += [("What the exploding video says (angle only, never a source of facts): " if en else
                      "Qué dice el video que explotó (solo para el ángulo, nunca como fuente de datos): ") + str(n["pista_video"])[:1200]]
@@ -643,7 +632,7 @@ En "voz" no pongas indicaciones entre paréntesis: eso va en "actuacion"."""
 FORMATO_GUION_EN = """Write the FULL script for the chosen idea. Return ONLY JSON:
 {"formato": "<key>", "estructura": "<id of the proven structure you follow>", "fuente_id": "<M3 | N1 | data>", "noticia": <related news index N or null>,
  "tesis": "<core idea, 1 line>", "argumentos": ["<each argument you use, 1 line>"],
- "datos_usados": ["<each number or fact, exactly as in the material>"], "personas": ["<slug of each real person shown: donald-trump, alexandria-ocasio-cortez...>"],
+ "datos_usados": ["<each number or fact, exactly as in the material>"], "personas": ["<slug of each real person shown: donald-trump, aoc...>"],
  "beats": [
   {"visual": "gancho", "voz": "<max 12 words>", "pantalla": "<max 7 words>", "acentos": ["<1-2 on-screen words to highlight>"],
    "etiqueta": "<1-3 word tag: LISTEN TO THIS / THEY SAID IT LIVE / RECEIPTS>", "actuacion": "<delivery: e.g. 'deadpan, disbelief, strong start'>",
@@ -882,172 +871,10 @@ def pos_clip_real(g):
     return "arranque" if f <= 0.25 else ("medio" if f <= 0.62 else "cierre")
 
 
-# 13/12 (dueño: "si tiene demasiadas órdenes y se confunde, dividilo"): el ÁNGULO se decide ANTES de escribir, por un agente
-# que hace solo eso. El guionista recibe una orden cerrada (a quién le pegamos, con qué hecho, con qué chicana) en vez de
-# tener que deducirla entre cien reglas, y el editor de postura controla que el guion cumpla ESE contrato.
-ESTRATEGA = {
-    "en": ("You are the political strategist of %(n)s. OUR SIDE: %(pub)s RIVALS: %(riv)s\n"
-           "Before anyone writes, decide the ANGLE of this reel idea. You only decide; you do not write the script.\n"
-           "- 'blanco': WHO we hit (a rival, or someone attacking our side). Never our own side, never a neutral bystander.\n"
-           "- 'hecho': the ONE verified fact from the material below that exposes them (copy it exactly; never invent).\n"
-           "- 'chicana': the jab, one line, max 15 words, built on that fact (irony or promise-vs-reality contrast, no insults or internet slang).\n"
-           "- 'tesis': our stance in one sentence.\n"
-           "- 'disparo_propios': what makes OUR audience feel vindicated (\"we were right\") and eager to share it (1 line).\n"
-           "- 'disparo_rivales': the exact contradiction or claim that forces the RIVAL audience to jump in and argue (1 line).\n"
-           "- 'dilema_cierre': a sharp either-or or trap question for the end that forces viewers to pick a side, without asking for "
-           "comments or likes (max 12 words).\n"
-           "- 'neutral_si': the specific neutral version the writer must avoid for THIS story (1 line).\n"
-           "If the material offers no honest way to hit a rival (e.g. the story only hurts our side and no fact flips it), set "
-           "\"viable\": false. Return ONLY JSON: {\"viable\": true|false, \"blanco\": \"\", \"hecho\": \"\", "
-           "\"chicana\": \"\", \"tesis\": \"\", \"disparo_propios\": \"\", \"disparo_rivales\": \"\", \"dilema_cierre\": \"\", "
-           "\"neutral_si\": \"\", \"motivo\": \"<if not viable>\"}\n\n"
-           "%(aprendido)s\n\nIDEA:\n%(idea)s\n\nMATERIAL OF THIS IDEA:\n%(mat)s"),
-    "es": ("Sos el estratega político de %(n)s. NUESTRO LADO: %(pub)s RIVALES: %(riv)s\n"
-           "Antes de que nadie escriba, decidí el ÁNGULO de esta idea de reel. Solo decidís; no escribís el guion.\n"
-           "- 'blanco': A QUIÉN le pegamos (un rival, o alguien que ataca a los nuestros). Nunca a los nuestros ni a alguien neutral.\n"
-           "- 'hecho': el ÚNICO hecho verificado del material de abajo que lo deja expuesto (copialo tal cual; nunca inventes).\n"
-           "- 'chicana': el golpe, una línea, máximo 15 palabras, armado sobre ese hecho (ironía o contraste promesa vs. realidad, sin "
-           "insultos ni jerga de internet).\n"
-           "- 'tesis': nuestra postura en una oración.\n"
-           "- 'disparo_propios': qué hace que NUESTRO público sienta \"teníamos razón\" y ganas de mandárselo a alguien (1 línea).\n"
-           "- 'disparo_rivales': qué contradicción o afirmación exacta va a hacer saltar al RIVAL a contestar en los comentarios (1 línea).\n"
-           "- 'dilema_cierre': una disyuntiva o pregunta trampa para el final que obligue a elegir bando, sin pedir comentarios ni likes "
-           "(máx 12 palabras).\n"
-           "- 'neutral_si': la versión neutral concreta que el guionista tiene que evitar en ESTA historia (1 línea).\n"
-           "Si el material no da una forma honesta de pegarle a un rival (por ejemplo, la noticia solo perjudica a los nuestros y "
-           "ningún hecho la da vuelta), poné \"viable\": false. Devolvé SOLO JSON: {\"viable\": true|false, \"blanco\": \"\", "
-           "\"hecho\": \"\", \"chicana\": \"\", \"tesis\": \"\", \"disparo_propios\": \"\", \"disparo_rivales\": \"\", "
-           "\"dilema_cierre\": \"\", \"neutral_si\": \"\", \"motivo\": \"<si no es viable>\"}\n\n"
-           "%(aprendido)s\n\nIDEA:\n%(idea)s\n\nMATERIAL DE ESTA IDEA:\n%(mat)s"),
-}
-
-
-def _material_de_idea(mats, idea):
-    """Solo lo que usa la idea: sus datos, el clip que eligió y la noticia (el estratega no necesita todo el material)."""
-    partes = ["- " + str(d) for d in (idea.get("datos") or [])[:8]]
-    cl = str(idea.get("clip") or "").strip()
-    for m in mats.get("momentos") or []:
-        if cl and cl in (m.get("clip"), m.get("_clip_audio")):
-            partes.append("CLIP (%s): %s" % (m.get("quien") or m.get("fuente") or "", str(m.get("texto") or "")[:1500]))
-            break
-    f = str(idea.get("fuente") or "")
-    mm = re.match(r"N(\d+)", f)
-    if mm and mats.get("noticias"):
-        k = int(mm.group(1)) - 1
-        if 0 <= k < len(mats["noticias"]):
-            n = mats["noticias"][k]
-            partes.append("NOTICIA: %s · %s" % (n.get("titulo", ""), str(n.get("resumen") or "")[:600]))
-    return "\n".join(partes) or "-"
-
-
-def _estratega(c, p, mats, idea):
-    """El contrato de ángulo de la idea (dict), o None si la IA no respondió (se escribe igual, como antes)."""
-    en = p["idioma"] == "en"
-    pr = ESTRATEGA["en" if en else "es"] % {"n": p["nombre"], "pub": p["publico"], "riv": p["rival"],
-                                             "idea": json.dumps(idea, ensure_ascii=False)[:3000], "mat": _material_de_idea(mats, idea),
-                                             "aprendido": mats.get("_angulos") or ""}
-    try:
-        r = ia.json_(c, pr, tipo="rapido", temperatura=0.4)
-        r = r[0] if isinstance(r, tuple) else r
-    except Exception as e:
-        log("Estratega no disponible (%s): el guion se escribe sin contrato de ángulo" % str(e)[:100])
-        return None
-    return r if isinstance(r, dict) else None
-
-
-def _contrato_txt(k, en):
-    if not k:
-        return ""
-    if en:
-        return ("ANGLE ALREADY DECIDED BY THE STRATEGIST (non-negotiable; the whole script serves this):\n"
-                "- We hit: %s\n- With this verified fact: %s\n- The jab: %s\n- Our stance: %s\n- Do NOT write the neutral version: %s"
-                % (k.get("blanco"), k.get("hecho"), k.get("chicana"), k.get("tesis"), k.get("neutral_si"))
-                + ("\n- Our audience must feel: %s" % k["disparo_propios"] if k.get("disparo_propios") else "")
-                + ("\n- The rival audience must want to reply to: %s" % k["disparo_rivales"] if k.get("disparo_rivales") else "")
-                + ("\n- Possible close (a dilemma; or end on the punchline if it hits harder): %s" % k["dilema_cierre"] if k.get("dilema_cierre") else ""))
-    return ("ÁNGULO YA DECIDIDO POR EL ESTRATEGA (innegociable; todo el guion sirve a esto):\n"
-            "- Le pegamos a: %s\n- Con este hecho verificado: %s\n- La chicana: %s\n- Nuestra postura: %s\n- NO escribas la versión neutral: %s"
-            % (k.get("blanco"), k.get("hecho"), k.get("chicana"), k.get("tesis"), k.get("neutral_si"))
-            + ("\n- Los nuestros tienen que sentir: %s" % k["disparo_propios"] if k.get("disparo_propios") else "")
-            + ("\n- Al rival lo tiene que hacer saltar: %s" % k["disparo_rivales"] if k.get("disparo_rivales") else "")
-            + ("\n- Cierre posible (una disyuntiva; o el remate, si pega más): %s" % k["dilema_cierre"] if k.get("dilema_cierre") else ""))
-
-
-# 13/12 (dueño: "esa estrategia aplicala al resto, por ejemplo a las imágenes"): la imagen de cada bloque la decide un
-# DIRECTOR DE ARTE sobre el guion ya aprobado, sabiendo qué puede y qué no puede la IA de imágenes. Antes la elegía el
-# guionista entre cien reglas y la verificación descartaba muchas (muestra de Massie: 7 imágenes descartadas, ~10 minutos).
-DIRECTOR = {
-    "en": ("You are the art director of %(n)s, a partisan short-video channel. The script below is approved. Decide the IMAGE of "
-           "each non-clip block so the viewer feels the jab. The angle: we hit %(blanco)s · %(chicana)s.\n"
-           "RULES (the image tools only manage this):\n"
-           "- The HOOK block (index 0) shows the face of the person it talks about: 'persona' = their slug (lowercase-hyphen full "
-           "name, e.g. 'gavin-newsom'), plus 'lugar'.\n"
-           "- A block that names a real person: 'persona' = that slug, 'lugar' = a background WITHOUT people (e.g. 'us senate chamber "
-           "empty'). If it criticizes someone else, 'persona2' = the criticized one.\n"
-           "- A block without a person: 'escena' = ONE concrete photographable thing, hyperrealistic, with NO people, NO faces, NO flags, "
-           "NO maps, NO text/letters/signs, NO logos (the image AI draws those wrong and the check rejects them). Best: a physical "
-           "metaphor of the jab (e.g. 'empty gas pump nozzle on dry asphalt'), and 'objeto' = that one object.\n"
-           "- Never abstract or 'concept art'. Never a generic 'politicians debating'. Each image shows what THAT block says.\n"
-           "Return ONLY JSON: {\"imagenes\": [{\"i\": <block index>, \"imagen\": {\"persona\": \"\", \"persona2\": \"\", "
-           "\"lugar\": \"\", \"escena\": \"\", \"objeto\": \"\"}}]}\n\nBLOCKS:\n%(bloques)s"),
-    "es": ("Sos el director de arte de %(n)s, un canal partidario de video corto. El guion de abajo ya está aprobado. Decidí la "
-           "IMAGEN de cada bloque que no es clip para que se sienta la chicana. El ángulo: le pegamos a %(blanco)s · %(chicana)s.\n"
-           "REGLAS (es lo único que las herramientas de imagen hacen bien):\n"
-           "- El GANCHO (bloque 0) muestra la cara de la persona de la que habla: 'persona' = su slug (nombre completo en minúsculas "
-           "con guiones, ej. 'axel-kicillof'), y 'lugar'.\n"
-           "- Un bloque que nombra a una persona real: 'persona' = ese slug, 'lugar' = un fondo SIN gente (en inglés, ej. 'argentine "
-           "congress chamber empty'). Si critica a otro, 'persona2' = el criticado.\n"
-           "- Un bloque sin persona: 'escena' (en inglés) = UNA cosa concreta y fotografiable, hiperrealista, SIN gente, SIN caras, SIN "
-           "banderas, SIN mapas, SIN textos ni carteles, SIN logos (la IA de imágenes los dibuja mal y la verificación los rechaza). "
-           "Lo mejor: una metáfora física de la chicana (ej. 'empty shopping cart in a supermarket aisle'), y 'objeto' = ese objeto.\n"
-           "- Nunca abstracto ni 'arte conceptual'. Nunca 'políticos debatiendo' genérico. Cada imagen muestra lo que dice ESE bloque.\n"
-           "Devolvé SOLO JSON: {\"imagenes\": [{\"i\": <índice del bloque>, \"imagen\": {\"persona\": \"\", \"persona2\": \"\", "
-           "\"lugar\": \"\", \"escena\": \"\", \"objeto\": \"\"}}]}\n\nBLOQUES:\n%(bloques)s"),
-}
-
-
-def direccion_de_arte(c, p, g, contrato=None):
-    """Reemplaza la imagen de cada bloque (no clip) por la del director de arte. Si la IA no responde, quedan las del guionista."""
-    en = p["idioma"] == "en"
-    beats = g.get("beats") or []
-    bloques = "\n".join("[%d] (%s) %s" % (i, b.get("visual"), b.get("voz") or "") for i, b in enumerate(beats) if b.get("visual") != "clip")
-    k = contrato or {}
-    try:
-        r = ia.json_(c, DIRECTOR["en" if en else "es"] % {"n": p["nombre"], "blanco": k.get("blanco") or "-",
-                                                          "chicana": k.get("chicana") or "-", "bloques": bloques}, tipo="rapido", temperatura=0.5)
-        r = r[0] if isinstance(r, tuple) else r
-    except Exception as e:
-        log("Director de arte no disponible (%s): quedan las imágenes del guionista" % str(e)[:100])
-        return 0
-    n = 0
-    for x in (r.get("imagenes") if isinstance(r, dict) else None) or []:
-        try:
-            i = int(x.get("i"))
-        except (TypeError, ValueError, AttributeError):
-            continue
-        im = x.get("imagen")
-        if not (0 <= i < len(beats)) or beats[i].get("visual") == "clip" or not isinstance(im, dict):
-            continue
-        nueva = {kk: str(v).strip() for kk, v in im.items() if kk in ("persona", "persona2", "lugar", "escena", "objeto", "choque") and str(v or "").strip()}
-        if not (nueva.get("persona") or nueva.get("escena")):
-            continue
-        if nueva.get("persona") and not nueva.get("lugar"):
-            nueva["lugar"] = ((beats[i].get("imagen") or {}).get("lugar") or "")
-        viejo = beats[i].get("imagen") if isinstance(beats[i].get("imagen"), dict) else {}
-        if viejo.get("choque") and "choque" not in nueva:
-            nueva["choque"] = viejo["choque"]
-        beats[i]["imagen"] = nueva
-        n += 1
-    if n:
-        log("🎨 Dirección de arte: %d bloques con imagen decidida sobre el ángulo" % n)
-    return n
-
-
-def _escribir(c, p, mats, idea, jefe, adn, mem, dur, problemas=None, previo=None, contrato=None):
+def _escribir(c, p, mats, idea, jefe, adn, mem, dur, problemas=None, previo=None):
     en = p["idioma"] == "en"
     lo, hi = dur
-    ct = _contrato_txt(contrato, en)
-    txt = ([ct, ""] if ct else []) + [RETENCION_EN if en else RETENCION_ES, ""]
+    txt = [RETENCION_EN if en else RETENCION_ES, ""]
     if adn:
         txt += [adn, ""]
     if mem:
@@ -1070,8 +897,6 @@ def _escribir(c, p, mats, idea, jefe, adn, mem, dur, problemas=None, previo=None
         pos = mats.get("_pos_clip")
         if pos in POS_CLIP:
             txt += ["", (POS_CLIP_EN if en else POS_CLIP)[pos]]
-    if ct:     # se repite al final: lo último que lee el guionista antes de escribir es el ángulo
-        txt += ["", ct]
     txt += ["",
             (FORMATO_GUION_EN if en else FORMATO_GUION_ES).replace("{PPC}", str(PALABRAS_POR_SEG_CITA))]
     if problemas:
@@ -1088,15 +913,8 @@ def _escribir(c, p, mats, idea, jefe, adn, mem, dur, problemas=None, previo=None
 _NUM = re.compile(r"(?<![\w])(\d{1,3}(?:[.,]\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?)\s*(%|por ciento|percent)?")
 
 
-# 13/12 (muestra de Vara perdida): "AM 750", "Radio 10", "G20", "F-35", "Covid-19" son NOMBRES, no cifras: el verificador
-# los tomaba como números inventados ("el número 750 no está en el material") y como "demasiadas cifras habladas".
-_NOMBRE_CON_NUM = re.compile(r"\b(?:AM|FM|Radio|Canal|Channel|Cadena|Fox|TV|C|G|F|B|Agenda|Covid|COVID|Air Force|Título|Title|"
-                             r"Artículo|Article|Ley|Bill|Prop|Proposition|Section|Sección)[\s-]?\d+(?:[.,]\d+)*\b")
-
-
 def _nums(t):
     out = set()
-    t = _NOMBRE_CON_NUM.sub(" ", t or "")
     for m in _NUM.finditer(t or ""):
         x = m.group(1)
         if re.match(r"^\d{1,3}([.,]\d{3})+$", x) and not re.match(r"^\d{1,3},\d{1,2}$", x):
@@ -1180,14 +998,10 @@ def _nombrar_en_gancho(g0, en=False):
     if not p0 or _nombrada(p0, g0) or \
             re.search(r"(^|-)(conductor|conductora|periodista|presentador|locutor|panelista|columnista|oyente|host|anchor|radio|programa)(-|$)", p0):
         return
-    from .visual import _partes_nombre
-    partes = _partes_nombre(p0)
+    partes = [t for t in re.split(r"[-_ ]+", p0) if len(t) >= 4 and not t.isdigit() and t not in ("auto", "foto")]
     if not partes:
         return
-    # 13/12 (muestra de Roasted: «BIDEN: VANCE: THEY CALLED IT…»): si el texto ya arrancaba con otro «APELLIDO:», se reemplaza
-    # ese nombre (la imagen cambió de persona), nunca se apilan dos
-    sin_prefijo = re.sub(r"^\s*[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ .'-]{1,24}:\s*", "", str(g0.get("pantalla") or ""))
-    pal = sin_prefijo.split()[:6]
+    pal = str(g0.get("pantalla") or "").split()[:6]
     g0["pantalla"] = (partes[-1].upper() + (": " + " ".join(pal) if pal else "")).strip()
     log("Gancho: muestra a %s y no lo nombraba → en pantalla «%s»" % (p0, g0["pantalla"]))
 
@@ -1511,154 +1325,6 @@ def revision_legal(c, p, g, mats):
     return []
 
 
-# 13/12 (3ª muestra de Roasted, guion de agencia con palabras que la lista no tenía): la POSTURA ya no depende de frases
-# puntuales. Un editor con IA lee el guion entero y decide si toma partido. Si no, vuelve a escribirse con el motivo.
-POSTURA = {
-    "en": ("You are the executive editor of %(n)s, a PARTISAN short-video channel. OUR SIDE: %(pub)s RIVALS: %(riv)s\n"
-           "Judge ONLY the emotional punch and stance of this script (facts and legal issues are checked elsewhere). Answer YES only if ALL hold:\n"
-           "1. It takes a clear side: it defends ours or hits a rival (or someone who attacks our side) with sharp irony or a verified contradiction.\n"
-           "2. WIN FOR OUR SIDE: a viewer from our side gets a clear fact or punchline they feel proud to share (\"finally someone said it\").\n"
-           "3. TRIGGER FOR RIVALS: a viewer from the rival side feels their position is directly challenged and wants to reply.\n"
-           "4. Sharp close: it ends on a punchline or a concrete dilemma/trap question (never begging for likes, comments or shares). "
-           "A closing either-or question is NOT neutral by itself: judge the side the script took BEFORE it. It is neutral only if "
-           "the script never took a side and leaves the viewer to decide ('what do you think?').\n"
-           "5. It is NOT a neutral summary: no 'X discussed Y', 'the debate continues', 'supporters say / critics say', no "
-           "presenting both views as equal.\n"
-           "If the material gives no rival or no angle for our side, say so in 'angulo' and propose the sharpest honest angle "
-           "using only facts in the script.\n"
-           "Return ONLY JSON: {\"toma_partido\": true|false, \"contra\": \"<who it hits, or ''>\", \"puntaje\": <0-10 "
-           "emotional & partisan punch>, \"motivo\": \"<1 line, why>\", \"angulo\": \"<if false: 1-2 lines, how to rewrite it so our side "
-           "cheers and rivals argue>\"}\n\n"
-           "SCRIPT:\n%(g)s"),
-    "es": ("Sos el editor jefe de %(n)s, un canal de video corto PARTIDARIO. NUESTRO LADO: %(pub)s RIVALES: %(riv)s\n"
-           "Juzgá SOLO el impacto emocional y la postura de este guion (los datos y lo legal se revisan aparte). Respondé SÍ solo si se cumple TODO:\n"
-           "1. Toma partido claro: defiende a los nuestros o le pega a un rival (o a quien ataca a los nuestros) con ironía filosa o una contradicción verificada.\n"
-           "2. ORGULLO EN LOS PROPIOS: un espectador de nuestro lado recibe un dato o remate que le da orgullo compartir (\"por fin alguien lo dice\").\n"
-           "3. LOS CONTRARIOS SALTAN: un espectador del lado rival siente tocada su postura y quiere contestar.\n"
-           "4. Cierre filoso: termina en un remate o en un dilema/pregunta trampa concreta (nunca pidiendo likes, comentarios ni compartidos). "
-           "Una pregunta de cierre NO es neutral por sí sola: juzgá el bando que tomó el guion ANTES de ella. Solo es neutral si el "
-           "guion nunca tomó partido y deja que el espectador decida ('¿vos qué pensás?').\n"
-           "5. NO es un resumen neutral: nada de 'X habló de Y', 'sigue el debate', 'unos dicen / otros dicen', ni las dos "
-           "posturas como si valieran lo mismo.\n"
-           "Si el material no trae rival ni ángulo para nuestro lado, decilo en 'angulo' y proponé el ángulo más filoso y honesto "
-           "usando solo hechos del guion.\n"
-           "Devolvé SOLO JSON: {\"toma_partido\": true|false, \"contra\": \"<a quién le pega, o ''>\", \"puntaje\": <0-10 de "
-           "impacto y postura>, \"motivo\": \"<1 línea, por qué>\", \"angulo\": \"<si es false: 1-2 líneas, cómo reescribirlo para que "
-           "festejen los propios y salten los contrarios>\"}\n\n"
-           "GUION:\n%(g)s"),
-}
-
-
-def revision_postura(c, p, g, contrato=None, nota=""):
-    """Lista de problemas (vacía = toma partido). Si la IA no responde, queda el control por frases (_tibio).
-    nota: cómo leer el formato (13/12: una placa termina siempre con una pregunta; eso no la hace neutral)."""
-    en = p["idioma"] == "en"
-    plano = (nota + "\n") if nota else ""
-    plano += (("AGREED ANGLE (the script must hit %s with: %s)\n" if en else "ÁNGULO ACORDADO (el guion tiene que pegarle a %s con: %s)\n")
-             % (contrato.get("blanco"), contrato.get("hecho"))) if contrato and contrato.get("blanco") else ""
-    plano += "\n".join("[%s] %s" % (b.get("visual"), b.get("voz") or ("CLIP " + str(b.get("clip")))) for b in g.get("beats", []))
-    plano += "\nCAPTION: " + str(g.get("caption") or "") + "\nTESIS: " + str(g.get("tesis") or "")
-    try:
-        r = ia.json_(c, POSTURA["en" if en else "es"] % {"n": p["nombre"], "pub": p["publico"], "riv": p["rival"], "g": plano},
-                     tipo="rapido", temperatura=0.1)
-        r = r[0] if isinstance(r, tuple) else r
-    except Exception as e:
-        log("Revisión de postura no disponible (%s): queda el control por frases" % str(e)[:100])
-        return []
-    if not isinstance(r, dict):
-        return []
-    try:
-        pts = float(r.get("puntaje") or 0)
-    except (TypeError, ValueError):
-        pts = 0.0
-    g["postura"] = {"puntaje": pts, "contra": str(r.get("contra") or "")[:80]}
-    if r.get("toma_partido") is True and pts >= 7:
-        log("🎯 Postura: %.0f/10 contra %s" % (pts, g["postura"]["contra"] or "?"))
-        return []
-    pr = (("NO STANCE (%.0f/10): %s. We are a PARTISAN channel, not a news outlet. Rewrite it taking a side with a jab. %s" if en else
-           "SIN POSTURA (%.0f/10): %s. Somos un canal PARTIDARIO, no informativo. Reescribilo tomando partido con chicana. %s")
-          % (pts, str(r.get("motivo") or "")[:200], str(r.get("angulo") or "")[:300])).strip()
-    return [pr]
-
-
-CORRECTOR = {
-    "es": ("Sos el CORRECTOR de la sala de guionistas de %(n)s. El verificador encontró estos problemas en un guion que, por lo "
-           "demás, está bien:\n%(pr)s\n\nArreglá SOLO eso con el cambio más chico posible: no reescribas, no cambies el ángulo, "
-           "el gancho ni las chicanas que no estén en la lista. Reglas: un número o dato que no está en el MATERIAL se saca o se "
-           "dice sin el número (nunca inventes otro); si falta presentar a alguien o nombrar a alguien, agregá su apellido o "
-           "quién es en pocas palabras; respetá los largos que pide el problema. El TONO no se toca: somos un canal PARTIDARIO; "
-           "dejá la postura, las chicanas y la ironía exactamente como están, nunca las suavices ni las vuelvas neutrales. "
-           "Devolvé el guion COMPLETO en el mismo JSON.\n\n"
-           "MATERIAL:\n%(m)s\n\nGUION:\n%(g)s"),
-    "en": ("You are the COPY EDITOR of %(n)s's writers' room. The checker found these problems in a script that is otherwise fine:\n"
-           "%(pr)s\n\nFix ONLY that with the smallest possible change: do not rewrite, do not change the angle, the hook or the jabs "
-           "that are not on the list. Rules: a number or fact that is not in the MATERIAL is removed or said without the number (never "
-           "invent another); if someone must be introduced or named, add their last name or who they are in a few words; keep the "
-           "lengths the problem asks for. The TONE is untouchable: we are a PARTISAN channel; keep the stance, the jabs and the irony "
-           "exactly as they are, never soften or neutralize them. Return the COMPLETE script in the same JSON.\n\nMATERIAL:\n%(m)s\n\nSCRIPT:\n%(g)s"),
-}
-
-
-DAR_POSTURA = {
-    "es": ("Sos el EDITOR DE POSTURA de %(n)s, un canal PARTIDARIO. Este guion se rechazó por tibio:\n%(pr)s\n\nÁNGULO ACORDADO: "
-           "%(ang)s\n\nReescribí SOLO lo que se dice (voz) y los textos en pantalla de los bloques que NO son clip, para que tome "
-           "partido claro y le pegue al blanco con la chicana: nada de 'unos dicen / otros dicen', 'debate', 'polémica' ni tono de "
-           "agencia; ironía y remate filoso. Mismos hechos y números (nunca inventes), mismos bloques en el mismo orden, mismo "
-           "largo (±10 %%%%), los clips y las citas no se tocan. Devolvé el guion COMPLETO en el mismo JSON.\n\nGUION:\n%(g)s"),
-    "en": ("You are the STANCE EDITOR of %(n)s, a PARTISAN channel. This script was rejected for being lukewarm:\n%(pr)s\n\n"
-           "AGREED ANGLE: %(ang)s\n\nRewrite ONLY the spoken lines (voz) and on-screen texts of the blocks that are NOT clips so it "
-           "clearly takes a side and hits the target with the jab: no 'supporters say / critics say', 'debate', 'controversy' or "
-           "wire-service tone; irony and a sharp punchline. Same facts and numbers (never invent), same blocks in the same order, "
-           "same length (±10 %%%%), clips and quotes untouched. Return the COMPLETE script in the same JSON.\n\nSCRIPT:\n%(g)s"),
-}
-
-
-def dar_postura(c, p, g, problemas, contrato=None):
-    """13/12 (muestra de Vara: el guion salía tibio y se tiraba entero): decidir → hacer → revisar → CORREGIR también la
-    postura. Un editor reescribe solo el tono de lo que se dice (no los hechos ni la estructura) y se vuelve a revisar."""
-    en = p["idioma"] == "en"
-    k = contrato or {}
-    ang = " · ".join("%s: %s" % (x, k.get(x)) for x in ("blanco", "hecho", "chicana", "tesis") if k.get(x)) or "-"
-    try:
-        r = ia.json_(c, (DAR_POSTURA["en" if en else "es"] % {"n": p["nombre"], "pr": "\n".join(problemas[:3]), "ang": ang,
-                                                               "g": json.dumps(g, ensure_ascii=False)[:12000]}).replace("%%", "%"),
-                     tipo="rapido", temperatura=0.5)
-        r = r[0] if isinstance(r, tuple) else r
-    except Exception as e:
-        log("Editor de postura no disponible:", str(e)[:120])
-        return None
-    if not isinstance(r, dict) or not isinstance(r.get("beats"), list) or len(r["beats"]) != len(g.get("beats") or []):
-        return None
-    for a, b in zip(g["beats"], r["beats"]):      # los clips y las citas no se tocan nunca
-        if a.get("visual") == "clip" and isinstance(b, dict):
-            b.clear(); b.update(a)
-    return r
-
-
-def corregir(c, p, g, problemas, mats):
-    """13/12 (muestra de Roasted perdida por detalles): decidir → hacer → revisar → CORREGIR. Antes un detalle (un número
-    que no está en el material, presentar a quien habla) mandaba a reescribir el guion entero, y la reescritura traía
-    errores nuevos: 6 guiones tirados y ningún reel. Ahora un corrector arregla SOLO lo marcado y se vuelve a verificar."""
-    en = p["idioma"] == "en"
-    try:
-        base = "\n".join(list(mats.get("datos") or []) + list(mats.get("hechos") or []) + list(mats.get("datos_respuesta") or []))
-        try:
-            resto = _bloque_material(dict(mats, datos=[], hechos=[], trampas=[]), p["idioma"])
-        except Exception:
-            resto = ""
-        r = ia.json_(c, CORRECTOR["en" if en else "es"] % {"n": p["nombre"], "pr": "\n".join("- " + x for x in problemas[:6]),
-                                                            "m": (base + "\n\n" + resto)[:14000],
-                                                            "g": json.dumps(g, ensure_ascii=False)[:12000]},
-                     tipo="rapido", temperatura=0.2)
-        r = r[0] if isinstance(r, tuple) else r
-    except Exception as e:
-        log("Corrector no disponible:", str(e)[:120])
-        return None
-    if not isinstance(r, dict) or not isinstance(r.get("beats"), list) or len(r["beats"]) != len(g.get("beats") or []):
-        return None
-    return r
-
-
 def _blando(problema, g, mats, dur):
     """Problemas que no justifican perder un turno: gancho mejorable, o el largo corrido hasta un 35 % (no más)."""
     if problema.startswith(("gancho flojo", "weak hook")):
@@ -1737,10 +1403,6 @@ def escribir(c, est, forzar_formato=None, prioridad=None):
                        "ganchos": [r.get("gancho", "") for r in ult]}
     dur = tuple(((c.get("fx") or {}).get("palabras") or {}).get(p["idioma"], [70, 135] if p["idioma"] == "es" else [65, 125]))
     adn = aprender.adn_para_el_prompt(est, p["idioma"])
-    try:
-        mats["_angulos"] = aprender.angulos_para_el_estratega(est, p["idioma"])
-    except Exception as e:
-        log("Ángulos aprendidos no disponibles:", str(e)[:100])
     mem = memoria.para_el_prompt(p["idioma"])
     estructura = None
     if mats.get("estructuras"):
@@ -1750,7 +1412,7 @@ def escribir(c, est, forzar_formato=None, prioridad=None):
     ideas, m1 = _pitch(c, p, mats, formato, adn, mem, estructura)
     if prioridad and ideas:   # 13/12: con tema obligatorio solo valen las ideas armadas sobre esa noticia o su fragmento
         co = str(prioridad.get("clip_obligatorio") or "")
-        sobre = [i for i in ideas if re.search(r"\bN\d", str(i.get("fuente") or "").upper())   # la única noticia del material
+        sobre = [i for i in ideas if re.search(r"\bN\d", str(i.get("fuente") or "").upper())
                  or (co and str(i.get("clip") or "").strip() == co)]
         if len(sobre) < len(ideas):
             log("🎯 Tema obligatorio: descarto %d idea(s) que no eran sobre «%s»" % (len(ideas) - len(sobre), prioridad.get("titulo", "")[:70]))
@@ -1761,12 +1423,7 @@ def escribir(c, est, forzar_formato=None, prioridad=None):
         raise RuntimeError("la IA no propuso ideas")
     jefe = {}
     try:
-        try:     # 13/12: qué tipos de gancho ganaron las pruebas A/B en este canal
-            from . import ganchos
-            _ab = ganchos.resumen(est, p["idioma"])
-        except Exception:
-            _ab = ""
-        jefe = _jefe(c, p, ideas, (mem + "\n\n" + _ab) if _ab else mem)
+        jefe = _jefe(c, p, ideas, mem)
     except Exception as e:
         log("Jefe de contenido no disponible (%s): elijo la primera idea" % str(e)[:100])
     k = jefe.get("elegida", 0)
@@ -1810,77 +1467,25 @@ def escribir(c, est, forzar_formato=None, prioridad=None):
     if str(idea.get("clip") or "").strip():          # rota y aprende dónde rinde más la cita (arranque / medio / cierre)
         mats["_pos_clip"] = os.environ.get("VL_POS_CLIP") or vl_aprender.elegir(est, "pos_clip", list(POS_CLIP), 0.34)
         log("📍 Posición de la cita en este reel: %s" % mats["_pos_clip"])
-    candidatas = [(idea, 4)] + [(ideas[i], 2) for i in otras[:2]]
+    candidatas = [(idea, 4)] + ([(ideas[otras[0]], 2)] if otras else [])
     problemas, previo, modelo = None, None, m1
-    probadas = 0
     for n_idea, (idea, intentos) in enumerate(candidatas):
-        if probadas >= 2:            # como antes: como mucho 2 ideas escritas (la tercera solo si el estratega descartó una)
-            break
         mats["_formato_idea"] = idea.get("formato")
         if n_idea:
-            log("🔁 Paso a la siguiente idea (%s)" % idea.get("gancho_voz", "")[:100])
+            log("🔁 La idea elegida no pasó el verificador: pruebo la segunda mejor (%s)" % idea.get("gancho_voz", "")[:100])
             problemas, previo = None, None
-        contrato = _estratega(c, p, mats, idea)
-        if contrato is not None and contrato.get("viable") is False:
-            log("🧭 Estratega: la idea no da para pegarle a un rival (%s): se descarta" % str(contrato.get("motivo") or "")[:150])
-            problemas = ["sin ángulo partidario: " + str(contrato.get("motivo") or "")[:150]]
-            continue
-        if contrato:
-            log("🧭 Ángulo: contra %s · %s" % (str(contrato.get("blanco"))[:60], str(contrato.get("chicana"))[:120]))
-        probadas += 1
         for intento in range(intentos):
-            g, modelo = _escribir(c, p, mats, idea, jefe, adn, mem, dur, problemas, previo, contrato)
+            g, modelo = _escribir(c, p, mats, idea, jefe, adn, mem, dur, problemas, previo)
             if not isinstance(g, dict):
                 problemas, previo = ["return a JSON object" if p["idioma"] == "en" else "devolvé un objeto JSON"], g
                 continue
             problemas = verificar(g, mats, c, p, dur)
-            if problemas and not all(_blando(x, g, mats, dur) for x in problemas):
-                g2 = corregir(c, p, g, problemas, mats)
-                if g2 is not None:
-                    p2 = verificar(g2, mats, c, p, dur)
-                    if len(p2) < len(problemas):
-                        log("🩹 Corrector: %d → %d problema(s) sin reescribir el guion" % (len(problemas), len(p2)))
-                        g, problemas = g2, p2
             if intento == intentos - 1 and problemas and all(_blando(x, g, mats, dur) for x in problemas):
                 log("⚠️ Último intento con detalles menores; va igual: %s" % " | ".join(problemas[:2]))
                 problemas = []      # un gancho mejorable o el largo apenas corrido no tumban un reel que pasó los demás controles
             if not problemas:
-                problemas = revision_postura(c, p, g, contrato)
-                if problemas:      # 13/12: tibio → lo reescribe el editor de postura (solo el tono) y se vuelve a revisar
-                    g3 = dar_postura(c, p, g, problemas, contrato)
-                    if g3 is None:
-                        log("🩹 Editor de postura: la IA no devolvió un guion; se reescribe en el próximo intento")
-                    else:
-                        p3 = verificar(g3, mats, c, p, dur)
-                        if p3 and not all(_blando(x, g3, mats, dur) for x in p3):
-                            # 13/12: al darle filo a veces mete un dato o una frase que no pasa el verificador: el corrector
-                            # lo arregla sin tocar el tono (antes ahí se perdía todo el trabajo del editor sin dejar rastro)
-                            g4 = corregir(c, p, g3, p3, mats)
-                            p4 = verificar(g4, mats, c, p, dur) if g4 is not None else p3
-                            if len(p4) < len(p3):
-                                g3, p3 = g4, p4
-                        if not p3 or all(_blando(x, g3, mats, dur) for x in p3):
-                            p3 = revision_postura(c, p, g3, contrato)
-                            if not p3:
-                                log("🩹 Editor de postura: el guion tibio ahora toma partido")
-                                g, problemas = g3, []
-                            else:
-                                log("🩹 Editor de postura: lo reescribió pero sigue tibio (%s)" % p3[0][:120])
-                        else:
-                            log("🩹 Editor de postura: su versión no pasó el verificador (%s)" % " | ".join(p3[:2])[:160])
-            if not problemas:
                 problemas = revision_legal(c, p, g, mats)
             if not problemas:
-                if contrato:
-                    g["angulo"] = {k: contrato.get(k) for k in ("blanco", "hecho", "chicana", "tesis")}
-                direccion_de_arte(c, p, g, contrato)
-                if not mats.get("prioridad"):     # 13/12: el gancho B para la prueba (las olas y el líder en vivo no esperan)
-                    try:
-                        from . import ganchos
-                        if ganchos.activo(c):
-                            g["gancho_b"] = ganchos.proponer(c, p, g, mats, dur, contrato, est)
-                    except Exception as e:
-                        log("Gancho B no armado:", str(e)[:150])
                 g["pos_clip"] = pos_clip_real(g)
                 if mats.get("_pos_clip") and g["pos_clip"] and g["pos_clip"] != mats["_pos_clip"]:
                     log("📍 Se pidió la cita en %s y quedó en %s: se aprende de donde quedó" % (mats["_pos_clip"], g["pos_clip"]))
@@ -1908,3 +1513,160 @@ def escribir(c, est, forzar_formato=None, prioridad=None):
             log("Verificador (idea %d, intento %d): %s" % (n_idea + 1, intento + 1, " | ".join(problemas[:5])))
             previo = g
     raise RuntimeError("el verificador rechazó todos los guiones: " + " | ".join((problemas or [])[:4]))
+
+
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+# 13/12 (dueño: "fue para atrás en todo aspecto"): el guionista de los REELS volvió a la versión de la madrugada del 13/12
+# (antes del estratega, el director de arte, el gancho B, el corrector y el editor de postura). Lo de abajo lo usan
+# SOLO las placas (vl/placas.py), que siguen con su estratega y su editor de postura.
+# ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ESTRATEGA = {
+    "en": ("You are the political strategist of %(n)s. OUR SIDE: %(pub)s RIVALS: %(riv)s\n"
+           "Before anyone writes, decide the ANGLE of this reel idea. You only decide; you do not write the script.\n"
+           "- 'blanco': WHO we hit (a rival, or someone attacking our side). Never our own side, never a neutral bystander.\n"
+           "- 'hecho': the ONE verified fact from the material below that exposes them (copy it exactly; never invent).\n"
+           "- 'chicana': the jab, one line, max 15 words, built on that fact (irony or promise-vs-reality contrast, no insults or internet slang).\n"
+           "- 'tesis': our stance in one sentence.\n"
+           "- 'disparo_propios': what makes OUR audience feel vindicated (\"we were right\") and eager to share it (1 line).\n"
+           "- 'disparo_rivales': the exact contradiction or claim that forces the RIVAL audience to jump in and argue (1 line).\n"
+           "- 'dilema_cierre': a sharp either-or or trap question for the end that forces viewers to pick a side, without asking for "
+           "comments or likes (max 12 words).\n"
+           "- 'neutral_si': the specific neutral version the writer must avoid for THIS story (1 line).\n"
+           "If the material offers no honest way to hit a rival (e.g. the story only hurts our side and no fact flips it), set "
+           "\"viable\": false. Return ONLY JSON: {\"viable\": true|false, \"blanco\": \"\", \"hecho\": \"\", "
+           "\"chicana\": \"\", \"tesis\": \"\", \"disparo_propios\": \"\", \"disparo_rivales\": \"\", \"dilema_cierre\": \"\", "
+           "\"neutral_si\": \"\", \"motivo\": \"<if not viable>\"}\n\n"
+           "%(aprendido)s\n\nIDEA:\n%(idea)s\n\nMATERIAL OF THIS IDEA:\n%(mat)s"),
+    "es": ("Sos el estratega político de %(n)s. NUESTRO LADO: %(pub)s RIVALES: %(riv)s\n"
+           "Antes de que nadie escriba, decidí el ÁNGULO de esta idea de reel. Solo decidís; no escribís el guion.\n"
+           "- 'blanco': A QUIÉN le pegamos (un rival, o alguien que ataca a los nuestros). Nunca a los nuestros ni a alguien neutral.\n"
+           "- 'hecho': el ÚNICO hecho verificado del material de abajo que lo deja expuesto (copialo tal cual; nunca inventes).\n"
+           "- 'chicana': el golpe, una línea, máximo 15 palabras, armado sobre ese hecho (ironía o contraste promesa vs. realidad, sin "
+           "insultos ni jerga de internet).\n"
+           "- 'tesis': nuestra postura en una oración.\n"
+           "- 'disparo_propios': qué hace que NUESTRO público sienta \"teníamos razón\" y ganas de mandárselo a alguien (1 línea).\n"
+           "- 'disparo_rivales': qué contradicción o afirmación exacta va a hacer saltar al RIVAL a contestar en los comentarios (1 línea).\n"
+           "- 'dilema_cierre': una disyuntiva o pregunta trampa para el final que obligue a elegir bando, sin pedir comentarios ni likes "
+           "(máx 12 palabras).\n"
+           "- 'neutral_si': la versión neutral concreta que el guionista tiene que evitar en ESTA historia (1 línea).\n"
+           "Si el material no da una forma honesta de pegarle a un rival (por ejemplo, la noticia solo perjudica a los nuestros y "
+           "ningún hecho la da vuelta), poné \"viable\": false. Devolvé SOLO JSON: {\"viable\": true|false, \"blanco\": \"\", "
+           "\"hecho\": \"\", \"chicana\": \"\", \"tesis\": \"\", \"disparo_propios\": \"\", \"disparo_rivales\": \"\", "
+           "\"dilema_cierre\": \"\", \"neutral_si\": \"\", \"motivo\": \"<si no es viable>\"}\n\n"
+           "%(aprendido)s\n\nIDEA:\n%(idea)s\n\nMATERIAL DE ESTA IDEA:\n%(mat)s"),
+}
+
+def _material_de_idea(mats, idea):
+    """Solo lo que usa la idea: sus datos, el clip que eligió y la noticia (el estratega no necesita todo el material)."""
+    partes = ["- " + str(d) for d in (idea.get("datos") or [])[:8]]
+    cl = str(idea.get("clip") or "").strip()
+    for m in mats.get("momentos") or []:
+        if cl and cl in (m.get("clip"), m.get("_clip_audio")):
+            partes.append("CLIP (%s): %s" % (m.get("quien") or m.get("fuente") or "", str(m.get("texto") or "")[:1500]))
+            break
+    f = str(idea.get("fuente") or "")
+    mm = re.match(r"N(\d+)", f)
+    if mm and mats.get("noticias"):
+        k = int(mm.group(1)) - 1
+        if 0 <= k < len(mats["noticias"]):
+            n = mats["noticias"][k]
+            partes.append("NOTICIA: %s · %s" % (n.get("titulo", ""), str(n.get("resumen") or "")[:600]))
+    return "\n".join(partes) or "-"
+
+def _estratega(c, p, mats, idea):
+    """El contrato de ángulo de la idea (dict), o None si la IA no respondió (se escribe igual, como antes)."""
+    en = p["idioma"] == "en"
+    pr = ESTRATEGA["en" if en else "es"] % {"n": p["nombre"], "pub": p["publico"], "riv": p["rival"],
+                                             "idea": json.dumps(idea, ensure_ascii=False)[:3000], "mat": _material_de_idea(mats, idea),
+                                             "aprendido": mats.get("_angulos") or ""}
+    try:
+        r = ia.json_(c, pr, tipo="rapido", temperatura=0.4)
+        r = r[0] if isinstance(r, tuple) else r
+    except Exception as e:
+        log("Estratega no disponible (%s): el guion se escribe sin contrato de ángulo" % str(e)[:100])
+        return None
+    return r if isinstance(r, dict) else None
+
+def _contrato_txt(k, en):
+    if not k:
+        return ""
+    if en:
+        return ("ANGLE ALREADY DECIDED BY THE STRATEGIST (non-negotiable; the whole script serves this):\n"
+                "- We hit: %s\n- With this verified fact: %s\n- The jab: %s\n- Our stance: %s\n- Do NOT write the neutral version: %s"
+                % (k.get("blanco"), k.get("hecho"), k.get("chicana"), k.get("tesis"), k.get("neutral_si"))
+                + ("\n- Our audience must feel: %s" % k["disparo_propios"] if k.get("disparo_propios") else "")
+                + ("\n- The rival audience must want to reply to: %s" % k["disparo_rivales"] if k.get("disparo_rivales") else "")
+                + ("\n- Possible close (a dilemma; or end on the punchline if it hits harder): %s" % k["dilema_cierre"] if k.get("dilema_cierre") else ""))
+    return ("ÁNGULO YA DECIDIDO POR EL ESTRATEGA (innegociable; todo el guion sirve a esto):\n"
+            "- Le pegamos a: %s\n- Con este hecho verificado: %s\n- La chicana: %s\n- Nuestra postura: %s\n- NO escribas la versión neutral: %s"
+            % (k.get("blanco"), k.get("hecho"), k.get("chicana"), k.get("tesis"), k.get("neutral_si"))
+            + ("\n- Los nuestros tienen que sentir: %s" % k["disparo_propios"] if k.get("disparo_propios") else "")
+            + ("\n- Al rival lo tiene que hacer saltar: %s" % k["disparo_rivales"] if k.get("disparo_rivales") else "")
+            + ("\n- Cierre posible (una disyuntiva; o el remate, si pega más): %s" % k["dilema_cierre"] if k.get("dilema_cierre") else ""))
+
+POSTURA = {
+    "en": ("You are the executive editor of %(n)s, a PARTISAN short-video channel. OUR SIDE: %(pub)s RIVALS: %(riv)s\n"
+           "Judge ONLY the emotional punch and stance of this script (facts and legal issues are checked elsewhere). Answer YES only if ALL hold:\n"
+           "1. It takes a clear side: it defends ours or hits a rival (or someone who attacks our side) with sharp irony or a verified contradiction.\n"
+           "2. WIN FOR OUR SIDE: a viewer from our side gets a clear fact or punchline they feel proud to share (\"finally someone said it\").\n"
+           "3. TRIGGER FOR RIVALS: a viewer from the rival side feels their position is directly challenged and wants to reply.\n"
+           "4. Sharp close: it ends on a punchline or a concrete dilemma/trap question (never begging for likes, comments or shares). "
+           "A closing either-or question is NOT neutral by itself: judge the side the script took BEFORE it. It is neutral only if "
+           "the script never took a side and leaves the viewer to decide ('what do you think?').\n"
+           "5. It is NOT a neutral summary: no 'X discussed Y', 'the debate continues', 'supporters say / critics say', no "
+           "presenting both views as equal.\n"
+           "If the material gives no rival or no angle for our side, say so in 'angulo' and propose the sharpest honest angle "
+           "using only facts in the script.\n"
+           "Return ONLY JSON: {\"toma_partido\": true|false, \"contra\": \"<who it hits, or ''>\", \"puntaje\": <0-10 "
+           "emotional & partisan punch>, \"motivo\": \"<1 line, why>\", \"angulo\": \"<if false: 1-2 lines, how to rewrite it so our side "
+           "cheers and rivals argue>\"}\n\n"
+           "SCRIPT:\n%(g)s"),
+    "es": ("Sos el editor jefe de %(n)s, un canal de video corto PARTIDARIO. NUESTRO LADO: %(pub)s RIVALES: %(riv)s\n"
+           "Juzgá SOLO el impacto emocional y la postura de este guion (los datos y lo legal se revisan aparte). Respondé SÍ solo si se cumple TODO:\n"
+           "1. Toma partido claro: defiende a los nuestros o le pega a un rival (o a quien ataca a los nuestros) con ironía filosa o una contradicción verificada.\n"
+           "2. ORGULLO EN LOS PROPIOS: un espectador de nuestro lado recibe un dato o remate que le da orgullo compartir (\"por fin alguien lo dice\").\n"
+           "3. LOS CONTRARIOS SALTAN: un espectador del lado rival siente tocada su postura y quiere contestar.\n"
+           "4. Cierre filoso: termina en un remate o en un dilema/pregunta trampa concreta (nunca pidiendo likes, comentarios ni compartidos). "
+           "Una pregunta de cierre NO es neutral por sí sola: juzgá el bando que tomó el guion ANTES de ella. Solo es neutral si el "
+           "guion nunca tomó partido y deja que el espectador decida ('¿vos qué pensás?').\n"
+           "5. NO es un resumen neutral: nada de 'X habló de Y', 'sigue el debate', 'unos dicen / otros dicen', ni las dos "
+           "posturas como si valieran lo mismo.\n"
+           "Si el material no trae rival ni ángulo para nuestro lado, decilo en 'angulo' y proponé el ángulo más filoso y honesto "
+           "usando solo hechos del guion.\n"
+           "Devolvé SOLO JSON: {\"toma_partido\": true|false, \"contra\": \"<a quién le pega, o ''>\", \"puntaje\": <0-10 de "
+           "impacto y postura>, \"motivo\": \"<1 línea, por qué>\", \"angulo\": \"<si es false: 1-2 líneas, cómo reescribirlo para que "
+           "festejen los propios y salten los contrarios>\"}\n\n"
+           "GUION:\n%(g)s"),
+}
+
+def revision_postura(c, p, g, contrato=None, nota=""):
+    """Lista de problemas (vacía = toma partido). Si la IA no responde, queda el control por frases (_tibio).
+    nota: cómo leer el formato (13/12: una placa termina siempre con una pregunta; eso no la hace neutral)."""
+    en = p["idioma"] == "en"
+    plano = (nota + "\n") if nota else ""
+    plano += (("AGREED ANGLE (the script must hit %s with: %s)\n" if en else "ÁNGULO ACORDADO (el guion tiene que pegarle a %s con: %s)\n")
+             % (contrato.get("blanco"), contrato.get("hecho"))) if contrato and contrato.get("blanco") else ""
+    plano += "\n".join("[%s] %s" % (b.get("visual"), b.get("voz") or ("CLIP " + str(b.get("clip")))) for b in g.get("beats", []))
+    plano += "\nCAPTION: " + str(g.get("caption") or "") + "\nTESIS: " + str(g.get("tesis") or "")
+    try:
+        r = ia.json_(c, POSTURA["en" if en else "es"] % {"n": p["nombre"], "pub": p["publico"], "riv": p["rival"], "g": plano},
+                     tipo="rapido", temperatura=0.1)
+        r = r[0] if isinstance(r, tuple) else r
+    except Exception as e:
+        log("Revisión de postura no disponible (%s): queda el control por frases" % str(e)[:100])
+        return []
+    if not isinstance(r, dict):
+        return []
+    try:
+        pts = float(r.get("puntaje") or 0)
+    except (TypeError, ValueError):
+        pts = 0.0
+    g["postura"] = {"puntaje": pts, "contra": str(r.get("contra") or "")[:80]}
+    if r.get("toma_partido") is True and pts >= 7:
+        log("🎯 Postura: %.0f/10 contra %s" % (pts, g["postura"]["contra"] or "?"))
+        return []
+    pr = (("NO STANCE (%.0f/10): %s. We are a PARTISAN channel, not a news outlet. Rewrite it taking a side with a jab. %s" if en else
+           "SIN POSTURA (%.0f/10): %s. Somos un canal PARTIDARIO, no informativo. Reescribilo tomando partido con chicana. %s")
+          % (pts, str(r.get("motivo") or "")[:200], str(r.get("angulo") or "")[:300])).strip()
+    return [pr]

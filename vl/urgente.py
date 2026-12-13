@@ -39,6 +39,8 @@ def main(forzar=False):
     if c.get("pausado"):
         log("Carril urgente: canal en pausa."); return
     o = _conf(c)
+    if not o.get("activo", True):
+        log("Carril urgente apagado (config.json → urgente.activo)."); return
     h = ahora()
     if not (o["desde"] <= h.strftime("%H:%M") <= o["hasta"]):
         log("Carril urgente: fuera del horario (%s a %s)." % (o["desde"], o["hasta"])); return
