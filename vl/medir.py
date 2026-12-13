@@ -43,10 +43,12 @@ def ajustar_frecuencia(c, est):
 def _gancho_pendiente(r, h):
     """¿Tiene una prueba de ganchos lista para leerse? (a las 3 h: en política la noticia no espera 24 h)."""
     vb = r.get("variante_b") or {}
-    return h >= HORAS_GANCHO and not vb.get("leido_3h") and bool(vb.get("media_id") or r.get("youtube_gancho"))
+    if vb.get("leido_3h") or not (vb.get("media_id") or r.get("youtube_gancho")):
+        return False
+    return h >= LECTURAS_GANCHO[min(int(vb.get("lecturas") or 0), len(LECTURAS_GANCHO) - 1)]
 
 
-HORAS_GANCHO = 3
+LECTURAS_GANCHO = (3, 6, 24)    # se lee a las 3 h; si todavía hay pocas vistas para decidir, a las 6 y a las 24 (solo aprende)
 
 
 def _ganchos_3h(est, r, tok):
@@ -54,21 +56,31 @@ def _ganchos_3h(est, r, tok):
     cada persona), que se estabiliza con unos cientos de vistas; no hace falta esperar a que el reel termine de crecer."""
     from fx import ganchos
     vb = r.get("variante_b") or {}
-    vb["leido_3h"] = iso(); r["variante_b"] = vb
+    vb["lecturas"] = int(vb.get("lecturas") or 0) + 1
+    ultima = vb["lecturas"] >= len(LECTURAS_GANCHO)
+    listo = True
     if vb.get("media_id") and r.get("media_id"):
         try:
             r["metricas_3h"] = meta.metricas(r["media_id"], tok) or {}
             vb["metricas_3h"] = meta.metricas(vb["media_id"], tok) or {}
-            ganchos.evaluar(est, r, "metricas_3h")
+            pocas = min(ganchos.vistas(r["metricas_3h"]), ganchos.vistas(vb["metricas_3h"]))
+            if pocas >= ganchos.MIN_VISTAS or (ultima and pocas >= 100):
+                ganchos.evaluar(est, r, "metricas_3h")
+            elif not ultima:
+                listo = False
+                log("Ganchos de %s: pocas vistas todavía (%d), se vuelve a leer más tarde" % (r["id"], pocas))
         except Exception as e:
             log("Prueba de ganchos de Instagram no leída:", str(e)[:120])
-    if r.get("youtube_gancho") and r.get("youtube_id") and youtube.activo():
+    if r.get("youtube_gancho") and r.get("youtube_id") and youtube.activo() and not vb.get("yt_registrado"):
         try:     # YouTube: velocidad de las primeras 3 h contra los Shorts anteriores del canal a la misma hora
             r["youtube_3h"] = youtube.metricas(r["youtube_id"]) or {}
             v = r["youtube_3h"].get("viewCount")
             ganchos.registrar_yt(est, r, float(v) if v is not None else None)
         except Exception as e:
             log("Gancho de YouTube no registrado:", str(e)[:120])
+    if listo or ultima:
+        vb["leido_3h"] = iso()
+    r["variante_b"] = vb
     return 1
 
 

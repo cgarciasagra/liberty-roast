@@ -142,8 +142,18 @@ def armar_variante(c, rid, g, partes, palabras, tiempos, fin, spec_a, gb):
 # ---------------------------------------------------------------------------------------------------------------------
 # RESULTADOS Y APRENDIZAJE
 # ---------------------------------------------------------------------------------------------------------------------
+MIN_VISTAS = 300     # con menos vistas que esto, la diferencia entre dos ganchos es azar: se espera (6 h, 24 h)
+
+
+def vistas(m):
+    return int((m or {}).get("views") or (m or {}).get("reach") or 0)
+
+
 def _nota(m, dur):
-    """Cuánto retiene un gancho: % del video visto en promedio y % que NO lo pasó al principio (Instagram)."""
+    """Qué tan bien funcionó un gancho (Instagram):
+    - retención: % del video visto en promedio y % que NO lo pasó al principio (lo principal: el gancho es eso);
+    - difusión (13/12, dueño: "lo que el espectador busca"): compartidos y comentarios cada mil personas. En política lo
+      que hace viral un video es que la gente lo mande y discuta; un gancho que retiene pero nadie comparte vale menos."""
     if not m:
         return None
     seg = float(m.get("ig_reels_avg_watch_time") or 0) / 1000.0
@@ -151,7 +161,11 @@ def _nota(m, dur):
     if not seg and skip is None:
         return None
     ret = min(1.5, seg / max(1.0, float(dur or 1)))
-    return round(ret * 100 + (100 - float(skip if skip is not None else 50)) * 0.6, 1)
+    nota = ret * 100 + (100 - float(skip if skip is not None else 50)) * 0.6
+    alc = float(m.get("reach") or m.get("views") or 0)
+    if alc >= 50:
+        nota += min(40.0, (2 * float(m.get("shares") or 0) + float(m.get("comments") or 0)) * 1000.0 / alc)
+    return round(nota, 1)
 
 
 VENTAJA_A = 1.10    # el A sale normal (lo ven los seguidores, que miran más); el B solo no seguidores: el A tiene que ganar por >10 %
