@@ -1,0 +1,68 @@
+name: Liberty Roast · Líder en vivo
+# 13/12 (dueño): cuando Trump habla en vivo, el reel sale primero (vl/lider.py). Mira cada 10 minutos; si no está
+# hablando termina en segundos. Tiene su propio turno: nunca hace esperar ni cancela a las demás tareas.
+on:
+  schedule:
+    - cron: "3-59/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      tarea:
+        description: "¿Qué hacer?"
+        type: choice
+        options: [lider, detectar]
+        default: lider
+concurrency: { group: "lider", cancel-in-progress: false }
+jobs:
+  lider:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      issues: write
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY4 || secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID1 || secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN1 || secrets.CLOUDFLARE_API_TOKEN }}
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+      META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Herramientas livianas
+        run: pip install -q requests cryptography pillow yt-dlp
+      - name: Mirar si Trump está hablando y, si está, armar y publicar
+        run: |
+          if [ "${{ github.event.inputs.tarea }}" = "detectar" ]; then python -m vl.lider detectar; else python -m vl.lider; fi
+      - name: Avisar si algo falló
+        if: failure()
+        run: python -c "from vl import github; github.avisar_o_sumar('⚠️ Falló el líder en vivo', 'Mirá el detalle en ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}')"
+      - name: Guardar memoria del sistema
+        if: always()
+        run: |
+          git config user.name "vara-libertaria"
+          git config user.email "vara-libertaria@users.noreply.github.com"
+          git add datos/ || true
+          for p in clips/_auto/; do [ -e "$p" ] && git add "$p" || true; done
+          git diff --cached --quiet && exit 0
+          git commit -m "Líder en vivo $(date -u '+%F %H:%M')"
+          for i in 1 2 3 4 5 6; do
+            python -m vl.fusionar || true; git add clips/_auto/ 2>/dev/null || true; git diff --cached --quiet || git commit -q -m "Catálogo unido" || true
+            if git pull --rebase --autostash -X theirs && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 8))
+          done
+          echo "No pude guardar la memoria después de 6 intentos"; exit 1
