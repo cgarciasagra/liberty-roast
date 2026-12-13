@@ -173,7 +173,8 @@ def _nueva_version(r, c):
               "Reglas: nunca la cara de alguien en algo que no le corresponde (un periodista no va al lado de un curro que "
               "denuncia); si se habla de un gobierno anterior, abajo van quienes gobernaban." % (
                   guion, json.dumps(previa, ensure_ascii=False), " | ".join(r.get("portada_pedidos") or []), lecciones.para_pedido()))
-    nuevo = ia.json_(c, prompt) or {}
+    nuevo = ia.json_(c, prompt)
+    nuevo = (nuevo[0] if isinstance(nuevo, tuple) else nuevo) or {}     # 13/12: json_ devuelve (respuesta, modelo)
     if not (nuevo.get("texto") and nuevo.get("arriba")):
         raise RuntimeError("la IA no devolvió una portada válida")
     return nuevo

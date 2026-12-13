@@ -424,3 +424,15 @@ _voz_ACENTO_OK_en = 'americano'
 _voz_ACENTO_ACEPTABLE_en = ('americano',)
 INGLES["voz"] = {"PRONUNCIA": _voz_PRONUNCIA_en, "DIRECCION": _voz_DIRECCION_en, "TITULAR_DEF": _voz_TITULAR_DEF_en, "DIRECCION_TITULAR": _voz_DIRECCION_TITULAR_en, "PEDIDO_NATURAL": _voz_PEDIDO_NATURAL_en, "ACENTO_OK": _voz_ACENTO_OK_en, "ACENTO_ACEPTABLE": _voz_ACENTO_ACEPTABLE_en}
 INGLES["dibujos"]["CREDITO"] = "AI-generated image"
+
+# 13/12: protagonistas conocidos de la política de EE.UU. (control de la primera frase de placas y guiones)
+PAIS["guion"] = {
+    "PROTAGONISTAS": (r"\b(trump|vance|maga|republican|gop|white house|casa blanca|president|presidente|administration|gobierno|"
+                      r"democrat|dem[oó]crat|biden|harris|kamala|newsom|pelosi|schumer|jeffries|aoc|ocasio|sanders|bernie|warren|"
+                      r"the squad|el squad|obama|clinton|congress|congreso|senate|senado|house|c[aá]mara|speaker|johnson|"
+                      r"rubio|hegseth|leavitt|desantis|musk|ice|border|frontera|liberal|progressive|progresista|the left|la izquierda|"
+                      r"cnn|msnbc|mainstream media|los medios|mamdani|walz|massie|mcconnell)"),
+    "PROTAGONISTAS_EJ": "Trump, Vance, los demócratas, Newsom, AOC, la izquierda, CNN…",
+}
+INGLES["guion"] = {"INGLES": re.compile(r"(?!x)x"),       # en un canal en inglés el inglés no es un error
+                   "PROTAGONISTAS_EJ": "Trump, Vance, the Democrats, Newsom, AOC, the left, CNN…"}

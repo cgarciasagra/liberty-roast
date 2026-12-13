@@ -174,6 +174,7 @@ NUM = re.compile(r"\d+(?:[.,]\d+)*")
 PROTAGONISTAS = (r"\b(milei|javier|karina|gobierno|presidente|casa rosada|libertari|motosierra|caputo|bullrich|adorni|"
                  r"cristina|cfk|kirchner|kirchneris|\bk\b|los k|peronis|kicillof|massa|alberto|grabois|izquierda|zurd|"
                  r"cgt|sindical|casta|macri|villarruel|trump|lula)")
+PROTAGONISTAS_EJ = "Milei, el gobierno, Cristina, los K, el peronismo, la izquierda, Kicillof…"
 
 
 NUM_PALABRAS = {"dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7, "ocho": 8, "nueve": 9, "diez": 10,
@@ -352,7 +353,7 @@ def verificar(g, noticia, dur_tipo, c):
     nums_fuente = {_num_norm(n) for n in _numeros(_con_cifras(fuente + " " + hechos))}
     g0 = norm(str(beats[0].get("voz", "")) + " " + str(g.get("gancho_pantalla", "")))
     if not re.search(PROTAGONISTAS, g0):
-        prob.append("La primera frase tiene que nombrar a un protagonista conocido (Milei, el gobierno, Cristina, los K, el peronismo, la izquierda, Kicillof…).")
+        prob.append("La primera frase tiene que nombrar a un protagonista conocido (%s)." % PROTAGONISTAS_EJ)
     # el texto de la publicación y el título de YouTube también se publican: mismas reglas (números, citas, palabras).
     # Los pedidos de interacción ahí se limpian solos (se saca la frase) en vez de tirar el guion.
     if g.get("caption"):
@@ -1040,3 +1041,8 @@ def _motivo(t):
     """El motivo del descarte sin el mail citado (las respuestas por mail lo traen pegado)."""
     from vl import github
     return github.motivo(t)
+
+
+# 13/12: canal de otro país → sus protagonistas (antes una placa de Roasted se rechazaba por no nombrar a Milei)
+from . import pais as _pais
+_pais.aplicar(globals(), "guion")

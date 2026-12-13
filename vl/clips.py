@@ -108,18 +108,25 @@ def evaluar_linea(c=None, tope=120):
     faltan = [(k, v) for k, v, _ in ranking(reel=False) if v.get("linea") is None][:tope]
     if not faltan:
         return 0
-    from fx import ia
+    from fx import ia, canal
+    from .criterio import LINEA_CAMPO_EN
+    per = canal.persona(c)
     hechos = {}
     for i in range(0, len(faltan), 40):
         tanda = faltan[i:i + 40]
         lista = "\n".join('%s | medio: %s (%s) | habla: %s | "%s"' % (
             k, (v.get("canal") or "")[:60], v.get("bando", ""), v.get("quien") or "?", (v.get("texto") or "")[:400].replace("\n", " "))
             for k, v in tanda)
-        prompt = ("Sos editor de VARA LIBERTARIA, canal argentino a favor de Milei. Para cada fragmento de radio o TV, poné "
-                  + LINEA_PEDIDO + ".\nDevolvé SOLO JSON: {\"<id>\": {\"linea\": <número>, \"cruce\": true|false}, ...}"
+        if per.get("canal", "vara") == "vara":
+            cab = "Sos editor de VARA LIBERTARIA, canal argentino a favor de Milei. Para cada fragmento de radio o TV, poné " + LINEA_PEDIDO
+        else:     # 13/12: cada canal se evalúa con SU línea (antes decía Vara/Milei en todos)
+            cab = ("You are the editor of %s. OUR SIDE: %s RIVALS: %s For each radio/TV fragment set " % (
+                per["nombre"], per["publico"], per["rival"])) + LINEA_CAMPO_EN
+        prompt = (cab + ".\nDevolvé SOLO JSON / Return ONLY JSON: {\"<id>\": {\"linea\": <número>, \"cruce\": true|false}, ...}"
                   "\n\nFRAGMENTOS:\n" + lista)
         try:
             r = ia.json_(c, prompt)
+            r = r[0] if isinstance(r, tuple) else r      # 13/12: json_ devuelve (respuesta, modelo); antes fallaba siempre
         except Exception as e:
             log("Línea de los fragmentos: la IA no respondió (%s)" % str(e)[:120]); break
         for k, _ in tanda:

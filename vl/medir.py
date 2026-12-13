@@ -40,6 +40,49 @@ def ajustar_frecuencia(c, est):
         log("Frecuencia: %d → %d reels por día (alcance mediano %d vs %d)" % (actual, nuevo, m_rec, m_ant))
 
 
+def _etapas_de(est, r, h, tok):
+    """Mide y acredita las etapas que ya vencieron (24 h, 72 h, 7 días) de UN reel. Devuelve cuántas midió."""
+    n = 0
+    for etapa, horas in (("24h", 24), ("72h", 72), ("7d", 168)):
+        k = "metricas_" + etapa
+        if h >= horas and k not in r:
+            r[k] = meta.metricas(r["media_id"], tok) if r.get("media_id") else {}
+            if isinstance(r[k], dict) and r[k]:   # vacío = no salió en Instagram (no se inventan métricas)
+                r[k]["respuestas_pagina"] = r.get("respuestas", 0)
+            if r.get("facebook_id"):
+                try:
+                    r["fb_" + etapa] = meta.metricas_facebook(r["facebook_id"], tok)
+                except Exception as e:
+                    log("Facebook métricas:", e)
+            if r.get("youtube_id") and youtube.activo():
+                try:
+                    r["youtube_" + etapa] = youtube.metricas(r["youtube_id"])
+                except Exception as e:
+                    log("YouTube métricas:", e)
+            log("Métricas %s de %s: %s" % (etapa, r["id"], r[k]))
+            n += 1
+            if etapa in ("24h", "72h"):
+                log("Puntaje %s: %.2f" % (etapa, aprender.acreditar(est, r, etapa)))
+    return n
+
+
+def etapas():
+    """13/12 (dueño: "debe aprender y mejorar a cada minuto"): antes las etapas se medían una vez por día (la de 24 h podía
+    llegar a las 47 h). Ahora la red de seguridad (cada 30 minutos) llama a esto: mide SOLO lo que venció y lo acredita
+    enseguida, así el aprendizaje usa los números apenas existen. Es liviano: si no venció nada, no consulta a Meta."""
+    est = leer_estado()
+    pub = [r for r in est["reels"].values() if r["estado"] == "publicado" and (r.get("media_id") or r.get("facebook_id") or r.get("youtube_id"))]
+    hs = lambda r: (ahora() - desde_iso(r["publicado"])).total_seconds() / 3600
+    vencidas = [r for r in pub if any(hs(r) >= x and "metricas_" + et not in r for et, x in (("24h", 24), ("72h", 72), ("7d", 168)))]
+    if not vencidas:
+        return 0
+    tok = meta.token_pagina()
+    n = sum(_etapas_de(est, r, hs(r), tok) for r in vencidas)
+    guardar_estado(est)
+    log("📈 Etapas medidas y acreditadas al momento: %d" % n)
+    return n
+
+
 def main():
     c, est = cfg(), leer_estado()
     # también los que salieron solo en Facebook o YouTube (si Instagram falló ese día)
@@ -49,25 +92,7 @@ def main():
     tok = meta.token_pagina()
     for r in sorted(pub, key=lambda x: x["publicado"]):
         h = (ahora() - desde_iso(r["publicado"])).total_seconds() / 3600
-        for etapa, horas in (("24h", 24), ("72h", 72), ("7d", 168)):
-            k = "metricas_" + etapa
-            if h >= horas and k not in r:
-                r[k] = meta.metricas(r["media_id"], tok) if r.get("media_id") else {}
-                if isinstance(r[k], dict) and r[k]:   # vacío = no salió en Instagram (no se inventan métricas)
-                    r[k]["respuestas_pagina"] = r.get("respuestas", 0)
-                if r.get("facebook_id"):
-                    try:
-                        r["fb_" + etapa] = meta.metricas_facebook(r["facebook_id"], tok)
-                    except Exception as e:
-                        log("Facebook métricas:", e)
-                if r.get("youtube_id") and youtube.activo():
-                    try:
-                        r["youtube_" + etapa] = youtube.metricas(r["youtube_id"])
-                    except Exception as e:
-                        log("YouTube métricas:", e)
-                log("Métricas %s de %s: %s" % (etapa, r["id"], r[k]))
-                if etapa in ("24h", "72h"):
-                    log("Puntaje %s: %.2f" % (etapa, aprender.acreditar(est, r, etapa)))
+        _etapas_de(est, r, h, tok)
         if h < 168 and not r.get("metricas_7d"):
             try:
                 r["vivo"] = {"ig": meta.metricas(r["media_id"], tok) if r.get("media_id") else {}, "t": iso()}
@@ -118,4 +143,5 @@ def resumen(est):
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    etapas() if sys.argv[1:2] == ["etapas"] else main()

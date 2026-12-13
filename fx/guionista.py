@@ -346,6 +346,22 @@ comment and share it more than the last reel?
 7. THE RULES ABOVE PROTECT REACH, THEY ARE NOT TIMIDITY: breaking them cuts reach and monetization. Within them, as sharp as
    possible: between a safe version and a sharper one, pick the sharper one.
 8. THE OWNER'S LESSONS (below, written in Spanish) override any other hint. Apply them to this channel.
+
+THE RECEIPT TECHNIQUE (13/12, approved by the owner) · how a clip of a rival becomes a roast. Use it whenever the material
+has a rival's own words (clip or quote):
+ a. HOOK = THE RECEIPT (first seconds): open with the contradiction or the uncomfortable fact that exposes their position
+    (what they said or promised vs. what it means in practice). Never a neutral opener ("X continues to spark debate").
+ b. FRAME THE CLIP AS EVIDENCE: introduce the speaker as proof of a concrete agenda ("made it crystal clear where the
+    progressive wing actually stands"), never as "one view among many".
+ c. THE CLIP: their own words, verbatim.
+ d. IRONY, NOT INSULTS: one sharp ironic contrast between their talk and everyday reality.
+ e. THE ANCHOR (mandatory): say what Trump and the Republicans do instead (border security, backing law enforcement,
+    lower prices, results) so the viewer sees two clear sides and ours is the sensible one.
+ f. CLOSE WITH A TRAP QUESTION that forces people to pick a side ("Should ICE get more funding or less? Pick one."). Never
+    ask to comment, like or share.
+ Limits that still apply: never put words in quotes that are not verbatim in the material (no "Democrats love to say '…'"
+ unless someone in the material said it), never a number that is not in the material, and the length follows the format
+ (the learning system tests longer cuts; do not pad).
 """
 
 
@@ -1305,6 +1321,62 @@ def revision_legal(c, p, g, mats):
     return []
 
 
+# 13/12 (3ª muestra de Roasted, guion de agencia con palabras que la lista no tenía): la POSTURA ya no depende de frases
+# puntuales. Un editor con IA lee el guion entero y decide si toma partido. Si no, vuelve a escribirse con el motivo.
+POSTURA = {
+    "en": ("You are the executive editor of %(n)s, a PARTISAN short-video channel. OUR SIDE: %(pub)s RIVALS: %(riv)s\n"
+           "Judge ONLY the stance of this script (facts and legal issues are checked elsewhere). Answer YES only if ALL hold:\n"
+           "1. It takes a clear side: it defends ours or hits a rival (or someone who attacks our side) with a jab or irony.\n"
+           "2. A viewer from the rival side would feel the need to reply; a viewer from ours would want to share it.\n"
+           "3. It is NOT a neutral summary: no 'X discussed Y', 'the debate continues', 'supporters say / critics say', no "
+           "presenting both views as equal.\n"
+           "If the material gives no rival or no angle for our side, say so in 'angulo' and propose the sharpest honest angle "
+           "using only facts in the script.\n"
+           "Return ONLY JSON: {\"toma_partido\": true|false, \"contra\": \"<who it hits, or ''>\", \"puntaje\": <0-10 "
+           "partisanship>, \"motivo\": \"<1 line, why>\", \"angulo\": \"<if false: 1-2 lines, how to rewrite it with a side>\"}\n\n"
+           "SCRIPT:\n%(g)s"),
+    "es": ("Sos el editor jefe de %(n)s, un canal de video corto PARTIDARIO. NUESTRO LADO: %(pub)s RIVALES: %(riv)s\n"
+           "Juzgá SOLO la postura de este guion (los datos y lo legal se revisan aparte). Respondé SÍ solo si se cumple TODO:\n"
+           "1. Toma partido claro: defiende a los nuestros o le pega a un rival (o a quien ataca a los nuestros) con chicana o ironía.\n"
+           "2. Un espectador del lado rival sentiría que tiene que contestar; uno del nuestro lo querría compartir.\n"
+           "3. NO es un resumen neutral: nada de 'X habló de Y', 'sigue el debate', 'unos dicen / otros dicen', ni las dos "
+           "posturas como si valieran lo mismo.\n"
+           "Si el material no trae rival ni ángulo para nuestro lado, decilo en 'angulo' y proponé el ángulo más filoso y honesto "
+           "usando solo hechos del guion.\n"
+           "Devolvé SOLO JSON: {\"toma_partido\": true|false, \"contra\": \"<a quién le pega, o ''>\", \"puntaje\": <0-10 de "
+           "postura>, \"motivo\": \"<1 línea, por qué>\", \"angulo\": \"<si es false: 1-2 líneas, cómo reescribirlo con postura>\"}\n\n"
+           "GUION:\n%(g)s"),
+}
+
+
+def revision_postura(c, p, g):
+    """Lista de problemas (vacía = toma partido). Si la IA no responde, queda el control por frases (_tibio)."""
+    en = p["idioma"] == "en"
+    plano = "\n".join("[%s] %s" % (b.get("visual"), b.get("voz") or ("CLIP " + str(b.get("clip")))) for b in g.get("beats", []))
+    plano += "\nCAPTION: " + str(g.get("caption") or "") + "\nTESIS: " + str(g.get("tesis") or "")
+    try:
+        r = ia.json_(c, POSTURA["en" if en else "es"] % {"n": p["nombre"], "pub": p["publico"], "riv": p["rival"], "g": plano},
+                     tipo="rapido", temperatura=0.1)
+        r = r[0] if isinstance(r, tuple) else r
+    except Exception as e:
+        log("Revisión de postura no disponible (%s): queda el control por frases" % str(e)[:100])
+        return []
+    if not isinstance(r, dict):
+        return []
+    try:
+        pts = float(r.get("puntaje") or 0)
+    except (TypeError, ValueError):
+        pts = 0.0
+    g["postura"] = {"puntaje": pts, "contra": str(r.get("contra") or "")[:80]}
+    if r.get("toma_partido") is True and pts >= 7:
+        log("🎯 Postura: %.0f/10 contra %s" % (pts, g["postura"]["contra"] or "?"))
+        return []
+    pr = (("NO STANCE (%.0f/10): %s. We are a PARTISAN channel, not a news outlet. Rewrite it taking a side with a jab. %s" if en else
+           "SIN POSTURA (%.0f/10): %s. Somos un canal PARTIDARIO, no informativo. Reescribilo tomando partido con chicana. %s")
+          % (pts, str(r.get("motivo") or "")[:200], str(r.get("angulo") or "")[:300])).strip()
+    return [pr]
+
+
 def _blando(problema, g, mats, dur):
     """Problemas que no justifican perder un turno: gancho mejorable, o el largo corrido hasta un 35 % (no más)."""
     if problema.startswith(("gancho flojo", "weak hook")):
@@ -1454,6 +1526,8 @@ def escribir(c, est, forzar_formato=None, prioridad=None):
             if intento == intentos - 1 and problemas and all(_blando(x, g, mats, dur) for x in problemas):
                 log("⚠️ Último intento con detalles menores; va igual: %s" % " | ".join(problemas[:2]))
                 problemas = []      # un gancho mejorable o el largo apenas corrido no tumban un reel que pasó los demás controles
+            if not problemas:
+                problemas = revision_postura(c, p, g)
             if not problemas:
                 problemas = revision_legal(c, p, g, mats)
             if not problemas:
