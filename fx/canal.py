@@ -73,13 +73,13 @@ PERSONAS = {
 PERSONAS["roasted_latino"] = dict(copy.deepcopy(PERSONAS["roasted"]), **{
     "idioma": "es",
     "pais": "us",
-    "nombre": "Roasted by Liberty Latino",
+    "nombre": "Sin Pelos USA",
     "publico": ("latinos de 20 a 50 años en EE.UU. y en Latinoamérica, conservadores o hartos de la izquierda; ven clips de "
                 "Fox, de Bukele y de Milei, y memes políticos. Les gusta ver a los demócratas y a la izquierda latina "
                 "contradiciéndose con sus propias palabras, con datos y con humor."),
     "rival": ("los demócratas progresistas, 'the Squad', CNN y MSNBC, y la izquierda latinoamericana que los aplaude "
               "(Maduro, Petro, Sheinbaum, Lula)"),
-    "personaje": ("EL ROSTIZADOR: un comentarista latino rápido y burlón, con humor de sobremesa y datos en la mano. Español "
+    "personaje": ("SIN PELOS: un comentarista latino que habla sin pelos en la lengua, rápido y burlón, con humor de sobremesa y datos en la mano. Español "
                   "NEUTRO (tú, nunca vos), sin modismos de un solo país. Deja hablar al clip y lo desarma con un dato y un remate."),
     "voz_tts": "Alnilam",
     "direccion_voz": ("Locutor varón latino de 30 a 40 años, español neutro de noticiero latino de EE.UU. (sin acento de un "
@@ -87,7 +87,7 @@ PERSONAS["roasted_latino"] = dict(copy.deepcopy(PERSONAS["roasted"]), **{
                       "y una micro pausa antes de cada remate. Nunca suena a noticiero solemne."),
     "etiquetas": ["LO DIJERON EN VIVO", "ESCUCHA ESTO", "ESPERA EL FINAL", "LAS PRUEBAS", "INCREÍBLE"],
     "vivo": "EN VIVO",
-    "sellos": ["ROSTIZADO", "DATO", "¿EN SERIO?", "ATRAPADO", "FALSO"],
+    "sellos": ["SIN PELOS", "DATO", "¿EN SERIO?", "ATRAPADO", "FALSO"],
 })
 # nombres viejos (antes la ficha se elegía por idioma)
 _ALIAS = {"es": "vara", "en": "roasted"}

@@ -125,7 +125,8 @@ P.className='t-'+(S.tema||'leon');
 document.getElementById('marcaT').textContent=S.usuario||'@varalibertaria';
 const EN=S.idioma==='en';   // 12/12: misma placa para todos los canales
 document.getElementById('tag').textContent=S.tag||(EN?'WHAT DO YOU THINK?':'¿VOS QUÉ DECÍS?');
-document.getElementById('fuente').textContent=(S.fuente?(EN?'Source: ':'Fuente: ')+S.fuente:'')+(S.usuario?'  ·  '+S.usuario:'');
+// 13/12 (dueño): la cuenta ya va arriba con el logo; abajo solo la fuente, limpia
+document.getElementById('fuente').textContent=S.fuente?(EN?'Source: ':'Fuente: ')+S.fuente:'';
 if(S.foto){const f=document.getElementById('foto');f.style.backgroundImage='url('+S.foto+')';document.getElementById('rayas').style.opacity=.25}
 const esc=s=>String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const acento=s=>esc(s).replace(/\*([^*]+)\*/g,'<b>$1</b>');
@@ -191,7 +192,8 @@ if(S.tipo==='versus'){
 } else if(S.tipo==='dato'){
   if(S.titulo)AJ.push([h('tit',acento(S.titulo)),950,260,80,46]);
   AJ.push([h('num',esc(S.valor)),950,320,300,120]);
-  if(S.etiqueta)h('etq',esc(S.etiqueta));
+  // 13/12 (dueño): en la placa simple va el título CON postura + el número; la etiqueta repetía lo mismo y tapaba la cara
+  if(S.etiqueta&&!(MIN&&S.titulo))h('etq',esc(S.etiqueta));
 } else if(S.tipo==='comparacion'){
   if(S.titulo)AJ.push([h('tit',acento(S.titulo)),950,260,80,46]);
   const w=h('vs','');[[S.izq,''],[S.der,' d']].forEach(([x,d])=>{const l=document.createElement('div');l.className='lado'+d;l.innerHTML='<div class="lt">'+esc(x.titulo)+'</div><div class="lv">'+esc(x.valor)+'</div>';w.appendChild(l);AJ.push([l.querySelector('.lv'),380,170,110,50]);AJ.push([l.querySelector('.lt'),380,150,52,28])});

@@ -33,6 +33,7 @@ PARA PLACAS: el texto se lee en 3 segundos. Frases cortísimas. La pregunta tien
 NUNCA tono neutral de agencia de noticias ("de acuerdo con reportes", "genera posturas diversas"): la placa tiene postura, ironía y picante.
 El título no describe la noticia: dice la ironía o la contradicción (ej. con un HECHO HISTÓRICO VERIFICADO).
 Un 'dato' solo si el número pega solo y se entiende sin leer la noticia; si no, usá 'frase' o 'titular'.
+En un 'dato' el TÍTULO dice qué es el número y con postura (la etiqueta no se ve en la placa simple).
 SIEMPRE con contexto: quien ve la placa 3 segundos tiene que entender qué pasó y por qué es noticia (ej. 'otra vez', 'en la era Milei', 'a los X días').
 PLACAS QUE FUNCIONAN (las de los referentes, 09/12): FOTO GRANDE de la persona + UNA SOLA FRASE corta abajo + el logo. Nada más.
 Nadie lee una placa con varios bloques de texto: la imagen lleva como mucho 12 palabras en total. La pregunta va en el TEXTO
@@ -46,6 +47,55 @@ DUELO (11/12, dueño): si la noticia es UNA PERSONA CONTRA OTRA (Milei apuntó c
 sale partida con las dos caras y una grieta en el medio, y un cartel chico 'LO DIJO <APELLIDO>'. Por ese cartel, el 'titulo' y la
 'frase' tienen que decir LO MISMO que esa persona dijo según la noticia (mejor con sus propias palabras, sin comillas): nunca algo
 que no dijo ni una exageración de lo que dijo."""
+
+# 13/12 (dueño, placa de Roasted "73% desaprueba a Trump"): las reglas de arriba están escritas para Vara (Milei, ejemplos
+# argentinos). Un canal de otro país recibe las mismas reglas de placa pero con SU lado y SUS rivales, y la regla clave:
+# una noticia que perjudica a nuestro lado nunca sale tal cual.
+SISTEMA_P_OTRO = {
+    "en": """You design viral political image posts (1080x1350) for %(n)s. OUR SIDE: %(pub)s RIVALS: %(riv)s
+We are a PARTISAN page, not a news outlet. Every post takes OUR side: it makes our audience share it angrily and makes the rival
+jump in to argue. NEVER neutral wire tone ("according to reports", "sparks debate", "X discussed Y").
+CRUCIAL: if a news item HURTS our side (a bad poll for Trump, a criticism of him), never publish it as it is. Either flip it with
+VERIFIED facts from the news (who caused the problem, the rival's hypocrisy or record), or pick another news item. A post that the
+rival would share happily is a failure.
+The image is read in 3 seconds: BIG photo of the person + ONE short line (max 12 words in the whole image) + the logo. The title is
+that single line: stance, irony or the number that hits, understandable on its own. No repeated words between title and label. In a 'dato' post the TITLE says what the number is, with our stance (the label is not shown).
+The question goes in the caption, not in the image. Every number and fact must be in the news or the verified data: outrage yes,
+lies never, no insults, no unproven accusations. All text in ENGLISH.""",
+    "es": """Diseñás placas políticas virales (1080x1350) para %(n)s. NUESTRO LADO: %(pub)s RIVALES: %(riv)s
+Somos una página PARTIDARIA, no un medio. Cada placa toma NUESTRO partido: que los nuestros la compartan con bronca y que el rival
+salte a discutir. NUNCA tono neutral de agencia ("según reportes", "genera debate", "X habló de Y").
+CLAVE: si una noticia PERJUDICA a nuestro lado (una mala encuesta para Trump, una crítica), nunca sale tal cual. O la das vuelta con
+hechos VERIFICADOS de la noticia (quién causó el problema, la hipocresía o el historial del rival), o elegís otra noticia. Una placa
+que el rival compartiría feliz es un fracaso.
+La imagen se lee en 3 segundos: FOTO GRANDE de la persona + UNA frase corta (máximo 12 palabras en toda la imagen) + el logo. El
+título es esa única frase: postura, ironía o el número que pega, y se entiende sola. Sin palabras repetidas entre título y etiqueta. En un 'dato' el TÍTULO dice qué es el número, con postura (la etiqueta no se ve).
+La pregunta va en el texto de la publicación, no en la imagen. Todo número y hecho tiene que estar en la noticia o en los datos
+verificados: indignación sí, mentira nunca, sin insultos ni acusaciones sin prueba. Español neutro, tuteo.""",
+}
+
+
+def _sistema(c):
+    """Las reglas de placa con el lado y los rivales del canal (Vara: las de siempre)."""
+    from fx import canal
+    per = canal.persona(c)
+    if per.get("pais", "ar") == "ar":
+        return SISTEMA_P
+    return SISTEMA_P_OTRO["en" if per.get("idioma") == "en" else "es"] % {"n": per["nombre"], "pub": per["publico"], "riv": per["rival"]}
+
+
+def _postura(c, p):
+    """13/12: el mismo editor de postura que los reels (fx/guionista.revision_postura) lee la placa entera."""
+    try:
+        from fx import canal, guionista
+        g = {"beats": [{"visual": k, "voz": str(p.get(k))} for k in ("titulo", "titular", "frase", "contexto", "etiqueta", "valor", "opcion_a", "opcion_b")
+                       if p.get(k)] + [{"visual": "pregunta", "voz": str(p.get("pregunta") or "")}],
+             "caption": p.get("caption", "")}
+        return guionista.revision_postura(c, canal.persona(c), g)
+    except Exception as e:
+        log("Postura de la placa no revisada:", str(e)[:150])
+        return []
+
 
 FORMATO_P = """Devolvé SOLO un JSON:
 {
@@ -241,7 +291,7 @@ def escribir(est, cands, tipo, c):
         if prob:
             partes += ["", "TU PLACA ANTERIOR FUE RECHAZADA. Corregí esto:"] + ["- " + x for x in prob] + [json.dumps(previo, ensure_ascii=False)[:2000]]
         try:
-            p, modelo = guion._gemini("\n".join(partes), c, SISTEMA_P)
+            p, modelo = guion._gemini("\n".join(partes), c, _sistema(c))
         except RuntimeError as e:
             log("IA no disponible (%s): placa con plantilla" % e)
             break
@@ -252,6 +302,8 @@ def escribir(est, cands, tipo, c):
         p["elegida"] = i
         n = cands[i] if 0 <= i < len(cands) else cands[0]
         prob = verificar(p, n, c)
+        if not prob:
+            prob = _postura(c, p)
         if not prob:
             try:   # 11/12 (dueño): un insulto no descarta la placa: va tachado (r**a)
                 from . import insultos
@@ -666,6 +718,9 @@ def producir(prueba=False, muestra=False, ya=False):
         (p, n), motor, tipo = tl, "tierlist", "tierlist"
     else:
         p, n, motor = (plantilla(cands[0]), cands[0], "plantilla") if prueba and not os.environ.get("GEMINI_API_KEY") else escribir(est, cands, tipo, c)
+    if motor == "plantilla" and muestra:
+        # 13/12 (dueño): una muestra de plantilla (el titular pelado) no muestra nada del sistema y confunde: no se arma
+        log("Muestra de placa: la IA no logró una placa válida (arriba, por qué). No mando una de plantilla."); return None
     if motor == "plantilla" and not (prueba or muestra):
         # una placa genérica de plantilla no genera debate y suma "contenido repetido" (Meta y YouTube bajan el alcance y la
         # monetización de las páginas que publican plantillas). Mejor no publicar: la red de seguridad reintenta más tarde.
@@ -699,7 +754,7 @@ def producir(prueba=False, muestra=False, ya=False):
         fondo, credito = ("escena" if escena.get("b") else "protagonista"), escena["credito"]
     otros = len(n.get("fuentes", [])) - 1
     spec = dict(p, tema=tema, foto=foto, duelo=duelo, escena=escena, credito=credito, marca=c["marca"], usuario=c.get("usuario_instagram", ""), tag=random.choice(TAGS), medio=n["fuente"],
-                fuente=n["fuente"] + (" y %d más" % otros if otros > 0 else ""))
+                fuente=n["fuente"] + (" y %d más" % otros if otros > 0 and not _ingles() else ""))
     if tl:
         spec["fuente"] = n["fuente"]
         if p.get("creditos"):          # turro list: los créditos de las 4 fotos, abajo de todo
