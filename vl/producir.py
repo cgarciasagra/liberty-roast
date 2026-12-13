@@ -714,7 +714,20 @@ def caption(g, noticia, c):
                 audios.append(clips.credito(x, "🎧 Audio: ") + ((" · " + x["url"]) if x.get("url") else ""))   # programa + fecha
     except Exception:
         pass
-    return "\n".join([g.get("caption", "").strip()] + _promo_largo(noticia) + ["", "📰 Fuente: " + fuente] + audios + ["", " ".join(tags[:5])])
+    rot = _rotulos(c)
+    audios = [a.replace("🎧 Audio: ", rot["audio"], 1) for a in audios]
+    return "\n".join([g.get("caption", "").strip()] + _promo_largo(noticia) + ["", rot["fuente"] + fuente] + audios + ["", " ".join(tags[:5])])
+
+
+def _rotulos(c):
+    """Rótulos del texto de la publicación en el idioma del canal (13/12: Roasted salía con «Fuente:» en castellano)."""
+    try:
+        from fx import canal
+        if canal.idioma(c) == "en":
+            return {"fuente": "📰 Source: ", "audio": "🎧 Audio: "}
+    except Exception:
+        pass
+    return {"fuente": "📰 Fuente: ", "audio": "🎧 Audio: "}
 
 
 def _promo_largo(noticia):

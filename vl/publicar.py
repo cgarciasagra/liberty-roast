@@ -296,6 +296,7 @@ def leer_respuestas(est):
             log("Descartado", r["id"])
         elif decision:
             r["estado"] = "aprobado"
+            r["ok_dueno"] = True
             if decision[0] == "ahora":
                 r["programado"] = iso()
             log("Aprobado", r["id"])
@@ -400,6 +401,11 @@ def publicar_listos():
             if r.get("issue") and github.activo():
                 github.comentar(r["issue"], "⌛ No salió a tiempo y la noticia ya no es fresca: no se publica."); github.cerrar(r["issue"], ["descartado"])
     margen = ahora() + datetime.timedelta(minutes=15)
+    # 13/12 (dueño): un reel del guionista viejo (plan B) NUNCA sale sin el OK escrito del dueño, venga de donde venga
+    for r in est["reels"].values():
+        if r["estado"] == "aprobado" and _es_plan_b(r) and not r.get("ok_dueno") and not r.get("publicado"):
+            r["estado"] = "pendiente"
+            log("Plan B sin tu OK: vuelve a esperar tu respuesta", r["id"])
     listos = sorted([r for r in est["reels"].values() if r["estado"] == "aprobado" and desde_iso(r["programado"]) <= margen],
                     key=lambda r: r["programado"])
     if not listos:

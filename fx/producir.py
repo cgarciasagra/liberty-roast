@@ -43,10 +43,11 @@ def _noticia_de(g, info, c):
             "fuente": medio, "fuentes": [medio], "link": "", "tema": (cl or {}).get("tema", "") or g.get("formato", "")}
 
 
-def producir_uno(c, est, hora, programado, muestra=False):
+def producir_uno(c, est, hora, programado, muestra=False, prioridad=None, extra=None):
+    """prioridad: noticia obligatoria (una OLA); extra: datos que se guardan en el reel (ej. de qué ola salió)."""
     from vl import aprender as va, producir as vp, imagenes
     p = canal.persona(c)
-    g, info = guionista.escribir(c, est)
+    g, info = guionista.escribir(c, est, prioridad=prioridad)
     elegidos, ranking_clips, hablante = [], [], ""
     try:   # (antes de marcar los clips como usados) 12/12 (dueño): cada reel guarda POR QUÉ ganó su fragmento (desglose de vl/criterio.py) y contra quiénes
         from vl import clips as _cl
@@ -112,6 +113,8 @@ def producir_uno(c, est, hora, programado, muestra=False):
         "trial": bool(c.get("trial_reels", {}).get("activo")) and random.SystemRandom().random() < c.get("trial_reels", {}).get("proporcion", 0),
         "musica": musica, "brazos": brazos, "prueba": False, "portada": True, "ranking_clips": ranking_clips,
     }
+    if extra:
+        est["reels"][rid].update(extra)
     if n.get("id") and not muestra:
         est["usadas"] = (est.get("usadas", []) + [n["id"]])[-300:]
     memoria.anotar(rid, g, "muestra" if muestra else "producido")

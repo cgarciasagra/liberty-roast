@@ -132,18 +132,20 @@ def main():
     from . import producir, publicar
     info = {"ola": {"canal": v["canal"], "bando": v["bando"], "video": v.get("url") or "https://youtu.be/" + v["id"],
                     "titulo": v["titulo"], "x": v["x"], "horas": v["horas"]}}
-    from . import guion
+    # 13/12 (dueño: "creó un reel a las 00 hs con el modelo viejo"): la ola escribe con la sala de guionistas nueva (fx), con
+    # la noticia de la ola como tema obligatorio. Si no logra un guion aprobado, la ola se saltea: NUNCA el guionista viejo.
+    from fx import producir as fxp
     try:
-        rid = producir.producir_uno(c, est, ahora().strftime("%H:%M"), ahora(), forzar_cands=[n], extra=info)
-    except (guion.SinIA, __import__('vl.voz', fromlist=['VozNoNatural']).VozNoNatural) as e:
+        rid = fxp.producir_uno(c, est, ahora().strftime("%H:%M"), ahora(), prioridad=n, extra=info)
+    except Exception as e:
         # no es un error del sistema: la IA no logró un guion que pase el verificador. Se anota y se sigue (sin mail de error).
-        log("Ola: no hubo guion aprobado (%s). Se saltea esta ola." % e)
+        log("Ola: la sala de guionistas no logró un guion aprobado (%s). Se saltea esta ola." % str(e)[:200])
         reg["hechas"] = (reg["hechas"] + [{"fecha": iso(), "video": v["id"], "canal": v["canal"], "titulo": v["titulo"],
                                            "x": v["x"], "reel": None, "noticia": n["titulo"], "fallo": str(e)[:120]}])[-100:]
         guardar_json(ARCHIVO, reg)
         return
     r = est["reels"][rid]
-    if o.get("saltear_silencio", True) and c["aprobacion"]["modo"] != "aprobar":
+    if o.get("saltear_silencio", True) and c["aprobacion"]["modo"] != "aprobar" and not publicar._es_plan_b(r):
         r["estado"], r["programado"] = "aprobado", iso()      # una ola no espera: si llega tarde, ya no sirve
     guardar_estado(est)
     reg["hechas"] = (reg["hechas"] + [{"fecha": iso(), "video": v["id"], "canal": v["canal"], "titulo": v["titulo"],

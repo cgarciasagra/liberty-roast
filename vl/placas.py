@@ -711,7 +711,8 @@ def producir(prueba=False, muestra=False, ya=False):
     render(pid, spec, img)
     from .comun import hashtags_finales
     tags = " ".join(hashtags_finales(p.get("hashtags"), c["hashtags"], c.get("marca")))
-    cap = "%s\n\n📰 Fuente: %s\n\n%s" % (p.get("caption", "").strip(), ", ".join(n.get("fuentes", [n["fuente"]])[:3]), tags)
+    cap = "%s\n\n" + ("📰 Source: " if _ingles() else "📰 Fuente: ") + "%s\n\n%s"
+    cap = cap % (p.get("caption", "").strip(), ", ".join(n.get("fuentes", [n["fuente"]])[:3]), tags)
     modo = c["aprobacion"]["modo"]
     est["placas"][pid] = {"id": pid, "estado": "muestra" if muestra else ("aprobado" if modo == "automatico" else "pendiente"), "creado": iso(), "programado": iso(dt),
                           "hora": hora, "tipo": p.get("tipo", tipo), "motor": motor, "placa": p, "caption": cap, "prueba": prueba,

@@ -102,7 +102,7 @@ PROHIBIDAS_EN = ["retard", "faggot", "nigger", "kill", "shoot", "hang them", "ve
 # ---------------------------------------------------------------------------
 # MATERIAL
 # ---------------------------------------------------------------------------
-def material(c, est):
+def material(c, est, prioridad=None):
     from . import escucha
     from vl import clips, noticias
     p = canal.persona(c)
@@ -226,6 +226,9 @@ def material(c, est):
     except Exception as ex:
         mats["respuestas"], mats["datos_respuesta"] = "", []
         log("Respuestas al rival no disponibles:", str(ex)[:100])
+    if prioridad:   # 13/12: una OLA (vl/ola.py) trae su noticia obligatoria: va primera y el reel es sobre ese tema
+        mats["noticias"] = [prioridad] + [n for n in mats["noticias"] if n.get("id") != prioridad.get("id")][:7]
+        mats["prioridad"] = prioridad
     return mats
 
 
@@ -320,6 +323,31 @@ mirar entero, comentar y compartir más que el reel anterior?
 8. LAS LECCIONES DEL DUEÑO mandan sobre cualquier otra pista.
 """
 
+# 13/12: el mismo objetivo para los canales de EE.UU. (Roasted). Antes el guionista en inglés no lo tenía, ni las lecciones
+# del dueño: la primera muestra salió criticando "al Congreso" en general en vez de tomar partido.
+OBJETIVO_US = """
+
+CHANNEL GOAL (set by the owner; EVERY decision is made for this):
+Maximum views for maximum monetization. Every idea and every line is judged by one question: will people watch it to the end,
+comment and share it more than the last reel?
+1. PARTISAN, NOT INFORMATIVE: we take sides with President Trump, the Republicans and the ideas of liberty. Every reel has a
+   thesis, a jab and a punchline. No wire-service tone ("according to reports", "slammed", "vowed"): if the other side says
+   something, flip it with irony or with a fact that contradicts it. Criticism always lands on Democrats, the progressive left
+   or the legacy media, never on "politicians in general" or on our own side.
+2. MAKE THE OTHER SIDE REACT: hit a nerve of the Democratic/progressive viewer (what outrages them according to the comments
+   on their channels) so they feel they HAVE to answer, and give our side something they want to send to friends.
+3. TODAY: the topic comes from what is being said TODAY on podcasts, TV and YouTube. Yesterday only if it is still on the air.
+4. ANSWER THEIR TALKING POINTS WITH FACTS: from the VERIFIED ANSWERS and the official data in the material (BLS, CBO, Census,
+   FBI), with irony. One fact that flips their claim beats ten adjectives.
+5. LEARN FROM WHO ALREADY WINS: build on the PROVEN STRUCTURES, the ZINGER ARCHIVE FROM OUR SIDE and what makes people
+   comment. Copy the mechanics, never the words.
+6. RETENTION FIRST: the first second stops the thumb (face + conflict + a name), every block raises the stakes and the ending
+   loops back to the start so they watch it again.
+7. THE RULES ABOVE PROTECT REACH, THEY ARE NOT TIMIDITY: breaking them cuts reach and monetization. Within them, as sharp as
+   possible: between a safe version and a sharper one, pick the sharper one.
+8. THE OWNER'S LESSONS (below, written in Spanish) override any other hint. Apply them to this channel.
+"""
+
 
 def _sistema(p, c):
     en = p["idioma"] == "en"
@@ -332,7 +360,19 @@ def _sistema(p, c):
                 "3. Roast ideas, statements and records, never protected traits (race, religion, sex, disability...). No slurs, no "
                 "dehumanizing words, no calls to violence or harassment.\n"
                 "4. Never ask for comments, likes, shares, follows or tags (platforms punish it). Provoke the reaction with the content.\n"
-                "5. Everything in American English.") % {"n": p["nombre"], "pub": p["publico"], "riv": p["rival"], "per": p["personaje"]}
+                "5. Everything in American English.") % {"n": p["nombre"], "pub": p["publico"], "riv": p["rival"], "per": p["personaje"]} \
+            + OBJETIVO_US + _lecciones()
+    if p.get("pais", "ar") != "ar":     # canal en castellano de otro país (Roasted Latino): español neutro y su objetivo
+        return ("Sos el guionista jefe de %(n)s, un canal de opinión y humor político en video vertical corto (Reels de Instagram "
+                "y Facebook, YouTube Shorts). PÚBLICO: %(pub)s RIVALES: %(riv)s.\nNARRADOR: %(per)s\n\n"
+                "REGLAS QUE NO SE NEGOCIAN (si rompés una, el reel se tira):\n"
+                "1. Solo hechos que estén en el MATERIAL. Nunca inventes cifras, fechas, citas ni hechos. El humor inventado tiene que ser obviamente absurdo.\n"
+                "2. Citas entre comillas solo si están textuales en el material. Nunca pongas palabras en boca de una persona real.\n"
+                "3. Se ataca lo que dicen y hacen, nunca rasgos de las personas (origen, religión, sexo, discapacidad, aspecto). "
+                "Sin insultos, sin palabras que deshumanicen, sin llamar a la violencia ni al acoso.\n"
+                "4. Nunca pidas comentarios, me gusta, compartir, seguir ni etiquetar (las redes lo castigan). La reacción la provoca el contenido.\n"
+                "5. Todo en español neutro latinoamericano, con tuteo (nunca voseo) y sin modismos de un solo país.") % {
+                    "n": p["nombre"], "pub": p["publico"], "riv": p["rival"], "per": p["personaje"]} + OBJETIVO_US + _lecciones()
     return ("Sos el guionista jefe de %(n)s, un canal de opinión y humor político en video vertical corto (Reels de Instagram "
             "y Facebook, YouTube Shorts). PÚBLICO: %(pub)s RIVALES: %(riv)s.\nNARRADOR: %(per)s\n\n"
             "REGLAS QUE NO SE NEGOCIAN (si rompés una, el reel se tira):\n"
@@ -461,6 +501,16 @@ def _pitch(c, p, mats, formato, adn, mem, estructura=None):
         txt += [adn, ""]
     if mem:
         txt += [mem, ""]
+    if mats.get("prioridad"):
+        n = mats["prioridad"]
+        txt += [("MANDATORY TOPIC (a video about it is exploding right now: ALL 6 ideas are about THIS story, using N1 and, if there "
+                 "is one, the clip of the same topic): " if en else
+                 "TEMA OBLIGATORIO (un video sobre esto está explotando ahora: las 6 ideas son sobre ESTA noticia, con N1 y, si "
+                 "hay, el fragmento del mismo tema): ") + n.get("titulo", "")]
+        if n.get("pista_video"):
+            txt += [("What the exploding video says (angle only, never a source of facts): " if en else
+                     "Qué dice el video que explotó (solo para el ángulo, nunca como fuente de datos): ") + str(n["pista_video"])[:1200]]
+        txt.append("")
     txt += ["MATERIAL:", _bloque_material(mats, p["idioma"]), ""]
     if en:
         txt.append("""Pitch 6 DIFFERENT reel ideas (different sources, formats and hooks). Prefer material with real audio ('clip') and
@@ -1278,10 +1328,11 @@ def _armar_compilado(idea, domadas):
             idea["clip"] = ids[0]
 
 
-def escribir(c, est, forzar_formato=None):
-    """Devuelve (guion, info). Lanza RuntimeError si no se logró un guion verificado."""
+def escribir(c, est, forzar_formato=None, prioridad=None):
+    """Devuelve (guion, info). Lanza RuntimeError si no se logró un guion verificado.
+    prioridad: noticia obligatoria (una OLA, vl/ola.py): las ideas son todas sobre ese tema."""
     p = canal.persona(c)
-    mats = material(c, est)
+    mats = material(c, est, prioridad)
     if not mats["momentos"] and not mats["noticias"]:
         raise RuntimeError("sin material (¿corrieron la radio/podcasts y el radar?)")
     hay_clip = any(m["audio"] for m in mats["momentos"])
@@ -1298,6 +1349,8 @@ def escribir(c, est, forzar_formato=None):
     # filtra los que esperan video; la TV viene con sus capturas), el reel es de cita. Los que se VEN van primero.
     aire = [m for m in mats["momentos"] if m.get("audio") and m.get("clip") and float(m.get("nota") or 0) >= 7]
     hay_video = any(m.get("audio") and m.get("video") and m.get("tramos") for m in mats["momentos"])
+    if prioridad:   # en una ola solo cuenta el audio del MISMO tema (el que encontró vl/ola.py), nunca otro fragmento suelto
+        aire = [m for m in aire if m.get("clip") and m.get("clip") == prioridad.get("clip_obligatorio")]
     if aire and not forzar_formato:
         de_cita = [f for f in opciones if f in CON_CLIP] or [f for f in FORMATOS["en" if p["idioma"] == "en" else "es"] if f in CON_CLIP]
         if de_cita:
