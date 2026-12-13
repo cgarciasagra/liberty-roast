@@ -3881,6 +3881,390 @@
     }
    ],
    "issue": 38
+  },
+  "20261213-013716-representative-thomas-massie-s": {
+   "id": "20261213-013716-representative-thomas-massie-s",
+   "estado": "muestra",
+   "creado": "2026-12-13T02:01:06-03:00",
+   "programado": "2026-12-13T01:40:43-03:00",
+   "hora": "01:35",
+   "noticia": {
+    "id": "fx-representative-thomas-massie-s-comments-",
+    "titulo": "Thomas Massie Discusses Congressional Tenure on Breaking Points",
+    "fuente": "Breaking Points, podcast",
+    "fuentes": [
+     "Breaking Points, podcast"
+    ],
+    "link": "",
+    "tema": "Congressional term limits and health"
+   },
+   "guion": {
+    "formato": "monologo-visceral-desahogo",
+    "estructura": "monologo-visceral-desahogo",
+    "fuente_id": "M1",
+    "noticia": null,
+    "tesis": "Representative Thomas Massie's comments on Breaking Points highlight the ongoing debate over congressional tenure and term limits.",
+    "argumentos": [
+     "Representative Thomas Massie argued on Breaking Points that lengthy careers in Congress contribute to stagnant leadership.",
+     "Advocates argue term limits ensure fresh representation, whereas defenders maintain that senior lawmakers provide essential institutional experience."
+    ],
+    "datos_usados": [
+     "term limit bill",
+     "Breaking Points interview"
+    ],
+    "personas": [
+     "thomas-massie",
+     "mitch-mcconnell"
+    ],
+    "beats": [
+     {
+      "visual": "gancho",
+      "voz": "Representative Thomas Massie recently renewed the debate over congressional tenure.",
+      "pantalla": "Massie on Congressional Term Limits",
+      "acentos": [
+       "Term",
+       "Limits"
+      ],
+      "etiqueta": "THE DEBATE",
+      "actuacion": "direct, objective opening statement",
+      "imagen": {
+       "persona": "thomas-massie",
+       "lugar": "us capitol rotunda",
+       "objeto": "podium microphone"
+      }
+     },
+     {
+      "visual": "frase",
+      "voz": "Speaking on Breaking Points, Massie shared his personal reflections on leaving office and questioned how long lawmakers remain in power.",
+      "pantalla": "Remarks on Breaking Points",
+      "acentos": [
+       "Breaking",
+       "Points"
+      ],
+      "actuacion": "measured attribution and context setting",
+      "imagen": {
+       "persona": "thomas-massie",
+       "lugar": "podcast studio background"
+      }
+     },
+     {
+      "visual": "clip",
+      "clip": "clip-breaking-points-2-20261211-1827-0",
+      "tramo": "1-3",
+      "pantalla": "Massie discusses congressional service length",
+      "texto_parte": "By the way, I'm glad I lost my election, frankly, at this point, I tell people if I hadn't lost, I'd be here another 20 years stroking out like McConnell at the podium. And I may we've got one more week left. I've been I've been threatening to introduce a term limit bill called three strokes and you're out.",
+      "_corte": [
+       1.28,
+       18.78
+      ],
+      "_nombrados": [
+       [
+        18.85,
+        "mitch-mcconnell"
+       ]
+      ],
+      "voz": "«Massie discusses congressional service length»"
+     },
+     {
+      "visual": "frase",
+      "voz": "Supporters of term limits contend that continuous turnover prevents entrenched political power and encourages accountability to constituents.",
+      "pantalla": "Arguments for term limits",
+      "acentos": [
+       "Turnover",
+       "Accountability"
+      ],
+      "actuacion": "balanced explanatory tone",
+      "imagen": {
+       "persona": "thomas-massie",
+       "lugar": "us capitol exterior",
+       "persona2": "mitch-mcconnell"
+      }
+     },
+     {
+      "visual": "frase",
+      "voz": "Conversely, opponents argue that experienced lawmakers possess the legislative expertise and procedural knowledge necessary to govern effectively.",
+      "pantalla": "The case for experience",
+      "acentos": [
+       "Legislative",
+       "Expertise"
+      ],
+      "actuacion": "neutral and analytical",
+      "imagen": {
+       "persona": "mitch-mcconnell",
+       "lugar": "senate chamber hall"
+      }
+     },
+     {
+      "visual": "cierre",
+      "voz": "Whether Congress functions better with veteran leadership or periodic renewal remains a central question for voters nationwide.",
+      "pantalla": "Experience versus renewal in Washington",
+      "actuacion": "concluding thought leaving room for viewer assessment",
+      "imagen": {
+       "escena": "us capitol dome viewed from the national mall at dusk"
+      }
+     }
+    ],
+    "portada": {
+     "texto": "Massie on Term Limits",
+     "acento": "Limits",
+     "arriba": "the US Capitol building chamber",
+     "tachado": ""
+    },
+    "caption": "Representative Thomas Massie addressed congressional tenure and term limits during a recent appearance on Breaking Points, highlighting contrasting perspectives on legislative longevity.",
+    "hashtags": [
+     "#Congress",
+     "#TermLimits",
+     "#BreakingPoints",
+     "#USPolitics"
+    ],
+    "titulo_youtube": "Thomas Massie Discusses Congressional Tenure on Breaking Points",
+    "pos_clip": "medio",
+    "_v2": true
+   },
+   "estilo": {
+    "formato": "monologo-visceral-desahogo",
+    "tono": "monologo-visceral-desahogo",
+    "motor": "v2",
+    "idea": {
+     "formato": "monologo-visceral-desahogo",
+     "estructura": "monologo-visceral-desahogo",
+     "fuente": "M1",
+     "clip": "clip-breaking-points-2-20261211-1827-0",
+     "gancho_voz": "Three strokes and you're out. Massie just called out aging DC politicians.",
+     "gancho_pantalla": "Massie destroys aging DC leadership",
+     "conflicto": "Representative Thomas Massie unloaded on congressional stagnation, joking about introducing a term limit bill called 'three strokes and you're out' to stop politicians from rotting at the podium for decades.",
+     "giro": "Career politicians cling to power until they literally malfunction on live television.",
+     "remate": "Washington's favorite retirement home policy is letting voters do the firing.",
+     "por_que_comentan_los_rivales": "Establishment defenders will call it disrespectful to senior lawmakers regardless of their performance.",
+     "por_que_comparten_los_propios": "Because every word hits the exact frustration Americans feel about lifelong career politicians in Washington.",
+     "datos": [
+      "term limit bill",
+      "Mitch McConnell"
+     ]
+    },
+    "jefe": {
+     "puntajes": [
+      {
+       "i": 0,
+       "total": 65,
+       "motivo": "Buena idea, pero floja en datos de respaldo específicos en el material."
+      },
+      {
+       "i": 1,
+       "total": 68,
+       "motivo": "Fuerte en rival_comments pero el respaldo con datos duros es limitado."
+      },
+      {
+       "i": 2,
+       "total": 52,
+       "motivo": "Demasiado trivial, bajo impacto político y de retención a largo plazo."
+      },
+      {
+       "i": 3,
+       "total": 83,
+       "motivo": "Muy alto stop_scroll y edge, toca un nervio profundo de la audiencia conservadora con Thomas Massie."
+      },
+      {
+       "i": 4,
+       "total": 86,
+       "motivo": "Excelente respaldo con datos oficiales de la BLS, golpe directo contra los medios y economistas progresistas."
+      },
+      {
+       "i": 5,
+       "total": 79,
+       "motivo": "Muy bueno para generar indignación en la base propia y reacciones en MeidasTouch, pero la idea 4 tiene datos más sólidos."
+      }
+     ],
+     "elegida": 4,
+     "gancho_voz_mejorado": "Bureau of Labor Statistics data proves 3.7 percent inflation is still crushing your grocery budget.",
+     "gancho_pantalla_mejorado": "The real cost of living numbers",
+     "notas_para_el_guionista": "Mostrar imágenes hiperrealistas y cinematográficas generadas por IA de carritos de compras caros y recibos de supermercado altos. Recordar la regla de oro: cuando se hable de la administración anterior (Bidenomics), mostrar exclusivamente a Biden y Kamala Harris, nunca al gobierno actual. Cero referencias a estadísticas repetidas de la semana pasada, usar exactamente el dato de 3.7% y el acumulado de 21.4% del período anterior."
+    }
+   },
+   "motor_guion": "gemini-3.7-flash",
+   "voz": "gemini:Alnilam",
+   "tema_visual": "v2",
+   "duracion": 51.24,
+   "potencial": null,
+   "caption": "Representative Thomas Massie addressed congressional tenure and term limits during a recent appearance on Breaking Points, highlighting contrasting perspectives on legislative longevity.\n\n📰 Source: Breaking Points, podcast\n🎧 Audio: Breaking Points, podcast · Dec 11, 2026\n\n#Congress #TermLimits #BreakingPoints #Trump #RoastedByLiberty",
+   "titulo_youtube": "Thomas Massie Discusses Congressional Tenure on Breaking Points",
+   "trial": true,
+   "musica": "slick.mp3",
+   "brazos": [
+    [
+     "formato",
+     "monologo-visceral-desahogo"
+    ],
+    [
+     "hora",
+     "01:35"
+    ],
+    [
+     "voz",
+     "gemini:Alnilam"
+    ],
+    [
+     "estructura",
+     "monologo-visceral-desahogo"
+    ],
+    [
+     "pos_clip",
+     "medio"
+    ],
+    [
+     "hablante",
+     "figura"
+    ],
+    [
+     "duracion",
+     "largo"
+    ],
+    [
+     "motor",
+     "v2"
+    ]
+   ],
+   "prueba": false,
+   "portada": true,
+   "ranking_clips": [
+    {
+     "id": "clip-the-jim-acosta-show-0-20261213-0057-0",
+     "puntaje": 11.0,
+     "elegido": false,
+     "nota": 9.0,
+     "antiguedad": -0.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Mark Kelly",
+     "linea_ia": 10,
+     "horas": 7.1
+    },
+    {
+     "id": "clip-the-don-lemon-show-2-20261212-0044-0",
+     "puntaje": 10.5,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -1.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.0,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Don Lemon",
+     "linea_ia": null,
+     "horas": 30.6
+    },
+    {
+     "id": "clip-breaking-points-1-20261211-1827-0",
+     "puntaje": 10.5,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -1.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.0,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Thomas Massie",
+     "linea_ia": null,
+     "horas": 35.1
+    },
+    {
+     "id": "clip-breaking-points-2-20261211-1827-0",
+     "puntaje": 10.5,
+     "elegido": true,
+     "nota": 10.0,
+     "antiguedad": -1.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.0,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Thomas Massie",
+     "linea_ia": null,
+     "horas": 35.1
+    },
+    {
+     "id": "clip-meidastouch-0-20261212-1822-0",
+     "puntaje": 10.0,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -0.0,
+     "rinde": 0.0,
+     "quien": 0.0,
+     "linea": 0.0,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "conductor",
+     "quien_nombre": "",
+     "linea_ia": null,
+     "horas": 9.6
+    },
+    {
+     "id": "clip-the-bulwark-podcast-0-20261212-1822-0",
+     "puntaje": 10.0,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -0.0,
+     "rinde": 0.0,
+     "quien": 0.0,
+     "linea": 0.0,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "conductor",
+     "quien_nombre": "",
+     "linea_ia": null,
+     "horas": 11.0
+    },
+    {
+     "id": "clip-the-don-lemon-show-0-20261212-1220-0",
+     "puntaje": 10.0,
+     "elegido": false,
+     "nota": 9.0,
+     "antiguedad": -0.5,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.0,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Ayanna Pressley",
+     "linea_ia": null,
+     "horas": 13.6
+    },
+    {
+     "id": "clip-the-don-lemon-show-0-20261212-1220-1",
+     "puntaje": 10.0,
+     "elegido": false,
+     "nota": 9.0,
+     "antiguedad": -0.5,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.0,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Ayanna Pressley",
+     "linea_ia": null,
+     "horas": 13.6
+    }
+   ],
+   "issue": 40
   }
  },
  "brazos": {
@@ -3942,7 +4326,7 @@
    "largo": {
     "ok": 4.6631,
     "mal": 3.3368999999999995,
-    "usos": 7,
+    "usos": 8,
     "sembrado": true
    },
    "extendido": {
@@ -4069,7 +4453,7 @@
    "gemini:Alnilam": {
     "ok": 0.171,
     "mal": 0.229,
-    "usos": 5
+    "usos": 6
    }
   },
   "tema": {
@@ -4153,7 +4537,7 @@
    "23:30": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 2
+    "usos": 3
    }
   },
   "angulo": {
@@ -4256,13 +4640,23 @@
     "ok": 0.0,
     "mal": 0.0,
     "usos": 1
+   },
+   "domadas": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 0
+   },
+   "monologo-visceral-desahogo": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 1
    }
   },
   "motor": {
    "v2": {
     "ok": 0.0855,
     "mal": 0.1145,
-    "usos": 5
+    "usos": 6
    }
   },
   "estructura": {
@@ -4491,7 +4885,7 @@
    "monologo-visceral-desahogo": {
     "ok": 3.5033333333333334,
     "mal": 0.0,
-    "usos": 0,
+    "usos": 1,
     "sembrado": true
    }
   },
@@ -4518,7 +4912,7 @@
    "medio": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 2
+    "usos": 3
    },
    "cierre": {
     "ok": 0.0,
@@ -4530,7 +4924,7 @@
    "figura": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 2
+    "usos": 3
    }
   }
  },
@@ -5392,6 +5786,83 @@
     "total_interactions": 0,
     "fb_comments": 0
    }
+  },
+  "placa-20261213-013533-trump-s-approval-rating-": {
+   "id": "placa-20261213-013533-trump-s-approval-rating-",
+   "estado": "muestra",
+   "creado": "2026-12-13T01:35:41-03:00",
+   "programado": "2026-12-13T01:33:42-03:00",
+   "hora": "01:33",
+   "tipo": "dato",
+   "motor": "gemini-3.7-flash",
+   "placa": {
+    "elegida": 4,
+    "tipo": "dato",
+    "contexto": "According to CNBC, 73% of respondents disapprove of federal inflation handling under President Donald Trump.",
+    "titulo": "CNBC survey reports *73% disapprove* of inflation handling",
+    "opcion_a": "",
+    "opcion_b": "",
+    "valor": "73%",
+    "etiqueta": "disapprove of inflation handling",
+    "izq": {
+     "titulo": "",
+     "valor": ""
+    },
+    "der": {
+     "titulo": "",
+     "valor": ""
+    },
+    "titular": "According to a CNBC survey, 73% of surveyed voters disapprove of President Donald Trump's handling of inflation.",
+    "frase": "Polling released by CNBC highlights differing views on current economic performance and price levels.",
+    "pregunta": "What factors are most influential when evaluating federal economic and inflation policies?",
+    "dijo": "Trump",
+    "contra": "",
+    "choque": "",
+    "lugar": "White House briefing room",
+    "disparador": "Public discussions reported by media outlets regarding consumer prices and executive economic approval.",
+    "buscar_imagen": "President Donald Trump White House",
+    "caption": "According to a survey reported by CNBC, 73% of respondents disapprove of how President Donald Trump has handled inflation. Analysts and voters offer varying perspectives on these numbers: some point to persistent pressures on household budgets and consumer goods, while others cite broader global economic conditions and long-term policy adjustments. What factors are most influential when evaluating federal economic and inflation policies?"
+   },
+   "caption": "According to a survey reported by CNBC, 73% of respondents disapprove of how President Donald Trump has handled inflation. Analysts and voters offer varying perspectives on these numbers: some point to persistent pressures on household budgets and consumer goods, while others cite broader global economic conditions and long-term policy adjustments. What factors are most influential when evaluating federal economic and inflation policies?\n\n📰 Source: KSHB 41 Kansas City, BigGo Finance, Scripps News\n\n#Trump #Politics #Democrats #News #RoastedByLiberty",
+   "prueba": false,
+   "noticia": {
+    "id": "36ea14b0ee",
+    "titulo": "Trump's approval rating sinks as voters favor Democrats for 2028",
+    "fuente": "KSHB 41 Kansas City",
+    "fuentes": [
+     "KSHB 41 Kansas City",
+     "BigGo Finance",
+     "Scripps News",
+     "KMVT",
+     "KKTV"
+    ],
+    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPRlBLd29HVG9NZFNOdGNTM21xWHE3d1BpN2V2amM4OE91Mm9OTnV0ZnVMSHFKTkZ3XzFqQmF6YmhZMzN1dkZseV84TWNZQVVLTms5RnNXMTFkUktsdC1rRlpHdDl2V0NNZzVwZjg5RXdTSDlHSWxFSFJQMUNoYkJDX0tPZVpyVU5mSWRsLVFrb2did05adUVzWlp3b251Qnl5ak5LNlFMMDZuWmZzdGJObUZZVGE?oc=5",
+    "tema": "economia"
+   },
+   "brazos": [
+    [
+     "placa_tipo",
+     "dato"
+    ],
+    [
+     "placa_fondo",
+     "foto"
+    ],
+    [
+     "placa_dia",
+     "finde"
+    ],
+    [
+     "tema",
+     "economia"
+    ],
+    [
+     "tema_visual",
+     "diario"
+    ]
+   ],
+   "fondo": "foto",
+   "issue": 39
   }
  },
  "fotos_pedidas": {

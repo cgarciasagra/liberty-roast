@@ -114092,7 +114092,31 @@
   "fecha": "2026-12-13T00:58:00-03:00",
   "emitido": "2026-12-12T21:34:00+00:00",
   "licencia": "fragmento breve con comentario",
-  "mapa": "the-jim-acosta-show-0-20261213-005754"
+  "mapa": "the-jim-acosta-show-0-20261213-005754",
+  "tramos": [
+   {
+    "n": 1,
+    "a": 0.0,
+    "z": 5.64,
+    "dur": 5.64,
+    "texto": "And this administration has violated a lot of other people's rights too."
+   },
+   {
+    "n": 2,
+    "a": 6.06,
+    "z": 14.22,
+    "dur": 8.16,
+    "texto": "Not just freedom of speech, but going into people's homes without warrants, shooting people in the streets, U.S."
+   },
+   {
+    "n": 3,
+    "a": 13.9,
+    "z": 18.8,
+    "dur": 4.9,
+    "texto": "citizens, or just being in a place. People are fed up with it."
+   }
+  ],
+  "_tramos_max": 8.5
  },
  "clip-the-jim-acosta-show-0-20261213-0058-1": {
   "archivo": "clips/_auto/clip-the-jim-acosta-show-0-20261213-0058-1.mp3",
@@ -114296,6 +114320,30 @@
   "fecha": "2026-12-13T00:58:02-03:00",
   "emitido": "2026-12-12T21:34:00+00:00",
   "licencia": "fragmento breve con comentario",
-  "mapa": "the-jim-acosta-show-0-20261213-005754"
+  "mapa": "the-jim-acosta-show-0-20261213-005754",
+  "tramos": [
+   {
+    "n": 1,
+    "a": 7.24,
+    "z": 13.69,
+    "dur": 6.45,
+    "texto": "you know said the constitution is more important than um you know what pete hegseth"
+   },
+   {
+    "n": 2,
+    "a": 13.7,
+    "z": 22.19,
+    "dur": 8.49,
+    "texto": "or donald trump think in their egos and um you know they that they cannot violate los"
+   },
+   {
+    "n": 3,
+    "a": 21.87,
+    "z": 27.56,
+    "dur": 5.69,
+    "texto": "derechos de los americanos"
+   }
+  ],
+  "_tramos_max": 8.5
  }
 }
