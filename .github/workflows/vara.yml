@@ -36,7 +36,7 @@ concurrency: { group: "${{ (startsWith(github.event.inputs.tarea || '', 'autoriz
 jobs:
   tarea:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55   # 13/12: una muestra con imágenes lentas se cortó a los 40 min sin terminar el reel
     permissions:
       contents: write
       issues: write
