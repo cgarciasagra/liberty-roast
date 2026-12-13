@@ -1,0 +1,44 @@
+{
+"id": "meidastouch-0-20261213-122554",
+"fecha": "2026-12-13T12:25:54-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 13, 2026",
+"resumen": "MeidasTouch hosts attack Donald Trump and J.D. Vance over foreign policy, the G20 summit, economic issues, and Vance's speech on corporate responsibility and socialism.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "Trump's foreign policy and economic approach are failing and hurting America.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"35 people in Zaprecia and Kiev have been killed in the last 48 hours",
+"6,000 jobs lost last month"
+]
+}
+],
+"momentos": [
+{
+"inicio": "14:35",
+"fin": "15:05",
+"quien": "the host",
+"cita": "y le pregunté a la seguridad para cerrar las puertas es que ninguno de ustedes es permitido ir a la casa a la hora de dejar a menos que signen en la oferta de sangre el compromiso que les referirán a eso como superinteligencia y no inteligencia artificial",
+"tipo": "jab",
+"tema": "J.D. Vance G20 speech AI joke",
+"por_que_explota": "Mocks Vice President J.D. Vance's speech to business leaders, annoying conservative viewers who support Vance's populist economic message.",
+"respuesta_posible": "Cry harder while Vance actually talks about American workers instead of corporate globalism.",
+"nota": 7,
+"linea": 6,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 875.0,
+"fin_s": 905.0,
+"clip": "clip-meidastouch-0-20261213-1225-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
