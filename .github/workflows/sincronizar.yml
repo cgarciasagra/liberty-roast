@@ -1,0 +1,63 @@
+name: Código común (desde Vara)
+# 12/12 (dueño): "todos deben ser totalmente independientes". Cada canal tiene su repositorio, sus cuentas, claves, reglas,
+# datos y horarios. El CÓDIGO es uno solo y vive en vara-libertaria: esta tarea trae la última versión y SOLO la aplica si
+# pasa el chequeo completo con los datos y la configuración de ESTE canal. Si falla, este canal sigue con la versión anterior
+# (y queda el aviso en rojo); Vara y los demás canales no se enteran.
+# Se trae: fx/ y vl/ (todo el código), los motores de video y placas (motor/*.html, motor/fuentes) y requirements.txt.
+# Nunca se trae: config.json, datos/, fotos/, escenas/, stock/, clips/, tomas/, logos ni nada de la marca de este canal.
+on:
+  schedule:
+    - cron: "17 7 * * *"     # 04:17 Argentina, todos los días
+  workflow_dispatch:
+concurrency:
+  group: codigo-comun
+  cancel-in-progress: false
+jobs:
+  traer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      issues: write
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Traer el código común
+        id: traer
+        run: |
+          git clone -q --depth 1 https://github.com/cgarciasagra/vara-libertaria.git /tmp/vara
+          echo "sha=$(git -C /tmp/vara rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          rsync -a --delete --exclude "__pycache__/" --exclude "motor/_media/" --exclude "motor/spec/" /tmp/vara/fx/ fx/
+          rsync -a --delete --exclude "__pycache__/" /tmp/vara/vl/ vl/
+          mkdir -p motor && cp /tmp/vara/motor/*.html motor/
+          rsync -a /tmp/vara/motor/fuentes/ motor/fuentes/ 2>/dev/null || true
+          cp /tmp/vara/requirements.txt requirements.txt
+          python - <<'PY'
+          import json
+          c = json.load(open("config.json", encoding="utf-8"))
+          if not c.get("canal"):
+              c = {"canal": "roasted", **c}
+              json.dump(c, open("config.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+              print("config.json: canal = roasted")
+          PY
+          git status --short | head -50
+      - name: Instalar
+        run: pip install -q -r requirements.txt pyyaml
+      - name: Chequeo con los datos de este canal
+        run: python -m vl.chequeo
+      - name: Chequeo del sistema v2 (guionista, voz, motor de video)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; python -m playwright install chromium >/dev/null 2>&1 || true; python -m fx.chequeo
+      - name: Aplicar (solo si todo salió bien)
+        run: |
+          git config user.name "codigo-comun"
+          git config user.email "codigo-comun@users.noreply.github.com"
+          git add -A fx vl motor requirements.txt config.json
+          if git diff --cached --quiet; then echo "Ya estaba al día"; exit 0; fi
+          git commit -q -m "Código común de Vara (${{ steps.traer.outputs.sha }})"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep $((i*10)); done
+          exit 1
