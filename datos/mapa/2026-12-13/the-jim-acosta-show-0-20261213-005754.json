@@ -1,0 +1,62 @@
+{
+"id": "the-jim-acosta-show-0-20261213-005754",
+"fecha": "2026-12-13T00:57:54-03:00",
+"programa": "The Jim Acosta Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Jim Acosta",
+"cuando": "December 12, 2026",
+"resumen": "Jim Acosta chats with Senator Mark Kelly about a federal appeals court ruling blocking Defense Secretary Pete Hegseth from penalizing Kelly's military pension over a controversial video addressing the troops.",
+"hablantes": [
+"Jim Acosta (the host)",
+"Senator Mark Kelly of Arizona (a guest)"
+],
+"argumentos": [
+{
+"tesis": "The federal court ruling protecting Senator Kelly's speech is a victory for the Constitution against executive overreach by Pete Hegseth and Donald Trump.",
+"quien": "Senator Mark Kelly of Arizona",
+"postura": "anti_trump",
+"datos_citados": [
+"25 years in the Navy",
+"two million retired service members"
+]
+}
+],
+"momentos": [
+{
+"inicio": "02:58",
+"fin": "03:45",
+"quien": "Senator Mark Kelly of Arizona",
+"cita": "And this administration has violated a lot of other people's rights too. Not just freedom of speech, but going into people's homes without warrants, shooting people in the streets, U.S. citizens, or just being in a place. People are fed up with it.",
+"tipo": "exaggeration",
+"tema": "Wild accusations against the Trump administration",
+"por_que_explota": "Outrages conservatives because it pushes absurd, unverified conspiracy theories and hyperbolic claims about law enforcement shooting citizens in the streets to attack Trump and Pete Hegseth.",
+"respuesta_posible": "Really, Jim? Is this another 'mostly peaceful' fantasy or just standard CNN fan fiction?",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 178.0,
+"fin_s": 225.0,
+"clip": "clip-the-jim-acosta-show-0-20261213-0057-0"
+},
+{
+"inicio": "01:21",
+"fin": "01:40",
+"quien": "Senator Mark Kelly of Arizona",
+"cita": "you know said the constitution is more important than um you know what pete hegseth or donald trump think in their egos and um you know they that they cannot violate los derechos de los americanos",
+"tipo": "jab",
+"tema": "Attacking Trump and Pete Hegseth's egos",
+"por_que_explota": "Triggers our audience because establishment politicians like Mark Kelly use courts and media hits to undermine Cabinet officials like Pete Hegseth who are trying to reform the military.",
+"respuesta_posible": "Mark Kelly acting like he's the sole guardian of the Constitution while peddling talking points straight out of the DNC playbook.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 81.0,
+"fin_s": 100.0,
+"clip": "clip-the-jim-acosta-show-0-20261213-0058-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
