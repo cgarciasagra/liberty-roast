@@ -38,7 +38,13 @@ TXT = {
                   '"ganchos_que_funcionan":["patrón de título o arranque que se repite en lo exitoso"],'
                   '"indignacion":[{"tema":"...","nivel":1-10,"quien_se_enoja":"afines|opositores","que_los_enoja":"...","palabras_del_publico":["frases cortas que usa la gente"]}],'
                   '"como_usarlo":["3 a 6 ideas concretas para que NUESTRA página genere más comentarios con estos temas, siempre con datos reales"],'
-                  '"evitar":["lo que no conviene (temas quemados, cosas que generan rechazo hasta en los afines)"]}',
+                  '"evitar":["lo que no conviene (temas quemados, cosas que generan rechazo hasta en los afines)"],'
+                  '"por_formato":{"corto":{"ganchos":["..."],"chicanas":["..."],"que_genera_comentarios":["..."]},'
+                  '"largo":{"ganchos":["..."],"chicanas":["..."],"que_genera_comentarios":["..."]},'
+                  '"placa":{"ganchos":["..."],"chicanas":["..."],"que_genera_comentarios":["..."]}}}\n'
+                  "'formato' de cada pieza: corto = Short o Reel, largo = video largo de YouTube, placa = imagen. En por_formato "
+                  "separá lo que funcionó en CADA formato (lo que pega en un Short no es lo mismo que en un video largo); poné un "
+                  "formato solo si hay piezas de ese formato en los datos.",
         "bloque": "LO QUE ESTÁ FUNCIONANDO EN OTROS CANALES (estudio del %s; es una PISTA para elegir ángulo y gancho, "
                   "NO es fuente de datos; nunca copies títulos ni frases; si algo no se puede respaldar con la noticia, no lo uses):",
         "temas": "- Temas que rinden", "ganchos": "- Ganchos que rinden", "indig": "- Lo que más indigna (genera comentarios)",
@@ -63,7 +69,13 @@ TXT = {
                   '"ganchos_que_funcionan":["title or opening pattern repeated among the winners"],'
                   '"indignacion":[{"tema":"...","nivel":1-10,"quien_se_enoja":"afines|opositores","que_los_enoja":"...","palabras_del_publico":["short phrases people use, in English"]}],'
                   '"como_usarlo":["3 to 6 concrete ideas for OUR page to get more comments with these topics, always with real facts"],'
-                  '"evitar":["what to avoid (burnt-out topics, things that turn off even friendly viewers)"]}',
+                  '"evitar":["what to avoid (burnt-out topics, things that turn off even friendly viewers)"],'
+                  '"por_formato":{"corto":{"ganchos":["..."],"chicanas":["..."],"que_genera_comentarios":["..."]},'
+                  '"largo":{"ganchos":["..."],"chicanas":["..."],"que_genera_comentarios":["..."]},'
+                  '"placa":{"ganchos":["..."],"chicanas":["..."],"que_genera_comentarios":["..."]}}}\n'
+                  "Each piece's 'formato': corto = Short or Reel, largo = long YouTube video, placa = image post. In por_formato "
+                  "separate what worked in EACH format (what hits in a Short is not what hits in a long video); include a format "
+                  "only if there are pieces of it in the data.",
         "bloque": "WHAT IS WORKING ON OTHER CHANNELS (study from %s; a HINT for choosing the angle and hook, NOT a data source; "
                   "never copy titles or phrases; if the news doesn't back something, don't use it):",
         "temas": "- Topics that perform", "ganchos": "- Hooks that perform", "indig": "- What angers people most (drives comments)",
@@ -115,7 +127,11 @@ def _feed(cid):
         g = e.find("media:group", NS)
         st = g.find("media:community/media:statistics", NS) if g is not None else None
         rt = g.find("media:community/media:starRating", NS) if g is not None else None
+        ln = e.find("a:link", NS)
+        href = ln.get("href", "") if ln is not None else ""
         out.append({"id": e.findtext("yt:videoId", namespaces=NS), "titulo": (e.findtext("a:title", namespaces=NS) or "").strip(),
+                    # 13/12 (dueño: cada red y formato aprende lo suyo): un Short y un video largo no se estudian igual
+                    "formato": "corto" if "/shorts/" in href else "largo",
                     "fecha": e.findtext("a:published", namespaces=NS) or "",
                     "vistas": int(st.get("views", 0)) if st is not None else 0,
                     "likes": int(rt.get("count", 0)) if rt is not None else 0})
@@ -324,7 +340,8 @@ def instagram(c, estado):
                     out.append({"red": "instagram", "canal": "@" + user, "bando": bando, "titulo": (m.get("caption") or "")[:220],
                                 "likes": m["like_count"], "comentarios": m.get("comments_count", 0),
                                 "polemica": round(m.get("comments_count", 0) / max(1, m["like_count"]), 3),
-                                "x_promedio": round(x, 1), "url": m.get("permalink", ""), "tipo": m.get("media_type")})
+                                "x_promedio": round(x, 1), "url": m.get("permalink", ""), "tipo": m.get("media_type"),
+                                "formato": "corto" if m.get("media_type") in ("VIDEO", "REELS") else "placa"})
                     n += 1
             estado["@" + user] = "%d seguidores, %d destacados" % (bd.get("followers_count", 0), n)
     out.sort(key=lambda v: -v["x_promedio"])
@@ -419,7 +436,8 @@ def convergencias(todos, n=8):
 def _para_ia(items):
     lin = []
     for v in items:
-        x = {"red": v["red"], "canal": v["canal"], "bando": v["bando"], "titulo": v["titulo"][:200], "x_promedio": v["x_promedio"]}
+        x = {"red": v["red"], "formato": v.get("formato", ""), "canal": v["canal"], "bando": v["bando"], "titulo": v["titulo"][:200],
+             "x_promedio": v["x_promedio"]}
         for k in ("vistas", "likes", "comentarios", "polemica", "coment_x_mil", "x_debate"):
             if v.get(k) is not None:
                 x[k] = v[k]
@@ -493,9 +511,10 @@ def estudiar(c=None, forzar=False):
     return res
 
 
-def para_el_guion(e=None, c=None):
-    """Bloque para la IA del guion y de las placas: lo que funciona afuera (referentes) + lo que dice nuestro propio público."""
-    afuera = _para_el_guion(e, c)
+def para_el_guion(e=None, c=None, formato=None):
+    """Bloque para la IA del guion y de las placas: lo que funciona afuera (referentes) + lo que dice nuestro propio público.
+    formato (13/12): 'corto' (reels), 'largo' (episodio) o 'placa': suma lo que funcionó en ESE formato."""
+    afuera = _para_el_guion(e, c, formato)
     try:
         from . import pulso
         propio = pulso.para_el_guion() if _idioma(c or cfg()) == "es" else ""
@@ -504,14 +523,24 @@ def para_el_guion(e=None, c=None):
     return "\n\n".join(x for x in (afuera, propio) if x)
 
 
-def _para_el_guion(e=None, c=None):
+def _para_el_guion(e=None, c=None, formato=None):
     """Pista de lo que funciona afuera (solo si tiene menos de 4 días)."""
     e = e if e is not None else leer()
     a = e.get("analisis") or {}
     if not a or (ahora() - desde_iso(e["fecha"])).total_seconds() > 4 * 86400:
         return ""
-    t = TXT[_idioma(c or cfg())]
+    idi = _idioma(c or cfg())
+    t = TXT[idi]
     lin = [t["bloque"] % e["fecha"][:10]]
+    pf = ((a.get("por_formato") or {}).get(formato) or {}) if formato else {}
+    if pf:      # 13/12: lo de ESTE formato va primero (lo que pega en un Short no es lo de un video largo)
+        nom = {"corto": ("Shorts y Reels", "Shorts and Reels"), "largo": ("videos largos", "long videos"),
+               "placa": ("placas", "image posts")}.get(formato, (formato, formato))[0 if idi == "es" else 1]
+        for k, et in (("ganchos", ("Ganchos", "Hooks")), ("chicanas", ("Chicanas", "Jabs")),
+                      ("que_genera_comentarios", ("Lo que genera comentarios", "What drives comments"))):
+            if pf.get(k):
+                lin.append("- %s %s %s: %s" % (et[0 if idi == "es" else 1], "que rinden en" if idi == "es" else "that work in", nom,
+                                               " | ".join(str(x) for x in pf[k][:5])))
     if a.get("temas_que_funcionan"):
         lin.append(t["temas"] + ": " + " | ".join("%s (%s)" % (x.get("tema", ""), x.get("por_que", "")) for x in a["temas_que_funcionan"][:6]))
     if a.get("ganchos_que_funcionan"):

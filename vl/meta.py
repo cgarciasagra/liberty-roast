@@ -204,6 +204,36 @@ def publicar_facebook(video, descripcion, token):
     return {"id": vid, "post_id": post}
 
 
+def subir_reel_borrador(video, descripcion, token):
+    """13/12 (prueba de ganchos en Facebook): sube el reel a la página SIN publicarlo (borrador) y devuelve su id."""
+    pid = cfg()["meta"]["pagina_id"]
+    size = os.path.getsize(video)
+    ini = llamar("POST", "%s/video_reels" % pid, token, {"upload_phase": "start"})
+    vid = ini["video_id"]
+    url = ini.get("upload_url") or "%s/video-upload/%s/%s" % (RUPLOAD, _v(), vid)
+    with open(video, "rb") as f:
+        r = requests.post(url, data=f, timeout=600, headers={"Authorization": "OAuth " + token, "offset": "0", "file_size": str(size)})
+    if r.status_code >= 400:
+        raise ErrorMeta("Subida a Facebook falló: %s" % r.text[:300])
+    llamar("POST", "%s/video_reels" % pid, token, {"upload_phase": "finish", "video_id": vid, "video_state": "DRAFT", "description": descripcion})
+    return vid
+
+
+def crear_prueba_ab(control_id, otros, token, nombre, minutos=60):
+    """La prueba A/B oficial de Facebook: muestra cada versión a una parte del público y publica sola la ganadora.
+    Optimiza por tiempo visto (lo que mide un gancho). Devuelve el id de la prueba."""
+    pid = cfg()["meta"]["pagina_id"]
+    j = llamar("POST", "%s/ab_tests" % pid, token, {"name": nombre[:90], "description": "Prueba de ganchos (fx/ganchos.py)",
+                                                    "optimization_goal": "AVG_TIME_WATCHED", "control_video_id": str(control_id),
+                                                    "experiment_video_ids": json.dumps([str(x) for x in otros]),
+                                                    "duration": str(max(1800, int(minutos * 60)))})
+    return j["id"]
+
+
+def leer_prueba_ab(prueba_id, token):
+    return llamar("GET", str(prueba_id), token, {"fields": "name,publish_status,control_video_id,experiment_video_ids,test_insights"}, intentos=1)
+
+
 def fb_alternativas(video_id, token, descripcion="", ya=()):
     """Otros identificadores del MISMO reel de Facebook. Pasó el 09/12: el reel más visto (3 mil reacciones, 112 comentarios)
     no dejaba leer sus comentarios por el id del video ('does not exist'). Se prueba el id del posteo y se busca el reel

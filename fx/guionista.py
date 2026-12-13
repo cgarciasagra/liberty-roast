@@ -169,7 +169,7 @@ def material(c, est, prioridad=None):
                                          "tipo": "video", "por_que": mo.get("por_que_pega", ""),
                                          "nota": min(9.5, 6 + float(d.get("x_promedio") or 1) / 5), "cuando": str(e.get("fecha", ""))[:10],
                                          "audio": False})
-        mats["pistas"] = estudio.para_el_guion(e, c=c)
+        mats["pistas"] = estudio.para_el_guion(e, c=c, formato="corto")
     except Exception as ex:
         log("Estudio de referentes no disponible:", str(ex)[:100])
     try:

@@ -404,7 +404,7 @@ def escribir(c, est, items, dichos, L, idi):
         imgs = ""
     extra = ""
     try:
-        extra = estudio.para_el_guion() or ""
+        extra = estudio.para_el_guion(formato="largo") or ""
     except Exception:
         pass
     pseudo = {"id": "largo", "titulo": " · ".join(g["titulo"] for g in items), "fuente": t["fuente"], "fuentes": [t["fuente"]],

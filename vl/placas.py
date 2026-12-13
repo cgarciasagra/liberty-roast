@@ -341,7 +341,7 @@ def escribir(est, cands, tipo, c):
             partes += ["", tm]
         try:
             from . import estudio
-            es = estudio.para_el_guion(c=c)
+            es = estudio.para_el_guion(c=c, formato="placa")
             if es:
                 partes += ["", es]
         except Exception:

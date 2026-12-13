@@ -15,6 +15,14 @@ Diseño (para que la comparación sea limpia y el sistema aprenda rápido):
      y el B no se publica (nunca dos reels casi iguales en tu perfil).
   4. A las 24 h se comparan: cuánto del video se vio y cuántos lo pasaron al principio. El ganador suma a su TIPO de
      gancho; el redactor (y el jefe) ven qué tipos ganan en ESTE canal y escriben más de esos.
+  5. (13/12, dueño: "son públicos diferentes, deberían aprender por separado") CADA RED PRUEBA Y APRENDE POR SU LADO:
+     - Instagram: A y B como reels de prueba (arriba).
+     - Facebook: la prueba A/B propia de Facebook (los dos como borrador, Facebook los muestra a grupos distintos de tu público
+       y publica solo el ganador). Si la app no tiene permiso, sale el A y Facebook aprende video contra video.
+     - YouTube: no tiene prueba para Shorts: sale el gancho que el YouTube de este canal viene prefiriendo (y 1 de cada 4
+       veces el otro, para seguir probando) y se compara con el resto de los Shorts del canal.
+     Cada red arranca con lo que aprendió el canal entero y se separa a medida que SUS números muestran que su público es
+     distinto (promedio con "peso" del conjunto: con pocos datos manda el canal; con muchos, la red).
 Se prende por canal en config.json → "ab_ganchos": {"activo": true}. Arranca prendido en los canales nuevos (Roasted, Sin
 Pelos): sin seguidores todavía, que el A salga como prueba no le saca nada a nadie. En Vara queda apagado hasta que el dueño
 decida: ahí el A como prueba haría que sus seguidores lo vean recién cuando Instagram lo "gradúa".
@@ -160,14 +168,86 @@ def evaluar(est, r):
                                              "a": na, "b": nb, "gancho_a": (r["guion"]["beats"][0].get("voz") or "")[:120],
                                              "gancho_b": (vb.get("voz") or "")[:120]})
     est["ganchos_ab"] = est["ganchos_ab"][-200:]
+    observar(est, "ig", vb.get("tipo_" + gan), True, r["id"])
+    observar(est, "ig", vb.get("tipo_" + ("b" if gan == "a" else "a")), False, r["id"])
     log("🅰️🅱️ %s: gancho %s gana (%s %.0f contra %s %.0f)" % (r["id"], gan.upper(), vb.get("tipo_a"), na, vb.get("tipo_b"), nb))
     return gan
+
+
+REDES = {"ig": "Instagram", "fb": "Facebook", "yt": "YouTube"}
+PESO_CANAL = 4.0       # cuántas pruebas "vale" lo aprendido por el canal entero cuando una red todavía tiene pocos datos
+
+
+def observar(est, red, tipo, gano, reel=""):
+    """Una observación: en esta red, este tipo de gancho ganó (1) o perdió (0)."""
+    if not tipo:
+        return
+    est.setdefault("ganchos_obs", []).append({"red": red, "tipo": tipo, "gano": 1 if gano else 0, "reel": reel, "t": iso()})
+    est["ganchos_obs"] = est["ganchos_obs"][-600:]
+
+
+def puntajes(est, red=None):
+    """{tipo: probabilidad de ganar} en esa red, arrancando de lo del canal entero (y del canal, si red es None)."""
+    obs = (est or {}).get("ganchos_obs") or []
+    tot = {}
+    for o in obs:
+        j, g = tot.get(o["tipo"], (0, 0))
+        tot[o["tipo"]] = (j + 1, g + o["gano"])
+    canal = {t: (g + 1.0) / (j + 2.0) for t, (j, g) in tot.items()}
+    if not red:
+        return canal
+    out = {}
+    for t, base in canal.items():
+        j = sum(1 for o in obs if o["red"] == red and o["tipo"] == t)
+        g = sum(o["gano"] for o in obs if o["red"] == red and o["tipo"] == t)
+        out[t] = (g + PESO_CANAL * base) / (j + PESO_CANAL)
+    return out
+
+
+def elegir_yt(est, vb):
+    """Qué gancho va a YouTube: el que el YouTube del canal prefiere, salvo 1 de cada 4 (para seguir aprendiendo)."""
+    pt = puntajes(est, "yt")
+    a, b = pt.get(vb.get("tipo_a"), 0.5), pt.get(vb.get("tipo_b"), 0.5)
+    mejor, otro = ("a", "b") if a >= b else ("b", "a")
+    return otro if random.SystemRandom().random() < 0.25 else mejor
+
+
+def evaluar_fb(est, r, prueba):
+    """Resultado de la prueba A/B de Facebook: el ganador que declaró Facebook suma a su tipo en Facebook."""
+    vb = r.get("variante_b") or {}
+    ti = (prueba or {}).get("test_insights") or {}
+    w = ti.get("declared_winning_video")
+    gan = str((w.get("id") if isinstance(w, dict) else w) or "")
+    fb = vb.get("fb_test") or {}
+    if not gan or not fb:
+        return None
+    lado = "a" if gan == str(fb.get("a")) else ("b" if gan == str(fb.get("b")) else None)
+    if not lado:
+        return None
+    observar(est, "fb", vb.get("tipo_" + lado), True, r["id"])
+    observar(est, "fb", vb.get("tipo_" + ("b" if lado == "a" else "a")), False, r["id"])
+    fb["ganador"] = lado
+    log("🅰️🅱️ Facebook: gana el gancho %s (%s) en %s" % (lado.upper(), vb.get("tipo_" + lado), r["id"]))
+    return lado
+
+
+def registrar_yt(est, r, nota):
+    """YouTube no tiene prueba: el Short se compara con los anteriores del canal (¿retuvo más que la mitad de ellos?)."""
+    vb = r.get("variante_b") or {}
+    lado = r.get("youtube_gancho")
+    if nota is None or not lado or vb.get("yt_registrado"):
+        return
+    prev = [x for x in (est.get("yt_notas") or [])][-20:]
+    gano = (not prev) or nota >= sorted(prev)[len(prev) // 2]
+    observar(est, "yt", vb.get("tipo_" + lado), gano, r["id"])
+    est["yt_notas"] = (prev + [nota])[-40:]
+    vb["yt_registrado"] = True
 
 
 def resumen(est, idioma="es"):
     """Qué TIPOS de gancho ganan en este canal (con ejemplos reales), para el redactor de ganchos y el jefe."""
     hs = (est or {}).get("ganchos_ab") or []
-    if len(hs) < 2:
+    if len(hs) < 2 and len((est or {}).get("ganchos_obs") or []) < 4:
         return ""
     en = idioma == "en"
     jug, gano = {}, {}
@@ -184,5 +264,11 @@ def resumen(est, idioma="es"):
     for h in mejores:
         w = h["gancho_" + h["ganador"]]
         L.append(("- winner (%s): \"%s\"" if en else "- ganó (%s): \"%s\"") % (h["tipo_" + h["ganador"]], w))
+    if (est or {}).get("ganchos_obs"):
+        for red, nombre in REDES.items():
+            pt = puntajes(est, red)
+            if pt:
+                L.append(("- on %s: " if en else "- en %s: ") % nombre + ", ".join("%s %.0f%%" % (t, 100 * v) for t, v in
+                                                                                    sorted(pt.items(), key=lambda kv: -kv[1])[:4]))
     L.append("Prefer the winning types, but keep testing others." if en else "Preferí los tipos que ganan, pero seguí probando otros.")
     return "\n".join(L)

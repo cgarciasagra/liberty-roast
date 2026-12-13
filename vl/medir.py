@@ -59,6 +59,16 @@ def _etapas_de(est, r, h, tok):
                     r["youtube_" + etapa] = youtube.metricas(r["youtube_id"])
                 except Exception as e:
                     log("YouTube métricas:", e)
+                if etapa == "24h" and r.get("youtube_gancho"):    # 13/12: el aprendizaje de ganchos de YouTube (video contra video)
+                    try:
+                        from fx import ganchos
+                        an = youtube.analitica(r["youtube_id"], r.get("youtube_t") or r.get("publicado") or iso())
+                        nota = an.get("averageViewPercentage")
+                        if nota is None:
+                            nota = (r.get("youtube_24h") or {}).get("viewCount")
+                        ganchos.registrar_yt(est, r, float(nota) if nota is not None else None)
+                    except Exception as e:
+                        log("Gancho de YouTube no registrado:", str(e)[:120])
             vb = r.get("variante_b") or {}
             if vb.get("media_id") and k not in vb:     # 13/12: el gancho B (reel de prueba) se mide igual que el A
                 try:

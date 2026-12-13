@@ -420,12 +420,62 @@ def _borrar_video(r):
         log("No pude borrar el video de GitHub:", e)
 
 
+def _fb_ab_bloqueado(est):
+    """Si Facebook rechazó la prueba A/B, no se reintenta en 7 días (sale el A normal)."""
+    t = est.get("fb_ab_bloqueado")
+    return bool(t) and (ahora() - desde_iso(t)).total_seconds() < 7 * 86400
+
+
+def revisar_pruebas_fb(est, tok=None):
+    """13/12: cuando termina la prueba de ganchos de Facebook, el ganador ya está publicado: queda como EL reel de Facebook
+    (métricas, comentarios, portada) y el resultado suma al aprendizaje de Facebook. Si a las 26 h no hubo ganador, se
+    publica el A normal (nunca queda sin salir)."""
+    pend = [r for r in est["reels"].values() if (r.get("variante_b") or {}).get("fb_test") and not r.get("facebook_id")]
+    if not pend:
+        return 0
+    from fx import ganchos
+    tok = tok or meta.token_pagina()
+    n = 0
+    for r in pend:
+        vb = r["variante_b"]; fb = vb["fb_test"]
+        try:
+            pr = meta.leer_prueba_ab(fb["id"], tok)
+        except Exception as e:
+            log("Prueba de Facebook %s no leída: %s" % (fb["id"], str(e)[:120])); pr = {}
+        lado = ganchos.evaluar_fb(est, r, pr)
+        if lado:
+            r["facebook_id"] = fb[lado]
+            r.setdefault("publicado", iso())
+            try:
+                portada = os.path.join(SALIDA, r["id"] + ".jpg")
+                if r.get("portada") and (os.path.exists(portada) or (github.activo() and github.bajar_asset(r["id"] + ".jpg", portada))):
+                    meta.portada_facebook(r["facebook_id"], portada, tok)
+            except Exception as e:
+                log("Portada de Facebook no puesta:", str(e)[:120])
+            n += 1
+        elif (ahora() - desde_iso(fb["t"])).total_seconds() > 26 * 3600:
+            log("La prueba de Facebook de %s no declaró ganador: sale el A normal" % r["id"])
+            vb["fb_test"]["sin_ganador"] = True
+            try:
+                local = os.path.join(SALIDA, r["id"] + ".mp4")
+                if os.path.exists(local) or (github.activo() and github.bajar_asset(r["id"] + ".mp4", local)):
+                    r["facebook_id"] = meta.publicar_facebook(local, r["caption"], tok)["id"]
+            except Exception as e:
+                log("Facebook (A sin prueba) falló:", str(e)[:150])
+    return n
+
+
 def publicar_listos():
     c = cfg()
     est = leer_estado()
     if c.get("pausado"):
         log("Sistema en pausa: no se publica."); return
     leer_respuestas(est); guardar_estado(est)
+    try:
+        if revisar_pruebas_fb(est):
+            guardar_estado(est)
+    except Exception as e:
+        log("Pruebas de Facebook no revisadas:", str(e)[:150])
     _borrar_vencidos(est)
     # un reel que perdió su horario por más de 3 horas ya no es noticia: se descarta solo
     for r in est["reels"].values():
@@ -483,6 +533,8 @@ def publicar_listos():
         errores = {}
         vb = r.get("variante_b") or {}
         ab = bool(vb.get("id")) and not vb.get("sin_b") and (c.get("ab_ganchos") or {}).get("activo", False)
+        # Facebook y YouTube prueban por su cuenta: si Instagram no aceptó su prueba, igual prueban (salvo que el dueño diga "sin b")
+        ab_otras = bool(vb.get("id")) and vb.get("sin_b") != "el dueño pidió solo el A" and (c.get("ab_ganchos") or {}).get("activo", False)
         if not r.get("media_id"):
             try:
                 if ab:      # 13/12: prueba de dos ganchos → el A también sale como reel de prueba (mismo público que el B)
@@ -521,7 +573,23 @@ def publicar_listos():
             except Exception as e:
                 vb["sin_b"] = str(e)[:200]; r["variante_b"] = vb
                 log("Gancho B no publicado (el A sigue normal):", str(e)[:200])
-        if c["meta"]["publicar_en_facebook"] and not r.get("facebook_id"):
+        # 13/12 (dueño: "son públicos diferentes"): en Facebook la prueba de ganchos es la de Facebook (A y B como borrador,
+        # Facebook los muestra a grupos distintos y publica solo el ganador). Si la app no tiene permiso, sale el A normal.
+        if ab_otras and c["meta"]["publicar_en_facebook"] and not r.get("facebook_id") and not vb.get("fb_test") and not _fb_ab_bloqueado(est):
+            try:
+                local_b = os.path.join(SALIDA, vb["id"] + ".mp4")
+                if not os.path.exists(local_b) and github.activo():
+                    github.bajar_asset(vb["id"] + ".mp4", local_b)
+                da = meta.subir_reel_borrador(_con_portada(local, portada) if r.get("portada") else local, r["caption"], tok)
+                db = meta.subir_reel_borrador(_con_portada(local_b, portada) if r.get("portada") else local_b, r["caption"], tok)
+                tid = meta.crear_prueba_ab(da, [db], tok, "Ganchos %s" % r["id"], minutos=int((c.get("ab_ganchos") or {}).get("fb_minutos", 60)))
+                vb["fb_test"] = {"id": tid, "a": da, "b": db, "t": iso()}
+                r["variante_b"] = vb
+                log("🅰️🅱️ Facebook: prueba de ganchos creada (%s); Facebook publica solo el ganador" % tid)
+            except Exception as e:
+                est["fb_ab_bloqueado"] = iso()
+                log("Facebook no aceptó la prueba de ganchos (sale el A normal; se reintenta en 7 días):", str(e)[:200])
+        if c["meta"]["publicar_en_facebook"] and not r.get("facebook_id") and not vb.get("fb_test"):
             try:
                 _fb = meta.publicar_facebook(_con_portada(local, portada) if r.get("portada") else local, r["caption"], tok)
                 r["facebook_id"] = _fb["id"]
@@ -539,7 +607,16 @@ def publicar_listos():
         if not r.get("youtube_id") and youtube.activo() and not est.get("youtube_bloqueado") and _toca_youtube(est, c):
             try:
                 tags = re.findall(r"#\w+", r["caption"])
-                r["youtube_id"] = youtube.subir(_con_portada(local, portada) if r.get("portada") else local,
+                local_yt = local
+                if ab_otras:     # 13/12: YouTube no tiene prueba: va el gancho que el YouTube del canal viene prefiriendo
+                    from fx import ganchos
+                    r["youtube_gancho"] = ganchos.elegir_yt(est, vb)
+                    if r["youtube_gancho"] == "b":
+                        local_yt = os.path.join(SALIDA, vb["id"] + ".mp4")
+                        if not os.path.exists(local_yt) and not (github.activo() and github.bajar_asset(vb["id"] + ".mp4", local_yt)):
+                            local_yt, r["youtube_gancho"] = local, "a"
+                    log("YouTube: sale el gancho %s" % r["youtube_gancho"].upper())
+                r["youtube_id"] = youtube.subir(_con_portada(local_yt, portada) if r.get("portada") else local_yt,
                                                 r["titulo_youtube"], r["caption"], tags)
                 r["youtube_t"] = iso()
                 if r.get("portada") and os.path.exists(portada):
