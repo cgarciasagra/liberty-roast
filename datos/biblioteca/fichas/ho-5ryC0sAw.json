@@ -1,0 +1,155 @@
+{
+ "tema": "Taxing the rich and economic policy in New York",
+ "es_politico": true,
+ "gancho": {
+  "texto": "They will make three central arguments that if we raise taxes on the rich, the rich will leave and our city will crumble.",
+  "visual": "A crowded auditorium in New York with people holding 'TAX the RICH' signs while Zohran Mamdani stands at the podium.",
+  "tipo": "cita_del_rival",
+  "por_que_engancha": "Stating the opponent's core argument right away frames the debate clearly and builds anticipation for the knockdown."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Mamdani outlines the three main arguments against taxing the rich."
+  },
+  {
+   "seg": 4,
+   "funcion": "contexto",
+   "que_pasa": "Introduces the speaker as Zohran Mamdani, Mayor of New York City."
+  },
+  {
+   "seg": 18,
+   "funcion": "prueba",
+   "que_pasa": "Debunks the myth of capital flight using the 2021 New York State millionaire tax data."
+  },
+  {
+   "seg": 47,
+   "funcion": "escalada",
+   "que_pasa": "Discusses how higher taxes finance public services and reduce costs for everyday workers."
+  },
+  {
+   "seg": 117,
+   "funcion": "remate",
+   "que_pasa": "Contrasts the endless complaints of the wealthy with the daily struggle of millions of working-class New Yorkers."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 103,
+  "cortes_por_10s": 1,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Clear, energetic political speech delivery with emphatic pauses."
+ },
+ "recursos": [
+  "Podium with official seal",
+  "Audience holding protest signs",
+  "Lower-third graphics with titles and numbers"
+ ],
+ "tono": "Populist, defiant, progressive, confident",
+ "remate": "What we do not hear, however, are the voices of the millions of New Yorkers who work three jobs and still have never been on a vacation.",
+ "que_comentan": "Viewers heavily debated trickle-down economics, capital flight, wealth disparity, and whether the rich actually contribute to society or just lobby politicians.",
+ "formula": "Set up the opponent's main talking point, dismiss it with supposed data receipts, and pivot to emotional working-class populism.",
+ "por_que_funciono": "It tackles a polarizing economic debate directly, uses bold declarative statements, and channels populist anger against billionaires and corporations.",
+ "chicanas": [
+  {
+   "texto": "the argument that the rich will leave is fiction posing as fact.",
+   "autor": "Zohran Mamdani",
+   "blanco": "Conservatives / opponents of tax increases",
+   "minuto": "0:24",
+   "contexto": "Addressing the capital flight argument during his speech",
+   "tipo": "ironia",
+   "por_que_funciona": "Dismisses a major economic concern as mere fiction with a sharp, catchy phrase."
+  },
+  {
+   "texto": "And after every tax cut, we hear the same complaint: it still is not enough.",
+   "autor": "Zohran Mamdani",
+   "blanco": "The wealthy and corporations",
+   "minuto": "1:26",
+   "contexto": "Talking about decades of tax cuts for the rich",
+   "tipo": "ironia",
+   "por_que_funciona": "Turns the unending demands of corporations into a punchline about greed."
+  }
+ ],
+ "transcripcion": "[0:00] They will make three central arguments that if we raise taxes on the rich, the rich will leave and our city will crumble. [0:09] And one argument will run beneath all three: that the only way the rest of us can get ahead is if the rich get richer. [0:18] Let us tell the truth. [0:20] First, the myth of capital flight. The argument that the rich will leave is fiction posing as fact. [0:30] In 2021, New York State raised taxes on millionaires by as much as two percentage points. [0:36] And the revenue that that 2021 tax increase brings in? Nearly $4 billion annually. [0:43] That brings us to the second argument against taxing the rich - that it's bad for business. [0:48] Higher taxes finance public services like universal child care and cheaper public transit, [0:54] that allow working people to both stay and spend in our city. [0:58] When workers no longer have to spend more than $20,000 a year on childcare, [1:03] it goes towards groceries, it goes towards rent, it goes towards purchases at small businesses and dinner at our restaurants. [1:10] Taxing the rich, my friends, is the smartest long-term investment that the world's financial capital could make. [1:17] Now let's tackle argument number three. [1:20] For decades, politicians have lowered taxes on the wealthiest Americans and the most profitable corporations. [1:26] And after every tax cut, we hear the same complaint: it still is not enough. [1:34] What we do not hear, however, are the voices of the millions of New Yorkers who work three jobs and still have never been on a vacation.",
+ "afirmaciones": [
+  {
+   "texto": "In 2021, New York State raised taxes on millionaires by as much as two percentage points.",
+   "quien": "Zohran Mamdani",
+   "minuto": "0:30",
+   "dato": "2 percentage points",
+   "se_puede_contrastar": true,
+   "con_que": "New York State Department of Taxation and Finance records"
+  },
+  {
+   "texto": "And the revenue that that 2021 tax increase brings in? Nearly $4 billion annually.",
+   "quien": "Zohran Mamdani",
+   "minuto": "0:36",
+   "dato": "4 billion dollars",
+   "se_puede_contrastar": true,
+   "con_que": "New York State budget reports and tax revenue data"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "Taxing the rich does not cause capital flight and provides vital revenue for public services.",
+   "quien": "Zohran Mamdani",
+   "datos_citados": [
+    "New York 2021 millionaire tax increase",
+    "$4 billion annual revenue"
+   ]
+  }
+ ],
+ "publico": {
+  "que_dispara": "Economic inequality, the effectiveness of trickle-down economics, and the political influence of billionaires.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Viewers",
+    "que_los_enoja": "The idea that cutting taxes on the rich helps everyday workers and that billionaires avoid paying their fair share.",
+    "nivel": 8
+   }
+  ],
+  "que_contestan_los_rivales": "Capital flight is real, high taxes destroy local economies, and government spending is wasteful.",
+  "pelea": "Proponents of taxing the wealth of billionaires versus defenders of free-market capitalism and lower corporate taxes.",
+  "palabras_del_publico": [
+   "trickle down economics",
+   "capital flight",
+   "tax the rich",
+   "piss on me economics",
+   "billionaires"
+  ],
+  "que_se_comparte": "Clips and quotes about trickle-down economics being a myth and the necessity of taxing corporate wealth.",
+  "humor": "Sarcastic remarks about billionaires needing a third yacht or crying over losing a fraction of their wealth."
+ },
+ "miniatura": {
+  "texto": "Mamdani rejects 3 arguments against taxing the rich",
+  "palabras": 9,
+  "cara": "Zohran Mamdani speaking at a podium",
+  "encuadre": "Medium shot of the speaker surrounded by a large crowd holding signs",
+  "colores": "Blue, red, white",
+  "recursos": [
+   "CNN logo",
+   "Text overlay",
+   "Crowd with protest signs"
+  ],
+  "por_que_hace_tocar": "High-contrast political confrontation, curiosity about how a politician dismantles standard economic arguments."
+ },
+ "id": "ho-5ryC0sAw",
+ "canal": "CNN",
+ "canal_id": "UCupvZG-5ko_eiXAupbDfxWw",
+ "bando": "opositor",
+ "titulo": "Mamdani rejects 3 arguments against taxing the rich",
+ "fecha": "2026-12-09T05:48:17Z",
+ "vistas": 892728,
+ "likes": 37145,
+ "comentarios": 2528,
+ "dur": 105,
+ "formato": "corto",
+ "x": 18.1,
+ "x_debate": 1.05,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=ho-5ryC0sAw",
+ "analizado": "2026-12-13T03:47:04-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

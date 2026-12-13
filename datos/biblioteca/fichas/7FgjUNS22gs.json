@@ -74,5 +74,27 @@
  "x_debate": 0.15,
  "url": "https://www.youtube.com/watch?v=7FgjUNS22gs",
  "analizado": "2026-12-11T06:29:16-03:00",
- "modelo": "gemini-3.5-flash-lite"
+ "modelo": "gemini-3.5-flash-lite",
+ "comentarios_leidos": 40,
+ "publico": {
+  "que_dispara": "The Daily Wire action parody movie release and its final punchline about trade school versus college degrees.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Viewers and critics",
+    "que_los_enoja": "The perceived poor quality of the movie or how it mirrors real-world security issues in universities and cities like Dearborn.",
+    "nivel": 5
+   }
+  ],
+  "que_contestan_los_rivales": "Some commenters dismissing the movie as pure buns, awful, or so bad it's funny.",
+  "pelea": "Viewers debating the quality of the movie, making jokes about Dearborn and trade schools, and mocking modern college degrees.",
+  "palabras_del_publico": [
+   "I should have gone to a trade school",
+   "Trade school is definitely the right way to go",
+   "If this is in Dearborn, that was a police officer",
+   "this is pure buns bro",
+   "That might be the funniest line in the whole movie"
+  ],
+  "que_se_comparte": "The final punchline 'I should’ve gone to a trade school' and jokes about college degrees being useless.",
+  "humor": "Sarcastic commentary on higher education, trade school supremacy, and dark humor regarding campus security and local demographics."
+ }
 }

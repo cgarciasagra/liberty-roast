@@ -1,0 +1,106 @@
+{
+ "tema": "Salida de Steven Cheung de la Casa Blanca",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Breaking right now, another shake-up at the White House.",
+  "visual": "Placa de 'FOX NEWS ALERT' con animación de globo terráqueo y corte rápido a Steven Cheung dando declaraciones.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Genera alarma inmediata con una noticia de última hora sobre caos en la administración."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Placa de alerta de última hora de Fox News sobre un nuevo 'shake-up' en la Casa Blanca."
+  },
+  {
+   "seg": 2,
+   "funcion": "contexto",
+   "que_pasa": "Presentan a Steven Cheung, director de comunicaciones, anunciando su salida."
+  },
+  {
+   "seg": 11,
+   "funcion": "prueba",
+   "que_pasa": "Alexandria Hoff reporta en vivo desde la Casa Blanca confirmando la noticia y repasando la trayectoria de Cheung."
+  },
+  {
+   "seg": 20,
+   "funcion": "cierre",
+   "que_pasa": "Detallan los reemplazos en el equipo de comunicaciones y el destino de Cheung al sector privado."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 127,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Locución periodística seria combinada con reporte en vivo de corresponsal."
+ },
+ "recursos": [
+  "Placa animada de breaking news",
+  "Pantalla dividida con presentadores en estudio y corresponsal en exteriores",
+  "Grafismo con ticker de noticias"
+ ],
+ "tono": "Informativo, urgente y analítico",
+ "remate": "Desearle suerte en su nueva etapa mientras se repasan otros cambios recientes en el gabinete.",
+ "que_comentan": "Los usuarios ironizan sobre su aspecto físico comparándolo con personajes de cine, celebran su salida diciendo que las ratas abandonan el barco y sospechan de escándalos ocultos.",
+ "formula": "Noticia de última hora sobre salida de funcionario + reporte en vivo con antecedentes + cobertura de la inestabilidad gubernamental",
+ "por_que_funciono": "Combina un anuncio oficial de alto perfil con la cobertura en directo de una cadena líder, tocando un tema de tensión interna en la administración que alimenta el debate de la audiencia.",
+ "chicanas": [],
+ "transcripcion": "[0:00] Breaking right now, another shake-up at the White House. Communications director and assistant to the president, Steven Cheung, has announced that he is leaving the administration in the new year. Alexandra Hoff reporting live at the White House with that news for us. Hey, Alex. [0:14] Hey there, good to be with you. Yeah, this just coming down the wire now. Fox confirming this, or at least he confirmed this publicly with his message he took to social media on this. Steven Cheung, I mean, he is a name that maybe not everybody hears about all the time, but at the White House, I mean, it's synonymous with many of the household names that we know very well. He is, um, he's been with the president since 2016. He has a long history in political speechwriting, communications is really where he honed in on his talents here. And the messaging style he has is something that people at home will recognize. It's this unfiltered style, this directness that we've seen echo throughout this administration. Again, he's been with the president since 2016, so he's had a long tenure, a very close relationship with the president. Here's what he posted on social media. He said, after two wonderful years at the White House and 10 years with President Trump, I've decided at the beginning of the new year to leave the White House for the private sector and focus on outside projects. Adding, it is an honor to be able to serve the greatest president in history. He goes on to say that many successes in this term are yet to come. So, he truly believes in the mission of this White House and he will continue to be rallying on the sidelines here. And this, of course, comes on the heels of a new White House press secretary being named, that being UN Ambassador Michael Waltz. He is also going to begin at the beginning of the new year. And we're just about a month away from when Susie Wiles, long-time chief of staff for the president, that she stepped down, of course, replaced by Stephen Miller in that role. Um, but you know, it's not totally unheard of, you have people who have been with the president for many, many years now. Uh, not everybody stays the entirety of every term. We know that is specifically so with uh, press secretaries and anybody on communication staff. So, Steven Cheung heading on to a new endeavor. We'll send it back to you. [1:55] Okay, we wish him well. Alexandria Hoff live at the White House on that for us. John?",
+ "publico": {
+  "que_dispara": "El anuncio de la salida del director de comunicaciones de la Casa Blanca y los constantes cambios en el equipo.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Simpatizantes conservadores e independientes",
+    "que_los_enoja": "La inestabilidad en los cargos y la posibilidad de que funcionarios se alejen para evitar consecuencias legales o escándalos.",
+    "nivel": 7
+   }
+  ],
+  "que_contestan_los_rivales": "No hay presencia de contraataque demócrata en los comentarios principales, solo burlas y críticas de usuarios opositores.",
+  "pelea": "Críticas a la gestión de personal de la administración versus burlas sobre el aspecto físico del funcionario.",
+  "palabras_del_publico": [
+   "The rats are jumping ship",
+   "Humpty Dumpty",
+   "Only the best people",
+   "Good riddance"
+  ],
+  "que_se_compartte": "El clip de la renuncia y los comentarios sarcásticos sobre los cambios en el gabinete.",
+  "humor": "Comparaciones burlasas del físico del funcionario con personajes de películas, luchadores de sumo o figuras animadas."
+ },
+ "miniatura": {
+  "texto": "BREAKING",
+  "palabras": 1,
+  "cara": "Steven Cheung con expresión seria y gafas en primer plano",
+  "encuadre": "Plano medio corto frontal",
+  "colores": [
+   "Rojo",
+   "Blanco",
+   "Negro",
+   "Azul"
+  ],
+  "recursos": [
+   "Caja de texto roja con la palabra BREAKING",
+   "Logotipo oficial de Fox News Channel"
+  ],
+  "por_que_hace_tocar": "Genera curiosidad e intriga inmediata sobre la salida de una figura prominente de la administración asociada a un escándalo o cambio drástico."
+ },
+ "id": "Y1g2DKDZmRU",
+ "canal": "Fox News",
+ "canal_id": "UCXIJgqnII2ZOINSWNOGFThA",
+ "bando": "afin",
+ "titulo": "BREAKING: Another shakeup at the Trump White House",
+ "fecha": "2026-12-08T19:54:37Z",
+ "vistas": 517512,
+ "likes": 2828,
+ "comentarios": 1107,
+ "dur": 128,
+ "formato": "corto",
+ "x": 9.43,
+ "x_debate": 0.57,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=Y1g2DKDZmRU",
+ "analizado": "2026-12-13T03:46:36-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}
