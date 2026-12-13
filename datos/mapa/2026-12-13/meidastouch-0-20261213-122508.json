@@ -1,0 +1,43 @@
+{
+"id": "meidastouch-0-20261213-122508",
+"fecha": "2026-12-13T12:25:08-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 13, 2026",
+"resumen": "MeidasTouch hosts rant about Trump and world leaders at the G20, claiming international trade deals like the Canada-India pact bypass the US because of Trump's trade policies.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "Global leaders are making trade agreements without the US due to Trump's unpredictable policies.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"110 billones de dólares"
+]
+}
+],
+"momentos": [
+{
+"inicio": "03:35",
+"fin": "03:47",
+"quien": "the host",
+"cita": "Trump no hace interés gratuito. Trump hace estos tratos extorsionistas donde impone tarifas de 25% y intenta desvanecerlos, por lo que ninguna de estas tratos nunca se detienen.",
+"tipo": "outrage",
+"tema": "Trump tariffs and trade deals",
+"por_que_explota": "Triggers conservatives who support America First tariffs as a strong negotiation tool against unfair globalist trade.",
+"respuesta_posible": "Tariffs put America First, not globalist committees giving away our leverage!",
+"nota": 7,
+"linea": 7,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 215.0,
+"fin_s": 227.0,
+"clip": "clip-meidastouch-0-20261213-1225-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

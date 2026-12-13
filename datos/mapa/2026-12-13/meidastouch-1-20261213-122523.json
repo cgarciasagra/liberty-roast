@@ -1,0 +1,43 @@
+{
+"id": "meidastouch-1-20261213-122523",
+"fecha": "2026-12-13T12:25:23-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 13, 2026",
+"resumen": "A MeidasTouch podcast host vents against Donald Trump's foreign policy regarding Saudi Arabia, China's trade surplus, and international conservative leaders, pushing left-wing talking points.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "Trump's foreign policy is destabilizing allies like Saudi Arabia and failing against China.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"China's trade surplus jumped 92 billion year over year"
+]
+}
+],
+"momentos": [
+{
+"inicio": "01:19",
+"fin": "01:22",
+"quien": "the host",
+"cita": "The Trump regime really throwing them under the bus.",
+"tipo": "jab",
+"tema": "Trump administration foreign policy in Saudi Arabia",
+"por_que_explota": "Uses biased progressive framing against Trump's Middle East strategy, triggering conservative pushback.",
+"respuesta_posible": "Another day of left-wing media crying because Trump actually puts America First instead of funding endless foreign quagmires.",
+"nota": 7,
+"linea": 8,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 79.0,
+"fin_s": 82.0,
+"clip": "clip-meidastouch-1-20261213-1225-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
