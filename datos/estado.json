@@ -4652,6 +4652,414 @@
     }
    ],
    "issue": 42
+  },
+  "20261213-074404-taxing-earners-at-nearly-sixty": {
+   "id": "20261213-074404-taxing-earners-at-nearly-sixty",
+   "estado": "muestra",
+   "creado": "2026-12-13T08:11:42-03:00",
+   "programado": "2026-12-13T07:47:03-03:00",
+   "hora": "07:42",
+   "noticia": {
+    "id": "fx-taxing-earners-at-nearly-sixty-percent-p",
+    "titulo": "Mamdani's NYC Utopia: The 60 Percent Tax Trap",
+    "fuente": "The Clay Travis and Buck Sexton Show, podcast",
+    "fuentes": [
+     "The Clay Travis and Buck Sexton Show, podcast"
+    ],
+    "link": "",
+    "tema": "High taxes in New York City"
+   },
+   "guion": {
+    "formato": "pausa_rebate",
+    "estructura": "receipt-smackdown",
+    "fuente_id": "M4",
+    "noticia": null,
+    "tesis": "Taxing earners at nearly sixty percent proves progressive politicians view your entire salary as public property.",
+    "argumentos": [
+     "The Wall Street Journal confirms that New York City high earners face combined marginal tax rates approaching sixty percent.",
+     "Seizing three out of every five dollars earned is not public funding, it is a hostile takeover of personal paychecks."
+    ],
+    "datos_usados": [
+     "Tax rate for high earners in New York City approaches 60 percent",
+     "City, state, and federal government combined take three of every five dollars"
+    ],
+    "personas": [
+     "zohran-mamdani"
+    ],
+    "beats": [
+     {
+      "visual": "gancho",
+      "voz": "Mamdani's progressive policies just pushed New York taxes to sixty percent.",
+      "pantalla": "MAMDANI'S 60% TAX TRAP",
+      "acentos": [
+       "60% TAX"
+      ],
+      "etiqueta": "THE RECEIPT",
+      "actuacion": "deadpan, sharp start, zero hesitation",
+      "imagen": {
+       "persona": "zohran-mamdani",
+       "lugar": "new york city skyline at dusk"
+      }
+     },
+     {
+      "visual": "frase",
+      "voz": "On The Clay Travis and Buck Sexton Show podcast, they broke down the brutal Wall Street Journal report revealing what happens when socialist politicians treat your paycheck like public property.",
+      "pantalla": "THE WSJ RECEIPT",
+      "acentos": [
+       "WALL STREET JOURNAL"
+      ],
+      "actuacion": "incredulous, fast-paced build up",
+      "imagen": {
+       "escena": "studio microphone on a wooden desk",
+       "objeto": "studio microphone"
+      }
+     },
+     {
+      "visual": "clip",
+      "clip": "clip-the-clay-travis-and--0-20261212-1221-0",
+      "tramo": "1-3",
+      "pantalla": "TAKING 3 OF EVERY $5",
+      "texto_parte": "The Wall Street Journal says, if you are in New York City now, your tax rate, if you are a high earning worker, can now approach. I couldn't believe this was real. Sixty percent. That is three of every five dollars you make is now going to the city, the state or the federal government.",
+      "_corte": [
+       58.02,
+       80.38
+      ],
+      "_nombrados": [
+       [
+        12.69,
+        "nombre:The Wall"
+       ],
+       [
+        12.79,
+        "nombre:Wall Street"
+       ]
+      ],
+      "voz": "«TAKING 3 OF EVERY $5»"
+     },
+     {
+      "visual": "dato",
+      "voz": "Three out of every five dollars earned going straight into the pockets of the state.",
+      "dato": {
+       "valor": "60%",
+       "label": "Combined NYC tax rate",
+       "fuente": "The Wall Street Journal"
+      },
+      "actuacion": "dry disbelief, letting the number sting",
+      "imagen": {
+       "escena": "empty leather wallet resting on a dark granite countertop",
+       "objeto": "empty wallet"
+      }
+     },
+     {
+      "visual": "golpe",
+      "voz": "That is not taxation. That is a hostile takeover of your paycheck. Progressive politicians honestly believe you work for them, while sensible leaders like Trump prove cutting taxes actually builds an economy.",
+      "pantalla": "HOSTILE TAKEOVER OF PAYCHECKS",
+      "sello": "ROASTED",
+      "actuacion": "biting, confident punchline delivery",
+      "imagen": {
+       "persona": "donald-trump",
+       "lugar": "modern corporate boardroom with large glass windows"
+      }
+     },
+     {
+      "visual": "cierre",
+      "voz": "If the government confiscates sixty percent of your labor, who actually owns your life? You or the bureaucracy?",
+      "pantalla": "WHO OWNS YOUR WORK",
+      "actuacion": "smug grin, lingering open trap question",
+      "imagen": {
+       "escena": "heavy steel chains resting on a sterile concrete floor",
+       "objeto": "steel chains"
+      }
+     }
+    ],
+    "portada": {
+     "texto": "60% TAX TAKEOVER",
+     "acento": "TAKEOVER",
+     "arriba": "luxurious high-rise Manhattan apartment overlooking Central Park skyline",
+     "tachado": "confiscated weekly paycheck"
+    },
+    "caption": "New York City's combined tax rate approaches sixty percent for high earners. That's not taxation, that's a hostile takeover of your paycheck.",
+    "hashtags": [
+     "#NewYorkTaxes",
+     "#TaxCuts",
+     "#FiscalInsanity",
+     "#RoastedByLiberty"
+    ],
+    "titulo_youtube": "Mamdani's NYC Utopia: The 60 Percent Tax Trap",
+    "postura": {
+     "puntaje": 9.0,
+     "contra": "progressive politicians"
+    },
+    "angulo": {
+     "blanco": "progressive politicians",
+     "hecho": "Tax rate for high earners in New York City approaches 60 percent",
+     "chicana": "That's not taxation, that's a hostile takeover of your paycheck.",
+     "tesis": "Taxing earners at nearly sixty percent proves big government views your entire salary as public property."
+    },
+    "pos_clip": "medio",
+    "_v2": true
+   },
+   "estilo": {
+    "formato": "pausa_rebate",
+    "tono": "receipt-smackdown",
+    "motor": "v2",
+    "idea": {
+     "formato": "pausa_rebate",
+     "estructura": "receipt-smackdown",
+     "fuente": "M4",
+     "clip": "clip-the-clay-travis-and--0-20261212-1221-0",
+     "gancho_voz": "Three of every five dollars you make. Gone.",
+     "gancho_pantalla": "60 PERCENT TAX RATE",
+     "conflicto": "The Wall Street Journal reveals that high-earning workers in New York City now face a staggering tax rate approaching sixty percent.",
+     "giro": "And progressive politicians still stand behind microphones claiming they are only taxing the rich.",
+     "remate": "When the government takes three out of five dollars, you're not a taxpayer. You're an employee of the state.",
+     "por_que_comentan_los_rivales": "The left will argue that punishing high earners funds essential municipal services and social safety nets.",
+     "por_que_comparten_los_propios": "Working-class independents and taxpayers will share this to highlight why people are fleeing blue states in droves.",
+     "datos": [
+      "Tax rate for high earners in New York City approaches 60 percent",
+      "City, state, and federal government combined take three of every five dollars"
+     ]
+    },
+    "jefe": {
+     "puntajes": [
+      {
+       "i": 0,
+       "total": 67,
+       "motivo": "Stop_scroll: 8, edge: 7, clarity_3s: 7, novelty: 7, rival_comments: 6, shares: 7, backed: 7. Good premise on USDA waste, but a bit vague on the exact bureaucrat name."
+      },
+      {
+       "i": 1,
+       "total": 85,
+       "motivo": "Stop_scroll: 9, edge: 9, clarity_3s: 9, novelty: 8, rival_comments: 8, shares: 9, backed: 8. Excellent punchy hook with the 60% tax rate in NYC, high engagement and direct hit on blue state policy."
+      },
+      {
+       "i": 2,
+       "total": 73,
+       "motivo": "Stop_scroll: 8, edge: 8, clarity_3s: 8, novelty: 7, rival_comments: 7, shares: 8, backed: 8. Strong Marco Rubio clip focus, but foreign aid has been touched on before."
+      },
+      {
+       "i": 3,
+       "total": 45,
+       "motivo": "Stop_scroll: 5, edge: 4, clarity_3s: 6, novelty: 4, rival_comments: 4, shares: 4, backed: 8. Too meta about a radio caller argument, weak edge."
+      },
+      {
+       "i": 4,
+       "total": 68,
+       "motivo": "Stop_scroll: 7, edge: 7, clarity_3s: 7, novelty: 7, rival_comments: 7, shares: 7, backed: 8. Decent hit on Ayanna Pressley and Don Lemon, but a bit similar to previous Pressley angles."
+      },
+      {
+       "i": 5,
+       "total": 41,
+       "motivo": "Stop_scroll: 5, edge: 5, clarity_3s: 7, novelty: 2, rival_comments: 5, shares: 5, backed: 9. Violates the prohibition on repeating Biden inflation stats already used in previous reels."
+      }
+     ],
+     "elegida": 1,
+     "gancho_voz_mejorado": "New York City's tax rate just hit sixty percent.",
+     "gancho_pantalla_mejorado": "60 PERCENT TAX RATE",
+     "notas_para_el_guionista": "Use the Wall Street Journal data on NYC high earners facing a combined 60 percent tax rate. Show high-end Manhattan apartments and hardworking citizens looking at paystubs. Frame it as the ultimate blue-state exodus incentive."
+    }
+   },
+   "motor_guion": "gemini-3.7-flash",
+   "voz": "gemini:Alnilam",
+   "tema_visual": "v2",
+   "duracion": 57.77,
+   "potencial": null,
+   "caption": "New York City's combined tax rate approaches sixty percent for high earners. That's not taxation, that's a hostile takeover of your paycheck.\n\n📰 Source: The Clay Travis and Buck Sexton Show, podcast\n🎧 Audio: The Clay Travis and Buck Sexton Show, podcast · Dec 12, 2026\n\n#NewYorkTaxes #TaxCuts #FiscalInsanity #Trump #RoastedByLiberty",
+   "titulo_youtube": "Mamdani's NYC Utopia: The 60 Percent Tax Trap",
+   "trial": true,
+   "musica": "energy.mp3",
+   "brazos": [
+    [
+     "formato",
+     "pausa_rebate"
+    ],
+    [
+     "hora",
+     "07:42"
+    ],
+    [
+     "voz",
+     "gemini:Alnilam"
+    ],
+    [
+     "estructura",
+     "receipt-smackdown"
+    ],
+    [
+     "pos_clip",
+     "medio"
+    ],
+    [
+     "hablante",
+     "conductor"
+    ],
+    [
+     "duracion",
+     "largo"
+    ],
+    [
+     "motor",
+     "v2"
+    ]
+   ],
+   "prueba": false,
+   "portada": true,
+   "ranking_clips": [
+    {
+     "id": "clip-the-sean-hannity-sho-0-20261212-0043-0",
+     "puntaje": 10.5,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -1.0,
+     "rinde": 0.0,
+     "quien": 0.0,
+     "linea": 0.5,
+     "cruce": 1.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "conductor",
+     "quien_nombre": "",
+     "linea_ia": 9,
+     "horas": 34.1
+    },
+    {
+     "id": "clip-breaking-points-1-20261211-1827-0",
+     "puntaje": 10.5,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -1.5,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Thomas Massie",
+     "linea_ia": 8,
+     "horas": 41.2
+    },
+    {
+     "id": "clip-breaking-points-2-20261211-1827-0",
+     "puntaje": 10.5,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -1.5,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Thomas Massie",
+     "linea_ia": 8,
+     "horas": 41.2
+    },
+    {
+     "id": "clip-the-jim-acosta-show-0-20261213-0057-0",
+     "puntaje": 10.5,
+     "elegido": false,
+     "nota": 9.0,
+     "antiguedad": -0.5,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Mark Kelly",
+     "linea_ia": 10,
+     "horas": 13.2
+    },
+    {
+     "id": "clip-the-don-lemon-show-0-20261212-1220-0",
+     "puntaje": 10.5,
+     "elegido": false,
+     "nota": 9.0,
+     "antiguedad": -0.5,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Ayanna Pressley",
+     "linea_ia": 10,
+     "horas": 19.7
+    },
+    {
+     "id": "clip-the-don-lemon-show-0-20261212-1220-1",
+     "puntaje": 10.5,
+     "elegido": false,
+     "nota": 9.0,
+     "antiguedad": -0.5,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Ayanna Pressley",
+     "linea_ia": 8,
+     "horas": 19.7
+    },
+    {
+     "id": "clip-the-sean-hannity-sho-0-20261212-0044-0",
+     "puntaje": 10.0,
+     "elegido": false,
+     "nota": 9.0,
+     "antiguedad": -1.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Marco Rubio",
+     "linea_ia": 8,
+     "horas": 34.1
+    },
+    {
+     "id": "clip-the-sean-hannity-sho-0-20261212-0044-1",
+     "puntaje": 10.0,
+     "elegido": false,
+     "nota": 9.0,
+     "antiguedad": -1.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Marco Rubio",
+     "linea_ia": 8,
+     "horas": 34.1
+    },
+    {
+     "id": "clip-the-clay-travis-and--0-20261212-1221-0",
+     "puntaje": 9.5,
+     "elegido": true,
+     "nota": 10.0,
+     "antiguedad": -0.5,
+     "rinde": 0.0,
+     "quien": 0.0,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": -0.5,
+     "domada": 0.0,
+     "quien_tipo": "conductor",
+     "quien_nombre": "",
+     "linea_ia": 8,
+     "horas": 19.7
+    }
+   ],
+   "issue": 44
   }
  },
  "brazos": {
@@ -4725,7 +5133,7 @@
    "largo": {
     "ok": 1.7203000000000002,
     "mal": 3.2797,
-    "usos": 10,
+    "usos": 11,
     "sembrado": true
    }
   },
@@ -4834,7 +5242,7 @@
    "gemini:Alnilam": {
     "ok": 0.1361,
     "mal": 0.2639,
-    "usos": 7
+    "usos": 8
    }
   },
   "tema": {
@@ -4883,7 +5291,7 @@
    "10:00": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 3
+    "usos": 4
    }
   },
   "angulo": {
@@ -4930,7 +5338,7 @@
    "pausa_rebate": {
     "ok": 0.068,
     "mal": 0.132,
-    "usos": 2
+    "usos": 3
    },
    "refuerzo": {
     "ok": 0.0,
@@ -5007,7 +5415,7 @@
    "v2": {
     "ok": 0.068,
     "mal": 0.132,
-    "usos": 7
+    "usos": 8
    }
   },
   "estructura": {
@@ -5238,6 +5646,90 @@
     "mal": 0.0,
     "usos": 1,
     "sembrado": true
+   },
+   "receipt-smackdown": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 1,
+    "sembrado": true
+   },
+   "hearing-grill-perjury": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "absurdist-cultural-satire": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "overdue-justice-reckoning": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "slack-jawed-narrative-crash": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "mask-slip-before-after": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "organic-bluecollar-rant": {
+    "ok": 3.066666666666667,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "socratic-street-roast": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "elite-hypocrisy-shakedown": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "surveillance-state-whistleblower": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "leaked-talking-points": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "campus-qna-clapback": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "unhinged-self-own-stare": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "sports-style-blowout-celebration": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
    }
   },
   "placa_fondo": {
@@ -5263,7 +5755,7 @@
    "medio": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 4
+    "usos": 5
    },
    "cierre": {
     "ok": 0.0,
@@ -5276,6 +5768,11 @@
     "ok": 0.0,
     "mal": 0.0,
     "usos": 4
+   },
+   "conductor": {
+    "ok": 0.0,
+    "mal": 0.0,
+    "usos": 1
    }
   }
  },
