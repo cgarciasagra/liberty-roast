@@ -108171,7 +108171,11 @@
   ],
   "_tramos_max": 8.5,
   "linea": 7,
-  "cruce": false
+  "cruce": false,
+  "video_estado": "sin_video",
+  "video_motivo": "la radio no tiene canal de YouTube habilitado en config.json",
+  "video_revisado": "2026-12-13T03:35:31-03:00",
+  "falta_video": false
  },
  "clip-meidastouch-0-20261212-1822-1": {
   "archivo": "clips/_auto/clip-meidastouch-0-20261212-1822-1.mp3",
@@ -108430,7 +108434,11 @@
   "licencia": "fragmento breve con comentario",
   "mapa": "meidastouch-0-20261212-182240",
   "linea": 6,
-  "cruce": false
+  "cruce": false,
+  "video_estado": "sin_video",
+  "video_motivo": "la radio no tiene canal de YouTube habilitado en config.json",
+  "video_revisado": "2026-12-13T03:35:32-03:00",
+  "falta_video": false
  },
  "clip-meidastouch-0-20261212-1823-0": {
   "archivo": "clips/_auto/clip-meidastouch-0-20261212-1823-0.mp3",
@@ -108764,7 +108772,11 @@
   "licencia": "fragmento breve con comentario",
   "mapa": "meidastouch-0-20261212-182311",
   "linea": 8,
-  "cruce": false
+  "cruce": false,
+  "video_estado": "sin_video",
+  "video_motivo": "la radio no tiene canal de YouTube habilitado en config.json",
+  "video_revisado": "2026-12-13T03:35:32-03:00",
+  "falta_video": false
  },
  "clip-meidastouch-0-20261212-1823-1": {
   "archivo": "clips/_auto/clip-meidastouch-0-20261212-1823-1.mp3",
@@ -111766,7 +111778,11 @@
   ],
   "_tramos_max": 8.5,
   "linea": 8,
-  "cruce": false
+  "cruce": false,
+  "video_estado": "sin_video",
+  "video_motivo": "la radio no tiene canal de YouTube habilitado en config.json",
+  "video_revisado": "2026-12-13T03:35:31-03:00",
+  "falta_video": false
  },
  "clip-the-clay-travis-and--1-20261212-1823-1": {
   "archivo": "clips/_auto/clip-the-clay-travis-and--1-20261212-1823-1.mp3",
@@ -112852,7 +112868,11 @@
   ],
   "_tramos_max": 8.5,
   "linea": 7,
-  "cruce": false
+  "cruce": false,
+  "video_estado": "sin_video",
+  "video_motivo": "la radio no tiene canal de YouTube habilitado en config.json",
+  "video_revisado": "2026-12-13T03:35:32-03:00",
+  "falta_video": false
  },
  "clip-the-clay-travis-and--0-20261212-1825-1": {
   "archivo": "clips/_auto/clip-the-clay-travis-and--0-20261212-1825-1.mp3",
@@ -113599,7 +113619,11 @@
   ],
   "_tramos_max": 8.5,
   "linea": 8,
-  "cruce": false
+  "cruce": false,
+  "video_estado": "sin_video",
+  "video_motivo": "la radio no tiene canal de YouTube habilitado en config.json",
+  "video_revisado": "2026-12-13T03:35:32-03:00",
+  "falta_video": false
  },
  "clip-the-clay-travis-and--1-20261212-1825-1": {
   "archivo": "clips/_auto/clip-the-clay-travis-and--1-20261212-1825-1.mp3",
@@ -114438,7 +114462,11 @@
     "texto": "citizens, or just being in a place. People are fed up with it."
    }
   ],
-  "_tramos_max": 8.5
+  "_tramos_max": 8.5,
+  "video_estado": "sin_video",
+  "video_motivo": "la radio no tiene canal de YouTube habilitado en config.json",
+  "video_revisado": "2026-12-13T03:35:30-03:00",
+  "falta_video": false
  },
  "clip-the-jim-acosta-show-0-20261213-0058-1": {
   "archivo": "clips/_auto/clip-the-jim-acosta-show-0-20261213-0058-1.mp3",
@@ -114666,6 +114694,10 @@
     "texto": "derechos de los americanos"
    }
   ],
-  "_tramos_max": 8.5
+  "_tramos_max": 8.5,
+  "video_estado": "sin_video",
+  "video_motivo": "la radio no tiene canal de YouTube habilitado en config.json",
+  "video_revisado": "2026-12-13T03:35:31-03:00",
+  "falta_video": false
  }
 }
