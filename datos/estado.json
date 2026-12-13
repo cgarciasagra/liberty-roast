@@ -3514,6 +3514,373 @@
     }
    ],
    "issue": 37
+  },
+  "20261213-004736-representative-ayanna-pressley": {
+   "id": "20261213-004736-representative-ayanna-pressley",
+   "estado": "muestra",
+   "creado": "2026-12-13T00:58:30-03:00",
+   "programado": "2026-12-13T00:49:20-03:00",
+   "hora": "00:44",
+   "noticia": {
+    "id": "fx-representative-ayanna-pressley-discussed",
+    "titulo": "Ayanna Pressley Discusses ICE Funding on The Don Lemon Show",
+    "fuente": "The Don Lemon Show, podcast",
+    "fuentes": [
+     "The Don Lemon Show, podcast"
+    ],
+    "link": "",
+    "tema": "Call to abolish and defund ICE"
+   },
+   "guion": {
+    "formato": "pausa_rebate",
+    "estructura": "arrinconada-audiencia-congreso",
+    "fuente_id": "M8",
+    "noticia": null,
+    "tesis": "Representative Ayanna Pressley discussed federal immigration policy on The Don Lemon Show, highlighting ongoing congressional debates over funding for enforcement agencies.",
+    "argumentos": [
+     "Representative Ayanna Pressley stated on The Don Lemon Show that she opposes increased funding for ICE and maintains her platform regarding agency restructuring.",
+     "Supporters of immigration enforcement argue that maintaining resources for ICE is necessary for border security and enforcing federal law."
+    ],
+    "datos_usados": [
+     "Ayanna Pressley statement on The Don Lemon Show regarding her platform since 2018 to abolish ICE"
+    ],
+    "personas": [
+     "ayanna-pressley"
+    ],
+    "beats": [
+     {
+      "visual": "gancho",
+      "voz": "Federal immigration policy continues to spark debate over agency funding priorities.",
+      "pantalla": "PRESSLEY: Federal Immigration Debate Continues",
+      "acentos": [
+       "Immigration",
+       "Debate"
+      ],
+      "etiqueta": "THEY SAID IT LIVE",
+      "actuacion": "direct, steady, objective",
+      "imagen": {
+       "persona": "ayanna-pressley",
+       "lugar": "capitol hill hearing room backdrop"
+      }
+     },
+     {
+      "visual": "frase",
+      "voz": "Discussions surrounding border enforcement and interior oversight have prompted divided viewpoints across Capitol Hill, with lawmakers debating whether federal funding should expand enforcement operations or focus on systemic reform.",
+      "pantalla": "Funding and Enforcement Debates",
+      "acentos": [
+       "Funding"
+      ],
+      "actuacion": "informative, measured",
+      "imagen": {
+       "escena": "united states capitol exterior during daytime"
+      }
+     },
+     {
+      "visual": "frase",
+      "voz": "Appearing on The Don Lemon Show, Representative Ayanna Pressley reiterated her position regarding federal agency funding.",
+      "pantalla": "Pressley on Don Lemon Show",
+      "acentos": [
+       "Ayanna Pressley"
+      ],
+      "actuacion": "clear, introductory",
+      "imagen": {
+       "persona": "ayanna-pressley",
+       "lugar": "broadcast studio setting"
+      }
+     },
+     {
+      "visual": "clip",
+      "clip": "clip-the-don-lemon-show-0-20261212-1220-0",
+      "tramo": "1-2",
+      "pantalla": "Pressley Discusses ICE Platform",
+      "texto_parte": "I'll never support, you know, plus ups for ICE funding. I mean, just to be clear, I've been in Congress now since 2018. I ran on a platform in 2018 to abolish ICE.",
+      "_corte": [
+       0.48,
+       11.98
+      ],
+      "_nombrados": [],
+      "voz": "«Pressley Discusses ICE Platform»"
+     },
+     {
+      "visual": "golpe",
+      "voz": "While critics argue that restricting agency resources weakens border security, supporters maintain that reallocating funding protects civil liberties and ensures humanitarian oversight.",
+      "pantalla": "Security Versus Agency Reform",
+      "sello": "PERSPECTIVES",
+      "actuacion": "balanced, firm",
+      "imagen": {
+       "escena": "federal law enforcement administrative building facade"
+      }
+     },
+     {
+      "visual": "cierre",
+      "voz": "The ongoing dialogue reflects contrasting approaches to balancing national security requirements with calls for civil rights protections in immigration administration.",
+      "pantalla": "Balancing Security and Rights",
+      "actuacion": "thoughtful, neutral",
+      "imagen": {
+       "escena": "legislative hall corridor in washington"
+      }
+     }
+    ],
+    "portada": {
+     "texto": "PRESSLEY REVISITS ICE DEBATE",
+     "acento": "ICE",
+     "arriba": "capitol hill committee room interior",
+     "tachado": ""
+    },
+    "caption": "Representative Ayanna Pressley addressed immigration enforcement funding during an interview on The Don Lemon Show, reflecting broader debates in Congress over federal priorities.",
+    "hashtags": [
+     "#Congress",
+     "#Immigration",
+     "#FederalPolicy",
+     "#Politics"
+    ],
+    "titulo_youtube": "Ayanna Pressley Discusses ICE Funding on The Don Lemon Show",
+    "pos_clip": "medio",
+    "_v2": true
+   },
+   "estilo": {
+    "formato": "pausa_rebate",
+    "tono": "arrinconada-audiencia-congreso",
+    "motor": "v2",
+    "idea": {
+     "formato": "pausa_rebate",
+     "estructura": "arrinconada-audiencia-congreso",
+     "fuente": "M8",
+     "clip": "clip-the-don-lemon-show-0-20261212-1220-0",
+     "gancho_voz": "Ayanna Pressley says she still wants to completely abolish ICE.",
+     "gancho_pantalla": "Abolish ICE right now",
+     "conflicto": "Ayanna Pressley doubles down on her radical platform to defund federal immigration enforcement entirely.",
+     "giro": "Hold on. While cities struggle with open borders, progressive politicians are still running on getting rid of the police at the border.",
+     "remate": "Defunding border security is not compassion, it is national surrender.",
+     "por_que_comentan_los_rivales": "Open-border advocates will defend her statement as true progressive reform for immigrant rights.",
+     "por_que_comparten_los_propios": "Border security voters will share it to show exactly why American cities are dealing with an unending public safety crisis.",
+     "datos": [
+      "Ayanna Pressley in The Don Lemon Show, podcast"
+     ]
+    },
+    "jefe": {
+     "puntajes": [
+      {
+       "i": 0,
+       "total": 65,
+       "motivo": "Stop scroll 7, clarity 8, novelty 7, rival comments 6, shares 7, edge 7, backed 5. Fails backed threshold because Don Lemon's hair slip is trivial and lacks a verifiable official data source or robust hard fact to anchor the roast."
+      },
+      {
+       "i": 1,
+       "total": 73,
+       "motivo": "Stop scroll 8, clarity 8, novelty 8, rival comments 7, shares 8, edge 8, backed 7. Good punchy roast on congressional age limits, but slightly repetitive with our previous Massie piece on Breaking Points."
+      },
+      {
+       "i": 2,
+       "total": 62,
+       "motivo": "Stop scroll 6, clarity 7, novelty 8, rival comments 6, shares 6, edge 6, backed 8. Farm bankruptcies are solid data, but the hook lacks immediate thumb-stopping conflict."
+      },
+      {
+       "i": 3,
+       "total": 86,
+       "motivo": "Stop scroll 9, clarity 9, novelty 9, rival comments 9, shares 9, edge 9, backed 8. Excellent engagement potential, hits a major progressive nerve on border security with Ayanna Pressley's own words."
+      },
+      {
+       "i": 4,
+       "total": 63,
+       "motivo": "Stop scroll 6, clarity 7, novelty 5, rival comments 6, shares 7, edge 7, backed 8. The 21.4 percent inflation figure was already used in our December 10 reel, violating our novelty rule against repeating stats."
+      },
+      {
+       "i": 5,
+       "total": 65,
+       "motivo": "Stop scroll 7, clarity 7, novelty 7, rival comments 6, shares 6, edge 7, backed 7. Too vague on internal DC leaks without a sharp, undeniable statistical fact."
+      }
+     ],
+     "elegida": 3,
+     "gancho_voz_mejorado": "Ayanna Pressley still wants to completely abolish ICE while cities drown in the border crisis.",
+     "gancho_pantalla": "Abolish ICE right now",
+     "notas_para_el_guionista": "Use the real video clip of Ayanna Pressley speaking on The Don Lemon Show. Cut immediately to hyperrealistic B-roll of overcrowded city streets and border security agents dealing with logistical chaos. End with a crisp punchline exposing progressive priorities."
+    }
+   },
+   "motor_guion": "gemini-3.7-flash",
+   "voz": "gemini:Alnilam",
+   "tema_visual": "v2",
+   "duracion": 53.86,
+   "potencial": null,
+   "caption": "Representative Ayanna Pressley addressed immigration enforcement funding during an interview on The Don Lemon Show, reflecting broader debates in Congress over federal priorities.\n\n📰 Source: The Don Lemon Show, podcast\n🎧 Audio: The Don Lemon Show, podcast · Dec 12, 2026\n\n#Congress #Immigration #FederalPolicy #Trump #RoastedByLiberty",
+   "titulo_youtube": "Ayanna Pressley Discusses ICE Funding on The Don Lemon Show",
+   "trial": true,
+   "musica": "sidewalk-sway.mp3",
+   "brazos": [
+    [
+     "formato",
+     "pausa_rebate"
+    ],
+    [
+     "hora",
+     "00:44"
+    ],
+    [
+     "voz",
+     "gemini:Alnilam"
+    ],
+    [
+     "estructura",
+     "arrinconada-audiencia-congreso"
+    ],
+    [
+     "pos_clip",
+     "medio"
+    ],
+    [
+     "hablante",
+     "figura"
+    ],
+    [
+     "duracion",
+     "largo"
+    ],
+    [
+     "motor",
+     "v2"
+    ]
+   ],
+   "prueba": false,
+   "portada": true,
+   "ranking_clips": [
+    {
+     "id": "clip-the-don-lemon-show-2-20261212-0044-0",
+     "puntaje": 10.5,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -1.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.0,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Don Lemon",
+     "linea_ia": null,
+     "horas": 29.8
+    },
+    {
+     "id": "clip-breaking-points-1-20261211-1827-0",
+     "puntaje": 10.5,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -1.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.0,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Thomas Massie",
+     "linea_ia": null,
+     "horas": 34.3
+    },
+    {
+     "id": "clip-breaking-points-2-20261211-1827-0",
+     "puntaje": 10.5,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -1.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.0,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Thomas Massie",
+     "linea_ia": null,
+     "horas": 34.3
+    },
+    {
+     "id": "clip-meidastouch-0-20261212-1822-0",
+     "puntaje": 10.0,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -0.0,
+     "rinde": 0.0,
+     "quien": 0.0,
+     "linea": 0.0,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "conductor",
+     "quien_nombre": "",
+     "linea_ia": null,
+     "horas": 8.8
+    },
+    {
+     "id": "clip-the-bulwark-podcast-0-20261212-1822-0",
+     "puntaje": 10.0,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -0.0,
+     "rinde": 0.0,
+     "quien": 0.0,
+     "linea": 0.0,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "conductor",
+     "quien_nombre": "",
+     "linea_ia": null,
+     "horas": 10.2
+    },
+    {
+     "id": "clip-the-don-lemon-show-0-20261212-1220-0",
+     "puntaje": 10.0,
+     "elegido": true,
+     "nota": 9.0,
+     "antiguedad": -0.5,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.0,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Ayanna Pressley",
+     "linea_ia": null,
+     "horas": 12.8
+    },
+    {
+     "id": "clip-the-don-lemon-show-0-20261212-1220-1",
+     "puntaje": 10.0,
+     "elegido": false,
+     "nota": 9.0,
+     "antiguedad": -0.5,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.0,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Ayanna Pressley",
+     "linea_ia": null,
+     "horas": 12.8
+    },
+    {
+     "id": "clip-the-daily-new-york-t-0-20261212-1220-0",
+     "puntaje": 10.0,
+     "elegido": false,
+     "nota": 9.0,
+     "antiguedad": -0.5,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.0,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Sarah Huckabee Sanders",
+     "linea_ia": null,
+     "horas": 16.8
+    }
+   ],
+   "issue": 38
   }
  },
  "brazos": {
@@ -3575,7 +3942,7 @@
    "largo": {
     "ok": 4.6631,
     "mal": 3.3368999999999995,
-    "usos": 6,
+    "usos": 7,
     "sembrado": true
    },
    "extendido": {
@@ -3702,7 +4069,7 @@
    "gemini:Alnilam": {
     "ok": 0.171,
     "mal": 0.229,
-    "usos": 4
+    "usos": 5
    }
   },
   "tema": {
@@ -3786,7 +4153,7 @@
    "23:30": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    }
   },
   "angulo": {
@@ -3833,7 +4200,7 @@
    "pausa_rebate": {
     "ok": 0.0855,
     "mal": 0.1145,
-    "usos": 1
+    "usos": 2
    },
    "refuerzo": {
     "ok": 0.0,
@@ -3895,7 +4262,7 @@
    "v2": {
     "ok": 0.0855,
     "mal": 0.1145,
-    "usos": 4
+    "usos": 5
    }
   },
   "estructura": {
@@ -4054,6 +4421,78 @@
     "mal": 0.0,
     "usos": 0,
     "sembrado": true
+   },
+   "meme-split-contraste": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "arrinconada-audiencia-congreso": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 1,
+    "sembrado": true
+   },
+   "alerta-justicia-inminente": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "roast-corporativo-desconectado": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "man-on-the-street-mayeutica": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "desarme-en-un-renglon": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "revelacion-exclusiva-vestuario": {
+    "ok": 3.6133333333333333,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "relato-triunfal-vs-grafico": {
+    "ok": 3.733333333333333,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "hipocresia-de-celebridad": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "crash-out-en-debate": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "bodycam-sentido-comun": {
+    "ok": 4.0,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
+   },
+   "monologo-visceral-desahogo": {
+    "ok": 3.5033333333333334,
+    "mal": 0.0,
+    "usos": 0,
+    "sembrado": true
    }
   },
   "placa_fondo": {
@@ -4079,7 +4518,7 @@
    "medio": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    },
    "cierre": {
     "ok": 0.0,
@@ -4091,7 +4530,7 @@
    "figura": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1
+    "usos": 2
    }
   }
  },
