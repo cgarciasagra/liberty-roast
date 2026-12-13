@@ -1,6 +1,6 @@
-# Lo que aprendió Roasted by Liberty
+# Lo que aprendió Vara Libertaria
 
-_Actualizado: 12/12/2026 20:47_
+_Actualizado: 13/12/2026 03:53_
 
 **Reels publicados:** 8 · **Reels por día ahora:** 3
 
@@ -8,8 +8,8 @@ _Actualizado: 12/12/2026 20:47_
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| politica | 3 | 49% |
-| democratas | 6 | 46% |
+| democratas | 6 | 51% |
+| politica | 3 | 50% |
 | inmigracion | 1 | 40% |
 | economia | 1 | 40% |
 
@@ -17,82 +17,89 @@ _Actualizado: 12/12/2026 20:47_
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| burla_exagerada | 1 | 52% |
-| relato_suspenso | 4 | 49% |
-| dato_frio | 1 | 49% |
-| ironia_seca | 4 | 41% |
+| burla_exagerada | 1 | 54% |
+| dato_frio | 1 | 53% |
+| relato_suspenso | 4 | 51% |
+| ironia_seca | 4 | 42% |
 | cargada_futbolera | 2 | 40% |
 
 ## Tipo de gancho
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
+| spoiler | 1 | 53% |
 | mientras_tanto | 2 | 50% |
-| spoiler | 1 | 49% |
-| pregunta_incomoda | 3 | 45% |
-| te_acordas | 3 | 44% |
-| dato_shock | 3 | 43% |
+| pregunta_incomoda | 3 | 49% |
+| dato_shock | 3 | 46% |
+| te_acordas | 3 | 42% |
 
 ## Cierre
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| pregunta_directa | 4 | 52% |
-| eleccion_binaria | 3 | 43% |
-| desafio_dato | 2 | 41% |
+| pregunta_directa | 4 | 54% |
+| eleccion_binaria | 3 | 48% |
+| desafio_dato | 2 | 42% |
 | dedicatoria | 2 | 40% |
 
 ## Duración
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| extendido | 1 | 75% |
-| medio | 0 | 71% |
-| corto | 7 | 71% |
-| largo | 6 | 57% |
+| corto | 6 | 55% |
+| medio | 1 | 50% |
+| largo | 10 | 39% |
 
 ## Horarios
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| 14:55 | 1 | 52% |
-| 22:30 | 2 | 52% |
-| 02:26 | 1 | 50% |
-| 22:11 | 1 | 50% |
-| 10:00 | 1 | 50% |
-| 11:32 | 1 | 50% |
-| 11:50 | 1 | 50% |
-| 19:09 | 1 | 50% |
-| 01:00 | 1 | 49% |
-| 20:00 | 1 | 48% |
-| 14:30 | 3 | 43% |
+| 22:30 | 3 | 54% |
+| 23:30 | 6 | 53% |
+| 20:00 | 2 | 52% |
+| 10:00 | 3 | 50% |
+| 14:30 | 4 | 45% |
 
 ## Voz
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| gemini:Puck | 5 | 51% |
+| gemini:Puck | 5 | 57% |
+| gemini:Fenrir | 3 | 51% |
 | gemini:Orus | 0 | 50% |
 | gemini:Sadachbia | 1 | 50% |
-| gemini:Alnilam | 3 | 49% |
-| gemini:Fenrir | 3 | 48% |
-| gemini:Charon | 3 | 44% |
+| gemini:Alnilam | 7 | 47% |
+| gemini:Charon | 3 | 42% |
 
 ## Estilo visual
 
 | Opción | Usos | Tasa de éxito |
 |---|---|---|
-| diario | 3 | 51% |
-| leon | 2 | 51% |
+| diario | 3 | 54% |
+| leon | 2 | 52% |
+| neon | 1 | 52% |
 | pizarra | 1 | 50% |
-| neon | 1 | 49% |
 | alerta | 2 | 49% |
-| americana | 2 | 45% |
+| americana | 2 | 44% |
+
+## Quién habla en el fragmento (figura reconocida / nombre desconocido / panelista)
+
+| Opción | Usos | Tasa de éxito |
+|---|---|---|
+| figura | 4 | 50% |
+
+## Dónde va el fragmento en el reel
+
+| Opción | Usos | Tasa de éxito |
+|---|---|---|
+| arranque | 0 | 50% |
+| medio | 4 | 50% |
+| cierre | 0 | 50% |
 
 ## Los 5 mejores reels
 
-- **0.56** · "Did you hear what the Democrats just admitted on Pod Save America about voters?" · alcance 111 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgsnialBUEI/)
-- **0.54** · "Did you hear what New York City Mayor Zohran Mamdani just announced about President Trump?" · alcance 106 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/Dgq5hx4MjQ7/)
-- **0.52** · "Did you hear what Donald Trump just said to New York?" · alcance 51 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgqAGS8ofoN/)
-- **0.49** · "Daniel Penny just called out AOC for hiding like a rat." · alcance 101 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgqeL5dNapc/)
-- **0.46** · "Spoiler alert: Democrats are definitely not going to like how this succession battle starts." · alcance 4 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgrHOaqBhf2/)
+- **0.61** · "Did you hear what New York City Mayor Zohran Mamdani just announced about President Trump?" · alcance 106 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/Dgq5hx4MjQ7/)
+- **0.60** · "Daniel Penny just called out AOC for hiding like a rat." · alcance 101 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgqeL5dNapc/)
+- **0.58** · "Did you hear what Donald Trump just said to New York?" · alcance 51 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgqAGS8ofoN/)
+- **0.56** · "Spoiler alert: Democrats are definitely not going to like how this succession battle starts." · alcance 4 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgrHOaqBhf2/)
+- **0.46** · "Did you hear what the Democrats just admitted on Pod Save America about voters?" · alcance 111 · comentarios 0 · compartidos 0 · [ver](https://www.instagram.com/reel/DgsnialBUEI/)
