@@ -33,7 +33,7 @@ def _cobertura(img):
     return 1 - sum(h[:16]) / float(img.width * img.height)
 
 
-ES_FONDO = re.compile(r"^(auto-|fondo|background|protest|rally|supermarket|capitol|congress|white-house|dollar|money|street|city|border)")
+ES_FONDO = re.compile(r"^(fondo|marcha|piquete|supermercado|gondola|congreso|casa-rosada|dolar|billete|calle|ciudad|paisaje)")
 
 
 def _rembg():
@@ -118,6 +118,7 @@ def catalogo():
     try:
         from . import bancos
         auto = bancos.catalogo()
+        auto = {k: v for k, v in auto.items() if not bancos.es_web_de_cosa(k, v, auto)}   # cosas y lugares: solo IA
     except Exception:
         auto = {}
     cat = dict(auto, **propio)
@@ -130,6 +131,21 @@ def catalogo():
                 if os.path.exists(orig):
                     cat[k + "-foto"] = dict(v, tipo="fondo", archivo=os.path.relpath(orig, RAIZ))
                     break
+    try:   # 11/12: fotos del stock (fx/stock.py) que el dueño aprobó: su crédito de Commons queda en fotos/creditos.json
+        with open(os.path.join(FOTOS, "creditos.json"), encoding="utf-8") as f:
+            cred = json.load(f)
+        for k, v in cat.items():
+            base = k[:-5] if k.endswith("-foto") else k
+            if not v.get("credito") and cred.get(base):
+                v["credito"] = cred[base]
+    except (OSError, ValueError):
+        pass
+    for v in cat.values():     # créditos de Commons en castellano ("Foto: X from Madrid" → "Foto: X de Madrid")
+        if v.get("credito"):
+            c2 = re.sub(r"^Photo:", "Foto:", v["credito"])
+            c2 = re.sub(r"\bRevised by Reworked\b", "editada", c2)
+            c2 = re.sub(r"(?i)(?:unknown(?: author)?\s*)+(?=·|$)", "autor desconocido ", c2)   # "Unknown authorUnknown author"
+            v["credito"] = re.sub(r"\bfrom\b", "de", re.sub(r"\bby\b", "por", c2))
     try:   # fotos que la auditoría (vl/auditar.py) marcó como de otra persona o inapropiadas: nunca se usan
         with open(os.path.join(RAIZ, "datos", "fotos_bloqueadas.json"), encoding="utf-8") as f:
             for k in json.load(f):
@@ -142,13 +158,13 @@ def catalogo():
 def para_el_guion(cat):
     if not cat:
         return ""
-    lin = ["IMAGES AVAILABLE (optional: add \"imagen\": \"<name>\" to the blocks where it helps; not needed in all):"]
-    lin += ["- %s (%s)" % (k, "cut-out figure" if v["tipo"] == "recorte" else "full-screen background") for k, v in sorted(cat.items())
+    lin = ["IMÁGENES DISPONIBLES (opcional: agregá \"imagen\": \"<nombre>\" a los bloques donde sume; no hace falta en todos):"]
+    lin += ["- %s (%s)" % (k, "figura recortada" if v["tipo"] == "recorte" else "fondo de pantalla completa") for k, v in sorted(cat.items())
             if not k.startswith("auto-")]
     auto = sorted(k for k in cat if k.startswith("auto-"))[-40:]
     if auto:
-        lin.append("Support photos already downloaded from free banks (backgrounds): " + ", ".join(auto))
-    lin.append("A person ONLY in blocks that talk about that person. Never use quotation marks in a block with a person's photo.")
+        lin.append("Fotos de apoyo ya bajadas de bancos libres (fondos): " + ", ".join(auto))
+    lin.append("Una persona SOLO en bloques que hablan de esa persona. Nunca uses comillas en un bloque con la foto de una persona.")
     return "\n".join(lin)
 
 
@@ -190,10 +206,11 @@ if __name__ == "__main__":
 # ---------------------------------------------------------------------------
 # PRIMER SEGUNDO: el gancho siempre arranca con la cara del protagonista
 # ---------------------------------------------------------------------------
-OFICIALISMO = ("donald-trump", "jd-vance", "marco-rubio", "karoline-leavitt", "pete-hegseth", "pam-bondi", "elon-musk",
-               "scott-bessent", "kristi-noem", "tom-homan", "mike-johnson", "javier-milei", "nayib-bukele")
-GESTO_GANA = r"smil|happy|thumbs|cheer|laugh|wave|fist|win|celebr|rally"
-GESTO_PIERDE = r"angry|upset|sad|serious|frown|cry|confus|shock|worried|disgust|yell"
+OFICIALISMO = ("javier-milei", "karina-milei", "caputo", "bullrich", "adorni", "sturzenegger", "francos", "pettovello",
+               "santilli", "quirno", "monteoliva", "presti", "lugones", "petri", "martin-menem", "cuneo-libarona",
+               "espert", "horacio-marin", "trump", "bukele")
+GESTO_GANA = r"sonr|content|bravo|guin|pulgar|feliz|brazo|arenga|risa|balcon|canchero|festej|saluda"
+GESTO_PIERDE = r"enoj|decepcion|llor|serio|seria|diciendo-no|asco|frunc|pensativ|corazon|callar|sorprend"
 
 
 def _fotos_de(clave, cat):
@@ -204,7 +221,7 @@ def _fotos_de(clave, cat):
 def _de_banco(q, cat):
     try:
         from . import bancos
-        n = bancos.buscar(q)
+        n = bancos.foto_persona(q)          # 11/12: de la web solo personas reales, con la cara confirmada
         if n:
             cat[n] = bancos.catalogo()[n]
         return n
@@ -212,7 +229,7 @@ def _de_banco(q, cat):
         return None
 
 
-def foto_en_gancho(g, cat, solo_si_nombra=False):
+def foto_en_gancho(g, cat, solo_si_nombra=False, preferir_rival=False):
     """Si el primer bloque no trae foto, le pone la del protagonista que nombra (con un gesto acorde)."""
     beats = g.get("beats") or []
     if not beats or not cat:
@@ -224,15 +241,22 @@ def foto_en_gancho(g, cat, solo_si_nombra=False):
     texto = norm(" ".join(str(x) for x in (b0.get("voz"), g.get("gancho_pantalla"),
                                            beats[1].get("voz") if len(beats) > 1 else "")))
     elegida = None
-    for nombre, (clave, pats) in list(PERSONAS.items()) + list(LUGARES.items()):
-        if any(re.search(norm(p), texto) for p in pats) and _fotos_de(clave, cat):
-            elegida = clave; break
+    nombradas = [clave for nombre, (clave, pats) in list(PERSONAS.items()) + list(LUGARES.items())
+                 if any(re.search(norm(p), texto) for p in pats) and _fotos_de(clave, cat)]
+    if nombradas:
+        elegida = nombradas[0]
+        # 11/12 (dueño): en una placa "Milei apuntó contra Kicillof" va la cara de KICILLOF (a quien se critica), no la de
+        # Milei: antes ganaba siempre el primero de la lista (Milei) y todas las placas salían con la misma foto suya.
+        if preferir_rival:
+            rival = next((k for k in nombradas if k not in OFICIALISMO and k in {v[0] for v in PERSONAS.values()}), None)
+            if rival:
+                elegida = rival
     if not elegida:
         for nombre, (clave, pats) in PERSONAS.items():
             if any(re.search(norm(p), texto) for p in pats):
                 try:
                     from . import bancos
-                    n = bancos.buscar(nombre.split(" (")[0])
+                    n = bancos.foto_persona(nombre.split(" (")[0])
                 except Exception:
                     n = None
                 if n:
@@ -263,10 +287,12 @@ def foto_en_gancho(g, cat, solo_si_nombra=False):
                 b0["imagen"] = n
                 return
     if not elegida and not solo_si_nombra:
-        if re.search(r"democrat|\bdems?\b|biden|left", texto) and _fotos_de("joe-biden", cat):
-            elegida = "joe-biden"
-        elif re.search(GOBIERNO, texto) and _fotos_de("donald-trump", cat):   # antes: Trump en la portada aunque no fuera de él
-            elegida = "donald-trump"
+        # ANTES: si no se nombraba a nadie, la portada llevaba a Milei igual (ej. un reel de la CGT con la cara de Milei).
+        # Ahora solo si el tema es el gobierno; si no, la portada va con el lugar/tema o sin foto.
+        if re.search(r"\bk\b|kirchner|cristina|cfk|peronis|kuka", texto) and _fotos_de("cristina-kirchner", cat):
+            elegida = "cristina-kirchner"
+        elif re.search(GOBIERNO, texto) and _fotos_de(OFICIALISMO[0], cat):     # el presidente del país del canal
+            elegida = OFICIALISMO[0]
     if not elegida:
         return
     opciones = _fotos_de(elegida, cat)
@@ -340,7 +366,9 @@ def mejorar(g, cat):
         if not persona:
             continue
         try:
-            alt = bancos.buscar(persona.split(" (")[0], evitar={x.get("imagen") for x in g.get("beats", [])})
+            alt = bancos.foto_persona(persona.split(" (")[0])
+            if alt in {x.get("imagen") for x in g.get("beats", [])}:
+                alt = None
         except Exception:
             alt = None
         if not alt:
@@ -493,7 +521,7 @@ def variar(g, cat, separacion=4):
                 nombre = next((n for n, (k, _) in PERSONAS.items() if k == clave), None)
                 try:
                     from . import bancos
-                    n = bancos.buscar(nombre.split(" (")[0], evitar=set(vistas)) if nombre else None
+                    n = bancos.foto_persona(nombre.split(" (")[0]) if nombre else None
                     if n and n not in vistas:
                         cat[n] = bancos.catalogo()[n]; nuevas = [n]; agotadas.discard(clave)
                 except Exception:
@@ -521,20 +549,17 @@ def variar(g, cat, separacion=4):
 # ---------------------------------------------------------------------------
 # COHERENCIA: que cada foto tenga que ver con lo que se dice en ESE momento
 # ---------------------------------------------------------------------------
-GOBIERNO = r"\bwhite house\b|\badministration\b|\bpresident\b|\boval office\b|\bmaga\b|\btrump team\b"
+GOBIERNO = r"\bgobierno\b|\bpresidente\b|\bcasa rosada\b|\boficialismo\b|\blibertad avanza\b|\blla\b|\bmotosierra\b"
 
 
-ASOCIADOS = [   # faces that stand for a topic even when nobody is named
-    (GOBIERNO, ["donald-trump", "karoline-leavitt", "jd-vance"]),
-    (r"\bdemocrats?\b|\bdems\b|\bthe left\b|\bprogressives?\b", ["chuck-schumer", "hakeem-jeffries", "nancy-pelosi"]),
-    (r"\bsquad\b|\bsocialis", ["alexandria-ocasio-cortez", "bernie-sanders"]),
-    (r"\bcalifornia\b|\bsacramento\b", ["gavin-newsom"]),
-    (r"\bnew york city\b|\bnyc\b", ["zohran-mamdani"]),
-    (r"\btariffs?\b|\btreasury\b|\binflation\b|\bthe economy\b", ["scott-bessent", "donald-trump"]),
-    (r"\bborder\b|\bice\b|\bdeport", ["tom-homan", "kristi-noem"]),
-    (r"\bpentagon\b|\bmilitary\b", ["pete-hegseth"]),
-    (r"\bjustice department\b|\bdoj\b|\battorney general\b", ["pam-bondi"]),
+ASOCIADOS = [   # caras que representan un tema aunque no se las nombre (la CGT es Moyano; "los K" son Cristina y Máximo)
+    (r"\bcgt\b|sindica|gremi|\bparo\b", ["hugo-moyano", "pablo-moyano"]),
+    (r"kirchneris|\bk\b|\bcfk\b|la campora|\bkukas?\b", ["cristina-kirchner", "maximo-kirchner"]),
+    (GOBIERNO, ["javier-milei", "karina-milei", "adorni"]),
+    (r"econom|inflaci|\bdolar\b|reservas|riesgo pais", ["caputo"]),
 ]
+from . import pais as _pais
+_pais.aplicar(globals(), "imagenes")   # 12/12: canal de otro país → sus datos (vl/pais_us.py)
 
 
 def asociados(texto):
@@ -703,7 +728,7 @@ def sumar_extras(g, cat, cada=2.6, tope=3):
             if esc:
                 try:
                     from . import bancos
-                    k = bancos.buscar(esc["q"], evitar=usadas)
+                    k = bancos.escena_ia(esc["q"], evitar=usadas)
                     if k:
                         cat[k] = bancos.catalogo()[k]; b["imagen"] = k; usadas.add(k)
                 except Exception:
@@ -731,7 +756,7 @@ def sumar_extras(g, cat, cada=2.6, tope=3):
         if esc and not os.environ.get("VL_SIN_RED"):     # se habla de cárcel → una celda; de inflación → una góndola
             try:
                 from . import bancos
-                k = bancos.buscar(esc["q"], evitar=usadas | set(cands))
+                k = bancos.escena_ia(esc["q"], evitar=usadas | set(cands))
                 if k:
                     cat[k] = bancos.catalogo()[k]
                     cands.append(k)
@@ -883,7 +908,12 @@ def _mirar(im, cat, texto, clave, c, memo, cuenta):
                   % (nombre, ("La SEGUNDA foto es una foto segura de %s: compará las caras. " % nombre) if ref else "", nombre))
     else:
         pedido = ("Esta foto se va a mostrar en un video de humor político mientras la voz dice: «%s».\n"
-                  "¿La foto tiene que ver con lo que se dice (la persona, el lugar, el objeto o la situación)? Si muestra a una persona "
+                  "¿La foto ILUSTRA de forma directa y reconocible lo que se dice (la persona, el lugar, el objeto o la situación)? "
+                  "Sé exigente: el espectador la ve 2 segundos en el celular y tiene que entender al instante qué es y por qué está. "
+                  "Es NO si: es un paisaje, un camino, árboles o algo de campo que no tiene que ver; es un primer plano de un objeto "
+                  "que no se reconoce (un borrador, una textura, un detalle); está abandonada, rota o con grafitis sin que el texto "
+                  "lo diga; es de otro país sin motivo; o solo se relaciona de forma vaga o forzada. Ante la duda, es NO "
+                  "(en ese caso el sistema pone un dibujo hecho a medida, que es mejor que una foto que no se entiende). Si muestra a una persona "
                   "reconocible que no se nombra ni tiene que ver, es NO. Si el texto nombra a alguien y la foto muestra a una persona, "
                   "tiene que ser EXACTAMENTE esa persona: cuidado con los homónimos (el José López exfuncionario argentino NO es "
                   "José López Portillo). Si no estás seguro de quién es, es NO. ¿Hay algo ofensivo o de mal gusto (víctimas, desaparecidos, "
@@ -981,7 +1011,7 @@ def verificar_fotos(g, cat, c, contexto="", presupuesto=120):   # 2 revisiones p
             try:
                 from . import bancos
                 for _ in range(3):
-                    k = bancos.buscar(esc["q"], evitar=usadas | probadas)
+                    k = bancos.escena_ia(esc["q"], evitar=usadas | probadas)
                     if not k or k in probadas:
                         break
                     cat[k] = bancos.catalogo()[k]; probadas.add(k)

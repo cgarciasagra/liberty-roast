@@ -47,6 +47,20 @@ def producir_uno(c, est, hora, programado, muestra=False):
     from vl import aprender as va, producir as vp, imagenes
     p = canal.persona(c)
     g, info = guionista.escribir(c, est)
+    elegidos, ranking_clips, hablante = [], [], ""
+    try:   # (antes de marcar los clips como usados) 12/12 (dueño): cada reel guarda POR QUÉ ganó su fragmento (desglose de vl/criterio.py) y contra quiénes
+        from vl import clips as _cl
+        elegidos = [b.get("clip") for b in g.get("beats", []) if b.get("visual") == "clip" and b.get("clip")]
+        cat_c = _cl.catalogo()
+        rec = _cl.recientes(cat_c, ahora())
+        ranking_clips = [dict(id=k, puntaje=p_, elegido=k in elegidos, **_cl.desglose(v, None, rec)) for k, v, p_ in _cl.ranking()[:8]]
+        for k in elegidos:
+            if k in cat_c and k not in {x["id"] for x in ranking_clips}:
+                ranking_clips.append(dict(id=k, puntaje=_cl.puntaje(cat_c[k], None, rec), elegido=True, **_cl.desglose(cat_c[k], None, rec)))
+        if elegidos and elegidos[0] in cat_c:
+            hablante = _cl.desglose(cat_c[elegidos[0]])["quien_tipo"] or "sin_dato"
+    except Exception as e:
+        log("No pude guardar el ranking de fragmentos:", str(e)[:120])
     rid = ahora().strftime("%Y%m%d-%H%M%S") + "-" + slug(g.get("tesis") or g["beats"][0].get("voz", ""), 30)
     partes, palabras, tiempos, fin, voz_id = voz.grabar(g, rid, c)
     n = _noticia_de(g, info, c)
@@ -72,7 +86,9 @@ def producir_uno(c, est, hora, programado, muestra=False):
         except Exception:
             pass
     brazos = [["formato", g.get("formato", "")], ["hora", hora], ["voz", "gemini:" + voz_id]] + \
-             ([["estructura", g["estructura"]]] if g.get("estructura") else []) + [
+             ([["estructura", g["estructura"]]] if g.get("estructura") else []) + \
+             ([["pos_clip", g["pos_clip"]]] if g.get("pos_clip") else []) + \
+             ([["hablante", hablante]] if hablante else []) + [
               ["duracion", va.bucket_duracion(fin, c)], ["motor", "v2"]]
     for gr, k in brazos:
         va.marcar_uso(est, gr, k)
@@ -93,8 +109,8 @@ def producir_uno(c, est, hora, programado, muestra=False):
         "motor_guion": info.get("motor"), "voz": "gemini:" + voz_id, "tema_visual": "v2", "duracion": fin,
         "potencial": n.get("puntaje"), "caption": vp.caption(g, n, c),
         "titulo_youtube": (g.get("titulo_youtube") or n.get("titulo") or "")[:95],
-        "trial": bool(c.get("trial_reels", {}).get("activo")) and random.random() < c.get("trial_reels", {}).get("proporcion", 0),
-        "musica": musica, "brazos": brazos, "prueba": False, "portada": True,
+        "trial": bool(c.get("trial_reels", {}).get("activo")) and random.SystemRandom().random() < c.get("trial_reels", {}).get("proporcion", 0),
+        "musica": musica, "brazos": brazos, "prueba": False, "portada": True, "ranking_clips": ranking_clips,
     }
     if n.get("id") and not muestra:
         est["usadas"] = (est.get("usadas", []) + [n["id"]])[-300:]
@@ -109,6 +125,8 @@ def main():
     arg = sys.argv[1] if len(sys.argv) > 1 else ""
     if c.get("pausado") and arg not in ("muestra",):
         log("Sistema en pausa (config.json → \"pausado\": true)."); return None
+    if arg == "muestra":
+        os.environ.setdefault("VL_PREFERIR_CITA", "1")     # la muestra prueba lo nuevo: si hay cita con video, va cita
     if arg in ("ahora", "muestra"):
         hora, dt = ahora().strftime("%H:%M"), ahora() + datetime.timedelta(minutes=5)
     else:

@@ -10,7 +10,12 @@ import asyncio, os, re, base64, subprocess, json, time, shutil
 from .comun import duracion, log, norm
 
 # Cómo se dicen los nombres (se escribe con tilde donde va el acento: "Miléi", no "Mílei")
-PRONUNCIA = {r"\bGOP\b": "G O P", r"\bAOC\b": "A O C", r"\bDOGE\b": "Doge", r"\bDNC\b": "D N C"}
+PRONUNCIA = {
+    r"\bMilei\b": "Miléi", r"\bKicillof\b": "Kicilóf", r"\bSturzenegger\b": "Sturzenéguer", r"\bBullrich\b": "Búlrich",
+    r"\bINDEC\b": "Índec", r"\bCGT\b": "ce ge té", r"\bLLA\b": "La Libertad Avanza", r"\bUxP\b": "Unión por la Patria",
+    r"\bFMI\b": "efe eme i", r"\bBCRA\b": "Banco Central", r"\bDNU\b": "de ene u", r"\bK\b": "ka", r"\bAdorni\b": "Adórni",
+    r"\bCaputo\b": "Capúto", r"\bGrabois\b": "Grabóis", r"\bKarina\b": "Karína", r"\bAFA\b": "AFA", r"\bPBA\b": "provincia de Buenos Aires",
+}
 # Cómo "actúa" cada tipo de frase con la voz de Microsoft (velocidad, tono, volumen)
 ACTUACION = {
     "gancho": ("+18%", "+6Hz", "+15%"), "titular": ("+10%", "+0Hz", "+0%"), "dato": ("+4%", "-2Hz", "+10%"),
@@ -85,14 +90,11 @@ def frase(texto, voz, destino, c, intentos=4, visual=None):
 # ---------------------------------------------------------------------------
 # VOZ ACTUADA (Gemini TTS, gratis con límite diario): lee TODO el guion de una vez, con intención
 # ---------------------------------------------------------------------------
-DIRECCION = """You are the voice of an American political humor page: think a sharp, charismatic US podcast host roasting the news.
-ACCENT: native General American English, like a host born and raised in the Midwest. Absolutely no foreign, Latin American,
-Spanish or British accent, no rolled R's, American vowels and American intonation throughout. Warm, confident, slightly low register.
-Natural, conversational American English with real attitude, NOT a newsreader. Vary your pace and pitch all the time:
-punch the hook fast and urgent, slow down and stress the key words of each fact, drop to a dry, sarcastic tone for the irony
-with a tiny beat of silence right before the punchline, let a hint of a smirk or laugh come through, and end with a direct,
-provocative challenge to the viewer. Short, snappy pauses between paragraphs (half a second), never long gaps. Never monotone.
-Read ONLY the text you are given, without adding anything."""
+DIRECCION = """Sos el locutor de una página argentina de humor político. Leés guiones en castellano rioplatense de Argentina
+(con voseo y acento porteño natural), como un conductor de stream político con mucha personalidad: el gancho con energía y
+urgencia, los datos con aplomo, la ironía con una sonrisa sobradora y pausa antes del remate, y la pregunta final desafiante.
+Ritmo ágil, nunca monótono. Pronunciaciones: Miléi (acento en la e), Kicilóf, Búlrich, Índec.
+Entre un párrafo y el siguiente hacé un silencio claro de un segundo. Leé SOLO el texto que te pasan, sin agregar nada."""
 
 
 
@@ -108,13 +110,13 @@ def arranca_bien(wav, primera_frase, c):
         for modelo in c["ia"]["modelos_gemini"]:
             url = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo
             body = {"contents": [{"parts": [{"inlineData": {"mimeType": "audio/mp3", "data": datos}},
-                                            {"text": "Transcribe verbatim, in English, what is said in this audio. Only the transcription."}]}]}
+                                            {"text": "Transcribí textual, en español, lo que se dice en este audio. Solo la transcripción."}]}]}
             r = requests.post(url, json=body, headers={"x-goog-api-key": (_claves_tts() or [os.environ.get("GEMINI_API_KEY", "")])[0]}, timeout=90)
             if r.status_code != 200:
                 continue
             oido = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
             o, f = norm(oido).split(), [w for w in norm(_para_decir(primera_frase)).split()][:8]
-            if re.search(r"you are the voice|political humor page|read only the text|commentator with", norm(oido)):
+            if re.search(r"locutor|guion|indicaci|pagina argentina de humor", norm(oido)):
                 return False, oido
             coinciden = sum(1 for w in f if w in o[:14])
             return coinciden >= max(2, len(f) // 2), oido
@@ -196,13 +198,9 @@ def guion_actuado(beats, voz_gemini, destino_wav, c):
         body = {"systemInstruction": {"parts": [{"text": direccion_para(voz_gemini)}]},
                 "contents": [{"parts": [{"text": texto}]}],
                 "generationConfig": {"responseModalities": ["AUDIO"],
-                                     "speechConfig": {"languageCode": c["voz"].get("idioma_tts", "en-US"),
-                                                      "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voz_gemini}}}}}
+                                     "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voz_gemini}}}}}
         try:
             r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=180)
-            if r.status_code == 400 and "languageCode" in r.text:   # modelo que no acepta el idioma explícito
-                body["generationConfig"]["speechConfig"].pop("languageCode", None)
-                r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=180)
             if r.status_code == 400 and "nstruction" in r.text:   # el modelo no acepta instrucción de sistema: solo el guion
                 body.pop("systemInstruction")
                 r = requests.post(url, json=body, headers={"x-goog-api-key": key}, timeout=180)
@@ -279,10 +277,10 @@ def cortar_en_bloques(wav, beats):
 # LOCUTORA DEL TITULAR: cuando el reel muestra el titular real de un diario (largo), lo lee una segunda voz, femenina y
 # expresiva. Separa "lo que dice el diario" de "lo que opina la página", corta el ritmo y le da credibilidad al dato.
 # Usa la clave de respaldo de Gemini (así no le gasta el cupo de voz al comentarista); si no hay, la voz de Microsoft.
-# config.json → voz.titular = {"activo": true, "voz_gemini": "Zephyr", "voz_microsoft": "en-US-AriaNeural", "min_palabras": 8}
+# config.json → voz.titular = {"activo": true, "voz_gemini": "Zephyr", "voz_microsoft": "es-AR-ElenaNeural", "min_palabras": 8}
 # ---------------------------------------------------------------------------
-TITULAR_DEF = {"activo": True, "voz_gemini": "Zephyr", "voz_microsoft": "en-US-AriaNeural", "velocidad": "+6%", "min_palabras": 8, "max_palabras": 30}
-DIRECCION_TITULAR = """You are an expressive American female TV news anchor with a native General American accent (no foreign, Latin or British accent). Read the newspaper HEADLINE aloud exactly as written, like quoting it on air: lively, punchy emphasis on the key word, a hint of surprise, good pace, never mocking. Read ONLY the headline, nothing added or removed."""
+TITULAR_DEF = {"activo": True, "voz_gemini": "Zephyr", "voz_microsoft": "es-AR-ElenaNeural", "velocidad": "+8%", "min_palabras": 8, "max_palabras": 30}
+DIRECCION_TITULAR = """Sos una locutora argentina de noticiero, con acento rioplatense de Buenos Aires natural. Leés en voz alta el TITULAR de un diario, tal cual está escrito, como quien lo cita al aire: expresiva, con énfasis en la palabra clave, un dejo de sorpresa y buen ritmo, sin exagerar ni burlarte. Leé SOLO el titular, sin agregar ni sacar nada."""
 
 
 def conf_titular(c):
@@ -372,15 +370,18 @@ def direccion_para(voz_gemini):
     return d
 
 
-PEDIDO_NATURAL = ('Listen to this voice-over from a social media video. It is an AI-generated voice: that is NOT penalized (they all are); '
-                  'what matters is how an ordinary viewer experiences it. Answer ONLY JSON: {"robotica": true|false, "natural": <1-10>, '
-                  '"expresiva": <1-10>, "acento": "americano"|"neutro"|"otro", "motivo": "..."}. robotica=true ONLY if an ordinary viewer '
-                  'would notice it as robotic: sounds like a GPS, phone menu or old computer, monotone, choppy, metallic or with words glued '
-                  'together. natural = how fluent and human it feels (7 = good social media host, 10 = indistinguishable from a person). '
-                  'expresiva = energy, emphasis and attitude. acento: "americano" for a native General American accent, "neutro" for a '
-                  'neutral English with no strong regional mark, "otro" if clearly British, Australian, Indian, etc.')
-ACENTO_OK = 'americano'
-ACENTO_ACEPTABLE = ('americano',)
+PEDIDO_NATURAL = ('Escuchá esta voz en off de un video de redes. Es una voz generada por IA: eso NO se penaliza (todas lo son); '
+                  'lo que importa es cómo la vive un espectador común. Respondé SOLO JSON: {"robotica": true|false, "natural": <1-10>, '
+                  '"expresiva": <1-10>, "acento": "rioplatense"|"neutro"|"otro", "motivo": "..."}. robotica=true SOLO si un espectador '
+                  'la notaría robótica: suena a GPS, contestador o computadora vieja, monótona, entrecortada, metálica o con palabras '
+                  'pegadas. natural = qué tan fluida y humana se siente (7 = buen locutor de redes, 10 = no se distingue de una persona). '
+                  'expresiva = energía, énfasis y actitud. acento: "rioplatense" si tiene rasgos porteños (sh en ll/y, voseo, entonación '
+                  'de Buenos Aires), "neutro" si es castellano neutro sin marca de país, "otro" si suena claramente a otro país '
+                  '(mexicano, español, etc.).')
+ACENTO_OK = 'rioplatense'
+ACENTO_ACEPTABLE = ('rioplatense', 'neutro')   # neutro solo si ninguna toma salió porteña (nunca mexicano ni español)
+from . import pais as _pais
+_pais.aplicar(globals(), "voz")   # 12/12: canal en inglés → voz americana (vl/pais_us.py)
 
 
 ULTIMA_NOTA = {}   # nota de la última toma revisada (para quedarse con la mejor si ninguna es perfecta)

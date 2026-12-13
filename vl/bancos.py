@@ -19,7 +19,7 @@ from .comun import RAIZ, log, norm, slug
 
 AUTO = os.path.join(RAIZ, "fotos", "_auto")
 INDICE = os.path.join(AUTO, "indice.json")
-UA = {"User-Agent": "LibertyRoast/1.0 (https://github.com/cgarciasagra/liberty-roast; reels bot)"}
+UA = {"User-Agent": "VaraLibertaria/1.0 (https://github.com/cgarciasagra/vara-libertaria; bot de reels)"}
 LICENCIAS_OK = re.compile(r"^(cc0|public domain|dominio p|pd\b|no restrictions|cc[- ]by(-sa)?[- ]\d)", re.I)
 EVITAR = re.compile(r"\b(logo|map|mapa|flag|bandera|escudo|coat of arms|seal|sello|diagram|chart|grafico|svg|signature|firma)\b", re.I)
 # fotos que NUNCA van en un video de humor político: víctimas, memoriales, muerte, tragedias (09/12: en un reel de humor salió
@@ -46,7 +46,7 @@ def es_apta(im, q):
                   "Respondé SOLO un JSON {\"apta\": true|false, \"motivo\": \"...\"}. apta=false si muestra o alude a: víctimas, "
                   "desaparecidos, memoriales, carteles de derechos humanos o de 'Nunca Más', fotos de personas fallecidas, muerte, "
                   "heridos, sangre, funerales, cementerios, tragedias, atentados, guerra, niños, desnudos, símbolos de odio, "
-                  "religión usada como burla, o si no tiene nada que ver con lo buscado. Si lo buscado nombra a una persona, tiene que ser ESA persona (no un homónimo: José López ≠ José López Portillo) o una escena del hecho, no otra gente." % q)
+                  "religión usada como burla, o si no tiene nada que ver con lo buscado. También apta=false si NO es una fotografía real y actual: dibujo, caricatura, grabado, pintura, ilustración, historieta, afiche antiguo o foto en blanco y negro de época (regla del dueño: nunca caricaturas). Si lo buscado nombra a una persona, tiene que ser ESA persona (no un homónimo: José López ≠ José López Portillo) o una escena del hecho, no otra gente." % q)
         txt = _gemini_vision([{"inlineData": {"mimeType": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode()}},
                               {"text": pedido}], cfg())
         m = re.search(r"\{.*\}", txt, re.S)
@@ -67,9 +67,53 @@ def catalogo():
         return {}
 
 
+_CARGO = re.compile(r"^(?:presidente|presidenta|dirigente|empresario|empresaria|conductor|conductora|ministro|ministra|"
+                    r"diputado|diputada|senador|senadora|gobernador|gobernadora|intendente|periodista|economista|"
+                    r"juez|jueza|fiscal|rector|sindicalista)\s+", re.I)
+_NO_NOMBRE = {"banco", "sede", "hotel", "hosteria", "hostería", "universidad", "comodoro", "tribunales", "puerto", "planta",
+              "barco", "bolsa", "cancilleria", "cancillería", "carta", "cosecha", "documento", "edificio", "fachada", "hall",
+              "linea", "línea", "oro", "propiedades", "recinto", "banderas", "malvinas", "provincial", "diario", "casa",
+              "plaza", "congreso", "senado", "camara", "cámara", "palacio", "quinta", "ministerio", "estadio", "calle"}
+
+
+def parece_persona(q):
+    """¿La búsqueda es el nombre de una persona? ('Agustín Salvia', 'Dirigente Daniel Yofra entrevista' → sí;
+    'Sede Banco Central', 'confused politician' → no)."""
+    q = _CARGO.sub("", (q or "").strip())
+    t = [w for w in q.split() if w.lower() not in ("de", "del", "da", "la")]
+    if len(t) < 2 or norm(t[0]) in {norm(x) for x in _NO_NOMBRE}:
+        return False
+    return all(w[:1].isupper() and w[1:].replace("-", "").isalpha() for w in t[:2])
+
+
+def es_web_de_cosa(k, v, ind=None):
+    """11/12 (dueño: "todo debe tener coherencia"): foto bajada de la web ANTES de la regla que no es de una persona real
+    (billetes, maletines, fachadas, 'confused politician' de stock). Ya no se ofrece: las cosas y lugares los hace la IA."""
+    if v.get("dibujo"):
+        return False
+    try:
+        from .imagenes import persona_de
+        if persona_de(k, ind or {k: v}):
+            return False
+    except Exception:
+        pass
+    if "pexels" in str(v.get("credito", "")).lower():
+        return True     # de stock: aunque sea una cara, no es la de nadie con nombre
+    return not parece_persona(v.get("busqueda", ""))
+
+
 def _guardar(ind):
     os.makedirs(AUTO, exist_ok=True)
     json.dump(ind, open(INDICE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def _autor(meta):
+    """Autor de Commons sin repeticiones ("Unknown authorUnknown author" viene del HTML) y en castellano si es desconocido."""
+    a = _limpiar((meta.get("Artist") or {}).get("value", ""), 80)
+    a = re.sub(r"^(.{4,}?)\s*\1$", r"\1", a)
+    if not a or re.fullmatch(r"(?i)(unknown( author)?|anonymous|desconocido|author unknown)", a):
+        return "autor desconocido"
+    return a[:40]
 
 
 def _limpiar(t, n=48):
@@ -99,8 +143,8 @@ def es_la_persona(im, nombre):
         buf = BytesIO()
         x = im.copy(); x.thumbnail((768, 768)); x.convert("RGB").save(buf, "JPEG", quality=85)
         datos = base64.b64encode(buf.getvalue()).decode()
-        pedido = ("Does this photo clearly show %s (a US public figure in politics or the media)? If the face isn't clearly visible, "
-                  "or it's someone else, a sign, a drawing or a group where you can't tell, answer NO. Answer only YES or NO." % nombre)
+        pedido = ("¿Esta foto muestra claramente a %s (figura pública ARGENTINA de la política o los medios; ojo con homónimos de otros países)? Si no se ve bien la cara, "
+                  "o es otra persona, o es un cartel, un dibujo o un grupo donde no se distingue, respondé NO. Respondé solo SI o NO." % nombre)
         for modelo in cfg()["ia"]["modelos_gemini"][:3]:
             r = requests.post("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % modelo,
                               json={"contents": [{"parts": [{"inlineData": {"mimeType": "image/jpeg", "data": datos}}, {"text": pedido}]}],
@@ -109,7 +153,7 @@ def es_la_persona(im, nombre):
             if r.status_code != 200:
                 continue
             txt = norm("".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"] if not p.get("thought")))
-            return txt.strip().startswith(("yes", "si"))
+            return txt.strip().startswith("si")
     except Exception as e:
         log("No pude verificar la foto de %s: %s" % (nombre, str(e)[:100]))
     return None
@@ -124,7 +168,11 @@ def _wikipedia(q):
     lang = (cfg().get("youtube") or {}).get("idioma") or "es"
     api = "https://%s.wikipedia.org/w/api.php" % lang
     nombre = None
-    for extra in ({"titles": q, "redirects": 1}, {"generator": "search", "gsrsearch": q, "gsrlimit": 2}):
+    qn = re.sub(r"\s+Argentina$", "", q.strip())     # "José López Argentina": se busca con el país, pero el apellido es López
+    extras = ({"generator": "search", "gsrsearch": qn + " Argentina", "gsrlimit": 3},) if qn != q.strip() else \
+             ({"titles": q, "redirects": 1}, {"generator": "search", "gsrsearch": q, "gsrlimit": 2})
+    q = qn
+    for extra in extras:
         j = requests.get(api, headers=UA, timeout=30,
                          params=dict(extra, action="query", prop="pageimages", piprop="name", format="json")).json()
         for pag in sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 0)):
@@ -145,7 +193,7 @@ def _wikipedia(q):
     lic = _limpiar((meta.get("LicenseShortName") or {}).get("value", ""), 40)
     if not ii.get("url") or not LICENCIAS_OK.match(lic):
         return None
-    autor = _limpiar((meta.get("Artist") or {}).get("value", ""), 40) or "autor desconocido"
+    autor = _autor(meta)
     return [{"url": ii.get("thumburl") or ii.get("url"), "pagina": ii.get("descriptionurl"),
              "credito": "%s %s · Wikimedia Commons (%s)" % ("Photo:" if lang == "en" else "Foto:", autor, lic)}]
 
@@ -174,9 +222,9 @@ def _commons(q):
             continue
         if (_es_persona(q) or getattr(_commons, "estricto", False)) and norm(q).split()[-1] not in norm(titulo):   # una persona: el apellido tiene que estar en la foto
             continue
-        autor = _limpiar((meta.get("Artist") or {}).get("value", ""), 40) or "autor desconocido"
+        autor = _autor(meta)
         out.append({"url": ii.get("thumburl") or ii.get("url"), "pagina": ii.get("descriptionurl"),
-                    "credito": "Photo: %s · Wikimedia Commons (%s)" % (autor, lic)})
+                    "credito": "Foto: %s · Wikimedia Commons (%s)" % (autor, lic)})
         if len(out) >= 4:
             break
     return out or None
@@ -191,7 +239,7 @@ def _pexels(q):
     if r.status_code != 200:
         return None
     out = [{"url": f.get("src", {}).get("large2x") or f.get("src", {}).get("large"), "pagina": f.get("url"),
-            "credito": "Photo: %s · Pexels" % _limpiar(f.get("photographer", ""), 40)} for f in r.json().get("photos", [])[:3]]
+            "credito": "Foto: %s · Pexels" % _limpiar(f.get("photographer", ""), 40)} for f in r.json().get("photos", [])[:3]]
     return out or None
 
 
@@ -203,6 +251,18 @@ def variantes(q):
             and os.path.exists(os.path.join(RAIZ, ind[k]["archivo"]))]
 
 
+ARTE_VIEJO = re.compile(r"caricatur|cartoon|engrav|etching|lithograph|print made by|published by|grabado|litograf|"
+                        r"ilustraci|illustration|drawing|dibujo|painting|pintura|oil on canvas|óleo|watercolou?r|acuarela|"
+                        r"gillray|cruikshank|daumier|hogarth|punch magazine|\b1[5-8]\d\d\b|\b19[0-5]\d\b|siglo xi|century", re.I)
+
+
+def es_arte_viejo(v):
+    """Grabado, caricatura, pintura u obra antigua (no las imágenes de IA, que son fotos hiperrealistas)."""
+    if not v or v.get("dibujo") or str(v.get("archivo", "")).split("/")[-1].startswith("dibujo-"):
+        return False
+    return bool(ARTE_VIEJO.search(" ".join(str(v.get(k, "")) for k in ("credito", "url", "pagina", "titulo", "descripcion", "autor"))))
+
+
 def buscar(q, evitar=(), variedad=3):
     """Devuelve el nombre de catálogo de una foto de apoyo para la búsqueda q (o None).
     ANTES guardaba UNA sola foto por búsqueda: todos los bloques sobre Milei terminaban con la misma foto de Commons,
@@ -212,7 +272,8 @@ def buscar(q, evitar=(), variedad=3):
     if len(q) < 3:
         return None
     from .imagenes import menos_usada
-    hechas = variantes(q)
+    cat0 = catalogo()
+    hechas = [k for k in variantes(q) if not es_arte_viejo(cat0.get(k))]    # las caricaturas viejas guardadas, nunca más
     libres = [k for k in hechas if k not in evitar]
     if libres and (len(hechas) >= variedad or len(libres) > 1 or os.environ.get("VL_SIN_RED")):
         return menos_usada(libres)
@@ -220,6 +281,38 @@ def buscar(q, evitar=(), variedad=3):
     if nueva:
         return nueva
     return menos_usada(libres) if libres else (menos_usada(hechas) if hechas else None)
+
+
+def escena_ia(q, evitar=()):
+    """11/12 (dueño: "todo debe tener coherencia"): la imagen de una COSA o un LUGAR ya no se busca en la web: la hace
+    Cloudflare, hiperrealista, y la IA la revisa. Hasta 3 versiones por búsqueda (después rotan). None si no hay cupo."""
+    q = (q or "").strip()
+    if len(q) < 3 or os.environ.get("VL_SIN_RED"):
+        return None
+    try:
+        from . import dibujos
+        from .imagenes import menos_usada
+    except Exception:
+        return None
+    clave = slug(q, 40)
+    hechas = [k for k, v in catalogo().items() if v.get("dibujo") and v.get("escena_q") == clave and k not in evitar]
+    if len(hechas) >= 3 or not dibujos.activo():
+        return menos_usada(hechas) if hechas else None
+    k = dibujos.dibujar(q + ", in Argentina, Argentine architecture and streets, plain unmarked walls and surfaces")
+    if not k:
+        return menos_usada(hechas) if hechas else None
+    try:
+        from PIL import Image
+        ind = catalogo()
+        im = Image.open(os.path.join(RAIZ, ind[k]["archivo"])).convert("RGB")
+        if es_apta(im, q) is False:
+            log("📷 Imagen IA descartada por la revisión: %s" % q)
+            return menos_usada(hechas) if hechas else None
+        ind[k]["escena_q"] = clave
+        _guardar(ind)
+    except Exception as e:
+        log("No pude revisar la imagen IA (%s): %s" % (q, str(e)[:80]))
+    return k
 
 
 def foto_persona(nombre):
@@ -244,9 +337,11 @@ def _bajar(q, ind, excluir=(), n_ya=0, motores=None, persona=None):
     base = "auto-" + slug(q, 40)
     hallado = None
     palabras = q.split()
-    intentos = [q] + ([" ".join(palabras[:3])] if len(palabras) > 3 else []) + ([" ".join(palabras[:2])] if len(palabras) > 2 else [])
+    # Vara es argentina: primero se busca con "Argentina" (09/12: "José López" sin país trajo a José López Portillo, de México)
+    con_pais = [q + " Argentina"] if "argentin" not in norm(q) else []
+    intentos = con_pais + [q] + ([" ".join(palabras[:3])] if len(palabras) > 3 else []) + ([" ".join(palabras[:2])] if len(palabras) > 2 else [])
     for consulta in intentos:   # si la búsqueda es muy específica, se prueba más corta
-        if persona and consulta != q:
+        if persona and consulta not in (q, q + " Argentina"):
             break   # a una persona no se la busca "más corta" (saldría otra gente)
         for motor in (motores or (_wikipedia, _commons, _pexels)):
             try:
@@ -257,6 +352,8 @@ def _bajar(q, ind, excluir=(), n_ya=0, motores=None, persona=None):
                 break
         if hallado:
             break
+    if hallado:   # 11/12 (dueño: "nunca esas caricaturas, jamás"): fuera grabados, caricaturas, pinturas y obras antiguas
+        hallado = [x for x in hallado if not ARTE_VIEJO.search(" ".join(str(v) for v in x.values()))] or None
     if not hallado:
         if not n_ya:
             log("Sin foto libre para: %s" % q)
@@ -307,11 +404,11 @@ def completar_guion(g, cat):
     """Para cada bloque que pidió 'buscar_imagen' y no tiene imagen propia, busca una libre. Devuelve el catálogo ampliado."""
     for b in g.get("beats", []):
         q = b.pop("buscar_imagen", None)
-        if b.get("imagen") or not q or b.get("visual") in ("dato", "comparacion", "lista"):
+        if b.get("imagen") or not q:
             continue
-        if not re.search(r"\b[A-Z][a-z]+", str(q)):
-            # 12/9: generic stock searches ("supermarket aisle", "stock market screen") brought stock photos with unrelated
-            # signs. Without a proper name we don't search: the block keeps the previous photo.
+        if not re.search(r"\b[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+", str(q)):
+            # 09/12: búsqueda genérica ("supermarket aisle", "stock market screen") → traía fotos de stock con carteles en
+            # inglés que no tenían que ver. Sin nombre propio no se busca: el bloque sigue con la foto anterior.
             continue
         usadas = {x.get("imagen") for x in g.get("beats", []) if x.get("imagen")}
         n = buscar(str(q), evitar=usadas)

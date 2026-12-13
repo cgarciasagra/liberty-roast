@@ -17,16 +17,17 @@ import requests
 from .comun import NOTICIAS, cfg, leer_json, guardar_json, ahora, iso, desde_iso, norm, log
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36",
-      "Accept-Language": "en-US,en;q=0.9"}
-GNEWS = "https://news.google.com/rss/search?q=%s+when:1d&hl=en-US&gl=US&ceid=US:en"
+      "Accept-Language": "es-AR,es;q=0.9"}
+GNEWS = "https://news.google.com/rss/search?q=%s+when:1d&hl=es-419&gl=AR&ceid=AR:es-419"
 
 # palabras que suelen generar debate (más comentarios = más alcance)
-POLEMICAS = ["trump", "biden", "kamala", "harris", "newsom", "aoc", "democrat", "republican", "tariff", "border", "immigration",
-             "deport", "ice ", "inflation", "prices", "gas", "jobs", "crime", "woke", "dei", "scandal", "indict", "impeach",
-             "shutdown", "veto", "fraud", "corruption", "protest", "riot", "record", "plunge", "surge", "slam", "blast"]
-VACIAS = set("the a an and or of to in on for with without from by at as is are was were be been this that these those it its "
-             "his her their they he she we you i not but after over into about than more most new says said will would can could "
-             "has have had just after amid".split())
+POLEMICAS = ["kirchner", "cristina", "kicillof", "cgt", "paro", "peronis", "motosierra", "despid", "subsidio", "planes",
+             "inflacion", "superavit", "riesgo pais", "record", "baja", "cae", "derrumbe", "escandalo", "denuncia",
+             "casta", "privatiz", "dnu", "veto", "corrupcion", "grabois", "massa", "la campora", "piquete", "marcha"]
+VACIAS = set("de la el los las un una y o a en por para con sin del al que se su sus es lo como mas más pero ya tras ante "
+             "sobre entre hasta desde este esta esto fue son ser hay muy le les nos".split())
+from . import pais as _pais
+_pais.aplicar(globals(), "noticias")   # 12/12: canal de otro país → sus datos (vl/pais_us.py)
 
 
 def _limpiar(t):
@@ -187,6 +188,11 @@ def agrupar(notas, c, aprendido=None, termo=None):
         try:   # temas que rinden / indignan en otros canales (estudio de mercado)
             from . import estudio
             g["calor"] = round(min(1.0, g["calor"] + 0.6 * estudio.calor(txt)), 3)
+        except Exception:
+            pass
+        try:   # 11/12 (dueño): lo que indigna o gusta a NUESTRO público en los comentarios (vl/pulso.py) también suma
+            from . import pulso
+            g["calor"] = round(min(1.0, g["calor"] + 0.6 * pulso.calor(txt)), 3)
         except Exception:
             pass
         g["puntaje"] = round(0.28 * frescura + 0.24 * cobertura + 0.16 * polemica + 0.12 * tema_w + 0.20 * g["calor"], 4)

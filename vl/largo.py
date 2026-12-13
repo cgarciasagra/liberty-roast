@@ -66,7 +66,7 @@ WHAT HOSTS SAID ON AIR (radio / podcasts). You may quote these lines VERBATIM in
 Return ONLY this JSON:
 {
  "titulo": "<YouTube title, max 70 characters: a known name + curiosity, no clickbait lies. E.g. 'Newsom's $5 Gas Excuse Just Fell Apart'>",
- "miniatura": {"texto": "<2 to 4 HUGE words for the thumbnail that ADD curiosity to the title, e.g. 'HE SAID WHAT?'>", "subtexto": "<second, smaller line: 3 to 6 words saying WHO and WHAT, e.g. 'TRUMP CORNERS SCHUMER'>", "imagen": "<a person's photo from IMAGES AVAILABLE or empty>", "quien": "<the main person>", "rival": "<if the story is a clash, the other person's full name; else empty>", "dato": "<if there's a shocking number from the sources, max 8 characters, e.g. '$2T' or '87%%'; else empty>"},
+ "miniatura": {"texto": "<2 to 4 HUGE words for the thumbnail that ADD curiosity to the title, e.g. 'HE SAID WHAT?'>", "imagen": "<a person's photo from IMAGES AVAILABLE or empty>", "quien": "<the main person>", "rival": "<if the story is a clash, the other person's full name; else empty>", "dato": "<if there's a shocking number from the sources, max 8 characters, e.g. '$2T' or '87%%'; else empty>"},
  "descripcion": "<2 or 3 lines for the YouTube description: what the episode covers, ending with a question>",
  "tags": ["<8 to 12 YouTube tags: names and topics>"],
  "hashtags": ["#...", "#...", "#..."],
@@ -92,8 +92,7 @@ LA RETENCIÓN ES TODO (YouTube paga por minuto visto):
   'titular' (qué pasó, clarísimo) → contexto → 'cita' (textual) y/o 'dato'/'comparacion' si hay números → 2 o 3 remates
   ('ironia' con sello) → un bloque PUENTE que adelanta la siguiente ("Pero eso no es nada al lado de lo que hizo Kicillof…").
 - Cada 60 a 90 segundos sembrá una nueva intriga ("en un minuto te muestro el número que escondieron").
-- Por la mitad, UNA línea natural invitando a suscribirse ("si llegaste recién: acá destrozamos las noticias todos los días, suscribite").
-  Nunca pidas likes, compartir ni comentar.
+- Nunca pidas seguir la página, suscribirse, likes, compartir ni comentar (Meta le baja el alcance a eso).
 - Nunca dos bloques seguidos con el mismo visual. Cada bloque 1 a 3 frases cortas (12 a 40 palabras).
 - Nunca digas "en conclusión", "resumiendo", "eso es todo por hoy" (la gente se va). Cerrá con el desenlace del #1 y la 'pregunta' final.
 - Usá el TEXTO COMPLETO de las notas: detalles, nombres, números y citas hacen interesante un video largo. Nunca rellenes ni repitas.
@@ -118,7 +117,7 @@ LO QUE DIJERON AL AIRE (radios / podcasts). Podés citar estas frases TEXTUALES 
 Devolvé SOLO este JSON:
 {
  "titulo": "<título de YouTube, máx 70 caracteres: un nombre conocido + intriga, sin mentir>",
- "miniatura": {"texto": "<2 a 4 palabras ENORMES para la miniatura que SUMEN intriga al título, ej. '¿DIJO ESO?'>", "imagen": "<foto de una persona de IMÁGENES DISPONIBLES o vacío>", "quien": "<la persona principal>", "rival": "<si la historia es un choque, nombre y apellido del otro; si no, vacío>", "dato": "<si hay un número impactante de las fuentes, máx 8 caracteres, ej. '$2T' o '87%%'; si no, vacío>"},
+ "miniatura": {"texto": "<2 a 4 palabras ENORMES para la miniatura que SUMEN intriga al título, ej. '¿DIJO ESO?'>", "subtexto": "<segunda línea, más chica: 3 a 6 palabras que digan QUIÉN y QUÉ, ej. 'MILEI ACORRALÓ A KICILLOF'>", "imagen": "<foto de una persona de IMÁGENES DISPONIBLES o vacío>", "quien": "<la persona principal>", "rival": "<si la historia es un choque, nombre y apellido del otro; si no, vacío>", "dato": "<si hay un número impactante de las fuentes, máx 8 caracteres, ej. '$2T' o '87%%'; si no, vacío>"},
  "descripcion": "<2 o 3 líneas para la descripción de YouTube: qué cubre el episodio, terminando con una pregunta>",
  "tags": ["<8 a 12 etiquetas de YouTube: nombres y temas>"],
  "hashtags": ["#...", "#...", "#..."],
@@ -232,11 +231,15 @@ def material(c, est, L):
 
 
 def _ia(prompt, sistema, c, timeout=420):
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not key:
+    # 11/12: el episodio NO usa los modelos "lite" (escribían la mitad del largo pedido y tumbaban el episodio) y, si una
+    # clave se queda sin cupo, prueba con las otras (2ª y 3ª, solo en modo gratis) antes de rendirse
+    from fx import ia as _fia      # misma regla que el resto: en modo pago, una sola clave (no se rotan cuentas)
+    claves = _fia.claves()
+    if not claves:
         raise RuntimeError("sin GEMINI_API_KEY")
     errores = []
-    for modelo in c["ia"]["modelos_gemini"]:
+    modelos = [m for m in c["ia"]["modelos_gemini"] if "lite" not in m] or c["ia"]["modelos_gemini"]
+    for modelo, key in [(m, k) for m in modelos for k in claves]:
         for vuelta in range(3):
             body = {"systemInstruction": {"parts": [{"text": sistema}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}],
                     "generationConfig": {"temperature": c["ia"].get("temperatura", 0.9), "responseMimeType": "application/json",
@@ -271,6 +274,15 @@ def _json(txt):
         t = t[t.find("{"): t.rfind("}") + 1]
         t = re.sub(r",\s*([\]}])", r"\1", t)          # comas sobrantes
         return json.loads(t)
+
+
+def _mini(ep):
+    """La miniatura siempre como diccionario (si la IA la manda como texto suelto, es el texto grande)."""
+    m = ep.get("miniatura") or {}
+    if not isinstance(m, dict):
+        m = {"texto": str(m)}
+    ep["miniatura"] = m
+    return m
 
 
 def _aplanar(ep):
@@ -369,7 +381,7 @@ def reparar(ep, problemas):
     ep["capitulos"] = [ch for ch in caps if ch.get("beats")]
     # el texto de la miniatura también se verifica: si el número rechazado está ahí, se saca esa palabra
     # (el 08/12 Liberty perdió el episodio 4 veces por un "100" que estaba en la miniatura, no en el guion)
-    m = ep.get("miniatura") or {}
+    m = _mini(ep)
     for k2 in ("texto", "dato"):
         if m.get(k2) and any(k and re.search(r"(?<![\d.,])" + re.escape(k) + r"(?!\d)", norm(str(m[k2]))) for k in claves):
             quedan = [w for w in str(m[k2]).split() if not re.search(r"\d", w)]
@@ -422,13 +434,13 @@ def escribir(c, est, items, dichos, L, idi):
         ep, modelo = _ia(prompt, sistema, c)
         ep = _citas_textuales(ep, pseudo["resumen"] + " " + pseudo["titulo"])
         beats, marcas = _aplanar(ep)
-        g = {"beats": beats, "gancho_pantalla": (ep.get("miniatura") or {}).get("texto", "")}
+        g = {"beats": beats, "gancho_pantalla": _mini(ep).get("texto", "")}
         problemas = [p for p in guion.verificar(g, pseudo, "largo", c) if not re.search(r"words and a|palabras y un|para un reel|Clip ", p)]
         if problemas:   # un episodio largo no se tira entero por 2 o 3 frases: se sacan los bloques con datos que no están en la fuente
             ep2 = reparar(ep, problemas)
             if ep2:
                 b2, m2 = _aplanar(ep2)
-                g2 = {"beats": b2, "gancho_pantalla": (ep2.get("miniatura") or {}).get("texto", "")}
+                g2 = {"beats": b2, "gancho_pantalla": _mini(ep2).get("texto", "")}
                 p2 = [p for p in guion.verificar(g2, pseudo, "largo", c) if not re.search(r"words and a|palabras y un|para un reel|Clip ", p)]
                 if not p2:
                     log("Episodio reparado: saqué %d bloques con datos que no estaban en la fuente" % (len(beats) - len(b2)))
@@ -537,7 +549,7 @@ def _foto_mini(quien, cat, evitar=()):
                 return imagenes.menos_usada(fuerte or completas or fs)   # una emoción clara es lo que hace cliquear
     try:
         from . import bancos
-        n_b = bancos.foto_persona(str(quien)) or bancos.buscar(str(quien))
+        n_b = bancos.foto_persona(str(quien))        # 11/12: solo la foto real de esa persona, nunca una búsqueda suelta
         if n_b:
             cat[n_b] = bancos.catalogo().get(n_b, {"tipo": "fondo"})
             return n_b
@@ -694,6 +706,8 @@ def miniatura(rid, ep, cat, tema, c, destino):
     from . import imagenes, portadas
     b = portadas.leer(c)
     m = ep.get("miniatura") or {}
+    if not isinstance(m, dict):      # si la IA la manda como texto suelto, se usa como el texto grande
+        m = ep["miniatura"] = {"texto": str(m)}
     im = m.get("imagen") if m.get("imagen") in cat else None
     im = im or _foto_mini(m.get("quien"), cat)
     _conf = lambda x: bool(x) and (bool(os.environ.get("VL_PRUEBA")) or
@@ -719,7 +733,7 @@ def miniatura(rid, ep, cat, tema, c, destino):
             from . import escenas, bancos
             e_ = escenas.escena(" ".join([str(ep.get("titulo", "")), texto, sub]))
             if e_:
-                esc = bancos.buscar(e_["q"])
+                esc = bancos.escena_ia(e_["q"])             # 11/12: la escena la hace la IA (coherencia visual)
                 if esc:
                     cat[esc] = bancos.catalogo()[esc]
         except Exception as e:
@@ -946,6 +960,18 @@ def producir(prueba=False):
         log("Material: %d historias (%d con texto completo) y %d frases de radios/podcasts" % (
             len(items), sum(1 for x in items if x.get("texto")), len(dichos)))
         ep, g, marcas, pseudo, modelo = escribir(c, est, items, dichos, L, idi)
+        try:   # 11/12 (dueño): insultos con "piiip" en la voz y tachados en pantalla y en el título
+            from . import insultos
+            insultos.censurar(g, c, voz="texto")
+            for k in ("titulo", "descripcion", "miniatura", "titulo_miniatura"):
+                if isinstance(ep.get(k), str):
+                    ep[k] = insultos.tachar(ep[k], c)
+            if isinstance(ep.get("miniatura"), dict):   # el texto ENORME de la miniatura también se tacha
+                for k in ("texto", "subtexto"):
+                    if isinstance(ep["miniatura"].get(k), str):
+                        ep["miniatura"][k] = insultos.tachar(ep["miniatura"][k], c)
+        except Exception as e:
+            log("No pude preparar el pip:", str(e)[:120])
     # imágenes de apoyo (mismo circuito que los reels)
     try:
         imagenes.preparar()

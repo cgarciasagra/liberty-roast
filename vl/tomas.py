@@ -23,11 +23,14 @@ from .comun import RAIZ, log, norm, slug, iso, cfg
 TOMAS = os.path.join(RAIZ, "tomas")
 INDICE = os.path.join(TOMAS, "indice.json")
 FPS, SEG, W, H, COLS, FILAS = 12, 4.0, 640, 360, 6, 8      # 48 cuadros en una sola imagen (el motor los recorre)
-UA = {"User-Agent": "LibertyRoast/1.0 (tomas de video; https://github.com/cgarciasagra)"}
+UA = {"User-Agent": "VaraLibertaria/1.0 (tomas de video; https://github.com/cgarciasagra)"}
 
 from .escenas import ESCENAS as TEMAS   # las mismas escenas que usan las fotos: cárcel, tribunal, góndola...
-YOUTUBE = [   # canales oficiales con licencia que permite reutilizar (obras del gobierno federal: dominio público)
-    {"nombre": "The White House", "url": "https://www.youtube.com/@WhiteHouse/videos", "credito": "Video: The White House (public domain)"},
+YOUTUBE = [   # canales oficiales con licencia que permite reutilizar
+    {"nombre": "Casa Rosada", "url": "https://www.youtube.com/@casarosada/videos", "credito": "Video: Casa Rosada (CC BY 2.5 AR)"},
+    # 11/12 (dueño): canal oficial de la Presidencia (actos, discursos, cadenas). Son videos propios de quienes aparecen
+    # (Milei, Pettovello, Caputo...): entran por la regla "cuadros de sus propios videos"
+    {"nombre": "Oficina del Presidente", "url": "https://www.youtube.com/@OPRArg/videos", "credito": "Video: Oficina del Presidente"},
 ]
 EXTRA_COMMONS = ""   # palabra que ayuda a la búsqueda en Commons
 

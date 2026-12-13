@@ -36,7 +36,8 @@ BASE = {
 
 
 def _idioma(c=None):
-    return ((c or cfg()).get("youtube") or {}).get("idioma") or "es"
+    from fx import canal
+    return canal.idioma(c or cfg())
 
 
 def leer(c=None):

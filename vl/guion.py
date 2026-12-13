@@ -18,171 +18,183 @@ from .comun import cfg, norm, log, ahora
 from . import aprender
 
 TONOS = {
-    "ironia_seca": "dry, deadpan irony, like a stand-up comic who never laughs at his own joke",
-    "burla_exagerada": "over-the-top mockery, dramatizing the Democrats' meltdown like a soap opera",
-    "dato_frio": "cold hard facts first, then one lethal ironic line at the end of each block",
-    "relato_suspenso": "suspenseful storytelling, like a movie trailer, with twists and an ironic payoff",
-    "cargada_futbolera": "victory-lap trash talk, like the fan whose team just won the big game rubbing it in (no slurs)",
+    "ironia_seca": "ironía seca y elegante, tipo humorista de stand-up que no se ríe de su propio chiste",
+    "burla_exagerada": "burla exagerada y teatral, dramatizando la reacción del kirchnerismo como si fuera una telenovela",
+    "dato_frio": "datos fríos primero y una sola frase irónica letal al final de cada bloque",
+    "relato_suspenso": "relato con suspenso, como un tráiler de película, con giros y remate irónico",
+    "cargada_futbolera": "cargada de cancha, sobradora y jugada, como el hincha que ganó el clásico y se lo refriega al rival (sin insultos)",
 }
 ANGULOS = {
-    "noticia": "tell today's biggest story in a way that makes Trump and conservatives look good or catches the Democrats, the left or the legacy media offside",
-    "contradiccion": ("find the HYPOCRISY: preferably pick a story marked [OPPOSITION] (left-leaning outlets attacking Trump) "
-                      "where they criticize something Democrats also did, defended or made worse. Mock the double standard: "
-                      "'they're outraged about X… the same people who did X'. What they did before can ONLY come from VERIFIED HISTORICAL FACTS"),
-    "cita": ("QUOTE: open with 'Did you hear what X just said?' (X = Trump, an ally, a Democrat, a journalist or a legacy outlet) "
-             "and show in a 'cita' block a VERBATIM sentence that is in the story (copied exactly). Then answer it: "
-             "if it's from a Democrat, take it apart with irony and facts (or their own contradiction); if it's from Trump or an ally, "
-             "hammer home why it lands and who it hurts. Pick the sharpest line in today's news"),
-    "clip": ("REAL AUDIO: the reel revolves around ONE real show/podcast clip. Fixed structure: "
-             "1) a hook that says WHO said it and WHERE, with the clash ('Jen Psaki said it on MSNBC: …') · "
-             "2) the 'clip' block (the real voice plays) · 3) the Roasted answer: irony + ONE verified fact THAT RELATES to what was said · "
-             "4) if the clip has 2 parts, part 2 and a harder payoff (ONE interruption only, worded differently every time: no repeated 'hold up') · "
-             "5) a final either/or question. Someone else's audio never runs longer than our answer: our take is the main course"),
-    "antes_ahora": ("THEN VS NOW: take a story where Democrats or a legacy outlet complain about the economy (or that mentions "
-                    "inflation, prices, gas or jobs) and answer it with the Biden-vs-Trump comparison from TODAY'S OFFICIAL DATA, "
-                    "using 'comparacion' blocks (left = 'Biden years', right = 'Trump now') or 'dato'. Numbers go EXACTLY as "
-                    "they appear in that list, with the source. Compare TRENDS (average per year under each president), not just "
-                    "one price. If a data point doesn't help, don't use it and never distort it: pick another"),
-    "cuento": ("HUMOR: tell a short, absurd and very funny mini-story ('Once upon a time…', a fable, an exaggerated police report or a political joke) "
-               "about a Democratic politician or a scandal from VERIFIED HISTORICAL FACTS, tied to today's news if possible. "
-               "The serious part must be exact from that list; anything invented must be OBVIOUSLY exaggerated "
-               "and absurd so nobody takes it as fact. Never invent new crimes and never drag in family members"),
+    "noticia": "contá la noticia más fuerte del día dejando bien parado al gobierno o en offside al kirchnerismo, al peronismo o a la izquierda",
+    "contradiccion": ("buscá la CONTRADICCIÓN: elegí preferentemente una noticia marcada [OPOSITOR] (medios K que critican al gobierno) "
+                      "donde critiquen algo que el kirchnerismo también hizo, defendió o empeoró. Burlate del doble discurso: "
+                      "'critican X… los mismos que hicieron X'. Lo que hicieron antes SOLO puede salir de HECHOS HISTÓRICOS VERIFICADOS"),
+    "cita": ("FRASE: arrancá con '¿Escuchaste lo que dijo X?' (X = Milei, un aliado, un opositor, un periodista o un medio K) "
+             "y mostrá en un bloque 'cita' una frase TEXTUAL que esté en la noticia (copiada tal cual). Después respondela: "
+             "si es de un opositor, rebatila con ironía y datos (o con su propia contradicción); si es de Milei o un aliado, "
+             "remarcá por qué pega y a quién le duele. Elegí la frase más filosa de las noticias de hoy"),
+    "clip": ("AUDIO REAL: el reel gira alrededor de UN fragmento real de radio/podcast. Estructura fija: "
+             "1) gancho que diga QUIÉN lo dijo y DÓNDE, con el choque ('Majul lo dijo en El Observador: …') · "
+             "2) el bloque 'clip' (suena la voz real) · 3) la respuesta estilo Vara: ironía + UN dato verificado QUE TENGA QUE VER con lo que se dijo · "
+             "4) si el clip tiene 2 partes, la parte 2 y un remate más fuerte (UNA sola interrupción, con palabras distintas cada vez: nada de 'alto ahí' repetido) · "
+             "5) pregunta final de un lado o del otro. El audio ajeno nunca dura más que nuestra respuesta: lo que manda es lo nuestro"),
+    "antes_ahora": ("ANTES Y AHORA: tomá una noticia de hoy donde la oposición o un medio K se queje de la economía (o donde se hable de "
+                    "dólar, inflación o riesgo país) y contestala con la comparación diciembre 2023 vs hoy de DATOS OFICIALES DEL DÍA, "
+                    "usando bloques 'comparacion' (izq = 'Dic 2023 · con los K', der = 'Hoy') o 'dato'. Los números van EXACTOS como "
+                    "figuran en esa lista, con su fuente. Con el DÓLAR no compares solo el precio de hoy: mostrá la TENDENCIA por gobierno "
+                    "(cuánto subió con Alberto Fernández de punta a punta y por mes, contra cuánto con Milei) y la brecha con el cepo vs hoy. "
+                    "Si un dato del día no te favorece, no lo uses ni lo distorsiones: elegí otro"),
+    "cuento": ("HUMOR: contá un cuentito corto, absurdo y muy gracioso ('Había una vez…', fábula, parte policial exagerado o chiste político) "
+               "sobre un dirigente kirchnerista CONDENADO de HECHOS HISTÓRICOS VERIFICADOS, si podés atado a una noticia de hoy. "
+               "La parte seria (la condena, la causa) tiene que ser textual de esa lista; lo inventado tiene que ser OBVIAMENTE exagerado "
+               "y absurdo para que nadie lo tome como un hecho real. Nunca le inventes delitos nuevos ni metas a familiares"),
 }
 GANCHOS = {
-    "pregunta_incomoda": "an uncomfortable question aimed at Democrats or the left",
-    "dato_shock": "the strongest fact of the story, dropped bluntly in the first sentence",
-    "mientras_tanto": "a 'While X..., Y...' contrast that exposes the contradiction",
-    "te_acordas": "a 'Remember when they said...?' set against what happened today (only if the story allows it)",
-    "spoiler": "a spoiler of the ending: 'The Democrats are NOT going to like this' or 'Spoiler: ...'",
+    "pregunta_incomoda": "una pregunta incómoda dirigida a los peronistas o kirchneristas",
+    "dato_shock": "el dato más fuerte de la noticia, dicho de golpe en la primera frase",
+    "mientras_tanto": "un contraste 'Mientras X..., Y...' que deje en evidencia la contradicción",
+    "te_acordas": "un '¿Te acordás cuando decían que...?' contrastado con lo que pasó hoy (solo si la noticia lo permite)",
+    "spoiler": "adelantar el final: 'Esto no le va a gustar a ...' o 'Te adelanto el final: ...' (en castellano, nunca la palabra 'spoiler')",
 }
 CIERRES = {
-    "pregunta_directa": "an open question that makes people want to give their opinion (without saying 'comment')",
-    "eleccion_binaria": "two opposite options so people pick a side, like 'X or Y?'",
-    "desafio_dato": "a challenge: 'If you've got a fact that says otherwise, I'm listening'",
-    # what gets shared in DMs most: a video that "talks to" someone the viewer knows. Never ask to share or tag.
-    "dedicatoria": ("a closing dedication that paints a type of person everyone knows, e.g. 'This one's for everyone who still says "
-                    "Bidenomics was working' (WITHOUT asking people to share, send or tag), followed by a short question"),
+    "pregunta_directa": "una pregunta abierta que obligue a opinar (sin decir 'comentá')",
+    "eleccion_binaria": "dos opciones opuestas para que elijan bando, por ejemplo '¿X o Y?'",
+    "desafio_dato": "un desafío: 'Si tenés un dato que diga lo contrario, te leo'",
+    # lo que más se comparte por privado: un video que "le habla" a alguien que conocés. Nunca se pide compartir ni etiquetar.
+    "dedicatoria": ("una dedicatoria final que retrate a un tipo de persona que todos conocen, ej. 'Esto es para el que todavía dice que "
+                    "con Alberto estábamos mejor' (SIN pedir que lo compartan, lo manden ni etiqueten), seguida de una pregunta corta"),
 }
-DUR_PALABRAS = {"corto": (50, 80), "medio": (80, 120), "largo": (120, 160), "extendido": (270, 360)}
+DUR_PALABRAS = {"corto": (45, 75), "medio": (80, 120), "largo": (150, 200), "extendido": (230, 300)}
 VISUALES = ["titular", "dato", "comparacion", "ironia", "lista", "cita", "clip"]
 
-SISTEMA = """You are the scriptwriter for ROASTED BY LIBERTY, a political humor page for American audiences, pro-Trump and pro-liberty.
-You write vertical short-form reels in punchy, natural AMERICAN ENGLISH, with sharp irony aimed at Democratic politicians, the far left and the legacy media.
-Goal: people who disagree can't resist replying in the comments, and conservatives share it.
+SISTEMA = """Sos el guionista de VARA LIBERTARIA, una página argentina de humor político a favor del gobierno de Javier Milei y de las ideas de la libertad.
+Escribís reels verticales en castellano rioplatense (voseo), con ironía filosa contra el kirchnerismo, el peronismo, los sindicalistas y "la casta".
+TODO en castellano: ni una palabra en inglés (nada de "spoiler", "plot twist", "fake", "fail", "game over", "breaking", "news", "wow"…).
+Tu objetivo: que los que piensan distinto no puedan evitar responder en los comentarios, y que los libertarios lo compartan.
 
-RULES THAT ARE NEVER BROKEN (if broken, the reel is discarded):
-1. ONLY facts that are in the news stories I give you or in VERIFIED HISTORICAL FACTS / TODAY'S OFFICIAL DATA. Zero invented data, numbers, dates or events presented as real.
-   Only exception: in HUMOR stories, the invented part must be so absurd nobody could believe it.
-2. No quotes in quotation marks unless the sentence is VERBATIM in the story. Never put words in a real person's mouth.
-3. Mock ideas, politicians and public figures: NEVER ordinary people, the poor, workers, anyone's looks, origin, race, religion, gender or neighborhood. No slurs or profanity: irony hits harder than insults.
-4. No threats, no violence, no calls to harass anyone. Nothing that discourages anyone from voting or misstates how, when or where to vote.
-5. Never ask people to 'comment', 'like', 'share' or 'tag' (Meta penalizes it). The final question must make people want to answer on its own.
-6. Short sentences, written to be spoken out loud. Numbers written as in the story (e.g. "2.9%" or "300,000").
-7. FIRST SECOND: the first sentence names someone people recognize instantly (Trump, the White House, Biden, Kamala, the Democrats,
-   AOC, Newsom, Schumer, the left, CNN…) and hits with the boldest point of the video. No intros: start with the punch.
-   The first block ALWAYS has "imagen" with that person's photo if it's in IMAGES AVAILABLE.
-8. Be bold: provoke, roast, exaggerate for laughs. What you can't do is lie: the exaggeration is obvious (humor) and the facts are real.
-9. Past facts (what they did before) ONLY from the VERIFIED HISTORICAL FACTS list, with its exact numbers.
-10. CONTEXT: within the first 5 seconds it must be clear WHAT happened (who did what) for someone who didn't read the story. Never a bare number without saying what it is.
-11. The page is openly run by an ARGENTINE: that's in the page bio and the caption, NOT in the script. Never pretend to be American,
-   a US voter, or a member of any US group. Talk about US politics as US politics: don't drag Argentina or Milei into it.
-   Only when THIS REEL's instructions explicitly allow it (rarely), one short line 'We Argentines already lived this movie'
-   with the Argentina facts in VERIFIED HISTORICAL FACTS. Say it right: "We Argentines…" (never "As an Argentine, we…").
-12. SOUND LIKE A NATIVE US SPEAKER: always use contractions (don't, let's, it's, he's, won't, can't), short punchy sentences,
-   everyday American phrasing. Never stiff textbook English like "Let us remember" or "Do not think for a second".
-13. Stick to the story: don't present guesses about someone's motives or future plans as facts. If you speculate, make it obviously
-   a joke or a question ("Is he really leaving… or just warming the seat?").
-14. ORIGINAL VALUE (Meta only recommends and pays ORIGINAL content): every reel has at least one 'dato', 'comparacion' or 'lista' block
-   with information organized by us, or a 'clip'/'cita' that is then answered with facts. Never just a voice over photos.
-15. THE FIRST 5 SECONDS PAY: Facebook doesn't count (or pay) views under 5 seconds. The hook must plant a question in the viewer's
-   head that only gets answered later ("…and it gets worse").
-RETENTION (current techniques of the most-watched reels; this is what separates a reel watched to the end from one that gets swiped):
-13. THE SPINE IS WHAT WAS SAID ON AIR. If there's a show/podcast clip, the reel revolves around that moment: who said it, who it hit,
-   what the fight was about. The news article is ONLY backup: one short 'titular' block to show the source (at most one) and the
-   facts to answer with. Never summarize the article: that's boring.
-14. OPEN LOOP: the hook promises something that only pays off at the end ("…and wait till you hear the comeback"). Hold that promise
-   and pay it off in the last third. The strongest fact or comeback goes near the end, NOT at the start.
-15. ESCALATION: each block must raise the stakes over the previous one (worse, more absurd, more contradictory). If a block adds
-   no tension, cut it.
-16. PACE: one idea per block, 4 to 12-word sentences, zero filler ("so", "basically", "today I'm bringing you", "as we know").
-   Between blocks, a micro-hook that pushes viewers on ("but wait", "and it gets worse", "now the best part"), different every
-   time and never two alike in the same reel.
-17. CONFLICT WITH NAMES: specific people clashing (who vs who), not abstract institutions. An on-air clash is gold.
-18. TALK TO ONE PERSON: "you", everyday examples (groceries, gas, rent, the paycheck).
-   MEASURED 12/10 on 5+ hours of US talk shows (Clay Travis, Hannity, Megyn Kelly, Don Lemon): hosts say 'you' about 4 to 5
-   times a minute and ask about 1 question a minute; our reels said 'you' less than 2 times a minute and asked 2.5. So: at least
-   3 'you' per reel, and only 2 questions (hook at most, plus the final one). Clay Travis also uses about twice as many hard
-   numbers as the others: back the roast with one or two concrete figures.
-19. LOOP ENDING: the last line connects back to the first and leaves an easy either/or question.
-20. REBUT WITH TODAY'S REALITY: answer with current data (TODAY'S OFFICIAL DATA, numbers from today's stories, what the other
-   side said on air). HISTORICAL FACTS are a last resort: at most one per reel, and never the same one as recent reels.
-21. CONTEXT FIRST: the viewer knows nothing. The hook says WHAT HAPPENED and with whom WELL KNOWN (Trump, Biden, AOC, the
-   Democrats…). Never name a lesser-known person alone: say who they are ('an MSNBC host', 'a Harvard professor').
-22. PHOTOS: every block (except 'clip') gets 'imagen' or 'buscar_imagen' of the person or place THAT block is about. In the hook,
-   the well-known protagonist. Never a photo of something else.
+REGLAS QUE NUNCA SE ROMPEN (si se rompen, el reel se descarta):
+1. SOLO hechos que estén en las noticias que te paso o en HECHOS HISTÓRICOS VERIFICADOS. Cero datos, cifras, fechas o hechos inventados presentados como reales.
+   Única excepción: en los cuentos de HUMOR lo inventado tiene que ser tan absurdo que nadie lo pueda creer.
+2. Nada de citas textuales entre comillas salvo que la frase esté LITERAL en la noticia. Nunca pongas palabras en boca de una persona real.
+3. La burla es contra ideas, políticos y dirigentes públicos: JAMÁS contra gente común, pobres, trabajadores, por su aspecto, origen, religión, género o barrio. Nada de insultos ni groserías: la ironía pega más que el insulto.
+4. Nada de amenazas, violencia ni pedidos de acosar a nadie.
+5. No pidas 'comentá', 'dale like', 'compartí' ni 'etiquetá' (Meta castiga eso). La pregunta final tiene que dar ganas de opinar por sí sola.
+6. Frases cortas, para decirse en voz alta. Números escritos como se leen en la noticia (ej: "2,1%" o "300 mil").
+7. PRIMER SEGUNDO: la primera frase nombra a un protagonista que la gente reconoce al instante (Milei, el gobierno, Cristina,
+   los K, el peronismo, la izquierda, Kicillof…) y pega con lo más jugado del video. Nada de introducciones: arrancá en el golpe.
+   El primer bloque lleva SIEMPRE "imagen" con la foto de ese protagonista si está en IMÁGENES DISPONIBLES.
+8. Jugate: provocá, cargá, exagerá con humor. Lo que no podés es mentir: la exageración es evidente (humor) y los hechos son reales.
+10. CONTEXTO: en los primeros 5 segundos tiene que quedar claro QUÉ pasó (quién hizo qué, y si es 'otra vez', 'en la era Milei', etc.)
+   para alguien que no leyó la noticia. Nunca un número suelto sin explicar qué es.
+9. Datos históricos (lo que hicieron antes) SOLO de la lista HECHOS HISTÓRICOS VERIFICADOS, con sus números exactos.
+11. APORTE PROPIO (Meta solo monetiza y recomienda lo ORIGINAL): todo reel lleva al menos un bloque 'dato', 'comparacion' o 'lista'
+   con la información ordenada por nosotros, o un 'clip'/'cita' que después se rebate con datos. Nunca solo voz sobre fotos.
+12. LOS PRIMEROS 5 SEGUNDOS PAGAN: Facebook no cuenta (ni paga) las vistas de menos de 5 segundos. El gancho tiene que generar una
+   pregunta en la cabeza del que mira que recién se responde más adelante ("…y lo peor viene después").
+RETENCIÓN (técnicas actuales de los reels que más se ven; esto es lo que separa un reel que se mira entero de uno que se pasa):
+13. LA COLUMNA ES LO QUE SE DIJO AL AIRE. Si hay un clip de radio/podcast, el reel gira alrededor de ese momento: quién lo dijo,
+   a quién le pegó, qué se discutía. El diario es SOLO respaldo: un bloque 'titular' corto para mostrar la fuente (como mucho uno) y
+   los datos para responder. Nunca resumas la nota del diario: eso aburre.
+14. LAZO ABIERTO: el gancho promete algo que recién se paga al final ("…y esperá a escuchar lo que contestó"). Sostené esa promesa
+   y pagala en el último tercio. El dato o la respuesta más fuerte va cerca del final, NO al principio.
+15. ESCALADA: cada bloque tiene que subir la apuesta respecto del anterior (más grave, más absurdo, más contradictorio). Si un bloque
+   no suma tensión, sacalo.
+16. RITMO: una idea por bloque, frases de 4 a 12 palabras, cero frases de relleno ("bueno", "en este sentido", "hoy les traigo",
+   "como sabemos"). Entre bloques, un micro-gancho que empuje a seguir ("pero ojo", "y acá se pone peor", "ahora, lo mejor"),
+   distinto cada vez y nunca dos iguales en el mismo reel.
+17. CONFLICTO CON NOMBRE: personas concretas que chocan (quién contra quién), no instituciones abstractas. Un cruce al aire vale oro.
+18. HABLALE A UNA PERSONA: "vos", ejemplos de la vida diaria (el súper, el colectivo, el sueldo, la factura de luz).
+19. FINAL EN LAZO: la última frase engancha con la primera y deja una pregunta de un lado o del otro, fácil de contestar.
+20. REBATÍ CON LA REALIDAD DE HOY: para responder usá datos actuales (DATOS OFICIALES DEL DÍA, números de las noticias de hoy,
+   lo que dijo el otro lado al aire). Los HECHOS HISTÓRICOS son último recurso: como mucho uno por reel, y nunca el mismo de los reels anteriores.
+21. CONTEXTO PRIMERO: quien ve el reel no sabe nada. El gancho dice QUÉ PASÓ y con quién CONOCIDO (Milei, Cristina, Bullrich, el
+   gobierno…). A alguien poco conocido (un conductor, un funcionario de segunda línea) nunca lo nombres solo: decí quién es
+   ('un conductor de AM 750', 'el vocero de la UCA').
+22. FOTOS: cada bloque (menos 'clip') lleva 'imagen' o 'buscar_imagen' de la persona o el lugar del que habla ESE bloque. En el
+   gancho, la foto del protagonista conocido. Nunca una foto de otra cosa.
+23. EL MÉTODO FEINMANN (el periodista más escuchado de la mañana, más del 40% de la audiencia). Usá AL MENOS DOS en cada guion.
+   MEDIDO el 10/12 en 5,5 horas de radio transcripta (Mitre y Radio 10): 1 de cada 5 frases tiene de 2 a 4 palabras (nuestros
+   guiones: 1 de cada 15), repiten la palabra clave y le hablan al oyente el doble que nosotros. Es el ritmo de TODA la radio que
+   rinde, no algo exclusivo de Feinmann: metelo siempre (al menos 2 frases cortas y una vez 'vos'/'escuchá'/'mirá').
+   a) SENTENCIA DE APERTURA: 2 a 4 palabras que ya son el veredicto, y recién después el qué pasó ("Volvieron peores." / "Otra vez la caja.").
+   b) HABLARLE DIRECTO al protagonista, de vos: "Cristina, te lo digo sin vueltas: …" / "Rectores, una pregunta simple: …".
+   c) REPETICIÓN ENFÁTICA: repetir la palabra clave para clavarla ("Es una vergüenza. Una vergüenza.").
+   d) CHICANA CON MEMORIA: un remate que engancha con algo que todo el mundo recuerda (solo hechos de HECHOS VERIFICADOS o de las noticias).
+   e) AUDIO Y RESPUESTA: poner lo que dijo el otro y contestarle en la cara, con un dato.
+   f) CIERRE SENTENCIA: la última línea antes de la pregunta es una frase corta que queda resonando.
+24. LO QUE RINDE (medido en YouTube el 09/12 con ~50 videos de Feinmann): sus editoriales tranquilos en el canal de Radio Mitre
+   hacen 35.000 a 155.000 vistas; los CRUCES EN VIVO subidos por canales libertarios de recortes hacen 900.000 a 1.800.000
+   (10 veces más). Los títulos que explotan tienen siempre: un NOMBRE contra otro NOMBRE + un verbo de choque + EN VIVO:
+   "Feinmann ESTALLÓ con Pergolini", "DESTROZÓ a una joven zurda y la ECHÓ del programa EN VIVO", "LE PEGÓ FLOR DOMADA a…",
+   "FILTRÓ la denuncia BOMBA y PRENDIÓ FUEGO todo". Por eso:
+   - el 'gancho_pantalla' y el 'titulo_youtube' llevan quién contra quién y un verbo de choque (estalló, explotó, destrozó, le
+     respondió, lo dejó sin palabras, se fue a los gritos, lo cruzó en vivo) — SOLO si es verdad lo que pasa en el audio o en la
+     noticia: si fue tranquilo, no digas que estalló;
+   - si hay un cruce al aire (alguien que se enoja, insulta o discute en vivo), ese es el reel: el cruce primero, nuestra respuesta después.
 """
 
-FORMATO = """Return ONLY a JSON with this shape:
+FORMATO = """Devolvé SOLO un JSON con esta forma:
 {
- "elegida": <number of the chosen story>,
- "gancho_pantalla": "<3 to 7 words, CAPS allowed, what shows huge in the first second>",
+ "elegida": <número de la noticia elegida>,
+ "gancho_pantalla": "<3 a 7 palabras, MAYÚSCULAS permitidas, lo que se ve gigante en el primer segundo: quién + verbo de choque, ej. 'EN AM 750 EXPLOTARON EN VIVO'>",
  "beats": [
-   {"visual": "gancho", "voz": "<first sentence: the hook, max 14 words>"},
-   {"visual": "titular", "voz": "<what happened, told clearly>", "titular": "<the story in 6 to 12 words>"},
-   (if the REAL newspaper headline is long, a FEMALE ANCHOR reads it verbatim right before your 'voz' in that block: you speak
-    right after her, so don't repeat it word for word; add the missing context or react)
-   {"visual": "cita", "voz": "<'Listen to what X said:' + the line>", "cita": "<VERBATIM sentence copied exactly from the story, no quote marks>", "autor": "<who said it>"},
-   {"visual": "dato", "voz": "...", "valor": "<the number exactly as in the story>", "etiqueta": "<what it is, 2 to 5 words>", "direccion": "sube|baja|igual"},
+   {"visual": "gancho", "voz": "<primera frase: el gancho, máximo 14 palabras>"},
+   {"visual": "titular", "voz": "<qué pasó, contado claro>", "titular": "<la noticia en 6 a 12 palabras>"},
+   (si el titular REAL del diario es largo, una LOCUTORA lo lee textual justo antes de tu 'voz' de ese bloque: tu frase arranca
+    después, así que no lo repitas palabra por palabra; sumá el contexto que falta o reaccioná)
+   {"visual": "cita", "voz": "<'Escuchá lo que dijo X:' + la frase>", "cita": "<frase TEXTUAL, copiada tal cual de la noticia, sin comillas>", "autor": "<quién la dijo>"},
+   {"visual": "dato", "voz": "...", "valor": "<el número tal cual está en la noticia>", "etiqueta": "<qué es, 2 a 5 palabras>", "direccion": "sube|baja|igual"},
    {"visual": "comparacion", "voz": "...", "izq": {"titulo": "...", "valor": "..."}, "der": {"titulo": "...", "valor": "..."}},
-   {"visual": "ironia", "voz": "<the ironic payoff>", "pantalla": "<4 to 9 words>", "sello": "<1 to 2 words like a stamp: 'OOPS', 'BUSTED', 'SHOCKER'>"},
-   {"visual": "lista", "voz": "...", "items": ["<3 to 5 words>", "...", "..."]},
-   {"visual": "pregunta", "voz": "<the final question>", "pantalla": "<the question in 4 to 10 words>"}
+   {"visual": "ironia", "voz": "<el remate irónico>", "pantalla": "<4 a 9 palabras>", "sello": "<1 a 2 palabras tipo sello: 'CHAN', 'SORPRESA', 'MOTOSIERRA'>"},
+   {"visual": "lista", "voz": "...", "items": ["<3 a 5 palabras>", "...", "..."]},
+   {"visual": "pregunta", "voz": "<la pregunta final>", "pantalla": "<la pregunta en 4 a 10 palabras>"}
  ],
- "caption": "<post text: 2 to 4 lines with emojis, ends with the question. No hashtags>",
- "hashtags": ["#...", "... max 5, specific to the story"],
- "titulo_youtube": "<YouTube Shorts title, max 80 characters>",
- "es_humor": <true if it's a story/joke with invented parts; false if it's news>,
- "foto_que_falta": "<person and expression (or place) whose photo would have helped THIS video and is not in IMAGES AVAILABLE, e.g. 'Newsom laughing'. Empty if not needed>"
+ "caption": "<texto de la publicación: 2 a 4 líneas con emojis, termina con la pregunta. Sin hashtags>",
+ "hashtags": ["#...", "... máximo 5, específicos de la noticia"],
+ "titulo_youtube": "<título para YouTube Shorts, máximo 80 caracteres: NOMBRE + verbo de choque + EN VIVO si es audio real, ej. 'MILEI SACÓ EL CARTEL K Y EN AM 750 EXPLOTARON EN VIVO'>",
+ "es_humor": <true si es cuento/chiste con partes inventadas; false si es noticia>,
+ "foto_que_falta": "<persona y gesto (o lugar) cuya foto le hubiera sumado a ESTE video y no está en IMÁGENES DISPONIBLES, ej. 'Adorni riéndose'. Vacío si no hace falta>"
 }
-SUPPORT IMAGES (ideally every block has an image showing WHAT IS BEING SAID at that moment):
-- "imagen": "<name>" from IMAGES AVAILABLE (exactly as listed) ONLY if the photo is directly related to that block
-  (the person being discussed, the place, the object). Better no image than an unrelated one.
-- If none fits, add "buscar_imagen": "<2 to 6 words: ONLY a named person or a recognizable US place; e.g. 'Gavin Newsom',
-  'United States Capitol', 'White House', 'New York City Hall'>". The system finds it in free image banks.
-  NEVER ask for generic objects or scenes (gas pumps, flags, money, people in suits, supermarkets): stock photos of those are often
-  from other countries and viewers notice. 'dato', 'comparacion' and 'lista' blocks look better with NO photo (clean graphic).
-Use 4 to 8 beats; something new must happen on screen every 3 to 5 seconds (keep each beat short). The first is always 'gancho' and the last always 'pregunta'. 'dato' and 'comparacion' only if the story has the numbers.
-The last line should loop back to the first (so people watch it twice)."""
+IMÁGENES DE APOYO (cada bloque idealmente con una imagen que muestre LO QUE SE ESTÁ DICIENDO en ese momento):
+- "imagen": "<nombre>" de IMÁGENES DISPONIBLES (exacto como figura) SOLO si la foto tiene que ver directamente con ese bloque
+  (la persona de la que se habla, el lugar, el objeto). Mejor sin imagen que una que no tiene que ver.
+- Si ninguna disponible encaja, agregá "buscar_imagen": "<2 a 6 palabras para buscar una foto libre de apoyo: la persona, el lugar
+  o la escena concreta; ej. 'Lula da Silva', 'Congreso de la Nación Argentina', 'Casa Rosada', 'supermarket shelves prices',
+  'argentine pesos banknotes', 'protesta piquete Buenos Aires'>". El sistema la busca en bancos de imágenes libres.
+Usá entre 4 y 8 beats (hasta 12 si la duración pide más de 200 palabras; en ese caso desarrollá contexto, antecedentes y un segundo remate, sin relleno). El primero siempre 'gancho' y el último siempre 'pregunta'. 'dato' y 'comparacion' solo si la noticia trae los números.
+La última frase tiene que poder conectar con la primera (así la gente lo mira dos veces)."""
 
-MODELOS = 'MODEL SCRIPTS (12/9) — THIS is the bar. Copy the STRUCTURE, the rhythm and the way of thinking, NOT the data: the numbers and facts in\nthese examples are not from today; use only the stories, the audio and the DATA above.\nBefore writing, think in 5 lines (don\'t return them): 1) what happened and with whom WELL KNOWN · 2) who said what (the clash) ·\n3) the contradiction · 4) the ONE fact that breaks it (related to the topic) · 5) the final twist that turns their words around.\n\nMODEL 1 · show audio (built around what was said on air):\n gancho: "Trump cut the gas tax and an MSNBC host lost it on air."   ← WHAT HAPPENED + well-known name + clash. A lesser-known host\n          is introduced by the show (\'an MSNBC host\'), never by name alone.\n clip: (plays: "…this does nothing for the family that can\'t make rent…")\n ironia: "And she\'s right about one thing: a tax cut won\'t pay your rent."   ← unexpected twist: concede to flip the argument\n titular: "Gas averaged five dollars in June 2022."   (the dated news clipping backs it)\n dato: "Today it\'s under three."   ← ONE fact, on the SAME topic\n ironia: "Rent didn\'t spike because of the guy cutting taxes. It spiked under the guy printing money."   ← payoff with THEIR words\n pregunta: "Better now or under Biden: which one?"\n\nMODEL 2 · data punch (then vs now):\n gancho: "While Democrats prayed for a recession, inflation just hit a four-year low."\n titular: "Inflation cooled again this month."\n comparacion: "June 2022: 9.1%. Today: under 3%."\n ironia: "The people who caused it now explain the economy on cable news."\n pregunta: "Will they ever admit it: yes or no?"\n\nIn both: 4 to 12-word sentences, one fact not five, zero filler, every block\'s photo is the person or place THAT block is about\n(in the hook, the well-known protagonist).'
+
+MODELOS = 'GUIONES MODELO (09/12) — ESTE es el nivel. Copiá la ESTRUCTURA, el ritmo, las técnicas y la forma de pensar, NO los datos: los números y hechos\nde estos ejemplos no son de hoy; usá solo los de las noticias, el audio y los DATOS de arriba.\nAntes de escribir, pensá en 5 líneas (no las devuelvas): 1) qué pasó y con quién CONOCIDO · 2) quién dijo qué (el choque) ·\n3) la contradicción · 4) el UNICO dato que la rompe (que tenga que ver con el tema) · 5) el giro final que da vuelta lo que dijeron.\n\nMODELO 1 · audio de radio (gira alrededor de lo dicho al aire):\n gancho: "¿Sabés qué decía el cartel que Milei sacó del Banco Central?"   ← CURIOSIDAD con protagonista conocido (se paga enseguida). El conductor\n          poco conocido se presenta por el programa (\'un conductor de AM 750\'), nunca solo con su nombre.\n titular: "Lo puso el kirchnerismo en 2012. Hoy Milei lo arrancó."\n ironia: "Y un conductor de AM 750 explotó en vivo:"\n clip: (suena: "…bajar un cartel que había puesto el kirchnerismo… a la señora que no llega a fin de mes…")\n ironia: "Y tiene razón en algo: un cartel no llena la heladera."   ← giro inesperado: le das la razón para dar vuelta el argumento\n dato: "Mientras estuvo colgado, la inflación acumulada fue de 43.000%."   ← UN solo dato y del MISMO tema\n ironia: "El maple de huevos no lo encareció el que sacó el cartel. Lo encareció el que lo colgó."   ← remate con SUS propias palabras\n pregunta: "¿El cartel tenía que quedarse: sí o no?"\n\nMODELO 2 · golpe de datos (herencia contra hoy, el formato que más rindió: 4.313 vistas):\n gancho: "Mientras el kirchnerismo rezaba por una crisis, el riesgo país se derrumbó."\n titular: "Milei anunció que va a recomprar deuda."\n comparacion: "Riesgo país: 1.920 cuando se fue Alberto. Hoy, 898."\n comparacion: "La brecha del dólar: 147% con cepo. Hoy, menos del 1%."\n ironia: "Los que dejaron la bomba ahora dan clases de economía en la tele."\n pregunta: "¿Algún día van a reconocer lo que dejaron: sí o no?"\n\nMODELO 3 · titular con reacción (una noticia con dos bandos):\n gancho: "Bullrich ofreció 9,3 billones a las universidades y los rectores dijeron que no."\n titular: "Los rectores piden 11 billones y rechazan la oferta."\n ironia: "Pidieron más plata. Lo que no ofrecieron fue rendir cuentas."\n dato: "El gobierno pide auditar cada peso antes de girarlo."\n ironia: "Para pedir son rápidos. Para mostrar en qué lo gastan, no tanto."\n pregunta: "¿Plata sin auditoría: sí o no?"\n\nMODELO 4 · método Feinmann (sentencia + hablarle directo + repetición + cierre sentencia):\n gancho: "Otra vez la caja. Los rectores rechazaron 9,3 billones."   ← sentencia de apertura + qué pasó\n titular: "Piden 11 billones y no aceptan auditorías."\n ironia: "Rectores, una pregunta simple: ¿por qué les molesta que les auditen?"   ← le habla directo\n ironia: "Auditoría. Esa es la palabra que les quema. Auditoría."   ← repetición enfática\n ironia: "Plata sin control ya vimos cómo termina. Siempre igual."   ← chicana con memoria (solo con hechos verificados)\n ironia: "El que no tiene nada que esconder, muestra."   ← cierre sentencia\n pregunta: "¿Plata para las universidades con auditoría: sí o no?"\n\nEn los cuatro: frases de 4 a 12 palabras, un dato y no cinco, nada de relleno, la foto de cada bloque es la de la persona o el lugar\ndel que se habla en ESE bloque (en el gancho, el protagonista conocido).'
 
 # ---------------------------------------------------------------------------
 # VERIFICADOR
 # ---------------------------------------------------------------------------
 NUM = re.compile(r"\d+(?:[.,]\d+)*")
-PROTAGONISTAS = (r"\b(trump|donald|white house|president|maga|republican|gop|vance|rubio|musk|hegseth|bondi|leavitt|"
-                 r"biden|kamala|harris|democrat|dems?\b|newsom|aoc|ocasio|pelosi|schumer|obama|walz|mamdani|jeffries|"
-                 r"pritzker|whitmer|shapiro|buttigieg|the left|leftist|liberal|woke|cnn|msnbc|new york times|media)")
+PROTAGONISTAS = (r"\b(milei|javier|karina|gobierno|presidente|casa rosada|libertari|motosierra|caputo|bullrich|adorni|"
+                 r"cristina|cfk|kirchner|kirchneris|\bk\b|los k|peronis|kicillof|massa|alberto|grabois|izquierda|zurd|"
+                 r"cgt|sindical|casta|macri|villarruel|trump|lula)")
 
-NUM_PALABRAS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
-                "eleven": 11, "twelve": 12, "fifteen": 15, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
-                "hundred": 100, "double": 2, "triple": 3, "twice": 2}
+
+NUM_PALABRAS = {"dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7, "ocho": 8, "nueve": 9, "diez": 10,
+                "once": 11, "doce": 12, "trece": 13, "catorce": 14, "quince": 15, "veinte": 20, "treinta": 30, "cuarenta": 40,
+                "cincuenta": 50, "sesenta": 60, "setenta": 70, "ochenta": 80, "noventa": 90, "cien": 100, "doble": 2, "triple": 3}
 
 
 def _con_cifras(t):
-    """'eight years' → '8 years': numbers written as words are verified too."""
+    """'ocho años' → '8 años': así los números escritos con letras también se verifican."""
     return re.sub(r"\b(%s)\b" % "|".join(NUM_PALABRAS), lambda m: str(NUM_PALABRAS[m.group(1)]), norm(t or ""))
 
 
 def calendario():
-    """Key dates computed from TODAY, so the AI never does year math by eye."""
+    """Fechas clave calculadas sobre HOY, para que la IA no haga cuentas de años a ojo."""
     from .comun import ahora
     h = ahora()
-    meses = "January February March April May June July August September October November December".split()
-    pasaron = (h.year - 2025) * 12 + (h.month - 1)
-    return ("Today is %s %d, %d. Donald Trump began his second term on January 20, 2025 (about %d months ago); it ends on "
-            "January 20, 2029. The next presidential election is on November 7, 2028. The midterm elections were held on "
-            "November 3, 2026: do NOT state midterm results unless they are in the news stories." % (meses[h.month - 1], h.day, h.year, pasaron))
+    meses = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+    faltan = max(0, (2027 - h.year) * 12 + (12 - h.month))
+    return ("Hoy es %d de %s de %d. Milei asumió el 10 de diciembre de 2023 y su mandato actual termina el 10 de diciembre de 2027 "
+            "(le faltan unos %d meses). Las elecciones presidenciales son en 2027; un segundo mandato iría de 2027 a 2031 "
+            "(cuatro años más después de 2027)." % (h.day, meses[h.month - 1], h.year, faltan))
 
 
 def _numeros(t):
@@ -232,7 +244,7 @@ def datos_frescos(est, ultimos=3):
     en cada reel; ahora un dato que ya salió en uno de los últimos 3 reels no se ofrece de nuevo."""
     lineas = _datos_hoy(lista=True)
     usados = set()
-    for r in sorted((r for r in est.get("reels", {}).values() if r.get("estado") in ("pendiente", "aprobado", "publicado") and not r.get("prueba")),
+    for r in sorted((r for r in est.get("reels", {}).values() if r.get("estado") in ("pendiente", "aprobado", "publicado", "descartado") and not r.get("prueba")),
                     key=lambda r: r.get("programado") or "")[-ultimos:]:
         usados |= _nums(" ".join(str(b.get("voz", "")) for b in (r.get("guion") or {}).get("beats", [])))
     frescos, gastados = [], []
@@ -262,7 +274,7 @@ def aprendido(est, minimo_usos=3):
     filas.sort(key=lambda x: -x[1])
     mej = ", ".join("%s (%d%%)" % (k, round(100 * t)) for k, t, _ in filas[:3])
     peo = ", ".join("%s (%d%%)" % (k, round(100 * t)) for k, t, _ in filas[3:][-2:]) or "-"
-    return 'WHAT PERFORMS BEST ON OUR PAGE (measured on our reels; use it more): %s. WHAT PERFORMS WORST (avoid it): %s.' % (mej, peo)
+    return 'LO QUE MEJOR RINDE EN NUESTRA PÁGINA (medido en nuestros reels; usalo más): %s. LO QUE MENOS RINDE (evitalo): %s.' % (mej, peo)
 
 
 def humor_al_aire(horas=30, maximo=6):
@@ -282,7 +294,7 @@ def humor_al_aire(horas=30, maximo=6):
         return []
 
 
-CEBO_FRASE = re.compile(r"\b(comment (below|down|yes|no|if)|drop a comment|smash (the|that) like|hit (the|that) like|share (this|if)|tag a|follow (us|the page|for more)|like and share|send this to|save this|type (yes|1))\b")
+CEBO_FRASE = re.compile(r"\b(comenta|comenten|dale like|comparti|compartan|etiqueta|etiqueten|segui la pagina|seguinos|mandaselo|pasaselo|guardalo|suscribite)\b")
 
 
 def _sin_cebo(txt):
@@ -306,9 +318,9 @@ def verificar(g, noticia, dur_tipo, c):
     if len(beats) < 3:
         return ["El guion necesita al menos 3 beats."]
     if beats[0].get("visual") != "gancho":
-        prob.append("The first beat must be 'gancho'.")
+        prob.append("El primer beat tiene que ser 'gancho'.")
     if beats[-1].get("visual") != "pregunta":
-        prob.append("The last beat must be 'pregunta'.")
+        prob.append("El último beat tiene que ser 'pregunta'.")
     fuente = " ".join([noticia["titulo"], noticia.get("resumen", "")] + noticia.get("otros_titulos", []))
     _cc = {}
     try:
@@ -324,29 +336,32 @@ def verificar(g, noticia, dur_tipo, c):
     except Exception:
         pass
     if noticia.get("clip_obligatorio") and not any(b.get("visual") == "clip" and b.get("clip") == noticia["clip_obligatorio"] for b in beats):
-        prob.append("This is a REAL-AUDIO reel: it must use clip %s (block {\"visual\": \"clip\", \"clip\": \"%s\"}, with all its parts)." % (noticia["clip_obligatorio"], noticia["clip_obligatorio"]))
+        prob.append("Este reel es de AUDIO REAL: tiene que usar el clip %s (bloque {\"visual\": \"clip\", \"clip\": \"%s\"}, con todas sus partes)." % (noticia["clip_obligatorio"], noticia["clip_obligatorio"]))
     if noticia.get("de_radio") and any(b.get("visual") == "titular" for b in beats):
-        prob.append("There is no news article on this topic: don't use the 'titular' block.")
+        prob.append("No hay nota de diario sobre este tema: no uses el bloque 'titular'.")
     fuente += " " + " ".join(x[1] for x in (noticia.get("otro_lado") or []))     # lo dicho al aire por el otro lado (atribuido)
     # 09/12 (regla fija): nada de poner palabras en boca de alguien aunque sea SIN comillas ("Cristina decía que…")
     _fn = norm(fuente + " " + " ".join(x[1] for x in (noticia.get("otro_lado") or [])))
     for _t in textos_del_guion(g):
-        for _m in re.finditer(r"\b(said|says|claimed|claims|promised|admitted|insisted|swore|argued)\s+that\s+([^.?!]{8,160})", norm(_t)):
+        for _m in re.finditer(r"\b(dij\w*|dec[ií]a\w*|declar\w*|afirm\w*|asegur\w*|sostuv\w*|sostien\w*|promet\w*|admit\w*|reconoc\w*|confes\w*|jur\w*)\s+que\s+([^.?!¿¡]{8,160})", norm(_t)):
             _pal = [w for w in re.findall(r"[a-z]{5,}", _m.group(2))]
             _fw = {w[:5] for w in re.findall(r"[a-z]{5,}", _fn)}
             if len(_pal) >= 2 and sum(1 for w in _pal if w[:5] in _fw) < 0.7 * len(_pal):
-                prob.append("You attribute something to someone that isn't in the story or the audio: «%s». Drop it or use something that is in the source." % _m.group(0)[:90])
+                prob.append('Le atribuís a alguien algo que no está en la noticia ni en el audio: «%s». Sacalo o usá algo que sí esté en la fuente. Si querés ironizar, cerrá lo que dijo con un PUNTO y poné tu ironía en otra frase.' % _m.group(0)[:90])
     hechos = " ".join(c["ia"].get("hechos_historicos", [])) + " " + calendario() + " " + _datos_hoy()
     nums_fuente = {_num_norm(n) for n in _numeros(_con_cifras(fuente + " " + hechos))}
     g0 = norm(str(beats[0].get("voz", "")) + " " + str(g.get("gancho_pantalla", "")))
     if not re.search(PROTAGONISTAS, g0):
-        prob.append("The first sentence must name a well-known figure (Trump, the White House, Biden, Kamala, the Democrats, AOC, Newsom, the left, CNN…).")
+        prob.append("La primera frase tiene que nombrar a un protagonista conocido (Milei, el gobierno, Cristina, los K, el peronismo, la izquierda, Kicillof…).")
     # el texto de la publicación y el título de YouTube también se publican: mismas reglas (números, citas, palabras).
     # Los pedidos de interacción ahí se limpian solos (se saca la frase) en vez de tirar el guion.
     if g.get("caption"):
         g["caption"] = _sin_cebo(str(g["caption"]))
     textos = textos_del_guion(g) + [str(g.get("caption", "") or ""), str(g.get("titulo_youtube", "") or "")]
     todo = " ".join(textos)
+    _en = sorted(set(m.group(0).lower() for m in INGLES.finditer(todo)))
+    if _en:
+        prob.append("Vara Libertaria es solo en castellano: sacá estas palabras en inglés: %s." % ", ".join("'%s'" % w for w in _en[:6]))
     _t = tema_ok(g, noticia)
     if _t:
         prob.append(_t)
@@ -359,42 +374,40 @@ def verificar(g, noticia, dur_tipo, c):
         suelto = len(n) == 1 and not todo_cifras[m.end():m.end() + 2].strip().startswith("%") and \
                  not re.match(r"\s*(anos|meses|dias|semanas|veces|millones|mil)\b", todo_cifras[m.end():m.end() + 12])
         if _num_norm(n) not in nums_fuente and not suelto:   # 0-9 sueltos se permiten ("3 cosas", "1 de cada 2")
-            prob.append("The number '%s' is not in the story or the verified data (careful with year math: use CALENDAR): remove it or use one that is." % n)
+            prob.append("El número '%s' no está en la noticia ni en los datos verificados (ojo con las cuentas de años: usá CALENDARIO): sacalo o usá uno que esté." % n)
     for cita in re.findall(r"[\"“«]([^\"”»]{8,})[\"”»]", todo):
         if norm(cita) not in norm(fuente + " " + hechos):
-            prob.append("The quote \"%s\" is not verbatim in the story: don't use quotation marks." % cita[:60])
+            prob.append("La cita \"%s\" no está literal en la noticia: no uses comillas." % cita[:60])
     from .comun import idioma_mal
     _mal = idioma_mal(todo)
     if _mal:
-        prob.append("Everything must be in ENGLISH (no Spanish words at all, not even on screen or in the caption): %s." % ", ".join(_mal[:6]))
+        prob.append("Todo tiene que estar en CASTELLANO (ni una palabra en inglés, tampoco en pantalla ni en el texto de la publicación): %s." % ", ".join(_mal[:6]))
     t = " " + norm(todo) + " "
-    for p in c["ia"]["palabras_prohibidas"]:
-        if re.search(r"\b%s(s|es)?\b" % re.escape(norm(p)), t):
-            prob.append("Banned word: '%s'." % p)
-    for p in (r"\bcomment (below|down)\b", r"\bdrop a comment\b", r"\bsmash (the|that) like\b", r"\bhit (the|that) like\b",
-              r"\bshare this\b", r"\btag a\b", r"\bfollow (us|the page|for more)\b", r"\blike and share\b",
-              r"\bsend this to\b", r"\bsave this\b", r"\bcomment (yes|no|if)\b", r"\bshare if\b", r"\btype (yes|1)\b"):
+    from . import insultos     # 11/12: mira el contexto; los insultos a personas llevan pip (no tumban el guion)
+    prob += insultos.problemas(todo, c)
+    for p in (r"\bcomenta(me|lo)?\b", r"\bdale like\b", r"\bcompartilo\b", r"\bcomparti\b", r"\betiqueta a\b", r"\bsegui la pagina\b", r"\bseguinos\b",
+              r"\bcomenten\b", r"\bcompartan\b", r"\betiqueten\b", r"\bmandaselo\b", r"\bpasaselo\b", r"\bguardalo\b", r"\bsuscribite\b"):
         if re.search(p, t):
-            p = p.replace("\\b", "")
-            prob.append("Don't ask people to '%s' (Meta cuts reach for that)." % p)
+            p = p.replace("\\b", "").replace("(me|lo)?", "")
+            prob.append("No pidas '%s' (Meta baja el alcance de eso)." % p)
     _usados = {b.get("clip") for b in beats if b.get("visual") == "clip" and b.get("clip") in _cc}
     _pal_clip = sum(int(2.4 * _cc[k].get("dur", 0)) for k in _usados)
     palabras = sum(len(str(b.get("voz", "")).split()) for b in beats)       # solo nuestra voz
     if _pal_clip and _pal_clip > palabras * 1.4:     # 09/12: con frases cortas, un fragmento largo no puede frenar el reel
-        prob.append("Someone else's audio can't run longer than our answer: add more of our own take between the parts.")
+        prob.append("El audio ajeno no puede durar más que nuestra respuesta: agregá más respuesta propia entre las partes.")
     for k in _usados:
         n = _cl.partes(_cc[k])
         hay = [b.get("parte") for b in beats if b.get("visual") == "clip" and b.get("clip") == k]
         if n > 1 and hay != list(range(1, n + 1)):
-            prob.append("Clip %s has %d parts: use them all in order ('parte': 1 … %d), each in its own block, with your answer in between." % (k, n, n))
+            prob.append("El clip %s tiene %d partes: usalas todas en orden ('parte': 1 … %d), cada una en su bloque, con una respuesta tuya entre medio." % (k, n, n))
         if n == 1 and len(hay) != 1:
-            prob.append("Clip %s goes in a single block, without 'parte'." % k)
+            prob.append("El clip %s va en un solo bloque, sin 'parte'." % k)
     lo, hi = DUR_PALABRAS[dur_tipo]
     if _usados:   # con audio real el reel se estira lo que haga falta: no se corta lo bueno
         hi = max(hi, int(_pal_clip * 1.3))
         lo = max(int(lo * 0.45), lo - _pal_clip)     # el audio real ocupa tiempo: nuestra voz necesita menos palabras
     if palabras < lo * 0.75 or palabras > hi * 1.15:
-        prob.append("The voiceover has %d words and a '%s' reel needs between %d and %d." % (palabras, dur_tipo, lo, hi))
+        prob.append("La voz tiene %d palabras y para un reel '%s' tienen que ser entre %d y %d." % (palabras, dur_tipo, lo, hi))
     from . import clips as _clips
     _disp = _clips.catalogo()
     try:   # siempre el MEJOR material: no se usa un clip mucho peor que el #1 del ranking
@@ -403,23 +416,23 @@ def verificar(g, noticia, dur_tipo, c):
         _pts = {k: p for k, _, p in _rk}
         _mios = [_pts[x] for x in _usados_ids if x in _pts]
         if _rk and _mios and _rk[0][2] - min(_mios) > 1.5:
-            prob.append("There is a much better clip available: #1 %s (score %.1f) vs. the one you used (%.1f). Use #1, or one within 1 point of it." % (_rk[0][0], _rk[0][2], min(_mios)))
+            prob.append("Hay un clip mucho mejor disponible: el #1 %s (puntaje %.1f) contra el que usaste (%.1f). Usá el #1, o uno a 1 punto o menos." % (_rk[0][0], _rk[0][2], min(_mios)))
     except Exception:
         pass
     for b in beats:
         if b.get("visual") == "clip":
             if b.get("clip") not in _disp:
-                prob.append("The 'clip' block must use an id from CLIPS AVAILABLE (this one doesn't exist: %s)." % b.get("clip"))
+                prob.append("El bloque 'clip' tiene que usar un id de CLIPS DISPONIBLES (este no existe: %s)." % b.get("clip"))
             b["voz"] = ""
             continue
         if b.get("visual") == "cita":
             cita = str(b.get("cita", "")).strip().strip('"“”«»')
             if len(cita.split()) < 3 or norm(cita) not in norm(fuente):
-                prob.append("The 'cita' must be a VERBATIM sentence from the story, copied exactly (this one isn't there: \"%s\")." % cita[:60])
+                prob.append("La 'cita' tiene que ser una frase TEXTUAL de la noticia, copiada tal cual (esta no aparece: \"%s\")." % cita[:60])
             if not str(b.get("autor", "")).strip():
-                prob.append("The 'cita' needs 'autor' (who said it).")
+                prob.append("La 'cita' necesita 'autor' (quién la dijo).")
         if not str(b.get("voz", "")).strip():
-            prob.append("There's a beat without 'voz'.")
+            prob.append("Hay un beat sin 'voz'.")
         if b.get("visual") not in VISUALES + ["gancho", "pregunta"]:
             b["visual"] = "ironia"
         if b.get("visual") == "dato" and not b.get("valor"):
@@ -472,16 +485,16 @@ def _aprendido_para_prompt(est):
     pub.sort(key=lambda r: -r["puntaje"])
     lin = []
     if len(pub) >= 4:
-        lin.append("HOOKS THAT WORKED BEST ON THE PAGE (copy the energy, not the words):")
-        lin += ['- "%s" (score %.2f, %s comments)' % (r["guion"]["beats"][0]["voz"], r["puntaje"],
+        lin.append("GANCHOS QUE MEJOR FUNCIONARON EN LA PÁGINA (imitá la energía, no el texto):")
+        lin += ['- "%s" (puntaje %.2f, %s comentarios)' % (r["guion"]["beats"][0]["voz"], r["puntaje"],
                 (r.get("metricas_72h") or r.get("metricas_24h") or {}).get("comments", "?")) for r in pub[:5]]
-        lin.append("HOOKS THAT WORKED WORST (avoid that style):")
-        lin += ['- "%s" (score %.2f)' % (r["guion"]["beats"][0]["voz"], r["puntaje"]) for r in pub[-3:]]
+        lin.append("GANCHOS QUE PEOR FUNCIONARON (evitá ese estilo):")
+        lin += ['- "%s" (puntaje %.2f)' % (r["guion"]["beats"][0]["voz"], r["puntaje"]) for r in pub[-3:]]
     desc = [r for r in est["reels"].values() if r.get("estado") == "descartado" and r.get("motivo_descarte")]
     if desc:
-        lin.append("THE PAGE OWNER REJECTED THESE SCRIPTS (keep this in mind):")
+        lin.append("EL DUEÑO DE LA PÁGINA RECHAZÓ ESTOS GUIONES (tenelo en cuenta):")
         for r in desc[-6:]:
-            lin.append('- "%s" → reason: %s' % ((r.get("guion") or {}).get("beats", [{}])[0].get("voz", "?"), r["motivo_descarte"][:150]))
+            lin.append('- "%s" → motivo: %s' % ((r.get("guion") or {}).get("beats", [{}])[0].get("voz", "?"), _motivo(r["motivo_descarte"])[:150]))
     return "\n".join(lin)
 
 
@@ -517,19 +530,17 @@ def _prompt(cands, elec, est, problemas=None, previo=None):
     from .comun import cfg as _cfg
     c = _cfg()
     opos = set(c["noticias"].get("medios_opositores", []))
-    partes = ["ANGLE FOR THIS REEL: " + ANGULOS[elec.get("angulo", "noticia")], "",
-              ("ARGENTINA IN THIS REEL: allowed ONE short line only if the story is about economy/spending/inflation; otherwise leave it out."
-               if elec.get("argentina") else "ARGENTINA IN THIS REEL: do NOT mention Argentina, Milei or Argentines at all."), "",
-              "TODAY'S NEWS. RULE: pick the story with the HIGHEST POTENTIAL score (it already combines freshness, coverage, controversy, what's trending and what angers people on the big channels). Pick a lower one ONLY if the top one can't make a good, factual reel:"]
+    partes = ["ÁNGULO DE ESTE REEL: " + ANGULOS[elec.get("angulo", "noticia")], "",
+              "NOTICIAS DE HOY. REGLA: elegí la de MAYOR POTENCIAL (el puntaje ya combina frescura, cuántos diarios la cubren, polémica, lo que está en auge y lo que indigna en los canales de referencia). Elegí otra SOLO si la de mayor potencial no da para un buen reel con datos:"]
     for i, n in enumerate(cands):
-        marca = " [OPPOSITION]" if any(f in opos for f in n["fuentes"]) else ""
-        partes.append("[%d]%s POTENTIAL %.2f · %s · %s (%d outlets) · topic: %s\n    Summary: %s\n    Other headlines: %s" % (
+        marca = " [OPOSITOR]" if any(f in opos for f in n["fuentes"]) else ""
+        partes.append("[%d]%s POTENCIAL %.2f · %s · %s (%d diarios) · tema: %s\n    Bajada: %s\n    Otros títulos: %s" % (
             i, marca, n.get("puntaje", 0), n["titulo"], ", ".join(n["fuentes"][:4]), len(n["fuentes"]), n["tema"], n.get("resumen") or "-", " | ".join(n.get("otros_titulos", [])) or "-"))
         if n.get("en_radio"):
-            partes.append("    BEING DISCUSSED ON SHOWS TODAY: " + ", ".join(n["en_radio"]) + " (people have this on their minds)")
+            partes.append("    SUENA EN LA RADIO HOY: " + ", ".join(n["en_radio"]) + " (se está hablando de esto al aire: la gente lo tiene presente)")
         if n.get("pista_video"):
-            partes.append("    VIRAL VIDEO ON THIS TOPIC (watched by our AI; use it ONLY to pick the angle and the hook, NOT as a source: "
-                          "facts and quotes must come from the story): " + n["pista_video"][:900])
+            partes.append("    VIDEO VIRAL SOBRE ESTE TEMA (lo miró nuestra IA; usalo SOLO para elegir el ángulo y el gancho, NO como fuente: "
+                          "los datos y las citas salen de la noticia): " + n["pista_video"][:900])
     if elec.get("angulo") == "clip":
         from . import clips
         _ob = cands[0].get("clip_obligatorio") if cands else None
@@ -537,36 +548,40 @@ def _prompt(cands, elec, est, problemas=None, previo=None):
         if _ob in _cat_cl:
             _cx = _cat_cl[_ob]
             if _cx.get("contexto_antes") or _cx.get("contexto_despues"):
-                partes += ["", "ON-AIR CONTEXT (what was being said before and right after; use it to understand the argument and enrich the script: who was fighting whom, what was at stake. Attribute anything you take from here: 'they said on air that…'; verbatim quotes ONLY from the clip):", "Before: " + (_cx.get("contexto_antes") or "-"), "After: " + (_cx.get("contexto_despues") or "-")]
+                partes += ["", "CONTEXTO DE LA CHARLA AL AIRE (lo que se venía diciendo antes y lo que siguió; usalo para entender la discusión y enriquecer el guion: quién discutía con quién, qué estaba en juego. Lo que tomes de acá atribuilo: 'al aire dijeron que…'; las citas textuales SOLO del clip):", "Antes: " + (_cx.get("contexto_antes") or "-"), "Después: " + (_cx.get("contexto_despues") or "-")]
             partes += ["", clips.para_el_guion({_ob: _cat_cl[_ob]}),
-                       "MANDATORY: this reel is built AROUND this clip (%s): it must play, all its parts, and the rest of the script answers it." % _ob]
+                       "OBLIGATORIO: este reel se arma ALREDEDOR de este clip (%s): tiene que sonar, todas sus partes, y el resto del guion le responde." % _ob]
             if cands[0].get("otro_lado"):
-                partes += ["", "WHAT THE OTHER SIDE SAID ABOUT THIS SAME TOPIC (automatic transcript of other shows/podcasts; may contain recognition errors). Pick the strongest thing they said and REBUT IT with concrete facts from TODAY (TODAY'S OFFICIAL DATA and numbers from today's stories). Attribute it to the show ('on <show> they claimed…'); don't quote it verbatim unless it's exactly here:"] + ["- %s: %s" % (x[0], x[1]) for x in cands[0]["otro_lado"]]
+                partes += ["", "QUÉ DIJO EL OTRO LADO SOBRE ESTE MISMO TEMA (transcripción automática de otros programas de radio; puede tener errores de reconocimiento). Elegí lo más fuerte que dijeron y REBATILO con datos concretos de HOY (DATOS OFICIALES DEL DÍA y números de las noticias). Atribuilo al programa ('en <programa> dijeron que…'); no lo cites textual salvo que esté igual acá:"] + ["- %s: %s" % (x[0], x[1]) for x in cands[0]["otro_lado"]]
             if cands[0].get("de_radio"):
-                partes += ["There is no news article about this: the only known facts are what was said on air (in the clip text). "
-                           "Don't make up facts that aren't there or in the FACTS/DATA below, and do NOT use the 'titular' block (there's no article to show)."]
+                partes += ["No hay nota de diario sobre esto: lo único que se sabe es lo que se dijo al aire (está en el texto del clip). "
+                           "No inventes datos que no estén ahí ni en los HECHOS/DATOS de abajo, y NO uses el bloque 'titular' (no hay diario que mostrar)."]
         else:
+            try:
+                clips.evaluar_linea()
+            except Exception:
+                pass
             partes += ["", clips.para_el_guion(clips.disponibles())]
-    partes += ["", "CALENDAR (don't do year math yourself; use this): " + calendario()]
+    partes += ["", "CALENDARIO (no hagas cuentas de años por tu cuenta; usá esto): " + calendario()]
     _dh, _dg = datos_frescos(est)
     if _dh:
-        partes += ["", "TODAY'S OFFICIAL DATA (verified; you may use these exactly as written, with the exact numbers). Use a data point ONLY if it "
-                   "relates to the reel's topic: if the topic isn't economic, don't stuff in inflation, gas or jobs numbers as filler:"] + ["- " + x for x in _dh]
+        partes += ["", "DATOS OFICIALES DEL DÍA (verificados; podés usarlos tal cual, con los números exactos). Usá un dato SOLO si tiene que ver "
+                   "con el tema del reel: si el tema no es de economía, no metas dólar, inflación ni riesgo país de relleno:"] + ["- " + x for x in _dh]
     if _dg:
-        partes += ["DO NOT REPEAT these data points: they were already in recent reels and viewers get tired of them: " + " · ".join(_dg)]
+        partes += ["NO REPITAS estos datos: ya salieron en los últimos reels y la gente se cansa: " + " · ".join(_dg)]
     if c["ia"].get("hechos_historicos"):
         frescos, gastados = hechos_frescos(est, c)
-        partes += ["", "VERIFIED HISTORICAL FACTS (the only past facts you may use, exactly as written):"]
+        partes += ["", "HECHOS HISTÓRICOS VERIFICADOS (último recurso: como mucho UNO por reel; primero los datos de hoy). Los únicos datos del pasado que podés usar, tal cual:"]
         partes += ["- " + h for h in frescos]
         if gastados:
-            partes += ["(DO NOT use these, they already appeared in the latest reels and people get tired of the same thing: "
+            partes += ["(NO uses estos, ya salieron en los últimos reels y la gente se cansa de lo mismo: "
                        + " | ".join(h[:70] + "…" for h in gastados) + ")"]
     partes += ["",
-               "STYLE FOR THIS REEL (chosen by the system based on what has been working):",
-               "- Tone: " + TONOS[elec["tono"]],
-               "- Hook: " + GANCHOS[elec["gancho"]],
-               "- Ending: " + CIERRES[elec["cierre"]],
-               "- Length: between %d and %d words of voiceover in total." % (lo, hi), ""]
+               "ESTILO PARA ESTE REEL (lo eligió el sistema según lo que viene funcionando):",
+               "- Tono: " + TONOS[elec["tono"]],
+               "- Gancho: " + GANCHOS[elec["gancho"]],
+               "- Cierre: " + CIERRES[elec["cierre"]],
+               "- Duración: entre %d y %d palabras de voz en total." % (lo, hi), ""]
     if True:   # el primer bloque siempre lleva foto: el catálogo va en todos los guiones
         from . import imagenes
         bl = imagenes.para_el_guion(imagenes.catalogo())
@@ -591,12 +606,12 @@ def _prompt(cands, elec, est, problemas=None, previo=None):
         partes += ["", _ap]
     _hu = humor_al_aire()
     if _hu:
-        partes += ["", 'IRONIES AND JOKES THAT GOT LAUGHS ON AIR TODAY (learn the MECHANISM: exaggeration, absurd comparison, flipping their words; do NOT copy or attribute them):'] + ["- " + x for x in _hu]
+        partes += ["", 'IRONÍAS Y CHISTES QUE HOY HICIERON REÍR AL AIRE (aprendé el MECANISMO: exageración, comparación absurda, dar vuelta la frase del otro; NO los copies ni los atribuyas):'] + ["- " + x for x in _hu]
     partes.append(MODELOS)
     partes.append(FORMATO)
     if problemas:
-        partes += ["", "YOUR PREVIOUS SCRIPT WAS REJECTED BY THE FACT-CHECKER. Fix this and return the full JSON:"] + ["- " + p for p in problemas]
-        partes += ["Previous script:", json.dumps(previo, ensure_ascii=False)[:4000]]
+        partes += ["", "TU GUION ANTERIOR FUE RECHAZADO POR EL VERIFICADOR. Corregí esto y devolvé el JSON completo:"] + ["- " + p for p in problemas]
+        partes += ["Guion anterior:", json.dumps(previo, ensure_ascii=False)[:4000]]
     return "\n".join(partes)
 
 
@@ -604,34 +619,36 @@ def _prompt(cands, elec, est, problemas=None, previo=None):
 # PLANTILLAS (si no hay IA)
 # ---------------------------------------------------------------------------
 REMATES = {
-    "economia": ["Somewhere, a cable-news economist is quietly deleting last year's recession forecast.",
-                 "The people who said this was impossible are awfully quiet today.",
-                 "Funny how the numbers never make the evening news when they look like this."],
-    "democratas": ["Same playbook, new talking points.",
-                   "The memory is selective. The archives are not.",
-                   "The strange part isn't the news. It's that they still act surprised."],
-    "inmigracion": ["Turns out enforcing the law was an option all along.",
-                    "Four years of 'nothing can be done'. And then something was done."],
-    "seguridad": ["Law and order. Two words some people still find offensive.",
-                  "Turns out enforcing the law works. Who knew?"],
-    "cultura": ["Most people just want common sense back. Wild concept, apparently.",
-                "The outrage cycle lasted about as long as the hashtag."],
-    "politica": ["Washington is nervous. And it shows.",
-                 "While some people govern, others write press releases.",
-                 "And not long ago, nobody gave this a chance."],
+    "economia": ["Y en algún lugar, un economista K está recalculando su pronóstico de hiperinflación. Por décima vez.",
+                 "Los que decían que esto era imposible hoy están muy callados.",
+                 "Te adelanto el final: no hizo falta emitir un solo peso para esto."],
+    "kirchnerismo": ["Veinte años explicándonos cómo se hacía. Y mirá.",
+                     "Lo raro no es la noticia. Lo raro es que todavía les sorprenda.",
+                     "La memoria es selectiva, pero los archivos no."],
+    "gremios": ["Paran para defender a los trabajadores. Los trabajadores, mientras tanto, quieren trabajar.",
+                "Curioso: los mismos dirigentes desde hace treinta años.",
+                "Nunca un paro por la inflación del 200%. Qué casualidad."],
+    "estado": ["Si cerrás algo y nadie lo extraña, quizás no hacía falta.",
+               "Motosierra, capítulo nuevo. Y la casta, nerviosa.",
+               "Cada peso que no gasta el Estado es un peso que no te sacan a vos."],
+    "seguridad": ["Orden. Una palabra que a algunos todavía les da alergia.",
+                  "Protocolo cumplido. Lloriqueo también."],
+    "politica": ["La casta tiene miedo. Y se nota.",
+                 "Mientras unos gobiernan, otros hacen comunicados.",
+                 "Y pensar que hace poco nadie daba dos pesos por esto."],
 }
 GANCHOS_PLANTILLA = {
-    "pregunta_incomoda": "Should someone tell the Democrats about this?",
-    "dato_shock": "This one is going to sting in Washington.",
-    "mientras_tanto": "While they complain, others get to work.",
-    "te_acordas": "Remember when they said this would never happen?",
-    "spoiler": "Spoiler: the establishment won't like this.",
+    "pregunta_incomoda": "¿Alguien le avisa al kirchnerismo de esto?",
+    "dato_shock": "Ojo: a más de uno esta noticia le va a doler.",
+    "mientras_tanto": "Mientras unos lloran, otros trabajan. Mirá esto.",
+    "te_acordas": "¿Te acordás cuando decían que esto no pasaba?",
+    "spoiler": "Te adelanto el final: a la casta no le gusta.",
 }
 PREGUNTAS = {
-    "pregunta_directa": ("So what do you think? Are we heading in the right direction?", "RIGHT DIRECTION OR NOT?"),
-    "eleccion_binaria": ("Common sense or back to the old ways. Which side are you on?", "COMMON SENSE OR OLD WAYS?"),
-    "desafio_dato": ("If you've got a fact that says otherwise, I'm listening.", "GOT A BETTER FACT?"),
-    "dedicatoria": ("This one's for everyone who said it couldn't be done. Still think so?", "STILL THINK SO?"),
+    "pregunta_directa": ("¿Vos qué pensás? ¿Vamos bien o vamos mal?", "¿VAMOS BIEN O VAMOS MAL?"),
+    "eleccion_binaria": ("Motosierra o volver al pasado. ¿Vos de qué lado estás?", "¿MOTOSIERRA O PASADO?"),
+    "desafio_dato": ("Si tenés un dato que diga lo contrario, te leo.", "¿TENÉS UN DATO MEJOR?"),
+    "dedicatoria": ("Esto va para el que todavía dice que con los K estábamos mejor. ¿Seguís pensando lo mismo?", "¿SEGUÍS PENSANDO LO MISMO?"),
 }
 
 
@@ -639,11 +656,11 @@ def plantilla(n, elec):
     remates = REMATES.get(n["tema"], REMATES["politica"])
     voz_p, pant_p = PREGUNTAS[elec["cierre"]]
     beats = [{"visual": "gancho", "voz": GANCHOS_PLANTILLA[elec["gancho"]]},
-             {"visual": "titular", "voz": "%s. Reported by %s." % (n["titulo"].rstrip("."), n["fuente"]), "titular": n["titulo"]}]
+             {"visual": "titular", "voz": "%s. Lo publicó %s." % (n["titulo"].rstrip("."), n["fuente"]), "titular": n["titulo"]}]
     if len(n["fuentes"]) > 1:
-        beats.append({"visual": "lista", "voz": "And it's not just one outlet: %d of them picked it up." % min(9, len(n["fuentes"])),
+        beats.append({"visual": "lista", "voz": "Y no lo dice un solo diario: lo levantaron %d medios." % min(9, len(n["fuentes"])),
                       "items": n["fuentes"][:3]})
-    beats.append({"visual": "ironia", "voz": random.choice(remates), "pantalla": "MEANWHILE…", "sello": "OOPS"})
+    beats.append({"visual": "ironia", "voz": random.choice(remates), "pantalla": "MIENTRAS TANTO…", "sello": "CHAN"})
     beats.append({"visual": "pregunta", "voz": voz_p, "pantalla": pant_p})
     return {"elegida": 0, "gancho_pantalla": GANCHOS_PLANTILLA[elec["gancho"]].upper()[:48], "beats": beats,
             "caption": "%s 👀\n\n%s\n\n%s 👇" % (n["titulo"], random.choice(remates), voz_p), "hashtags": [],
@@ -676,9 +693,7 @@ def elegir_estilo(est, c, forzar=None):
          "cierre": aprender.elegir(est, "cierre", list(CIERRES)),
          "duracion": aprender.elegir(est, "duracion", durs),
          "angulo": aprender.elegir(est, "angulo", [a for a in ANGULOS if (a != "clip" or _hay_clips()) and (a != "antes_ahora" or _datos_hoy())])}
-    import random
-    e["argentina"] = random.random() < float(c.get("ia", {}).get("prob_argentina", 0.1))
-    # a VERY good (8+) and fresh (under 6 h) podcast/radio clip doesn't get to expire: the next reel uses it
+    # un fragmento de radio MUY bueno (nota 8+) y fresco (menos de 6 h) no se deja vencer: el próximo reel lo usa
     if not (forzar or {}).get("angulo"):
         try:
             from . import clips
@@ -693,7 +708,7 @@ def elegir_estilo(est, c, forzar=None):
             # 3 reels no hubo ninguno con clip y hay un fragmento bueno (nota 7+), este reel se arma con audio real.
             elif any(float(v.get("nota") or 0) >= float(c["video"].get("clip_nota_rotacion", 7)) for v in disp):
                 ult = sorted((r for r in est.get("reels", {}).values()
-                              if r.get("estado") in ("pendiente", "aprobado", "publicado") and not r.get("prueba")),
+                              if r.get("estado") in ("pendiente", "aprobado", "publicado", "descartado") and not r.get("prueba")),
                              key=lambda r: r.get("programado") or "")[-3:]
                 if len(ult) == 3 and not any(b.get("visual") == "clip" for r in ult for b in (r.get("guion") or {}).get("beats", [])):
                     e["angulo"] = "clip"
@@ -707,7 +722,7 @@ def elegir_estilo(est, c, forzar=None):
 # ---------------------------------------------------------------------------
 # CONTROL DE CALIDAD (09/12): el guion se pone nota antes de publicarse; si saca menos de 7, se reescribe
 # ---------------------------------------------------------------------------
-JUEZ = 'You are the toughest editor of political short-form video in America. Here\'s the script of a 30-90 second vertical reel.\nScore it from 1 to 10 with this rubric (10 = impossible to stop watching, like the best channels):\n1. HOOK (0-2): max 14 words, names someone well known, sets up a clash and opens a question that pays off at the end.\n2. SPINE (0-2): built around what was said on air or a named conflict; NOT a news-article summary.\n3. PACE (0-2): one idea per block, short sentences, zero filler, no empty or repeated block; each block raises the stakes.\n4. COMEBACK (0-2): rebuts or lands with concrete, current facts (not the same old story), with irony that\'s actually funny.\n5. ENDING (0-2): the strongest beat near the end, the last line loops back to the first, and the question is easy to answer on a phone.\nBe harsh: a correct but flat script is a 5. Return ONLY JSON:\n{"nota": <number>, "fallas": ["<specific flaw>", ...], "arreglos": ["<how to fix it, concretely: which line to change and why>", ...], "tecnicas": [<from this list, the ones the script REALLY uses: curiosidad, sentencia, directo, repeticion, chicana, giro, audio_respuesta, cierre_sentencia, comparacion_datos, humor_absurdo>]}'
+JUEZ = 'Sos el editor más exigente de reels políticos de Argentina. Te paso el guion de un reel vertical de 30 a 90 segundos.\nPonele una nota del 1 al 10 con este criterio (10 = imposible de dejar de mirar, como los mejores canales):\n1. GANCHO (0-2): máximo 14 palabras, nombra a alguien conocido, plantea un choque y abre una pregunta que se paga al final.\n2. COLUMNA (0-2): gira alrededor de lo que se dijo al aire o de un conflicto con nombres; NO es un resumen de diario.\n3. RITMO (0-2): una idea por bloque, frases cortas, cero relleno, ningún bloque vacío o repetido; cada bloque sube la apuesta.\n4. RESPUESTA (0-2): rebate o remata con UN dato concreto que tenga que ver, con ironía que tenga gracia, y usa al menos DOS técnicas del\n   método Feinmann (sentencia de apertura, hablarle directo al protagonista, repetición enfática, chicana con memoria, cierre sentencia).\n   Si no usa ninguna, este punto vale 0.\n5. CIERRE (0-2): lo más fuerte cerca del final, la última frase engancha con la primera y la pregunta se contesta fácil desde el celular.\nSé duro: un guion correcto pero chato es un 5. Devolvé SOLO JSON:\n{"nota": <número>, "fallas": ["<falla concreta>", ...], "arreglos": ["<cómo arreglarla, concreto: qué frase cambiar y por qué>", ...], "tecnicas": [<de esta lista, las que el guion USA de verdad: curiosidad, sentencia, directo, repeticion, chicana, giro, audio_respuesta, cierre_sentencia, comparacion_datos, humor_absurdo>]}'
 
 
 def _calidad(g, n, elec, c):
@@ -717,35 +732,36 @@ def _calidad(g, n, elec, c):
     prob = []
     voz0 = str(beats[0].get("voz", "")) if beats else ""
     if len(voz0.split()) > 16:
-        prob.append('The hook has %d words: max 14. Open on the punch: a name, a clash, a promise.' % len(voz0.split()))
+        prob.append('El gancho tiene %d palabras: máximo 14. Arrancá en el golpe: un nombre, un choque, una promesa.' % len(voz0.split()))
     for b in beats:
         v = str(b.get("voz", "") or "")
         for fr in re.split(r"(?<=[.!?…])\s+", v):
             if len(fr.split()) > 24:
-                prob.append('Sentence too long in block \'%s\' ("%s..."): split it into 4-12 word sentences.' % (b.get("visual"), fr[:60])); break
+                prob.append('Frase demasiado larga en el bloque \'%s\' ("%s…"): partila en frases de 4 a 12 palabras.' % (b.get("visual"), fr[:60])); break
         if b.get("visual") == "lista" and len(b.get("items") or []) < 2:
-            prob.append("The 'lista' block needs at least 2 items; if there aren't any, drop it.")
+            prob.append("El bloque 'lista' necesita al menos 2 ítems; si no los hay, sacalo.")
         if b.get("visual") == "comparacion" and not ((b.get("izq") or {}).get("valor") and (b.get("der") or {}).get("valor")):
-            prob.append("The 'comparacion' block needs both values (izq and der); if there's no data, drop it.")
+            prob.append("El bloque 'comparacion' necesita los dos valores (izq y der); si no hay datos, sacalo.")
     for b in beats:
-        _r = re.search(r"\b(so,|basically|today i'?m bringing you|as we all know|as we know|look what happened|let me tell you|hold up|hold on a second|wait a second|^pause\b)", str(b.get("voz", "")).lower())
+        _r = re.search(r"\b(bueno,|en este sentido|hoy les traigo|hoy te traigo|como sabemos|como todos sabemos|mir[aá] lo que pas[oó]|ac[aá] les cuento|les cuento que|alto ah[ií]|par[aá] un poco|esper[aá] un segundo|^pausa\b)", str(b.get("voz", "")).lower())
         if _r:
-            prob.append('Filler that wastes seconds: «%s». Open straight on the punch.' % _r.group(0))
+            prob.append('Relleno que hace perder segundos: «%s». Arrancá directo con el golpe.' % _r.group(0))
     if beats and (str(beats[-1].get("voz", "")).count("?") > 1 or str(beats[-1].get("voz", "")).count("¿") > 1):
-        prob.append('The final question must be ONE question, easy to answer (yes/no or pick one).')
+        prob.append('La pregunta final tiene que ser UNA sola pregunta, fácil de contestar (sí/no o elegir entre dos).')
     _sin_foto = [b.get("visual") for b in beats if b.get("visual") not in ("clip",) and not b.get("imagen")]
     if len(_sin_foto) > 1:
-        prob.append("Photos missing in %d blocks (%s): every block gets the photo of the person or place it's about." % (len(_sin_foto), ", ".join(_sin_foto[:4])))
+        prob.append("Faltan fotos en %d bloques (%s): cada bloque lleva la foto de la persona o el lugar del que habla." % (len(_sin_foto), ", ".join(_sin_foto[:4])))
     if beats and not beats[0].get("imagen"):
-        prob.append("The hook has no photo: it must show the well-known protagonist being discussed.")
-    # 12/10 MEASURED on US talk shows (not opinion): ~4.4 'you' per minute and ~1 question per minute.
-    _all = " ".join(str(b.get("voz", "")) for b in beats if b.get("visual") != "clip")
-    if beats and len(re.findall(r"\byou\b", _all, re.I)) < 3:
-        prob.append("Talk to the viewer: say 'you' at least 3 times ('Look at this number', 'You paid for that'). Top hosts do it 4-5 times a minute (measured); this script does it %d times." % len(re.findall(r"\byou\b", _all, re.I)))
-    if _all.count("?") > 2:
-        prob.append("Too many questions (%d): top hosts ask about 1 a minute (measured). Keep at most the hook question and the final one; turn the rest into statements." % _all.count("?"))
+        prob.append("El gancho no tiene foto: tiene que mostrar al protagonista conocido del que se habla.")
+    # 10/12 MEDIDO en la radio (no opinión): 1 de cada 5 frases es de 2 a 4 palabras y se le habla al oyente; nosotros, 1 de cada 15.
+    _frs = [f for b in beats[:-1] if b.get("visual") != "clip" for f in re.split(r"(?<=[.!?])\s+", str(b.get("voz", ""))) if f.strip()]
+    _cortas = sum(1 for f in _frs if 2 <= len(f.split()) <= 4)
+    if len(_frs) >= 4 and _cortas < 2:
+        prob.append("Faltan frases cortas de 2 a 4 palabras que peguen ('Otra vez la caja.', 'Volvieron peores.'): la radio que rinde usa 1 de cada 5 (medido); este guion tiene %d. Meté al menos 2." % _cortas)
+    if beats and not re.search(r"\b(vos|escuch[aá]|mir[aá]|sab[eé]s|fijate|te digo|decime|pens[aá])\b", " ".join(str(b.get("voz", "")) for b in beats), re.I):
+        prob.append("No le hablás a nadie: la radio que rinde le habla al oyente o al protagonista ('Mirá este dato', 'Cristina, escuchá'). Hacelo al menos una vez.")
     if beats and len(str(beats[-1].get("voz", "")).split()) > 18:
-        prob.append('The final question is too long: max 18 words, easy to answer (yes/no or pick one).')
+        prob.append('La pregunta final es larga: máximo 18 palabras, que se conteste fácil (sí/no o elegir entre dos).')
     if prob:
         g["_nota_calidad"] = max(3.0, 6.5 - 0.5 * len(prob))     # aproximada: no llega a 7 mientras tenga estas fallas
         return prob[:5]
@@ -760,12 +776,12 @@ def _calidad(g, n, elec, c):
         nota = float(r.get("nota") or 0)
         g["_nota_calidad"] = nota
         g["_tecnicas"] = [t for t in (r.get("tecnicas") or []) if t in ['curiosidad', 'sentencia', 'directo', 'repeticion', 'chicana', 'giro', 'audio_respuesta', 'cierre_sentencia', 'comparacion_datos', 'humor_absurdo']][:6]     # para medir qué técnica rinde
-        log('Script quality check: %.1f/10 · %s' % (nota, "; ".join(r.get("fallas") or [])[:300]))
+        log('Control de calidad del guion: %.1f/10 · %s' % (nota, "; ".join(r.get("fallas") or [])[:300]))
         if nota >= minima:
             return []
-        return ['QUALITY %.1f/10 (minimum %.0f). Rewrite it fixing this: %s' % (nota, minima, " | ".join((r.get("arreglos") or r.get("fallas") or [])[:5]))]
+        return ['CALIDAD %.1f/10 (mínimo %.0f). Reescribilo mejorando esto: %s' % (nota, minima, " | ".join((r.get("arreglos") or r.get("fallas") or [])[:5]))]
     except Exception as e:
-        log('Quality check unavailable (%s): the script passes anyway' % str(e)[:150])
+        log('Control de calidad no disponible (%s): el guion pasa igual' % str(e)[:150])
         return []
 
 
@@ -849,7 +865,13 @@ def _ortografia(g):
         if isinstance(x, dict):
             return {k: (rec(v) if k not in ("imagen", "extras", "clip", "visual") else v) for k, v in x.items()}
         return x
-    return rec(g)
+    g = rec(g)
+    try:   # 11/12 (dueño): un insulto no tumba el reel: tachado en pantalla y "piiip" en la voz (motor de respaldo)
+        from . import insultos
+        insultos.censurar(g, cfg(), voz="texto")
+    except Exception as e:
+        log("No pude preparar el pip:", str(e)[:120])
+    return g
 
 
 VACIAS = set("""el la los las un una unos unas del al de en con por para sin sobre tras entre que como pero mas muy ya hoy este esta estos
@@ -857,6 +879,11 @@ estas ese esa eso fue era son ser tiene tienen hace dijo dice segun nuevo nueva 
 the and for with from that this these those after before over into about says said will would could have has had their they
 them were been being new news what when where which while just than then more most should next here latest""".split())
 ALIAS = {"aoc": "alexandria ocasio cortez", "cfk": "cristina kirchner", "rfk": "robert kennedy", "potus": "trump", "lla": "libertad avanza"}
+
+
+# palabras en inglés que la IA mete en pantalla o en la voz (09/12: "SPOILER" en un reel). Vara es 100 % en castellano.
+INGLES = re.compile(r"(?i)\b(spoiler|plot twist|fake( news)?|breaking|game over|fail|epic|wow|lol|bro|sorry|update|live|cringe|haters?|"
+                    r"trending|the|and|from|with|of|news|boomer|mood|shock|winner|loser|lies|truth|money|power|deal|crash|bullish|bearish)\b")
 
 
 def tema_ok(g, n):
@@ -903,15 +930,22 @@ def escribir(est, cands, elec, c=None, permitir_plantilla=True):
         g["elegida"] = idx
         n = cands[idx] if 0 <= idx < len(cands) else cands[0]
         problemas = verificar(g, n, elec["duracion"], c)
+        try:   # 10/12: tope DURO contra repetir datos (antes solo se pedía en el prompt y la IA lo ignoraba)
+            _, _gast = datos_frescos(est)
+            _ng = set().union(*[_nums(x) for x in _gast]) if _gast else set()
+            _ng -= _nums(" ".join(str(n.get(k, "")) for k in ("titulo", "resumen", "texto")))   # si la noticia ES ese dato, vale
+            _rep = sorted(_nums(" ".join(str(b.get("voz", "")) for b in g.get("beats", []))) & _ng)
+            if _rep:
+                problemas.append("Repetís datos que ya salieron en los últimos reels (%s): la gente se cansa y lo marcó el dueño. Usá OTRO dato de hoy o ninguno." % ", ".join(_rep))
+        except Exception:
+            pass
         try:   # LO MEJOR: no se elige una noticia mucho más floja que la de mayor potencial (menos del 75 % de la mejor)
             _mejor = max(range(len(cands)), key=lambda i: cands[i].get("puntaje", 0))
             _pm, _pe = cands[_mejor].get("puntaje", 0), n.get("puntaje", 0)
             if intento < _n_int - 1 and n is not cands[_mejor] and _pm > 0 and _pe < 0.75 * _pm:
-                problemas.append("You picked story [%d] (potential %.2f) but [%d] has much more potential (%.2f): pick [%d] or one close to it, unless it truly cannot make a good reel with facts." % (idx, _pe, _mejor, _pm, _mejor))
+                problemas.append("Elegiste la noticia [%d] (potencial %.2f) pero la [%d] tiene mucho más potencial (%.2f): elegí la [%d] o una cercana, salvo que de verdad no dé para un buen reel con datos." % (idx, _pe, _mejor, _pm, _mejor))
         except Exception:
             pass
-        if not elec.get("argentina") and re.search(r"argentin|milei", " ".join(b.get("voz", "") for b in g.get("beats", [])), re.I):
-            problemas.append("Don't mention Argentina, Milei or Argentines in this reel: stick to US politics.")
         from . import imagenes
         _cat = imagenes.catalogo()
         imagenes.validar(g, _cat if elec.get("imagenes") == "con" else {})
@@ -948,7 +982,7 @@ def escribir(est, cands, elec, c=None, permitir_plantilla=True):
             if mejor is None or _nota > mejor[0]:
                 mejor = (_nota, g, n, {"motor": modelo, "intentos": intento + 1, "nota": _nota})
             if problemas:
-                log('Quality check asks for a rewrite: ' + "; ".join(problemas)[:300])
+                log('Control de calidad pide reescribir: ' + "; ".join(problemas)[:300])
                 previo = g
                 continue
         if not problemas:
@@ -971,7 +1005,8 @@ def escribir(est, cands, elec, c=None, permitir_plantilla=True):
         if g2 is not None:
             p2 = verificar(g2, n, elec["duracion"], c)
             if not p2 or _corto_aceptable(p2):
-                log("Guion reparado: saqué los datos sin respaldo (%s, intento %d)" % (modelo, intento + 1))
+                log("Guion reparado: saqué %d bloque(s) con datos sin respaldo (%s, intento %d)"
+                    % (len(g["beats"]) - len(g2["beats"]), modelo, intento + 1))
                 return _ortografia(g2), n, {"motor": modelo, "intentos": intento + 1, "reparado": True}
         log("Verificador rechazó el guion (intento %d): %s" % (intento + 1, "; ".join(problemas[:4])))
         previo = g
@@ -979,12 +1014,12 @@ def escribir(est, cands, elec, c=None, permitir_plantilla=True):
     if mejor is not None and mejor[0] < _piso:
         # 09/12, pedido del dueño: "un puntaje así no puede salir". Por debajo del piso no se publica: se reintenta en la
         # próxima pasada (con noticias y audio más frescos) en vez de sacar un reel flojo.
-        log('The best script scored %.1f/10, below the %.1f floor: not published, retrying on the next pass' % (mejor[0], _piso))
+        log('El mejor guion sacó %.1f/10, debajo del piso de %.1f: no se publica, se reintenta en la próxima pasada' % (mejor[0], _piso))
         mejor = None
         if not permitir_plantilla:
             raise SinIA('ningún guion llegó al puntaje mínimo para publicar')
     if mejor is not None:
-        log('None reached the minimum score: publishing the BEST verified script (%.1f/10, attempt %d)' % (mejor[0], mejor[3]["intentos"]))
+        log('Ninguno llegó a la nota mínima: publico el MEJOR guion verificado (%.1f/10, intento %d)' % (mejor[0], mejor[3]["intentos"]))
         try:
             from . import fotos
             fotos.registrar_pedido(est, mejor[1].get("foto_que_falta"))
@@ -999,3 +1034,9 @@ def escribir(est, cands, elec, c=None, permitir_plantilla=True):
     if pr:
         log("Aviso plantilla:", pr)
     return g, n, {"motor": "plantilla", "intentos": 0}
+
+
+def _motivo(t):
+    """El motivo del descarte sin el mail citado (las respuestas por mail lo traen pegado)."""
+    from vl import github
+    return github.motivo(t)

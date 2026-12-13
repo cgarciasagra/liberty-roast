@@ -35,9 +35,9 @@ RADIOS = [
     {"id": "radio10", "radio": "Radio 10", "programa": "la mañana de Radio 10", "conductor": "",
      "bando": "opositor", "dias": [0, 1, 2, 3, 4], "desde": "06:00", "hasta": "11:30", "buscar": "Radio 10",
      "urls": ["https://radio10.stweb.tv/radio10/live/playlist.m3u8"]},
-    {"id": "observador", "radio": "El Observador 107.9", "programa": "Majul 1079", "conductor": "Luis Majul",
-     "bando": "afin", "dias": [0, 1, 2, 3, 4], "desde": "10:00", "hasta": "13:00", "buscar": "Observador",
-     "urls": []},
+    {"id": "observador", "radio": "El Observador 107.9", "programa": "#Majul1079", "conductor": "Luis Majul",
+     "bando": "afin", "dias": [0, 1, 2, 3, 4], "desde": "13:00", "hasta": "16:00", "buscar": "Observador",
+     "urls": ["https://redirector.dps.live/observador/aac/icecast.audio"]},   # la del reproductor oficial (elobservador1079.com.ar/player)
     {"id": "rivadavia-mediodia", "radio": "Radio Rivadavia", "programa": "el mediodía de Rivadavia", "conductor": "",
      "bando": "afin", "dias": [0, 1, 2, 3, 4], "desde": "12:00", "hasta": "15:00", "buscar": "Rivadavia",
      "urls": ["https://playerservices.streamtheworld.com/api/livestream-redirect/RIVADAVIAAAC.aac"]},
@@ -73,10 +73,17 @@ def _hoy_a(hm):
 
 
 def empiezan_ahora(c):
-    """Programas que arrancan entre 15 min antes y 45 min después de este momento (GitHub a veces se atrasa)."""
+    """Programas que le tocan a esta corrida. GitHub a veces arranca los horarios con más de una hora de atraso:
+    si el programa ya empezó, igual se graba desde ahora hasta que termine (antes se perdía el día entero)."""
     t = hora_ar()
-    return [r for r in radios(c) if t.weekday() in r.get("dias", range(7))
-            and -15 * 60 <= (t - _hoy_a(r["desde"])).total_seconds() <= 45 * 60]
+    hoy = [r for r in radios(c) if t.weekday() in r.get("dias", range(7))]
+    cron = (os.environ.get("VL_CRON") or "").split()
+    if len(cron) >= 2 and cron[0].isdigit() and cron[1].isdigit():
+        # hora del horario programado (viene en UTC; Argentina es UTC-3): le tocan los programas que empiezan en la hora siguiente
+        prog = t.replace(hour=(int(cron[1]) - 3) % 24, minute=int(cron[0]), second=0, microsecond=0)
+        return [r for r in hoy if 0 <= (_hoy_a(r["desde"]) - prog).total_seconds() < 70 * 60
+                and (_hoy_a(r["hasta"]) - t).total_seconds() > 10 * 60]
+    return [r for r in hoy if -15 * 60 <= (t - _hoy_a(r["desde"])).total_seconds() <= 45 * 60]
 
 
 def _directorio(nombre):
@@ -129,7 +136,7 @@ def _transcribir_largo(ruta):
     si no hay clave o se acabó el cupo, el Whisper del servidor (sin gastar cuota de IA)."""
     try:
         from . import ia_aux
-        g = ia_aux.transcribir(ruta, "en")
+        g = ia_aux.transcribir(ruta, "es")
         if g:
             return g
     except Exception as e:
@@ -143,12 +150,35 @@ def _transcribir_largo(ruta):
         import numpy as np
         crudo = subprocess.run(["ffmpeg", "-v", "error", "-i", ruta, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
                                capture_output=True, check=True, stdin=subprocess.DEVNULL).stdout
-        segs, _ = _modelo.transcribe(np.frombuffer(crudo, dtype=np.float32), language="en", vad_filter=True, beam_size=1)
+        segs, _ = _modelo.transcribe(np.frombuffer(crudo, dtype=np.float32), language=_lengua(), vad_filter=True, beam_size=1)
         return [(s.start, s.end, s.text.strip()) for s in segs if s.text.strip()]
 
 
+def _lengua():
+    """Idioma en que se transcribe lo escuchado: el del canal (12/12: Roasted escucha podcasts en inglés)."""
+    try:
+        from fx import canal
+        return canal.idioma(cfg())
+    except Exception:
+        return "es"
+
+
+def datos_clip(mp3, texto, elec, r):
+    """Tiempo real de cada palabra (subtítulo pegado a la voz) + quién pregunta, para la ficha del clip (vl/podcasts.py)."""
+    from . import clips
+    try:
+        pal = clips.alinear(texto, _palabras_oidas(mp3))
+    except Exception as e:
+        log("Clip: sin tiempos por palabra (%s)" % str(e)[:120]); pal = []
+    quien = (elec.get("quien") or "").strip()
+    entrev = (elec.get("entrevistador") or "").strip() or (r.get("conductor", "") if quien else "")
+    if quien and entrev.lower() == quien.lower():
+        entrev = ""
+    return {"palabras": [list(x) for x in pal], "entrevistador": entrev}
+
+
 def _palabras_oidas(ruta):
-    """[(word, start, end)] of the already-cut clip, with the same (already loaded) Whisper model."""
+    """[(palabra, inicio, fin)] del clip ya cortado, con el mismo modelo de Whisper (ya cargado)."""
     global _modelo
     with _lock_modelo:
         import numpy as np
@@ -157,54 +187,40 @@ def _palabras_oidas(ruta):
         if _modelo is None:
             from faster_whisper import WhisperModel
             _modelo = WhisperModel(os.environ.get("VL_WHISPER", "small"), device="cpu", compute_type="int8")
-        segs, _ = _modelo.transcribe(np.frombuffer(crudo, dtype=np.float32), language="en", word_timestamps=True, beam_size=1)
+        segs, _ = _modelo.transcribe(np.frombuffer(crudo, dtype=np.float32), language=_lengua(), word_timestamps=True, beam_size=1)
         return [(w.word.strip(), float(w.start), float(w.end)) for s in segs for w in (s.words or []) if w.word.strip()]
-
-
-def datos_clip(mp3, texto, elec, r):
-    """Word timings (subtitles glued to the voice) + who asks the questions, for the clip index."""
-    from . import clips
-    try:
-        pal = clips.alinear(texto, _palabras_oidas(mp3))
-    except Exception as e:
-        log("Clip: no word timings (%s)" % str(e)[:120]); pal = []
-    quien = (elec.get("quien") or "").strip()
-    # the host only counts as "who asks" when someone else is the one speaking (if the speaker is unknown, it may be the host)
-    entrev = (elec.get("entrevistador") or "").strip() or (r.get("conductor", "") if quien else "")
-    if quien and entrev.lower() == quien.lower():
-        entrev = ""
-    return {"palabras": [list(x) for x in pal], "entrevistador": entrev}
 
 
 def _elegir(r, segs, cuando, c):
     lineas = ["[%d] %s" % (int(a), t) for a, _, t in segs]
     texto = "\n".join(lineas)[:60000]
     prog = ("%s (%s)" % (r["programa"], r["conductor"])) if r.get("conductor") else r["programa"]
-    prompt = """You are the editor of ROASTED BY LIBERTY (pro-Trump political humor page for American audiences).
-This is about %s minutes of %s (%s), published/aired on %s. Editorial line of the show: %s.
-Below is the automatic transcript with the start second of each line (it may contain recognition errors).
-Find THE best clip for a "Did you hear what they said on...?" reel: a strong, controversial, funny or revealing political line
-(a fact, a contradiction, a jab, an announcement, a confession) about Trump, the White House, the Democrats, the left, the media,
-the economy, immigration or a culture-war fight. It must make sense on its own, with no prior context. DON'T CUT THE GOOD PART:
-take the full idea, 7 to 60 seconds (whatever it takes; if it's long, the reel intercuts it with our answers),
-starting and ending on a full sentence, with no filler before or after. No ads, sponsor reads, sports, weather or music.
-If the show is on the other side (opositor), prefer something that can be rebutted with facts or irony; if it's friendly (afin), something that hits hard.
-WHAT PERFORMS BEST (measured on reference channels from both sides): a well-known host or public figure "losing it on air"
-or saying something explosive (3x the views), and CLASHES between two people (one firing back at the other: almost 4x).
-If the audio has one of those moments, it goes first.
-Give a score from 1 to 10 for how good it is for the reel (7 or more = worth it; be demanding).
-If nothing reaches 7, return {"nada": true, "temas_del_tramo": [...]}.
-ALWAYS add "temas_del_tramo": 2 to 6 political or economic topics discussed in this segment
-(3 to 8 words each, IN ENGLISH, with proper names; e.g. "Trump tariffs on Canadian lumber"). It tells us what the shows talk about today.
-And "humor_del_tramo": 0 to 3 political jokes, jabs or ironic lines said on air that got laughs (max 20 words each, as said, IN ENGLISH).
-It teaches us what makes people laugh. If none, an empty list.
-Return ONLY JSON: {"inicio": <second>, "fin": <second>, "nota": <1-10>, "texto": "<what is said, verbatim>",
-"quien": "<name of the speaker ONLY if the audio itself makes it crystal clear (they introduce themselves or are named right before); else empty>",
-"entrevistador": "<if it's an interview: name of the person asking the questions, ONLY if crystal clear from the audio; else empty>",
-"tema": "<what it's about, IN ENGLISH, 3 to 8 words>", "por_que": "<why it works, 1 line>", "temas_del_tramo": ["...", "..."]}
+    prompt = """Sos editor de VARA LIBERTARIA (página argentina de humor político a favor de Milei).
+Esto es media hora de %s, %s, al aire en vivo el %s. Línea editorial de la radio: %s.
+Abajo, la transcripción automática con el segundo de inicio de cada línea (puede tener errores de reconocimiento).
+Buscá EL mejor fragmento para un reel "¿Escuchaste lo que se dijo en…?": una frase política fuerte, polémica,
+graciosa o reveladora (un dato, una contradicción, una chicana, un anuncio, una confesión) sobre Milei, el gobierno,
+el kirchnerismo, la oposición, la economía o la CGT. Que se entienda sola, sin contexto previo. NO CORTES LO BUENO:
+tomá la idea completa, de 7 a 60 segundos (lo que haga falta; si es largo, el reel lo intercala con nuestras respuestas),
+que empiece y termine en frase completa, sin relleno antes ni después. Nada de tandas, publicidad, deportes, tránsito, clima ni música.
+Si la radio es opositora, priorizá algo que se pueda rebatir con datos o ironía; si es afín, algo que pegue fuerte.
+LO QUE MÁS RINDE (medido en los canales de referencia de los dos bandos, 09/12): un periodista o figura conocida que
+"explota al aire" o suelta algo fuerte (3 veces más vistas), y los CRUCES entre dos personas (uno le responde o le
+contesta al otro: casi 4 veces más). Si en el audio hay uno de esos momentos, ese va primero.
+Poné una nota del 1 al 10 de qué tan bueno es para el reel (7 o más = vale la pena; sé exigente).
+{{FIN_CANAL}}
+Si no hay nada que llegue a 7, devolvé {"nada": true, "temas_del_tramo": [...]}.
+SIEMPRE agregá "temas_del_tramo": de 2 a 6 temas políticos o económicos de los que se habló en esta media hora
+(3 a 8 palabras cada uno, con nombres propios; ej: "veto de Milei al presupuesto universitario"). Sirve para saber de qué habla hoy la radio.
+Y "humor_del_tramo": de 0 a 3 ironías, chicanas o chistes políticos que se dijeron al aire y causaron risa (máximo 20 palabras cada uno,
+tal cual se dijeron). Sirve para aprender qué hace reír. Si no hubo, lista vacía.
+Devolvé SOLO JSON: {"inicio": <segundo>, "fin": <segundo>, "nota": <1-10>, "texto": "<lo que se dice, textual>",
+"quien": "<nombre de quien habla SOLO si en el propio audio queda clarísimo (se presenta, lo nombran justo antes); si no, vacío>",
+"entrevistador": "<si es una entrevista: nombre de quien pregunta, SOLO si queda clarísimo en el audio; si no, vacío>",
+"tema": "<de qué habla, 3 a 8 palabras>", "por_que": "<por qué sirve, 1 línea>", {{LINEA}}, "temas_del_tramo": ["...", "..."]}
 
-TRANSCRIPT:
-%s""" % (int((segs[-1][1] if segs else 0) / 60) or 1, prog, r["radio"], cuando, r.get("bando", "afin"), texto)
+TRANSCRIPCIÓN:
+%s""" % (prog, r["radio"], cuando, r.get("bando", "afin"), texto)
     try:   # lo que el estudio de mercado detectó que indigna y genera comentarios
         from . import estudio
         e = estudio.leer()
@@ -214,18 +230,19 @@ TRANSCRIPT:
         temas += [x.get("tema", "") for x in a.get("temas_que_funcionan", [])[:4]]
         temas = [t for t in temas if t.strip(" ()")]
         if temas and e.get("fecha") and (estudio.ahora() - estudio.desde_iso(e["fecha"])).total_seconds() < 4 * 86400:
-            pista = ("\n\nHINT (daily study of the comments on the big commentators' channels, both sides): these are the topics that "
-                     "anger people the most and drive the most comments this week:\n- " + "\n- ".join(temas) +
-                     "\nIf the fragment squarely hits one of these topics, you may add 1 point to the score; otherwise judge it as usual "
-                     "(a weak fragment is still weak even if it touches the topic).")
+            pista = ("\n\nPISTA (estudio diario de los comentarios en los canales de los referentes, a favor y en contra): estos temas son los que "
+                     "MÁS indignan y más comentarios generan esta semana:\n- " + "\n- ".join(temas) +
+                     "\nSi el fragmento toca de lleno uno de estos temas, podés subirle 1 punto a la nota; si no, evaluálo igual que siempre "
+                     "(un fragmento flojo sigue siendo flojo aunque toque el tema).")
             k = prompt.rfind("\n\nTRANSCRIP")
             prompt = prompt[:k] + pista + prompt[k:] if k > 0 else prompt + pista
     except Exception:
         pass
     k = prompt.rfind("\n\nTRANSCRIP")
-    multi = '\n\nIMPORTANT: if this segment has MORE than one good clip (rating 7 or more), do NOT pick only one: return {"fragmentos": [{...}, {...}], "temas_del_tramo": [...]} with up to 3, best first, not overlapping, each with all the fields (inicio, fin, nota, texto, quien, entrevistador, tema, por_que). That way an almost-as-good clip is not lost.'
+    multi = '\n\nIMPORTANTE: si en este tramo hay MÁS de un fragmento bueno (nota 7 o más), NO elijas uno solo: devolvé {"fragmentos": [{...}, {...}], "temas_del_tramo": [...]} con hasta 3, del mejor al peor, que no se superpongan, cada uno con todos los campos (inicio, fin, nota, texto, quien, entrevistador, tema, por_que, linea, cruce). Así no se pierde uno casi igual de bueno.'
     prompt = prompt[:k] + multi + prompt[k:] if k > 0 else prompt + multi
-    return clips._gemini_json(prompt, c), prog
+    from .criterio import en_pedido      # 12/12: el criterio del canal sale de vl/criterio.py
+    return clips._gemini_json(en_pedido(prompt), c), prog
 
 
 MAX_POR_TRAMO = 3
@@ -249,7 +266,17 @@ def _fragmentos(elec, minima):
     return [f for _, _, f in ok][:MAX_POR_TRAMO]
 
 
+def inicio_grabacion(ruta):
+    """Hora (epoch) en que arrancó la grabación del tramo: el archivo se termina de escribir al final, así que es la hora
+    de modificación menos lo que dura. None si no se puede saber."""
+    try:
+        return round(os.path.getmtime(ruta) - duracion(ruta), 1)
+    except Exception:
+        return None
+
+
 def procesar_tramo(r, ruta, n_tramo, c):
+    t_grab = inicio_grabacion(ruta)
     try:
         segs = _transcribir_largo(ruta)
         if len(segs) < 15:
@@ -263,12 +290,12 @@ def procesar_tramo(r, ruta, n_tramo, c):
         except Exception as e:
             log("Radio %s: transcripción no guardada (%s)" % (r["radio"], str(e)[:100]))
         elec, prog = _elegir(r, segs, cuando, c)
-        try:     # what was discussed in this segment, clip or not: feeds today's topic list
+        try:     # de qué se habló en esta media hora, haya o no fragmento: alimenta el temario del día
             if isinstance(elec, dict) and (elec.get("temas_del_tramo") or elec.get("humor_del_tramo")):
                 from . import temario
                 with _lock:
                     temario.guardar_temas("%s, %s" % (prog, r["radio"]), elec.get("temas_del_tramo") or [], humor=elec.get("humor_del_tramo"))
-                    _subir("Show topics: " + r["radio"])
+                    _subir("Temas de radio: " + r["radio"])
         except Exception as e:
             log("Radio %s: temas del tramo no guardados (%s)" % (r["radio"], str(e)[:100]))
         frags = _fragmentos(elec, float(c.get("clips", {}).get("nota_minima_radio", 7)))
@@ -298,17 +325,26 @@ def procesar_tramo(r, ruta, n_tramo, c):
                 texto = clips.transcribir(mp3, c) or texto      # versión prolija para los subtítulos
             except Exception:
                 pass
-            canal = prog if r["radio"] in prog else "%s, %s" % (prog, r["radio"])
-            extra = datos_clip(mp3, texto, elec, r)
+            canal = "%s, %s" % (prog, r["radio"])
+            try:   # tiempo real de cada palabra: el subtítulo del reel va pegado a la voz (y las fotos de los nombrados, también)
+                pal = clips.alinear(texto, _palabras_oidas(mp3))
+            except Exception as e:
+                log("Radio %s: sin tiempos por palabra (%s)" % (r["radio"], str(e)[:120])); pal = []
+            quien = (elec.get("quien") or "").strip()
+            # el conductor solo "pregunta" si habla otro (si no se sabe quién habla, puede ser el propio conductor)
+            entrev = (elec.get("entrevistador") or "").strip() or (r.get("conductor", "") if quien else "")
+            if entrev and quien and entrev.lower() == quien.lower():
+                entrev = r.get("conductor", "") if r.get("conductor", "").lower() != quien.lower() else ""
             with _lock:
                 ind = clips.catalogo()
-                ind[cid] = dict(extra, **{"archivo": os.path.relpath(mp3, RAIZ), "quien": (elec.get("quien") or "").strip(),
+                ind[cid] = {"archivo": os.path.relpath(mp3, RAIZ), "quien": quien, "entrevistador": entrev, "palabras": [list(x) for x in pal],
                             "canal": canal, "bando": r.get("bando", "afin"), "titulo": "%s, en vivo %s" % (canal, cuando),
-                            "url": "", "texto": texto, "tema": elec.get("tema", ""), "nota": elec.get("nota"),
+                            "url": "", "texto": texto, "tema": elec.get("tema", ""), "nota": elec.get("nota"), "linea": elec.get("linea"), "cruce": elec.get("cruce"),
                             "dur": round(duracion(mp3), 1), "fecha": iso(), "licencia": "radio en vivo · fragmento con comentario",
                             # la charla alrededor del fragmento: el guion entiende la discusión y sale más rico
                             "contexto_antes": " ".join(t for s, f, t in segs if s >= a - 480 and f <= a + 0.5)[-4500:],
-                            "contexto_despues": " ".join(t for s, f, t in segs if b - 0.5 <= s <= b + 300)[:3000]})
+                            "contexto_despues": " ".join(t for s, f, t in segs if b - 0.5 <= s <= b + 300)[:3000]}
+                ind[cid].update(clips.datos_aire(r["id"], t_grab, max(0, a - 0.25)))   # para buscar el video en YouTube
                 clips._guardar(ind)
                 _subir("Clip de radio: " + canal)
             log("Clip de radio listo (nota %s): %s → \"%s\"" % (elec.get("nota"), canal, texto[:100]))

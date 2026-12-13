@@ -17,9 +17,14 @@ from . import noticias
 
 ARCHIVO = DATOS + "/termometro.json"
 YT_RSS = "https://www.youtube.com/feeds/videos.xml?channel_id=%s"
-TRENDS = "https://trends.google.com/trending/rss?geo=US"
+TRENDS = "https://trends.google.com/trending/rss?geo=AR"
 VACIAS = noticias.VACIAS | set("milei video completo programa vivo stream streaming hoy ahora todo nada esto todos cuando porque donde quien "
-                               "tiene hace dijo dice mira mira esta este vos sos solo bien mal parte nuevo nueva manana pasa responde sobre contra despues antes".split())
+                               "tiene hace dijo dice mira mira esta este vos sos solo bien mal parte nuevo nueva manana pasa responde sobre contra despues antes"
+                               # 11/12: palabras comunes que se colaban como "calientes" y le daban calor 1,00 a TODAS las noticias
+                               " estado estan estas estos gran grande serias serio seria serie vez mas menos muy anos dia dias semana"
+                               " gente pais hacer tener puede pueden quiere quieren".split())
+from . import pais as _pais
+_pais.aplicar(globals(), "termometro")   # 12/12: canal de otro país → sus datos (vl/pais_us.py)
 
 
 def _id_canal(ref, cache):
@@ -117,13 +122,13 @@ def para_el_guion(t=None):
     t = t if t is not None else leer()
     if not t:
         return ""
-    lin = ["WHAT PEOPLE ARE TALKING ABOUT TODAY (only to pick the angle and hook; NOT a data source, don't copy these titles):"]
+    lin = ["LO QUE SE ESTÁ HABLANDO HOY (solo para elegir el ángulo y el gancho; NO es fuente de datos, no copies estos títulos):"]
     if t.get("afines"):
-        lin.append("- On friendly channels: " + " | ".join(v["titulo"][:90] for v in t["afines"][:8]))
+        lin.append("- En canales afines: " + " | ".join(v["titulo"][:90] for v in t["afines"][:8]))
     if t.get("opositores"):
-        lin.append("- On opposition channels (what worries or angers them): " + " | ".join(v["titulo"][:90] for v in t["opositores"][:8]))
+        lin.append("- En canales opositores (lo que les preocupa o enoja): " + " | ".join(v["titulo"][:90] for v in t["opositores"][:8]))
     if t.get("tendencias"):
-        lin.append("- Trending Google searches in the US: " + ", ".join(t["tendencias"][:15]))
+        lin.append("- Búsquedas en tendencia en Google Argentina: " + ", ".join(t["tendencias"][:15]))
     return "\n".join(lin)
 
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="es"><head><meta charset="utf-8">
 <style>
 @font-face{font-family:Anton;src:url(fuentes/anton.ttf)}
 @font-face{font-family:Mont;src:url(fuentes/montserrat.ttf);font-weight:100 900}
@@ -9,6 +9,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 #R{position:absolute;inset:0;overflow:hidden;font-family:Mont,sans-serif;color:#fff}
 .t-leon{--bg1:#0B4F4A;--bg2:#0E7C74;--ac:#FFD400;--ac2:#D62828;--ink:#0B4F4A;--soft:rgba(255,255,255,.10)}
 .t-diario{--bg1:#172C78;--bg2:#1D4ED8;--ac:#FFD400;--ac2:#D62828;--ink:#172C78;--soft:rgba(255,255,255,.10)}
+.t-violeta{--bg1:#43198F;--bg2:#7C3AED;--ac:#FFD400;--ac2:#BE185D;--ink:#43198F;--soft:rgba(255,255,255,.10)}
 .t-americana{--bg1:#1B2F7A;--bg2:#2563EB;--ac:#FFD400;--ac2:#D62828;--ink:#1B2F7A;--soft:rgba(255,255,255,.10)}
 .t-alerta{--bg1:#7A1218;--bg2:#D62828;--ac:#FFE14D;--ac2:#1D4ED8;--ink:#7A1218;--soft:rgba(255,255,255,.10)}
 #bg{position:absolute;inset:-80px;background:radial-gradient(1200px 900px at 50% 35%,var(--bg2),var(--bg1) 70%)}
@@ -196,8 +197,11 @@ const ANCHO = HZ?1920:1080, ALTO = HZ?1080:1920;
 const CAPS = (S.capitulos||[]).map(x=>({t0:x.t0,titulo:x.titulo}));
 const capiEl=document.getElementById('capi'); const capiBars=CAPS.map(()=>{const i=document.createElement('i');i.appendChild(document.createElement('b'));capiEl.appendChild(i);return i.firstChild});
 if(S.serie){const se=document.getElementById('serie');se.textContent=S.serie;se.style.display='block'}
-document.getElementById('marcaT').textContent = S.usuario || 'Roasted by Liberty';
-document.getElementById('fuente').textContent = S.fuente ? 'Source: ' + S.fuente : '';
+const EN = S.idioma === 'en';   // 12/12: el mismo motor para todos los canales (textos y números en el idioma del canal)
+const TX = EN ? {fuente:'Source: ', hoy:'TODAY', escucha:'🎧 LISTEN', dicho:'What was said on ', en:'on ', pregunta:'Asked by: ', teleo:'SOUND OFF ↓'}
+             : {fuente:'Fuente: ', hoy:'HOY', escucha:'🎧 ESCUCHÁ', dicho:'Lo que se dijo en ', en:'en ', pregunta:'Pregunta: ', teleo:'TE LEO ↓'};
+document.getElementById('marcaT').textContent = S.usuario || (EN ? S.marca : '') || '@varalibertaria';
+document.getElementById('fuente').textContent = S.fuente ? TX.fuente + S.fuente : '';
 const cl = (x,a,b)=>Math.max(a,Math.min(b,x));
 const ease = x=>1-Math.pow(1-cl(x,0,1),3);
 const back0 = x=>{x=cl(x,0,1);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -254,7 +258,7 @@ const B = S.beats.map((b,i)=>{
     aj(g,940,b.img&&b.img_tipo==='recorte'?290:640,190,70);
   } else if(v==='titular'){
     const p=h('div','papel');
-    p.appendChild(h('div','cab',esc(b.medio||S.fuente_corta||'Diario')+'<span>'+esc(b.fecha_nota||'TODAY')+'</span>'));
+    p.appendChild(h('div','cab',esc(b.medio||S.fuente_corta||'Diario')+'<span>'+esc(b.fecha_nota||TX.hoy)+'</span>'));
     const t=h('div','tit','<mark>'+esc(b.titular||b.voz)+'</mark>'); p.appendChild(t);
     if(b.pie) p.appendChild(h('div','pie',esc(b.pie)));
     c.appendChild(p); o.p=p; o.mark=t.querySelector('mark'); aj(t,800,520,68,40);
@@ -264,8 +268,11 @@ const B = S.beats.map((b,i)=>{
     const n=h('div','num',esc(b.valor)); c.appendChild(n); o.n=n; aj(n,940,340,300,120);
     o.etq=h('div','etq',esc(b.etiqueta||'')); if(b.etiqueta) c.appendChild(o.etq);
     const m=String(b.valor).match(/\d+(?:[.,]\d+)*/);
-    if(m){const raw=m[0],dec=/\.\d{1,2}$/.test(raw)?raw.split('.').pop().length:0,miles=/,\d{3}/.test(raw);
+    if(m&&EN){const raw=m[0],dec=/\.\d{1,2}$/.test(raw)?raw.split('.').pop().length:0,miles=/,\d{3}/.test(raw);
       const val=parseFloat(raw.replace(/,/g,''));
+      o.cnt={pre:String(b.valor).slice(0,m.index),post:String(b.valor).slice(m.index+raw.length),val,dec,miles};}
+    else if(m){const raw=m[0],dec=/,\d{1,2}$/.test(raw)?raw.split(',').pop().length:0,miles=/\./.test(raw)&&!dec||/\.\d{3}/.test(raw);
+      const val=parseFloat(raw.replace(/\./g,'').replace(',','.'));
       o.cnt={pre:String(b.valor).slice(0,m.index),post:String(b.valor).slice(m.index+raw.length),val,dec,miles};}
   } else if(v==='comparacion'){
     const w=h('div','vs');const a=h('div','lado','<div class="lt">'+esc(b.izq.titulo)+'</div><div class="lv">'+esc(b.izq.valor)+'</div>');
@@ -276,18 +283,18 @@ const B = S.beats.map((b,i)=>{
     const g=h('div','gran',palabras(b.pantalla||b.voz,true)); c.appendChild(g); o.g=g; aj(g,940,b.img&&b.img_tipo==='recorte'?(b.sello?250:290):(b.sello?560:640),150,56);
     if(b.sello){o.sello=h('div','sello',esc(b.sello)); el.appendChild(o.sello); el.classList.add('consello')}
   } else if(v==='clip'){
-    const quien=b.quien||('What was said on '+(b.canal||''));
-    const cab=h('div','clipcab','<span class="onair">🎧 LISTEN</span><div class="cquien">'+esc(quien)+'</div>'+(b.quien&&b.canal?'<div class="ccanal">on '+esc(b.canal)+'</div>':'')+(b.entrevistador&&!b.host_img?'<div class="ccanal">with '+esc(b.entrevistador)+'</div>':''));
+    const quien=b.quien||(TX.dicho+(b.canal||''));
+    const cab=h('div','clipcab','<span class="onair">'+TX.escucha+'</span><div class="cquien">'+esc(quien)+'</div>'+(b.quien&&b.canal?'<div class="ccanal">'+TX.en+esc(b.canal)+'</div>':'')+(b.entrevistador&&!b.host_img?'<div class="ccanal">entrevista: '+esc(b.entrevistador)+'</div>':''));
     c.appendChild(cab);o.cab=cab;o.eq=h('div','eq',Array.from({length:22},()=>'<i></i>').join(''));c.appendChild(o.eq);
     o.cimgs=(b.imgs||[]).map(src=>{const im=document.createElement('img');im.className='stk';im.src=src;im.style.opacity=0;el.appendChild(im);return im});
     o.nimgs=(b.nombrados||[]).map(n=>{const im=document.createElement('img');im.className='stk';im.src=n.src;im.style.opacity=0;el.appendChild(im);return im});
     o.ntag=h('div','ntag','');el.appendChild(o.ntag);
     const fh=b.habla_img||(b.imgs||[])[0];
-    // who speaks and who asks live on the fixed frame layer (not inside the block, which moves and scales)
+    // quien habla y quien pregunta van en la capa fija del cuadro (no dentro del bloque, que se mueve y se escala)
     const capa=document.getElementById('credG').parentNode;
     if(fh&&b.quien){o.habla=h('div','habla','<div class="aro"><img src="'+fh+'"></div><span>'+esc(b.quien)+'</span>');o.habla.dataset.b=i;capa.appendChild(o.habla);
       o.cimgs.forEach(im=>{if(im.getAttribute('src')===fh){im.remove()}});o.cimgs=o.cimgs.filter(im=>im.isConnected)}
-    if(b.host_img){o.host=h('div','host','<img src="'+b.host_img+'"><span>'+(b.entrevistador?'Asked by: '+esc(b.entrevistador):'')+'</span>');o.host.dataset.b=i;capa.appendChild(o.host)}
+    if(b.host_img){o.host=h('div','host','<img src="'+b.host_img+'"><span>'+(b.entrevistador?TX.pregunta+esc(b.entrevistador):'')+'</span>');o.host.dataset.b=i;capa.appendChild(o.host)}
     if(o.cimgs.length||o.nimgs.length){el.classList.add('conimg');el.classList.add('esclip')}
     aj(cab.querySelector('.cquien'),940,o.cimgs.length?180:300,84,44);
   } else if(v==='cita'){
@@ -300,7 +307,7 @@ const B = S.beats.map((b,i)=>{
   } else if(v==='pregunta'){
     const k=h('div','caja');const g=h('div','gran',palabras(b.pantalla||b.voz,false));g.style.textShadow='none';k.appendChild(g);c.appendChild(k);
     const ci=b.img&&b.img_tipo==='recorte';if(ci){k.style.padding='26px 34px'}
-    aj(g,900,ci?250:560,150,58); o.k=k; o.teleo=h('div','teleo','SOUND OFF ↓'); if(!(b.img&&b.img_tipo==='recorte'))c.appendChild(o.teleo);
+    aj(g,900,ci?250:560,150,58); o.k=k; o.teleo=h('div','teleo',TX.teleo); if(!(b.img&&b.img_tipo==='recorte'))c.appendChild(o.teleo);
   }
   return o;
 });
@@ -359,8 +366,8 @@ function mostrar(o,t){
     o.mark.style.backgroundSize=(ease(prog(t,b.t0+.45,Math.min(1.4,d*.5)))*100)+'% 100%';
   } else if(v==='dato'){
     const q=ease(prog(t,b.t0+.1,Math.min(1.2,d*.55)));
-    if(o.cnt){let x=o.cnt.val*q;let s=o.cnt.dec?x.toFixed(o.cnt.dec):Math.round(x).toString();
-      if(o.cnt.miles&&!o.cnt.dec)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',');o.n.textContent=o.cnt.pre+s+o.cnt.post;}
+    if(o.cnt){let x=o.cnt.val*q;let s=o.cnt.dec?x.toFixed(o.cnt.dec).replace('.',EN?'.':','):Math.round(x).toString();
+      if(o.cnt.miles&&!o.cnt.dec)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,EN?',':'.');o.n.textContent=o.cnt.pre+s+o.cnt.post;}
     o.n.style.transform='scale('+((0.6+0.4*back(p(.4)))*(1+pop(G.dh,.45,.12)))+') rotate('+pop(G.dh,.45,G.k%2?4:-4)+'deg)';
     o.fl.style.transform='translateY('+(b.direccion==='baja'?1:-1)*Math.sin(t*6)*14+'px)';
     o.etq.style.opacity=prog(t,b.t0+.5,.3);o.etq.style.transform='rotate('+((G.k%2?-2:2)*Math.min(1,G.k))+'deg) scale('+(1+pop(G.dh-.1,.4,.1))+')';
@@ -432,10 +439,10 @@ window.render=function(t){
   document.getElementById('rayas').style.transform='translateX('+((t*40)%120)+'px)';
   document.getElementById('bg').style.transform='scale('+(1.05+0.03*Math.sin(t*.6))+') rotate('+Z*Math.sin(t*.3)*1.5+'deg)';
   parts.forEach(p=>{p.d.style.transform='translate('+(p.x+Math.sin(t+p.f)*30)+'px,'+(((p.y-t*p.v)%ALTO+ALTO)%ALTO)+'px)'});
-  document.getElementById('prog').style.width=(cl(t/S.dur,0,1)*100)+'%';
-  {const RS=document.getElementById('resumen');if(S.resumen){if(!RS.textContent)RS.textContent=S.resumen;RS.style.opacity=cl(prog(t,.2,.4),0,1)*(1-cl(prog(t,5.2,.5),0,1))}}
   if(CAPS.length){let ci=0;CAPS.forEach((x,k)=>{if(t>=x.t0)ci=k});const F=document.getElementById('fuente');if(F.dataset.c!=String(ci)){F.dataset.c=ci;F.textContent=CAPS[ci].titulo}
     capiBars.forEach((bb,k)=>{const a=CAPS[k].t0,z=k+1<CAPS.length?CAPS[k+1].t0:S.dur;bb.style.width=(cl((t-a)/Math.max(1,z-a),0,1)*100)+'%'})}
+  document.getElementById('prog').style.width=(cl(t/S.dur,0,1)*100)+'%';
+  {const RS=document.getElementById('resumen');if(S.resumen){if(!RS.textContent)RS.textContent=S.resumen;RS.style.opacity=cl(prog(t,.2,.4),0,1)*(1-cl(prog(t,5.2,.5),0,1))}}
   // beat actual
   let act=0;B.forEach((o,i)=>{if(t>=o.b.t0)act=i});
   document.querySelectorAll('.habla,.host').forEach(x=>{x.style.visibility=(+x.dataset.b===act)?'visible':'hidden'});

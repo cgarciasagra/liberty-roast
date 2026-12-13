@@ -27,7 +27,8 @@ def conf(c=None):
 
 
 def _idioma(c):
-    return "en" if ((c.get("youtube") or {}).get("idioma") or "es") == "en" else "es"
+    from fx import canal
+    return "en" if canal.idioma(c) == "en" else "es"
 
 
 def numero(est):

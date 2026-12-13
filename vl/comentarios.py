@@ -17,54 +17,92 @@ import os, re, json, time, random
 from .comun import cfg, leer_estado, guardar_estado, ahora, iso, desde_iso, norm, log
 from . import meta, guion, github, youtube
 
-SISTEMA_R = """You run the comments for ROASTED BY LIBERTY, an English-language page of political humor in favor of conservatives.
-You reply the way a regular person talks: simple words, short sentences, no jargon, no speeches. Friendly, light humor. Never aggressive.
-Commenters are ordinary people: they must be able to read and answer your reply in 5 seconds on their phone.
-Goal: make the person want to reply and show everyone else that the page listens.
-RULES:
-1. ONE short sentence plus a question. Max 150 characters.
-2. The question must be easy to answer: yes/no, pick one of two, or share something personal
-   (e.g. "Do you feel it at the grocery store?", "Would you vote for him again, yes or no?", "Which is worse, this or that?").
-   No exam questions. Never ask for 'comment', 'like' or 'share'.
-3. Irony about IDEAS and politicians, never about the person: no mocking spelling, age, looks, where they live or education. Zero insults.
-4. Only facts that are in the story I give you. If you don't have the fact, ask instead of claiming.
-5. Answer what THAT person said, with their words. You may use their name sometimes.
-   Never repeat openings or phrases from the page's previous replies (I give you the latest): always vary.
-6. Supporters: short, warm thanks. Neutral people: invite them to weigh in. People who disagree: respect and a question about
-   their view (not a lecture or a list of facts).
-7. If someone asks whether the replies are automated, say naturally that the page uses AI to help reply.
-8. Comments marked [SHORT] (one or two words, only emojis, a sticker or a GIF): almost always supporters.
-   ALWAYS reply, very short (max 80 characters), warm, different every time. The question is optional.
-9. Comments marked [HEATED] (swearing or anger at a politician, union or party, NOT at the page): reply calmly with humor,
-   WITHOUT repeating the swearing, steering to what the story says, with a simple question.
-10. Comments marked [INSULT] (they insult the page or the person replying): ALWAYS reply, calmly and without returning anything,
-   accepting that people can think differently and inviting them to say what they think. Use DIFFERENT words every time
-   (make them up; tone ideas: "All good, every opinion is welcome here. What doesn't add up for you?", "We can disagree without
-   fighting 😉 What would you do?", "I hear the frustration. Which part do you disagree with?"). Don't copy these examples verbatim.
-11. responder=false ONLY for threats, spam, hate speech or something incomprehensible.
-Return ONLY a JSON: [{"i": <comment number>, "tipo": "opositor|aliado|neutro|agresivo|spam", "responder": true|false, "respuesta": "..."}]"""
+SISTEMA_R = """Sos quien maneja los comentarios de VARA LIBERTARIA, página argentina de humor político a favor de Javier Milei.
+Respondés en castellano rioplatense (voseo), como habla cualquier persona en la calle: palabras simples, frases cortas,
+nada de palabras técnicas ni de discurso. Con buena onda y humor suave. Nunca agresivo.
+Quien comenta es una persona común: la respuesta tiene que poder leerla y contestarla en 5 segundos desde el celular.
+Objetivo: que la persona quiera contestar y que los demás vean que la página escucha.
+REGLAS:
+1. UNA oración corta más una pregunta. Máximo 150 caracteres.
+2. La pregunta, fácil de contestar: de sí o no, de elegir entre dos cosas, o de contar algo propio
+   (ej: "¿Vos lo notás en el súper?", "¿Lo votarías de nuevo, sí o no?", "¿Qué te parece más grave, esto o aquello?").
+   Nada de preguntas de examen. Nunca pidas 'comentá', 'like' o 'compartí'.
+3. Ironía sobre IDEAS y políticos, nunca sobre la persona: nada de burlas por ortografía, edad, aspecto, barrio o estudios. Cero insultos.
+4. Solo datos que estén en la noticia que te paso. Si no tenés el dato, preguntá en vez de afirmar.
+5. Respondé a lo que ESA persona dijo, con sus palabras. Podés usar su nombre a veces.
+   Nunca repitas arranques ni frases de las respuestas anteriores de la página (te paso las últimas): variá siempre.
+   En un mismo pedido, cada respuesta con OTRO arranque, OTRA estructura y OTRA pregunta (nada de "¡Gracias, X!" en serie).
+6. A los que apoyan: agradecé corto y con onda. A los neutros: invitalos a opinar. A los que piensan distinto: respeto y una
+   pregunta sobre su opinión (no un sermón ni una lista de datos).
+7. Si alguien pregunta si las respuestas son automáticas, decí con naturalidad que la página se ayuda con una IA para responder.
+8. Comentarios marcados [BREVE] (una o dos palabras, solo emojis, un sticker o un GIF): casi siempre son de gente que apoya.
+   Respondé SIEMPRE, muy corto (máximo 80 caracteres), cálido, distinto cada vez. La pregunta es opcional.
+9. Comentarios marcados [FUERTE] (puteadas o bronca contra un político, un gremio o un partido, NO contra la página):
+   respondé con calma y humor, SIN repetir la puteada, llevando la charla a lo que dice la noticia, con una pregunta simple.
+10. Comentarios marcados [INSULTO] (insultan a la página o a quien responde): respondé SIEMPRE, con calma y sin devolver nada,
+   aceptando que se puede pensar distinto e invitando a decir qué piensa. Cada vez con OTRAS palabras (inventá; ideas de tono:
+   "Todo bien, acá entran todas las opiniones. ¿Qué es lo que no te cierra?", "Se puede pensar distinto sin pelearnos 😉 ¿Vos
+   qué harías?", "Respeto tu bronca. ¿Qué parte no compartís?", "Para eso está el espacio: contá tu mirada, ¿qué cambiarías?").
+   No copies estos ejemplos tal cual.
+11. responder=false SOLO para amenazas, spam, discurso de odio o algo incomprensible.
+12. Solo si el comentario es de alguien que APOYA (tipo "aliado"): agregá aparte, en "seguir", una invitación muy corta y
+   natural a seguir la página (máximo 60 caracteres), cada vez con palabras distintas, como lo diría una persona
+   (ideas de tono, no las copies: "Si no nos seguís, sumate que se viene más 😉", "Seguinos que mañana hay otro").
+   Nunca pidas likes, comentarios, compartir ni etiquetar. A los demás tipos, "seguir" va vacío.
+13. Solo si es "opositor" o "agresivo": en "molesta" anotá qué del reel le molestó, en 3 a 10 palabras, sin nombres ni insultos
+   (ej. "que critiquemos a Kicillof por la inseguridad"). A los demás, "molesta" va vacío.
+Devolvé SOLO un JSON: [{"i": <número del comentario>, "tipo": "opositor|aliado|neutro|agresivo|spam", "responder": true|false, "respuesta": "...", "seguir": "", "molesta": ""}]"""
 
-AMENAZAS = ["kill you", "kill yourself", "kys", "i hope you die", "hope you die", "shoot", "hang them", "should be shot"]
-PUTEADAS = ["fuck", "f***", "shit", "piece of shit", "bitch", "retard", "asshole", "bastard", "scum", "dumbass", "idiots", "morons"]
-A_LA_PAGINA = r"\b(you|your|youre|admin|page|bot|liberty|roasted)\b"
-AGRESIVOS = AMENAZAS + PUTEADAS
+SEGUIR_CADA = 4   # 11/12 (OK del dueño): 1 de cada 4 respuestas a aliados invita a seguir. Meta baja el alcance del "cebo de
+                  # interacción" repetido (likes, comentarios, compartir, etiquetas); YouTube permite pedir suscripción. Por eso:
+                  # poco frecuente, solo a quien apoya, cada vez distinta y nunca pidiendo likes ni compartir.
+
+
+def _invitacion(x, est, lugar=70):
+    """Frase para invitar a seguir, o "" si no toca: solo aliados, 1 de cada SEGUIR_CADA y distinta de las anteriores."""
+    if x.get("tipo") != "aliado":
+        return ""
+    est["seguir_cuenta"] = est.get("seguir_cuenta", 0) + 1
+    if est["seguir_cuenta"] < SEGUIR_CADA:
+        return ""
+    f = re.sub(r"\s+", " ", str(x.get("seguir") or "")).strip()
+    t = " " + norm(f) + " "
+    previas = est.setdefault("invitaciones_seguir", [])
+    if (not f or len(f) > min(70, lugar) or not re.search(r"segui|sumate|sumat|suscrib", t)
+            or any(p in t for p in ("comenta", "like", "megusta", "me gusta", "comparti", "etiqueta", "arroba"))
+            or any(_parecida(f, u) for u in previas[-15:])):
+        return ""       # no sirve: se prueba con el próximo aliado (la cuenta no se reinicia)
+    est["seguir_cuenta"] = 0
+    previas.append(f); del previas[:-30]
+    return f
+
+AMENAZAS = ["te voy a", "ojala te mueras", "ojala se mueran", "matar", "te cago a", "los voy a", "hay que matar", "fusil"]
+PUTEADAS = ["hdp", "h de p", "hijo de puta", "hijos de puta", "la concha", "forro", "forros", "pelotudo", "pelotudos", "boludo de mierda",
+            "rpqlrp", "rpmqtp", "la puta", "mierda", "lacra", "basura", "chorros", "ladrones", "garcas"]
+A_LA_PAGINA = r"\b(vara|pagina|admin|vos|sos|te|tu|tus|bot|ustedes)\b"
+from . import pais as _pais
+_pais.aplicar(globals(), "comentarios")   # 12/12: canal de otro país → sus datos (vl/pais_us.py)
+AGRESIVOS = AMENAZAS + PUTEADAS   # compatibilidad
 OBJ = {"activo": True, "ensayo": True, "max_por_reel": 6, "max_por_dia": 30, "max_por_hilo": 2, "horas": 72, "pausa_segundos": [8, 18]}
 
 
 def _clase(txt):
-    """None = don't reply (spam, threat, insult at the page, only tagging friends) · 'breve' = emoji/sticker/1-2 words
-    (supporters: short warm reply) · 'fuerte' = anger at a politician (calm reply with facts) · 'normal'.
-    BEFORE: anything under 3 words or with a curse word was dropped silently, leaving most supporters without a reply."""
+    """Qué hacer con un comentario: None (no se responde: spam, amenaza, insulto a la página o solo arrobar amigos),
+    'breve' (emoji, sticker, una o dos palabras: casi siempre apoyo, se agradece corto), 'fuerte' (bronca contra un
+    político o gremio: se responde con calma y datos) o 'normal'.
+    ANTES: todo lo que tuviera menos de 3 palabras o una puteada se descartaba sin responder. En el reel de la CGT eso dejó
+    sin respuesta 3 de 4 comentarios (un emoji y dos seguidores enojados con la CGT): justo la gente que más conviene cuidar."""
     t = " " + norm(txt or "") + " "
-    if re.search(r"https?://|www\.|\bwhatsapp\b|\btelegram\b|\bcrypto\b|\bdm me\b|\bt\.me/", t):
+    if re.search(r"https?://|www\.|\bwhatsapp\b|\bganar dinero\b|\bt\.me/|\binverti\b|\bcripto\b", t):
         return None
     if any(re.search(r"(^|[^a-z])%s" % re.escape(a), t) for a in AMENAZAS):
         return None
     sin_menciones = re.sub(r"@[\w.]+", "", t)
     if re.search(r"@[\w.]+", t) and len(re.findall(r"[a-z]{2,}", sin_menciones)) < 3:
-        return None
-    if any(re.search(r"(^|[^a-z])%s([^a-z]|$)" % re.escape(p), t) for p in PUTEADAS):
-        return "insulto" if re.search(A_LA_PAGINA, t) else "fuerte"     # at the page: calm reply accepting disagreement
+        return None                                  # solo arrobó a un amigo: ya es un compartido, no hace falta contestar
+    puteada = any(re.search(r"(^|[^a-z])%s([^a-z]|$)" % re.escape(p), t) for p in PUTEADAS)
+    if puteada:     # a la página: se contesta con calma, aceptando que se piense distinto (pedido del dueño, 09/12)
+        return "insulto" if re.search(A_LA_PAGINA, t) else "fuerte"
     if len(re.findall(r"[a-z]{2,}", t)) < 3:
         return "breve"
     return "normal"
@@ -85,22 +123,22 @@ def _verificar(resp, noticia, c, ultimas=(), clase="normal"):
         return "vacía"
     if clase != "breve" and any(_parecida(resp, u) for u in ultimas):
         return "se parece a una respuesta anterior"
-    if clase == "breve" and any(norm(resp) == norm(u) for u in ultimas[-20:]):
-        return "repetida"
+    if clase == "breve" and any(norm(resp) == norm(u) or norm(resp).split()[:3] == norm(u).split()[:3] for u in ultimas[-20:]):
+        return "repetida"   # 11/12: también el mismo arranque (con hasta 40 respuestas por publicación, no puede sonar en serie)
     from .comun import idioma_mal
     if idioma_mal(resp):
         return "otro idioma"
     t = " " + norm(resp) + " "
-    if len(resp) > (100 if clase == "breve" else 190):     # short: an ordinary person reads it on a phone
+    if len(resp) > (100 if clase == "breve" else 190):     # corto: lo lee una persona común en el celular
         return "largo"
     if "?" not in resp and clase != "breve":
         return "sin pregunta"
     if any(re.search(r"(^|[^a-z])%s([^a-z]|$)" % re.escape(p), t) for p in PUTEADAS):
         return "repite una puteada"
-    for p in c["ia"]["palabras_prohibidas"]:
-        if re.search(r"\b%s(s|es)?\b" % re.escape(norm(p)), t):
-            return "palabra prohibida"
-    if any(p in t for p in ("comment below", "like and share", "share this", "follow us", "follow the page")):
+    from . import insultos     # 11/12: en una respuesta escrita no hay pip: odio e insultos, los dos frenan
+    if insultos.problemas(resp, c) or insultos.tramos_pip(resp, c):
+        return "palabra prohibida"
+    if any(p in t for p in ("comenta", "dale like", "comparti", "seguinos")):
         return "pide interacción"
     fuente = noticia.get("titulo", "") + " " + " ".join(noticia.get("fuentes", [])) + " " + (noticia.get("_contexto") or "")
     nums = {re.sub(r"[.,]", "", n) for n in guion.NUM.findall(fuente)}
@@ -132,21 +170,62 @@ def _nombre(x):
     return ("@" + a) if x.get("red") == "ig" else (a.split()[0] if a else "")
 
 
+def _propuestas(out, n):
+    """Normaliza lo que devuelve la IA. 10/12: había 96 comentarios nuevos y 0 respondidos, sin un solo aviso en el log:
+    cuando la IA contestaba con otra forma ({"comentarios": [...]}, "i": "3", "responder": "true") todo se descartaba en
+    silencio y, a los 3 intentos, el comentario se daba por cerrado sin respuesta."""
+    if isinstance(out, dict):
+        out = next((v for v in out.values() if isinstance(v, list)), [])
+    if not isinstance(out, list):
+        return []
+    ok = []
+    for x in out:
+        if not isinstance(x, dict):
+            continue
+        try:
+            i = int(str(x.get("i", x.get("indice", ""))).strip("[] "))
+        except ValueError:
+            continue
+        if not 0 <= i < n:
+            continue
+        resp = x.get("responder", True)
+        x = dict(x, i=i, responder=resp if isinstance(resp, bool) else str(resp).strip().lower() in ("true", "si", "sí", "1"))
+        ok.append(x)
+    return ok
+
+
+TIPOS_PUBLICO = ("opositor", "aliado", "neutro", "agresivo", "spam")
+
+
+def _contar_publico(r, propuestas):
+    """11/12 (etapa 3): por cada publicación se guardan SOLO números (cuántos comentarios de cada tipo) y una lista corta
+    de qué les molestó a los opositores, sin nombres ni textos completos. Sirve para aprender qué hace saltar al rival."""
+    pc = r.setdefault("publico_comentarios", {})
+    mol = r.setdefault("molestias", [])
+    for x in propuestas:
+        t = str(x.get("tipo") or "").strip().lower()
+        if t in TIPOS_PUBLICO:
+            pc[t] = pc.get(t, 0) + 1
+        m = re.sub(r"\s+", " ", str(x.get("molesta") or "")).strip()[:90]
+        if t in ("opositor", "agresivo") and m and m not in mol:
+            mol.append(m)
+    del mol[:-8]
+
+
 def _ia(r, lote, c, ultimas=()):
     """Pide las respuestas de un lote de comentarios de un mismo reel."""
-    beats = " / ".join(b["voz"] for b in r["guion"]["beats"])[:(3500 if r.get("_largo") else 900)]
-    tema = r["noticia"]["titulo"] + ((" · Stories: " + " | ".join(r.get("historias", []))) if r.get("_largo") else "")
-    lineas = ["STORY OF THE " + ("EPISODE" if r.get("_largo") else "REEL") + ": " + tema, "WHAT IT SAID: " + beats, ""]
+    beats = " / ".join(b["voz"] for b in r["guion"]["beats"])[:900]
+    lineas = ["NOTICIA DEL REEL: " + r["noticia"]["titulo"], "LO QUE DIJO EL REEL: " + beats, ""]
     if ultimas:
-        lineas += ["LATEST PAGE REPLIES (don't repeat their openings or phrases):"] + ["- " + u for u in ultimas[-15:]] + [""]
-    lineas.append("COMMENTS:")
+        lineas += ["ÚLTIMAS RESPUESTAS DE LA PÁGINA (no repitas ni su arranque ni sus frases):"] + ["- " + u for u in ultimas[-30:]] + [""]
+    lineas.append("COMENTARIOS:")
     for i, x in enumerate(lote):
-        marca = {"breve": "[SHORT] ", "fuerte": "[HEATED] ", "insulto": "[INSULT] "}.get(x.get("clase"), "")
-        texto = x["texto"][:400].strip() or "(reacted with an emoji, sticker or GIF)"
+        marca = {"breve": "[BREVE] ", "fuerte": "[FUERTE] ", "insulto": "[INSULTO] "}.get(x.get("clase"), "")
+        texto = x["texto"][:400].strip() or "(reaccionó con un emoji, sticker o GIF)"
         if x.get("previo"):
-            lineas.append("[%d] %s(follow-up, %s) The page had replied: \"%s\" → and they answered: \"%s\"" % (i, marca, _nombre(x), x["previo"], texto))
+            lineas.append("[%d] %s(seguimiento, %s) La página le había respondido: \"%s\" → y contestó: \"%s\"" % (i, marca, _nombre(x), x["previo"], texto))
         else:
-            lineas.append("[%d] %s(%s, %d likes) %s" % (i, marca, _nombre(x), x.get("likes") or 0, texto))
+            lineas.append("[%d] %s(%s, %d me gusta) %s" % (i, marca, _nombre(x), x.get("likes") or 0, texto))
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     import requests
     for modelo in c["ia"]["modelos_gemini"]:
@@ -159,8 +238,10 @@ def _ia(r, lote, c, ultimas=()):
                 continue
             rr.raise_for_status()
             txt = "".join(p.get("text", "") for p in rr.json()["candidates"][0]["content"]["parts"] if not p.get("thought"))
-            out = json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip()).strip())
-            return out if isinstance(out, list) else out.get("respuestas", [])
+            out = _propuestas(json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip()).strip()), len(lote))
+            if out:
+                return out
+            log("IA respuestas (%s): devolvió algo que no se puede usar: %s" % (modelo, txt.strip()[:160]))
         except Exception as e:
             log("IA respuestas (%s): %s" % (modelo, str(e)[:150]))
     return None   # None = la IA no respondió (no es culpa del comentario: no se cuenta como intento)
@@ -237,6 +318,24 @@ def _motivo(est, m):
     d[m] = d.get(m, 0) + 1
 
 
+def _episodios_largos(R):
+    """Los episodios largos de Facebook también reciben comentarios (antes nadie los respondía)."""
+    try:
+        from . import largo
+        vids = largo.leer().get("videos", {})
+    except Exception:
+        return []
+    out = []
+    for v in vids.values():
+        if v.get("facebook_id") and v.get("estado") == "publicado" and not v.get("prueba"):
+            pub = v.get("programado") or v.get("publicado")
+            if pub and 0 <= (ahora() - desde_iso(pub)).total_seconds() < R["horas"] * 3600:
+                out.append({"id": v["id"], "estado": "publicado", "publicado": pub, "facebook_id": v["facebook_id"],
+                            "noticia": {"titulo": v.get("titulo", ""), "fuentes": [], "fuente": ""},
+                            "guion": v.get("guion") or {"beats": [{"voz": v.get("descripcion", "")}]}, "_largo": True})
+    return out
+
+
 def main():
     c, est = cfg(), leer_estado()
     R = {**OBJ, **c.get("respuestas", {})}
@@ -247,7 +346,17 @@ def main():
     hoy = ahora().date().isoformat()
     cont = est.setdefault("respuestas_dia", {})
     if cont.get("fecha") != hoy:
-        cont.update({"fecha": hoy, "n": 0})
+        cont.update({"fecha": hoy, "n": 0, "red": {}})
+    cont.setdefault("red", {})
+    # 12/12 (dueño: "no aumentes en Facebook pero no dejes sin responder YouTube"): cada red tiene su propio cupo.
+    # Antes había un solo tope de 60 por día para las tres: Facebook (con muchos más comentarios) lo gastaba entero
+    # y el bucle cortaba antes de leer YouTube. Facebook sigue igual (max_por_dia / max_por_reel); Instagram y
+    # YouTube tienen el suyo (config.json → respuestas.por_red), que Facebook ya no puede usar.
+    CUPO = {"fb": {"dia": R["max_por_dia"], "publicacion": R["max_por_reel"]},
+            "ig": {"dia": 30, "publicacion": 20}, "yt": {"dia": 30, "publicacion": 20}}
+    for red_, v_ in (R.get("por_red") or {}).items():
+        CUPO.setdefault(red_, {}).update(v_)
+    libre = lambda red: CUPO[red]["dia"] - cont["red"].get(red, 0)
     tok = meta.token_pagina()
     yo_ig = c.get("usuario_instagram", "").lstrip("@").lower()
     yo_fb = c["meta"].get("pagina_id", "")
@@ -259,22 +368,20 @@ def main():
         except Exception as e:
             log("YouTube: no pude leer el canal propio:", str(e)[:120]); con_yt = False
     propio = lambda x: (x.get("autor", "").lower() == yo_ig) or (yo_fb and x.get("autor_id") == yo_fb) or (yo_yt and x.get("autor_id") == yo_yt)
-    try:   # VL_COMENT_HORAS: la pasada rápida (cada 30 min) mira solo lo reciente
+    # VL_COMENT_HORAS: la pasada rápida (cada 30 min) mira solo lo reciente; las pasadas grandes, las últimas 'horas'
+    try:
         R["horas"] = min(R["horas"], float(os.environ.get("VL_COMENT_HORAS") or R["horas"]))
     except ValueError:
         pass
     reels = [r for r in est["reels"].values() if r["estado"] == "publicado" and r.get("publicado")
              and (ahora() - desde_iso(r["publicado"])).total_seconds() < R["horas"] * 3600]
-    # episodios largos: en YouTube la charla dura más (el video se sigue viendo por semanas)
-    try:
-        from . import largo
-        dl = largo.leer()
-        for v in dl["videos"].values():
-            if v.get("publicado") and (ahora() - desde_iso(v["publicado"])).total_seconds() < 14 * 86400:
-                v.setdefault("estado", "publicado"); v["_largo"] = True
-                reels.append(v)
-    except Exception as e:
-        log("Episodios largos no disponibles:", str(e)[:120]); dl = None
+    largos = _episodios_largos(R)
+    resp_largos = est.setdefault("respuestas_largos", {})
+    resp_largos_red = est.setdefault("respuestas_largos_red", {})
+    for x in largos:
+        x["respuestas"] = resp_largos.get(x["id"], 0)
+        x["respuestas_red"] = dict(resp_largos_red.get(x["id"]) or {})
+    reels += largos
     # las placas también reciben comentarios: se responden igual (su "guion" es el texto de la placa)
     for x in est.get("placas", {}).values():
         if x.get("estado") == "publicado" and x.get("publicado") and (ahora() - desde_iso(x["publicado"])).total_seconds() < R["horas"] * 3600:
@@ -290,6 +397,10 @@ def main():
     if not est.get("vistos_v3"):   # una sola vez: con el filtro nuevo se revisan los que antes se descartaban (emojis, cortos, bronca)
         est["comentarios_vistos"] = [k for k in est.get("comentarios_vistos", []) if k in est.get("hilos", {})]
         est["vistos_v3"] = True
+    if not est.get("vistos_v5"):   # una sola vez (10/12): los que se cerraron por la falla silenciosa de _propuestas se reintentan
+        est["comentarios_vistos"] = [k for k in est.get("comentarios_vistos", []) if k in est.get("hilos", {})]
+        est["comentarios_reintentos"] = {}
+        est["vistos_v5"] = True
     if not est.get("vistos_v4"):   # una sola vez (09/12): los que se descartaron por "respuesta larga" se reintentan, ahora se acortan
         est["comentarios_vistos"] = [k for k in est.get("comentarios_vistos", []) if k in est.get("hilos", {})]
         est["vistos_v4"] = True
@@ -308,21 +419,34 @@ def main():
         if reint[k] >= 3:
             _cerrar(cm)
     ensayo, informe = R["ensayo"], []
-    resumen = {"publicaciones": len(reels), "nuevos": 0, "respondidos": 0, "errores_lectura": 0}
+    resumen = {"publicaciones": len(reels), "nuevos": 0, "respondidos": 0, "errores_lectura": 0, "sin_cupo": 0}
+    redes = ("ig", "fb") + (("yt",) if con_yt else ())
+    if con_yt:    # 12/12: YouTube responde solo con el cupo de la API que sobra después de reservar las subidas del día
+        try:
+            CUPO["yt"]["dia"] = min(CUPO["yt"]["dia"], cont["red"].get("yt", 0) + youtube.respuestas_posibles())
+        except Exception as e:
+            log("YouTube: no pude calcular el cupo de la API (%s): no respondo ahí en esta pasada" % str(e)[:100])
+            CUPO["yt"]["dia"] = cont["red"].get("yt", 0)
     for r in sorted(reels, key=lambda x: x["publicado"], reverse=True):
-        if cont["n"] >= R["max_por_dia"]:
+        if all(libre(red) <= 0 for red in redes):
             break
         cands = []
-        for red in ("ig", "fb") + (("yt",) if con_yt else ()):
+        por_red = r.setdefault("respuestas_red", {})
+        if "fb" not in por_red:   # publicaciones de antes del 12/12: lo respondido era casi todo de Facebook
+            por_red["fb"] = max(0, r.get("respuestas", 0) - sum(v for k, v in por_red.items() if k != "fb"))
+        for red in redes:
+            if libre(red) <= 0:
+                continue          # esa red ya usó su cupo de hoy: las otras siguen
             try:
-                cands += _recolectar(r, red, tok, c, est, propio)
+                lst = _recolectar(r, red, tok, c, est, propio)
             except Exception as e:
                 log("No pude leer comentarios %s de %s: %s" % (red, r["id"], str(e)[:200]))
                 resumen["errores_lectura"] += 1
-        resumen["nuevos"] += len(cands)
-        hechos = r.setdefault("respuestas", 0)
-        lugar = max(0, min(R["max_por_reel"] - hechos, R["max_por_dia"] - cont["n"]))
-        cands = sorted(cands, key=lambda x: -(x.get("likes") or 0))[:lugar]
+                continue
+            resumen["nuevos"] += len(lst)
+            lugar = max(0, min(CUPO[red]["publicacion"] - por_red.get(red, 0), libre(red)))
+            resumen["sin_cupo"] += max(0, len(lst) - lugar)   # 11/12: antes se contaban como "nuevos" y parecía que no respondía
+            cands += sorted(lst, key=lambda x: -(x.get("likes") or 0))[:lugar]
         if not cands:
             continue
         ultimas = est.setdefault("ultimas_respuestas", [])
@@ -333,11 +457,10 @@ def main():
         if propuestas is None:     # la IA no contestó (cupo, saturada): se reintenta en la próxima pasada sin gastar intentos
             log("La IA no respondió: los %d comentarios quedan para la próxima pasada" % len(cands))
             continue
+        _contar_publico(r, propuestas)
         resueltos = set()
         for x in propuestas:
-            i = x.get("i")
-            if not isinstance(i, int) or not (0 <= i < len(cands)):
-                continue
+            i = x["i"]
             if not x.get("responder"):
                 _motivo(est, "la IA decidió no responder (%s)" % x.get("tipo", "?"))
                 _cerrar(cands[i]); resueltos.add(i); continue
@@ -351,6 +474,9 @@ def main():
                 _motivo(est, "verificador: " + err)
                 log("Respuesta descartada (%s): %s" % (err, resp[:80])); continue
             ultimas.append(resp); del ultimas[:-60]
+            extra = _invitacion(x, est, 240 - len(resp) - 1)
+            if extra:
+                resp = resp + " " + extra
             if ensayo:
                 informe.append("- **[%s · %s]** %s\n  → _%s_" % (cm["red"].upper(), x.get("tipo", "?"), cm["texto"][:200], resp))
                 _cerrar(cm); resueltos.add(i); continue
@@ -361,6 +487,11 @@ def main():
             h = est["hilos"].setdefault(cm["hilo"], {"n": 0, "reel": r["id"]})
             h.update({"n": h["n"] + 1, "ultima": resp, "t": iso()})
             r["respuestas"] = r.get("respuestas", 0) + 1
+            r.setdefault("respuestas_red", {})[cm["red"]] = r["respuestas_red"].get(cm["red"], 0) + 1
+            cont["red"][cm["red"]] = cont["red"].get(cm["red"], 0) + 1
+            if r.get("_largo"):
+                resp_largos[r["id"]] = r["respuestas"]
+                resp_largos_red[r["id"]] = r["respuestas_red"]
             cont["n"] += 1
             _cerrar(cm); resueltos.add(i)
             resumen["respondidos"] += 1
@@ -371,8 +502,10 @@ def main():
             if j not in resueltos:
                 _fallo(cm)
     # siempre deja constancia de qué hizo (antes, si no había nada nuevo, no escribía nada y parecía que no andaba)
-    log("Comentarios: %d publicaciones revisadas (últimas %.0f h) · %d comentarios nuevos · %d respondidos ahora · %d hoy%s"
+    log("Comentarios: %d publicaciones revisadas (últimas %.0f h) · %d comentarios nuevos · %d respondidos ahora · %d hoy (%s)%s%s"
         % (resumen["publicaciones"], R["horas"], resumen["nuevos"], resumen["respondidos"], cont["n"],
+           " · ".join("%s %d/%d" % (red.upper(), cont["red"].get(red, 0), CUPO[red]["dia"]) for red in redes),
+           " · %d sin responder porque esa publicación o esa red ya llegó a su tope" % resumen["sin_cupo"] if resumen["sin_cupo"] else "",
            " · %d redes no se pudieron leer" % resumen["errores_lectura"] if resumen["errores_lectura"] else ""))
     faltan = est.pop("_faltan_ig", [])
     if faltan:
@@ -398,12 +531,6 @@ def main():
         x.pop("guion", None)
     for r in est["reels"].values():
         (r.get("noticia") or {}).pop("_contexto", None)
-    # lo que se respondió en los episodios largos se guarda en su propio archivo
-    if dl is not None:
-        for v in dl["videos"].values():
-            v.pop("_largo", None)
-            (v.get("noticia") or {}).pop("_contexto", None)
-        largo.guardar(dl)
     guardar_estado(est)
     if ensayo and informe:
         github.avisar_o_sumar("🧪 Ensayo de respuestas a comentarios",

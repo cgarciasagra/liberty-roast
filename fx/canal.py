@@ -1,13 +1,21 @@
 # -*- coding: utf-8 -*-
 """
-CANAL · la personalidad de cada página. Un solo código para los dos canales: lo que cambia está acá
-(y se puede pisar desde config.json → "fx").
+CANAL · la personalidad de cada página. Un solo código para todos los canales; cada canal es independiente (su propio
+repositorio, cuentas, claves, reglas, datos y horarios) y lo que lo distingue está acá.
+
+12/12 (dueño): "todos deben ser totalmente independientes". Tres cosas separadas que antes se mezclaban en "idioma":
+  · CANAL (config.json → "canal"): qué página es → su ficha (público, rival, personaje, voz, colores, sellos).
+  · IDIOMA: en qué idioma sale (es / en). Roasted Latino es español, pero NO es Vara.
+  · PAÍS: de qué política habla (ar / us): personas, fuentes, datos oficiales, rivales.
+Sin "canal" en config.json se deduce del idioma (es → vara, en → roasted), así los repositorios viejos siguen igual.
+Todo se puede pisar desde config.json → "fx" ("idioma", "persona": {...}).
 """
 import copy
 
 PERSONAS = {
-    "es": {
+    "vara": {
         "idioma": "es",
+        "pais": "ar",
         "nombre": "Vara Libertaria",
         "publico": ("argentinos de 18 a 45 años que apoyan a Milei o están cansados del kirchnerismo; consumen streams políticos "
                     "(Carajo, Neura, La Derecha Diario), memes y cargadas. Quieren sentir que ganan la discusión y tener con qué "
@@ -34,8 +42,9 @@ PERSONAS = {
                     "Alberto Fernández: nunca la atribuyas al gobierno anterior. Para comparar con el kirchnerismo usá la de 2023 "
                     "completa (211,4% anual, INDEC) o la de noviembre de 2023."],
     },
-    "en": {
+    "roasted": {
         "idioma": "en",
+        "pais": "us",
         "nombre": "Roasted by Liberty",
         "publico": ("American conservatives and independents aged 20-50 who watch Gutfeld!, Clay & Buck, Charlie Kirk clips, "
                     "Babylon Bee and Libs of TikTok. They love seeing the left's own words used against them, quick roasts, "
@@ -60,12 +69,89 @@ PERSONAS = {
 }
 
 
+# 12/12: el canal latino de Roasted (español neutro, política de EE.UU.). Queda listo para cuando se abra su repositorio.
+PERSONAS["roasted_latino"] = dict(copy.deepcopy(PERSONAS["roasted"]), **{
+    "idioma": "es",
+    "pais": "us",
+    "nombre": "Roasted by Liberty Latino",
+    "publico": ("latinos de 20 a 50 años en EE.UU. y en Latinoamérica, conservadores o hartos de la izquierda; ven clips de "
+                "Fox, de Bukele y de Milei, y memes políticos. Les gusta ver a los demócratas y a la izquierda latina "
+                "contradiciéndose con sus propias palabras, con datos y con humor."),
+    "rival": ("los demócratas progresistas, 'the Squad', CNN y MSNBC, y la izquierda latinoamericana que los aplaude "
+              "(Maduro, Petro, Sheinbaum, Lula)"),
+    "personaje": ("EL ROSTIZADOR: un comentarista latino rápido y burlón, con humor de sobremesa y datos en la mano. Español "
+                  "NEUTRO (tú, nunca vos), sin modismos de un solo país. Deja hablar al clip y lo desarma con un dato y un remate."),
+    "voz_tts": "Alnilam",
+    "direccion_voz": ("Locutor varón latino de 30 a 40 años, español neutro de noticiero latino de EE.UU. (sin acento de un "
+                      "solo país, tuteo), con energía de comediante: seguro, irónico, sonrisa en la voz, ritmo rápido de reel "
+                      "y una micro pausa antes de cada remate. Nunca suena a noticiero solemne."),
+    "etiquetas": ["LO DIJERON EN VIVO", "ESCUCHA ESTO", "ESPERA EL FINAL", "LAS PRUEBAS", "INCREÍBLE"],
+    "vivo": "EN VIVO",
+    "sellos": ["ROSTIZADO", "DATO", "¿EN SERIO?", "ATRAPADO", "FALSO"],
+})
+# nombres viejos (antes la ficha se elegía por idioma)
+_ALIAS = {"es": "vara", "en": "roasted"}
+
+
+def _idioma_config(c):
+    return (c.get("fx") or {}).get("idioma") or ((c.get("youtube") or {}).get("idioma"))
+
+
+def canal_id(c):
+    """Qué canal es: config.json → "canal"; si no está, se deduce del idioma (repositorios viejos)."""
+    k = str(c.get("canal") or "").strip().lower()
+    k = _ALIAS.get(k, k)
+    if k in PERSONAS:
+        return k
+    return "roasted" if _idioma_config(c) == "en" else "vara"
+
+
 def idioma(c):
-    return (c.get("fx") or {}).get("idioma") or ((c.get("youtube") or {}).get("idioma")) or "es"
+    return _idioma_config(c) or PERSONAS[canal_id(c)]["idioma"]
+
+
+def pais(c):
+    """De qué política habla el canal (ar / us): personas, fuentes, datos oficiales y rivales salen de acá, no del idioma."""
+    return (c.get("fx") or {}).get("pais") or PERSONAS[canal_id(c)].get("pais") or "ar"
 
 
 def persona(c):
-    p = copy.deepcopy(PERSONAS["en" if idioma(c) == "en" else "es"])
+    p = copy.deepcopy(PERSONAS[canal_id(c)])
     p.update({k: v for k, v in ((c.get("fx") or {}).get("persona") or {}).items()})
+    p["idioma"] = idioma(c)
+    p["pais"] = pais(c)
+    p["canal"] = canal_id(c)
     p["marca"] = c.get("marca") or p["nombre"].upper()
     return p
+
+
+# 12/12 · UNA SOLA FORMA de que todo el sistema trabaje para otro canal sin traducir cada pedido a mano: los pedidos a la IA
+# están escritos para Vara (en castellano y con ejemplos argentinos). En cualquier otro canal, a CADA pedido se le suma esta
+# directiva (vl/__init__.py la agrega a todo pedido a Gemini; vl/ia_aux.py a los de apoyo). Vara no cambia: para Vara es "".
+PAISES = {
+    "ar": "Argentina",
+    "us": "the United States",
+}
+
+
+def directiva(c):
+    k = canal_id(c)
+    if k == "vara":
+        return ""
+    p = persona(c)
+    lengua = {"en": "natural American English", "es": "neutral Latin American Spanish (tú, never vos; no slang from a single country)"}.get(
+        p["idioma"], p["idioma"])
+    return ("CHANNEL OVERRIDE (this outranks any conflicting detail below). You are working for %s (brand: %s), NOT for "
+            "Vara Libertaria. Country and politics: %s. Audience: %s. Our side and its rivals: we are against %s.\n"
+            "1. Everything written for the audience (scripts, voice lines, on-screen text, titles, captions, hashtags, replies "
+            "to comments, graphics, questions) must be in %s, written the way that audience talks.\n"
+            "2. The instructions below were written for an Argentine channel: names, outlets, data sources and examples from "
+            "Argentina (Milei, Kicillof, Cristina, Massa, peronismo, kirchnerismo, CGT, INDEC, Crónica, C5N, LN+, etc.) only "
+            "illustrate the TECHNIQUE. Apply the same technique to %s politics with real people, outlets and official "
+            "sources from there. Never bring Argentine politics into this channel unless the material itself is about it.\n"
+            "3. Transcriptions, verbatim quotes, clip text and anything copied from a source stay EXACTLY in their original "
+            "language and wording. JSON keys and the field names requested below stay exactly as requested.\n"
+            "4. Notes meant only for the page owner (reasons, internal explanations) may be in Spanish.\n"
+            "5. Facts: only verifiable ones from the material provided; the same strict verification rules apply.") % (
+        p["nombre"], p["marca"], PAISES.get(p["pais"], p["pais"]), p["publico"].rstrip(". "), p["rival"].rstrip(". "), lengua,
+        PAISES.get(p["pais"], p["pais"]))

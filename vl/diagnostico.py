@@ -1,31 +1,11 @@
 # -*- coding: utf-8 -*-
 """DIAGNÓSTICO · revisa que todo esté conectado: diarios, IA, voz, Meta y YouTube. GitHub → Actions → Run workflow → diagnostico."""
-import os, json, tempfile
-from .comun import cfg, log, iso, DATOS
+import os, tempfile
+from .comun import cfg, log
 from . import noticias, meta, youtube
 
 
-R = {}
-
-
-def marca(clave, estado, detalle=""):
-    """Guarda cada chequeo para el panel (estado: ok / mal / falta / off)."""
-    R[clave] = {"estado": estado, "detalle": str(detalle)[:200]}
-
-
-def _guardar():
-    os.makedirs(DATOS, exist_ok=True)
-    json.dump({"fecha": iso(), "chequeos": R}, open(os.path.join(DATOS, "diagnostico.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-
-
 def main():
-    try:
-        _main()
-    finally:
-        _guardar()
-
-
-def _main():
     c = cfg()
     ok = True
     print("== Diarios ==")
@@ -38,7 +18,6 @@ def _main():
         print("  ·", g["titulo"][:100], "(%d diarios)" % len(g["fuentes"]))
     if not grupos:
         ok = False; print("  ERROR: no llegó ninguna noticia")
-    marca("noticias", "ok" if grupos else "mal", "%d noticias agrupadas" % len(grupos))
 
     print("\n== Termómetro (YouTube y Google Tendencias) ==")
     from . import termometro
@@ -54,19 +33,25 @@ def _main():
         from . import guion
         try:
             r, modelo = guion._gemini('Respondé solo {"ok": true}', c)
-            print("  ✓ responde el modelo", modelo); marca("gemini", "ok", modelo)
+            print("  ✓ responde el modelo", modelo)
         except Exception as e:
-            print("  ✗", e, "→ se van a usar plantillas"); marca("gemini", "mal", e)
+            print("  ✗", e, "→ se van a usar plantillas")
     else:
-        print("  — sin GEMINI_API_KEY: se usan plantillas (funciona, pero menos creativo)"); marca("gemini", "falta")
-    import requests as _rq
-    for _n, _k in (("segunda", "GEMINI_API_KEY_2"), ("tercera", "GEMINI_API_KEY_3")):
-        _v = os.environ.get(_k)
-        if _v:
-            _r = _rq.get("https://generativelanguage.googleapis.com/v1beta/models", params={"key": _v}, timeout=30)
-            print("  %s %s clave (%s): %s" % ("✓" if _r.status_code == 200 else "✗", _n, _k, "anda" if _r.status_code == 200 else "error %s" % _r.status_code))
-        else:
-            print("  — sin %s (opcional: más cupo gratis)" % _k)
+        print("  — sin GEMINI_API_KEY: se usan plantillas (funciona, pero menos creativo)")
+    k2 = os.environ.get("GEMINI_API_KEY_2")
+    if k2:
+        import requests
+        r2 = requests.get("https://generativelanguage.googleapis.com/v1beta/models", params={"key": k2}, timeout=30)
+        print("  %s segunda clave (comentarios, radio, estudio y respaldo si se agota el cupo): %s"
+              % ("✓" if r2.status_code == 200 else "✗", "anda" if r2.status_code == 200 else "error %s" % r2.status_code))
+    else:
+        print("  — sin GEMINI_API_KEY_2: todo usa una sola clave (cargala para duplicar el cupo gratis)")
+    k3 = os.environ.get("GEMINI_API_KEY_3")
+    if k3:
+        import requests
+        r3 = requests.get("https://generativelanguage.googleapis.com/v1beta/models", params={"key": k3}, timeout=30)
+        print("  %s tercera clave (respaldo de todo, sobre todo de la voz): %s"
+              % ("✓" if r3.status_code == 200 else "✗", "anda" if r3.status_code == 200 else "error %s" % r3.status_code))
 
     print("\n== Dibujos (Cloudflare) ==")
     try:
@@ -74,7 +59,7 @@ def _main():
         if not dibujos.activo():
             print("  — sin CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN: los bloques sin foto usan la del bloque anterior")
         else:
-            d = dibujos.escena_en_ingles('Congress passed another spending bill while grocery prices keep climbing')
+            d = dibujos.escena_en_ingles('Milei sacó el cartel del Banco Central y dijo que un cartel no llena la heladera')
             print("  ✓ escena:", d)
             k = dibujos.dibujar(d) if d else None
             if k:
@@ -94,11 +79,10 @@ def _main():
         from . import voz
         p = os.path.join(tempfile.gettempdir(), "prueba.mp3")
         for v in c["voz"]["voces"]:
-            d, _ = voz.frase("Hi, this is Roasted by Liberty.", v, p, c, intentos=2)
+            d, _ = voz.frase("Hola, esto es Vara Libertaria.", v, p, c, intentos=2)
             print("  ✓ %s (%.1f s)" % (v, d))
-        marca("voz", "ok", ", ".join(c["voz"]["voces"]))
     except Exception as e:
-        ok = False; print("  ✗", e); marca("voz", "mal", e)
+        ok = False; print("  ✗", e)
 
     print("\n== IA de apoyo gratis (Groq / Cloudflare) ==")
     try:
@@ -108,7 +92,7 @@ def _main():
         print("  %s texto de apoyo: %s" % ("✓" if t else "✗", (t or "sin respuesta")[:40]))
         p = os.path.join(tempfile.gettempdir(), "prueba.mp3")
         if os.environ.get("GROQ_API_KEY") and os.path.exists(p):
-            sg = ia_aux.transcribir(p, "en")
+            sg = ia_aux.transcribir(p, "es")
             print("  %s Whisper grande: %s" % ("✓" if sg else "✗", " ".join(x[2] for x in (sg or []))[:80] or "sin respuesta"))
     except Exception as e:
         print("  ✗ IA de apoyo:", e)
@@ -116,16 +100,13 @@ def _main():
     print("\n== Meta ==")
     for s in ("META_APP_SECRET", "META_USER_TOKEN"):
         print(" ", s, "OK" if os.environ.get(s) else "FALTA")
-        marca(s.lower(), "ok" if os.environ.get(s) else "falta")
     try:
         tok = meta.token_pagina()
         p = meta.llamar("GET", c["meta"]["pagina_id"], tok, {"fields": "name,instagram_business_account{username}"})
-        ig = p.get("instagram_business_account", {}).get("username")
-        print("  ✓ Página:", p.get("name"), "· Instagram:", ig)
+        print("  ✓ Página:", p.get("name"), "· Instagram:", p.get("instagram_business_account", {}).get("username"))
         print("  Límite de publicación:", meta.limite_publicacion(tok))
-        marca("meta", "ok" if ig else "mal", "%s · IG: %s" % (p.get("name"), ig or "no vinculado"))
     except Exception as e:
-        ok = False; print("  ✗", e); marca("meta", "mal" if os.environ.get("META_USER_TOKEN") else "falta", e)
+        ok = False; print("  ✗", e)
 
     print("\n== YouTube ==")
     if c.get("youtube", {}).get("activo"):
@@ -138,13 +119,12 @@ def _main():
             elif esperado and canal != esperado:
                 ok = False; print("  ✗ el permiso es de OTRO canal (%s); el de la marca es %s" % (canal, esperado))
             else:
-                print("  ✓ canal", canal); marca("youtube", "ok")
+                print("  ✓ canal", canal)
         except Exception as e:
-            ok = False; print("  ✗", e); marca("youtube", "mal", e)
+            ok = False; print("  ✗", e)
     else:
-        print("  — desactivado (config.json → youtube.activo)"); marca("youtube", "off")
+        print("  — desactivado (config.json → youtube.activo)")
 
-    marca("general", "ok" if ok else "mal")
     print("\nRESULTADO:", "✅ Todo en orden" if ok else "❌ Hay que revisar lo de arriba")
     if not ok:
         raise SystemExit(1)

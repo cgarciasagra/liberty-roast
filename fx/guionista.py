@@ -31,6 +31,15 @@ FORMATOS = {
         "pregunta_incomoda": "LA PREGUNTA INCÓMODA: una sola pregunta que el rival no puede contestar sin quedar mal, y por qué la esquiva.",
         "profecia": "PROFECÍA FALLIDA: lo que anunciaron que iba a pasar (con fecha y fuente) contra lo que pasó.",
         "detras": "LO QUE NO TE CONTARON: el dato o el detalle que el clip o la noticia se calla, contado como un secreto.",
+        "domada": ("LA DOMADA: el movilero o el conductor buscaba la queja contra el gobierno y alguien le dio vuelta la nota en la cara. "
+                   "Presentá qué canal era y qué buscaba la pregunta, dejá que la respuesta suene ENTERA y después SUMALE valor: el dato "
+                   "que le da la razón al que domó y un remate. El héroe es el que respondió (si es un ciudadano común, nunca su nombre: "
+                   "'un jubilado', 'un vecino'); el blanco es el canal o el notero, nunca el ciudadano."),
+        "domadas": ("COMPILADO DE DOMADAS: de 2 a 4 domadas cortas del MISMO tema (ej. 'la economía', 'los jubilados'), una atrás de "
+                    "otra. Cada una suena ENTERA y entre una y otra va un bloque TUYO que suma algo (el dato que le da la razón, la "
+                    "pregunta que el canal no hizo, una chicana): nunca dos domadas pegadas. La segunda mejor abre (para que no lo "
+                    "salteen) y la MEJOR cierra (para que lo vean entero). Héroes los que responden (si son ciudadanos comunes, nunca "
+                    "sus nombres); el blanco es el canal o el notero."),
     },
     "en": {
         "pausa_rebate": "RIVAL CLIP + TAKEDOWN: play the real line from a left-wing host or politician, stop it ('hold on'), dismantle it with ONE fact and a punchline.",
@@ -44,6 +53,14 @@ FORMATOS = {
         "pregunta_incomoda": "THE QUESTION THEY DODGE: one question the rival can't answer without looking bad, and why they avoid it.",
         "profecia": "FAILED PROPHECY: what they said would happen (with date and source) vs what actually happened.",
         "detras": "WHAT THEY LEFT OUT: the detail the clip or the story hides, told like a secret.",
+        "domada": ("THE SHUTDOWN: a hostile reporter or host fished for a complaint against the government and someone flipped it on "
+                   "them live. Say which outlet it was and what the question was fishing for, let the answer play WHOLE, then ADD value: "
+                   "the fact that proves the speaker right and a punchline. The hero is whoever answered (if a private citizen, never "
+                   "their name); the target is the outlet or the reporter, never the citizen."),
+        "domadas": ("SHUTDOWN COMPILATION: 2 to 4 short shutdowns on the SAME topic, back to back. Each plays WHOLE and between them "
+                    "goes a block of YOURS that adds something (the fact that proves them right, the question the outlet didn't ask, "
+                    "a jab): never two shutdowns glued together. The second best opens and the BEST closes. The heroes are whoever "
+                    "answered (private citizens are never named); the target is the outlet or the reporter."),
     },
 }
 
@@ -52,7 +69,32 @@ CEBO = {
     "en": r"\b(comment below|drop a comment|let me know in the comments|share this|smash|like and subscribe|follow for|subscribe|tag (a|someone|your)|send this to|in the comments|comments below|let (me|us) know|tell (me|us) (in|below|why|what)|sound off)\b",
 }
 NUMERICOS = {"dato_bomba", "antes_ahora"}       # formatos que viven de cifras: nunca dos seguidos
-CON_CLIP = {"pausa_rebate", "refuerzo", "ironia"}
+CON_CLIP = {"pausa_rebate", "refuerzo", "ironia", "domada", "domadas"}
+# 12/12 (dueño): "si es muy corta la domada se puede unir varias". Una domada que dura menos que esto no se banca sola un
+# reel: si hay otras, van juntas en un COMPILADO (formato "domadas"). Una domada fuerte y larga sale sola, que pega más.
+DOMADA_CORTA_S = 15.0
+DOMADAS_MIN, DOMADAS_MAX = 2, 4
+DOMADAS_CITA_MAX_S = 45.0      # suma de lo que suenan todas: con 4 palabras propias por segundo, el reel queda en ~1:30
+
+
+def _es_domada(m):
+    return str((m or {}).get("tipo") or "").startswith("domada")
+
+
+def _dur_momento(m):
+    """Lo que dura la idea entera del fragmento (sus tramos; si no los tiene, su duración)."""
+    trs = (m or {}).get("tramos") or []
+    return sum(float(x["dur"]) for x in trs) if trs else float((m or {}).get("dur") or 0)
+
+
+def _clips_de(idea):
+    """Los ids de clip de una idea: la lista "clips" del compilado, o el "clip" único de siempre."""
+    out = []
+    for k in list((idea or {}).get("clips") or []) + [(idea or {}).get("clip")]:
+        k = str(k or "").strip()
+        if k and k not in out:
+            out.append(k)
+    return out
 
 PROHIBIDAS_EN = ["retard", "faggot", "nigger", "kill", "shoot", "hang them", "vermin", "rat", "scum", "subhuman", "animals"]
 
@@ -66,7 +108,11 @@ def material(c, est):
     p = canal.persona(c)
     mats = {"momentos": [], "argumentos": [], "noticias": [], "datos": [], "hechos": []}
     vistos = set()
-    disp = clips.disponibles(horas=float((c.get("fx") or {}).get("vigencia_clips_horas", 36)), tope=14)
+    try:   # 12/12 (dueño): los fragmentos viejos reciben su nota de "línea del canal" antes de competir
+        clips.evaluar_linea(c)
+    except Exception as e:
+        log("Línea de los fragmentos no evaluada:", str(e)[:120])
+    disp = clips.disponibles(tope=14)      # vigencia única: vl/criterio.py → config.json clips.vigencia_horas (36 h)
     usados = memoria.clips_usados(8)
     try:   # también los de los reels ya guardados (los de antes de este cambio no estaban en la memoria)
         for r in sorted((est.get("reels") or {}).values(), key=lambda r: r.get("creado", ""))[-8:]:
@@ -76,10 +122,19 @@ def material(c, est):
     for k, v in disp.items():
         if k in usados:      # ese audio ya salió en un reel reciente
             continue
-        mats["momentos"].append({"id": k, "clip": k, "quien": nombres.corregir(v.get("quien", ""), p["idioma"]), "medio": v.get("canal", ""),
+        try:
+            trs = clips.tramos(k, float((c.get("fx") or {}).get("tramo_max_s", 8.5)))
+        except Exception as e:
+            log("Tramos no disponibles para %s: %s" % (k, str(e)[:100]))
+            trs = []
+        from vl import criterio as _crit   # 12/12: quien habla sale del criterio único; sin nombre en el audio = sin nombre
+        _tq, _nq = _crit.quien_es(v)
+        mats["momentos"].append({"id": k, "clip": k, "quien": nombres.corregir(_nq, p["idioma"]) if _tq in ("figura", "nombre") else "",
+                                 "sin_identificar": _tq in ("conductor", "rol", ""), "medio": v.get("canal", ""),
                                  "bando": v.get("bando", ""), "cita": v.get("texto", "")[:700], "tema": v.get("tema", ""),
                                  "tipo": v.get("tipo", ""), "por_que": v.get("por_que", ""), "respuesta": v.get("respuesta", ""),
-                                 "nota": v.get("nota"), "dur": v.get("dur"), "cuando": clips.fecha_emision(v), "audio": True})
+                                 "nota": v.get("nota"), "dur": v.get("dur"), "cuando": clips.fecha_emision(v), "audio": True,
+                                 "tramos": trs, "video": bool(v.get("video"))})
         vistos.add(norm(v.get("texto", ""))[:60])
     for r in escucha.leer_mapa(36)[:60]:
         for m in r.get("momentos", []):
@@ -134,6 +189,25 @@ def material(c, est):
         mats["calendario"] = vg.calendario() if p["idioma"] == "es" else ""
     except Exception:
         mats["calendario"] = ""
+    # 11/12 (dueño): de la radio y la TV no solo citas: los ARGUMENTOS de cada bando por tema, con datos y cómo rebatirlos
+    mats["argumentario"], mats["datos_aire"] = "", []
+    if p["idioma"] == "es":
+        try:
+            from . import argumentario
+            temas = " ".join(m.get("tema", "") + " " + m.get("cita", "")[:120] for m in mats["momentos"][:10]) + " " + \
+                " ".join(n.get("titulo", "") for n in mats["noticias"][:6])
+            mats["argumentario"], mats["datos_aire"] = argumentario.para_el_guion(c, temas)
+            if mats["argumentario"]:
+                mats["argumentos"] = mats["argumentos"][:8]      # el argumentario ya los trae ordenados: no repetir
+        except Exception as ex:
+            log("Argumentario no disponible:", str(ex)[:100])
+        # 11/12 (dueño): lo que la oposición dijo ANTES (con fecha y programa), de las personas y temas de hoy
+        try:
+            from . import biblioteca
+            mats["hemeroteca"], mats["dichos_antes"] = biblioteca.hemeroteca(temas)
+        except Exception as ex:
+            mats["hemeroteca"], mats["dichos_antes"] = "", []
+            log("Hemeroteca no disponible:", str(ex)[:100])
     mats["hechos"] = list((c.get("ia") or {}).get("hechos_historicos") or []) + list((c.get("fx") or {}).get("hechos_extra") or [])
     mats["trampas"] = list(p.get("trampas") or [])
     try:
@@ -145,6 +219,13 @@ def material(c, est):
     except Exception as ex:
         log("Biblioteca no disponible:", str(ex)[:100])
         mats["biblioteca"], mats["chicanas"], mats["estructuras"] = "", [], []
+    try:   # 12/12 (dueño): lo que tira el rival se contesta con hechos buscados en la web, con fuente (fx/rebatir.py)
+        from . import rebatir
+        _tm = " ".join(m.get("tema", "") for m in mats["momentos"][:10]) + " " + " ".join(n.get("titulo", "") for n in mats["noticias"][:5])
+        mats["respuestas"], mats["datos_respuesta"] = rebatir.para_el_guion(_tm)
+    except Exception as ex:
+        mats["respuestas"], mats["datos_respuesta"] = "", []
+        log("Respuestas al rival no disponibles:", str(ex)[:100])
     return mats
 
 
@@ -158,15 +239,38 @@ def _bloque_material(m, idioma):
             etiqueta = (("CLIP id=%s" if not en else "CLIP id=%s") % x["clip"]) if x.get("clip") else \
                 ("SIN AUDIO: solo para citar o rebatir, NUNCA como bloque clip" if not en else "NO AUDIO: quote or rebut only, NEVER as a clip block")
             L.append('[M%d] %s · %s%s (%s · %s) · nota %s · %s%s\n     "%s"%s' % (
-                i, etiqueta, (x["quien"] + " en ") if x["quien"] else "", x["medio"], x["bando"], x["cuando"], x.get("nota"),
+                i, etiqueta, (x["quien"] + " en ") if x["quien"] else
+                (("SPEAKER NOT IDENTIFIED (do NOT name or show anyone, not even the host) · " if en else
+                  "HABLA ALGUIEN NO IDENTIFICADO (NO lo nombres ni pongas la cara de nadie, ni la del conductor) · ")
+                 if x.get("sin_identificar") else ""), x["medio"], x["bando"], x["cuando"], x.get("nota"),
                 x.get("tipo") or "", (" · %.0f s" % float(x["dur"])) if x.get("dur") else "", x["cita"][:420],
                 ("\n     why it explodes: " if en else "\n     por qué explota: ") + x["por_que"][:200] if x.get("por_que") else ""))
+            if x.get("tramos"):
+                L.append(("     TRAMOS (the full idea, split only at the speaker's pauses; %s):" if en else
+                          "     TRAMOS (la idea entera, partida solo en las pausas de quien habla; %s):")
+                         % (("with VIDEO" if en else "con VIDEO") if x.get("video") else ("audio only" if en else "solo audio")))
+                for tr in x["tramos"]:
+                    L.append('       T%d (%.1f s): "%s"' % (tr["n"], tr["dur"], tr["texto"][:300]))
     if m["argumentos"]:
         L.append("")
         L.append("ARGUMENTS DEBATED TODAY ON RADIO/PODCASTS:" if en else "ARGUMENTOS QUE SE DISCUTIERON HOY EN RADIO:")
         for a in m["argumentos"][:20]:
             L.append("- %s (%s, %s, %s)%s" % (a["tesis"][:200], a["quien"], a["medio"], a["postura"],
                                               (" · datos: " + "; ".join(a["datos"])) if a["datos"] else ""))
+    if m.get("argumentario"):
+        L.append("")
+        L.append("ARGUMENTARIO: lo que se discutió en radio y TV por tema (argumentos de cada bando, datos dichos al aire "
+                 "—atribuilos: 'según dijo X'—, puntos flojos del rival y cómo rebatirlo). Usalo para darle CONTEXTO y "
+                 "ARGUMENTOS al guion, no solo el titular:")
+        L.append(m["argumentario"])
+    if m.get("hemeroteca"):
+        L.append("")
+        L.append("HEMEROTECA: lo que la oposición dijo ANTES (textual, con fecha y programa). Sirve para 'lo que dijeron vs lo "
+                 "que pasó' o para mostrar que se contradicen. Si lo usás, decí SIEMPRE cuándo y dónde lo dijo:")
+        L.append(m["hemeroteca"])
+    if m.get("respuestas"):
+        L.append("")
+        L.append(m["respuestas"])
     if m["noticias"]:
         L.append("")
         L.append("TODAY'S NEWS:" if en else "NOTICIAS DE HOY:")
@@ -194,6 +298,29 @@ def _bloque_material(m, idioma):
     return "\n".join(L)
 
 
+OBJETIVO_ES = """
+
+OBJETIVO DEL CANAL (lo fijó el dueño el 12/12; TODA decisión se toma en función de esto):
+Máximas visualizaciones para la mejor monetización. Cada idea y cada frase se juzgan con una sola pregunta: ¿esto lo van a
+mirar entero, comentar y compartir más que el reel anterior?
+1. PARTIDARIO, NO INFORMATIVO: tomamos partido por el gobierno y las ideas de la libertad. Cada reel tiene una tesis, una
+   chicana y un remate. Prohibido el tono de agencia ("según Infobae", "repudió", "afirmó que no tolerará"): si el rival
+   dice algo, se lo da vuelta con ironía o con un dato que lo contradice.
+2. QUE EL RIVAL SALTE: tocá una fibra sensible del opositor (lo que lo indigna según los comentarios de sus canales) para que
+   sienta que TIENE que contestar, y dale a los nuestros algo que quieran mandar.
+3. ACTUALIDAD: el tema sale de lo que se está diciendo HOY en radio, TV y YouTube. Lo de ayer, solo si sigue en el aire.
+4. A LA CHICANA DEL RIVAL SE LE CONTESTA CON DATOS: la respuesta sale de las RESPUESTAS VERIFICADAS y de los datos del
+   material (en qué quedó la causa, qué dice el INDEC), con ironía. Un dato que lo da vuelta vale más que diez adjetivos.
+5. APRENDÉ DE LOS QUE YA GANAN: armá sobre las ESTRUCTURAS COMPROBADAS, el ARCHIVO DE CHICANAS DE NUESTRO LADO y lo que
+   hace comentar. Se copia la mecánica, nunca las palabras.
+6. RETENCIÓN ANTE TODO: el primer segundo frena el dedo (cara + conflicto + nombre propio), cada bloque sube la apuesta y el
+   final engancha con el principio para que lo vuelvan a ver.
+7. LAS REGLAS DE ARRIBA CUIDAN EL ALCANCE, NO SON TIBIEZA: romperlas baja el alcance, corta la monetización y expone a
+   denuncias. Dentro de ellas, lo más filoso posible: entre una versión segura y una con más filo, elegí la de más filo.
+8. LAS LECCIONES DEL DUEÑO mandan sobre cualquier otra pista.
+"""
+
+
 def _sistema(p, c):
     en = p["idioma"] == "en"
     if en:
@@ -214,16 +341,34 @@ def _sistema(p, c):
             "3. Se ataca lo que dicen y hacen, nunca rasgos de las personas (origen, religión, sexo, discapacidad, aspecto). "
             "Sin insultos, sin palabras que deshumanicen, sin llamar a la violencia ni al acoso.\n"
             "4. Nunca pidas comentarios, me gusta, compartir, seguir ni etiquetar (las redes lo castigan). La reacción la provoca el contenido.\n"
-            "5. Todo en castellano rioplatense, con voseo. Ni una palabra en inglés.") % {"n": p["nombre"], "pub": p["publico"], "riv": p["rival"], "per": p["personaje"]}
+            "5. Todo en castellano rioplatense, con voseo. Ni una palabra en inglés.") % {"n": p["nombre"], "pub": p["publico"], "riv": p["rival"], "per": p["personaje"]} \
+        + OBJETIVO_ES.replace("%%", "%") + _lecciones()
+
+
+def _lecciones():
+    """12/12: lo que el dueño corrigió después de ver reels (vl/lecciones.py), como reglas que no se negocian."""
+    try:
+        from vl import lecciones
+        return lecciones.para_pedido()
+    except Exception:
+        return ""
 
 
 RETENCION_ES = """CÓMO SE GANA LA RETENCIÓN (esto es lo que separa 300 vistas de 300.000):
 - SEGUNDO 0: el primer cuadro ya plantea un CONFLICTO o una PROMESA concreta, con nombre propio o cifra. Nada de saludos, ni
   "hoy te cuento", ni contexto. El gancho hablado tiene como mucho 12 palabras; el texto en pantalla, como mucho 7.
 - CARA EN EL SEGUNDO 0: el gancho SIEMPRE se ve sobre la cara de un protagonista (imagen.persona), nunca solo letras ni
-  una escena genérica. Si el reel responde un audio, el protagonista es QUIEN HABLA en ese audio, y el gancho lo NOMBRA por su
-  apellido ("Duggan dice que...", "Lo que Kicillof no te cuenta..."). Si no hay audio, es el político central de la noticia.
+  una escena genérica. Si el audio es de un RIVAL, el protagonista es QUIEN HABLA y el gancho lo NOMBRA por su apellido
+  ("Duggan dice que...", "Lo que Kicillof no te cuenta..."). Si el audio es de un periodista AFÍN, él NO es la noticia: el
+  protagonista es el DENUNCIADO (el político o el grupo del que se habla) y el gancho arranca por el escándalo; el periodista
+  aparece después, como prueba. Si no hay audio, es el político central de la noticia.
+- EL GANCHO NUNCA ARRANCA CON: "X te muestra / te cuenta / explica / expone / destapó / mandó al frente", "mirá", "te dejo
+  los números", "los datos reales", "la realidad los aplastó", "lo destruyeron", "te mintieron" sin decir quién y en qué.
+  Esas frases no prometen nada concreto y el pulgar sigue de largo.
+- PRUEBA DEL GANCHO: alguien que no sabe nada del tema, ¿entiende en 3 segundos QUIÉN hizo QUÉ y por qué le tendría que
+  importar? Si falta el quién, el qué o el "y a vos te toca", reescribilo.
 - FÓRMULAS DE GANCHO QUE FUNCIONAN (elegí una, nunca la misma dos veces seguidas):
+  · Bolsillo: "27 asesores para un solo senador. Y los pagás vos."
   · Cita + desmentida: "Duggan dijo 'tres años de desgracia'. Los números dicen otra cosa."
   · Pregunta con nombre: "¿Por qué Kicillof no quiere que veas esto?"
   · Cifra imposible: "1.920 puntos de riesgo país: eso dejaron."
@@ -252,9 +397,16 @@ RETENCION_EN = """HOW RETENTION IS WON (this is what separates 300 views from 30
 - SECOND 0: the first frame already states a CONFLICT or a concrete PROMISE, with a name or a number. No greetings, no "today
   I'm going to", no context. Spoken hook max 12 words; on-screen text max 7.
 - A FACE AT SECOND 0: the hook ALWAYS plays over a protagonist's face (imagen.persona), never plain text or a generic scene.
-  If the reel answers an audio clip, the protagonist is WHO SPEAKS in it, and the hook NAMES them by last name
-  ("Favreau says...", "What Newsom won't tell you..."). With no clip, it's the central politician of the story.
+  If the clip is from a RIVAL, the protagonist is WHO SPEAKS and the hook NAMES them by last name ("Favreau says...",
+  "What Newsom won't tell you..."). If the clip is from a FRIENDLY host, the host is NOT the story: the protagonist is the
+  ACCUSED (the politician or group being exposed) and the hook opens with the scandal; the host comes later, as proof.
+  With no clip, it's the central politician of the story.
+- THE HOOK NEVER OPENS WITH: "X shows you / explains / exposes / reveals", "look at this", "here are the real numbers",
+  "they got destroyed", "they lied to you" without saying who and about what. Those promise nothing concrete.
+- HOOK TEST: would someone who knows nothing about it understand in 3 seconds WHO did WHAT and why they should care?
+  If the who, the what or the "and it costs you" is missing, rewrite it.
 - HOOK FORMULAS THAT WORK (pick one, never the same twice in a row):
+  · Your wallet: "27 staffers for one senator. And you're paying."
   · Quote + rebuttal: "Favreau called it 'a booming economy.' The numbers disagree."
   · Question with a name: "Why doesn't Newsom want you to see this?"
   · Impossible number: "9.1% inflation. That was their record."
@@ -315,13 +467,15 @@ def _pitch(c, p, mats, formato, adn, mem, estructura=None):
 high scores. Return ONLY JSON: {"ideas": [{"formato": "<key>", "estructura": "<id of the proven structure it is built on, or empty>", "fuente": "<M3 | N1 | data>", "clip": "<clip id or empty>",
 "gancho_voz": "<spoken hook, max 12 words>", "gancho_pantalla": "<on-screen hook, max 7 words>", "conflicto": "...",
 "giro": "<the twist>", "remate": "<punchline>", "por_que_comentan_los_rivales": "...", "por_que_comparten_los_propios": "...",
-"datos": ["<exact facts from the material it relies on>"]}]}""")
+"datos": ["<exact facts from the material it relies on>"]}]}
+ONLY for formato "domadas" (compilation) also add "clips": ["<2 to 4 clip ids of shutdowns on the same topic, in playing order: the second best first, the best last>"] and put the first one in "clip".""")
     else:
         txt.append("""Proponé 6 ideas de reel DISTINTAS (distintas fuentes, formatos y ganchos). Priorizá material con audio real ('clip') y
 nota alta. Devolvé SOLO JSON: {"ideas": [{"formato": "<clave>", "estructura": "<id de la estructura comprobada sobre la que se arma, o vacío>", "fuente": "<M3 | N1 | datos>", "clip": "<id del clip o vacío>",
 "gancho_voz": "<gancho hablado, máx 12 palabras>", "gancho_pantalla": "<texto en pantalla, máx 7 palabras>", "conflicto": "...",
 "giro": "<el giro>", "remate": "<remate>", "por_que_comentan_los_rivales": "...", "por_que_comparten_los_propios": "...",
-"datos": ["<hechos exactos del material en los que se apoya>"]}]}""")
+"datos": ["<hechos exactos del material en los que se apoya>"]}]}
+SOLO para el formato "domadas" (compilado) agregá también "clips": ["<de 2 a 4 ids de clip de domadas del mismo tema, en el orden en que suenan: la segunda mejor primero, la mejor al final>"] y poné el primero en "clip".""")
     r, modelo = ia.json_(c, "\n".join(txt), sistema=_sistema(p, c), tipo="rapido", temperatura=1.0)
     ideas = r.get("ideas") if isinstance(r, dict) else r
     return [i for i in (ideas or []) if isinstance(i, dict)], modelo
@@ -334,20 +488,24 @@ def _jefe(c, p, ideas, mem):
         pr = ("You are the head of content of a channel with millions of views. Be cold and demanding. Score each idea 1-10 on: "
               "stop_scroll (would the first frame stop a thumb?), clarity_3s (understood in 3 s without context), novelty (vs WHAT WE "
               "ALREADY SAID), rival_comments (will the other side feel compelled to reply?), shares (will our side send it?), "
-              "backed (100%% supported by the listed facts). Total = stop_scroll*3 + clarity_3s*2 + novelty*2 + rival_comments*2 + shares + backed*2. "
-              "An idea with backed < 7 is discarded. Then pick the best and improve its hook (sharper, shorter, more specific).\n\n%s\n\nIDEAS:\n%s\n\n"
+              "edge (does it take a side, land a jab and leave the rival exposed with a fact? 1 = wire-service tone, 10 = the other side "
+              "is fuming and can't refute it), backed (100%% supported by the listed facts). Total = stop_scroll*3 + edge*3 + clarity_3s*2 + novelty*2 + rival_comments*2 + shares + backed*2. "
+              "An idea with backed < 7 is discarded, and so is one with edge < 6. Then pick the best and improve its hook (sharper, shorter, more specific): it opens with WHO did WHAT (the accused, never a friendly host 'showing' it) and why it matters to the viewer, with no filler like 'here are the real numbers'.\n\n%s\n\nIDEAS:\n%s\n\n"
               'Return ONLY JSON: {"puntajes": [{"i": 0, "total": 0, "motivo": "..."}], "elegida": <index>, '
               '"gancho_voz_mejorado": "...", "gancho_pantalla_mejorado": "...", "notas_para_el_guionista": "..."}') % (mem or "", lista)
     else:
         pr = ("Sos el jefe de contenido de un canal con millones de vistas. Sé frío y exigente. Puntuá cada idea del 1 al 10 en: "
               "frena_el_dedo (¿el primer cuadro frena el pulgar?), claridad_3s (se entiende en 3 s sin contexto), novedad (contra LO QUE "
               "YA DIJIMOS), comentarios_rival (¿el que piensa distinto va a sentir que tiene que contestar?), compartidos (¿los nuestros "
-              "lo van a mandar?), respaldo (100%% apoyado en los datos listados). Total = frena_el_dedo*3 + claridad_3s*2 + novedad*2 + "
-              "comentarios_rival*2 + compartidos + respaldo*2. Una idea con respaldo menor a 7 se descarta. Elegí la mejor y mejorale el "
-              "gancho (más filoso, más corto, más concreto).\n\n%s\n\nIDEAS:\n%s\n\n"
+              "lo van a mandar?), filo (¿toma partido, tiene chicana y deja mal parado al rival con un dato? 1 = tono de agencia, 10 = al "
+              "opositor le hierve la sangre y no lo puede refutar), respaldo (100%% apoyado en los datos listados). "
+              "Total = frena_el_dedo*3 + filo*3 + claridad_3s*2 + novedad*2 + "
+              "comentarios_rival*2 + compartidos + respaldo*2. Una idea con respaldo menor a 7 se descarta; una con filo menor a 6 también "
+              "(somos un canal partidario, no informativo). Elegí la mejor y mejorale el "
+              "gancho (más filoso, más corto, más concreto): que arranque con QUIÉN hizo QUÉ (el denunciado, nunca un periodista afín 'que te muestra') y por qué le importa al que mira, sin muletillas como 'te dejo los números reales'.\n\n%s\n\nIDEAS:\n%s\n\n"
               'Devolvé SOLO JSON: {"puntajes": [{"i": 0, "total": 0, "motivo": "..."}], "elegida": <índice>, '
               '"gancho_voz_mejorado": "...", "gancho_pantalla_mejorado": "...", "notas_para_el_guionista": "..."}') % (mem or "", lista)
-    r, modelo = ia.json_(c, pr, tipo="rapido", temperatura=0.3)
+    r, modelo = ia.json_(c, pr, sistema=_sistema(p, c), tipo="rapido", temperatura=0.3)   # 12/12: el jefe también decide con el objetivo del canal
     return r if isinstance(r, dict) else {}
 
 
@@ -358,8 +516,8 @@ FORMATO_GUION_ES = """Escribí el guion COMPLETO de la idea elegida. Devolvé SO
  "beats": [
   {"visual": "gancho", "voz": "<máx 12 palabras>", "pantalla": "<máx 7 palabras, MAYÚSCULAS no hace falta>", "acentos": ["<1 o 2 palabras de pantalla a resaltar>"],
    "etiqueta": "<cartelito de 1-3 palabras: ESCUCHÁ ESTO / LO DIJERON AL AIRE / OJO>", "actuacion": "<cómo se dice: ej. 'incrédulo, sobrador, arranca fuerte'>",
-   "imagen": {"persona": "<slug de la persona que se tiene que ver, o vacío>", "escena": "<si no hay persona: qué se ve, en inglés para buscar en bancos de imágenes, ej. 'argentine pesos bills close up'>"}},
-  {"visual": "clip", "clip": "<el id que figura después de CLIP id= (solo momentos con audio)>", "frase": "<8-25 palabras TEXTUALES del clip: lo más fuerte que dijo; suenan solo ~10 s alrededor de esa frase>", "pantalla": "<opcional: 3-6 palabras que resumen lo que dice>"},
+   "imagen": {"persona": "<slug de la persona que se tiene que ver, o vacío>", "escena": "<si no hay persona: qué se ve, en inglés, como una foto hiperrealista y cinematográfica que la IA arma a medida de lo que dice el bloque, ej. 'argentine pesos bills close up'>", "persona2": "<opcional: si el bloque CRITICA a alguien, el criticado (aparece atrás, chico, con cara de distraído)>", "choque": "<opcional: 'enfrentamiento' si los dos chocan de igual a igual (pantalla partida con grieta)>", "lugar": "<OBLIGATORIO si hay persona, en inglés: el FONDO sobre el que va la persona recortada, que tenga que ver con lo que dice el bloque, ej. 'argentine congress chamber'>", "objeto": "<opcional, en inglés: UN objeto que cuenta la idea del bloque, se arma con IA y va dentro de la escena (ej. 'money counting machine full of dollar bills', 'duffel bag full of dollar bills', 'giant scissors', 'empty shopping cart')>"}},
+  {"visual": "clip", "clip": "<el id que figura después de CLIP id= (solo momentos con audio)>", "tramo": "<un tramo (T2) o un rango seguido que suena de corrido (T1-T3)>", "pantalla": "<opcional: 3-6 palabras que resumen lo que dice>"},
   {"visual": "frase", "voz": "...", "pantalla": "<opcional, máx 6 palabras>", "acentos": [], "actuacion": "...", "imagen": {...}},
   {"visual": "dato", "voz": "...", "dato": {"valor": "<la cifra EXACTA, ej. 25,5%>", "label": "<qué es, máx 6 palabras>", "fuente": "<INDEC, BCRA...>"}, "actuacion": "...", "imagen": {...}},
   {"visual": "comparacion", "voz": "...", "comparacion": {"izq": {"titulo": "...", "valor": "..."}, "der": {"titulo": "...", "valor": "..."}, "ganador": "izq|der"}, "actuacion": "...", "imagen": {...}},
@@ -367,11 +525,38 @@ FORMATO_GUION_ES = """Escribí el guion COMPLETO de la idea elegida. Devolvé SO
   {"visual": "golpe", "voz": "<el remate>", "pantalla": "<máx 5 palabras>", "sello": "<opcional: 1-2 palabras que caen como sello>", "actuacion": "...", "imagen": {...}},
   {"visual": "cierre", "voz": "<la frase final que conecta con el principio y provoca respuesta>", "pantalla": "<máx 8 palabras>", "actuacion": "...", "imagen": {...}}
  ],
+ "portada": {"texto": "<MINIATURA: 2 a 5 palabras que obligan a tocar, distintas del gancho hablado; con el apellido del protagonista si suma>", "acento": "<la palabra del texto que va resaltada>",
+              "arriba": "<EN INGLÉS, 6 a 14 palabras: el LUGAR u OBJETO concreto del que trata la noticia, para la mitad de arriba, reconocible al instante y a pleno día, bien iluminado y de cerca (ej. 'the rocky coast of the Malvinas Islands on a bright sunny day, close view'); nunca una persona, nunca una vista satelital ni de noche>",
+              "tachado": "<EN INGLÉS, 2 a 6 palabras: el OBJETO concreto que el protagonista combate o rechaza, que va tachado con una X roja; tiene que reconocerse solo, en un recuadro chico (ej. 'offshore oil drilling platform'); vacío si no hay>"},
  "caption": "<texto de la publicación: 1-2 líneas con gancho + contexto, sin pedir comentarios>", "hashtags": ["<3 a 5>"],
  "titulo_youtube": "<título de Short, máx 70 caracteres, con nombre propio>"}
-IMAGEN: "persona" es SOLO quien protagoniza lo que se dice en ESE bloque. Nunca muestres a alguien al lado de una frase
+LA CITA (bloques clip): la idea del otro va ENTERA y en su orden, nunca recortada a mitad de frase.
+- ANTES de que suene, el bloque anterior PRESENTA a quien habla: su nombre (o el programa, si no se sabe), en qué radio o
+  programa, y de qué va a hablar. Nadie tiene que preguntarse "¿y este quién es?".
+- DEJALO HABLAR: la idea suena entera, en uno o dos pedazos como mucho, cada pedazo de 6 s o más. Para que suene de corrido
+  usá un rango ("tramo": "T1-T3"). Como mucho UNA interrupción tuya en el medio, y solo si agrega algo que el audio no tiene
+  (el dato que lo contradice, lo que esa persona dijo antes). PROHIBIDO cortarlo cada dos frases o repetir lo que se escuchó.
+- Tus palabras habladas: al menos {PPC} por cada segundo de cita. El largo del reel sale de la cita.
+IMAGEN: cada imagen muestra lo que se dice en ESE bloque, nunca otra cosa. "persona" es SOLO quien protagoniza lo que se
+dice ahí: va con el cuerpo recortado sobre el fondo que pedís en "lugar" (obligatorio). Lo que no es persona ("escena",
+"objeto") lo arma la IA hiperrealista y cinematográfica: describilo concreto. Una institución o empresa (PAMI, ANSES, un
+supermercado, un banco) nunca se pide por su edificio o su cartel: pedí la escena que le da contexto ("an elderly retiree at
+the counter of a public health office" para el PAMI; "supermarket aisle with shelves full of groceries" para el
+supermercado). Nunca muestres a alguien al lado de una frase
 que no dijo ni de un hecho que no le corresponde (en un clip con voz anónima no va ninguna persona).
-Bloques: entre 6 y 11. Usá los tipos que sirvan (no hace falta usar todos). Escribí las cifras con números (25,5%), no en letras.
+- Que el clip salga del programa de un conductor NO quiere decir que hable él: si el material dice "HABLA ALGUIEN NO
+  IDENTIFICADO", ni su nombre ni su cara (ni "FEINMANN:" en pantalla). Se presenta como "en <programa>, por <radio>".
+- ÉPOCA (dueño, 12/12): cuando un bloque apunta a un gobierno anterior ("el Estado presente", "la década ganada", el
+  kirchnerismo, "los K"), la imagen muestra a quienes gobernaban, para que se sepa de qué mandato se habla:
+  persona "cristina-kirchner" y persona2 "nestor-kirchner" (2003-2015) o persona "alberto-fernandez" y persona2
+  "cristina-kirchner" (2019-2023).
+"persona2" solo en 1 o 2 bloques fuertes (gancho, golpe) y solo si ese bloque habla del criticado; nunca en una situación que
+no pasó: el chiste lo hacen el gesto y la composición, nunca deformar ni ridiculizar el cuerpo.
+"objeto": cuando la escena sola no cuenta la idea, un objeto concreto la cuenta (la plata que se gasta, el recorte, el
+aumento). REGLA LEGAL: un objeto que acusa (plata, bolsos, esposas) NUNCA en un bloque con una persona real salvo que la
+noticia diga eso mismo de esa persona (causa judicial con su nombre); si no, va en un bloque del LUGAR (el Senado, el
+despacho), nunca junto a alguien. Nada de banderas, escudos ni mapas: la IA los dibuja mal.
+Bloques: entre 6 y 13 (con cita en varios tramos: 11 + 2 por tramo como máximo). Usá los tipos que sirvan (no hace falta usar todos). Escribí las cifras con números (25,5%), no en letras.
 En "voz" no pongas indicaciones entre paréntesis: eso va en "actuacion"."""
 
 FORMATO_GUION_EN = """Write the FULL script for the chosen idea. Return ONLY JSON:
@@ -381,19 +566,239 @@ FORMATO_GUION_EN = """Write the FULL script for the chosen idea. Return ONLY JSO
  "beats": [
   {"visual": "gancho", "voz": "<max 12 words>", "pantalla": "<max 7 words>", "acentos": ["<1-2 on-screen words to highlight>"],
    "etiqueta": "<1-3 word tag: LISTEN TO THIS / THEY SAID IT LIVE / RECEIPTS>", "actuacion": "<delivery: e.g. 'deadpan, disbelief, strong start'>",
-   "imagen": {"persona": "<slug of the person to show, or empty>", "escena": "<if no person: what we see, stock search query, e.g. 'capitol building at night'>"}},
-  {"visual": "clip", "clip": "<the id after CLIP id= (only moments with audio)>", "frase": "<8-25 VERBATIM words from the clip: the strongest line; only ~10 s around it will play>", "pantalla": "<optional 3-6 word summary>"},
+   "imagen": {"persona": "<slug of the person to show, or empty>", "escena": "<if no person: what we see, as a hyperrealistic cinematic photo the AI makes to fit what the block says, e.g. 'capitol building at night'>", "persona2": "<optional: if the block CRITICIZES someone, that person (shown behind, small, looking distracted)>", "choque": "<optional: 'enfrentamiento' if both clash as equals (split screen with a crack)>", "lugar": "<REQUIRED if there is a person: the BACKGROUND the cut-out person stands on, matching what the block says, e.g. 'us capitol rotunda'>", "objeto": "<optional: ONE object that tells the block's idea, AI-made and placed inside the scene (e.g. 'stack of hundred dollar bills', 'giant scissors')>"}},
+  {"visual": "clip", "clip": "<the id after CLIP id= (only moments with audio)>", "tramo": "<one tramo (T2) or a consecutive range that plays straight through (T1-T3)>", "pantalla": "<optional 3-6 word summary>"},
   {"visual": "frase", "voz": "...", "pantalla": "<optional, max 6 words>", "acentos": [], "actuacion": "...", "imagen": {...}},
   {"visual": "dato", "voz": "...", "dato": {"valor": "<EXACT number>", "label": "<max 6 words>", "fuente": "<source>"}, "actuacion": "...", "imagen": {...}},
   {"visual": "comparacion", "voz": "...", "comparacion": {"izq": {"titulo": "...", "valor": "..."}, "der": {"titulo": "...", "valor": "..."}, "ganador": "izq|der"}, "actuacion": "...", "imagen": {...}},
   {"visual": "golpe", "voz": "<the punchline>", "pantalla": "<max 5 words>", "sello": "<optional 1-2 word stamp: ROASTED, YIKES>", "actuacion": "...", "imagen": {...}},
   {"visual": "cierre", "voz": "<final line that loops back to the start and provokes a reply>", "pantalla": "<max 8 words>", "actuacion": "...", "imagen": {...}}
  ],
+ "portada": {"texto": "<THUMBNAIL: 2 to 5 words that force a tap, different from the spoken hook; include the protagonist's last name if it helps>", "acento": "<the word to highlight>",
+              "arriba": "<6 to 14 words: the concrete PLACE or OBJECT the story is about, for the top half (e.g. 'the US-Mexico border wall at dusk'); never a person>",
+              "tachado": "<2 to 6 words: what the protagonist fights or rejects, crossed out with a red X (e.g. 'stack of IRS tax forms'); empty if none>"},
  "caption": "<post text: 1-2 lines, hook + context, never ask for comments>", "hashtags": ["<3 to 5>"],
  "titulo_youtube": "<Shorts title, max 70 chars, with a proper name>"}
-IMAGE: "persona" is ONLY whoever is the subject of what is said in THAT block. Never show someone next to a line they did
+THE QUOTE (clip blocks): the other side's idea plays WHOLE and in order, never cut mid-sentence.
+- BEFORE it plays, the previous block INTRODUCES the speaker: their name (or the show, if unknown), which show or station,
+  and what they are about to talk about. Nobody should wonder "who is this guy?".
+- LET THEM TALK: the idea plays whole, in one or two pieces at most, each 6 s or longer. To play it straight through use a
+  range ("tramo": "T1-T3"). At most ONE interruption of yours in the middle, and only if it adds something the audio lacks.
+  NEVER cut it every two sentences or repeat what was just heard.
+- Your spoken words: at least {PPC} per second of quote. The reel's length follows the quote.
+IMAGE: every image shows what is said in THAT block, never anything else. "persona" is ONLY whoever is the subject of what
+is said there: shown as a body cut-out on the background you ask for in "lugar" (required). What is not a person ("escena",
+"objeto") is made by the AI, hyperrealistic and cinematic: describe it concretely. An institution or company (an agency, a
+supermarket, a bank) is never requested by its building or sign: ask for the scene that gives it context ("an elderly retiree
+at the counter of a public office"; "supermarket aisle with shelves full of groceries"). Never show someone next to a line they did
 not say or a fact that is not theirs (an anonymous voice clip shows no person).
-Between 6 and 11 blocks. Use the types that help (no need to use all). Write numbers as digits. No stage directions in "voz": those go in "actuacion"."""
+"persona2" only in 1 or 2 strong blocks (hook, punch) and only if that block is about that person; never in a situation that
+did not happen: the joke is the expression and the composition, never distorting or mocking anyone's body.
+"objeto": when the scene alone doesn't tell the idea, a concrete object does. LEGAL RULE: an object that accuses (cash, bags,
+handcuffs) NEVER in a block with a real person unless the story says exactly that about that person; otherwise it goes in a
+block about the PLACE, never next to someone. No flags, emblems or maps: the AI draws them wrong.
+Between 6 and 13 blocks (with a multi-tramo quote: at most 11 + 2 per tramo). Use the types that help (no need to use all). Write numbers as digits. No stage directions in "voz": those go in "actuacion"."""
+
+
+# 11/12 (dueño): la idea del que habla NO se corta por tiempo. El guion se arma alrededor de lo que dure la cita: por cada
+# segundo de cita van al menos 4 palabras propias (~1,3 s de contexto, opinión y remate), así lo propio siempre es la
+# mayor parte del reel (~57 %) y la cita queda como material comentado, que es lo que las redes piden para monetizar.
+PALABRAS_POR_SEG_CITA = 4      # 10/12 (dueño): con 9 la cita quedaba cortita y en minoría; hay que dejarla hablar
+CITA_MAX_S = 60.0              # antes 25: más de 60 s ya no es una idea sino un monólogo
+
+
+def _cita_s(beats, mats):
+    """Segundos de cita que suenan en el guion (suma de los tramos usados; un rango suma todos sus tramos)."""
+    from vl.clips import rango_tramos
+    por_id = {m.get("clip"): m for m in (mats.get("momentos") or []) if m.get("clip")}
+    total = 0.0
+    for b in beats:
+        if b.get("visual") == "clip":
+            m = por_id.get(b.get("clip")) or {}
+            r = rango_tramos(b.get("tramo"))
+            dentro = [x for x in (m.get("tramos") or []) if r and r[0] <= int(x["n"]) <= r[1]]
+            total += sum(float(x["dur"]) for x in dentro) if dentro else float(m.get("dur") or 10)
+    return total
+
+
+PEDAZO_MIN_S = 6.0      # cada vez que suena la cita, al menos esto (10/12: "Suponete, la maniobra era así" duró 2,8 s)
+
+
+def verificar_cita(beats, mats, en=False):
+    """10/12 (dueño): antes de que suene se presenta a quien habla; la idea suena entera, en uno o dos pedazos de 6 s o
+    más (un rango "T1-T3" suena de corrido), con como mucho una interrupción en el medio."""
+    from vl.clips import rango_tramos
+    from .visual import _nombrada
+    pr = []
+    por_id = {m.get("clip"): m for m in (mats.get("momentos") or []) if m.get("clip")}
+    usados, presentado, medios_ya = {}, set(), set()
+    for j, b in enumerate(beats):
+        if b.get("visual") != "clip":
+            continue
+        m = por_id.get(b.get("clip")) or {}
+        trs = m.get("tramos") or []
+        if not trs:
+            continue                                  # clip sin tramos (sin tiempos de palabras): corte clásico
+        r = rango_tramos(b.get("tramo"))
+        if not r or not all(any(int(x["n"]) == n for x in trs) for n in range(r[0], r[1] + 1)):
+            pr.append(("clip block %d: \"tramo\" must be an existing tramo (T2) or range (T1-T3)" if en else
+                       "bloque clip %d: \"tramo\" tiene que ser un tramo que exista (T2) o un rango (T1-T3)") % (j + 1))
+            continue
+        b["tramo"] = "%d-%d" % r if r[1] > r[0] else r[0]
+        usados.setdefault(b["clip"], []).append(r)
+        if j > 0 and beats[j - 1].get("visual") == "clip":
+            if mats.get("_formato_idea") == "domadas":
+                pr.append("two shutdowns in a row: put a block of yours between them" if en else
+                          "dos domadas pegadas: entre una y otra va un bloque tuyo que sume algo")
+            else:
+                pr.append("two clip blocks in a row: join them in one range (T1-T3)" if en else
+                          "dos bloques clip seguidos: juntalos en un solo rango (T1-T3), que suena de corrido")
+        dur = sum(float(x["dur"]) for x in trs if r[0] <= int(x["n"]) <= r[1])
+        total = sum(float(x["dur"]) for x in trs)
+        if dur < min(PEDAZO_MIN_S, total) - 0.3:
+            pr.append(("clip block %d plays only %.1f s: let it talk, use a range of at least %.0f s" if en else
+                       "el bloque clip %d suena solo %.1f s: dejalo hablar, usá un rango de %.0f s o más") % (j + 1, dur, PEDAZO_MIN_S))
+        if b["clip"] not in presentado:
+            presentado.add(b["clip"])
+            previo = beats[j - 1] if j > 0 else {}
+            quien = (m.get("quien") or "").strip()
+            medio = (m.get("medio") or "").split(",")[-1].strip()
+            ref = quien if len(quien.split()) >= 2 else medio
+            # en un compilado, si las domadas son del mismo canal, el canal se nombra una vez (no antes de cada una)
+            ya = ref == medio and medio in medios_ya
+            if medio:
+                medios_ya.add(medio)
+            if ref and not ya and not (_nombrada(ref, previo) or (medio and _nombrada(medio, previo))):
+                pr.append(("before the quote, introduce who speaks: say %s (and the show) in the block right before it" if en else
+                           "antes de la cita presentá a quien habla: nombrá a %s (y el programa) en el bloque justo anterior") % ref)
+    for k, rs in usados.items():
+        if len(rs) > 2:
+            pr.append(("clip %s is cut into %d pieces: at most 2 (one interruption)" if en else
+                       "el clip %s está cortado en %d pedazos: como mucho 2 (una sola interrupción)") % (k, len(rs)))
+        if any(b[0] != a[1] + 1 for a, b in zip(rs, rs[1:])):
+            pr.append(("the tramos of %s must be consecutive and in order" if en else
+                       "los tramos de %s tienen que ser consecutivos y en orden") % k)
+    S = _cita_s(beats, mats)
+    if mats.get("_formato_idea") == "domadas":
+        pr += _verificar_compilado(usados, por_id, S, en)
+    elif S > CITA_MAX_S + 1:
+        pr.append(("the quote plays %.0f s: max %.0f s; use a shorter complete idea (consecutive tramos)" if en else
+                   "la cita suena %.0f s: como mucho %.0f s; usá una idea completa más corta (tramos consecutivos)") % (S, CITA_MAX_S))
+    habladas = sum(len((b.get("voz") or "").split()) for b in beats if b.get("visual") != "clip")
+    if S and habladas < PALABRAS_POR_SEG_CITA * S * 0.9:
+        falta = int(PALABRAS_POR_SEG_CITA * S) - habladas
+        pr.append(("the quote plays %.0f s and you only have %d spoken words: you need at least %d (add %d words of context, "
+                   "facts and punchlines in your blocks)" if en else
+                   "la cita suena %.0f s y tenés solo %d palabras habladas: hacen falta al menos %d (agregá %d palabras de "
+                   "contexto, datos y remates en tus bloques)") % (S, habladas, int(PALABRAS_POR_SEG_CITA * S), falta))
+    return pr
+
+
+def _verificar_compilado(usados, por_id, S, en=False):
+    """El compilado de domadas: de 2 a 4 domadas distintas, cada una suena una sola vez y entera, y entre todas no se pasan
+    de DOMADAS_CITA_MAX_S. (Que no vayan dos pegadas ya lo exige verificar_cita: "dos bloques clip seguidos".)"""
+    pr = []
+    if not (DOMADAS_MIN <= len(usados) <= DOMADAS_MAX):
+        pr.append(("a shutdown compilation needs %d to %d different clips (it has %d)" if en else
+                   "el compilado de domadas lleva de %d a %d clips distintos (tiene %d)") % (DOMADAS_MIN, DOMADAS_MAX, len(usados)))
+    for k, rs in usados.items():
+        if not _es_domada(por_id.get(k)):
+            pr.append(("clip %s is not a shutdown: the compilation only uses clips marked as shutdowns" if en else
+                       "el clip %s no es una domada: el compilado solo usa fragmentos marcados como domada") % k)
+        if len(rs) > 1:
+            pr.append(("in the compilation each shutdown plays once, whole (clip %s is cut)" if en else
+                       "en el compilado cada domada suena una sola vez y entera (el clip %s está cortado)") % k)
+    if S > DOMADAS_CITA_MAX_S + 1:
+        pr.append(("the shutdowns play %.0f s in total: max %.0f s; drop one or use shorter ranges" if en else
+                   "las domadas suenan %.0f s en total: como mucho %.0f s; sacá una o usá rangos más cortos") % (S, DOMADAS_CITA_MAX_S))
+    return pr
+
+
+def _plan_compilado(mats, ids, en=False):
+    """Tabla del compilado: cuánto suena cada domada entera y cuántas palabras propias pide el total."""
+    por_id = {m.get("clip"): m for m in (mats.get("momentos") or []) if m.get("clip")}
+    filas, total = [], 0.0
+    for n, k in enumerate(ids[:DOMADAS_MAX]):
+        m = por_id.get(k) or {}
+        trs = m.get("tramos") or []
+        d = _dur_momento(m)
+        total += d
+        rango = ("T1-T%d" % len(trs)) if len(trs) > 1 else "T1"
+        filas.append(("- shutdown %d: clip %s, \"tramo\": \"%s\" (%.0f s, plays whole) · %s" if en else
+                      "- domada %d: clip %s, \"tramo\": \"%s\" (%.0f s, suena entera) · %s")
+                     % (n + 1, k, rango, d, (m.get("medio") or "").split(",")[0]))
+    pal = int(PALABRAS_POR_SEG_CITA * min(total, DOMADAS_CITA_MAX_S))
+    if en:
+        return ("COMPILATION PLAN (%d shutdowns, %.0f s of quotes in total → at least %d words of yours):\n%s\n"
+                "Shape: hook (max 12 words) → block that says which outlet and what the reporter was fishing for → shutdown 1 → "
+                "YOUR block (a fact or a jab that adds something) → shutdown 2 → ... → the BEST one last → short closing punchline. "
+                "Never two clip blocks in a row. If they are all from the same outlet, name it once at the start."
+                % (len(filas), total, pal, "\n".join(filas)))
+    return ("PLAN DEL COMPILADO (%d domadas, %.0f s de citas en total → al menos %d palabras tuyas):\n%s\n"
+            "Forma: gancho (máx 12 palabras) → bloque que dice qué canal era y qué buscaba el notero → domada 1 → bloque TUYO "
+            "(un dato o una chicana que sume) → domada 2 → ... → la MEJOR al final → remate corto. Nunca dos bloques clip "
+            "seguidos. Si son todas del mismo canal, nombralo una vez al principio."
+            % (len(filas), total, pal, "\n".join(filas)))
+
+
+def _plan_cita(mats, idea, en=False):
+    """Números concretos para la cita elegida: cuántas palabras propias exige cada rango de tramos y una estructura
+    que llega solo. Los modelos no calculan bien '9 por segundo'; con la tabla delante, sí cumplen."""
+    if len(_clips_de(idea)) > 1:
+        return _plan_compilado(mats, _clips_de(idea), en)
+    m = next((m for m in (mats.get("momentos") or []) if m.get("clip") and m.get("clip") == str(idea.get("clip") or "").strip()), None)
+    trs = (m or {}).get("tramos") or []
+    if not trs:
+        return ""
+    filas, acu = [], 0.0
+    for i, x in enumerate(trs):
+        acu += float(x["dur"])
+        if acu > CITA_MAX_S + 1:
+            break
+        filas.append(("- T1%s (%.0f s of quote): at least %d words of yours" if en else
+                      "- T1%s (%.0f s de cita): al menos %d palabras tuyas")
+                     % ("" if i == 0 else "-T%d" % (i + 1), acu, int(PALABRAS_POR_SEG_CITA * acu)))
+    quien = (m.get("quien") or "").strip() or (m.get("medio") or "")
+    if en:
+        return ("QUOTE PLAN for clip %s (speaker: %s):\n%s\n"
+                "Shape: hook (max 12 words) → context block 25-40 words that INTRODUCES the speaker (name, show) and what they "
+                "will say → the quote as ONE range that plays straight through (e.g. \"tramo\": \"T1-T3\"), or two ranges with "
+                "ONE block of yours in between → punch block 25-35 words → close 15-25 words."
+                % (m["clip"], quien, "\n".join(filas)))
+    return ("PLAN DE LA CITA del clip %s (habla: %s):\n%s\n"
+            "Forma: gancho (máx 12 palabras) → bloque de contexto de 25 a 40 palabras que PRESENTA a quien habla (nombre, "
+            "programa) y de qué va a hablar → la cita en UN rango que suena de corrido (ej. \"tramo\": \"T1-T3\"), o en dos "
+            "rangos con UN bloque tuyo en el medio → golpe de 25 a 35 palabras → cierre de 15 a 25 palabras."
+            % (m["clip"], quien, "\n".join(filas)))
+
+
+# 11/12 (dueño): DÓNDE VA EL CLIP (la cita de radio/TV) rota de reel en reel y el sistema aprende cuál rinde más
+# (grupo "pos_clip" del aprendizaje: arranque / medio / cierre). Con las mediciones se saca la norma.
+POS_CLIP = {
+    "arranque": "DÓNDE VA LA CITA: ARRANQUE. El clip suena en el bloque 1 o 2: la voz del otro ES el gancho (lo primero que se "
+                "escucha); tu voz entra después para rebatir y rematar.",
+    "medio": "DÓNDE VA LA CITA: MEDIO. Primero tu gancho y el contexto (2 o 3 bloques), el clip suena en el medio del reel y "
+             "después viene tu golpe.",
+    "cierre": "DÓNDE VA LA CITA: CIERRE. Armá la tensión con tu voz (lo que vas a mostrar, por qué importa) y el clip suena en el "
+              "último tercio como prueba final; después de la cita, solo el remate corto.",
+}
+POS_CLIP_EN = {
+    "arranque": "WHERE THE QUOTE GOES: OPENING. The clip plays in block 1 or 2: the other side's voice IS the hook; your voice "
+                "comes after to rebut and finish.",
+    "medio": "WHERE THE QUOTE GOES: MIDDLE. Your hook and context first (2 or 3 blocks), the clip plays mid-reel, then your punch.",
+    "cierre": "WHERE THE QUOTE GOES: CLOSING. Build tension with your voice (what you'll show, why it matters) and the clip plays in "
+              "the last third as the final proof; after it, only a short closer.",
+}
+
+
+def pos_clip_real(g):
+    """Dónde quedó de verdad el clip en el guion aprobado (se aprende de lo que salió, no de lo que se pidió)."""
+    bs = g.get("beats") or []
+    i = next((n for n, b in enumerate(bs) if b.get("visual") == "clip"), None)
+    if i is None or len(bs) < 3:
+        return ""
+    f = i / float(len(bs) - 1)
+    return "arranque" if f <= 0.25 else ("medio" if f <= 0.62 else "cierre")
 
 
 def _escribir(c, p, mats, idea, jefe, adn, mem, dur, problemas=None, previo=None):
@@ -411,14 +816,24 @@ def _escribir(c, p, mats, idea, jefe, adn, mem, dur, problemas=None, previo=None
     if jefe:
         txt += [("HEAD OF CONTENT NOTES: " if en else "NOTAS DEL JEFE DE CONTENIDO: ") + json.dumps(
             {k: jefe.get(k) for k in ("gancho_voz_mejorado", "gancho_pantalla_mejorado", "notas_para_el_guionista")}, ensure_ascii=False)]
-    txt += ["", ("LENGTH: between %d and %d spoken words in total (without counting the clips)." if en else
-                 "LARGO: entre %d y %d palabras habladas en total (sin contar los clips).") % (lo, hi), "",
-            FORMATO_GUION_EN if en else FORMATO_GUION_ES]
+    txt += ["", ("LENGTH: between %d and %d spoken words in total (without counting the clips). IF YOU USE A CLIP, the length follows "
+                 "the quote instead: at least %d of your words per second of the tramos you use (e.g. tramos totaling 12 s → 48+ words)." if en else
+                 "LARGO: entre %d y %d palabras habladas en total (sin contar los clips). SI USÁS UN CLIP, el largo lo manda la cita: "
+                 "al menos %d palabras tuyas por cada segundo de los tramos que uses (ej. tramos que suman 12 s → 48 palabras o más).")
+            % (lo, hi, PALABRAS_POR_SEG_CITA)]
+    plan = _plan_cita(mats, idea, en)
+    if plan:
+        txt += ["", plan]
+        pos = mats.get("_pos_clip")
+        if pos in POS_CLIP:
+            txt += ["", (POS_CLIP_EN if en else POS_CLIP)[pos]]
+    txt += ["",
+            (FORMATO_GUION_EN if en else FORMATO_GUION_ES).replace("{PPC}", str(PALABRAS_POR_SEG_CITA))]
     if problemas:
         txt += ["", ("YOUR PREVIOUS SCRIPT WAS REJECTED. Fix this and return the full JSON:" if en else
                      "TU GUION ANTERIOR FUE RECHAZADO. Corregí esto y devolvé el JSON completo:")] + ["- " + x for x in problemas]
         txt += [("Previous script:" if en else "Guion anterior:"), json.dumps(previo, ensure_ascii=False)[:5000]]
-    return ia.json_(c, "\n".join(txt), sistema=_sistema(p, c), tipo="texto" if not problemas else "rapido",
+    return ia.json_(c, "\n".join(txt), sistema=_sistema(p, c), tipo="texto",
                     temperatura=0.85 if not problemas else 0.6)
 
 
@@ -475,11 +890,127 @@ def corpus(mats, g):
     for a in mats["argumentos"]:
         partes.append(a["tesis"] + " " + " ".join(a["datos"]))
     partes += list(mats.get("chicanas") or [])
+    partes += list(mats.get("datos_respuesta") or [])      # hechos con fuente web que contestan al rival (fx/rebatir.py)
+    partes += list(mats.get("datos_aire") or []) + list(mats.get("dichos_antes") or [])      # datos dichos al aire (ya filtrados: sus cifras están en lo escuchado)
     cat = clips.catalogo()
     for b in g.get("beats", []):
         if b.get("visual") == "clip" and b.get("clip") in cat:
             partes.append(cat[b["clip"]].get("texto", ""))
     return partes
+
+
+_FLOJOS_ES = (r"\bte (muestra|mostr[oó]|cuenta|cont[oó]|explica|explic[oó])\b",
+              r"\b(expone|expuso|explica|explic[oó]|destap[oó]|revela|revel[oó]|mand[oó] al frente)\b",
+              r"\b(cont[oó]|mostr[oó]) c[oó]mo\b",
+              r"^\s*mir[aá]\b", r"\bte dejo (los|el|la)\b", r"\b(los )?(datos|n[uú]meros) reales\b",
+              r"\bla realidad (los|lo|la) aplast[oó]\b", r"\b(la|lo|los) destruyeron\b", r"^\s*te mintieron\b")
+_FLOJOS_EN = (r"\b(shows|showed|tells|told) you\b", r"\b(exposes|exposed|explains|explained|reveals|revealed)\b", r"^\s*look at\b", r"\bhere (are|is) the\b",
+              r"\bthe real (numbers|data)\b", r"\bgot destroyed\b", r"^\s*they lied to you\b")
+
+
+def _gancho_flojo(texto, en=False):
+    """La muletilla que hace flojo al gancho (la primera que aparece), o "" si no tiene ninguna.
+    10/12: "Jonatan Viale te muestra cómo un solo senador mete 27 asesores" arrancaba por el periodista afín y no
+    por el escándalo; "te dejo los números reales" o "la realidad los aplastó" no prometen nada concreto."""
+    t = (texto or "").strip().lower()
+    for pat in (_FLOJOS_EN if en else _FLOJOS_ES):
+        m = re.search(pat, t)
+        if m:
+            return m.group(0).strip()
+    return ""
+
+
+def _nombrar_en_gancho(g0, en=False):
+    """11/12: el gancho muestra una cara pero no dice su apellido → en vez de tirar el guion entero (la muestra del 11/12
+    perdió 4 guiones seguidos por esto y no salió reel), se agrega el apellido al texto en pantalla: «MILEI: ...»."""
+    from .visual import _nombrada
+    p0 = ((g0.get("imagen") or {}).get("persona") or "").strip()
+    if not p0 or _nombrada(p0, g0) or \
+            re.search(r"(^|-)(conductor|conductora|periodista|presentador|locutor|panelista|columnista|oyente|host|anchor|radio|programa)(-|$)", p0):
+        return
+    partes = [t for t in re.split(r"[-_ ]+", p0) if len(t) >= 4 and not t.isdigit() and t not in ("auto", "foto")]
+    if not partes:
+        return
+    pal = str(g0.get("pantalla") or "").split()[:6]
+    g0["pantalla"] = (partes[-1].upper() + (": " + " ".join(pal) if pal else "")).strip()
+    log("Gancho: muestra a %s y no lo nombraba → en pantalla «%s»" % (p0, g0["pantalla"]))
+
+
+# 11/12 (dueño: "le falta chicana, es muy tibio, no es un canal informativo"): el texto de agencia se detecta y se devuelve
+# para reescribir (mismo criterio que en las placas). Solo en castellano.
+TIBIO_ES = (r"\bseg[uú]n (reportes|informes|fuentes|medios|la prensa|infobae|clar[ií]n|la naci[oó]n|el destape|p[aá]gina ?12|tn|perfil)",
+            r"\b(infobae|clar[ií]n|el destape|p[aá]gina ?12|perfil|tn|la naci[oó]n) (inform[oó]|report[oó]|inform(aron|an)|public[oó])",
+            r"\breportes? de prensa\b", r"\bgenera (debate|pol[eé]mica|posturas)\b", r"\bqu[eé] impacto (tendr[aá]|tiene|tienen|podr[ií]a)",
+            r"\bdiversas opiniones\b", r"\bse(ñ|n)alan que\b", r"\bse pronunci[oó] (sobre|tras)\b", r"\brepudi[oó] (los hechos|lo ocurrido)\b")
+
+
+def _tibio(g):
+    todo = norm(" ".join(str(b.get("voz") or "") + " " + str(b.get("pantalla") or "") for b in (g.get("beats") or [])[:4]))
+    for pat in TIBIO_ES:
+        m = re.search(norm(pat), todo)
+        if m:
+            return ("Tono de agencia ('%s'): somos un canal PARTIDARIO, no informativo. Tomá partido con chicana: dalo vuelta "
+                    "con ironía o con un dato que lo contradiga, para que el opositor reaccione." % m.group(0))
+    return None
+
+
+def _atribucion_falsa(beats, en=False):
+    """12/12 (dueño: "pusiste la imagen de Eduardo Feinmann pero no es él quien habla sino uno de sus panelistas"):
+    si en el clip habla alguien NO identificado, el conductor del programa no puede aparecer: ni su cara en ningún
+    bloque ni su apellido como firma en pantalla ("FEINMANN: ...")."""
+    from vl import clips, criterio
+    from vl.comun import slug
+    pr, conductores = [], {}
+    cat = clips.catalogo()
+    for b in beats:
+        if b.get("visual") != "clip":
+            continue
+        cl = cat.get(str(b.get("clip") or "").replace("clip:", "")) or {}
+        if criterio.quien_es(cl)[0] in ("figura", "nombre"):
+            continue
+        m = re.search(r"\(([^()]+)\)", (cl.get("canal") or "").split(",")[0])
+        if m and not re.search(r"\d|#", m.group(1)) and len(m.group(1).split()) >= 2:
+            conductores[slug(m.group(1))] = m.group(1).strip()
+    for j, b in enumerate(beats):
+        per = slug(str((b.get("imagen") or {}).get("persona") or ""))
+        pant = norm(str(b.get("pantalla") or ""))
+        for sl, nombre in conductores.items():
+            apellido = norm(nombre.split()[-1])
+            if per and (per == sl or apellido in per.split("-")):
+                pr.append(("block %d shows %s, who is not the speaker in the clip (speaker not identified): remove that face" if en else
+                           "el bloque %d muestra a %s, pero no es quien habla en el clip (no está identificado): sacá esa cara") % (j + 1, nombre))
+            if re.match(r"^\W*%s\s*:" % re.escape(apellido), pant):
+                pr.append(("block %d signs the screen text with \"%s:\" but he is not who speaks: remove it" if en else
+                           "el bloque %d firma la pantalla con \"%s:\" y no es quien habla: sacalo") % (j + 1, nombre.split()[-1].upper()))
+    return pr
+
+
+EPOCAS = (   # 12/12 (dueño): "cuando dice 'te militaban el Estado presente' hay que poner a Cristina junto con Néstor"
+    (re.compile(r"estado presente|d[eé]cada ganada|kirchneris|kirchnerist|\blos k\b|cristinis|modelo k\b|nac ?& ?pop|"
+                r"(los )?(doce|12) años k", re.I), "cristina-kirchner", "nestor-kirchner"),
+    (re.compile(r"gobierno de alberto|alberto fern[aá]ndez|cuarentena eterna|vacunatorio vip|fiesta de olivos", re.I),
+     "alberto-fernandez", "cristina-kirchner"),
+)
+
+
+def aplicar_epoca(g):
+    """Si un bloque apunta a un gobierno anterior y quedó sin cara, se pone a quienes gobernaban (para que se sepa de qué
+    mandato se habla). No pisa a nadie que el guion ya haya elegido. Devuelve cuántos bloques completó."""
+    n = 0
+    for b in g.get("beats") or []:
+        if b.get("visual") == "clip":
+            continue
+        img = b.setdefault("imagen", {}) if isinstance(b.get("imagen", {}), dict) else None
+        if img is None or (img.get("persona") or "").strip():
+            continue
+        texto = " ".join(str(b.get(k) or "") for k in ("voz", "pantalla"))
+        for patron, a, b2 in EPOCAS:
+            if patron.search(texto):
+                img["persona"], img["persona2"] = a, b2
+                img.setdefault("choque", "")
+                n += 1
+                break
+    return n
 
 
 def verificar(g, mats, c, p, dur):
@@ -488,12 +1019,20 @@ def verificar(g, mats, c, p, dur):
     en = p["idioma"] == "en"
     pr = []
     beats = g.get("beats") or []
-    if not (5 <= len(beats) <= 13):
-        pr.append(("the script needs 6 to 11 blocks (it has %d)" if en else "el guion tiene que tener de 6 a 11 bloques (tiene %d)") % len(beats))
+    n_clip = sum(1 for b in beats if b.get("visual") == "clip")
+    tope = 13 if n_clip < 3 else 11 + 2 * n_clip     # cita en varios tramos: cada tramo trae su bloque de análisis
+    if not (5 <= len(beats) <= tope):
+        pr.append(("the script needs 6 to %d blocks (it has %d)" if en else "el guion tiene que tener de 6 a %d bloques (tiene %d)") % (tope, len(beats)))
     if not beats:
         return pr
+    pr += _atribucion_falsa(beats, en)
     if beats[0].get("visual") != "gancho":
         beats[0]["visual"] = "gancho"
+    _nombrar_en_gancho(beats[0], en)
+    if not en:
+        t = _tibio(g)
+        if t:
+            pr.append(t)
     if len((beats[0].get("voz") or "").split()) > 14:
         pr.append("the spoken hook is too long: max 12 words" if en else "el gancho hablado es largo: máximo 12 palabras")
     if len((beats[0].get("pantalla") or "").split()) > 8:
@@ -501,17 +1040,24 @@ def verificar(g, mats, c, p, dur):
     # el gancho va sobre una cara, y esa persona tiene que estar nombrada en el gancho
     g0 = beats[0]
     p0 = ((g0.get("imagen") or {}).get("persona") or "").strip()
-    hablantes = []
+    hablantes = []      # solo los rivales: si habla un afín, la cara del gancho es el denunciado, no el periodista
     for b in beats:
         if b.get("visual") == "clip":
-            q = (clips.catalogo().get(str(b.get("clip") or "").replace("clip:", "")) or {}).get("quien") or ""
-            if q and len(q.split()) >= 2:
+            cl = clips.catalogo().get(str(b.get("clip") or "").replace("clip:", "")) or {}
+            q = cl.get("quien") or ""
+            if q and len(q.split()) >= 2 and cl.get("bando") != "afin":
                 hablantes.append(nombres.corregir(q, p["idioma"]))
+    flojo = _gancho_flojo(" ".join(str(g0.get(k) or "") for k in ("voz", "pantalla")), en)
+    if flojo:
+        pr.append(("weak hook (\"%s\"): open with WHO did WHAT and why it matters to the viewer, not with that phrase" if en else
+                   "gancho flojo (\"%s\"): arrancá con QUIÉN hizo QUÉ y por qué le importa al que mira, no con esa frase") % flojo)
     from .visual import _nombrada
     if not p0:
         pr.append(("the hook has no face: set imagen.persona to the protagonist%s and name them in the hook" if en else
                    "el gancho no tiene cara: poné en imagen.persona al protagonista%s y nombralo en el gancho") %
-                  ((" (" + hablantes[0] + ", who speaks in the clip)" if en else " (" + hablantes[0] + ", que habla en el clip)") if hablantes else ""))
+                  ((" (" + hablantes[0] + ", who speaks in the clip)" if en else " (" + hablantes[0] + ", que habla en el clip)") if hablantes else
+                   (" (the one responsible for what is denounced, or the government of that time; NEVER the host of the show the clip comes from)"
+                    if en else " (el responsable de lo que se denuncia, o quienes gobernaban en esa época; NUNCA el conductor del programa del clip)")))
     elif re.search(r"(^|-)(conductor|conductora|periodista|presentador|locutor|panelista|columnista|oyente|host|anchor|radio|programa)(-|$)", p0):
         pr.append(("the hook's face must be a real person's name (first and last name), not '%s'" if en else
                    "la cara del gancho tiene que ser una persona con nombre y apellido, no '%s'") % p0)
@@ -580,8 +1126,12 @@ def verificar(g, mats, c, p, dur):
     if ult.endswith(("...", "…")) or len(ult.split()) < 5:
         pr.append("the last line is cut off or empty: close with a complete punchline" if en else
                   "la última frase quedó cortada o vacía: cerrá con un remate completo")
+    pr += verificar_cita(beats, mats, en)
     palabras = sum(len((b.get("voz") or "").split()) for b in beats if b.get("visual") != "clip")
     lo, hi = dur
+    S = _cita_s(beats, mats)
+    if S:                                            # con cita, el largo lo manda LA CITA QUE SE USA (no el clip entero)
+        lo, hi = max(55, int(PALABRAS_POR_SEG_CITA * S * 0.9)), max(dur[1], int(PALABRAS_POR_SEG_CITA * S * 1.6) + 20)
     if palabras < lo * 0.8 or palabras > hi * 1.2:
         pr.append(("it has %d spoken words: it must be between %d and %d" if en else "tiene %d palabras habladas: tienen que ser entre %d y %d") % (palabras, lo, hi))
     # números
@@ -622,11 +1172,13 @@ def verificar(g, mats, c, p, dur):
                     pr.append(("the quote \"%s\" is not verbatim in the material" if en else
                                "la cita \"%s\" no está textual en el material") % q[:80])
     # insultos y cebo
-    proh = [w.lower() for w in (c.get("ia") or {}).get("palabras_prohibidas", [])] + (PROHIBIDAS_EN if en else [])
+    # 11/12: odio contra grupos y amenazas rechazan; los insultos a una persona llevan pip y van tachados (vl/insultos.py)
+    from vl import insultos
     todo = " ".join(textos(g) + [g.get("caption", "")])
-    for w in proh:
+    pr += insultos.problemas(todo, c, en)
+    for w in (PROHIBIDAS_EN if en else []):
         if re.search(r"(?<![a-záéíóúñ])%s(?![a-záéíóúñ])" % re.escape(norm(w)), norm(todo)):
-            pr.append(("forbidden word: '%s'" if en else "palabra prohibida: '%s'") % w)
+            pr.append("forbidden word: '%s'" % w)
     if re.search(CEBO["en" if en else "es"], norm(todo)):
         pr.append("it asks for comments/likes/shares/follows: forbidden (engagement bait)" if en else
                   "pide comentar/compartir/seguir/me gusta: prohibido (las redes lo castigan)")
@@ -678,7 +1230,8 @@ def revision_legal(c, p, g, mats):
         # los datos oficiales, los hechos verificados y las trampas van PRIMERO y completos: antes el material se recortaba
         # a 14.000 caracteres y se perdían justo los hechos históricos (la revisión frenaba datos verdaderos)
         base = "\n".join(["DATOS OFICIALES:"] + list(mats.get("datos") or []) + ["HECHOS VERIFICADOS:"] + list(mats.get("hechos") or []) +
-                         ["TRAMPAS CONOCIDAS:"] + list(mats.get("trampas") or []))
+                         ["TRAMPAS CONOCIDAS:"] + list(mats.get("trampas") or []) +
+                         ["RESPUESTAS VERIFICADAS (hechos con fuente que contestan al rival):"] + list(mats.get("datos_respuesta") or []))
         resto = _bloque_material(dict(mats, datos=[], hechos=[], trampas=[]), p["idioma"])
         r, _ = ia.json_(c, REVISION["en" if en else "es"] % (base + "\n\n" + resto[:16000], plano), tipo="rapido", temperatura=0.1)
     except Exception as e:
@@ -690,9 +1243,41 @@ def revision_legal(c, p, g, mats):
     return []
 
 
+def _blando(problema, g, mats, dur):
+    """Problemas que no justifican perder un turno: gancho mejorable, o el largo corrido hasta un 35 % (no más)."""
+    if problema.startswith(("gancho flojo", "weak hook")):
+        return True
+    m = re.match(r"^(?:tiene|it has) (\d+) (?:palabras habladas|spoken words): .*? (\d+) (?:y|and) (\d+)", problema)
+    if m:
+        n, lo, hi = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        return lo * 0.65 <= n <= hi * 1.35
+    return False
+
+
 # ---------------------------------------------------------------------------
 # PRINCIPAL
 # ---------------------------------------------------------------------------
+def _armar_compilado(idea, domadas):
+    """Deja en la idea del compilado solo clips que son domadas de verdad (de 2 a 4). Si la IA puso de menos, se completa
+    con las mejores domadas del mismo tema; si no alcanza, la idea pasa a ser una domada sola."""
+    validas = {m["clip"]: m for m in domadas if m.get("clip")}
+    ids = [k for k in _clips_de(idea) if k in validas][:DOMADAS_MAX]
+    if len(ids) < DOMADAS_MIN and ids:
+        tema = norm(validas[ids[0]].get("tema", ""))
+        extra = sorted((m for m in domadas if m["clip"] not in ids),
+                       key=lambda m: (-len(set(norm(m.get("tema", "")).split()) & set(tema.split())), -float(m.get("nota") or 0)))
+        ids += [m["clip"] for m in extra][:DOMADAS_MIN - len(ids)]
+    if len(ids) < DOMADAS_MIN:
+        ids = [m["clip"] for m in domadas if m.get("clip")][:DOMADAS_MIN]
+    if len(ids) >= DOMADAS_MIN:
+        idea["clips"], idea["clip"] = ids, ids[0]
+    else:
+        idea["formato"] = "domada"
+        idea.pop("clips", None)
+        if ids:
+            idea["clip"] = ids[0]
+
+
 def escribir(c, est, forzar_formato=None):
     """Devuelve (guion, info). Lanza RuntimeError si no se logró un guion verificado."""
     p = canal.persona(c)
@@ -708,7 +1293,27 @@ def escribir(c, est, forzar_formato=None):
     numerico_antes = any(r.get("formato") in NUMERICOS or "comparacion" in (r.get("tipos") or []) for r in ult[-1:])
     variadas = [f for f in opciones if f not in usados and not (numerico_antes and f in NUMERICOS)]
     opciones = variadas or opciones
-    formato = forzar_formato or vl_aprender.elegir(est, "formato", opciones, 0.15)
+    # 11/12 (dueño), REGLA: lo PRIORITARIO sale de la radio y la TV (guion sobre audio real: mejor y se aprende); los
+    # diarios quedan de respaldo. Si hay un fragmento de nota 7+ (las radios con cámara ya vienen con su video: vl.clips
+    # filtra los que esperan video; la TV viene con sus capturas), el reel es de cita. Los que se VEN van primero.
+    aire = [m for m in mats["momentos"] if m.get("audio") and m.get("clip") and float(m.get("nota") or 0) >= 7]
+    hay_video = any(m.get("audio") and m.get("video") and m.get("tramos") for m in mats["momentos"])
+    if aire and not forzar_formato:
+        de_cita = [f for f in opciones if f in CON_CLIP] or [f for f in FORMATOS["en" if p["idioma"] == "en" else "es"] if f in CON_CLIP]
+        if de_cita:
+            opciones = de_cita
+            mats["momentos"].sort(key=lambda m: (not m.get("audio"), not (m.get("video") and m.get("tramos")), -float(m.get("nota") or 0)))
+    # 12/12 (dueño): LA DOMADA va primero cuando hay una al aire: es lo que más rinde en los referentes ("El Chad de la Calle",
+    # 11,7 veces su promedio). Salvo que uno de los dos últimos reels ya haya sido domada o compilado (variedad).
+    # Si la mejor domada es corta (menos de DOMADA_CORTA_S) y hay otras, van juntas en un compilado; si es larga, sale sola.
+    domadas = sorted([m for m in aire if _es_domada(m)], key=lambda m: -float(m.get("nota") or 0))
+    if domadas and not forzar_formato and not {"domada", "domadas"} & set(usados):
+        compilado = len(domadas) >= DOMADAS_MIN and _dur_momento(domadas[0]) < DOMADA_CORTA_S
+        opciones = ["domadas"] if compilado else ["domada"]
+        log("🗣️ %d domada(s) al aire (la mejor dura %.0f s): %s" % (len(domadas), _dur_momento(domadas[0]),
+            "van juntas en un compilado" if compilado else "sale sola"))
+        mats["momentos"].sort(key=lambda m: (not _es_domada(m), not m.get("audio"), -float(m.get("nota") or 0)))
+    formato = forzar_formato or os.environ.get("VL_FORMATO") or vl_aprender.elegir(est, "formato", opciones, 0.15)
     mats["_evitar"] = {"formatos": usados, "comparacion": numerico_antes,
                        "ganchos": [r.get("gancho", "") for r in ult]}
     dur = tuple(((c.get("fx") or {}).get("palabras") or {}).get(p["idioma"], [70, 135] if p["idioma"] == "es" else [65, 125]))
@@ -729,27 +1334,88 @@ def escribir(c, est, forzar_formato=None):
         log("Jefe de contenido no disponible (%s): elijo la primera idea" % str(e)[:100])
     k = jefe.get("elegida", 0)
     idea = ideas[k] if isinstance(k, int) and 0 <= k < len(ideas) else ideas[0]
+    for i in ideas:
+        if i.get("formato") == "domadas":
+            _armar_compilado(i, domadas)
+    if aire and not forzar_formato and not str(idea.get("clip") or "").strip():
+        # el jefe eligió una idea de diario habiendo material al aire: va la mejor idea con clip (regla del dueño)
+        pts = {int(x.get("i", -1)): float(x.get("total") or 0) for x in (jefe.get("puntajes") or []) if isinstance(x, dict)}
+        con_clip = sorted([(pts.get(i, 0), i) for i, x in enumerate(ideas) if str(x.get("clip") or "").strip()], reverse=True)
+        if con_clip:
+            idea = ideas[con_clip[0][1]]
+            log("📻 Radio/TV primero: en vez de la idea de diario va la mejor idea con audio real")
+    if hay_video:                                    # hay cita que se puede VER: no elegir una de solo audio
+        _vid = {m.get("clip") for m in mats["momentos"] if m.get("clip") and m.get("video") and m.get("tramos")}
+        _es_clip = {m.get("clip") or m.get("_clip_audio") for m in mats["momentos"] if m.get("clip") or m.get("_clip_audio")}
+        def _ok(i):
+            cl = str(i.get("clip") or "").strip()
+            return cl in _vid or cl not in _es_clip
+        if not _ok(idea) and idea.get("formato") != "domadas":   # el compilado puede mezclar domadas con y sin video
+            alt = [i for i in ideas if str(i.get("clip") or "").strip() in _vid]
+            if alt:
+                log("🎥 La idea elegida era de solo audio: paso a una con VIDEO de la persona")
+                idea = alt[0]
     log("💡 Idea elegida (%s): %s" % (idea.get("formato"), idea.get("gancho_voz", "")[:120]))
+    m_idea = next((m for m in mats["momentos"] if m.get("clip") and m.get("clip") == str(idea.get("clip") or "").strip()), None)
+    if m_idea and m_idea.get("tramos"):
+        S = min(CITA_MAX_S, sum(float(x["dur"]) for x in m_idea["tramos"]))
+        log("⏱️ Clip de %.1f s en %d tramos: el largo del reel sale de los tramos que use el guion (%d palabras propias por segundo de cita)"
+            % (S, len(m_idea["tramos"]), PALABRAS_POR_SEG_CITA))
+    # 11/12: un turno ya no se pierde por un detalle. Si la idea elegida no pasa en 4 intentos, se prueba la segunda mejor
+    # idea (2 intentos más). En el último intento de cada idea, si lo único que falla es "blando" (gancho mejorable o el
+    # largo apenas fuera de rango) el guion sale igual: los controles de datos, citas y revisión legal NUNCA se aflojan.
+    pts = {int(x.get("i", -1)): float(x.get("total") or 0) for x in (jefe.get("puntajes") or []) if isinstance(x, dict)}
+    otras = sorted([i for i in range(len(ideas)) if ideas[i] is not idea], key=lambda i: -pts.get(i, 0))
+    if hay_video:
+        otras = [i for i in otras if _ok(ideas[i])] or otras
+    if aire and not forzar_formato:                 # la segunda opción también respeta "radio y TV primero"
+        otras = [i for i in otras if str(ideas[i].get("clip") or "").strip()] or otras
+    if str(idea.get("clip") or "").strip():          # rota y aprende dónde rinde más la cita (arranque / medio / cierre)
+        mats["_pos_clip"] = os.environ.get("VL_POS_CLIP") or vl_aprender.elegir(est, "pos_clip", list(POS_CLIP), 0.34)
+        log("📍 Posición de la cita en este reel: %s" % mats["_pos_clip"])
+    candidatas = [(idea, 4)] + ([(ideas[otras[0]], 2)] if otras else [])
     problemas, previo, modelo = None, None, m1
-    for intento in range(3):
-        g, modelo = _escribir(c, p, mats, idea, jefe, adn, mem, dur, problemas, previo)
-        if not isinstance(g, dict):
-            problemas, previo = ["return a JSON object" if p["idioma"] == "en" else "devolvé un objeto JSON"], g
-            continue
-        problemas = verificar(g, mats, c, p, dur)
-        if not problemas:
-            problemas = revision_legal(c, p, g, mats)
-        if not problemas:
-            g["formato"] = g.get("formato") or idea.get("formato") or formato
-            g["estructura"] = g.get("estructura") or idea.get("estructura") or ""
-            if g["estructura"] not in (mats.get("estructuras") or []):
-                g["estructura"] = ""
-            noti = None
-            if isinstance(g.get("noticia"), int) and 0 <= g["noticia"] < len(mats["noticias"]):
-                noti = mats["noticias"][g["noticia"]]
-            log("✅ Guion verificado (%s, intento %d)" % (modelo, intento + 1))
-            return g, {"motor": modelo, "intentos": intento + 1, "idea": idea, "jefe": jefe, "material": mats, "noticia": noti,
-                       "formato_sugerido": formato}
-        log("Verificador (intento %d): %s" % (intento + 1, " | ".join(problemas[:5])))
-        previo = g
-    raise RuntimeError("el verificador rechazó 3 guiones: " + " | ".join((problemas or [])[:4]))
+    for n_idea, (idea, intentos) in enumerate(candidatas):
+        mats["_formato_idea"] = idea.get("formato")
+        if n_idea:
+            log("🔁 La idea elegida no pasó el verificador: pruebo la segunda mejor (%s)" % idea.get("gancho_voz", "")[:100])
+            problemas, previo = None, None
+        for intento in range(intentos):
+            g, modelo = _escribir(c, p, mats, idea, jefe, adn, mem, dur, problemas, previo)
+            if not isinstance(g, dict):
+                problemas, previo = ["return a JSON object" if p["idioma"] == "en" else "devolvé un objeto JSON"], g
+                continue
+            problemas = verificar(g, mats, c, p, dur)
+            if intento == intentos - 1 and problemas and all(_blando(x, g, mats, dur) for x in problemas):
+                log("⚠️ Último intento con detalles menores; va igual: %s" % " | ".join(problemas[:2]))
+                problemas = []      # un gancho mejorable o el largo apenas corrido no tumban un reel que pasó los demás controles
+            if not problemas:
+                problemas = revision_legal(c, p, g, mats)
+            if not problemas:
+                g["pos_clip"] = pos_clip_real(g)
+                if mats.get("_pos_clip") and g["pos_clip"] and g["pos_clip"] != mats["_pos_clip"]:
+                    log("📍 Se pidió la cita en %s y quedó en %s: se aprende de donde quedó" % (mats["_pos_clip"], g["pos_clip"]))
+                g["formato"] = g.get("formato") or idea.get("formato") or formato
+                g["estructura"] = g.get("estructura") or idea.get("estructura") or ""
+                if g["estructura"] not in (mats.get("estructuras") or []):
+                    g["estructura"] = ""
+                noti = None
+                if isinstance(g.get("noticia"), int) and 0 <= g["noticia"] < len(mats["noticias"]):
+                    noti = mats["noticias"][g["noticia"]]
+                if p["idioma"] != "en":
+                    n_ep = aplicar_epoca(g)
+                    if n_ep:
+                        log("🕰️ %d bloque(s) que hablan de un gobierno anterior llevan a quienes gobernaban" % n_ep)
+                try:   # 11/12 (dueño): un insulto no descarta el video: pip en la voz y palabra tachada en pantalla
+                    from vl import insultos
+                    n_pip = insultos.censurar(g, c, voz="pip")
+                    if n_pip:
+                        log("🔇 %d insulto(s) con pip y tachados en pantalla" % n_pip)
+                except Exception as e:
+                    log("No pude preparar el pip:", str(e)[:120])
+                log("✅ Guion verificado (%s, idea %d, intento %d)" % (modelo, n_idea + 1, intento + 1))
+                return g, {"motor": modelo, "intentos": intento + 1, "idea": idea, "jefe": jefe, "material": mats, "noticia": noti,
+                           "formato_sugerido": formato}
+            log("Verificador (idea %d, intento %d): %s" % (n_idea + 1, intento + 1, " | ".join(problemas[:5])))
+            previo = g
+    raise RuntimeError("el verificador rechazó todos los guiones: " + " | ".join((problemas or [])[:4]))

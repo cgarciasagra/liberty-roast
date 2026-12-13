@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="es"><head><meta charset="utf-8">
 <style>
 @font-face{font-family:Anton;src:url(fuentes/anton.ttf)}
 @font-face{font-family:Mont;src:url(fuentes/montserrat.ttf);font-weight:100 900}
@@ -9,7 +9,7 @@ html,body{width:1080px;height:1350px;overflow:hidden}
 #P{position:absolute;inset:0;overflow:hidden;font-family:Mont,sans-serif;color:#fff;display:flex;flex-direction:column;padding:60px 64px 54px}
 .t-leon{--bg1:#0B4F4A;--bg2:#0E7C74;--ac:#FFD400;--ac2:#D62828;--ink:#0B4F4A;--soft:rgba(255,255,255,.10)}
 .t-diario{--bg1:#172C78;--bg2:#1D4ED8;--ac:#FFD400;--ac2:#D62828;--ink:#172C78;--soft:rgba(255,255,255,.10)}
-.t-americana{--bg1:#1B2F7A;--bg2:#2563EB;--ac:#FFD400;--ac2:#D62828;--ink:#1B2F7A;--soft:rgba(255,255,255,.10)}
+.t-violeta{--bg1:#43198F;--bg2:#7C3AED;--ac:#FFD400;--ac2:#BE185D;--ink:#43198F;--soft:rgba(255,255,255,.10)}
 .t-alerta{--bg1:#7A1218;--bg2:#D62828;--ac:#FFE14D;--ac2:#1D4ED8;--ink:#7A1218;--soft:rgba(255,255,255,.10)}
 #bg{position:absolute;inset:0;background:radial-gradient(1000px 800px at 50% 30%,var(--bg2),var(--bg1) 72%);z-index:-2}
 #foto{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2;filter:saturate(1.1) contrast(1.05)}
@@ -42,7 +42,8 @@ html,body{width:1080px;height:1350px;overflow:hidden}
 .lado .lv{font-family:Anton;font-size:110px;color:var(--ac)}
 .circ{position:absolute;left:50%;top:50%;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;background:var(--ac2);font-family:Anton;font-size:58px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(0,0,0,.35)}
 .preg{width:100%;background:var(--ac);color:var(--ink);border-radius:26px;padding:34px 40px;font-family:Anton;font-size:76px;line-height:1.05;text-transform:uppercase;box-shadow:0 14px 0 rgba(0,0,0,.35)}
-#cred{position:absolute;right:64px;bottom:118px;font-size:18px;font-weight:600;color:rgba(255,255,255,.7);background:rgba(0,0,0,.4);padding:4px 10px;border-radius:6px}
+/* 11/12 (dueño): el crédito de la foto nunca tapa la imagen: va abajo de todo, debajo de la fuente */
+#cred{position:static;flex:none;margin-top:6px;font-size:16px;font-weight:600;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #cuerpo.tl{gap:20px;justify-content:flex-start;padding:14px 0}
 .tiers{width:100%;display:flex;flex-direction:column;gap:12px}
 .fila{display:flex;gap:12px;height:124px;background:rgba(0,0,0,.38);border-radius:16px;padding:9px}
@@ -51,6 +52,43 @@ html,body{width:1080px;height:1350px;overflow:hidden}
 .tk span{font-weight:900;font-size:16px;line-height:1.1;text-transform:uppercase}
 .chips{flex:1;display:flex;gap:12px;min-width:0}
 .chip{flex:1 1 0;min-width:0;background:#fff;color:#111;border-radius:12px;padding:8px 14px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:38px;line-height:1.06;text-transform:uppercase;overflow:hidden}
+/* 12/12 (dueño): TURRO LIST DE LA SEMANA, con el diseño que eligió el dueño: fondo violeta, título dorado, "dejá tu voto",
+   cuadrícula 2 arriba y 2 abajo con marcos dorados, número en la solapa, nombre en la placa dorada y el logo de Vara en el
+   margen superior derecho de CADA foto (si recortan una sola cara para compartirla, la marca va con ella). */
+#P.turro{padding:44px 50px 30px;background:linear-gradient(160deg,#6420B5 0%,#4A1396 50%,#2C0A66 100%)}
+#P.turro #bg,#P.turro #rayas,#P.turro #top,#P.turro #foto{display:none}
+#P.turro .brillo{position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(700px 420px at 50% 8%,rgba(255,255,255,.14),transparent 70%),
+  linear-gradient(118deg,transparent 62%,rgba(255,255,255,.07) 62.2%,transparent 70%),
+  linear-gradient(118deg,transparent 78%,rgba(214,160,255,.18) 78.2%,transparent 79.5%),
+  linear-gradient(118deg,transparent 8%,rgba(255,255,255,.05) 8.2%,transparent 15%)}
+#cuerpo.tu{justify-content:flex-start;gap:0;padding:0}
+.tt{font-family:Mont,sans-serif;font-weight:900;text-transform:uppercase;text-align:center;line-height:1.0;font-size:104px;letter-spacing:-1px;
+  background:linear-gradient(180deg,#FFF7C2 0%,#FFDA4D 34%,#F2A900 68%,#FFE07A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 0 #7A3A00) drop-shadow(0 12px 16px rgba(0,0,0,.45))}
+/* 12/12 (dueño): "que se vea bien claro que debe dejar el voto". La frase va en una faja roja con "DEJÁ TU VOTO" resaltado en
+   amarillo, y abajo una barra que dice CÓMO votar: comentando el número. */
+.sub{align-self:center;display:inline-block;margin-top:14px;padding:12px 30px;border-radius:16px;transform:rotate(-1.5deg);
+  background:linear-gradient(180deg,#F0323B,#B9121C);box-shadow:0 8px 0 #6E0A10,0 14px 24px rgba(0,0,0,.4);
+  font-weight:900;font-size:44px;line-height:1.1;text-transform:uppercase;color:#fff;letter-spacing:.5px;white-space:nowrap}
+.sub u{text-decoration:none;display:inline-block;background:#FFD84A;color:#2D0B5E;padding:2px 14px;border-radius:10px;margin-left:6px}
+.grilla{width:100%;flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:42px 32px;margin-top:34px;padding:0 6px 22px}
+.voto{width:100%;flex:none;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;padding:14px 22px;border-radius:18px;
+  background:rgba(20,4,48,.72);border:4px solid #F2B705;box-shadow:0 0 22px rgba(255,200,40,.3)}
+.voto span{margin-right:6px;font-weight:900;font-size:29px;text-transform:uppercase;color:#fff;letter-spacing:.5px;white-space:nowrap}
+.voto b{width:52px;height:52px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:32px;color:#2D0B5E;
+  background:linear-gradient(180deg,#FFEA8A,#F2B705 60%,#D99A00)}
+.marco{position:relative;padding:9px;border-radius:6px;background:linear-gradient(135deg,#FFEFA8,#D3950F 35%,#FFE58A 55%,#B97A00 80%,#FFE58A);box-shadow:0 0 26px rgba(255,200,40,.38),0 16px 30px rgba(0,0,0,.45)}
+.marco .foto{position:absolute;inset:9px;overflow:hidden;border-radius:3px;background:radial-gradient(circle at 50% 32%,#F1F2F4,#C4C7CC 62%,#9EA2A9)}
+.marco .foto img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:95%;width:auto;max-width:125%}
+.marco .nro{position:absolute;top:-16px;left:-16px;width:124px;height:100px;z-index:3;background:linear-gradient(180deg,#FFEA8A,#F2B705 60%,#D99A00);
+  clip-path:polygon(0 0,100% 0,84% 100%,0 100%);display:flex;align-items:center;justify-content:center;padding-right:18px;font-weight:900;font-size:76px;color:#2D0B5E}
+.marco .logo{position:absolute;top:22px;right:22px;width:84px;height:84px;border-radius:50%;z-index:3;box-shadow:0 0 0 3px rgba(255,216,74,.85),0 6px 14px rgba(0,0,0,.45)}
+.marco .nm{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);min-width:72%;max-width:96%;white-space:nowrap;z-index:3;text-align:center;
+  background:linear-gradient(180deg,#FFEA8A,#F2B705 60%,#D99A00);color:#2D0B5E;font-weight:900;font-size:31px;line-height:1.1;text-transform:uppercase;padding:9px 18px;
+  clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}
+#P.turro #pie{font-size:20px;opacity:.75;margin-top:10px}
+#P.turro #pie .te{display:none}
 #pie{display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:700;opacity:.85}
 #pie .te{font-family:Anton;font-size:34px;letter-spacing:2px;background:#fff;color:var(--ink);padding:8px 26px;border-radius:40px;opacity:1}
 .min #tag,.min #pie .te{display:none}
@@ -58,28 +96,92 @@ html,body{width:1080px;height:1350px;overflow:hidden}
 .min.confoto #foto:after{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.78) 68%,rgba(0,0,0,.95))}
 .min .frase{font-size:110px;line-height:1.0}
 .min #pie{font-size:22px;opacity:.75}
-.min #cred{top:180px;bottom:auto;right:64px}
+#duelo{position:absolute;inset:0;z-index:-2;background:#050505}
+/* 11/12 (dueño): ESCENA. Protagonista recortado adelante, el criticado atrás (más chico y apagado), el lugar de fondo */
+#esc{position:absolute;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(900px 760px at 50% 32%,var(--bg2),var(--bg1) 75%)}
+#esc .lugar{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(5px) brightness(.5) saturate(.8)}
+#esc .tinte{position:absolute;inset:0;background:linear-gradient(160deg,var(--bg2),var(--bg1));mix-blend-mode:multiply;opacity:.55}
+#esc .luz{position:absolute;inset:0;background:radial-gradient(620px 520px at 38% 34%,rgba(255,255,255,.16),transparent 70%)}
+#esc img{position:absolute;display:block}
+#esc .b{filter:saturate(.55) brightness(.72) contrast(.95) blur(.6px) drop-shadow(0 20px 30px rgba(0,0,0,.55))}
+#esc .a{filter:drop-shadow(0 0 1.2px rgba(255,255,255,.75)) drop-shadow(0 0 18px rgba(255,212,0,.22)) drop-shadow(0 34px 44px rgba(0,0,0,.7))}
+#esc .piso{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55) 38%,rgba(0,0,0,.93) 70%,#000)}
+#duelo .pan{position:absolute;inset:0;overflow:hidden}
+#duelo .pan img{position:absolute;filter:saturate(1.1) contrast(1.06) brightness(1.04)}
+#duelo .pan.b img{filter:saturate(.8) contrast(1.08) brightness(.92)}
+#duelo svg{position:absolute;inset:0}
+#duelo .sombra{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 20%,rgba(0,0,0,0) 48%,rgba(0,0,0,.8) 68%,rgba(0,0,0,.96))}
+.dijo{align-self:flex-start;font-family:Anton;font-size:36px;letter-spacing:2px;background:var(--ac2);color:#fff;padding:6px 20px;border-radius:8px;transform:rotate(-2deg);box-shadow:0 6px 0 rgba(0,0,0,.4);margin-bottom:-14px}
 </style></head>
 <body><div id="P"><div id="bg"></div><div id="foto"></div><div id="rayas"></div>
 <div id="top"><div id="marca"><img id="logo" src="logo.png" alt=""><span id="marcaT"></span></div><div id="tag"></div></div>
 <div id="cuerpo"></div>
-<div id="pie"><span id="fuente"></span><span class="te">SOUND OFF ↓</span></div>
+<div id="pie"><span id="fuente"></span><span class="te">TE LEO ↓</span></div>
 </div>
 <script src="spec/__ID__.js"></script>
 <script>
 const S=window.SPEC,P=document.getElementById('P'),C=document.getElementById('cuerpo');
 P.className='t-'+(S.tema||'leon');
-document.getElementById('marcaT').textContent=S.usuario||'Roasted by Liberty';
-document.getElementById('tag').textContent=S.tag||'WHAT DO YOU THINK?';
-document.getElementById('fuente').textContent=(S.fuente?'Source: '+S.fuente:'')+(S.usuario?'  ·  '+S.usuario:'');
+document.getElementById('marcaT').textContent=S.usuario||'@varalibertaria';
+const EN=S.idioma==='en';   // 12/12: misma placa para todos los canales
+document.getElementById('tag').textContent=S.tag||(EN?'WHAT DO YOU THINK?':'¿VOS QUÉ DECÍS?');
+document.getElementById('fuente').textContent=(S.fuente?(EN?'Source: ':'Fuente: ')+S.fuente:'')+(S.usuario?'  ·  '+S.usuario:'');
 if(S.foto){const f=document.getElementById('foto');f.style.backgroundImage='url('+S.foto+')';document.getElementById('rayas').style.opacity=.25}
 const esc=s=>String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const acento=s=>esc(s).replace(/\*([^*]+)\*/g,'<b>$1</b>');
 function h(cls,html){const e=document.createElement('div');e.className=cls;e.innerHTML=html;C.appendChild(e);return e}
 function aj(el,maxW,maxH,ini,min){let f=ini;el.style.fontSize=f+'px';while(f>min&&(el.scrollHeight>maxH||el.scrollWidth>maxW)){f-=3;el.style.fontSize=f+'px'}}
 const AJ=[],AJ2=[];
-const MIN=S.tipo!=='tierlist'&&S.simple!==false;if(MIN){P.classList.add('min');if(S.foto)P.classList.add('confoto')}
-const HMAX=S.foto?470:720;
+const MIN=S.tipo!=='tierlist'&&S.tipo!=='turrolist'&&S.simple!==false;if(MIN){P.classList.add('min');if(S.foto)P.classList.add('confoto')}
+const HMAX=(S.foto||S.duelo)?440:720;
+// 11/12 (dueño): DUELO. El que habla a la izquierda, a quien apunta a la derecha, una grieta en el medio
+function duelo(D){
+  const W=1080,H=1350,G=26,box=[[0,560],[520,560]],cy=H*0.36;
+  const d=document.createElement('div');d.id='duelo';P.insertBefore(d,P.firstChild);
+  // 11/12 (dueño): grieta profesional: recorrido irregular (paso corto, desvío acumulado), ramitas y relieve
+  const rnd=(()=>{let z=(S.id||'v').split('').reduce((q,c)=>q*31+c.charCodeAt(0)>>>0,7);return()=>((z=(z*1103515245+12345)>>>0)/4294967296)})();
+  const pts=[];let x=540+(rnd()-.5)*40;for(let y=-30;y<=H+40;y+=26+rnd()*30){x+=(rnd()-.5)*46;x=Math.max(470,Math.min(610,x));pts.push([Math.round(x),Math.round(y)])}
+  const pol=(dx,izq)=>{const z=pts.map(([x,y])=>(x+dx)+'px '+y+'px');return 'polygon('+(izq?['0 0',...z,'0 '+H+'px']:[W+'px 0',...z,W+'px '+H+'px']).join(',')+')'};
+  [[D.a,'a',-G/2,true],[D.b,'b',G/2,false]].forEach(([L,k,dx,izq],j)=>{
+    const p=document.createElement('div');p.className='pan '+k;p.style.clipPath=pol(dx,izq);d.appendChild(p);
+    const im=new Image();im.src=L.foto;p.appendChild(im);
+    im.addEventListener('load',()=>{const [bx,bw]=box[j],iw=im.naturalWidth,ih=im.naturalHeight,c=L.cara;
+      const s0=Math.max(bw/iw,H/ih);let s=s0,fx=.5,fy=.3;
+      if(c){fx=c[0];fy=c[1];s=Math.max(s0,Math.min(H*0.17/(c[3]*ih),s0*2.2))}
+      let l=bx+bw/2-fx*iw*s,t=cy-fy*ih*s;
+      l=Math.min(bx,Math.max(bx+bw-iw*s,l));t=Math.min(0,Math.max(H-ih*s,t));
+      Object.assign(im.style,{width:iw*s+'px',height:ih*s+'px',left:l+'px',top:t+'px'})})});
+  const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('viewBox','0 0 '+W+' '+H);
+  const path=q=>'M'+q.map(p=>p.join(',')).join(' L');
+  let ramas='';for(let i=2;i<pts.length-2;i+=2+Math.floor(rnd()*3)){let [bx,by]=pts[i],q=[[bx,by]],dir=rnd()<.5?-1:1,n=2+Math.floor(rnd()*3);
+    for(let j=0;j<n;j++){bx+=dir*(14+rnd()*34);by+=(rnd()-.35)*34;q.push([Math.round(bx),Math.round(by)])}
+    ramas+='<path d="'+path(q)+'" stroke="#000" stroke-width="'+(6-0.8*n).toFixed(1)+'" fill="none" stroke-linecap="round" opacity=".85"/>'+
+           '<path d="'+path(q.map(([u,v])=>[u+1.4,v+1.2]))+'" stroke="rgba(255,255,255,.35)" stroke-width="1" fill="none"/>'}
+  const m=path(pts);
+  sv.innerHTML='<defs><filter id="bl" x="-50%" y="-5%" width="200%" height="110%"><feGaussianBlur stdDeviation="7"/></filter></defs>'+
+    '<path d="'+m+'" stroke="rgba(0,0,0,.9)" stroke-width="70" fill="none" filter="url(#bl)"/>'+
+    '<path d="'+m+'" stroke="#050505" stroke-width="'+(G+6)+'" fill="none" stroke-linejoin="round"/>'+
+    '<path d="'+path(pts.map(([u,v])=>[u-(G/2+3),v]))+'" stroke="rgba(255,255,255,.8)" stroke-width="3" fill="none" stroke-linejoin="round"/>'+
+    '<path d="'+path(pts.map(([u,v])=>[u+(G/2+3),v]))+'" stroke="rgba(255,255,255,.22)" stroke-width="1.5" fill="none" stroke-linejoin="round"/>'+
+    '<path d="'+m+'" stroke="var(--ac)" stroke-width="3" fill="none" opacity=".85" style="filter:drop-shadow(0 0 10px var(--ac)) drop-shadow(0 0 22px var(--ac))"/>'+ramas;
+  d.appendChild(sv);const so=document.createElement('div');so.className='sombra';d.appendChild(so);
+  ['foto','rayas','bg'].forEach(i=>document.getElementById(i).style.display='none');
+}
+function escena(E){
+  const W=1080,H=1350,d=document.createElement('div');d.id='esc';P.insertBefore(d,P.firstChild);
+  if(E.fondo){const l=document.createElement('div');l.className='lugar';l.style.backgroundImage='url('+E.fondo+')';d.appendChild(l)}
+  ['tinte','luz'].forEach(k=>{const x=document.createElement('div');x.className=k;d.appendChild(x)});
+  const pon=(src,cls,alto,ancla,top)=>{const im=new Image();im.className=cls;im.src=src;d.appendChild(im);
+    im.addEventListener('load',()=>{const r=im.naturalWidth/im.naturalHeight;let h=alto,w=h*r;
+      if(w>W*(cls==='a'?0.92:0.6)){w=W*(cls==='a'?0.92:0.6);h=w/r}
+      const l=ancla==='izq'?-W*0.02:ancla==='der'?W-w+W*0.03:(W-w)/2;
+      Object.assign(im.style,{width:w+'px',height:h+'px',left:l+'px',top:top+'px'})});return im};
+  if(E.b){pon(E.b,'b',600,'der',150);pon(E.a,'a',860,'izq',170)} else pon(E.a,'a',900,'centro',150);
+  const pi=document.createElement('div');pi.className='piso';d.appendChild(pi);
+  ['foto','rayas','bg'].forEach(i=>document.getElementById(i).style.display='none');
+}
+if(S.escena&&S.escena.a){escena(S.escena);P.classList.add('confoto')}
+if(S.duelo&&S.duelo.a&&S.duelo.b){duelo(S.duelo);P.classList.add('confoto')}
 if(S.credito){const cr=document.createElement('div');cr.id='cred';cr.textContent=S.credito;document.getElementById('P').appendChild(cr)}
 if(S.contexto&&!MIN)AJ.push([h('ctx',acento(S.contexto)),950,170,44,30]);
 if(S.tipo==='versus'){
@@ -104,13 +206,25 @@ if(S.tipo==='versus'){
   (S.filas||[]).forEach(f=>{const r=document.createElement('div');r.className='fila';
     r.innerHTML='<div class="tk" style="background:'+(col[f.tier]||'#ccc')+'"><b>'+esc(f.letra||f.tier)+'</b><span>'+esc(f.nombre)+'</span></div><div class="chips">'+(f.items||[]).map(x=>'<div class="chip">'+esc(x)+'</div>').join('')+'</div>';
     w.appendChild(r);r.querySelectorAll('.chip').forEach(ch=>AJ2.push(ch))});
+} else if(S.tipo==='turrolist'){
+  P.classList.add('turro');C.classList.add('tu');
+  const br=document.createElement('div');br.className='brillo';P.insertBefore(br,P.firstChild);
+  AJ.push([h('tt',esc(S.titulo)),980,230,104,60]);
+  if(S.subtitulo)AJ.push([h('sub',esc(S.subtitulo).replace(/\*([^*]+)\*/g,'<u>$1</u>')),980,80,44,26]);
+  const g=h('grilla','');
+  (S.puestos||[]).slice(0,4).forEach(x=>{const d=document.createElement('div');d.className='marco';
+    d.innerHTML='<div class="foto"><img src="'+esc(x.img)+'" alt=""></div><div class="nro">'+x.n+'</div>'+
+      '<img class="logo" src="logo.png" alt=""><div class="nm">'+esc(x.nombre)+'</div>';
+    g.appendChild(d)});
+  if(S.voto)h('voto','<span>'+esc(S.voto)+'</span>'+(S.puestos||[]).slice(0,4).map(x=>'<b>'+x.n+'</b>').join(''));
 } else if(MIN){
   AJ.push([h('frase',acento(S.titulo||S.titular)),960,HMAX,120,54]);
 } else {
-  const p=h('papel','<div class="cab">'+esc(S.medio||'News')+'<span>TODAY</span></div><div class="h"><mark>'+esc(S.titular||S.titulo)+'</mark></div>');
+  const p=h('papel','<div class="cab">'+esc(S.medio||(EN?'News':'Diario'))+'<span>'+(EN?'TODAY':'HOY')+'</span></div><div class="h"><mark>'+esc(S.titular||S.titulo)+'</mark></div>');
   AJ.push([p.querySelector('.h'),880,520,76,40]);
 }
-if(!MIN){const q=h('preg',esc(S.pregunta));AJ.push([q,1000,260,84,40])}
+if(S.duelo&&S.duelo.etiqueta&&S.tipo!=='tierlist'&&S.tipo!=='turrolist')C.insertBefore(Object.assign(document.createElement('div'),{className:'dijo',textContent:S.duelo.etiqueta}),C.firstChild);
+if(!MIN&&S.pregunta){const q=h('preg',esc(S.pregunta));AJ.push([q,1000,260,84,40])}
 Promise.all([...document.images].map(im=>im.complete?1:new Promise(r=>{im.onload=im.onerror=r}))).then(()=>document.fonts.ready).then(()=>{AJ.forEach(a=>aj(...a));AJ2.forEach(ch=>{let f=38;while(f>18&&(ch.scrollHeight>ch.clientHeight+1||ch.scrollWidth>ch.clientWidth+1)){f-=2;ch.style.fontSize=f+'px'}});
     window.__ready=true});
 </script></body></html>

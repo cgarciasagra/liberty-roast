@@ -2,7 +2,7 @@
 """
 Conexión con Meta (Instagram y Facebook) usando la API oficial y gratuita.
 Las claves se leen de los "Secrets" de GitHub (variables de entorno), nunca del código:
-  META_APP_SECRET   clave secreta de la app de Liberty Roast
+  META_APP_SECRET   clave secreta de la app de Vara Libertaria
   META_USER_TOKEN   token largo (60 días) del Depurador de token
 Con el token largo se obtiene un TOKEN DE PÁGINA que no vence; se guarda cifrado en datos/pagina.token
 para que el sistema siga funcionando aunque el token largo caduque.
@@ -28,7 +28,7 @@ def _clave():
     if not s:
         raise ErrorMeta("Falta el secret META_APP_SECRET en GitHub")
     from cryptography.fernet import Fernet
-    return Fernet(base64.urlsafe_b64encode(hashlib.sha256(("liberty-roast:" + s).encode()).digest()))
+    return Fernet(base64.urlsafe_b64encode(hashlib.sha256(("vara-libertaria:" + s).encode()).digest()))
 
 
 HUELLA_FILE = os.path.join(RAIZ, "datos", "pagina.huella")

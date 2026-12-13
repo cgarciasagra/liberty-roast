@@ -78,6 +78,29 @@ def reemplazar_si_conviene(c, est):
     return True
 
 
+RESCATE_MIN = 40   # 12/12 (dueño): un horario que quedó vacío por un descarte de último momento se rescata hasta 40 min después
+
+def rescate(c, est):
+    """(slot, dt) si un descarte de último momento dejó un horario sin reel. La red de seguridad normal solo produce para
+    horarios que están a más de 25 minutos: si el dueño descarta más cerca de la hora, el horario quedaba vacío.
+    El reemplazo se produce ya y sale apenas esté aprobado (vl/producir.py lo programa a 10 minutos). None si no hace falta."""
+    h = ahora()
+    ocupados = {r["programado"][:16] for r in est.get("reels", {}).values() if r.get("estado") in ("pendiente", "aprobado", "publicado")}
+    rescatados = set(est.get("rescates", {}))
+    for r in sorted(est.get("reels", {}).values(), key=lambda x: x.get("programado", "")):
+        if r.get("estado") != "descartado" or r.get("tipo") == "semanal" or r.get("ola") or not r.get("programado"):
+            continue
+        slot = r["programado"][:16]
+        if slot in ocupados or slot in rescatados:
+            continue
+        try:
+            falta = (desde_iso(r["programado"]) - h).total_seconds()
+        except Exception:
+            continue
+        if -RESCATE_MIN * 60 <= falta <= 25 * 60:
+            return slot, desde_iso(r["programado"])
+    return None
+
 def hace_falta(c=None, est=None):
     c, est = c or cfg(), est or leer_estado()
     if c.get("pausado"):
@@ -86,6 +109,11 @@ def hace_falta(c=None, est=None):
         reemplazar_si_conviene(c, est)
     except Exception as e:
         log("Agenda: no pude comparar el potencial:", str(e)[:120])
+    try:
+        if rescate(c, est):
+            return True, "un descarte de último momento dejó vacío un horario: produzco el reemplazo ya"
+    except Exception as e:
+        log("Agenda: no pude revisar los rescates:", str(e)[:120])
     ocupados = {r["programado"][:16] for r in est.get("reels", {}).values() if r.get("estado") in ("pendiente", "aprobado", "publicado")}
     base, tope = ahora() + datetime.timedelta(minutes=25), ahora() + datetime.timedelta(hours=2)
     for dias in range(2):

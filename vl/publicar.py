@@ -5,39 +5,128 @@ PUBLICAR · aprobaciones y publicación
 modo "subir":     sube el reel recién producido a GitHub y te abre un aviso (Issue) con el video, el guion y la fuente.
 modo "publicar":  lee tus respuestas y publica en Instagram, Facebook (y YouTube Shorts si está activo) los aprobados cuya hora llegó.
 Respuestas en el Issue:  publicar · ahora · descartar: motivo  (el motivo se le pasa a la IA para que no lo repita)
+                         aprender: regla  (aunque el reel ya haya salido: queda como lección del dueño, vl/lecciones.py)
 """
 import os, sys, re, json, datetime, traceback
 from .comun import SALIDA, cfg, leer_estado, guardar_estado, ahora, iso, desde_iso, log
-from . import github, meta, youtube
+from . import github, aprender, meta, youtube
 
 APROBAR = re.compile(r"^\s*(publicar|publicalo|ok|okey|si|sí|dale|aprobado|aprobar|ahora)\b", re.I)
 DESCARTAR = re.compile(r"^\s*(descartar|descartalo|no|rechazar|borrar)\b", re.I)
+PORTADA_NO = re.compile(r"^\s*portada\s*(no\b|mal\b|fea\b|cambiar\b|cambiala\b|sin\b|:\s*(?!ok\b|si\b|sí\b|dale\b))", re.I)   # 12/12: se aprueba aparte
+
+
+def _por_que_fragmento(r):
+    """12/12 (dueño): por qué el reel usó ESE fragmento: su desglose (vl/criterio.py) y los mejores que tenía al lado."""
+    rk = r.get("ranking_clips") or []
+    if not rk:
+        return []
+
+    def linea(x):
+        q = {"figura": x.get("quien_nombre") or "figura", "nombre": (x.get("quien_nombre") or "") + " (poco conocido)",
+             "conductor": "conductor", "rol": "panelista/oyente", "": "sin dato"}.get(x.get("quien_tipo") or "", "")
+        extra = "".join(" · %s %+g" % (t, x[k]) for k, t in (("cruce", "cruce"), ("variedad", "variedad"), ("rinde", "rinde en YouTube"))
+                        if x.get(k))
+        return "%.1f = nota %g · quién habla %+g (%s) · línea del canal %+g%s · antigüedad %+g%s" % (
+            x["puntaje"], x["nota"], x["quien"], q, x["linea"], (" [%s/10]" % x["linea_ia"]) if x.get("linea_ia") is not None else "",
+            x["antiguedad"], extra)
+    out = ["", "**🎯 Fragmento:**"]
+    for x in [x for x in rk if x.get("elegido")][:2]:
+        out.append("- ✅ usado: " + linea(x))
+    otros = [x for x in rk if not x.get("elegido")][:3]
+    if otros:
+        out.append("- los mejores que había al lado: " + " | ".join("%.1f (%s)" % (x["puntaje"], x.get("quien_nombre") or x.get("quien_tipo") or "—") for x in otros))
+    return out
+
+
+PORTADA_OK = re.compile(r"^\s*portada\s*(ok|okey|si|sí|dale|bien|aprobada|aprobar|va)\b", re.I)
+PORTADA_INTENTOS = 3
+
+
+def _rechazar_portada(r, txt, cid):
+    """12/12 (dueño): la portada rechazada SE REHACE con lo que dijo el dueño y se vuelve a mandar en el mismo aviso,
+    hasta que la apruebe (hasta 3 versiones). El reel sigue su curso aparte: si llega su hora y la portada nueva todavía
+    no está aprobada, sale sin portada diseñada (nunca con una rechazada). El motivo queda como lección."""
+    if cid in (r.get("portada_respuestas") or []):
+        return
+    r.setdefault("portada_respuestas", []).append(cid)
+    motivo = re.sub(r"^\s*portada\s*(no|mal|fea|cambiar|cambiala|sin)?\s*:?\s*", "", github.motivo(txt) or txt, flags=re.I).strip()
+    r.setdefault("portada_pedidos", []).append(motivo or "otra versión")
+    try:
+        from . import lecciones
+        if motivo:
+            lecciones.agregar("Portada: " + motivo, "portada rechazada en el aviso de %s" % r["id"])
+    except Exception:
+        pass
+    if len(r["portada_pedidos"]) >= PORTADA_INTENTOS + 1:
+        r["portada_estado"] = "sin"
+        github.comentar(r["issue"], "🖼️ Portada rechazada %d veces: el reel sale sin portada diseñada. El motivo queda como regla." % len(r["portada_pedidos"]))
+    else:
+        r["portada_estado"] = "rehacer"
+        github.comentar(r["issue"], "🖼️ Entendido. Rehago la portada con eso y te la mando acá en unos minutos para que la apruebes. "
+                                    "El reel no se frena: si llega su hora sin portada aprobada, sale sin portada diseñada.")
+    log("Portada rechazada", r["id"], motivo[:120])
+
+
+def _aprobar_portada(r, cid):
+    if cid in (r.get("portada_respuestas") or []):
+        return
+    r.setdefault("portada_respuestas", []).append(cid)
+    r["portada_estado"] = "ok"
+    log("Portada aprobada", r["id"])
+
+
+def usar_portada(r):
+    """¿Esta publicación lleva la portada diseñada? Solo si existe y no está rechazada ni esperando aprobación."""
+    return bool(r.get("portada")) and r.get("portada_estado") in (None, "ok")
+
+
+def portadas_por_rehacer(est=None):
+    est = est or leer_estado()
+    return [r for r in est.get("reels", {}).values()
+            if r.get("portada_estado") == "rehacer" and r["estado"] in ("pendiente", "aprobado")]
 
 
 def en_castellano(textos):
-    """Solo para el aviso al dueño (que no domina el inglés): traducción al castellano de lo que se va a publicar.
-    Nunca se publica: el video, la placa y el texto de la publicación siguen 100% en inglés. Si la IA no responde, el aviso
-    sale igual sin la traducción."""
+    """Canales en otro idioma (Roasted): traducción al castellano SOLO para el aviso al dueño, que no domina el inglés.
+    Nunca se publica: el video, la placa y el texto de la publicación siguen en su idioma. Si la IA no responde, el aviso
+    sale igual, sin la traducción."""
+    pedido = ("Traducí al castellano rioplatense, claro y fiel, cada texto de esta lista. Respondé SOLO un JSON "
+              '{"t": ["...", ...]} con la misma cantidad y el mismo orden.\n' + json.dumps(textos, ensure_ascii=False))
     try:   # primero la IA de apoyo gratis (no gasta el cupo de Gemini, que queda para los guiones)
         from . import ia_aux
-        t = ia_aux.texto("Traducí al castellano rioplatense, claro y fiel, cada texto de esta lista. Respondé SOLO un JSON "
-                         '{"t": ["...", ...]} con la misma cantidad y el mismo orden.\n' + json.dumps(textos, ensure_ascii=False))
-        m = re.search(r"\{.*\}", t or "", re.S)
+        m = re.search(r"\{.*\}", ia_aux.texto(pedido, max_tokens=3000) or "", re.S)
         t = (json.loads(m.group(0)).get("t") or []) if m else []
         if len(t) == len(textos):
             return [str(x) for x in t]
     except Exception:
         pass
     try:
-        from . import guion
-        r, _m = guion._gemini("Traducí al castellano rioplatense, claro y fiel, cada texto de esta lista. Respondé solo JSON "
-                              '{"t": ["...", ...]} con la misma cantidad y el mismo orden.\n' + json.dumps(textos, ensure_ascii=False),
-                              cfg(), sistema="Sos traductor del inglés al castellano. Respondés solo JSON.")
-        t = r.get("t") or []
-        return t if len(t) == len(textos) else []
+        from fx import ia
+        r = ia.json_(cfg(), pedido, sistema="Sos traductor del inglés al castellano. Respondés solo JSON.", tipo="rapido",
+                     temperatura=0.1)
+        r = r[0] if isinstance(r, tuple) else r
+        t = (r or {}).get("t") or []
+        return [str(x) for x in t] if len(t) == len(textos) else []
     except Exception as e:
         log("Sin traducción para el aviso:", str(e)[:120])
         return []
+
+
+def _en_castellano(r):
+    """Bloque del aviso con el guion y el texto traducidos (solo si el canal no sale en castellano)."""
+    try:
+        from fx import canal
+        if canal.idioma(cfg()) == "es":
+            return []
+    except Exception:
+        return []
+    vs = [b.get("voz") or b.get("cita") or "" for b in r["guion"]["beats"]]
+    tr = en_castellano(vs + [r.get("caption") or ""])
+    if not tr:
+        return ["", "_(No pude traducir el guion al castellano esta vez.)_"]
+    return (["", "**🇦🇷 En castellano (solo para vos, no se publica):**", "```"] +
+            ["%d. %s" % (i + 1, t) for i, t in enumerate(tr[:-1])] + ["", "Publicación: " + tr[-1], "```"])
 
 
 def _cuerpo(r, url_video):
@@ -48,19 +137,85 @@ def _cuerpo(r, url_video):
             "automatico": "Modo automático: se publica solo."}[c["aprobacion"]["modo"]]
     n = r["noticia"]
     guion = "\n".join("%d. [%s] %s" % (i + 1, b.get("visual", ""), b.get("voz") or b.get("cita") or "") for i, b in enumerate(r["guion"]["beats"]))
-    _vs = [b.get("voz") or "" for b in r["guion"]["beats"]]
-    _tr = en_castellano(_vs + [r["caption"]])
-    es = (["", "**🇦🇷 En castellano (solo para vos, no se publica):**", "```"] +
-          ["%d. %s" % (i + 1, t) for i, t in enumerate(_tr[:-1])] + ["", "Publicación: " + _tr[-1], "```"]) if _tr else []
     return "\n".join([
         "### 🎬 [Ver el video](%s)" % url_video, "",
         "**Sale:** %s a las %s · **Duración:** %.0f s · **Guion:** %s · **Tono:** %s · **Voz:** %s%s" % (
             dt.strftime("%d/%m"), dt.strftime("%H:%M"), r["duracion"], r.get("motor_guion"), (r.get("estilo") or {}).get("tono") or (r.get("estilo") or {}).get("formato") or "-",
             (r["voz"].split(":", 1)[1] + " (Google)") if r["voz"].startswith("gemini:") else r["voz"].split("-")[-1].replace("Neural", ""), " · **Trial reel**" if r.get("trial") else ""),
         "", "**📰 Noticia:** [%s](%s) — %s (%d diarios)" % (n["titulo"], n.get("link") or "#", n["fuente"], len(n.get("fuentes") or [1])),
+        ] + _por_que_fragmento(r) + _linea_guionista(r) + _seccion_respuestas(r) + [
         "", "**Guion:**", "```", guion, "```",
-        "**Texto de la publicación:**", "```", r["caption"], "```"] + es + ["---",
-        "Revisá que el dato sea correcto antes de que salga. Respondé: `publicar` · `ahora` · `descartar: motivo`", "", "_%s_" % nota])
+        "**Texto de la publicación:**", "```", r["caption"], "```",
+        ] + _en_castellano(r) + _seccion_portada(r) + ["---",
+        "Revisá que el dato sea correcto antes de que salga. Respondé: `publicar` · `ahora` · `descartar: motivo` · "
+        "y si algo está mal aunque lo publiques: `aprender: lo que hay que corregir` (queda como regla para siempre)",
+        "💡 **Cómo enseñarle:** `descartar: motivo` y `aprender: …` quedan los dos como reglas para siempre. Escribilo como te salga "
+        "(_\"no aparece Duggan\"_ alcanza): el sistema lo convierte solo en regla general (_\"siempre que se nombra a alguien, se ve su "
+        "cara\"_), une las repetidas y, si alguna vez te contradecís, gana lo último que dijiste. Si el reel sirve igual, respondé "
+        "`publicar` y en la línea de abajo `aprender: …` (sale y aprende). No hay nada que aprobar los domingos: lo que aprende de los "
+        "números se aplica solo y nunca pisa lo tuyo.",
+        "**La portada se aprueba aparte:** `portada no: qué cambiar` → la rehago con eso y te la mando acá (hasta 3 veces); "
+        "`portada ok` → la aprobás. El reel no se frena: si llega su hora sin portada aprobada, sale sin portada diseñada.", "", "_%s_" % nota])
+
+
+def _es_plan_b(r):
+    """12/12 (dueño): un reel que NO escribió la sala de guionistas nueva (fx) no usa la biblioteca de chicanas, ni las
+    lecciones del dueño, ni la regla de canal partidario: nunca sale solo, necesita el OK del dueño."""
+    return bool(r.get("plan_b")) or (r.get("estilo") or {}).get("motor") != "v2"
+
+
+def _linea_guionista(r):
+    """12/12 (dueño): cada aviso dice quién escribió el guion y qué tuvo en cuenta, para ver si el sistema hace caso."""
+    try:
+        from . import lecciones
+        n_lec = len(lecciones.todas())
+    except Exception:
+        n_lec = 0
+    if _es_plan_b(r):
+        return ["", "⚠️ **Lo escribió el guionista VIEJO (plan B: el nuevo falló).** No usa la biblioteca de chicanas, ni tus "
+                    "lecciones, ni la regla de canal partidario. **No sale solo:** si igual te sirve, respondé `publicar`."]
+    return ["", "✍️ **Guionista nuevo** · formato: %s · usa la biblioteca de chicanas (las de nuestro lado como modelo de tono) "
+                "y tus %d lecciones" % ((r.get("estilo") or {}).get("formato") or "-", n_lec)]
+
+
+def _limpiar_motivo(m):
+    """Los motivos guardados antes del 11/12 traen pegado el mail citado en una sola línea
+    ("…es un error El vie, 11 dic 2026, 7:41, github-actions[bot] escribió: > Assigned #82…"): se corta ahí."""
+    m = re.split(r"\s(?:El|On)\s+(?i:lun|mar|mi[eé]|jue|vie|s[aá]b|dom|mon|tue|wed|thu|fri|sat|sun)\w*\.?,?\s+\d{1,2}\s+\w{3,}\.?,?\s+20\d\d.*$", str(m or ""), maxsplit=1)[0]
+    m = re.split(r"\s>\s", m, maxsplit=1)[0]
+    m = re.sub(r"\s+", " ", m).strip()
+    return "" if m == "sin motivo" else m
+
+
+def _seccion_respuestas(r):
+    """12/12 (dueño): si el reel contesta al rival con una respuesta verificada (fx/rebatir.py), el aviso muestra de dónde
+    sale cada dato (medio, titular y enlace) para revisarlo en 5 segundos antes de que salga."""
+    try:
+        from fx import rebatir
+        fs = rebatir.fuentes_de(r.get("guion") or {})
+    except Exception:
+        return []
+    if not fs:
+        return []
+    out = ["", "🛡️ **Respuesta al rival: de dónde sale cada dato** (revisalo; es lo que te cubre ante una denuncia):"]
+    for f in fs[:5]:
+        fuente = ("[%s](%s)" % (f.get("fuente") or "fuente", f["url"])) if f.get("url") else (f.get("fuente") or "")
+        out.append("- %s — %s%s" % (f.get("hecho", ""), fuente, (" · _%s_" % f["titular"][:90]) if f.get("titular") else ""))
+    return out
+
+
+def _seccion_portada(r):
+    """12/12 (dueño): la portada viaja en el mismo mail que el reel, para aprobar uno y el otro no."""
+    if not r.get("portada"):
+        return []
+    try:
+        url = github.url_asset(r["id"] + ".jpg")
+    except Exception:
+        url = None
+    if not url:
+        return []
+    return ["", "**🖼️ Portada** (es lo primero que se ve en el perfil y en YouTube):", "", "![portada](%s)" % url, "",
+            "[Ver la portada en grande](%s)" % url, ""]
 
 
 def subir_pendientes():
@@ -91,7 +246,23 @@ def subir_pendientes():
 
 def leer_respuestas(est):
     c = cfg()
+    try:   # 12/12: "aprender: ..." / "regla: ..." respondido a un aviso queda como lección del dueño (vl/lecciones.py)
+        from . import lecciones
+        lecciones.leer_de_avisos(est)
+    except Exception as e:
+        log("Lecciones del dueño no leídas:", str(e)[:150])
     for r in est["reels"].values():
+        # la portada se sigue leyendo aunque el reel ya esté aprobado (hasta que sale): "portada ok" llega después
+        if r["estado"] == "aprobado" and r.get("issue") and r.get("portada_estado") in ("rehacer", "esperando"):
+            for com in github.comentarios(r["issue"]):
+                if com.get("author_association") not in ("OWNER", "MEMBER", "COLLABORATOR"):
+                    continue
+                for linea in com.get("body", "").splitlines():
+                    if PORTADA_OK.search(linea):
+                        _aprobar_portada(r, str(com.get("id"))); break
+                    if PORTADA_NO.search(linea):
+                        _rechazar_portada(r, linea, str(com.get("id"))); break
+            continue
         if r["estado"] != "pendiente":
             continue
         decision = None
@@ -100,17 +271,25 @@ def leer_respuestas(est):
                 if com.get("author_association") not in ("OWNER", "MEMBER", "COLLABORATOR"):
                     continue
                 txt = com.get("body", "")
+                lineas = txt.splitlines()
+                for k, linea in enumerate(lineas):           # la portada se decide aparte, en su propia línea
+                    if PORTADA_OK.search(linea) or PORTADA_NO.search(linea):
+                        if PORTADA_OK.search(linea):
+                            _aprobar_portada(r, str(com.get("id")))
+                        else:
+                            _rechazar_portada(r, linea, str(com.get("id")))
+                        txt = "\n".join(lineas[:k] + lineas[k + 1:]).strip()
+                        break
+                if not txt:
+                    continue
                 if DESCARTAR.search(txt):
                     decision = ("descartar", txt)
                 elif APROBAR.search(txt):
                     decision = ("ahora" if re.match(r"^\s*ahora", txt, re.I) else "publicar", txt)
         if decision and decision[0] == "descartar":
             r["estado"] = "descartado"
-            r["motivo_descarte"] = re.sub(r"^\s*\w+\s*:?\s*", "", decision[1])[:300] or "sin motivo"
-            for g, k in r.get("brazos", []):
-                if g in ("hora", "voz", "tema_visual"):   # el descarte juzga el contenido, no el horario ni la voz
-                    continue
-                est["brazos"].setdefault(g, {}).setdefault(k, {"ok": 0, "mal": 0, "usos": 0})["mal"] += 0.5
+            r["motivo_descarte"] = github.motivo(decision[1]) or "sin motivo"
+            aprender.castigar_descarte(est, r)    # el descarte juzga el contenido, no el horario ni la voz
             github.comentar(r["issue"], "🗑️ Descartado. La IA lo va a tener en cuenta en los próximos guiones.")
             github.cerrar(r["issue"], ["descartado"])
             _borrar_video(r)
@@ -120,18 +299,33 @@ def leer_respuestas(est):
             if decision[0] == "ahora":
                 r["programado"] = iso()
             log("Aprobado", r["id"])
-        elif c["aprobacion"]["modo"] == "automatico":
+        elif c["aprobacion"]["modo"] == "automatico" and not _es_plan_b(r):
             r["estado"] = "aprobado"
-        elif c["aprobacion"]["modo"] == "silencio":
+        elif c["aprobacion"]["modo"] == "silencio" and not _es_plan_b(r):
             if (ahora() - desde_iso(r["creado"])).total_seconds() / 60 >= c["aprobacion"]["minutos_silencio"]:
                 r["estado"] = "aprobado"; r["aprobado_por_silencio"] = True
                 log("Aprobado por silencio", r["id"])
+    try:   # 12/12 (dueño): cada motivo de descarte queda también como lección permanente (incluye los descartes anteriores)
+        from . import lecciones
+        for _r in est["reels"].values():
+            _m = _limpiar_motivo(_r.get("motivo_descarte"))
+            if _r.get("estado") == "descartado" and _m and _m != "sin motivo" and not _r.get("leccion_guardada"):
+                lecciones.agregar("El dueño descartó un reel por esto (no repetir este error): " + _m, "descarte de %s" % _r["id"])
+                _r["leccion_guardada"] = True
+    except Exception as e:
+        log("Descartes no guardados como lección:", str(e)[:150])
+    try:   # 12/12 (dueño): la lista se reescribe en limpio apenas entra algo nuevo (si no cambió, no hace nada ni gasta IA)
+        from . import lecciones
+        lecciones.ordenar(c)
+    except Exception as e:
+        log("Lecciones no ordenadas:", str(e)[:150])
 
 
-def _con_portada(video, jpg, seg=0.5):
+def _con_portada(video, jpg, seg=0.1):
     """YouTube no deja poner portada propia a los Shorts por la API (elige un cuadro del video) y Facebook a veces la ignora:
-    por eso el video que va a YouTube y a Facebook ARRANCA con la portada diseñada (medio segundo, que además funciona como
-    cartel de gancho). Instagram usa la portada aparte y recibe el video original. Si algo falla, va el video original."""
+    por eso el video que va a YouTube y a Facebook ARRANCA con la portada diseñada. 10/12 (pedido del dueño): dura solo
+    3 cuadros (0,1 s): quieto se ve como portada, y apenas arranca el reel desaparece en el acto (antes era medio segundo).
+    Instagram usa la portada aparte y recibe el video original. Si algo falla, va el video original."""
     if not (jpg and os.path.exists(jpg)):
         return video
     out = video.replace(".mp4", "-conportada.mp4")
@@ -169,6 +363,20 @@ def _toca_youtube(est, c):
     return True
 
 
+def _borrar_vencidos(est):
+    """Borra de GitHub los videos ya publicados hace más de 3 días (antes se borraban en el acto y el link del aviso
+    daba 'Not Found' apenas salía el reel)."""
+    from .comun import desde_iso
+    cambios = False
+    for r in est["reels"].values():
+        if r.get("borrar_video") and desde_iso(r["borrar_video"]) <= ahora():
+            _borrar_video(r)
+            r.pop("borrar_video", None)
+            cambios = True
+    if cambios:
+        guardar_estado(est)
+
+
 def _borrar_video(r):
     if not github.activo():
         return
@@ -184,6 +392,7 @@ def publicar_listos():
     if c.get("pausado"):
         log("Sistema en pausa: no se publica."); return
     leer_respuestas(est); guardar_estado(est)
+    _borrar_vencidos(est)
     # un reel que perdió su horario por más de 3 horas ya no es noticia: se descarta solo
     for r in est["reels"].values():
         if r["estado"] in ("pendiente", "aprobado") and (ahora() - desde_iso(r["programado"])).total_seconds() > 3 * 3600:
@@ -203,6 +412,11 @@ def publicar_listos():
                       "Depurador de token y pegalo en GitHub → Settings → Secrets and variables → Actions → `META_USER_TOKEN`." % e)
         raise
     r = listos[0]   # uno por pasada
+    if r.get("portada") and not usar_portada(r):
+        log("La portada de %s no está aprobada (%s): sale sin portada diseñada" % (r["id"], r.get("portada_estado")))
+        if r.get("issue") and github.activo() and r.get("portada_estado") != "sin":
+            github.comentar(r["issue"], "🖼️ Llegó la hora y la portada nueva no estaba aprobada: el reel sale sin portada diseñada.")
+        r["portada"] = False
     local = os.path.join(SALIDA, r["id"] + ".mp4")
     if not os.path.exists(local):
         os.makedirs(SALIDA, exist_ok=True)
@@ -286,7 +500,8 @@ def publicar_listos():
                 github.comentar(r["issue"], "🚀 Publicado: %s%s" % (" · ".join(enlaces), nota))
                 github.cerrar(r["issue"], ["publicado"])
             if not errores:
-                _borrar_video(r)
+                # el video queda 3 días en el aviso (para mirarlo o compartirlo); después se borra solo
+                r["borrar_video"] = (ahora() + datetime.timedelta(days=3)).isoformat(timespec="seconds")
         else:
             r["intentos"] = r.get("intentos", 0) + 1
             log("No se pudo publicar %s en ninguna red (%d/3): %s" % (r["id"], r["intentos"], errores))
@@ -362,6 +577,8 @@ if __name__ == "__main__":
     modo = sys.argv[1] if len(sys.argv) > 1 else "publicar"
     if modo == "subir":
         subir_pendientes()
+    elif modo == "portadas":        # sale con 0 si hay portadas para rehacer (el flujo instala el motor solo entonces)
+        sys.exit(0 if portadas_por_rehacer() else 1)
     else:
         try:
             publicar_listos()

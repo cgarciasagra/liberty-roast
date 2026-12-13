@@ -18,7 +18,7 @@ from .comun import RAIZ, MOTOR, SALIDA, NOTICIAS, cfg, leer_estado, guardar_esta
 from . import aprender, guion, noticias
 
 FPS = 30
-TAGS = ["BREAKING", "HEADS UP", "WATCH THIS", "WHAT THEY WON'T TELL YOU", "JUST IN"]
+TAGS = ["ÚLTIMO MOMENTO", "ATENCIÓN", "OJO CON ESTO", "LO QUE NO TE CUENTAN", "AHORA"]
 
 
 # ---------------------------------------------------------------------------
@@ -35,6 +35,16 @@ def horarios_activos(c, est):
 
 
 def proximo_horario(c, est):
+    try:   # 12/12 (dueño): si un descarte de último momento dejó vacío un horario, el reemplazo va primero (vl/agenda.rescate)
+        from . import agenda
+        rs = agenda.rescate(c, est)
+        if rs:
+            slot, dt = rs
+            est.setdefault("rescates", {})[slot] = iso()
+            log("Rescate: el horario de las %s quedó vacío por un descarte; produzco el reemplazo ya" % dt.strftime("%H:%M"))
+            return dt.strftime("%H:%M"), max(dt, ahora() + datetime.timedelta(minutes=10))
+    except Exception as e:
+        log("Rescate no revisado:", str(e)[:120])
     ocupados = {r["programado"][:16] for r in est["reels"].values() if r["estado"] in ("pendiente", "aprobado", "publicado")}
     base = ahora() + datetime.timedelta(minutes=25)
     for dias in range(2):
@@ -158,7 +168,7 @@ def _nombrados(sel, t, d, quien):
             out.append((round(t + max(0.0, min(d - 0.5, x)), 2), clave))
             vistos.add(clave)
     # nombres propios que no están en la lista de personas conocidas ("Diana Mondino"): se buscan por nombre
-    NO = r"^(Casa|Banco|Radio|Plaza|Congreso|Corte|Senado|Estado|Gobierno|Ministerio|Partido|Frente|Unión|Buenos|La|El|Los|Las|San|Santa|Mar|Río|The|White|Supreme|United|New|North|South|West|East|Fox|Wall|Capitol|Federal|National|Social|Middle|Last|Big|Pro|Super|Mr|Mrs|And|But|So|Just|Well|Now|Yes|No|American|Republican|Democratic|Democrats|Republicans)$"
+    NO = r"^(Casa|Banco|Radio|Plaza|Congreso|Corte|Senado|Estado|Gobierno|Ministerio|Partido|Frente|Unión|Buenos|La|El|Los|Las|San|Santa|Mar|Río)$"
     for k in range(len(sel) - 1):
         w1, w2 = [re.sub(r"[^\wáéíóúñÁÉÍÓÚÑ]", "", x) for x in (sel[k][0], sel[k + 1][0])]
         if re.search(r"[.,;:!?]$", sel[k][0]):      # "Diputados. Por" no es un nombre
@@ -315,7 +325,7 @@ def marcar_titular(g, n, c):
         if b.get("visual") == "titular":
             b["titular"], b["lee_titular"] = real, True
             if g.get("_plantilla"):     # la plantilla repetía el titular: con la locutora alcanza con decir quién lo publicó
-                b["voz"] = "Reported by %s." % (n.get("fuente") or "the paper")
+                b["voz"] = "Lo publicó %s." % (n.get("fuente") or "el diario")
             return
 
 
@@ -416,8 +426,8 @@ def armar_spec(rid, g, noticia, tiempos, palabras, fin, tema, c):
                 _f = _di(noticia["fecha"]) if noticia.get("fecha") else ahora()
             except Exception:
                 _f = ahora()
-            _M = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
-            x["fecha_nota"] = "%s %d, %d" % (_M[_f.month - 1], _f.day, _f.year)
+            _M = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"]
+            x["fecha_nota"] = "%d %s %d" % (_f.day, _M[_f.month - 1], _f.year)
         if x["visual"] == "clip":
             from . import clips
             cl = clips.catalogo().get(b.get("clip"), {})
@@ -427,7 +437,7 @@ def armar_spec(rid, g, noticia, tiempos, palabras, fin, tema, c):
         beats.append(x)
     # el bloque 0 empieza "antes" del video: para el motor usa t0 = -1 pero mostramos sus animaciones como ya hechas
     otros = len(noticia.get("fuentes", [])) - 1
-    fuente = noticia["fuente"] + (" + %d more" % otros if otros > 0 else "")
+    fuente = noticia["fuente"] + (" y %d más" % otros if otros > 0 else "")
     return {"id": rid, "dur": fin, "tema": tema, "marca": c["marca"], "fuente": fuente, "gancho_pantalla": g.get("gancho_pantalla", ""),
             "serie": g.get("_serie", ""),
             "estilo": c["video"].get("estilo", "serio"),
@@ -465,6 +475,45 @@ def eventos_sonido(spec):
 
 
 
+def _cara_rival(rid, g, c):
+    """Ruta (relativa a motor/) de una foto libre y verificada de la figura pública que representa al OTRO LADO de la
+    noticia (quien la critica o la sufre), o None. La IA elige el nombre; la foto sale de fx.caras (Wikidata/Commons)."""
+    try:
+        from .portadas import _gemini_vision
+        n = g.get("noticia") or {}
+        tema = "%s. %s" % (n.get("titulo", "") if isinstance(n, dict) else str(n), g.get("tesis", ""))
+        ya = ", ".join(g.get("personas") or [])
+        pedido = ("Noticia argentina: «%s». Ya aparece: %s.\nPara la portada del video necesito la CARA DEL OTRO LADO: la figura "
+                  "pública argentina más conocida que encarna a quienes critican, resisten o sufren esta medida (por ejemplo, para "
+                  "los gremios docentes, Roberto Baradel; para la CGT, su secretario general). Tiene que ser una persona real, "
+                  "conocida y directamente relacionada con ESTE tema. Si no hay una clara, NADIE.\nRespondé SOLO un JSON "
+                  "{\"nombre\": \"Nombre Apellido\" o \"NADIE\", \"motivo\": \"...\"}" % (tema[:400], ya or "nadie"))
+        txt = _gemini_vision([{"text": pedido}], c)
+        m = re.search(r"\{.*\}", txt or "", re.S)
+        nombre = (json.loads(m.group(0)).get("nombre") or "").strip() if m else ""
+        if not nombre or nombre.upper() == "NADIE" or len(nombre.split()) < 2:
+            return None
+        if any(norm(nombre.split()[-1]) in norm(p) for p in (g.get("personas") or [])):
+            return None
+        from fx import caras
+        from . import bancos
+        k = caras.buscar(nombre)
+        v = bancos.catalogo().get(k) if k else None
+        ruta = os.path.join(RAIZ, v["archivo"]) if v else ""
+        if not ruta or not os.path.exists(ruta):
+            log("Portada: no encontré foto libre de %s" % nombre)
+            return None
+        import shutil
+        os.makedirs(os.path.join(MOTOR, "spec"), exist_ok=True)
+        dest = os.path.join(MOTOR, "spec", "rival_%s%s" % (rid, os.path.splitext(ruta)[1].lower() or ".jpg"))
+        shutil.copyfile(ruta, dest)
+        log("Portada: abajo va %s (el otro lado de la noticia)" % nombre)
+        return "spec/" + os.path.basename(dest)
+    except Exception as e:
+        log("Portada: sin cara del otro lado (%s)" % str(e)[:100])
+        return None
+
+
 def portada_reel(rid, spec, g, c, destino, _intento=0, _evitar=()):
     """PORTADA VERTICAL DEL REEL (Instagram, Facebook y YouTube Shorts): la misma lógica que las miniaturas de YouTube de
     los canales que más crecen. Foto REAL grande de la persona con emoción, la otra persona o la escena del tema, flecha
@@ -490,8 +539,13 @@ def portada_reel(rid, spec, g, c, destino, _intento=0, _evitar=()):
     cara = caras[0]
     # no siempre dos caras: muchas veces va la cara + lo que se nombra en el video (la celda, los billetes, el Congreso)
     segunda = next((s for s in caras[1:] if s != cara), None)
+    if not segunda and not _intento:
+        # 10/12 (dueño): las portadas con DOS imágenes (arriba y abajo) son las que más vistas sacan ("Cristina y su ancla"
+        # 1.874, "¿Atletismo olímpico…?" 1.403 contra 98 de una sola cara). Si el guion no trae otra persona, va la cara
+        # del OTRO LADO de la noticia (los gremios docentes → Baradel), con foto libre verificada.
+        segunda = _cara_rival(rid, g, c)
     k0 = int(hashlib.md5((rid + "x").encode()).hexdigest(), 16)
-    if escenas and (not segunda or k0 % 3):
+    if escenas and not segunda:
         otro = escenas[0]
     else:
         otro = segunda or (escenas[0] if escenas else None)
@@ -606,6 +660,10 @@ def render(rid, spec, audio, destino, ancho=1080, alto=1920, fps=None):
     fps = fps or FPS
     from playwright.sync_api import sync_playwright
     os.makedirs(os.path.join(MOTOR, "spec"), exist_ok=True)
+    if "idioma" not in spec:          # 12/12: el motor pone sus textos y números en el idioma del canal
+        from fx import canal
+        c0 = cfg()
+        spec = dict(spec, idioma=canal.idioma(c0), marca=spec.get("marca") or c0.get("marca", ""))
     with open(os.path.join(MOTOR, "spec", rid + ".js"), "w", encoding="utf-8") as f:
         f.write("window.SPEC=" + json.dumps(spec, ensure_ascii=False) + ";")
     pagina = os.path.join(MOTOR, "_%s.html" % rid)
@@ -656,12 +714,12 @@ def caption(g, noticia, c):
                 audios.append(clips.credito(x, "🎧 Audio: ") + ((" · " + x["url"]) if x.get("url") else ""))   # programa + fecha
     except Exception:
         pass
-    return "\n".join([g.get("caption", "").strip()] + _promo_largo(noticia) + ["", "📰 Source: " + fuente] + audios + ([c["firma"]] if c.get("firma") else []) + ["", " ".join(tags[:5])])
+    return "\n".join([g.get("caption", "").strip()] + _promo_largo(noticia) + ["", "📰 Fuente: " + fuente] + audios + ["", " ".join(tags[:5])])
 
 
 def _promo_largo(noticia):
-    """If today's long episode covers this same story, the reel points to it (long-form pays far more per view).
-    It doesn't ask for shares or comments: it just says where the full story is."""
+    """Si hoy sale un episodio largo que cuenta esta misma historia, el reel lo anuncia (el largo paga mucho más por vista).
+    No pide compartir ni comentar: solo avisa dónde está la historia completa."""
     try:
         from . import largo
         from .comun import desde_iso
@@ -669,7 +727,7 @@ def _promo_largo(noticia):
         mia = pal(noticia.get("titulo", ""))
         for v in largo.leer().get("videos", {}).values():
             cuando = v.get("programado")
-            if not cuando or v.get("prueba") or not (v.get("facebook_id") or v.get("youtube_id")):
+            if not cuando or v.get("prueba") or not v.get("facebook_id"):
                 continue
             t = desde_iso(cuando)
             if t.date() != ahora().date() or t <= ahora():
@@ -677,22 +735,19 @@ def _promo_largo(noticia):
             for h in v.get("historias", []):
                 otra = pal(h)
                 if mia and otra and len(mia & otra) / min(len(mia), len(otra)) >= 0.4:
-                    from zoneinfo import ZoneInfo
-                    et = t.astimezone(ZoneInfo("America/New_York"))   # hora de Nueva York (cambia sola con el horario de verano)
                     otras = len(v.get("historias", [])) - 1
-                    return ["", "🎬 The full story%s drops today at %s ET in our long episode on YouTube and Facebook."
-                            % ((" (plus %d more)" % otras) if otras > 0 else "", et.strftime("%-I:%M %p"))]
+                    return ["", "🎬 La historia completa%s, hoy a las %s en el video largo de nuestra página de Facebook."
+                            % ((" (y otras %d)" % otras) if otras > 0 else "", t.strftime("%H:%M"))]
     except Exception as e:
         log("Promo del episodio largo no disponible:", str(e)[:100])
     return []
 
 
 def noticia_prueba():
-    """Noticia FICTICIA solo para el modo 'prueba' (nunca se publica): en inglés y de EE.UU., como las reales de esta página."""
-    return [{"id": "prueba", "titulo": "TEST STORY: Democrats push back on new border bill as House vote nears",
-             "resumen": "Sample summary used only to test the video engine. House Democrats criticized the bill; the vote is expected this week.",
-             "fuente": "Test Wire", "fuentes": ["Test Wire", "Sample News", "Demo Post"], "link": "https://example.com",
-             "fecha": iso(), "tema": "inmigracion", "otros_titulos": ["Border bill heads to House floor (test)"], "puntaje": 0.9}]
+    return [{"id": "prueba", "titulo": "La inflación de noviembre fue de 1,9% y acumula 24,8% en el año, la más baja desde 2017",
+             "resumen": "El INDEC informó que el índice de precios al consumidor subió 1,9% en noviembre. La CGT y el kirchnerismo cuestionaron el dato.",
+             "fuente": "Infobae", "fuentes": ["Infobae", "La Nación", "Clarín", "Ámbito", "Perfil"], "link": "https://www.infobae.com",
+             "fecha": iso(), "tema": "economia", "otros_titulos": ["Inflación: 1,9% en noviembre según el INDEC"], "puntaje": 0.9}]
 
 
 def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_cands=None, guion_dado=None, extra=None):
@@ -713,7 +768,7 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
         if not datos.get("actualizado") or (ahora() - desde_iso(datos["actualizado"])).total_seconds() > frescura:
             noticias.main()
         cands = noticias.candidatas(est)
-        try:     # what the shows/podcasts are talking about goes up; what was just used goes down
+        try:     # lo que suena en las radios sube; lo que ya se repitió baja (antes solo contaban los diarios)
             from . import temario
             cands = temario.ajustar(cands, est, c)
         except Exception as e:
@@ -756,7 +811,7 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
         elif elec.get("angulo") == "clip":
             elec["angulo"] = "noticia"
     if elec.get("angulo") == "clip" and not (forzar_cands or guion_dado or prueba):
-        try:     # real-audio reel: built AROUND the best clip (before, the topic was already chosen and the clip was left out)
+        try:     # reel de audio real: se arma ALREDEDOR del mejor fragmento (antes el tema ya estaba elegido y el clip quedaba afuera)
             from . import temario
             cc = temario.con_clip(cands, c)
             if cc:
@@ -764,13 +819,45 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
         except Exception as e:
             log("Temario con clip no aplicado:", str(e)[:150])
     elec["imagenes"] = "con"   # decisión del dueño: siempre con imágenes de apoyo (propias o de bancos libres)
-    # día flojo de noticias: en vez de un reel tibio, humor (cuentito o chiste sobre un condenado K)
-    if not (forzar_cands or guion_dado) and (not cands or max(n.get("puntaje", 0) for n in cands) < c["noticias"].get("puntaje_minimo_noticia", 0.35)):
+    # día flojo de noticias: en vez de un reel tibio, (11/12, dueño) lo mejor que se dijo al aire en las radios y la TV
+    # desde anoche (los programas políticos nocturnos); si tampoco hay un fragmento bueno, humor (cuentito o chiste sobre un condenado K)
+    flojas = not (forzar_cands or guion_dado) and (not cands or max(n.get("puntaje", 0) for n in cands) < c["noticias"].get("puntaje_minimo_noticia", 0.35))
+    # 11/12 (dueño), REGLA: lo PRIORITARIO sale de la radio y la TV (el guion sobre audio real sale mejor y se aprende);
+    # los diarios quedan de respaldo. Va primero lo mejor de la franja anterior (anoche → mañana, mañana → siesta,
+    # tarde → noche); si no hay nada de esa franja, lo mejor de las últimas 24 h. Solo material de nota 7 o más (las radios
+    # con cámara, solo con su video: lo filtra clips.ranking). Entre los fragmentos, sube lo que más le funcionó a su canal.
+    if not (forzar_cands or guion_dado or prueba) and elec.get("angulo") != "clip":
+        try:
+            from . import clips as _cl, temario
+            ventana = float((c.get("clips") or {}).get("ventana_franja_horas", 10))
+            rk = [x for x in _cl.ranking() if float(x[1].get("nota") or 0) >= 7]
+            top = [x for x in rk if _cl.edad_horas(x[1]) <= ventana][:1] or [x for x in rk if _cl.edad_horas(x[1]) <= 24][:1]
+            if top:
+                cc = temario.con_clip(cands, c)
+                if cc:
+                    v = top[0][1]
+                    cands, elec["angulo"], flojas = cc, "clip", False
+                    log("Radio/TV primero: el reel sale de lo dicho al aire (%s · nota %s%s)" % (
+                        v.get("canal", "")[:40], v.get("nota"), (" · x%.1f en su canal" % float(v["rinde"])) if v.get("rinde") else ""))
+            else:
+                log("Radio/TV primero: no hay fragmento de nota 7+ disponible → noticia de los diarios")
+        except Exception as e:
+            log("Radio/TV primero no aplicado:", str(e)[:120])
+    if flojas and not prueba:
+        try:
+            from . import temario
+            cc = temario.con_clip(cands, c)
+            if cc:
+                cands, elec["angulo"], flojas = cc, "clip", False
+                log("Noticias flojas: este reel sale de lo que se dijo al aire (radio/TV desde anoche)")
+        except Exception as e:
+            log("Sin fragmento de radio/TV para el día flojo:", str(e)[:120])
+    if flojas:
         elec["angulo"] = "cuento"
         log("Noticias flojas: este reel va de humor (cuento/chiste)")
         if not cands:
-            cands = [{"id": "humor-" + ahora().strftime("%Y%m%d%H"), "titulo": "Roasted by Liberty", "fuente": "Roasted by Liberty",
-                      "fuentes": ["Roasted by Liberty"], "tema": "democratas", "resumen": "", "otros_titulos": [], "link": "", "puntaje": 0}]
+            cands = [{"id": "humor-" + ahora().strftime("%Y%m%d%H"), "titulo": "Vara Libertaria", "fuente": "Vara Libertaria",
+                      "fuentes": ["Vara Libertaria"], "tema": "kirchnerismo", "resumen": "", "otros_titulos": [], "link": "", "puntaje": 0}]
     if guion_dado:
         g, n, info = guion_dado
         elec["angulo"] = (extra or {}).get("tipo", "semanal")
@@ -899,13 +986,13 @@ def producir_uno(c, est, hora, programado, prueba=False, muestra=False, forzar_c
         brazos = [["angulo", elec["angulo"]]]
     for gr, k in brazos:
         aprender.marcar_uso(est, gr, k)
-    trial = c["trial_reels"]["activo"] and random.random() < c["trial_reels"]["proporcion"]
+    trial = c["trial_reels"]["activo"] and random.SystemRandom().random() < c["trial_reels"]["proporcion"]
     modo = c["aprobacion"]["modo"]
     est["reels"][rid] = {
         "id": rid, "estado": "muestra" if muestra else ("aprobado" if modo == "automatico" else "pendiente"), "creado": iso(), "programado": iso(programado),
         "hora": hora, "noticia": {k: n.get(k) for k in ("id", "titulo", "fuente", "fuentes", "link", "tema")},
         "guion": g, "estilo": elec, "motor_guion": info.get("motor"), "voz": voz_id, "tema_visual": tema, "duracion": fin,
-        "potencial": n.get("puntaje"), "caption": caption(g, n, c), "titulo_youtube": (g.get("titulo_youtube") or n["titulo"])[:95], "trial": trial,
+        "potencial": n.get("puntaje"), "caption": caption(g, n, c), "titulo_youtube": (g.get("titulo_youtube") or n["titulo"])[:95], "trial": trial, "plan_b": True,
         "musica": musica, "brazos": brazos, "prueba": prueba, "portada": bool(portada_ok),
     }
     if ep:
@@ -931,7 +1018,7 @@ def _hay_tts():
 def main():
     c, est = cfg(), leer_estado()
     arg = sys.argv[1] if len(sys.argv) > 1 else ""
-    if c.get("pausado") and arg not in ("prueba", "muestra"):
+    if c.get("pausado") and arg != "prueba":
         log("Sistema en pausa (config.json → \"pausado\": true)."); return None
     if arg in ("ahora", "prueba", "muestra"):
         hora, dt = ahora().strftime("%H:%M"), ahora() + datetime.timedelta(minutes=5)

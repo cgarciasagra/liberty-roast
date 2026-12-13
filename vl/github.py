@@ -58,7 +58,7 @@ def release_videos():
     except RuntimeError as e:
         if "Not Found" not in str(e):      # solo se crea si de verdad no existe (no por una caída momentánea)
             raise
-        return _req("POST", "/repos/%s/releases" % repo(), json={"tag_name": "videos", "name": "Videos de Roasted by Liberty",
+        return _req("POST", "/repos/%s/releases" % repo(), json={"tag_name": "videos", "name": "Videos de Vara Libertaria",
                     "body": "Videos generados por el sistema. Se borran solos después de publicarse.", "prerelease": True})
 
 
@@ -104,7 +104,9 @@ def borrar_asset(nombre):
 def crear_issue(titulo, cuerpo, etiquetas):
     # se asigna al dueño y lo menciona: así GitHub le manda el mail de aviso (los Issues de un robot no avisan solos)
     duenio = repo().split("/")[0]
-    cuerpo = cuerpo + "\n\n---\n📩 @" + duenio + " · respondé **publicar**, **ahora** o **descartar: motivo** (también podés responder este mail)."
+    accion = (" · respondé **publicar**, **ahora** o **descartar: motivo** (también podés responder este mail)."
+              if "pendiente" in (etiquetas or []) else " · podés responder este mail.")
+    cuerpo = cuerpo + "\n\n---\n📩 @" + duenio + accion
     try:
         return _req("POST", "/repos/%s/issues" % repo(), json={"title": titulo, "body": cuerpo, "labels": etiquetas, "assignees": [duenio]})
     except Exception:
@@ -113,6 +115,16 @@ def crear_issue(titulo, cuerpo, etiquetas):
 
 def comentar(num, texto):
     return _req("POST", "/repos/%s/issues/%s/comments" % (repo(), num), json={"body": texto})
+
+
+def motivo(texto):
+    """11/12: el motivo de un descarte respondido POR MAIL trae pegado el mail citado ("El vie, 11 dic… escribió: > …").
+    Deja solo lo que escribió el dueño, en una línea, sin la palabra "descartar"."""
+    import re
+    t = re.split(r"\n\s*(?:El (?:lun|mar|mi[eé]|jue|vie|s[aá]b|dom)\b.*|On .{0,120}wrote:|>|-{2,}|_{2,})", texto or "", maxsplit=1)[0]
+    t = re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"^(?:(?:descartar|descartalo|rechazar|borrar)\b\s*[:,.-]?|no\s*[:,.-])\s*", "", t, flags=re.I)
+    return t[:300]
 
 
 def comentarios(num):

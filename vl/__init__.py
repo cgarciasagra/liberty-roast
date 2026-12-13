@@ -1,4 +1,4 @@
-# Liberty Roast (copia adaptada de Vara Libertaria)
+# Vara Libertaria
 #
 # DOS CLAVES DE GEMINI (para que no se acabe el cupo gratis)
 # ---------------------------------------------------------
@@ -11,7 +11,7 @@
 import os as _os
 import sys as _sys
 
-_DE_FONDO = {"comentarios", "radio", "podcasts", "clips", "estudio", "ola", "termometro", "semanal", "medir", "bancos", "portadas"}
+_DE_FONDO = {"comentarios", "radio", "clips", "estudio", "ola", "termometro", "semanal", "medir", "bancos", "portadas"}
 _HOST = "generativelanguage.googleapis.com"
 
 
@@ -66,6 +66,40 @@ def _claves(modulo):
     return [k for i, k in enumerate(orden) if k and k not in orden[:i]]
 
 
+_DIRECTIVA = None
+
+
+def _directiva():
+    """Lo que distingue a este canal en CADA pedido a la IA (fx/canal.py → directiva). Para Vara es "" y no se toca nada."""
+    global _DIRECTIVA
+    if _DIRECTIVA is None:
+        try:
+            import json as _json
+            from fx import canal as _canal
+            raiz = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+            _DIRECTIVA = _canal.directiva(_json.load(open(_os.path.join(raiz, "config.json"), encoding="utf-8")))
+        except Exception:
+            _DIRECTIVA = ""
+    return _DIRECTIVA
+
+
+def _con_directiva(url, kw):
+    """12/12 · canales que no son Vara: la directiva del canal va al principio de las instrucciones de sistema de cada
+    pedido de texto a Gemini (generateContent). Así todos los pedidos, escritos para Vara, trabajan para ese canal."""
+    d = _directiva()
+    body = kw.get("json")
+    u = str(url).lower()
+    if (not d or "generatecontent" not in u.replace("streamgeneratecontent", "generatecontent") or "tts" in u or "image" in u
+            or not isinstance(body, dict) or "contents" not in body):
+        return kw            # la voz (TTS) y las imágenes no llevan instrucciones de sistema
+    previo = ((body.get("systemInstruction") or {}).get("parts") or [])
+    if previo and str(previo[0].get("text") or "").startswith(d[:60]):
+        return kw            # ya la trae (vl/ia_aux.py la pone en los pedidos de apoyo)
+    body = dict(body)
+    body["systemInstruction"] = {"parts": [{"text": d}] + list(previo)}
+    return dict(kw, json=body)
+
+
 def _instalar():
     try:
         import requests.sessions as _rs
@@ -78,6 +112,7 @@ def _instalar():
     def request(self, method, url, *a, **kw):
         if _HOST not in str(url):
             return original(self, method, url, *a, **kw)
+        kw = _con_directiva(url, kw)
         h = kw.get("headers") or {}
         if (h.get("x-goog-api-key") or h.get("X-Goog-Api-Key") or "").strip() in _estudio():
             return original(self, method, url, *a, **kw)      # v2 · el estudio usa SOLO sus claves (proyecto aparte)

@@ -19,8 +19,7 @@ AGENDA = os.path.join(RAIZ, "clips", "_auto", "agenda_radio.json")
 VACIAS = set("""sobre entre desde hasta porque aunque cuando donde quien quienes tiene tienen tenia habia hacer hecho
 dijo dice decir segun contra tambien ademas mismo misma otros otras todos todas puede pueden sigue nuevo nueva
 gobierno presidente nacion argentina argentino pais politica politico semana ayer manana tarde noche gente
-about their there would could should after before people today which while where these those being since
-trump donald president white house america american states united political politics years still against""".split())
+about their there would could should after before people today""".split())
 
 
 def _raices(texto):
@@ -59,8 +58,9 @@ def de_radio(horas=14):
 
 
 ARRANQUES = set(norm(x) for x in """Tras Para Pero Desde Cómo Cuál Quién Nuevo Nueva Tres Otro Otra Cuando Según Ahora Hoy Ayer Fuerte
-Polémica Presupuesto Dólar Riesgo Reaparecen Exclusivo Última Último Momento Gobierno Inflación Milei Javier Trump Donald
-After Before Breaking Watch With Here What Why How Inside Report Exclusive President White House America Americans New""".split())
+Polémica Presupuesto Dólar Riesgo Reaparecen Exclusivo Última Último Momento Gobierno Inflación Milei Javier Trump Donald""".split())
+from . import pais as _pais
+_pais.aplicar(globals(), "temario")   # 12/12: canal de otro país → sus datos (vl/pais_us.py)
 
 
 def _protagonistas(titulo):
@@ -92,11 +92,29 @@ def ajustar(cands, est, c=None):
             n["en_radio"] = progs[:4]
         if pena:
             n["repetido"] = True
+    # REGLA DEL DUEÑO (10/12): nunca dos reels seguidos del mismo tema, aunque sea con otro enfoque (salieron dos del DNU
+    # de las pruebas Aprender uno atrás del otro). La noticia que repite el tema del ÚLTIMO reel va al fondo de la lista:
+    # solo se usa si no queda ninguna otra.
+    if ult:
+        previo = ult[-1]
+        rp = _raices(previo)
+        for n in cands:
+            rn = _raices("%s %s" % (n.get("titulo", ""), " ".join(n.get("otros_titulos", [])[:3])))
+            if len(rn & rp) >= 2 or (n.get("id") and n.get("id") == _id_ultimo(est)):
+                n["puntaje"] = round(n["puntaje"] - 10, 3)
+                n["mismo_tema_que_el_anterior"] = True
+                log("Temario: «%s» es el mismo tema que el reel anterior («%s»): va al final" % (n.get("titulo", "")[:60], previo[:50]))
     cands.sort(key=lambda n: -n.get("puntaje", 0))
     for n in cands[:5]:
         log("Temario: %.2f (diarios %.2f%s%s) · %s" % (n["puntaje"], n["puntaje_diarios"],
             (" · radio: " + ", ".join(n["en_radio"])) if n.get("en_radio") else "", " · ya repetido" if n.get("repetido") else "", n["titulo"][:80]))
     return cands
+
+
+def _id_ultimo(est):
+    rs = sorted((r for r in est.get("reels", {}).values() if r.get("estado") in ("pendiente", "aprobado", "publicado")
+                 and not r.get("prueba")), key=lambda r: r.get("programado") or "")
+    return (rs[-1].get("noticia") or {}).get("id") if rs else None
 
 
 def con_clip(cands, c=None):
@@ -118,8 +136,8 @@ def con_clip(cands, c=None):
     if coinc >= 3:
         n = dict(cands[i])
     else:       # no hay diario con el tema: el reel se arma con lo que se dijo al aire (es audio real, grabado por nosotros)
-        n = {"id": "radio-" + k, "titulo": v.get("tema") or "What was said on air", "fuente": v.get("canal", ""),
-             "fuentes": [v.get("canal", "")], "tema": "politics", "resumen": v.get("texto", "")[:700], "otros_titulos": [],
+        n = {"id": "radio-" + k, "titulo": v.get("tema") or "Lo que se dijo en la radio", "fuente": v.get("canal", ""),
+             "fuentes": [v.get("canal", "")], "tema": "politica", "resumen": v.get("texto", "")[:700], "otros_titulos": [],
              "link": "", "puntaje": round(float(v.get("nota") or 7) / 10, 2), "de_radio": True}
     n["clip_obligatorio"] = k
     try:

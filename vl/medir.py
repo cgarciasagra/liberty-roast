@@ -80,6 +80,8 @@ def main():
                     r["vivo"]["fb"] = meta.metricas_facebook(r["facebook_id"], tok)
             except Exception as e:
                 log("Métricas en vivo:", e)
+    if aprender.recalcular(est):
+        log("🧠 Aprendizaje recalculado con la forma de puntuar v%d (sin ventajas regaladas de arranque)" % aprender.VERSION)
     aprender.reacreditar_pendientes(est)
     ajustar_frecuencia(c, est)
     guardar_estado(est)
@@ -87,11 +89,13 @@ def main():
 
 
 TITULOS = (("tema", "Temas de noticia"), ("tono", "Tono"), ("gancho_tipo", "Tipo de gancho"), ("cierre", "Cierre"),
-           ("duracion", "Duración"), ("hora", "Horarios"), ("voz", "Voz"), ("tema_visual", "Estilo visual"))
+           ("duracion", "Duración"), ("hora", "Horarios"), ("voz", "Voz"), ("tema_visual", "Estilo visual"),
+           ("hablante", "Quién habla en el fragmento (figura reconocida / nombre desconocido / panelista)"),
+           ("pos_clip", "Dónde va el fragmento en el reel"))
 
 
 def resumen(est):
-    lin = ["# Lo que aprendió Roasted by Liberty", "", "_Actualizado: %s_" % ahora().strftime("%d/%m/%Y %H:%M"), ""]
+    lin = ["# Lo que aprendió Vara Libertaria", "", "_Actualizado: %s_" % ahora().strftime("%d/%m/%Y %H:%M"), ""]
     pub = [r for r in est["reels"].values() if r["estado"] == "publicado"]
     lin += ["**Reels publicados:** %d · **Reels por día ahora:** %s" % (len(pub), est["frecuencia"].get("por_dia", "-")), ""]
     for grupo, titulo in TITULOS:

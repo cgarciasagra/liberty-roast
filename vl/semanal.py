@@ -14,7 +14,7 @@ TXT = {
                      "y citas YA VERIFICADOS.\nREGLAS:\n- Usá SOLO datos, números y citas que estén en esos guiones (copialos exactos). "
                      "Nada nuevo.\n- Primer bloque 'gancho' que NOMBRE al protagonista del puesto 1 (ej. 'Kicillof, Cristina y los K: lo que más los hizo enojar esta semana'), después para cada puesto "
                      "1 'titular' ('Puesto 5: …') y 1 o 2 bloques con lo más fuerte de ese reel (cita, dato o ironía), y al final una "
-                     "'pregunta' que invite a comentar cuál fue la peor de la semana.\n- Entre %d y %d palabras de voz en total. "
+                     "'pregunta' que divida (cuál fue la peor de la semana), sin pedir que comenten.\n- Entre %d y %d palabras de voz en total. "
                      "Ritmo ágil: algo nuevo en pantalla cada 3 a 5 segundos.\n- En el JSON, 'elegida' va en 0.\n\nREELS DE LA SEMANA:\n%s\n\n%s",
            "fuente": "Resumen semanal", "titulo": "Resumen semanal: lo que más anduvo"},
     "en": {"pedido": "Write our page's WEEKLY ROUNDUP: a countdown from #5 to #1 of the stories that performed best this week "

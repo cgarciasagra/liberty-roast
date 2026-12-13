@@ -41,16 +41,18 @@ Devolvé SOLO este JSON:
     "inicio": "MM:SS", "fin": "MM:SS",
     "quien": "<nombre SOLO si en el audio queda clarísimo (se presenta o lo nombran); si no, el rol: 'el conductor', 'un columnista', 'una oyente'>",
     "cita": "<lo que se dice, TEXTUAL, palabra por palabra>",
-    "tipo": "confesion|contradiccion|dato|pelea|chicana|anuncio|exageracion|indignacion|humor",
+    "tipo": "confesion|contradiccion|dato|pelea|chicana|anuncio|exageracion|indignacion|humor|domada  (domada = alguien le da vuelta la pregunta al conductor o al invitado opositor y lo deja sin respuesta: vale oro)",
     "tema": "<3 a 8 palabras>",
     "por_que_explota": "<por qué esto genera comentarios: a quién indigna y por qué>",
     "respuesta_posible": "<cómo se le puede responder o reforzar desde %(canal)s, en 1 línea>",
     "nota": <1-10: 9-10 = se va a compartir solo; 7-8 = muy bueno; menos = relleno>,
+    {{LINEA}},
     "se_entiende_solo": true|false
  }],
  "argumentos": [{"tesis": "<idea que se defendió>", "quien": "...", "postura": "a_favor_gobierno|en_contra_gobierno|neutral",
                  "datos_citados": ["<cifra o hecho que se mencionó, textual>"]}]}
 
+{{FIN_CANAL}}
 Reglas: entre 0 y 6 momentos, del mejor al peor, de 6 a 55 segundos cada uno, empezando y terminando en frase completa
 (si es un ida y vuelta entre dos personas, incluí las dos voces). NADA de tandas, publicidad, música, deportes, tránsito o clima.
 La "cita" tiene que ser exactamente lo que se oye: si no estás seguro de una palabra, no inventes. Si no hay nada que valga
@@ -67,16 +69,18 @@ Return ONLY this JSON:
     "inicio": "MM:SS", "fin": "MM:SS",
     "quien": "<name ONLY if it is crystal clear in the audio (introduced or named); otherwise the role: 'the host', 'a guest', 'a caller'>",
     "cita": "<exact words, verbatim>",
-    "tipo": "confession|contradiction|stat|fight|jab|announcement|exaggeration|outrage|humor",
+    "tipo": "confession|contradiction|stat|fight|jab|announcement|exaggeration|outrage|humor|domada  (domada = someone flips a hostile host's question and leaves them speechless: gold)",
     "tema": "<3-8 words>",
     "por_que_explota": "<why this drives comments: who it outrages and why>",
     "respuesta_posible": "<how %(canal)s could answer or amplify it, 1 line>",
     "nota": <1-10: 9-10 = will be shared on its own; 7-8 = very good; lower = filler>,
+    {{LINEA}},
     "se_entiende_solo": true|false
  }],
  "argumentos": [{"tesis": "<idea defended>", "quien": "...", "postura": "pro_trump|anti_trump|neutral",
                  "datos_citados": ["<number or fact mentioned, verbatim>"]}]}
 
+{{FIN_CANAL}}
 Rules: 0 to 6 moments, best first, 6 to 55 seconds each, starting and ending on full sentences (if it is a back-and-forth,
 include both voices). NO ads, music, sports, traffic or weather. "cita" must be exactly what is heard: never invent words.
 If nothing is worth it, return "momentos": []."""
@@ -170,6 +174,8 @@ def analizar(ruta, fuente, c=None, desfase=0.0, minima=None, tope=4):
     pedido = (PEDIDO_EN if p["idioma"] == "en" else PEDIDO_ES) % {
         "prog": fuente["programa"], "medio": fuente["medio"], "cuando": fuente.get("cuando", ""), "canal": p["nombre"],
         "bando": fuente.get("bando", "")}
+    from vl.criterio import en_pedido       # 12/12: el criterio del canal sale de vl/criterio.py
+    pedido = en_pedido(pedido, en=p["idioma"] == "en")
     if (c.get("fx") or {}).get("escucha_audio"):
         # la IA oye el audio (capta mejor el tono, pero cuesta unas 15 veces más)
         lite = ruta + ".lite.mp3"
@@ -229,11 +235,13 @@ def analizar(ruta, fuente, c=None, desfase=0.0, minima=None, tope=4):
                     ind[cid] = {"archivo": os.path.relpath(mp3, RAIZ), "quien": m.get("quien", ""), "entrevistador": "",
                                 "palabras": [list(x) for x in pal], "canal": "%s, %s" % (fuente["programa"], fuente["medio"]),
                                 "bando": fuente.get("bando", ""), "titulo": "%s · %s" % (fuente["programa"], fuente.get("cuando", "")),
-                                "url": "", "texto": m.get("cita", ""), "tema": m.get("tema", ""), "nota": nota,
+                                "url": "", "texto": m.get("cita", ""), "tema": m.get("tema", ""), "nota": nota, "linea": m.get("linea"), "cruce": m.get("cruce"),
                                 "tipo": m.get("tipo", ""), "por_que": m.get("por_que_explota", ""),
                                 "respuesta": m.get("respuesta_posible", ""), "dur": round(duracion(mp3), 1), "fecha": iso(),
                                 "emitido": fuente.get("emitido") or iso(), "licencia": "fragmento breve con comentario",
                                 "mapa": reg["id"]}
+                    if fuente.get("radio_vivo"):      # radio grabada en vivo: falta el video (lo busca el ayudante en YouTube)
+                        ind[cid].update(clips.datos_aire(fuente["id"], fuente.get("grabado_desde"), max(0, a2 - 0.2)))
                     clips._guardar(ind)
                 mm["clip"] = cid
                 hechos.append(cid)
@@ -253,7 +261,9 @@ def _procesar_tramo_radio(r, ruta, n, c):
     from vl import radio
     fuente = {"id": r["id"], "programa": r["programa"] + (" (%s)" % r["conductor"] if r.get("conductor") else ""),
               "medio": r["radio"], "bando": r.get("bando", ""), "conductor": r.get("conductor", ""),
-              "cuando": radio.hora_ar().strftime("el %d/%m a las %H:%M")}
+              "cuando": radio.hora_ar().strftime("el %d/%m a las %H:%M"),
+              # hora real en que arrancó la grabación: con ella el ayudante encuentra el MISMO momento en el video de YouTube
+              "grabado_desde": radio.inicio_grabacion(ruta), "radio_vivo": True}
     try:
         analizar(ruta, fuente, c)
         subir("Mapa y clips: %s" % r["radio"])

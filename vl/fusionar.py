@@ -56,6 +56,11 @@ def _unir_indice(mio, otro):
             m = dict(out[k]); m.update(v)
             if out[k].get("usado") and not v.get("usado"):     # si otra tarea ya lo usó, queda usado
                 m["usado"] = out[k]["usado"]
+            if out[k].get("video") and not v.get("video") and not v.get("usado"):
+                # el ayudante de la notebook le puso video a un clip de radio: una copia vieja del catálogo no lo borra
+                for c in out[k]:
+                    if c.startswith("video") or c in ("falta_video", "audio_de"):
+                        m[c] = out[k][c]
             out[k] = m
     return out
 

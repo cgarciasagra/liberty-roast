@@ -72,7 +72,7 @@ def adn_para_el_prompt(est, idioma="es"):
     if desc:
         L.append("THE OWNER REJECTED (take it into account):" if en else "EL DUEÑO RECHAZÓ (tenelo en cuenta):")
         for r in desc:
-            L.append('- "%s" → %s' % ((r.get("guion") or {}).get("beats", [{}])[0].get("voz", "?")[:100], r["motivo_descarte"][:150]))
+            L.append('- "%s" → %s' % ((r.get("guion") or {}).get("beats", [{}])[0].get("voz", "?")[:100], _motivo(r["motivo_descarte"])[:150]))
     return "\n".join(L)
 
 
@@ -84,3 +84,9 @@ def informe(est):
         L.append("| %s | %d | %d%% | %s%% | %d | %d |" % (r["guion"]["beats"][0].get("voz", "")[:60].replace("|", "/"), f["vistas"],
                                                            f["ret"], f["skip"], f["com"], f["sh"]))
     return "\n".join(L)
+
+
+def _motivo(t):
+    """El motivo del descarte sin el mail citado (las respuestas por mail lo traen pegado)."""
+    from vl import github
+    return github.motivo(t)

@@ -93,11 +93,13 @@ DEFECTO = {
 def _conf(c):
     if c.get("estudio"):
         return c["estudio"]
-    return DEFECTO["en" if "ROASTED" in str(c.get("marca", "")).upper() else "es"]
+    from fx import canal     # los referentes por defecto dependen del PAÍS del canal (us = EE.UU.), no de la marca
+    return DEFECTO["en" if canal.pais(c) == "us" else "es"]
 
 
 def _idioma(c):
-    return _conf(c).get("idioma", "es")
+    from fx import canal
+    return (c.get("estudio") or {}).get("idioma") or canal.idioma(c)
 
 
 def leer():
@@ -239,7 +241,8 @@ MIRAR = {
 
 def mirar_video(v, c):
     """La IA de Google mira el video público de YouTube (sin bajarlo: Google lo lee de YouTube). Gratis hasta 8 h de video por día."""
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    # 11/12: con la clave del ESTUDIO (proyecto aparte) el estudio no le saca cupo a los guiones
+    key = (os.environ.get("GEMINI_API_KEY_ESTUDIO") or os.environ.get("GEMINI_API_KEY") or "").strip()
     if not key or not v.get("id"):
         return None
     url = "https://www.youtube.com/watch?v=" + v["id"]
@@ -468,7 +471,12 @@ def estudiar(c=None, forzar=False):
         from . import guion
         t = TXT[_idioma(c)]
         try:
-            r, modelo = guion._gemini(t["pedido"] % _para_ia(items[:26]), c, sistema=t["sistema"])
+            from fx import ia as fia
+            if fia.claves_estudio():
+                r, modelo = fia.llamar(c, [{"text": t["pedido"] % _para_ia(items[:26])}], sistema=t["sistema"], tipo="texto",
+                                       temperatura=0.4, solo=fia.claves_estudio())
+            else:
+                r, modelo = guion._gemini(t["pedido"] % _para_ia(items[:26]), c, sistema=t["sistema"])
             res["analisis"] = r
             res["modelo"] = modelo
         except Exception as e:
@@ -486,7 +494,18 @@ def estudiar(c=None, forzar=False):
 
 
 def para_el_guion(e=None, c=None):
-    """Bloque de texto para la IA del guion: pista de lo que funciona afuera (solo si tiene menos de 4 días)."""
+    """Bloque para la IA del guion y de las placas: lo que funciona afuera (referentes) + lo que dice nuestro propio público."""
+    afuera = _para_el_guion(e, c)
+    try:
+        from . import pulso
+        propio = pulso.para_el_guion() if _idioma(c or cfg()) == "es" else ""
+    except Exception as ex:
+        log("Pulso: %s" % str(ex)[:100]); propio = ""
+    return "\n\n".join(x for x in (afuera, propio) if x)
+
+
+def _para_el_guion(e=None, c=None):
+    """Pista de lo que funciona afuera (solo si tiene menos de 4 días)."""
     e = e if e is not None else leer()
     a = e.get("analisis") or {}
     if not a or (ahora() - desde_iso(e["fecha"])).total_seconds() > 4 * 86400:

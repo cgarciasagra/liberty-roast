@@ -61,6 +61,28 @@ def _tiempos_reales(mp3, texto, d):
     return vv.tiempos_palabras(texto, [], d)
 
 
+def _pitar(mp3, pal, indices, d):
+    """Tapa con un pip (1 kHz) las palabras indicadas y las tacha en los subtítulos. Devuelve pal con las palabras tachadas.
+    Con márgenes de 60 ms: si la alineación vino estimada, igual tapa la palabra entera."""
+    from vl.insultos import _tachada
+    ventanas = [(max(0.0, pal[i][1] - 0.06), min(d, pal[i][2] + 0.06)) for i in indices if 0 <= i < len(pal)]
+    if not ventanas:
+        return pal
+    cond = "+".join("between(t,%.3f,%.3f)" % v for v in ventanas)
+    tmp = mp3 + ".pip.mp3"
+    try:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-filter_complex",
+                        "[0:a]aresample=48000,volume=enable='%s':volume=0[v];"
+                        "sine=f=1000:sample_rate=48000:d=%.3f,volume=0.9,volume=enable='not(%s)':volume=0[s];"
+                        "[v][s]amix=inputs=2:duration=first:normalize=0" % (cond, d + 0.5, cond),
+                        "-ac", "1", "-b:a", "192k", tmp], check=True, timeout=120)
+        os.replace(tmp, mp3)
+    except Exception as e:
+        log("No pude poner el pip:", str(e)[:150])
+        return pal
+    return [(_tachada(w) if i in indices else w, x, y) for i, (w, x, y) in enumerate(pal)]
+
+
 def grabar(g, rid, c, sin_voz=False):
     """Graba el guion. Devuelve (partes [(mp3, inicio)], palabras [{w,a,b,ajena}], tiempos [(inicio, dur)] por bloque, fin)."""
     from vl import voz as vv, producir as vp
@@ -107,6 +129,8 @@ def grabar(g, rid, c, sin_voz=False):
             d = max(1.0, len(b["voz"].split()) / OBJETIVO_PPS.get(p["idioma"], 3.0))
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", "%.2f" % d, mp3], check=True)
             pal = vv.tiempos_palabras(b["voz"], [], d)
+        if b.get("_pip"):              # 11/12 (dueño): insulto → pip encima de la palabra y tachada en los subtítulos
+            pal = _pitar(mp3, pal, b["_pip"], d)
         partes.append((mp3, t))
         palabras += [{"w": w, "a": round(t + x, 3), "b": round(t + y, 3)} for w, x, y in pal]
         tiempos.append((t, d))
@@ -134,6 +158,10 @@ def _clip_corto(b, rid, i, t, c):
     cl = clips.catalogo()[b["clip"]]
     orig = os.path.join(RAIZ, cl["archivo"])
     dt = duracion(orig)
+    if b.get("tramo"):                       # la idea se pasa ENTERA, en sus tramos naturales (nunca a mitad de frase)
+        r = _tramo(b, rid, i, t, c, cl, orig, dt)
+        if r:
+            return r
     pal = clips.palabras_de(b["clip"]) or []
     if dt <= maximo + 2 or len(pal) < 6:
         return vp._parte_clip(b, rid, i, t)
@@ -185,12 +213,46 @@ def _clip_corto(b, rid, i, t, c):
     d = duracion(mp3)
     sel = [(w, x - a, y - a) for w, x, y in pal[ini:fin_idx + 1]]
     b["texto_parte"] = " ".join(w for w, _, _ in sel)
+    b["_corte"] = [round(a, 3), round(z, 3)]
     try:
         b["_nombrados"] = vp._nombrados(sel, t, d, cl.get("quien", ""))
     except Exception:
         pass
     log("✂️ Clip %s: %.1f s de %.1f s (%s…)" % (b["clip"], d, dt, b["texto_parte"][:60]))
     return mp3, d, [{"w": w, "a": round(t + max(0, x), 3), "b": round(t + min(d, y), 3)} for w, x, y in sel]
+
+
+def _tramo(b, rid, i, t, c, cl, orig, dt):
+    """Un tramo exacto de la cita, o un rango de tramos seguidos que suena de corrido ("1-3"; ver vl.clips.tramos).
+    Deja en b['_corte'] = [a, z] para que el video muestre ESE momento."""
+    from vl import clips
+    tr = clips.tramos(b["clip"], float((c.get("fx") or {}).get("tramo_max_s", 8.5)))
+    r = clips.rango_tramos(b["tramo"])
+    sel_tr = [x for x in tr if r and r[0] <= int(x["n"]) <= r[1]]
+    if not sel_tr:
+        log("⚠️ El clip %s no tiene tramo %s: uso el corte clásico" % (b["clip"], b["tramo"]))
+        return None
+    x = {"texto": " ".join(t["texto"] for t in sel_tr)}
+    a, z = float(sel_tr[0]["a"]), min(dt, float(sel_tr[-1]["z"]))
+    mp3 = os.path.join(SALIDA, "%s-b%02d.mp3" % (rid, i))
+    fundido = "afade=t=in:st=0:d=0.05,afade=t=out:st=%.3f:d=0.12" % max(0, z - a - 0.12)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "%.3f" % a, "-t", "%.3f" % (z - a), "-i", orig,
+                    "-af", "loudnorm=I=-15:TP=-1.5," + fundido, "-ar", "48000", mp3],
+                   check=True, stdin=subprocess.DEVNULL, timeout=120)
+    if mudo(mp3):
+        log("⚠️ El tramo %s del clip %s salió mudo: uso el corte clásico" % (b["tramo"], b["clip"]))
+        return None
+    d = duracion(mp3)
+    sel = [(w, x0 - a, y0 - a) for w, x0, y0 in (clips.palabras_de(b["clip"]) or []) if a <= (x0 + y0) / 2 < z]
+    b["texto_parte"] = " ".join(w for w, _, _ in sel) or x["texto"]
+    b["_corte"] = [round(a, 3), round(z, 3)]
+    try:
+        from vl import producir as vp
+        b["_nombrados"] = vp._nombrados(sel, t, d, cl.get("quien", ""))
+    except Exception:
+        pass
+    log("🎬 Clip %s, tramo %s/%d: %.1f s (%s…)" % (b["clip"], b["tramo"], len(tr), d, b["texto_parte"][:60]))
+    return mp3, d, [{"w": w, "a": round(t + max(0, x0), 3), "b": round(t + min(d, y0), 3)} for w, x0, y0 in sel]
 
 
 def _lufs(mp3):
