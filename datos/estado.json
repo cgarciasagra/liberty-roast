@@ -5060,6 +5060,396 @@
     }
    ],
    "issue": 44
+  },
+  "20261213-140614-mainstream-media-networks-cove": {
+   "id": "20261213-140614-mainstream-media-networks-cove",
+   "estado": "muestra",
+   "creado": "2026-12-13T14:14:03-03:00",
+   "programado": "2026-12-13T14:07:28-03:00",
+   "hora": "14:02",
+   "noticia": {
+    "id": "fx-mainstream-media-networks-covered-up-joe",
+    "titulo": "JD Vance Exposes How The Media Lied About Joe Biden Until July 21, 2024",
+    "fuente": "The Megyn Kelly Show, podcast",
+    "fuentes": [
+     "The Megyn Kelly Show, podcast"
+    ],
+    "link": "",
+    "tema": "Media dishonesty on Joe Biden's mental state"
+   },
+   "guion": {
+    "formato": "pausa_rebate",
+    "estructura": "receipt-smackdown",
+    "fuente_id": "M11",
+    "noticia": null,
+    "tesis": "Mainstream media networks covered up Joe Biden's mental decline for years until party bosses forced him out on July 21, 2024.",
+    "argumentos": [
+     "Legacy media hosts spent years dismissing valid questions about Joe Biden's mental acuity as conspiracy theories.",
+     "Joe Biden dropped out of the 2024 presidential race on July 21, 2024, proving the media only told the truth when ordered to."
+    ],
+    "datos_usados": [
+     "Joe Biden dropped out of the 2024 presidential race on July 21, 2024"
+    ],
+    "personas": [
+     "jd-vance",
+     "joe-biden"
+    ],
+    "beats": [
+     {
+      "visual": "gancho",
+      "voz": "They called it a cheap fake until party bosses said otherwise.",
+      "pantalla": "VANCE: THEY CALLED IT A CHEAP FAKE",
+      "acentos": [
+       "CHEAP FAKE"
+      ],
+      "etiqueta": "RECEIPTS",
+      "actuacion": "smug, direct, conversational",
+      "imagen": {
+       "persona": "joe-biden",
+       "lugar": "empty television studio desk with monitors"
+      }
+     },
+     {
+      "visual": "clip",
+      "clip": "clip-the-megyn-kelly-show-1-20261213-1228-1",
+      "tramo": "1-2",
+      "pantalla": "JD Vance on Megyn Kelly Show",
+      "texto_parte": "We had dinner and, you know, for three weeks the media was honest about Joe Biden and they were honest in the service of cynical politics. They lied for years about Joe Biden's mental acuity and they decided to be honest because they knew that they could force him out of the race.",
+      "_corte": [
+       3.5,
+       18.46
+      ],
+      "_nombrados": [
+       [
+        7.83,
+        "joe-biden"
+       ]
+      ],
+      "voz": "«JD Vance on Megyn Kelly Show»"
+     },
+     {
+      "visual": "frase",
+      "voz": "For years, news anchors looked straight into the camera and swore Joe Biden was sharper than ever.",
+      "pantalla": "SHARP AS A TACK",
+      "acentos": [
+       "SHARPER"
+      ],
+      "actuacion": "mocking, ironic",
+      "imagen": {
+       "persona": "anderson-cooper",
+       "persona2": "joe-biden",
+       "lugar": "dark television newsroom"
+      }
+     },
+     {
+      "visual": "dato",
+      "voz": "Then came July 21, 2024, when the script flipped overnight and Biden dropped out.",
+      "dato": {
+       "valor": "July 21, 2024",
+       "label": "Biden drops out",
+       "fuente": "Official White House announcement"
+      },
+      "actuacion": "deadpan, precise",
+      "imagen": {
+       "escena": "a desk calendar open to a single date with a red circle",
+       "objeto": "desk calendar"
+      }
+     },
+     {
+      "visual": "golpe",
+      "voz": "That wasn't independent journalism. That was just a coordinated palace coup.",
+      "pantalla": "A COORDINATED COUP",
+      "sello": "BUSTED",
+      "actuacion": "sharp, triumphant",
+      "imagen": {
+       "escena": "a wooden gavel resting on a worn podium",
+       "objeto": "wooden gavel"
+      }
+     },
+     {
+      "visual": "cierre",
+      "voz": "Will the media ever apologize for lying to you, or just wait for the next talking point?",
+      "pantalla": "WAITING FOR ORDERS",
+      "actuacion": "teasing, provocative",
+      "imagen": {
+       "persona": "rachel-maddow",
+       "lugar": "empty television broadcast control room"
+      }
+     }
+    ],
+    "portada": {
+     "texto": "THEY LIED FOR YEARS",
+     "acento": "LIED",
+     "arriba": "television studio cameras broadcasting live under bright studio lights",
+     "tachado": "CHEAP FAKES"
+    },
+    "caption": "Mainstream networks called Biden's mental decline a fake—until party bosses forced him out on July 21, 2024.",
+    "hashtags": [
+     "#JDVance",
+     "#MegynKelly",
+     "#JoeBiden",
+     "#MediaBias"
+    ],
+    "titulo_youtube": "JD Vance Exposes How The Media Lied About Joe Biden Until July 21, 2024",
+    "postura": {
+     "puntaje": 9.0,
+     "contra": "Mainstream media anchors and legacy media hosts"
+    },
+    "angulo": {
+     "blanco": "Mainstream media anchors and legacy media hosts",
+     "hecho": "Joe Biden dropped out of the 2024 presidential race on July 21, 2024",
+     "chicana": "They called it cheap fakes until the party bosses told them otherwise.",
+     "tesis": "The media didn't practice journalism; they just executed a coordinated palace coup when told to."
+    },
+    "gancho_b": null,
+    "pos_clip": "arranque",
+    "_v2": true
+   },
+   "estilo": {
+    "formato": "pausa_rebate",
+    "tono": "receipt-smackdown",
+    "motor": "v2",
+    "idea": {
+     "formato": "pausa_rebate",
+     "estructura": "receipt-smackdown",
+     "fuente": "M11",
+     "clip": "clip-the-megyn-kelly-show-1-20261213-128-1",
+     "gancho_voz": "Even the media admits they lied about Biden for years until it suited them.",
+     "gancho_pantalla": "THEY LIED FOR YEARS",
+     "conflicto": "Mainstream media anchors covered up Joe Biden's mental decline until party bosses decided to push him out.",
+     "giro": "Hold on. They spent years calling it cheap fakes before staging a palace coup overnight.",
+     "remate": "That wasn't journalism. That was just a coordinated political hit job.",
+     "por_que_comentan_los_rivales": "Democrats will argue that Biden's exit was a masterclass in putting country over party.",
+     "por_que_comparten_los_propios": "Independents will share it because it proves everything the legacy media reported was a total fabrication.",
+     "datos": [
+      "Joe Biden dropped out of the 2024 presidential race on July 21, 2024"
+     ]
+    },
+    "jefe": {
+     "puntajes": [
+      {
+       "i": 0,
+       "total": 65,
+       "motivo": "The data provided is vague and lacks concrete numbers to fully back the claim against a verifiable source, making it too weak on facts."
+      },
+      {
+       "i": 1,
+       "total": 42,
+       "motivo": "Discarded because backed < 7. The data uses general inflation numbers that do not match the Title IX topic in the argument."
+      },
+      {
+       "i": 2,
+       "total": 45,
+       "motivo": "Discarded because backed < 7. The data is too basic and does not provide specific verification for the Oprah ranch claim."
+      },
+      {
+       "i": 3,
+       "total": 40,
+       "motivo": "Discarded because backed < 7. The data offers an opinion instead of hard verifiable election statistics."
+      },
+      {
+       "i": 4,
+       "total": 84,
+       "motivo": "Strongest idea. Backed by the historical fact of Biden dropping out on July 21, 2024. High edge, excellent trigger for rival comments from Democrats defending the party swap, and undeniable proof of media collusion for our side."
+      }
+     ],
+     "elegida": 4,
+     "gancho_voz_mejorado": "Mainstream networks called Biden's mental decline a cheap fake—until party bosses forced him out on July 21, 2024.",
+     "gancho_pantalla_mejorado": "THEY CALLED IT A CHEAP FAKE",
+     "notas_para_el_guionista": "Use real video clips of legacy media anchors claiming the videos of Biden were 'cheap fakes', immediately cut to the July 21, 2024 announcement. Show President Biden and Kamala Harris on screen when discussing the previous administration. Keep the pace fast, deadpan delivery, and close with the media's total loss of credibility."
+    }
+   },
+   "motor_guion": "gemini-3.5-flash-lite",
+   "voz": "gemini:Alnilam",
+   "tema_visual": "v2",
+   "duracion": 37.99,
+   "potencial": null,
+   "caption": "Mainstream networks called Biden's mental decline a fake—until party bosses forced him out on July 21, 2024.\n\n📰 Source: The Megyn Kelly Show, podcast\n🎧 Audio: The Megyn Kelly Show, podcast · Dec 13, 2026\n\n#JDVance #MegynKelly #JoeBiden #Trump #RoastedByLiberty",
+   "titulo_youtube": "JD Vance Exposes How The Media Lied About Joe Biden Until July 21, 2024",
+   "trial": false,
+   "musica": "energy.mp3",
+   "brazos": [
+    [
+     "formato",
+     "pausa_rebate"
+    ],
+    [
+     "hora",
+     "14:02"
+    ],
+    [
+     "voz",
+     "gemini:Alnilam"
+    ],
+    [
+     "estructura",
+     "receipt-smackdown"
+    ],
+    [
+     "pos_clip",
+     "arranque"
+    ],
+    [
+     "hablante",
+     "figura"
+    ],
+    [
+     "duracion",
+     "medio"
+    ],
+    [
+     "motor",
+     "v2"
+    ]
+   ],
+   "prueba": false,
+   "portada": true,
+   "ranking_clips": [
+    {
+     "id": "clip-the-megyn-kelly-show-3-20261213-1229-1",
+     "puntaje": 13.5,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -0.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 1.5,
+     "quien_tipo": "figura",
+     "quien_nombre": "JD Vance",
+     "linea_ia": 10,
+     "horas": 5.1
+    },
+    {
+     "id": "clip-the-megyn-kelly-show-1-20261213-1228-0",
+     "puntaje": 12.0,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -0.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "JD Vance",
+     "linea_ia": 10,
+     "horas": 5.1
+    },
+    {
+     "id": "clip-the-megyn-kelly-show-3-20261213-1229-0",
+     "puntaje": 12.0,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -0.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "JD Vance",
+     "linea_ia": 10,
+     "horas": 5.1
+    },
+    {
+     "id": "clip-the-megyn-kelly-show-4-20261213-1230-0",
+     "puntaje": 12.0,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -0.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Megyn Kelly",
+     "linea_ia": 10,
+     "horas": 5.1
+    },
+    {
+     "id": "clip-the-megyn-kelly-show-6-20261213-1231-0",
+     "puntaje": 12.0,
+     "elegido": false,
+     "nota": 10.0,
+     "antiguedad": -0.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Megyn Kelly",
+     "linea_ia": 10,
+     "horas": 5.1
+    },
+    {
+     "id": "clip-the-megyn-kelly-show-5-20261213-1230-1",
+     "puntaje": 12.0,
+     "elegido": false,
+     "nota": 9.0,
+     "antiguedad": -0.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 1.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "JD Vance",
+     "linea_ia": 10,
+     "horas": 5.1
+    },
+    {
+     "id": "clip-the-megyn-kelly-show-1-20261213-1228-1",
+     "puntaje": 11.0,
+     "elegido": true,
+     "nota": 9.0,
+     "antiguedad": -0.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "JD Vance",
+     "linea_ia": 10,
+     "horas": 5.1
+    },
+    {
+     "id": "clip-the-megyn-kelly-show-4-20261213-1230-1",
+     "puntaje": 11.0,
+     "elegido": false,
+     "nota": 9.0,
+     "antiguedad": -0.0,
+     "rinde": 0.0,
+     "quien": 1.5,
+     "linea": 0.5,
+     "cruce": 0.0,
+     "variedad": 0.0,
+     "domada": 0.0,
+     "quien_tipo": "figura",
+     "quien_nombre": "Megyn Kelly",
+     "linea_ia": 9,
+     "horas": 5.1
+    }
+   ],
+   "revision_video": {
+    "nota": 10,
+    "problemas": [],
+    "graves": 0,
+    "lo_mejor": "Sharp editing with clear receipts on how the media flipped overnight when ordered by party bosses.",
+    "modelo": "gemini-3.5-flash-lite"
+   },
+   "issue": 48
   }
  },
  "brazos": {
@@ -5132,7 +5522,7 @@
    "medio": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 1,
+    "usos": 2,
     "sembrado": true
    },
    "largo": {
@@ -5247,7 +5637,7 @@
    "gemini:Alnilam": {
     "ok": 0.1361,
     "mal": 0.2639,
-    "usos": 8
+    "usos": 9
    }
   },
   "tema": {
@@ -5281,7 +5671,7 @@
    "14:30": {
     "ok": 1.4176000000000002,
     "mal": 1.9824,
-    "usos": 4
+    "usos": 5
    },
    "20:00": {
     "ok": 1.0705,
@@ -5343,7 +5733,7 @@
    "pausa_rebate": {
     "ok": 0.068,
     "mal": 0.132,
-    "usos": 3
+    "usos": 4
    },
    "refuerzo": {
     "ok": 0.0,
@@ -5420,7 +5810,7 @@
    "v2": {
     "ok": 0.068,
     "mal": 0.132,
-    "usos": 8
+    "usos": 9
    }
   },
   "estructura": {
@@ -5655,7 +6045,7 @@
    "receipt-smackdown": {
     "ok": 4.0,
     "mal": 0.0,
-    "usos": 0,
+    "usos": 1,
     "sembrado": true
    },
    "hearing-grill-perjury": {
@@ -5755,7 +6145,7 @@
    "arranque": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 0
+    "usos": 1
    },
    "medio": {
     "ok": 0.0,
@@ -5772,7 +6162,7 @@
    "figura": {
     "ok": 0.0,
     "mal": 0.0,
-    "usos": 4
+    "usos": 5
    },
    "conductor": {
     "ok": 0.0,
@@ -6928,6 +7318,119 @@
    ],
    "fondo": "foto",
    "issue": 45
+  },
+  "placa-20261213-140216-watch-the-era-of-globali": {
+   "id": "placa-20261213-140216-watch-the-era-of-globali",
+   "estado": "muestra",
+   "creado": "2026-12-13T14:02:25-03:00",
+   "programado": "2026-12-13T14:01:22-03:00",
+   "hora": "14:01",
+   "tipo": "frase",
+   "motor": "gemini-3.5-flash-lite",
+   "placa": {
+    "elegida": 3,
+    "tipo": "frase",
+    "contexto": "El vicepresidente JD Vance sentencia el fin de las políticas globalistas en Florida",
+    "titulo": "American jobs are *coming home*",
+    "opcion_a": "",
+    "opcion_b": "",
+    "valor": "",
+    "etiqueta": "",
+    "izq": {
+     "titulo": "",
+     "valor": ""
+    },
+    "der": {
+     "titulo": "",
+     "valor": ""
+    },
+    "titular": "JD Vance tells G20 business leaders the era of globalism is over",
+    "frase": "Cry harder, *Davos*. American jobs are finally coming home.",
+    "pregunta": "Should America prioritize local manufacturing over globalist trade deals?",
+    "dijo": "Vance",
+    "contra": "Davos",
+    "choque": "critica",
+    "lugar": "Trump National Doral Florida",
+    "disparador": "comentarios de los referentes: que los traten de estúpidos desde Washington y Davos mientras destruyen la industria local",
+    "buscar_imagen": "JD Vance speaking",
+    "caption": "Putting America First means ditching failed globalism and bringing our manufacturing jobs right back home where they belong. \n\nShould America prioritize local manufacturing over globalist trade deals?"
+   },
+   "caption": "Putting America First means ditching failed globalism and bringing our manufacturing jobs right back home where they belong. \n\nShould America prioritize local manufacturing over globalist trade deals?\n\n📰 Source: PBS, India Today, Modern Diplomacy\n\n#Trump #Politics #Democrats #News #RoastedByLiberty",
+   "prueba": false,
+   "noticia": {
+    "id": "070dac0cec",
+    "titulo": "WATCH: 'The era of globalism is over,' Vance tells business leaders in Florida ahead of G20 summit",
+    "fuente": "PBS",
+    "fuentes": [
+     "PBS",
+     "India Today",
+     "Modern Diplomacy",
+     "bdglobaltimes.com",
+     "Al Jazeera",
+     "Daily Sabah",
+     "NDTV",
+     "WSMV",
+     "Western Mass News",
+     "WTOK",
+     "KFYR-TV",
+     "FOX5 Vegas",
+     "wandtv.com",
+     "WJHG",
+     "Alaska's News Source",
+     "WSAZ",
+     "www.fox34.com",
+     "K8 News | Jonesboro, Arkansas",
+     "WDTV 5",
+     "WBAY",
+     "WEAU",
+     "WWNY",
+     "KWCH",
+     "WMTV 15 NEWS",
+     "WILX",
+     "Cleveland 19 News",
+     "WTVG",
+     "WTAP",
+     "KSWO 7News",
+     "WIS News 10",
+     "WCTV",
+     "Valley News Live",
+     "KOLN | Nebraska Local News, Weather, Sports | Lincoln, NE",
+     "KMOV",
+     "Atlanta News First",
+     "WGEM",
+     "CBS News",
+     "The Japan Times",
+     "CNN",
+     "NBC News",
+     "Breitbart"
+    ],
+    "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPLWQ3czNZZU1FWUN2ajRkX2poVG5BeFk3Z3IxX2ZSNERhRHlDVVZqajFPVlZuMTJjUklLTFBvUWpOZG03LWhObms1XzM3MXVtaElHUFRLTTQ0T0pxZHZYVGJTMzRHYWVHSWllUXVhMVRuU3hjeGVKWG9zTkVUNGsxYi1MQ19yaUxlWVNkSzdpd0lFeVU5Z1JINE5CdXpZcThTbnZ0X2doSUQ5WnU1Z1hoR2VjZGNpeFk0VGlRdDBIbm84VXhPT1VzZVhQQWc?oc=5",
+    "tema": "inmigracion"
+   },
+   "brazos": [
+    [
+     "placa_tipo",
+     "frase"
+    ],
+    [
+     "placa_fondo",
+     "foto"
+    ],
+    [
+     "placa_dia",
+     "finde"
+    ],
+    [
+     "tema",
+     "inmigracion"
+    ],
+    [
+     "tema_visual",
+     "diario"
+    ]
+   ],
+   "fondo": "foto",
+   "issue": 47
   }
  },
  "fotos_pedidas": {
