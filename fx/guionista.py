@@ -867,10 +867,84 @@ def pos_clip_real(g):
     return "arranque" if f <= 0.25 else ("medio" if f <= 0.62 else "cierre")
 
 
-def _escribir(c, p, mats, idea, jefe, adn, mem, dur, problemas=None, previo=None):
+# 13/12 (dueño: "si tiene demasiadas órdenes y se confunde, dividilo"): el ÁNGULO se decide ANTES de escribir, por un agente
+# que hace solo eso. El guionista recibe una orden cerrada (a quién le pegamos, con qué hecho, con qué chicana) en vez de
+# tener que deducirla entre cien reglas, y el editor de postura controla que el guion cumpla ESE contrato.
+ESTRATEGA = {
+    "en": ("You are the political strategist of %(n)s. OUR SIDE: %(pub)s RIVALS: %(riv)s\n"
+           "Before anyone writes, decide the ANGLE of this reel idea. You only decide; you do not write the script.\n"
+           "- 'blanco': WHO we hit (a rival, or someone attacking our side). Never our own side, never a neutral bystander.\n"
+           "- 'hecho': the ONE verified fact from the material below that exposes them (copy it exactly; never invent).\n"
+           "- 'chicana': the jab, one line, max 15 words, built on that fact (irony or contradiction, no insults).\n"
+           "- 'tesis': our stance in one sentence.\n"
+           "- 'neutral_si': the specific neutral version the writer must avoid for THIS story (1 line).\n"
+           "If the material offers no honest way to hit a rival (e.g. the story only hurts our side and no fact flips it), set "
+           "\"viable\": false. Return ONLY JSON: {\"viable\": true|false, \"blanco\": \"\", \"hecho\": \"\", "
+           "\"chicana\": \"\", \"tesis\": \"\", \"neutral_si\": \"\", \"motivo\": \"<if not viable>\"}\n\n"
+           "IDEA:\n%(idea)s\n\nMATERIAL OF THIS IDEA:\n%(mat)s"),
+    "es": ("Sos el estratega político de %(n)s. NUESTRO LADO: %(pub)s RIVALES: %(riv)s\n"
+           "Antes de que nadie escriba, decidí el ÁNGULO de esta idea de reel. Solo decidís; no escribís el guion.\n"
+           "- 'blanco': A QUIÉN le pegamos (un rival, o alguien que ataca a los nuestros). Nunca a los nuestros ni a alguien neutral.\n"
+           "- 'hecho': el ÚNICO hecho verificado del material de abajo que lo deja expuesto (copialo tal cual; nunca inventes).\n"
+           "- 'chicana': el golpe, una línea, máximo 15 palabras, armado sobre ese hecho (ironía o contradicción, sin insultos).\n"
+           "- 'tesis': nuestra postura en una oración.\n"
+           "- 'neutral_si': la versión neutral concreta que el guionista tiene que evitar en ESTA historia (1 línea).\n"
+           "Si el material no da una forma honesta de pegarle a un rival (por ejemplo, la noticia solo perjudica a los nuestros y "
+           "ningún hecho la da vuelta), poné \"viable\": false. Devolvé SOLO JSON: {\"viable\": true|false, \"blanco\": \"\", "
+           "\"hecho\": \"\", \"chicana\": \"\", \"tesis\": \"\", \"neutral_si\": \"\", \"motivo\": \"<si no es viable>\"}\n\n"
+           "IDEA:\n%(idea)s\n\nMATERIAL DE ESTA IDEA:\n%(mat)s"),
+}
+
+
+def _material_de_idea(mats, idea):
+    """Solo lo que usa la idea: sus datos, el clip que eligió y la noticia (el estratega no necesita todo el material)."""
+    partes = ["- " + str(d) for d in (idea.get("datos") or [])[:8]]
+    cl = str(idea.get("clip") or "").strip()
+    for m in mats.get("momentos") or []:
+        if cl and cl in (m.get("clip"), m.get("_clip_audio")):
+            partes.append("CLIP (%s): %s" % (m.get("quien") or m.get("fuente") or "", str(m.get("texto") or "")[:1500]))
+            break
+    f = str(idea.get("fuente") or "")
+    mm = re.match(r"N(\d+)", f)
+    if mm and mats.get("noticias"):
+        k = int(mm.group(1)) - 1
+        if 0 <= k < len(mats["noticias"]):
+            n = mats["noticias"][k]
+            partes.append("NOTICIA: %s · %s" % (n.get("titulo", ""), str(n.get("resumen") or "")[:600]))
+    return "\n".join(partes) or "-"
+
+
+def _estratega(c, p, mats, idea):
+    """El contrato de ángulo de la idea (dict), o None si la IA no respondió (se escribe igual, como antes)."""
+    en = p["idioma"] == "en"
+    pr = ESTRATEGA["en" if en else "es"] % {"n": p["nombre"], "pub": p["publico"], "riv": p["rival"],
+                                             "idea": json.dumps(idea, ensure_ascii=False)[:3000], "mat": _material_de_idea(mats, idea)}
+    try:
+        r = ia.json_(c, pr, tipo="rapido", temperatura=0.4)
+        r = r[0] if isinstance(r, tuple) else r
+    except Exception as e:
+        log("Estratega no disponible (%s): el guion se escribe sin contrato de ángulo" % str(e)[:100])
+        return None
+    return r if isinstance(r, dict) else None
+
+
+def _contrato_txt(k, en):
+    if not k:
+        return ""
+    if en:
+        return ("ANGLE ALREADY DECIDED BY THE STRATEGIST (non-negotiable; the whole script serves this):\n"
+                "- We hit: %s\n- With this verified fact: %s\n- The jab: %s\n- Our stance: %s\n- Do NOT write the neutral version: %s"
+                % (k.get("blanco"), k.get("hecho"), k.get("chicana"), k.get("tesis"), k.get("neutral_si")))
+    return ("ÁNGULO YA DECIDIDO POR EL ESTRATEGA (innegociable; todo el guion sirve a esto):\n"
+            "- Le pegamos a: %s\n- Con este hecho verificado: %s\n- La chicana: %s\n- Nuestra postura: %s\n- NO escribas la versión neutral: %s"
+            % (k.get("blanco"), k.get("hecho"), k.get("chicana"), k.get("tesis"), k.get("neutral_si")))
+
+
+def _escribir(c, p, mats, idea, jefe, adn, mem, dur, problemas=None, previo=None, contrato=None):
     en = p["idioma"] == "en"
     lo, hi = dur
-    txt = [RETENCION_EN if en else RETENCION_ES, ""]
+    ct = _contrato_txt(contrato, en)
+    txt = ([ct, ""] if ct else []) + [RETENCION_EN if en else RETENCION_ES, ""]
     if adn:
         txt += [adn, ""]
     if mem:
@@ -893,6 +967,8 @@ def _escribir(c, p, mats, idea, jefe, adn, mem, dur, problemas=None, previo=None
         pos = mats.get("_pos_clip")
         if pos in POS_CLIP:
             txt += ["", (POS_CLIP_EN if en else POS_CLIP)[pos]]
+    if ct:     # se repite al final: lo último que lee el guionista antes de escribir es el ángulo
+        txt += ["", ct]
     txt += ["",
             (FORMATO_GUION_EN if en else FORMATO_GUION_ES).replace("{PPC}", str(PALABRAS_POR_SEG_CITA))]
     if problemas:
@@ -1349,10 +1425,12 @@ POSTURA = {
 }
 
 
-def revision_postura(c, p, g):
+def revision_postura(c, p, g, contrato=None):
     """Lista de problemas (vacía = toma partido). Si la IA no responde, queda el control por frases (_tibio)."""
     en = p["idioma"] == "en"
-    plano = "\n".join("[%s] %s" % (b.get("visual"), b.get("voz") or ("CLIP " + str(b.get("clip")))) for b in g.get("beats", []))
+    plano = (("AGREED ANGLE (the script must hit %s with: %s)\n" if en else "ÁNGULO ACORDADO (el guion tiene que pegarle a %s con: %s)\n")
+             % (contrato.get("blanco"), contrato.get("hecho"))) if contrato and contrato.get("blanco") else ""
+    plano += "\n".join("[%s] %s" % (b.get("visual"), b.get("voz") or ("CLIP " + str(b.get("clip")))) for b in g.get("beats", []))
     plano += "\nCAPTION: " + str(g.get("caption") or "") + "\nTESIS: " + str(g.get("tesis") or "")
     try:
         r = ia.json_(c, POSTURA["en" if en else "es"] % {"n": p["nombre"], "pub": p["publico"], "riv": p["rival"], "g": plano},
@@ -1510,15 +1588,26 @@ def escribir(c, est, forzar_formato=None, prioridad=None):
     if str(idea.get("clip") or "").strip():          # rota y aprende dónde rinde más la cita (arranque / medio / cierre)
         mats["_pos_clip"] = os.environ.get("VL_POS_CLIP") or vl_aprender.elegir(est, "pos_clip", list(POS_CLIP), 0.34)
         log("📍 Posición de la cita en este reel: %s" % mats["_pos_clip"])
-    candidatas = [(idea, 4)] + ([(ideas[otras[0]], 2)] if otras else [])
+    candidatas = [(idea, 4)] + [(ideas[i], 2) for i in otras[:2]]
     problemas, previo, modelo = None, None, m1
+    probadas = 0
     for n_idea, (idea, intentos) in enumerate(candidatas):
+        if probadas >= 2:            # como antes: como mucho 2 ideas escritas (la tercera solo si el estratega descartó una)
+            break
         mats["_formato_idea"] = idea.get("formato")
         if n_idea:
-            log("🔁 La idea elegida no pasó el verificador: pruebo la segunda mejor (%s)" % idea.get("gancho_voz", "")[:100])
+            log("🔁 Paso a la siguiente idea (%s)" % idea.get("gancho_voz", "")[:100])
             problemas, previo = None, None
+        contrato = _estratega(c, p, mats, idea)
+        if contrato is not None and contrato.get("viable") is False:
+            log("🧭 Estratega: la idea no da para pegarle a un rival (%s): se descarta" % str(contrato.get("motivo") or "")[:150])
+            problemas = ["sin ángulo partidario: " + str(contrato.get("motivo") or "")[:150]]
+            continue
+        if contrato:
+            log("🧭 Ángulo: contra %s · %s" % (str(contrato.get("blanco"))[:60], str(contrato.get("chicana"))[:120]))
+        probadas += 1
         for intento in range(intentos):
-            g, modelo = _escribir(c, p, mats, idea, jefe, adn, mem, dur, problemas, previo)
+            g, modelo = _escribir(c, p, mats, idea, jefe, adn, mem, dur, problemas, previo, contrato)
             if not isinstance(g, dict):
                 problemas, previo = ["return a JSON object" if p["idioma"] == "en" else "devolvé un objeto JSON"], g
                 continue
@@ -1527,10 +1616,12 @@ def escribir(c, est, forzar_formato=None, prioridad=None):
                 log("⚠️ Último intento con detalles menores; va igual: %s" % " | ".join(problemas[:2]))
                 problemas = []      # un gancho mejorable o el largo apenas corrido no tumban un reel que pasó los demás controles
             if not problemas:
-                problemas = revision_postura(c, p, g)
+                problemas = revision_postura(c, p, g, contrato)
             if not problemas:
                 problemas = revision_legal(c, p, g, mats)
             if not problemas:
+                if contrato:
+                    g["angulo"] = {k: contrato.get(k) for k in ("blanco", "hecho", "chicana", "tesis")}
                 g["pos_clip"] = pos_clip_real(g)
                 if mats.get("_pos_clip") and g["pos_clip"] and g["pos_clip"] != mats["_pos_clip"]:
                     log("📍 Se pidió la cita en %s y quedó en %s: se aprende de donde quedó" % (mats["_pos_clip"], g["pos_clip"]))

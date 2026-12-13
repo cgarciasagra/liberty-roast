@@ -84,17 +84,51 @@ def _sistema(c):
     return SISTEMA_P_OTRO["en" if per.get("idioma") == "en" else "es"] % {"n": per["nombre"], "pub": per["publico"], "riv": per["rival"]}
 
 
-def _postura(c, p):
+def _postura(c, p, contrato=None):
     """13/12: el mismo editor de postura que los reels (fx/guionista.revision_postura) lee la placa entera."""
     try:
         from fx import canal, guionista
         g = {"beats": [{"visual": k, "voz": str(p.get(k))} for k in ("titulo", "titular", "frase", "contexto", "etiqueta", "valor", "opcion_a", "opcion_b")
                        if p.get(k)] + [{"visual": "pregunta", "voz": str(p.get("pregunta") or "")}],
              "caption": p.get("caption", "")}
-        return guionista.revision_postura(c, canal.persona(c), g)
+        return guionista.revision_postura(c, canal.persona(c), g, contrato)
     except Exception as e:
         log("Postura de la placa no revisada:", str(e)[:150])
         return []
+
+
+# 13/12 (placa de muestra de Roasted: el editor rechazó 3 placas neutrales seguidas): igual que en los reels, el ÁNGULO lo
+# decide un estratega ANTES de escribir (qué noticia, a quién le pegamos, con qué hecho), y la placa se escribe sobre ese contrato.
+ESTRATEGA_P = {
+    "en": ("You are the political strategist of %(n)s. OUR SIDE: %(pub)s RIVALS: %(riv)s\n"
+           "From the news below, pick the ONE where we can hit a rival hardest with a VERIFIED fact from that same news (never invent). "
+           "A story that only hurts our side is skipped unless a fact in it flips it. You only decide; you do not write the post.\n"
+           "Return ONLY JSON: {\"viable\": true|false, \"elegida\": <news number>, \"blanco\": \"<who we hit>\", "
+           "\"hecho\": \"<the exact fact from that news>\", \"chicana\": \"<the jab, max 12 words>\", \"tesis\": \"<our stance, 1 sentence>\", "
+           "\"neutral_si\": \"<the neutral version to avoid>\", \"motivo\": \"<if not viable>\"}\n\nNEWS:\n%(lista)s"),
+    "es": ("Sos el estratega político de %(n)s. NUESTRO LADO: %(pub)s RIVALES: %(riv)s\n"
+           "De las noticias de abajo, elegí LA que permite pegarle más fuerte a un rival con un hecho VERIFICADO de esa misma noticia "
+           "(nunca inventes). Una noticia que solo perjudica a los nuestros se saltea, salvo que un hecho de ella la dé vuelta. "
+           "Solo decidís; no escribís la placa.\n"
+           "Devolvé SOLO JSON: {\"viable\": true|false, \"elegida\": <número de noticia>, \"blanco\": \"<a quién le pegamos>\", "
+           "\"hecho\": \"<el hecho exacto de esa noticia>\", \"chicana\": \"<el golpe, máx 12 palabras>\", \"tesis\": \"<nuestra postura, 1 oración>\", "
+           "\"neutral_si\": \"<la versión neutral a evitar>\", \"motivo\": \"<si no es viable>\"}\n\nNOTICIAS:\n%(lista)s"),
+}
+
+
+def _estratega(c, cands):
+    """El contrato de ángulo de la placa (dict con 'elegida'), o None si la IA no respondió."""
+    try:
+        from fx import canal, ia
+        per = canal.persona(c)
+        lista = "\n".join("[%d] %s · %s" % (i, n["titulo"], str(n.get("resumen") or "-")[:400]) for i, n in enumerate(cands))
+        r = ia.json_(c, ESTRATEGA_P["en" if per.get("idioma") == "en" else "es"] % {
+            "n": per["nombre"], "pub": per["publico"], "riv": per["rival"], "lista": lista}, tipo="rapido", temperatura=0.4)
+        r = r[0] if isinstance(r, tuple) else r
+        return r if isinstance(r, dict) else None
+    except Exception as e:
+        log("Estratega de placa no disponible:", str(e)[:150])
+        return None
 
 
 FORMATO_P = """Devolvé SOLO un JSON:
@@ -244,6 +278,23 @@ def mapa_indignacion(cands, c):
 
 def escribir(est, cands, tipo, c):
     prob, previo = None, None
+    k = _estratega(c, cands)
+    if k is not None and k.get("viable") is False:
+        log("🧭 Estratega: ninguna noticia da para pegarle a un rival ahora (%s)" % str(k.get("motivo") or "")[:150])
+        return plantilla(cands[0]), cands[0], "plantilla"
+    ct = ""
+    if k:
+        try:
+            ke = int(k.get("elegida", 0))
+        except (TypeError, ValueError):
+            ke = 0
+        ke = ke if 0 <= ke < len(cands) else 0
+        log("🧭 Ángulo de la placa: [%d] contra %s · %s" % (ke, str(k.get("blanco"))[:60], str(k.get("chicana"))[:100]))
+        ct = (("ANGLE ALREADY DECIDED (non-negotiable): use news [%d]. We hit: %s. Verified fact: %s. The jab: %s. Our stance: %s. "
+               "Do NOT write the neutral version: %s" if _ingles() else
+               "ÁNGULO YA DECIDIDO (innegociable): usá la noticia [%d]. Le pegamos a: %s. Hecho verificado: %s. La chicana: %s. "
+               "Nuestra postura: %s. NO escribas la versión neutral: %s")
+              % (ke, k.get("blanco"), k.get("hecho"), k.get("chicana"), k.get("tesis"), k.get("neutral_si")))
     for intento in range(3):
         partes = ["NOTICIAS, ordenadas por POTENCIAL (frescura, cuántos diarios la cubren, polémica, lo que está en auge). "
                   "Elegí la que más debate genere empezando por las de arriba: bajá en la lista solo si otra genera claramente más debate:"]
@@ -287,6 +338,8 @@ def escribir(est, cands, tipo, c):
         mapa = mapa_indignacion(cands, c)
         if mapa:
             partes += ["", mapa]
+        if ct:      # el ángulo va primero y último: es lo que el redactor lee antes de escribir
+            partes = [ct, ""] + partes + ["", ct]
         partes += ["", FORMATO_P % tipo]
         if prob:
             partes += ["", "TU PLACA ANTERIOR FUE RECHAZADA. Corregí esto:"] + ["- " + x for x in prob] + [json.dumps(previo, ensure_ascii=False)[:2000]]
@@ -303,7 +356,7 @@ def escribir(est, cands, tipo, c):
         n = cands[i] if 0 <= i < len(cands) else cands[0]
         prob = verificar(p, n, c)
         if not prob:
-            prob = _postura(c, p)
+            prob = _postura(c, p, k)
         if not prob:
             try:   # 11/12 (dueño): un insulto no descarta la placa: va tachado (r**a)
                 from . import insultos
