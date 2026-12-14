@@ -1,0 +1,43 @@
+{
+"id": "meidastouch-0-20261214-073149",
+"fecha": "2026-12-14T07:31:49-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 14, 2026",
+"resumen": "Katie Fang goes on a lengthy rant about missing files from the Epstein archives, weaponizing unverified New York Times reports and old allegations to attack Donald Trump, Todd Blanche, and Steve Bannon.",
+"hablantes": [
+"Katie Fang (Host of Sidebar with Katie Fang on MeidasTouch)"
+],
+"argumentos": [
+{
+"tesis": "Donald Trump and his administration are hiding critical files from the Epstein archives to cover up involvement.",
+"quien": "Katie Fang",
+"postura": "anti_trump",
+"datos_citados": [
+"New York Times report on missing Epstein files"
+]
+}
+],
+"momentos": [
+{
+"inicio": "13:00",
+"fin": "13:25",
+"quien": "Katie Fang",
+"cita": "So on this spreadsheet, on the spreadsheet, these FBI agents reported or excuse me, the FBI produced this spreadsheet and it included an undated and unverified tip about an alleged sexual assault that occurred at a Trump property back in 1987.",
+"tipo": "outrage",
+"tema": "Unverified 1987 tip brought up again",
+"por_que_explota": "It outrages conservatives because legacy media and progressive podcasters constantly dig up ancient, unverified garbage just to smear Trump with zero evidence.",
+"respuesta_posible": "Even the New York Times admits it's unverified, but the left-wing podcast circuit never lets a lack of facts get in the way of a good smear.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 780.0,
+"fin_s": 805.0,
+"clip": "clip-meidastouch-0-20261214-0731-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
