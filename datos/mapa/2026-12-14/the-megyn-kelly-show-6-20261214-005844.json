@@ -1,0 +1,78 @@
+{
+"id": "the-megyn-kelly-show-6-20261214-005844",
+"fecha": "2026-12-14T00:58:44-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 13, 2026",
+"resumen": "Megyn Kelly interviews Vice President J.D. Vance about the new Middle East diplomatic agreement with Iran, addressing intense pushback from neoconservatives, foreign policy hawks, and conservative commentators like Mark Levin and John Podhoretz.",
+"hablantes": [
+"Megyn Kelly",
+"J.D. Vance"
+],
+"argumentos": [
+{
+"tesis": "The Iran diplomatic agreement destroys their nuclear infrastructure and conventional military while lowering energy costs for Americans without getting the US bogged down in a disastrous ground war.",
+"quien": "J.D. Vance",
+"postura": "pro_trump",
+"datos_citados": [
+"Brent Crude is around [lower] per barrel",
+"West Texas Crude is even more low"
+]
+}
+],
+"momentos": [
+{
+"inicio": "07:53",
+"fin": "08:14",
+"quien": "J.D. Vance",
+"cita": "Bueno, hay mucho que responder, pero yo creo que John, lo aprecio, porque John está dando el juego de que me dice que no le importa tanto los precios de la economía de los estadounidenses, no le importa los precios de la gasolina y quiere botas en el suelo",
+"tipo": "domada",
+"tema": "Neocons want boots on the ground",
+"por_que_explota": "It exposes the beltway establishment and neocons for prioritizing endless foreign wars over everyday Americans' gas prices and wallets.",
+"respuesta_posible": "Podhoretz and the neocons would rather bankrupt American families with endless wars than see peace in the Middle East.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 473.0,
+"fin_s": 494.0,
+"clip": "clip-the-megyn-kelly-show-6-20261214-0058-0"
+},
+{
+"inicio": "04:30",
+"fin": "04:52",
+"quien": "J.D. Vance",
+"cita": "Así que, si estás en la posición de endorsar la propaganda iraní, solo cuando se relaciona con este acuerdo de paz, entonces, tal vez, deberías chequearte un poco y preguntar a tus fuentes.",
+"tipo": "jab",
+"tema": "Critics echoing Iranian propaganda",
+"por_que_explota": "It flips the script on Washington hawks, accusing them of inadvertently aligning with Iranian talking points just to attack Trump.",
+"respuesta_posible": "When establishment hawks hate Trump's peace deals so much they start sounding like Tehran.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 270.0,
+"fin_s": 292.0,
+"clip": "clip-the-megyn-kelly-show-6-20261214-0058-1"
+},
+{
+"inicio": "17:18",
+"fin": "17:35",
+"quien": "J.D. Vance",
+"cita": "Y la razón, Megan, la razón por la que neocons son tan más efectivos en política que la gente del otro lado en nuestra coalición es porque juegan el juego. Se decepcionan, hacen sus críticas, y vuelven y viven para luchar otro día.",
+"tipo": "jab",
+"tema": "Why neocons play hardball",
+"por_que_explota": "It calls out infighting on the right and challenges conservative purists who throw tantrums and quit the movement over a single disagreement.",
+"respuesta_posible": "Take notes: the establishment never abandons the fight just because they don't get 100% of their way.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1038.0,
+"fin_s": 1055.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

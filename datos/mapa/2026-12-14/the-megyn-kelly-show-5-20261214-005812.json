@@ -1,0 +1,100 @@
+{
+"id": "the-megyn-kelly-show-5-20261214-005812",
+"fecha": "2026-12-14T00:58:12-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 13, 2026",
+"resumen": "Megyn Kelly interviews Vice President J.D. Vance on his show, discussing media bias against the administration, potential 2028 presidential runs, family life, and the new strategic approach to Iran and Middle East peace deals.",
+"hablantes": [
+{
+"rol": "the host",
+"nombre": "Megyn Kelly"
+},
+{
+"rol": "a guest",
+"nombre": "J.D. Vance"
+}
+],
+"argumentos": [
+{
+"tesis": "The administration's foreign policy has crippled Iran's conventional military and nuclear programs while opening a path for true regional transformation.",
+"quien": "J.D. Vance",
+"postura": "pro_trump",
+"datos_citados": [
+"Sus instalaciones nucleares son destruidas",
+"Su economía está actualmente en shambles"
+]
+}
+],
+"momentos": [
+{
+"inicio": "11:03",
+"fin": "11:11",
+"quien": "a guest",
+"cita": "Sus instalaciones nucleares son destruidas. Eso es simplemente verdad. Su capacidad de enriquecer el uranio, de construir una bomba nuclear completamente destruida.",
+"tipo": "stat",
+"tema": "Destruction of Iranian nuclear capabilities",
+"por_que_explota": "Highlights a major foreign policy win, infuriating left-wing critics who claimed the administration's strategy would fail.",
+"respuesta_posible": "Peace through strength actually works. Deal with it.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 663.0,
+"fin_s": 671.0,
+"clip": "clip-the-megyn-kelly-show-5-20261214-0058-0"
+},
+{
+"inicio": "18:29",
+"fin": "18:37",
+"quien": "a guest",
+"cita": "Hay un montón de reportes de errores en esto y la gente ha dicho, oh, ¿está el Estado de Estados Unidos going to give Iran billions of dollars? No. Y vamos a ser muy, muy claros.",
+"tipo": "domada",
+"tema": "Debunking false claims about funding Iran",
+"por_que_explota": "Shatters the media narrative that the administration is cutting blank checks to hostile regimes.",
+"respuesta_posible": "The media tries to lie about foreign policy every single day, and Vance receipts them instantly.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1109.0,
+"fin_s": 1117.0,
+"clip": "clip-the-megyn-kelly-show-5-20261214-0058-1"
+},
+{
+"inicio": "00:52",
+"fin": "00:59",
+"quien": "the host",
+"cita": "¡Eso es como algo de Provda! ¡Sí! Eso es lo que Pravda habría escrito sobre Stalin.",
+"tipo": "jab",
+"tema": "Legacy media bias and Vogue profile",
+"por_que_explota": "Outrages conservatives by comparing absurd legacy media praise of Democrats to Soviet state propaganda.",
+"respuesta_posible": "Mainstream media doesn't even bother hiding that they're just the PR wing of the DNC anymore.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 52.0,
+"fin_s": 59.0
+},
+{
+"inicio": "01:22",
+"fin": "02:00",
+"quien": "a guest",
+"cita": "Mira, creo que si cuidamos el negocio, la política en el año 2028 se va a resolver... Solo tienes que hacer un buen trabajo en el trabajo que tenemos ahora.",
+"tipo": "confession",
+"tema": "Focusing on the job instead of 2028",
+"por_que_explota": "Reassures our base that the administration is focused on delivering results rather than playing DC political games.",
+"respuesta_posible": "Refreshing to see an administration actually working for the American people instead of obsessing over the next election.",
+"nota": 8,
+"linea": 8,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 82.0,
+"fin_s": 120.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,42 @@
+{
+"id": "the-megyn-kelly-show-7-20261214-005910",
+"fecha": "2026-12-14T00:59:10-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 13, 2026",
+"resumen": "Megyn Kelly interviews J.D. Vance on his book 'Communion', discussing faith, his conversion to Catholicism, political loyalty, and personal reflections on family and grief.",
+"hablantes": [
+"Megyn Kelly",
+"J.D. Vance"
+],
+"argumentos": [
+{
+"tesis": "Sticking with the political coalition despite disagreements is crucial for the movement.",
+"quien": "J.D. Vance",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "00:32",
+"fin": "00:55",
+"quien": "J.D. Vance",
+"cita": "it actually doesn't bother me that Mark Levin is criticizing this deal, even though I think this deal is great for the American people. I'm going to go on the show for the next few days. I'm going to defend it. What would bother me is if Mark Levin said, you know what, the president did something I didn't like and I'm going to go home. I'm not part of this coalition. Screw that guy. I think that's the mistake that way too many people across our political system make.",
+"tipo": "jab",
+"tema": "Political coalition and conservative critics",
+"por_que_explota": "It addresses internal conservative debates and unity, appealing to listeners who follow high-profile commentators like Mark Levin and Trump's agenda.",
+"respuesta_posible": "Unity in the conservative movement isn't about blind agreement, it's about fighting the real enemy together.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 32.0,
+"fin_s": 55.0,
+"clip": "clip-the-megyn-kelly-show-7-20261214-0059-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
