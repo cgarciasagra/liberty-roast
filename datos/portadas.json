@@ -1,160 +1,160 @@
 {
- "fecha": "2026-12-11T10:09:20-03:00",
+ "fecha": "2026-12-14T10:18:37-03:00",
  "brief": {
   "reglas": [
-   "Usar formato horizontal 16:9 con dos rostros gigantes en layout 'versus' o choque (ocupando 50%+ de la miniatura).",
-   "Mantener el texto ultra corto: de 2 a 5 palabras en mayúsculas gruesas (tipo Impact/Bebas), legibles a primer golpe de vista.",
-   "Utilizar alto contraste en el texto: letras blancas o amarillas brillantes con contorno negro o sombra pronunciada.",
-   "Priorizar emociones extremas en los rostros: gravedad/preocupación intensa, burla/mueca o indignación/grito.",
-   "Añadir fondos contrastantes o temáticos saturados (fuego, banderas, gradientes rojo/azul oscuros) que hagan destacar a los personajes.",
-   "Evitar miniaturas verticales de formato Shorts con barras negras a los lados, ya que colapsan el rendimiento en escritorio y TV."
+   "Keep thumbnail text under 5 words so it is instantly readable on mobile screens.",
+   "Use high-contrast text colors like bright white with heavy red or black highlights for key words.",
+   "Use split-screen versus layouts (two faces facing each other or contrasting) to build immediate tension.",
+   "Show extreme emotions on faces like utter shock, disbelief, or intense seriousness.",
+   "Use a clean, high-contrast solid or cinematic gradient background without cluttered details.",
+   "Feature recognizable public figures or media hosts prominently on one side of the frame."
   ],
-  "palabras_max": 5,
+  "palabras_max": 4,
   "color_texto": "#FFFFFF",
-  "color_resalte": "#FFD700",
-  "color_caja": "#000000",
-  "fondo": "#8B0000",
-  "fondo2": "#121212",
-  "emocion": "gravedad intensa y provocación",
+  "color_resalte": "#FF1A1A",
+  "color_caja": "#111111",
+  "fondo": "#1A2536",
+  "fondo2": "#0B0E14",
+  "emocion": "Shocked or deadpan disbelief",
   "layout": "versus",
   "ejemplos_texto": [
-   "HOW TO END THE WAR",
-   "DIRECTED ENERGY WEAPONS",
-   "NO BATHROOMS HERE??",
-   "NIGHTMARE FUEL"
+   "BUSTED",
+   "EXPOSED",
+   "CAUGHT",
+   "TOTAL FAIL"
   ],
   "evitar": [
-   "Formatos verticales 9:16 con barras negras laterales y texto pequeño estilo meme",
-   "Rostros lejanos, de cuerpo entero o con expresiones neutras/inexpresivas",
-   "Titulares largos de más de 6 palabras o fuentes delgadas sin contraste"
+   "Cluttered text over 6 words that nobody can read on a phone",
+   "Low-contrast pastel colors and washed-out backgrounds",
+   "Boring, neutral faces with no clear emotion or context"
   ]
  },
  "muestras": [
   {
    "tipo": "TOP",
-   "x": 32.13,
-   "canal": "Tucker Carlson",
-   "titulo": "Tucker Carlson Interviews Iran’s Foreign Minister Abbas Araghchi",
-   "url": "https://youtu.be/ZNk047sMs04"
-  },
-  {
-   "tipo": "TOP",
-   "x": 7.65,
-   "canal": "The Daily Show",
-   "titulo": "A Bathroomless Ballroom, Rising Interest Rates & Random S**t Called “John Wayne” | The Daily Show",
-   "url": "https://youtu.be/lcw8erRv3U4"
-  },
-  {
-   "tipo": "TOP",
-   "x": 7.35,
+   "x": 13.4,
    "canal": "Tucker Carlson",
    "titulo": "Joe Kent Blows the Whistle on Directed Energy Weapons and Why They’re Targeting His Wife",
    "url": "https://youtu.be/NjbpQD-qT-A"
   },
   {
    "tipo": "TOP",
-   "x": 6.34,
-   "canal": "The Daily Show",
-   "titulo": "AOC Wants a Senate Seat, Trump Wants a Nobel & Paul Anka Wants His Song Title Back | The Daily Show",
-   "url": "https://youtu.be/_Z7bidue5QM"
-  },
-  {
-   "tipo": "TOP",
-   "x": 6.12,
-   "canal": "Ben Shapiro",
-   "titulo": "Mother of a Murder Suspect Punched a Photographer. If You Criticize Her Culture, You GET FIRED.",
-   "url": "https://youtu.be/ObyaTizgmTk"
-  },
-  {
-   "tipo": "TOP",
-   "x": 3.11,
-   "canal": "The Daily Wire",
-   "titulo": "Yeah I’m still calling it John Wayne Airport",
-   "url": "https://youtu.be/jB961vIsMXY"
-  },
-  {
-   "tipo": "TOP",
-   "x": 3.05,
+   "x": 9.89,
    "canal": "Tucker Carlson",
-   "titulo": "Iran's Foreign Minister: We Never Speak to Marco Rubio",
-   "url": "https://youtu.be/qUog3DizlNU"
+   "titulo": "Israeli Journalist Exposes the Jewish Terrorist Network That Infiltrated American Politics",
+   "url": "https://youtu.be/3RmoP8PUl8I"
   },
   {
    "tipo": "TOP",
-   "x": 2.87,
+   "x": 6.13,
+   "canal": "The Daily Show",
+   "titulo": "Honorary FBI Agent Trump Hosts a Hanukkah Party & Kosta Tackles Lobster Salad-Gate | The Daily Show",
+   "url": "https://youtu.be/8xRXalELMMc"
+  },
+  {
+   "tipo": "TOP",
+   "x": 6.02,
+   "canal": "The Young Turks",
+   "titulo": "Tucker Carlson Responds To Cenk's Bombshell Netanyahu Story",
+   "url": "https://youtu.be/W87TW9g7uS4"
+  },
+  {
+   "tipo": "TOP",
+   "x": 3.63,
    "canal": "Brian Tyler Cohen",
-   "titulo": "OMG: Clarence Thomas dissent could lead to TRUMP IMPEACHMENT",
-   "url": "https://youtu.be/w5F5zi1OFEw"
+   "titulo": "BREAKING: HUGE UPDATE on ENDING Citizens United",
+   "url": "https://youtu.be/aoGSftg2EDM"
   },
   {
    "tipo": "TOP",
-   "x": 2.5,
-   "canal": "Brian Tyler Cohen",
-   "titulo": "“Implosion of the DOJ!” Prosecutor drops BOMB on Trump & Todd Blanche",
-   "url": "https://youtu.be/pb0gYjVxcfU"
-  },
-  {
-   "tipo": "TOP",
-   "x": 2.2,
-   "canal": "Brian Tyler Cohen",
-   "titulo": "BREAKING: EXPLOSIVE Epstein files update deals HUGE BLOW to Trump | Another Day",
-   "url": "https://youtu.be/t2X8K7-4kys"
-  },
-  {
-   "tipo": "TOP",
-   "x": 2.13,
+   "x": 3.53,
    "canal": "Ben Shapiro",
-   "titulo": "We Went Inside Mamdani's 'Tax The Rich' Rally. It Was Unreal.",
-   "url": "https://youtu.be/-s_ilzlMBFU"
+   "titulo": "What The New Israeli Prime Minister Means for the War in Iran",
+   "url": "https://youtu.be/ragcPmvw9nA"
   },
   {
    "tipo": "TOP",
-   "x": 2.13,
+   "x": 3.37,
+   "canal": "Brian Tyler Cohen",
+   "titulo": "BREAKING: Blanche & Patel TARGETED in new Epstein Files Act",
+   "url": "https://youtu.be/rhKsR_bCoMY"
+  },
+  {
+   "tipo": "TOP",
+   "x": 3.34,
+   "canal": "The Daily Show",
+   "titulo": "Luxury Advent Calendars & Illiterate AI Toys? Lewis Black on Crappy Holiday Gifts | The Daily Show",
+   "url": "https://youtu.be/QiG675JihkI"
+  },
+  {
+   "tipo": "TOP",
+   "x": 3.28,
    "canal": "The Daily Wire",
-   "titulo": "JD Vance Has a Plan. Knowles Loves It. Shapiro Despises It.",
-   "url": "https://youtu.be/344IbovyCUA"
+   "titulo": "Remembering Nancy Pelosi's 400 Years In Congress",
+   "url": "https://youtu.be/_nP7wR1Xswo"
+  },
+  {
+   "tipo": "TOP",
+   "x": 3.19,
+   "canal": "Ben Shapiro",
+   "titulo": "He Lectured America For Years. Now His Son Is Charged With Attempted Murder.",
+   "url": "https://youtu.be/sR12WiVTQT8"
+  },
+  {
+   "tipo": "TOP",
+   "x": 3.16,
+   "canal": "Brian Tyler Cohen",
+   "titulo": "Civil war ERUPTS as Trump officials go for the THROATS",
+   "url": "https://youtu.be/k1wCWRa5ako"
+  },
+  {
+   "tipo": "TOP",
+   "x": 2.91,
+   "canal": "Megyn Kelly",
+   "titulo": "The Signs About Jennifer Lopez' Malignant Narcissism in Her Ben Affleck Doc",
+   "url": "https://youtu.be/ZBQfxiFitnw"
   },
   {
    "tipo": "FLOP",
-   "x": 0.1,
+   "x": 0.14,
+   "canal": "Megyn Kelly",
+   "titulo": "There are SCANDALOUS Theories Celine Dion May Not Have Real Singing Voice, with Maureen Callahan",
+   "url": "https://youtu.be/HS_DVDAsgcM"
+  },
+  {
+   "tipo": "FLOP",
+   "x": 0.16,
    "canal": "The Daily Show",
-   "titulo": "Five years ago today, the War on Christmas claimed yet another victim: Fox News",
-   "url": "https://youtu.be/gfpJ01YobKM"
+   "titulo": "Forgotten superheroes and sharp knives near children’s hands? RFK Jr.’s cooking show has everything!",
+   "url": "https://youtu.be/PUzQIKHAYFw"
   },
   {
    "tipo": "FLOP",
    "x": 0.17,
    "canal": "Brian Tyler Cohen",
-   "titulo": "Broadcast host DRAGS Trump’s arch",
-   "url": "https://youtu.be/7BwqX75tVCg"
+   "titulo": "WOW: Analyst reveals Trump has LOST 65 favorability points since 202",
+   "url": "https://youtu.be/pwOipjBJzus"
   },
   {
    "tipo": "FLOP",
    "x": 0.21,
+   "canal": "The Daily Show",
+   "titulo": "John Wayne, aka Michael Kosta, explains the importance of renaming everything after John Wayne",
+   "url": "https://youtu.be/EZP1OperVmI"
+  },
+  {
+   "tipo": "FLOP",
+   "x": 0.27,
    "canal": "Brian Tyler Cohen",
-   "titulo": "WTF: Trump says he’s “entitled” to use TikTok settlement money for his vanity projects",
-   "url": "https://youtu.be/47VSkl4rimw"
+   "titulo": "Kash Patel accused of trying to COVER UP a cyber attack",
+   "url": "https://youtu.be/bKTZ2mbKLIc"
   },
   {
    "tipo": "FLOP",
-   "x": 0.34,
-   "canal": "The Daily Wire",
-   "titulo": "They actually think this makes sense",
-   "url": "https://youtu.be/KIXzMGR6tw4"
-  },
-  {
-   "tipo": "FLOP",
-   "x": 0.35,
-   "canal": "Tucker Carlson",
-   "titulo": "“Plans Designed by Mossad…”",
-   "url": "https://youtu.be/7fXC9cG4K_8"
-  },
-  {
-   "tipo": "FLOP",
-   "x": 0.44,
-   "canal": "Tucker Carlson",
-   "titulo": "The Biggest Democrat Lie",
-   "url": "https://youtu.be/7HN0go_CWQA"
+   "x": 0.29,
+   "canal": "Megyn Kelly",
+   "titulo": "The Changes Megyn is Planning For as 2026 Comes to an End and 2027 is Around the Corner",
+   "url": "https://youtu.be/2_wULKLA-eo"
   }
  ]
 }
