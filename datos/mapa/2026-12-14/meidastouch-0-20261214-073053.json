@@ -1,0 +1,59 @@
+{
+"id": "meidastouch-0-20261214-073053",
+"fecha": "2026-12-14T07:30:53-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 14, 2026",
+"resumen": "MeidasTouch hosts attack Donald Trump over his G20 summit in Doral, Florida, criticizing his foreign policy regarding Iran, Saudi Arabia, the Houthis, and foreign chip deals while bringing in administration officials like Marco Rubio and Jared Kushner.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "Trump's foreign policy and G20 hosting are failing and damaging America's global standing.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"45,000 Blackwells"
+]
+}
+],
+"momentos": [
+{
+"inicio": "11:36",
+"fin": "11:43",
+"quien": "the host",
+"cita": "The life that we built, dude, shut up. The American people hate you. We despise the Trumps. Get the hell out of here.",
+"tipo": "outrage",
+"tema": "Host rant against the Trump family",
+"por_que_explota": "Triggers fierce pushback from conservatives who see the left's unhinged personal hatred on full display.",
+"respuesta_posible": "Tell us how you really feel, basement podcaster. The voters already gave their verdict.",
+"nota": 7,
+"linea": 7,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 696.0,
+"fin_s": 703.0,
+"clip": "clip-meidastouch-0-20261214-0730-0"
+},
+{
+"inicio": "07:35",
+"fin": "07:53",
+"quien": "the host",
+"cita": "Donald Trump continues to destroy our economy here in the United States and he just continues to be clown the country.",
+"tipo": "jab",
+"tema": "Trump economic policy and leadership criticism",
+"por_que_explota": "Outrages Trump supporters by using extreme derogatory language against the president and the American economy.",
+"respuesta_posible": "Another day, another meltdown from the MeidasTouch panic room. Keep crying, legends.",
+"nota": 6,
+"linea": 5,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 455.0,
+"fin_s": 473.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

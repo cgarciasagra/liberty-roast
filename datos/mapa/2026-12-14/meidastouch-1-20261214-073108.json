@@ -1,0 +1,45 @@
+{
+"id": "meidastouch-1-20261214-073108",
+"fecha": "2026-12-14T07:31:08-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 14, 2026",
+"resumen": "MeidasTouch hosts attack Donald Trump's foreign policy and trade negotiations with Vietnam, comparing his administration to mobsters, while also criticizing CENTCOM and handling of Iran and Russia.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "Trump uses tariffs like mafia tactics in foreign deals",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"35%",
+"1.5 billones de dólares",
+"919 millones de dólares"
+]
+}
+],
+"momentos": [
+{
+"inicio": "00:40",
+"fin": "01:14",
+"quien": "the host",
+"cita": "Y ahora, el régimen Trump regresó, porque esto es lo que hacen los gangsters, ¿verdad? Esto es lo que hace el mob y la mafia, ¿verdad? Vieron Vietnam por primera vez y luego Vietnam construyó un golf course... Y luego el régimen Trump va de vuelta a Vietnam y dice: Ahora estamos aumentando los tarifos a 35.",
+"tipo": "exaggeration",
+"tema": "Trump trade policy compared to mob",
+"por_que_explota": "Outrages Trump supporters by comparing legitimate trade negotiations and tariffs to mafia extortion.",
+"respuesta_posible": "Calling successful trade negotiations 'mafia tactics' just proves how panicked the left is when America puts first.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 40.0,
+"fin_s": 74.0,
+"clip": "clip-meidastouch-1-20261214-0731-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
