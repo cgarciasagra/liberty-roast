@@ -1,0 +1,143 @@
+{
+ "tema": "Las declaraciones de JD Vance sobre presuntas comunidades de inmigrantes ilegales en Ohio y la respuesta de Whoopi Goldberg en The View",
+ "es_politico": true,
+ "gancho": {
+  "texto": "JD Vance made a claim to Ohio voters yesterday.",
+  "visual": "Primer plano de Whoopi Goldberg hablando con expresión seria y molesta en el set de The View.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Genera intriga inmediata al presentar un choque directo entre una figura política y un rostro conocido de la televisión sobre un supuesto escándalo electoral."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Whoopi Goldberg introduce el tema señalando que JD Vance hizo una afirmación sobre las elecciones en Ohio."
+  },
+  {
+   "seg": 5,
+   "funcion": "prueba",
+   "que_pasa": "Se muestra un clip de archivo de JD Vance en un podio hablando sobre presuntas comunidades ilegales intentando inundar las urnas."
+  },
+  {
+   "seg": 29,
+   "funcion": "remate",
+   "que_pasa": "Whoopi responde de forma sarcástica y tajante, cuestionando sus argumentos y lanzando un comentario sobre la diversidad en Ohio."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 87,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Voz en off de los propios protagonistas del video (Whoopi Goldberg y JD Vance)."
+ },
+ "recursos": [
+  "Clip de programa de televisión (The View)",
+  "Clip de discurso político",
+  "Subtítulos dinámicos",
+  "Gráficos en pantalla"
+ ],
+ "tono": "Indignado, confrontativo y burlón hacia el rival político.",
+ "remate": "Maybe you can go and see if you can work in Somalia.",
+ "que_comentan": "Los usuarios expresan indignación con el sector conservador, acusan de mentirosos a los políticos republicanos, celebran los resultados electorales y rechazan las afirmaciones sobre fraude o inmigración.",
+ "formula": "Mostrar afirmación polémica de un político conservador + contraste inmediato con burla y refutación desde la perspectiva progresista de un talk show.",
+ "por_que_funciono": "Combina la tensión política del momento con la reacción visceral y sarcástica de una personalidad muy reconocida, generando indignación en ambas audiencias y alto nivel de interacción en comentarios.",
+ "chicanas": [
+  {
+   "texto": "What is his— Name one fact!",
+   "autor": "Whoopi Goldberg",
+   "blanco": "JD Vance",
+   "minuto": "0:33",
+   "contexto": "Whoopi reacciona en vivo al discurso de JD Vance pidiéndole que aporte pruebas.",
+   "tipo": "ironia",
+   "por_que_funciona": "Desacredita la afirmación del político exigiendo pruebas de manera teatral y directa."
+  },
+  {
+   "texto": "There are black people in Ohio.",
+   "autor": "Whoopi Goldberg",
+   "blanco": "JD Vance",
+   "minuto": "0:41",
+   "contexto": "Respondiendo a la narrativa sobre comunidades extranjeras en el estado.",
+   "tipo": "ironia",
+   "por_que_funciona": "Usa un golpe de humor seco y obvio para ridiculizar la premisa del discurso opositor."
+  }
+ ],
+ "transcripcion": "[0:00] JD Vance made a claim to Ohio voters yesterday. Take a look. [0:06] I saw a story just in the last couple of days that there are illegal communities of illegal immigrants, Somalis, who are coordinating to flood the polls and drown out your vote. [0:23] Well, I happen to believe that we want American elections to belong to American citizens. [0:30] What? What is his— Name one fact! [0:37] I want to point something out, because maybe JD Vance doesn't know this: there are black people in Ohio. [0:44] A lot. A lot. [0:46] And so, if you're trying to scare the people in Ohio, so that if they see a black person they go, 'Somali!', that's probably not going to work. [0:55] Listen, man, it is a shame that this is where you've taken us. [1:06] But I am thrilled to say that in my heart, I believe the American people are not falling for this BS anymore. [1:12] They're just not going to fall for it. They're just— they're just not going to do it. [1:18] So, you know, when you're looking for a job in two years, I hope you're able to find one. [1:25] Maybe you can go and see if you can work in Somalia.",
+ "afirmaciones": [
+  {
+   "texto": "There are illegal communities of illegal immigrants, Somalis, who are coordinating to flood the polls and drown out your vote.",
+   "quien": "JD Vance",
+   "minuto": "0:06",
+   "dato": "Comunidades ilegales coordinadas para inundar las urnas",
+   "se_puede_contrastar": true,
+   "con_que": "Registros de votantes y juntas electorales del estado de Ohio"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "Las elecciones en Estados Unidos deben pertenecer exclusivamente a los ciudadanos estadounidenses y existen intentos de manipulación externa.",
+   "quien": "JD Vance",
+   "datos_citados": [
+    "Historias recientes sobre comunidades ilegales coordinadas"
+   ]
+  },
+  {
+   "tesis": "Los argumentos sobre inmigrantes arruinando las elecciones son tácticas de miedo falsas que los votantes ya no creen.",
+   "quien": "Whoopi Goldberg",
+   "datos_citados": [
+    "La existencia de población diversa legítima en Ohio"
+   ]
+  }
+ ],
+ "publico": {
+  "que_dispara": "Las declaraciones de JD Vance sobre los votantes y la inmigración en Ohio.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Los espectadores críticos con el sector republicano",
+    "que_los_enoja": "Las mentiras y tácticas de miedo percibidas en el discurso político para deslegitimar procesos electorales",
+    "nivel": 9
+   }
+  ],
+  "que_contestan_los_rivales": "Acusan a la administración y a los políticos conservadores de mentir constantemente, sembrar miedo y recurrir a la corrupción.",
+  "pelea": "Choque entre la narrativa de fraude electoral/inmigración ilegal de la derecha y la defensa de la democracia y rechazo a las 'mentiras' por parte de la audiencia progresista.",
+  "palabras_del_publico": [
+   "It’s a disgrace",
+   "They will lie about anything to keep their jobs",
+   "Instilling FEAR is their primary focus",
+   "They have to cheat to win",
+   "Mr Eyeliner is filled of crap",
+   "LIARS WILL BE HELD ACCOUNTABLE"
+  ],
+  "que_se_compartes": "El clip de la respuesta tajante en el programa y las críticas hacia las declaraciones de figuras conservadoras.",
+  "humor": "Burla hacia la apariencia física y los argumentos desacreditados de los políticos conservadores."
+ },
+ "miniatura": {
+  "texto": "",
+  "palabras": 0,
+  "cara": "Whoopi Goldberg con expresión seria y señalando con el dedo.",
+  "encuadre": "Primer plano centrado en el rostro y la parte superior del cuerpo de Whoopi Goldberg.",
+  "colores": "Tonos azules, blancos y marrones oscuros del estudio de televisión.",
+  "recursos": [
+   "Logo del programa en la esquina superior derecha"
+  ],
+  "por_que_hace_tocar": "Genera curiosidad por ver la confrontación directa y la reacción visceral de una figura pública ante un discurso político polémico."
+ },
+ "id": "g991zEoE3Rc",
+ "canal": "The View",
+ "canal_id": "UCeH6qE4V7n5tVwP7NkdrtJg",
+ "bando": "opositor",
+ "titulo": "Whoopi Goldberg Responds To JD Vance Making Baseless Claim About Ohio Election",
+ "fecha": "2026-11-03T20:51:34Z",
+ "vistas": 749944,
+ "likes": 22528,
+ "comentarios": 1182,
+ "dur": 89,
+ "formato": "corto",
+ "x": 21.28,
+ "x_debate": 1.64,
+ "tipo_medio": "tv",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=g991zEoE3Rc",
+ "analizado": "2026-12-14T07:01:57-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}
