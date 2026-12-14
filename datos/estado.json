@@ -9254,5 +9254,16 @@
   "t": "2026-12-11T06:00:06-03:00"
  },
  "vistos_v4": true,
- "aprendizaje_version": 4
+ "aprendizaje_version": 4,
+ "revision": {
+  "semana": "2026-50",
+  "issue": 49,
+  "creada": "2026-12-13T23:52:36-03:00",
+  "modelo": "gemini-3.7-flash",
+  "aplicada": "2026-12-13T23:52:36-03:00",
+  "nuevas": [
+   "Siempre mencioná al protagonista y el tema o dato concreto en el gancho; nunca abras con frases genéricas o misterio vacío sin especificar el conflicto."
+  ],
+  "borradas": []
+ }
 }
