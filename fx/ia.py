@@ -124,6 +124,21 @@ def video_json(c, url_youtube, prompt, hasta_seg=None):
 
 def claves_estudio():
     """Claves DEDICADAS al estudio (GEMINI_API_KEY_ESTUDIO, _ESTUDIO_2, _ESTUDIO_3). Si hay alguna, el estudio usa SOLO
-    esas y nunca toca las de producción (y la producción nunca toca estas)."""
-    return [k for k in dict.fromkeys((os.environ.get(n) or "").strip() for n in
-                                     ("GEMINI_API_KEY_ESTUDIO", "GEMINI_API_KEY_ESTUDIO_2", "GEMINI_API_KEY_ESTUDIO_3")) if k]
+    esas y nunca toca las de producción (y la producción nunca toca estas).
+    13/12 (dueño): MIENTRAS EL CANAL ESTÁ EN PAUSA (config.json → "pausado": true) las de producción no se usan, así que
+    el estudio (Bendita, archivo, biblioteca) sigue con ellas cuando se le agotan las propias. Al reactivar, vuelven a
+    quedar solo para la producción."""
+    propias = [k for k in dict.fromkeys((os.environ.get(n) or "").strip() for n in
+                                        ("GEMINI_API_KEY_ESTUDIO", "GEMINI_API_KEY_ESTUDIO_2", "GEMINI_API_KEY_ESTUDIO_3")) if k]
+    try:
+        from vl.comun import cfg
+        pausado = bool(cfg().get("pausado"))
+    except Exception:
+        pausado = False
+    if pausado and propias:
+        prod = [k for k in dict.fromkeys((os.environ.get(n) or "").strip() for n in
+                                         ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3")) if k]
+        # 14/12 (dueño: "aprovechá todo desde ya"): en pausa van PRIMERO las de producción (gratis) y la paga del estudio
+        # queda de respaldo, así se estudia todo lo posible gastando lo mínimo.
+        return [k for k in prod if k not in propias] + propias
+    return propias

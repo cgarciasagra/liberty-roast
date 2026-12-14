@@ -13,7 +13,7 @@ habla: "fantino-dice-que-....mp4". El sistema los transcribe solo.
 Por eso: fragmentos cortos, siempre con comentario propio, crédito en pantalla y nunca atribuyendo la frase a una
 persona si no está claro que es ella la que habla (si no, se dice "lo que se dijo en <canal>").
 """
-import os, re, sys, json, glob, base64, subprocess, datetime
+import os, re, sys, json, glob, base64, subprocess, datetime, time
 import requests
 from .comun import RAIZ, cfg, log, norm, slug, ahora, iso, leer_estado, guardar_estado, duracion
 from .criterio import quien_es, bono_quien, ajuste_linea, bono_cruce, ajuste_variedad, recientes, vigente, LINEA_CAMPO as LINEA_PEDIDO   # 12/12: el criterio vive en vl/criterio.py
@@ -616,6 +616,82 @@ def tramos(cid, maximo=8.5, minimo=2.5):
     return out
 
 
+
+# ---------------------------------------------------------------- consultas a YouTube por la API oficial (13/12)
+# YouTube frenó las descargas desde la notebook 5 veces en dos días: cada pasada abría con yt-dlp la lista de ~25 canales
+# y, uno por uno, cada video nuevo, incluidos los directos que todavía no empezaron (127 veces en el registro). La lista y el
+# filtro (¿está al aire?, ¿es viejo?, ¿fuera del horario de TV?) ahora se le preguntan a la YouTube Data API: es la vía
+# oficial, cuesta 1 consulta por canal y no dispara el freno. yt-dlp queda solo para los videos que pasan el filtro.
+# Sin YOUTUBE_API_KEY, o en las fuentes por búsqueda, todo sigue como antes.
+YTAPI = "https://www.googleapis.com/youtube/v3/"
+
+
+def _api_key():
+    return (os.environ.get("YOUTUBE_API_KEY") or "").strip()
+
+
+def _api(recurso, **p):
+    import requests
+    r = requests.get(YTAPI + recurso, params=dict(p, key=_api_key()), timeout=30)
+    r.raise_for_status()
+    return r.json()
+
+
+def _canal_de_url(url):
+    m = re.search(r"youtube\.com/(?:channel/(UC[\w-]{20,})|(@[\w.\-]+))", url or "")
+    if not m:
+        return None                     # fuente por búsqueda: sigue con yt-dlp
+    if m.group(1):
+        return m.group(1)
+    from fx import biblioteca           # resuelve el @usuario una sola vez y lo guarda
+    return biblioteca._id_de(m.group(2)) or None
+
+
+def _api_listar(f, cuantos):
+    """Ids de los últimos videos del canal (subidos y directos), con 1 consulta. None si no se puede usar la API."""
+    if not _api_key():
+        return None
+    cid = _canal_de_url(f.get("url"))
+    if not cid:
+        return None
+    j = _api("playlistItems", part="contentDetails", playlistId="UU" + cid[2:], maxResults=min(50, int(cuantos)))
+    return [it["contentDetails"]["videoId"] for it in j.get("items", []) if it.get("contentDetails", {}).get("videoId")]
+
+
+def _ts(iso8601):
+    try:
+        return datetime.datetime.fromisoformat(str(iso8601).replace("Z", "+00:00")).timestamp()
+    except Exception:
+        return 0
+
+
+def _dur_iso(x):
+    m = re.match(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", x or "")
+    return sum(int(v or 0) * k for v, k in zip(m.groups(), (86400, 3600, 60, 1))) if m else 0
+
+
+def _api_filtro(ids, f, C):
+    """{id: 'ok' | 'esperar' | 'descartar'} para hasta 50 videos, con 1 consulta.
+    esperar = al aire o programado (no se marca visto y NO se vuelve a abrir con yt-dlp hasta que termine)."""
+    out = {}
+    if not ids or not _api_key():
+        return out
+    j = _api("videos", part="snippet,contentDetails,liveStreamingDetails", id=",".join(ids[:50]))
+    for v in j.get("items", []):
+        sn, ls = v.get("snippet") or {}, v.get("liveStreamingDetails") or {}
+        if sn.get("liveBroadcastContent") in ("live", "upcoming") or (ls and not ls.get("actualEndTime")):
+            out[v["id"]] = "esperar"; continue
+        ts = _ts(ls.get("actualStartTime") or sn.get("publishedAt"))
+        if ts and time.time() - ts > float(C.get("horas", 48)) * 3600:
+            out[v["id"]] = "descartar"; continue
+        if es_tv(f) and not f.get("sin_horario_tv") and ts and not en_horario_tv({"timestamp": ts}):
+            out[v["id"]] = "descartar"; continue
+        if _dur_iso((v.get("contentDetails") or {}).get("duration")) > 7 * 3600:
+            out[v["id"]] = "descartar"; continue
+        out[v["id"]] = "ok"
+    return out
+
+
 def buscar_nuevos(c=None, maximo=1, presupuesto_seg=300):
     """Revisa los canales y deja listos hasta 'maximo' clips nuevos. Nunca rompe la producción si falla."""
     import time
@@ -653,15 +729,29 @@ def buscar_nuevos(c=None, maximo=1, presupuesto_seg=300):
         # se revisa todo lo que entra en el tiempo y se guardan TODOS los buenos (hasta 3): el ranking elige después el mejor
         if nuevos >= tope or time.time() - t0 > presupuesto_seg:
             break
+        cuantos = 10 if es_tv(f) else 4       # los canales de TV suben muchos cortes por noche
+        ids = None
         try:
-            cuantos = 10 if es_tv(f) else 4       # los canales de TV suben muchos cortes por noche
-            lista = json.loads(_ytdlp(["--flat-playlist", "--playlist-end", str(cuantos), "-J", f["url"]], 90))
+            ids = _api_listar(f, cuantos)          # 13/12: por la API oficial (no cuenta para el freno de YouTube)
         except Exception as e:
-            log("Clips: no pude leer %s (%s)" % (f["nombre"], str(e)[:120])); continue
-        for e in (lista.get("entries") or [])[:cuantos]:
-            vid = e.get("id")
-            if not vid or vid in vistos:
-                continue
+            log("Clips: la API de YouTube no respondió para %s (%s): uso yt-dlp" % (f["nombre"], str(e)[:100]))
+        if ids is None:
+            try:
+                lista = json.loads(_ytdlp(["--flat-playlist", "--playlist-end", str(cuantos), "-J", f["url"]], 90))
+                ids = [e.get("id") for e in (lista.get("entries") or [])[:cuantos]]
+            except Exception as e:
+                log("Clips: no pude leer %s (%s)" % (f["nombre"], str(e)[:120])); continue
+        ids = [x for x in ids[:cuantos] if x and x not in vistos]
+        try:
+            filtro = _api_filtro(ids, f, C)
+        except Exception as e:
+            filtro = {}
+            log("Clips: sin filtro de la API para %s (%s)" % (f["nombre"], str(e)[:100]))
+        for vid in ids:
+            if filtro.get(vid) == "esperar":
+                continue                      # al aire o programado: ni se abre (antes se consultaba en cada pasada)
+            if filtro.get(vid) == "descartar":
+                vistos.add(vid); continue     # viejo, fuera del horario de TV o demasiado largo: ya se sabe sin abrirlo
             url = "https://www.youtube.com/watch?v=" + vid
             try:
                 meta = json.loads(_ytdlp(["-J", "--skip-download", url], 90))

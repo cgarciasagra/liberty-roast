@@ -508,7 +508,29 @@ def pendientes(c=None):
         except Exception:
             desde = None
         return 0 if desde and time.time() - desde < DVR_HORAS * 3600 else 1
-    out.sort(key=urgente)          # sort estable: dentro de cada grupo se mantiene el orden por calidad
+    # 13/12 (dueño): primero los que eligió la selección de la noche (vl/casting.py): no se gastan descargas en fragmentos
+    # que no se van a usar. Después, los que están por salir de la ventana del directo.
+    try:
+        from .casting import para_el_episodio
+        elegidos = {e.get("id") for e in para_el_episodio()}
+    except Exception:
+        elegidos = set()
+    # 14/12 (dueño): los que llevan más de 'radio_video_horas' (48 h) desde que salieron al aire y siguen sin video no se
+    # buscan más: cada búsqueda inútil suma consultas a YouTube y ayuda a que frene la notebook. No se borran: el audio
+    # y lo que se dijo quedan para el archivo. Los elegidos por la selección de la noche se buscan igual.
+    tope_h = float(((c.get("clips") or {}).get("radio_video_horas")) or 48)
+
+    def vencido(x):
+        try:
+            desde = hora_aire(x[0], x[1])[0]
+        except Exception:
+            return False
+        return bool(desde) and time.time() - desde > tope_h * 3600
+    antes = len(out)
+    out = [x for x in out if x[0] in elegidos or not vencido(x)]
+    if antes > len(out):
+        log("Radio con video: %d clip(s) con más de %d h sin video quedan para el archivo (no se buscan más)." % (antes - len(out), tope_h))
+    out.sort(key=lambda x: (0 if x[0] in elegidos else 1, urgente(x)))   # sort estable: dentro de cada grupo, por calidad
     return out
 
 

@@ -209,6 +209,17 @@ def material(c, est, prioridad=None):
             mats["hemeroteca"], mats["dichos_antes"] = "", []
             log("Hemeroteca no disponible:", str(ex)[:100])
     mats["hechos"] = list((c.get("ia") or {}).get("hechos_historicos") or []) + list((c.get("fx") or {}).get("hechos_extra") or [])
+    # 13/12 (dueño: "dejá de poner en todos los videos lo de la inflación"): los datos del día y los hechos históricos
+    # llegaban SIEMPRE y primero, fuera cual fuera el tema, y la IA los usaba de comodín. Ahora llegan solo si tocan el
+    # tema del material y si no salieron en los últimos reels.
+    try:
+        _tm = " ".join(str(m.get("tema") or "") + " " + str(m.get("cita") or "")[:200] for m in mats["momentos"][:12]) + " " + \
+            " ".join(str(n.get("titulo") or "") + " " + str(n.get("resumen") or "")[:200] for n in mats["noticias"][:6])
+        if prioridad:
+            _tm += " " + str(prioridad.get("titulo") or "") + " " + str(prioridad.get("resumen") or "")
+        mats["datos"], mats["hechos"] = datos_pertinentes(mats.get("datos") or [], _tm), datos_pertinentes(mats["hechos"], _tm)
+    except Exception as ex:
+        log("Filtro de datos pertinentes no aplicado:", str(ex)[:100])
     mats["trampas"] = list(p.get("trampas") or [])
     try:
         from . import biblioteca
@@ -234,6 +245,63 @@ def material(c, est, prioridad=None):
         mats["momentos"] = [m for m in mats["momentos"] if co and m.get("clip") == co]
         mats["prioridad"] = prioridad
     return mats
+
+
+# 13/12: un dato del día o un hecho histórico entra al guion solo si es del MISMO tema que el material
+# (grupos de palabras) y si no se usó en los últimos reels (memoria). Así deja de aparecer la inflación en todos.
+_GRUPOS_DATO = [
+    ("dolar", r"d[oó]lar|cepo|brecha|devalu|cambiari|blue|mep"),
+    ("inflacion", r"inflaci|precios|emisi[oó]n|maquinita|indec"),
+    ("riesgo", r"riesgo pa[ií]s|bonos|deuda|fmi|mercados"),
+    ("pobreza", r"pobreza|indigencia|\buca\b|salvia"),
+    ("vialidad", r"vialidad|tobillera|inhabilitaci"),
+    ("lopez", r"jos[eé] l[oó]pez|bolsos|convento"),
+    ("boudou", r"boudou|ciccone"),
+    ("once", r"\bonce\b|de vido|jaime|trenes|ferroc"),
+    ("baez", r"b[aá]ez|ruta del dinero|hotesur|los sauces"),
+    ("vacunatorio", r"vacunatorio|vacuna|gin[eé]s"),
+    ("olivos", r"olivos|fabiola|cumplea[nñ]os"),
+    ("cgt", r"\bcgt\b|paro general|gremio|sindica"),
+]
+
+
+def _grupos(texto):
+    t = norm(texto)
+    return {k for k, rx in _GRUPOS_DATO if re.search(rx, t)}
+
+
+def _numeros_recientes(n=5):
+    try:
+        recientes = (memoria.leer().get("reels") or [])[-n:] if hasattr(memoria, "leer") else []
+    except Exception:
+        recientes = []
+    if not recientes:
+        try:
+            recientes = (json.load(open(os.path.join(RAIZ, "datos", "memoria.json"), encoding="utf-8")).get("reels") or [])[-n:]
+        except Exception:
+            recientes = []
+    nums = set()
+    for r in recientes:
+        for d in r.get("datos") or []:
+            nums |= {x for x in re.findall(r"\d+(?:[.,]\d+)?", str(d)) if len(x.replace(".", "").replace(",", "")) >= 2}
+    return {x for x in nums if not re.fullmatch(r"(19|20)\d\d", x)}      # los años no son datos
+
+
+def datos_pertinentes(lineas, temas, n_recientes=5):
+    """Deja solo los datos/hechos del mismo tema que el material y que no salieron en los últimos n reels."""
+    g_tema = _grupos(temas)
+    usados = _numeros_recientes(n_recientes)
+    out = []
+    for x in lineas:
+        g = _grupos(x)
+        if g and not (g & g_tema):
+            continue                     # dato de otro tema: no se ofrece
+        nums = {y for y in re.findall(r"\d+(?:[.,]\d+)?", x) if len(y.replace(".", "").replace(",", "")) >= 2
+                and not re.fullmatch(r"(19|20)\d\d", y)}
+        if nums and nums & usados and not re.search(r"\bhoy\b", norm(x)):
+            continue                     # ya salió en los últimos reels: se descansa
+        out.append(x)
+    return out
 
 
 def _bloque_material(m, idioma):

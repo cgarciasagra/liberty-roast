@@ -118,6 +118,48 @@ def leer():
     return leer_json(ARCHIVO, {})
 
 
+# ---------------------------------------------------------------- filtro político (13/12, dueño)
+# El estudio tomaba CUALQUIER video que superara el promedio de su canal: así entraron Marta Fort, el Clan Puccio,
+# el chori más largo y The Office como "lo que funciona". De cada referente se aprende SOLO de lo político.
+def _rx(palabras):
+    return re.compile(r"\b(" + "|".join(re.escape(w).replace(r"\ ", r"\s+") for w in palabras) + r")\b")
+
+
+# Fuertes: con una alcanza (nombres propios, partidos, causas, organismos, economía). Una frase va entre | |.
+_FUERTES = _rx([w.strip() for w in """
+milei|karina|adorni|caputo|bullrich|pettovello|sturzenegger|petri|francos|santilli|espert|lemoine|villarruel|menem|
+cristina|kirchner|kirchnerismo|kirchnerista|kirchneristas|kicillof|massa|alberto fernandez|maximo kirchner|grabois|moyano|bregman|
+macri|larreta|lousteau|schiaretti|llaryora|pullaro|kueider|insaurralde|mayra mendoza|quintela|
+peronismo|peronista|peronistas|libertario|libertarios|libertaria|la libertad avanza|casta|oposicion|oficialismo|kukas|kuka|zurdos|
+militancia|militantes|militante|pauta|periodismo|periodista|periodistas|bonaerense|
+duggan|feinmann|majul|trebucq|viale|cristina perez|laje|rial|navarro|rosemblat|novaresio|di marco|lanata|
+
+diputado|diputada|diputados|senado|senador|senadora|congreso|legislatura|gobernador|gobernadora|intendente|
+jefe de gabinete|vocero|eleccion|elecciones|electoral|boleta|candidato|candidata|
+cgt|cta|ate|uom|camioneros|gremio|gremios|sindicato|sindical|piqueteros|planes sociales|
+inflacion|indec|dolar|riesgo pais|fmi|deuda|bonos|reservas|bcra|banco central|presupuesto|motosierra|
+jubilados|jubilacion|jubilaciones|pami|anses|subsidios|impuestos|retenciones|salarios|pobreza|desempleo|
+fiscal|fiscalia|juez|jueza|condena|condenada|tobillera|hotesur|vialidad|cuadernos|corrupcion|coimas|dnu|decreto|veto|
+universidades|docentes|pruebas aprender|ministerio de|fuerzas armadas|defensa nacional|geopolitica|militar
+""".replace("\n", "").split("|") if w.strip()])
+# Débiles: hacen falta dos, y ninguna palabra de deporte o espectáculo ("el presidente entregó la copa" no es política).
+_DEBILES = _rx("presidente presidenta gobierno ministro ministra policia marcha protesta paro ley reforma ajuste".split())
+_NO_POLITICA = _rx([w.strip() for w in """
+futbol|futbolista|river|boca|torneo|copa|final del|polo|hinchas|estadio|seleccion|mundial|gol|
+show|recital|banda|cantante|festival|actor|actriz|serie|pelicula|novela|reality|gran hermano|bailando|
+gastronomia|receta|chef|moda|horoscopo|influencer|tiktoker|streamer
+""".replace("\n", "").split("|") if w.strip()])
+
+
+def es_politico(v):
+    """True si el video o el posteo trata de política, economía o justicia (solo con el título y la descripción).
+    Una palabra fuerte alcanza; si solo hay palabras débiles hacen falta dos y nada de deporte ni espectáculos."""
+    texto = norm(" ".join(str(v.get(k) or "") for k in ("titulo", "descripcion", "caption")))
+    if _FUERTES.search(texto):
+        return True
+    return len(set(_DEBILES.findall(texto))) >= 2 and not _NO_POLITICA.search(texto)
+
+
 # ---------------------------------------------------------------- YouTube
 def _feed(cid):
     r = requests.get(termometro.YT_RSS % cid, headers=noticias.UA, timeout=25)
@@ -164,7 +206,8 @@ def youtube(c, estado, todos=None):
             estado[nombre] = "pocos videos"
             continue
         med = statistics.median(v["vistas"] for v in maduros) or 1
-        recientes = [v for v in maduros if (h - desde_iso(v["fecha"].replace("Z", "+00:00"))).total_seconds() < 8 * 86400]
+        recientes = [v for v in maduros if (h - desde_iso(v["fecha"].replace("Z", "+00:00"))).total_seconds() < 8 * 86400
+                     and es_politico(v)]     # 13/12: el promedio del canal se mide con todo, pero se aprende solo de lo político
         n = 0
         if todos is not None:
             todos += [dict(v, canal=nombre, bando=bando, red="youtube", x_promedio=round(v["vistas"] / med, 1),
@@ -336,7 +379,7 @@ def instagram(c, estado):
                 if (ahora() - desde_iso(m["timestamp"].replace("+0000", "+00:00"))).total_seconds() > 8 * 86400:
                     continue
                 x = e / med
-                if x >= 1.8:
+                if x >= 1.8 and es_politico({"caption": m.get("caption")}):   # 13/12: nada de deportes ni espectáculos
                     out.append({"red": "instagram", "canal": "@" + user, "bando": bando, "titulo": (m.get("caption") or "")[:220],
                                 "likes": m["like_count"], "comentarios": m.get("comments_count", 0),
                                 "polemica": round(m.get("comments_count", 0) / max(1, m["like_count"]), 3),
@@ -459,6 +502,7 @@ def estudiar(c=None, forzar=False):
     todos = []
     yt = youtube(c, estado, todos)
     con_comentarios, mas_debatidos = comentarios_yt(yt, todos)
+    mas_debatidos = [v for v in mas_debatidos if es_politico(v)]
     for v in mas_debatidos:   # videos que no rindieron en vistas pero explotaron en comentarios: también enseñan
         v["x_promedio"] = max(v.get("x_promedio") or 1.0, 1.0)
         yt.append(v)

@@ -401,10 +401,17 @@ def escribir(est, cands, tipo, c):
             _dh = datos_hoy.lineas()
         except Exception:
             _dh = []
+        _hh = list(c["ia"].get("hechos_historicos") or [])
+        try:   # 13/12 (dueño): datos y hechos solo si son del tema de las noticias de este pedido y no se usaron hace poco
+            from fx.guionista import datos_pertinentes
+            _tm = "\n".join(str(x) for x in partes)
+            _dh, _hh = datos_pertinentes(_dh, _tm), datos_pertinentes(_hh, _tm)
+        except Exception as e:
+            log("Placas: filtro de datos pertinentes no aplicado:", str(e)[:100])
         if _dh:
             partes += ["", "DATOS OFICIALES DEL DÍA (verificados; si usás números, que sean exactos de acá):"] + ["- " + x for x in _dh]
-        if c["ia"].get("hechos_historicos"):
-            partes += ["", "HECHOS HISTÓRICOS VERIFICADOS (para marcar contradicciones; usalos tal cual):"] + ["- " + h for h in c["ia"]["hechos_historicos"]]
+        if _hh:
+            partes += ["", "HECHOS HISTÓRICOS VERIFICADOS (para marcar contradicciones; usalos tal cual):"] + ["- " + h for h in _hh]
         from . import termometro
         tm = termometro.para_el_guion()
         if tm:
@@ -828,11 +835,16 @@ def producir(prueba=False, muestra=False, ya=False):
         if ya:      # 12/12 (dueño): "publicala ahora para probar": sale en 10 minutos, con el aviso de siempre
             dt = (ahora() + datetime.timedelta(minutes=10)).replace(second=0, microsecond=0)
             hora = dt.strftime("%H:%M")
-        ocupados = {x["programado"][:16] for x in est["placas"].values()}
+        from . import agenda as _ag
+        # 13/12 (dueño: "si la rechazo, que vuelva a generar hasta 3"): una placa descartada (o fallida, o de muestra) ya
+        # no ocupa su horario, igual que en vl/agenda.placa_falta; con 3 rechazos ese horario se da por perdido.
+        ocupados = {x["programado"][:16] for x in est["placas"].values()
+                    if x.get("estado") not in ("descartado", "borrado", "error", "muestra")}
         for h in ([] if ya else P.get("horarios", [])):
             hh, mm = map(int, h.split(":"))
             d = ahora().replace(hour=hh, minute=mm, second=0, microsecond=0)
-            if ahora() + datetime.timedelta(minutes=20) <= d <= ahora() + datetime.timedelta(hours=3) and iso(d)[:16] not in ocupados:
+            if ahora() + datetime.timedelta(minutes=20) <= d <= ahora() + datetime.timedelta(hours=3) and iso(d)[:16] not in ocupados \
+                    and _ag.rechazos_placa(est, d) < _ag.MAX_RECHAZOS_PLACA:
                 hora, dt = h, d; break
         if not hora and not ya:    # 13/12: la placa que GitHub dejó pasar (arrancó tarde) se recupera y sale en 10 minutos
             try:
