@@ -1,31 +1,95 @@
 {
- "fecha": "2026-12-14T14:13:18-03:00",
+ "fecha": "2026-12-14T19:51:28-03:00",
  "fuentes": {
   "Fox News": "pocos videos",
-  "Ben Shapiro": "15 videos, 0 destacados",
-  "The Daily Wire": "15 videos, 0 destacados",
-  "Megyn Kelly": "13 videos, 0 destacados",
-  "Tucker Carlson": "15 videos, 0 destacados",
+  "Ben Shapiro": "8 videos, 0 destacados",
+  "The Daily Wire": "14 videos, 0 destacados",
+  "Megyn Kelly": "pocos videos",
+  "Tucker Carlson": "13 videos, 0 destacados",
   "CNN": "pocos videos",
   "MSNBC": "pocos videos",
-  "MeidasTouch": "8 videos, 0 destacados",
-  "Brian Tyler Cohen": "13 videos, 0 destacados",
-  "The Young Turks": "13 videos, 0 destacados",
-  "The Daily Show": "14 videos, 0 destacados",
-  "@foxnews": "12634160 seguidores, 0 destacados",
-  "@megynkelly": "1981505 seguidores, 0 destacados",
-  "@tuckercarlson": "6471077 seguidores, 0 destacados",
-  "@whitehouse": "12748714 seguidores, 0 destacados",
-  "@cnn": "24348289 seguidores, 0 destacados",
-  "@meidastouch": "1867593 seguidores, 0 destacados",
-  "@briantylercohen": "929823 seguidores, 0 destacados",
-  "@gavinnewsom": "4135062 seguidores, 0 destacados"
+  "MeidasTouch": "6 videos, 0 destacados",
+  "Brian Tyler Cohen": "7 videos, 0 destacados",
+  "The Young Turks": "10 videos, 0 destacados",
+  "The Daily Show": "12 videos, 0 destacados",
+  "@foxnews": "12635001 seguidores, 1 destacados",
+  "@megynkelly": "1981560 seguidores, 0 destacados",
+  "@tuckercarlson": "6471070 seguidores, 0 destacados",
+  "@whitehouse": "12750313 seguidores, 0 destacados",
+  "@cnn": "24350443 seguidores, 0 destacados",
+  "@meidastouch": "1867886 seguidores, 0 destacados",
+  "@briantylercohen": "929966 seguidores, 0 destacados",
+  "@gavinnewsom": "4134958 seguidores, 0 destacados"
  },
  "con_comentarios": false,
- "destacados": [],
+ "destacados": [
+  {
+   "red": "instagram",
+   "canal": "@foxnews",
+   "bando": "afines",
+   "titulo": "JUST IN: President Trump hosts world leaders at Trump National Doral Miami for a historic G20 Summit.\n\nU.S. Chief of Protocol Monica Crowley greeted heads of state on the red carpet during the traditional welcome ceremon",
+   "x_promedio": 5.1,
+   "x_debate": null,
+   "vistas": null,
+   "likes": 27443,
+   "comentarios": 2128,
+   "polemica": 0.078,
+   "url": "https://www.instagram.com/p/Dg75IWethgw/",
+   "visto": null
+  }
+ ],
  "convergencias": [],
  "titulos": {
   "n": 0,
   "rasgos": []
- }
+ },
+ "analisis": {
+  "temas_que_funcionan": [
+   {
+    "tema": "Trump como anfitrión de líderes mundiales en propiedades propias",
+    "bando": "afines",
+    "por_que": "Genera alto interés visual y debate sobre diplomacia, estatus internacional y el uso de sedes privadas para cumbres globales."
+   }
+  ],
+  "ganchos_que_funcionan": [
+   "JUST IN: President Trump hosts world leaders...",
+   "Uso de encabezados de última hora con locaciones emblemáticas y figuras diplomáticas reconocibles."
+  ],
+  "indignacion": [
+   {
+    "tema": "Cumbres internacionales organizadas en propiedades comerciales de Trump",
+    "nivel": 7,
+    "quien_se_enoja": "opositores",
+    "que_los_enoja": "Críticas éticas y de conflicto de interés por el uso de sedes comerciales privadas para eventos oficiales de Estado.",
+    "palabras_del_publico": [
+     "emoluments clause",
+     "taxpayer dollars",
+     "self-promotion"
+    ]
+   }
+  ],
+  "como_usarlo": [
+   "Publicar contrastes visuales entre reuniones formales de líderes extranjeros y declaraciones previas de críticos de medios.",
+   "Destacar datos verificables de asistencia diplomática y el despliegue protocolar oficial para detonar debate en los comentarios.",
+   "Plantear preguntas directas a la audiencia sobre diplomacia tradicional versus el estilo de eventos internacionales de alto perfil."
+  ],
+  "evitar": [
+   "Afirmaciones no verificadas sobre acuerdos diplomáticos fuera de reportes oficiales.",
+   "Exageraciones sobre reacciones de líderes internacionales que no estén documentadas en video o comunicados."
+  ],
+  "por_formato": {
+   "placa": {
+    "ganchos": [
+     "JUST IN: titular directo con fotografía de alfombra roja y bienvenida oficial."
+    ],
+    "chicanas": [
+     "Contraste entre las advertencias de aislamiento diplomático y la presencia física de mandatarios mundiales."
+    ],
+    "que_genera_comentarios": [
+     "El uso de Trump National Doral como sede oficial y la cobertura de figuras clave de protocolo."
+    ]
+   }
+  }
+ },
+ "modelo": "gemini-3.7-flash"
 }
