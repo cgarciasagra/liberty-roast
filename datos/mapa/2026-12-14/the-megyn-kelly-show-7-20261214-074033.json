@@ -1,0 +1,44 @@
+{
+"id": "the-megyn-kelly-show-7-20261214-074033",
+"fecha": "2026-12-14T07:40:33-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 13, 2026",
+"resumen": "Megyn Kelly interviews J.D. Vance on his book 'Communion: Finding My Way Back to Faith,' touching on political coalitions, the non-interventionist wing of the party, and his journey back to Catholicism.",
+"hablantes": [
+"Megyn Kelly (the host)",
+"J.D. Vance (a guest)"
+],
+"argumentos": [
+{
+"tesis": "Joining a religious or political coalition means sticking with it even when you disagree with parts of it, rather than taking your ball and going home.",
+"quien": "Megyn Kelly",
+"postura": "pro_trump",
+"datos_citados": [
+"85 million people who voted for Donald Trump"
+]
+}
+],
+"momentos": [
+{
+"inicio": "09:16",
+"fin": "09:44",
+"quien": "J.D. Vance",
+"cita": "no va a haber una homilía sobre aceptar a los niños trans como lo vi en la iglesia y vas a la iglesia en Nueva York City o vas a la iglesia mientras estás en vacaciones en Francia vas a la iglesia en rural y son las mismas lecturas",
+"tipo": "jab",
+"tema": "Traditional liturgy vs progressive church agendas",
+"por_que_explota": "Drives comments from traditional churchgoers and conservatives who are sick of woke sermons infiltrating mainstream churches.",
+"respuesta_posible": "Spot on. The left tries to ruin everything, even Sunday service.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 556.0,
+"fin_s": 584.0,
+"clip": "clip-the-megyn-kelly-show-7-20261214-0740-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

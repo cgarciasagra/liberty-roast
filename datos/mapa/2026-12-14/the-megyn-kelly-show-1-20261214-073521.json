@@ -1,0 +1,77 @@
+{
+"id": "the-megyn-kelly-show-1-20261214-073521",
+"fecha": "2026-12-14T07:35:21-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 13, 2026",
+"resumen": "Megyn Kelly interviews JD Vance about left-wing anti-family policies, the media's coronation of Kamala Harris, her extreme record, and Biden's fitness for office.",
+"hablantes": [
+"Megyn Kelly",
+"JD Vance"
+],
+"argumentos": [
+{
+"tesis": "Progressive and Democratic policies have made life harder for working families and children.",
+"quien": "JD Vance",
+"postura": "pro_trump",
+"datos_citados": [
+"Trump 48, Harris 47"
+]
+}
+],
+"momentos": [
+{
+"inicio": "17:34",
+"fin": "17:45",
+"quien": "JD Vance",
+"cita": "Kamala Harris mentió, Megan, durante un termino presidencial sobre la eficiencia mental de Joe Biden. Solo le dijo la verdad cuando vio una oportunidad de retirarlo.",
+"tipo": "contradiction",
+"tema": "Cover-up of Biden's mental decline",
+"por_que_explota": "Highlights the sheer hypocrisy and political cynicism of Democrats lying about Biden until it benefited them.",
+"respuesta_posible": "They lied to the American public for years about Biden's health until a cynical power grab suited them.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1054.0,
+"fin_s": 1065.0,
+"clip": "clip-the-megyn-kelly-show-1-20261214-0735-0"
+},
+{
+"inicio": "02:21",
+"fin": "02:37",
+"quien": "JD Vance",
+"cita": "¿Por qué están persiguiendo un conjunto de políticas que hacen que las familias sean más difíciles? ¿Por qué quieren mascar a los niños años antes de la pandemia? ¿Por qué dicen que debemos quitar el crédito de impuesto de la child tax, que bajaría las tasas para las familias trabajando con los niños?",
+"tipo": "jab",
+"tema": "Anti-family progressive policies and taxes",
+"por_que_explota": "Directly hits Democrats for hurting working parents and pushing radical policies.",
+"respuesta_posible": "They claim to care about families while backing policies that crush working parents every single day.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 141.0,
+"fin_s": 157.0,
+"clip": "clip-the-megyn-kelly-show-1-20261214-0735-1"
+},
+{
+"inicio": "14:19",
+"fin": "14:32",
+"quien": "JD Vance",
+"cita": "Ellos ignoran completamente que Kamala Harris es la senadora más liberal en el país. Ella fue la senadora más liberal cuando se sirvió. Ella es la border czar en un momento de las fronteras históricas abiertas.",
+"tipo": "stat",
+"tema": "Kamala Harris's radical liberal voting record",
+"por_que_explota": "Exposes the media's attempt to whitewash Kamala's actual record as the most liberal senator.",
+"respuesta_posible": "The legacy media wants you to forget she was rated the most liberal senator in the entire country.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 859.0,
+"fin_s": 872.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

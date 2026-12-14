@@ -1,0 +1,81 @@
+{
+"id": "the-megyn-kelly-show-5-20261214-073802",
+"fecha": "2026-12-14T07:38:02-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 13, 2026",
+"resumen": "Megyn Kelly interviews Vice President JD Vance on her show, discussing the administration's non-traditional media strategy, the absurdity of flattering mainstream press coverage of Gavin Newsom, family life and a fourth child, and the broader geopolitical strategy regarding the Middle East and Iran.",
+"hablantes": [
+"Megyn Kelly (the host)",
+"JD Vance (the Vice President)"
+],
+"argumentos": [
+{
+"tesis": "Legacy media outlets like Vogue operate as pure propaganda arms for progressive politicians like Gavin Newsom rather than objective news sources.",
+"quien": "JD Vance",
+"postura": "pro_trump",
+"datos_citados": []
+},
+{
+"tesis": "The administration's foreign policy approach in the Middle East has successfully degraded Iran's nuclear capabilities and conventional power projection while offering a path for regional peace.",
+"quien": "JD Vance",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "01:05",
+"fin": "01:27",
+"quien": "Megyn Kelly",
+"cita": "He's embarrassingly handsome. His hair seasoned with silver. At ease with his own eminence as he delivers his final State of the State address. It must drive Trump nuts. Newsom, life, ardent, energetic, a glimmer of optimism in his eye. Kennedy-esque.",
+"tipo": "outrage",
+"tema": "Vogue profile on Gavin Newsom",
+"por_que_explota": "It mocks the shameless bias and sycophancy of legacy media puff pieces like Vogue writing about Gavin Newsom, outraging conservatives who see elite media as a PR wing for progressive politicians.",
+"respuesta_posible": "When Pravda ran stories on Stalin, they had more journalistic standards than Vogue writing about Gavin Newsom.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 65.0,
+"fin_s": 87.0,
+"clip": "clip-the-megyn-kelly-show-5-20261214-0738-0"
+},
+{
+"inicio": "01:27",
+"fin": "01:43",
+"quien": "JD Vance",
+"cita": "Es un reporte completamente desbiado. Eso es como algo de Pravda. Eso es lo que Pravda habría escrito sobre Stalin.",
+"tipo": "jab",
+"tema": "Comparing legacy media to Soviet propaganda",
+"por_que_explota": "Vance nails the hypocrisy of left-wing media by comparing a glowing Vogue article on Newsom to Soviet-style Pravda propaganda, delighting conservative audiences.",
+"respuesta_posible": "Spot on. The media doesn't report news anymore; they issue ministry of truth communiqués for Democrats.",
+"nota": 10,
+"linea": 10,
+"cruce": true,
+"se_entiende_solo": true,
+"inicio_s": 87.0,
+"fin_s": 103.0,
+"clip": "clip-the-megyn-kelly-show-5-20261214-0738-1"
+},
+{
+"inicio": "05:12",
+"fin": "05:21",
+"quien": "JD Vance",
+"cita": "vivimos en esta hermosa, muy protegida casa que nos han regalado los americanos. Así que gracias, eres un taxista, gracias por eso.",
+"tipo": "humor",
+"tema": "Living in the Vice President's residence",
+"por_que_explota": "Vance uses self-deprecating humor and sharp wit to thank regular American taxpayers for funding the VP house, showing self-awareness that plays great with working-class independents.",
+"respuesta_posible": "At least someone in Washington is willing to admit taxpayers are footing the bill with a wink.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 312.0,
+"fin_s": 321.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

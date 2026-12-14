@@ -1,0 +1,78 @@
+{
+"id": "the-megyn-kelly-show-6-20261214-073927",
+"fecha": "2026-12-14T07:39:27-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 13, 2026",
+"resumen": "Megyn Kelly interviews Vice President JD Vance about the Trump administration's foreign policy approach on Iran, pushing back against criticisms from neocons and media pundits who want endless intervention.",
+"hablantes": [
+"Megyn Kelly",
+"JD Vance"
+],
+"argumentos": [
+{
+"tesis": "The administration's deal with Iran lowers energy costs and avoids endless Middle Eastern wars while demanding verified behavioral changes.",
+"quien": "JD Vance",
+"postura": "pro_trump",
+"datos_citados": [
+"Brent Crude is around $78 per barrel",
+"West Texas Crude is $75, $73 per barrel"
+]
+}
+],
+"momentos": [
+{
+"inicio": "07:51",
+"fin": "08:12",
+"quien": "a guest",
+"cita": "América va a estar en una posición estratégica, táctica y militarmente peor que la que había bajo Biden. Él hizo la elección para probar la resolución de América y se ha chocado, se ha chocado, se ha secado. Trump, el lunático, psicótico que no importa sobre las vidas y que hará todo",
+"tipo": "outrage",
+"tema": "Neoconservative attack on Trump foreign policy",
+"por_que_explota": "Outrages the MAGA base by exposing how unhinged and hysterical the establishment warmongers sound when criticizing Trump's peace-first strategy.",
+"respuesta_posible": "When the swamp neocons throw a tantrum because you won't start World War III for them.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 471.0,
+"fin_s": 492.0,
+"clip": "clip-the-megyn-kelly-show-6-20261214-0739-0"
+},
+{
+"inicio": "09:08",
+"fin": "09:25",
+"quien": "JD Vance",
+"cita": "John, lo aprecio, porque John está dando el juego de que me dice que no le importa tanto los precios de la aeronave para los americanos, no le importa los precios de la gasolina y quiere botas en el suelo y no le importa las casualidades y quiere botas en el suelo y casualidades en un país de 95 millones de personas",
+"tipo": "domada",
+"tema": "Exposing warmongers who want boots on the ground",
+"por_que_explota": "Explodes online because Vance cleanly exposes the exact bloodthirsty priorities of the DC foreign policy establishment over everyday Americans.",
+"respuesta_posible": "JD Vance just called out the warmongers for what they really want: American blood and higher gas prices.",
+"nota": 10,
+"linea": 10,
+"cruce": true,
+"se_entiende_solo": true,
+"inicio_s": 548.0,
+"fin_s": 565.0,
+"clip": "clip-the-megyn-kelly-show-6-20261214-0739-1"
+},
+{
+"inicio": "17:49",
+"fin": "18:02",
+"quien": "Megyn Kelly",
+"cita": "Those are republicans. But we need people to be pushing back from inside the tent. Okay, but wait, some of us push back and then we're told, and I quote, those who speak ill of Mark Levin are not MAGA.",
+"tipo": "fight",
+"tema": "Clash over loyalty tests inside the conservative movement",
+"por_que_explota": "Drives massive engagement in conservative circles because it addresses the ongoing internal debate over who gets to define real MAGA.",
+"respuesta_posible": "The eternal debate over who gets the MAGA card in the wallet.",
+"nota": 9,
+"linea": 9,
+"cruce": true,
+"se_entiende_solo": true,
+"inicio_s": 1069.0,
+"fin_s": 1082.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
