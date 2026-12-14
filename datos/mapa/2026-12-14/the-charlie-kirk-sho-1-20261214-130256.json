@@ -1,0 +1,41 @@
+{
+"id": "the-charlie-kirk-sho-1-20261214-130256",
+"fecha": "2026-12-14T13:02:56-03:00",
+"programa": "The Charlie Kirk Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 13, 2026",
+"resumen": "Charlie Kirk talks about the southern border, Christian political engagement, and why believers must not retreat from the public square, noting that nobody believes in the separation of morality and the state.",
+"hablantes": [
+"Charlie Kirk (the host)"
+],
+"argumentos": [
+{
+"tesis": "Christians must stay engaged in the public square and bring scriptural truth to government instead of retreating.",
+"quien": "Charlie Kirk",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "01:25",
+"fin": "01:42",
+"quien": "the host",
+"cita": "aunque puede creer que tenemos separación de la Iglesia y el Estado, un poco más complicado que eso, nadie cree, incluyendo Bill Maher, a su crédito, que tenemos separación de la moralidad y el Estado. Y, por lo tanto, pide la pregunta, ¿con qué estándar dices que eso es bueno? ¿Con qué estándar dices que eso es malo?",
+"tipo": "jab",
+"tema": "Separation of church, state and morality",
+"por_que_explota": "It calls out the hypocrisy of secular leftists who try to weaponize morality while pretending to want strict separation of church and state.",
+"respuesta_posible": "Even Bill Maher gets it right: you can't separate morality from government, you just hate our standard.",
+"nota": 8,
+"linea": 8,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 85.0,
+"fin_s": 102.0,
+"clip": "clip-the-charlie-kirk-sho-1-20261214-1302-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
