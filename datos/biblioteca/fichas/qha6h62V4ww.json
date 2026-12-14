@@ -1,0 +1,150 @@
+{
+ "tema": "La fragilidad absurda de la dependencia global en la inteligencia artificial y los gigantes tecnológicas",
+ "es_politico": true,
+ "gancho": {
+  "texto": "I just want to wrap my head around this utterly absurd framing.",
+  "visual": "Jon Stewart frente a la cámara con una expresión de incredulidad en el estudio, con texto en pantalla.",
+  "tipo": "humor",
+  "por_que_engancha": "Genera curiosidad inmediata mediante una postura sarcástica y una propuesta visual prometedora sobre un tema complejo."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Jon Stewart introduce el tema de la absurda dependencia de la IA con tono burlón."
+  },
+  {
+   "seg": 6,
+   "funcion": "contexto",
+   "que_pasa": "Utiliza un globo terráqueo como utilería para representar el mundo, la libertad y la democracia."
+  },
+  {
+   "seg": 18,
+   "funcion": "escalada",
+   "que_pasa": "Introduce soldaditos de juguete con rostros de magnates tecnológicos sobre el globo."
+  },
+  {
+   "seg": 38,
+   "funcion": "giro",
+   "que_pasa": "Añade un chip de Nvidia y una figura miniatura de Jensen Huang para mostrar la cadena de dependencia."
+  },
+  {
+   "seg": 144,
+   "funcion": "prueba",
+   "que_pasa": "Muestra imágenes de archivo de computex en Taiwán y fábricas de chips para recalcar la dependencia geopolítica."
+  },
+  {
+   "seg": 220,
+   "funcion": "remate",
+   "que_pasa": "El globo terráqueo se cae accidentalmente de la mesa al intentar apilar los elementos."
+  },
+  {
+   "seg": 231,
+   "funcion": "cierre",
+   "que_pasa": "Cierre abrupto y cómico con el desastre en la mesa del estudio."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 234,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Narración enérgica, satírica y teatral por Jon Stewart"
+ },
+ "recursos": [
+  "globo terráqueo",
+  "soldaditos de juguete con caras de CEO",
+  "caja de Nvidia",
+  "figura miniatura de Jensen Huang",
+  "imágenes de archivo de computex",
+  "efectos de sonido"
+ ],
+ "tono": "Sarcástico, cínico, humorístico y crítico",
+ "remate": "El globo terráqueo se cae de la mesa, ilustrando perfectamente el colapso del sistema.",
+ "que_comentan": "Los usuarios elogian la creatividad del departamento de utilería, destacan el humor de la caída final del globo y discuten la enorme dependencia tecnológica global de Taiwán y ASML.",
+ "formula": "Explicar un problema geopolítico complejo y alarmante usando juguetes de escritorio y sátira visual exagerada.",
+ "por_que_funciono": "Combina una excelente utilería física en un formato de monólogo rápido con un remate visual totalmente inesperado y profético (la caída del globo).",
+ "chicanas": [
+  {
+   "texto": "These six, five or six knuckleheads who want to turn your grandma into a data center.",
+   "autor": "Jon Stewart",
+   "blanco": "CEO tecnológicos",
+   "minuto": "0:21",
+   "contexto": "Criticando la obsesión de los líderes de la tecnología por convertirlo todo en infraestructura de datos.",
+   "tipo": "apodo",
+   "por_que_funciona": "Reduce a figuras mesiánicas de la tecnología a simples 'nudillos duros' o necios manipuladores."
+  },
+  {
+   "texto": "Half these motherf**kers can't even be out in the sun anyway.",
+   "autor": "Jon Stewart",
+   "blanco": "Mark Zuckerberg y otros magnates",
+   "minuto": "0:33",
+   "contexto": "Hablando de que estos líderes tecnológicos viven aislados y desconectados de la realidad humana.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Usa un insulto vulgar y una broma visual sobre Zuckerberg en la playa para desmitificar su imagen de dioses tecnológicos."
+  },
+  {
+   "texto": "You expect us to just accept this precarious civilizational Jenga?",
+   "autor": "Jon Stewart",
+   "blanco": "El ecosistema global de la Inteligencia Artificial",
+   "minuto": "1:13",
+   "contexto": "Cuestionando la fragilidad absurda de construir el futuro de la humanidad sobre chips hiper-concentrados.",
+   "tipo": "comparacion",
+   "por_que_funciona": "Crea la metáfora perfecta y memorable ('Civilizational Jenga') para explicar la inestabilidad del sistema."
+  }
+ ],
+ "transcripcion": "[0:00] I just want to wrap my head around this utterly absurd framing. Alright, so here's what they're telling us. This is the world, the world, freedom, democracy, Cyber Monday, the very future of humanity. And all that is resting on [0:19] AI. These six, five or six knuckleheads who want to turn your grandma into a data center. And these lunatics are apparently completely reliant on a single chip company. That's right, just a single chip company. Hold on. [0:48] It gets better. The single chip company is apparently completely reliant on just Jensen Huang. [1:10] This is what you want us to believe. You expect us to just accept this precarious civilizational Jenga? If this is real, we shouldn't be just cherishing these wonderful people. We should be bubble wrapping them and making them live underground until this shit is done. [1:33] Half these motherf**kers can't even be out in the sun anyway. Is there anything else you want to add to this extinction-level house of cards? [1:45] All of NVIDIA's next-generation artificial intelligence chips made in Taiwan. Taiwan is the most important spot in the world for artificial intelligence. So no Taiwan, no AI. [1:59] What? [2:03] So the entire foundation of this existential war against China rests precariously on a tiny island within swimming distance of, wait for it, f**king China. Are you kidding me? This is Taiwan. This whole f**king thing- actually, this isn't precarious enough. It's this. This is it. This is our- oh!",
+ "publico": {
+  "que_dispara": "La indignación y el asombro ante la peligrosa y absurda concentración de la economía global en poquísimas manos y en una zona geopolíticamente inestable.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Los espectadores",
+    "que_los_enoja": "Que toda la civilización dependa de monopolios frágiles y multimillonarios desconectados de la realidad",
+    "nivel": 8
+   }
+  ],
+  "que_contestan_los_rivales": "No hay respuesta directa de los rivales en los comentarios, el foco está en añadir datos técnicos faltantes como el rol de ASML.",
+  "pelea": "Comentarios discutiendo sobre si la IA realmente importa o si es solo una burbuja para enriquecer a los millonarios a costa de la sociedad.",
+  "palabras_del_publico": [
+   "Props to the props department!",
+   "Civilizational Jenga",
+   "The globe falling off the desk at the end was unintentional, yet, very prophetic.",
+   "Bubble-wrapping the tech geniuses underground is hilarious",
+   "No Taiwan, no chips for anything."
+  ],
+  "que_se_compartir": "La metáfora del 'Civilizational Jenga' y el divertido momento final en el que se cae el globo terráqueo de la mesa.",
+  "humor": "Se ríen de la apariencia y el estilo de vida de los multimillonarios tecnológicos (como Zuckerberg con protector solar) y del gag físico final con la utilería."
+ },
+ "miniatura": {
+  "texto": "You expect us to just accept this precarious",
+  "palabras": 8,
+  "cara": "Jon Stewart señalando con expresión burlona y sarcástica hacia el globo terráqueo",
+  "encuadre": "Plano medio corto centrado en el escritorio del estudio",
+  "colores": "Azul de fondo corporativo, verde brillante en el logotipo de Nvidia y colores vivos en el globo terráqueo",
+  "recursos": [
+   "Globo terráqueo",
+   "Soldaditos de juguete",
+   "Logotipo de Nvidia",
+   "Subtítulos en pantalla"
+  ],
+  "por_que_hace_tocar": "Genera curiosidad inmediata al ver a un presentador famoso interactuar con juguetes infantiles para explicar una crisis global inminente."
+ },
+ "id": "qha6h62V4ww",
+ "canal": "TheDailyShow",
+ "canal_id": "UCwWhs_6x42TyRM4Wstoq8HA",
+ "bando": "",
+ "titulo": "Jon Stewart questions why the very future of humanity seems to rest on Jensen Huang’s shoulders",
+ "fecha": "2026-12-03T19:03:11Z",
+ "vistas": 3846183,
+ "likes": 159440,
+ "comentarios": 4145,
+ "dur": 154,
+ "formato": "corto",
+ "x": 6.63,
+ "x_debate": 1.1,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=qha6h62V4ww",
+ "analizado": "2026-12-14T00:19:51-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

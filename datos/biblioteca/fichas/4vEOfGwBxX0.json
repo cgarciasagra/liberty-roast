@@ -1,0 +1,100 @@
+{
+ "tema": "Manipulación de datos económicos por parte de Trump y contraste con la realidad",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Okay, let me show you how I believe that Trump tries to manipulate the markets.",
+  "visual": "Primer plano del presentador hablando directamente a la cámara con texto en pantalla sobre manipulación del mercado.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Ataca directamente una figura prominente prometiendo exponer una manipulación escandalosa con pruebas."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El presentador introduce la supuesta manipulación de los mercados por parte de Trump."
+  },
+  {
+   "seg": 8,
+   "funcion": "contexto",
+   "que_pasa": "Explica las declaraciones previas de Trump sobre los supuestos buenos números de empleo según Kevin Warsh."
+  },
+  {
+   "seg": 21,
+   "funcion": "prueba",
+   "que_pasa": "Muestra los datos reales del reporte de empleo que contradicen a Trump."
+  },
+  {
+   "seg": 38,
+   "funcion": "remate",
+   "que_pasa": "Cierra con una crítica lapidaria hacia la actitud de Trump y recomendando el podcast."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 42,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Enérgica, rápida y directa al grano"
+ },
+ "recursos": [
+  "Split screen con video de Trump hablando",
+  "Gráficos económicos",
+  "Texto dinámico en pantalla"
+ ],
+ "tono": "Crítico, burlón y de confrontación",
+ "remate": "Y recuerden escuchar a los podcasts donde mantenemos recibos.",
+ "que_comentan": "Los usuarios se burlan de la muletilla 'Sir' de Trump como señal inconfundible de que está mintiendo descaradamente.",
+ "formula": "Afirmación escandalosa del político + Revelación de los datos reales con recibos + Remate sarcástico",
+ "por_que_funciono": "Combina la desmitificación rápida de un discurso político con datos duros y un tono burlón que conecta inmediatamente con el público.",
+ "chicanas": [],
+ "transcripcion": "[0:00] Okay, let me show you how I believe that Trump tries to manipulate the markets. I want to show you two clips here, one from yesterday, December 3rd, one from today, December 4th. [0:08] Yesterday, while Trump was giving remarks, he said that the Federal Reserve chair, Kevin Warsh, told him that the jobs numbers were amazing, like the greatest he's ever seen. [0:16] First off, that's an illegal statement. He's not allowed to say anything about the jobs numbers until they are actually released on Friday. [0:21] But then this morning, we got word of the actual job numbers, and, well, they were quite a bit different. [0:26] The United States lost 6,000 jobs in the month of November, and it was expected to gain 90,000. That's a massive difference. [0:34] Not only that, the previous month's jobs were also revised down. [0:37] Go watch this. It's so shameless, and remember to listen to the Meidas Touch podcast where we keep receipts. [0:42] And I received a call this morning from Kevin Warsh, who's a great guy, just to say hello. And he called to tell me, so he said, 'Sir, I have to tell you that what you've created in this country in a hundred years has never been anything like it. [1:00] He's looking at numbers that they've never seen before. [1:04] He said, 'I'm looking at numbers that we've never ever seen before. Job numbers are projected at things that haven't happened.' [1:13] Plants are being built at a level that maybe you'll never see again. I don't know, maybe you'll never see it again. We have to We're catching up for lost time. [1:23] But he called to tell me that, he said, 'I've never seen an economy like this ever before.' [1:28] We have negative payrolls. We have a negative 6,000 on non-farm payrolls for November. [1:35] The consensus was 90,000, and October has been revised down from 165 to 144. [1:42] So again, November non-farm payrolls looks like it is a negative 6,000. [1:47] The unemployment rate is at 4%. [1:51] The U-6 underemployment rate is 7 and a half. [1:55] Looks like government jobs were also down 12,000, and the labor force participation rate falls slightly to a 61.8%. [2:06] Factory jobs 13,000. That's about 2,000 less than we were expecting, but overall this appears to be pretty negative.",
+ "publico": {
+  "que_dispara": "El uso de la palabra 'Sir' por parte de Trump para inventar historias falsas y maquillar la pésima situación económica.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Audiencia opositora y crítica",
+    "que_los_enoja": "Que mienta descaradamente inventando que la economía va bien y que la gente le dice 'Sir'",
+    "nivel": 9
+   }
+  ],
+  "que_contestan_los_rivales": "Se centran en desmentir los datos económicos y exponer las contradicciones de su discurso.",
+  "pelea": "Narrativa oficial triunfalista de Trump versus la realidad de los datos económicos negativos.",
+  "palabras_del_publico": [
+   "Soon as he says “Sir”…didn’t happen",
+   "Whenever Dumpty starts with “sir” you know a huge lie is following.",
+   "He is right- WE HAVE NEVER SEEN ANYTHING LIKE THIS."
+  ],
+  "que_se_compartir": "El análisis que expone las mentiras económicas de Trump usando sus propias palabras.",
+  "humor": "Sarcasmo sobre la muletilla 'Sir' como indicador automático de una mentira."
+ },
+ "miniatura": {
+  "texto": "DECEMBER 3, 2026\nDECEMBER 4, 2026\nYield: 5.00%",
+  "palabras": 7,
+  "cara": "Donald Trump serio en el atril y el presentador con expresión de incredulidad",
+  "encuadre": "Pantalla dividida con Trump arriba y el presentador abajo",
+  "colores": "Azul, rojo, blanco y negro",
+  "recursos": [
+   "Banderas de estados unidos de fondo",
+   "Gráficos económicos"
+  ],
+  "por_que_hace_tocar": "Genera intriga al contraponer fechas y datos financieros crípticos con la promesa de una revelación."
+ },
+ "id": "4vEOfGwBxX0",
+ "canal": "MeidasTouch",
+ "canal_id": "UC9r9HYFxEQOBXSopFS61ZWg",
+ "bando": "",
+ "titulo": "This is why we keep receipts",
+ "fecha": "2026-12-04T16:43:01Z",
+ "vistas": 248563,
+ "likes": 16397,
+ "comentarios": 1321,
+ "dur": 135,
+ "formato": "corto",
+ "x": 2.66,
+ "x_debate": 1.01,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=4vEOfGwBxX0",
+ "analizado": "2026-12-14T00:19:02-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

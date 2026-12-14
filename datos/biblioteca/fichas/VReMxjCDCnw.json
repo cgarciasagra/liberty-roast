@@ -1,0 +1,108 @@
+{
+ "tema": "El descaro de las famosas vendiendo productos absurdamente caros mientras la gente sufre la crisis",
+ "es_politico": false,
+ "gancho": {
+  "texto": "One hundred and fifty dollar lip balm",
+  "visual": "Megyn Kelly en su estudio frente al micrófono con expresión de incredulidad y asombro",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Atrapa de inmediato al revelar una cifra ridícula por un producto básico, generando indignación instantánea."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Megyn Kelly anuncia indignada el precio absurdo del labial."
+  },
+  {
+   "seg": 13,
+   "funcion": "prueba",
+   "que_pasa": "Muestran fragmentos del video promocional de Jennifer Lopez con filtros y lenguaje pretencioso."
+  },
+  {
+   "seg": 26,
+   "funcion": "remate",
+   "que_pasa": "Megyn imita el tono susurrante y fingido de JLo con burla total y rechaza el producto de plano."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 53,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Dinámica, sarcástica e incisiva"
+ },
+ "recursos": [
+  "clip de video de celebridad",
+  "imitación en tono de burla",
+  "expresiones faciales exageradas",
+  "zoom en rostros"
+ ],
+ "tono": "Burlón, cínico y furioso contra el desapego de los ricos",
+ "remate": "I don't get it, I don't understand it and I'm definitely not paying for it",
+ "que_comentan": "La gente se burla del precio ridículo, de la cantidad grotesca de filtros que usa JLo, y compara el producto con vaselina barata o cosas del Dollar Tree mientras hay una crisis de costo de vida.",
+ "formula": "Precio absurdo de famoso desconectado + imitación burlona + rechazo categórico con indignación popular",
+ "por_que_funciono": "Combina el humor punzante con un blanco fácil y odiado (famosos vendiendo porquerías caras) tocando la fibra de la crisis económica real que vive la audiencia.",
+ "chicanas": [
+  {
+   "texto": "she's doing the weird Joe Biden whisper",
+   "autor": "Megyn Kelly",
+   "blanco": "Jennifer Lopez",
+   "minuto": "0:27",
+   "contexto": "Al imitar la forma extraña y susurrante en que la celebridad presenta su costoso producto de belleza.",
+   "tipo": "comparacion",
+   "por_que_funciona": "Usa una referencia política y cultural conocida para ridiculizar el tono pretencioso y falso de la famosa."
+  }
+ ],
+ "transcripcion": "[0:00] One hundred and fifty dollar lip balm. One hundred and fifty dollar lip balm. Here she is promoting it. [0:13] This is our Cherry Noir. My voice matters. So pretty. Look. Sparkly shine. [0:26] Okay, she's doing the weird Joe Biden whisper. So pretty. Sparkly. Shiny. [0:34] Ew. Hot why are you getting so weird? We're not going to get on top of you. You're trying to sell us lip balm. We're not going to pay more because you're doing like the post-menopausal woman attempt at sex appeal. It's a no. [0:49] I don't get it. I don't understand it and I'm definitely not paying for it.",
+ "publico": {
+  "que_dispara": "El descaro de las élites y famosos viviendo en una burbuja mientras la gente común sufre para pagar las cuentas.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "La audiencia trabajadora",
+    "que_los_enoja": "Que pretendan cobrar 150 dólares por un simple labial usando mil filtros cuando hay una crisis inflacionaria.",
+    "nivel": 9
+   }
+  ],
+  "que_contestan_los_rivales": "No hay defensa visible de los fans en los comentarios principales, todos coinciden en el rechazo.",
+  "pelea": "Gente común y corriente harta de las excentricidades de las celebridades de Hollywood.",
+  "palabras_del_publico": [
+   "I seriously wouldn’t pay a dollar for that",
+   "Hundred fifty and I have to use my fingers? Gross.",
+   "They have those in the store Dollar tree",
+   "Just what’s needed while people can’t pay their rent, food and utility bills",
+   "I like my 2$ lip balm it's called chapstick"
+  ],
+  "que_se_comparte": "La imitación de Megyn Kelly y las burlas al precio ridículo del labial.",
+  "humor": "Sarcasmo puro sobre la ridiculez de los productos de lujo y los susurros pretenciosos."
+ },
+ "miniatura": {
+  "texto": "",
+  "palabras": 0,
+  "cara": "Megyn Kelly con expresión de hablar enérgicamente frente al micrófono",
+  "encuadre": "Plano medio vertical",
+  "colores": "Rojo intenso de fondo con tonos oscuros",
+  "recursos": [
+   "micrófono de estudio",
+   "logo de SiriusXM y The Megyn Kelly Show"
+  ],
+  "por_que_hace_tocar": "Genera curiosidad inmediata sobre a quién va a destruir verbalmente en el video con esa expresión seria y directa."
+ },
+ "id": "VReMxjCDCnw",
+ "canal": "MegynKelly",
+ "canal_id": "UCzJXNzqz6VMHSNInQt_7q6w",
+ "bando": "",
+ "titulo": "WATCH: Jennifer Lopez's Very Weird Whispering Promo For Her $150 Lip Balm",
+ "fecha": "2026-12-05T00:00:26Z",
+ "vistas": 455224,
+ "likes": 13849,
+ "comentarios": 2370,
+ "dur": 53,
+ "formato": "corto",
+ "x": 8.12,
+ "x_debate": 1.83,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=VReMxjCDCnw",
+ "analizado": "2026-12-14T00:17:39-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

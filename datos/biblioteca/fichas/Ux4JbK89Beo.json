@@ -1,0 +1,107 @@
+{
+ "tema": "Kevin McCarthy admite la derrota de los republicanos y los triunfos demócratas",
+ "es_politico": true,
+ "gancho": {
+  "texto": "So how do Republicans come back from this in 2028?",
+  "visual": "Pantalla dividida con un presentador haciendo una pregunta en un noticiero y subtítulos en grande destacando la derrota republicana.",
+  "tipo": "pregunta",
+  "por_que_engancha": "Plantea una crisis existencial para el partido rival, atrayendo tanto a progresistas que quieren celebrar como a conservadores preocupados."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Se plantea la pregunta sobre el futuro de los republicanos tras las derrotas en las elecciones intermedias."
+  },
+  {
+   "seg": 5,
+   "funcion": "prueba",
+   "que_pasa": "Kevin McCarthy en Fox Business analiza el alcance de la derrota, mencionando gobernaciones, senados estatales y cámaras legislativas."
+  },
+  {
+   "seg": 41,
+   "funcion": "cierre",
+   "que_pasa": "McCarthy concluye que los republicanos tendrán que enfocarse en la política ('policy') para reconstruir el partido."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 48,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Narración de noticiero y audio de entrevista televisiva."
+ },
+ "recursos": [
+  "split screen",
+  "zocalo de noticias de Fox Business",
+  "subtitulos dinamicos"
+ ],
+ "tono": "Burlón y celebratorio (desde la perspectiva demócrata/progresista reflejada en el clip original).",
+ "remate": "and Republicans are really going to have to focus on policy.",
+ "que_comentan": "Los usuarios discuten la supuesta muerte del partido republicano, la obsesión con las guerras culturales en lugar de políticas reales, y la influencia de Trump.",
+ "formula": "Usar las palabras del propio rival (Kevin McCarthy) admitiendo una derrota aplastante para burlarse de su situación.",
+ "por_que_funciono": "Porque muestra a un peso pesado del Partido Republicano reconociendo abiertamente una derrota catastrófica en todos los niveles de gobierno, algo inusual y jugoso para la audiencia opositora.",
+ "chicanas": [
+  {
+   "texto": "And when you run for president in 2028, they control all the swing states. This is extraordinary.",
+   "autor": "Kevin McCarthy",
+   "blanco": "Partido Republicano",
+   "minuto": "0:16",
+   "contexto": "Analizando el dominio demócrata en gobernaciones y estados clave.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Un líder republicano de alto rango admite la absoluta desventaja territorial de su partido."
+  }
+ ],
+ "transcripcion": "[0:00] So how do Republicans come back from this in 2028?\n[0:04] Well, people have to analyze. This is much deeper than anyone thinks.\n[0:08] It's not just the House and the Senate. It's governorships.\n[0:11] For the first time since 2010, the Democrats now control the majority of the governorships.\n[0:16] And when you run for president in 2028, they control all the swing states.\n[0:20] This is extraordinary. Ohio and Texas, Democrats, they have the governorship, and now they have the senators as well,\n[0:27] so they have statewide organizations — put us as a disadvantage.\n[0:30] And state houses, seven state houses flipped to Democrat from Republican in this election.\n[0:37] The Speaker of the House of Indiana lost his election.\n[0:41] This went very deep. It's going to take time to build back,\n[0:45] and Republicans are really going to have to focus on policy.",
+ "publico": {
+  "que_dispara": "La admisión de debilidad estructural y pérdida de poder territorial por parte de un exlíder republicano.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Simpatizantes demócratas / progresistas",
+    "que_los_enoja": "Las políticas y tácticas previas del Partido Republicano (guerras culturales, corrupción, alineación con Trump).",
+    "nivel": 7
+   }
+  ],
+  "que_contestan_los_rivales": "Sostienen que el partido está muerto, que se convirtió en el partido de Trump y que no tienen propuestas reales para la gente.",
+  "pelea": "Demócratas regodeándose en la derrota total del GOP frente a votantes republicanos que defienden su lealtad al movimiento MAGA.",
+  "palabras_del_publico": [
+   "We need to bring extinction to Republicans",
+   "The republican party died and became the trump party",
+   "Republicans dont focus on Policy, They only focus on BS Culture Wars",
+   "Lawyer Up, Buttercups",
+   "Focus on policy?! Why weren't they doing that all along?"
+  ],
+  "que_se_comparten": "El fragmento donde McCarthy admite que los demócratas controlan los 'swing states' y la mención final de que ahora deben enfocarse en políticas públicas.",
+  "humor": "Ironía ante la sorpresa de los republicanos por haber perdido tras años de políticas impopulares."
+ },
+ "miniatura": {
+  "texto": "Kevin McCarthy admits Democrats RESOUNDINGLY swept Republicans in the midterms",
+  "palabras": 10,
+  "cara": "Rostro serio de Kevin McCarthy a la derecha y gesto de victoria de Ron DeSantis a la izquierda.",
+  "encuadre": "Pantalla dividida tipo noticiero de TV con graphs y tickers financieros de fondo.",
+  "colores": "Azul, blanco, rojo y negro.",
+  "recursos": [
+   "zocalo de Fox Business",
+   "captura de pantalla dividida"
+  ],
+  "por_que_hace_tocar": "Genera curiosidad al ver a un político importante del bando contrario diciendo algo que normalmente intentarían ocultar o minimizar."
+ },
+ "id": "Ux4JbK89Beo",
+ "canal": "briantylercohen",
+ "canal_id": "UCQANb2YPwAtK-IQJrLaaUFw",
+ "bando": "",
+ "titulo": "Kevin McCarthy admits Democrats RESOUNDINGLY swept Republicans in the midterms",
+ "fecha": "2026-11-07T01:15:12Z",
+ "vistas": 370043,
+ "likes": 8835,
+ "comentarios": 1015,
+ "dur": 49,
+ "formato": "corto",
+ "x": 4.57,
+ "x_debate": 0.72,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=Ux4JbK89Beo",
+ "analizado": "2026-12-14T00:19:09-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

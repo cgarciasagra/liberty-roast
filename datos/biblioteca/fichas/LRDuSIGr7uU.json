@@ -1,0 +1,109 @@
+{
+ "tema": "Advertencias gubernamentales sobre apagones, ciberataques masivos y la vulnerabilidad de infraestructuras críticas",
+ "es_politico": true,
+ "gancho": {
+  "texto": "The US military is saying something bad is coming.",
+  "visual": "Primer plano de Tucker Carlson hablando directamente a la cámara con el logo del programa de fondo",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Combina una autoridad de alto nivel (el ejército de EE. UU.) con una amenaza inminente y catastrofista (\"algo malo se avecina\"), generando curiosidad y urgencia inmediata en los primeros tres segundos."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Tucker presenta la premisa alarmante de que el ejército advierte que algo malo se avecina."
+  },
+  {
+   "seg": 3,
+   "funcion": "contexto",
+   "que_pasa": "Menciona el colapso de la red eléctrica y las interrupciones masivas previstas."
+  },
+  {
+   "seg": 9,
+   "funcion": "prueba",
+   "que_pasa": "Enumera cómo 33 gobiernos alrededor del mundo emitieron advertencias coordinadas para almacenar suministros."
+  },
+  {
+   "seg": 29,
+   "funcion": "escalada",
+   "que_pasa": "Introduce ejemplos concretos recientes como el hackeo masivo a Binance por 6.3 mil millones de dólares."
+  },
+  {
+   "seg": 42,
+   "funcion": "remate",
+   "que_pasa": "Conecta la narrativa con el histórico ground stop de la FAA para cerrar con un paralelismo inquietante."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 47,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Tucker Carlson con tono serio, inquisitivo y pausado, narrando los hechos como una conspiración a gran escala."
+ },
+ "recursos": [
+  "Imágenes de archivo de soldados y siluetas militares",
+  "Gráficos animados de la Tierra y redes eléctricas",
+  "Fotografías y videos de líderes mundiales (Macron, etc.)",
+  "Capturas de pantalla de intercambios de criptomonedas (Binance)",
+  "Imágenes de billetes de dólares y aviones despegando"
+ ],
+ "tono": "Alarmista, conspirativo, crítico con los gobiernos y escépcico de las narrativas oficiales",
+ "remate": "The FAA issued its most comprehensive nationwide ground stop since 9/11.",
+ "que_comentan": "Los usuarios debaten sobre la cifra repetida de 33 gobiernos, sospechan de operaciones de bandera falsa orquestadas por los propios gobiernos y el establishment, y cuestionan por qué nunca se hackean las deudas de los consumidores.",
+ "formula": "Amenaza institucional global + Citas múltiples de gobiernos coordinados + Evidencia de caos financiero o tecnológico + Remate con fecha histórica impactante.",
+ "por_que_funciono": "Apela directamente a la desconfianza generalizada hacia las instituciones gubernamentales y los medios, uniendo hilos entre eventos inconexos para construir una narrativa coherente de advertencia ante una crisis artificial.",
+ "chicanas": [],
+ "transcripcion": "[0:00] The US military is saying something bad is coming. The grid is going down. There are going to be massive disruptions. We want to make sure that our guys are okay. Left unaddressed was what about everybody else? Were there planes in place to help them? No. But around the world, government after government after government, 33 governments in total, issued statements saying you should think about stockpiling food and water and candles and whatever else you need to survive some kind of massive disruption. So that was enough to make people a little bit paranoid. And then at the end of last month, you had the hacking of Binance, which is the world's largest crypto exchange, in which in a very short period of time, $6.3 billion were stolen. And then exactly two weeks to the day after that, famously, the FAA issued its most comprehensive nationwide ground stop since 9/11.",
+ "publico": {
+  "que_dispara": "Las advertencias coordinadas de múltiples gobiernos sobre apagones y escasez, sumadas a hackeos masivos y fallas en la aviación.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "La audiencia conservadora e independiente",
+    "que_los_enoja": "Que los gobiernos organicen o predigan catástrofes para infundir miedo y controlar a la población mientras roban a través de sistemas corruptos",
+    "nivel": 9
+   }
+  ],
+  "que_contestan_los_rivales": "No hay participación directa de rivales en los comentarios, el foco es una cámara de eco crítica del establishment.",
+  "pelea": "Ciudadanos cansados de las narrativas de miedo del gobierno frente al establishment globalista y las instituciones financieras.",
+  "palabras_del_publico": [
+   "Our government and Mossad are planning a major false flag event",
+   "How come they never hack consumer debt",
+   "33 nations. Interesting number",
+   "America is being Mossadomized",
+   "They want us living in a perpetual state of fear"
+  ],
+  "que_se_comparte": "La sospecha sobre la cifra '33' de gobiernos involucrados, la teoría de que son eventos planeados por la élite y las comparaciones con el 11 de septiembre.",
+  "humor": "Cínico y sarcástico, destacando la conveniencia de los hackeos y las advertencias oficiales."
+ },
+ "miniatura": {
+  "texto": "“SOMETHING BAD IS COMING...”",
+  "palabras": 4,
+  "cara": "Tucker Carlson con expresión seria y fija mirando a cámara",
+  "encuadre": "Primer plano centrado de Tucker superpuesto sobre un fondo digital con datos hackeados",
+  "colores": "Azul oscuro, blanco y negro con destellos rojos",
+  "recursos": [
+   "Texto grande en negrita con comillas",
+   "Fondo de pantalla estilo ciberataque con código y datos financieros"
+  ],
+  "por_que_hace_tocar": "Genera máxima intriga y miedo apocalíptico con una frase textual alarmante en primer plano, combinada con la mirada penetrante de una figura influyente."
+ },
+ "id": "LRDuSIGr7uU",
+ "canal": "TuckerCarlson",
+ "canal_id": "UCGttrUON87gWfU6dMWm1fcA",
+ "bando": "",
+ "titulo": "This Is Alarming",
+ "fecha": "2026-11-21T01:00:36Z",
+ "vistas": 1426676,
+ "likes": 34696,
+ "comentarios": 3105,
+ "dur": 48,
+ "formato": "corto",
+ "x": 6.63,
+ "x_debate": 0.73,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=LRDuSIGr7uU",
+ "analizado": "2026-12-14T00:17:55-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

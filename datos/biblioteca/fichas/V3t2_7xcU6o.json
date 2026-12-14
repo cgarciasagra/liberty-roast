@@ -1,0 +1,101 @@
+{
+ "tema": "Invernadero ilegal de marihuana oculto bajo un parque infantil en España",
+ "es_politico": false,
+ "gancho": {
+  "texto": "Bizarre discovery in the south of Spain, police uncovering a massive marijuana farm hidden beneath a children's playground.",
+  "visual": "Agente con pasamontañas de la Guardia Civil junto a una trampilla hidráulica abierta cubierta de césped artificial frente a un parque infantil.",
+  "tipo": "misterio",
+  "por_que_engancha": "Combina una ubicación insólita (un parque infantil) con una revelación clandestina de película ('Breaking Bad' en la vida real)."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Presentación del hallazgo insólito en España con imágenes del operativo policial."
+  },
+  {
+   "seg": 3,
+   "funcion": "contexto",
+   "que_pasa": "Explicación de la trampilla hidráulica oculta bajo césped artificial, un columpio y una casita de juegos."
+  },
+  {
+   "seg": 13,
+   "funcion": "prueba",
+   "que_pasa": "Recorrido por el interior del búnker subterráneo con cultivo hidropónico a gran escala."
+  },
+  {
+   "seg": 18,
+   "funcion": "escalada",
+   "que_pasa": "Detalles del robo masivo de electricidad para abastecer a unos 100 hogares."
+  },
+  {
+   "seg": 21,
+   "funcion": "cierre",
+   "que_pasa": "Reporte de las cinco personas arrestadas y tres más bajo investigación."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 25,
+  "cortes_por_10s": 4,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Voz en off periodística, firme y directa."
+ },
+ "recursos": [
+  "Zócalo inferior con subtítulos blancos y destacados en rojo",
+  "Logo de Fox News arriba a la derecha",
+  "Marca de agua de Civil Guard"
+ ],
+ "tono": "Sorprendido, intrigado y con tintes de humor absurdo",
+ "remate": "Five people have been arrested and three others are under investigation.",
+ "que_comentan": "Los usuarios destacan la ingeniería criminal, comparan el caso con 'Breaking Bad' o películas como 'Cheech & Chong' y 'The Gentlemen', y señalan que robar electricidad fue el error que los delató.",
+ "formula": "Caso policial insólito con toques de ficción + despliegue visual impactante + revelación final de los arrestos.",
+ "por_que_funciono": "Porque parece sacado de una serie de ficción ('Breaking Bad' o 'GTA'), generando asombro masivo e invitando a la comparación con la cultura pop.",
+ "chicanas": [],
+ "transcripcion": "[0:00] Bizarre discovery in the south of Spain, police uncovering a massive marijuana farm hidden beneath a children's playground.\n[0:08] Officials say a hydraulic hatch was concealed under artificial grass, a swing and a playhouse.\n[0:14] The operation was worth millions and allegedly stole enough electricity to power around 100 homes.\n[0:21] Five people have been arrested and three others are under investigation.",
+ "publico": {
+  "que_dispara": "El contraste bizarro entre un parque infantil y un búnker de marihuana de nivel cinematográfico.",
+  "indignacion": [],
+  "que_contestan_los_rivales": "No aplica",
+  "pelea": "No aplica",
+  "palabras_del_publico": [
+   "Stealing electricity is 1000% what got them caught",
+   "Walter Weed, Jessie Budman, and Gustavo Bong",
+   "This is straight out of The Gentleman",
+   "Like Cheech and Chong",
+   "peak engineering"
+  ],
+  "que_se_compartes": "La incredulidad ante la sofisticación del escondite y las referencias a series de televisión.",
+  "humor": "Altamente irónico y cinéfilo, asociando el hallazgo a Breaking Bad, GTA y comedias de stoner."
+ },
+ "miniatura": {
+  "texto": "OFFICIALS SAY",
+  "palabras": 2,
+  "cara": "Ninguna visible con expresión clara (agente con pasamontañas de espaldas)",
+  "encuadre": "Plano medio abierto mostrando la trampilla camuflada de césped artificial sobre el búnker subterráneo en un área exterior.",
+  "colores": "Verde césped, gris cemento, negro del uniforme policial.",
+  "recursos": [
+   "Texto superpuesto en la parte inferior",
+   "Logo de Fox News"
+  ],
+  "por_que_hace_tocar": "Genera curiosidad inmediata por ver qué hay escondido debajo de una superficie que parece un simple parque o jardín."
+ },
+ "id": "V3t2_7xcU6o",
+ "canal": "Fox News",
+ "canal_id": "UCXIJgqnII2ZOINSWNOGFThA",
+ "bando": "afin",
+ "titulo": "MASSIVE marijuana farm found beneath kids playground #foxnews #news #world #crimenews",
+ "fecha": "2026-12-06T00:30:31Z",
+ "vistas": 491694,
+ "likes": 9692,
+ "comentarios": 779,
+ "dur": 26,
+ "formato": "corto",
+ "x": 8.96,
+ "x_debate": 0.42,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=V3t2_7xcU6o",
+ "analizado": "2026-12-14T00:19:58-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

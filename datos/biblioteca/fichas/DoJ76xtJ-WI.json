@@ -57,5 +57,34 @@
  "x_debate": 0.63,
  "url": "https://www.youtube.com/watch?v=DoJ76xtJ-WI",
  "analizado": "2026-12-10T20:50:23-03:00",
- "modelo": "gemini-3.5-flash-lite"
+ "modelo": "gemini-3.5-flash-lite",
+ "comentarios_leidos": 40,
+ "publico": {
+  "que_dispara": "Cenk Uygur from The Young Turks sharing his in-flight panic during a massive software outage and floating wild conspiracy theories about Israel and the Trump administration.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "The Young Turks viewers and independent commentators",
+    "que_los_enoja": "The government and politicians using a software glitch or staged crisis as a scam to push for another 50 billion dollar funding package and bailouts.",
+    "nivel": 10
+   },
+   {
+    "quien_se_enoja": "Conspiracy-leaning commenters",
+    "que_los_enoja": "Foreign involvement in critical US infrastructure and the government using AI or cyber attacks to establish new levels of citizen subjugation.",
+    "nivel": 9
+   }
+  ],
+  "que_contestan_los_rivales": "Legacy media and political figures blaming software failures while quietly setting up a 50 billion dollar sales pitch for Congress.",
+  "pelea": "Viewers calling out government scams and foreign interference versus progressive media pundits spinning wild mid-air conspiracy theories.",
+  "palabras_del_publico": [
+   "This was a test balloon….. We need to be paying attention right now.",
+   "This is so MOSSED up",
+   "Oh its 100% Israel pressuring Trump to nuke Iran",
+   "They purposely grounded the country so they could get as many eyes on that ridiculous 50 billion dollar sales pitch.",
+   "If this was a test, to knock out our infrastructure, than that's an act of war!!",
+   "They just want to pick our pockets for another 50 BILLION….",
+   "Trump's S.I. is...SHITTY INTELLIGENCE"
+  ],
+  "que_se_comparte": "Clips of Cenk losing it on a plane combined with anger over politicians using infrastructure failures to demand 50 billion dollars from taxpayers.",
+  "humor": "Dark humor about government incompetence, Skynet becoming self-aware, and redefining Trump's 'S.I.' software rollout as 'Shitty Intelligence'."
+ }
 }
