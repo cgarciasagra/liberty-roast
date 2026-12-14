@@ -1,0 +1,61 @@
+{
+"id": "the-megyn-kelly-show-0-20261214-073227",
+"fecha": "2026-12-14T07:32:27-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 14, 2026",
+"resumen": "Megyn Kelly covers an NBC poll on Capitol Hill compromises, the aftermath of the tragic Milwaukee mosque shooting where the left immediately tries to blame Trump's rhetoric while ignoring their own double standards, and Ohio State wide receiver Jeremiah Smith winning the Heisman Trophy.",
+"hablantes": [
+"Megyn Kelly (Host)",
+"Michael Feinberg (Former FBI official)",
+"Zoran Mamdani (New York Mayor)",
+"Jeffrey Norman (Milwaukee Police Chief)"
+],
+"argumentos": [
+{
+"tesis": "The left is immediately trying to politicize the Milwaukee mosque shooting by linking it to Republican rhetoric.",
+"quien": "Michael Feinberg / Zoran Mamdani",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "13:28",
+"fin": "14:04",
+"quien": "Michael Feinberg",
+"cita": "Esos sentimientos, esas bigotrías, esos prejuicios están siendo articulados por la gente en el poder. En cualquier otra era de América moderna, el presidente, los legisladores de la Casa de la República, se estarían empujando hacia esa retórica.",
+"tipo": "outrage",
+"tema": "Left weaponizing tragedy to blame Trump",
+"por_que_explota": "Enrages conservative viewers by showing the left instantly exploiting a horrific murder to attack Trump and Republicans with baseless smears.",
+"respuesta_posible": "They never let a crisis go to waste. Before the bodies are even cold, the left is reading straight from the DNC talking points.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 808.0,
+"fin_s": 844.0,
+"clip": "clip-the-megyn-kelly-show-0-20261214-0732-0"
+},
+{
+"inicio": "14:13",
+"fin": "14:42",
+"quien": "Zoran Mamdani",
+"cita": "creo que lo que hemos visto por mucho tiempo en este país es una normalización de la violencia en general y también específicamente hacia los musulmanes.",
+"tipo": "outrage",
+"tema": "Hypocrisy of left-wing politicians on violence",
+"por_que_explota": "Furiates audiences because progressive politicians lecture about violence while ignoring crimes in their own cities.",
+"respuesta_posible": "Funny how the same politicians screaming about rhetoric suddenly lose their voice when it's their own sanctuary city policies failing.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 853.0,
+"fin_s": 882.0,
+"clip": "clip-the-megyn-kelly-show-0-20261214-0732-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
