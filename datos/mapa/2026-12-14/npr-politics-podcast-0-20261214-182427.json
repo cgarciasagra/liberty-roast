@@ -1,0 +1,43 @@
+{
+"id": "npr-politics-podcast-0-20261214-182427",
+"fecha": "2026-12-14T18:24:27-03:00",
+"programa": "NPR Politics Podcast",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 14, 2026",
+"resumen": "NPR discusses the new Israeli government under Prime Minister Eisenkot, his upcoming meeting with President Trump at Mar-a-Lago, and the shift away from Benjamin Netanyahu.",
+"hablantes": [
+"the host",
+"Daniel Kurtzleben",
+"Mara Liason"
+],
+"argumentos": [
+{
+"tesis": "The new Israeli government under Eisenkot aims to reset diplomatic ties with the US and international community.",
+"quien": "Daniel Kurtzleben",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "12:27",
+"fin": "12:35",
+"quien": "the host",
+"cita": "Well, let's look ahead, because Eisencote is supposed to go to Mar-a-Lago this week to meet with President Trump.",
+"tipo": "announcement",
+"tema": "Eisenkot meeting President Trump at Mar-a-Lago",
+"por_que_explota": "Shows the undeniable diplomatic gravity of Trump even as foreign leaders transition, outraging legacy media who hate Trump's influence.",
+"respuesta_posible": "Even foreign leaders know who's actually running the show. Mar-a-Lago is where global policy gets made.",
+"nota": 8,
+"linea": 8,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 747.0,
+"fin_s": 755.0,
+"clip": "clip-npr-politics-podcast-0-20261214-1824-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
