@@ -1,0 +1,115 @@
+{
+ "tema": "AOC explaining her decision not to run for president in 2028",
+ "es_politico": true,
+ "gancho": {
+  "texto": "A lot of your supporters are frankly disappointed. They wanted you to assume this progressive mantle and run for the White House.",
+  "visual": "AOC standing outside at night surrounded by microphones and phones recording her, with CNN logo and text on screen.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Atrapa de inmediato al plantear una pregunta directa y desafiante sobre una figura política polarizante y su futuro electoral."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El periodista de CNN le pregunta a AOC por qué no se postulará a la presidencia en 2028 defraudando a sus seguidores."
+  },
+  {
+   "seg": 10,
+   "funcion": "prueba",
+   "que_pasa": "AOC responde que entiende los sentimientos, agradece el apoyo y explica que no está lista para dejar Nueva York ni su trabajo actual."
+  },
+  {
+   "seg": 34,
+   "funcion": "giro",
+   "que_pasa": "AOC aclara que continuará con un esfuerzo de organización nacional en estados como Texas, Maine y California."
+  },
+  {
+   "seg": 103,
+   "funcion": "cierre",
+   "que_pasa": "Concluye afirmando que ser senadora por Nueva York es otra forma en la que puede servir."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 78,
+  "cortes_por_10s": 0,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Entrevista en la calle con ruido ambiente y múltiples micrófonos."
+ },
+ "recursos": [
+  "Zócalo de CNN",
+  "Micrófonos de reporteros",
+  "Teléfonos grabando"
+ ],
+ "tono": "Analítico y estratégico",
+ "remate": "Being a senator to New York is one way that I can also serve.",
+ "que_comentan": "Los usuarios debaten sobre si es una jugada estratégica inteligente a largo plazo o si simplemente sabe que no ganaría la presidencia.",
+ "formula": "Pregunta punzante sobre aspiraciones presidenciales + justificación moderada de la política + estrategia a largo plazo.",
+ "por_que_funciono": "Aborda un tema de especulación electoral nacional de gran interés con una respuesta medida que genera debate entre estrategas y simpatizantes.",
+ "chicanas": [],
+ "transcripcion": "[0:00] A lot of your supporters are frankly disappointed. They wanted you to assume this progressive mantle and run for the White House. What do you say to that and why did you make that decision?\n[0:10] No, I completely understand those feelings. And I feel deeply, deeply honored by them. The amount of people that wanted to see me run for president in 2028, I'm incredibly touched. I've heard it, I weighed it very seriously.\n[0:27] I'm not quite ready to leave New York. And I don't think that our work is done in the state.\n[0:34] But that does not mean that we will not continue a national organizing effort, because the work that we have to do as a country is so large. We have to continue to keep our foot on the gas, to empower and protect black voters in the South.\n[0:51] We still have to do a tremendous amount of work in voter protection and fighting to lower costs in places like Texas, Maine, even red areas of California.\n[1:03] I've seen so much traveling the country this year. I'm so honored and touched by all of the people that I've met. And I also know that being a senator to New York is one way that I can also serve.",
+ "afirmaciones": [
+  {
+   "texto": "The work that we have to do as a country is so large. We have to continue to keep our foot on the gas, to empower and protect black voters in the South.",
+   "quien": "AOC",
+   "minuto": "0:42",
+   "dato": "None",
+   "se_puede_contrastar": false,
+   "con_que": ""
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "AOC no se postulará para la presidencia en 2028 porque prefiere centrarse en su trabajo en Nueva York y construir poder a nivel legislativo.",
+   "quien": "AOC",
+   "datos_citados": [
+    "El trabajo pendiente en el estado de Nueva York",
+    "Esfuerzos de organización en Texas, Maine y California"
+   ]
+  }
+ ],
+ "publico": {
+  "que_dispara": "El anuncio de que AOC no competirá por la presidencia en 2028 y su enfoque en el Senado.",
+  "indignacion": [],
+  "que_contestan_los_rivales": "Comentarios de usuarios analizando la jugada como pura estrategia o puro cálculo de supervivencia política.",
+  "pelea": "Discusión sobre si el temblor de la cámara era insoportable o si la jugada política fue brillante.",
+  "palabras_del_publico": [
+   "has the cameraman never held a camera before or what",
+   "She is clearly playing the long game",
+   "Wise choice, respect",
+   "Translation: 'I knew I wasn't going to win.'"
+  ],
+  "que_se_comparte": "El análisis sobre los tiempos políticos de la izquierda y las expresiones de las personas de fondo en el video.",
+  "humor": "Bromas sobre el camarógrafo temblando y las caras de la gente en segundo plano."
+ },
+ "miniatura": {
+  "texto": "AOC explains her decision not to run for president in 2028",
+  "palabras": 11,
+  "cara": "AOC con una ligera sonrisa frente a las cámaras",
+  "encuadre": "Plano medio corto vertical",
+  "colores": "Negro, rojo de CNN, tonos nocturnos",
+  "recursos": [
+   "Logo de CNN",
+   "Texto superpuesto"
+  ],
+  "por_que_hace_tocar": "La curiosidad por saber por qué una figura clave de los progressive demócratas descarta la presidencia tan temprano."
+ },
+ "id": "LbAh0gVNs_Q",
+ "canal": "CNN",
+ "canal_id": "UCupvZG-5ko_eiXAupbDfxWw",
+ "bando": "opositor",
+ "titulo": "AOC explains her decision not to run for president in 2028",
+ "fecha": "2026-12-09T03:01:49Z",
+ "vistas": 549268,
+ "likes": 9746,
+ "comentarios": 1619,
+ "dur": 78,
+ "formato": "corto",
+ "x": 11.13,
+ "x_debate": 1.1,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=LbAh0gVNs_Q",
+ "analizado": "2026-12-14T03:39:25-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

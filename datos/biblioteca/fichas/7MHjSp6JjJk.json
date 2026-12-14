@@ -64,5 +64,27 @@
  "x_debate": 0.4,
  "url": "https://www.youtube.com/watch?v=7MHjSp6JjJk",
  "analizado": "2026-12-10T20:50:42-03:00",
- "modelo": "gemini-3.5-flash-lite"
+ "modelo": "gemini-3.5-flash-lite",
+ "comentarios_leidos": 40,
+ "publico": {
+  "que_dispara": "Fox News breaking news coverage of a minor 3.7-magnitude earthquake in Los Angeles, presented as a major aftershock following a previous 5.0 tremor.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Viewers and social media users",
+    "que_los_enoja": "The legacy media's sensationalist, round-the-clock panic over a completely negligible 3.7 magnitude tremor that nobody even cares about.",
+    "nivel": 9
+   }
+  ],
+  "que_contestan_los_rivales": "Legacy media producers and anchors acting like a tiny shake is an apocalyptic event to squeeze ratings out of slow news days.",
+  "pelea": "Viewers mocking the media's obsession with tiny tremors versus actual real-world news they choose to ignore.",
+  "palabras_del_publico": [
+   "How will they blame D.T. for this one? Lol",
+   "3.7? I'm not getting out of bed for even a 6.",
+   "lol. we really doing full newscasts for a 3.7 earthquake in LA?",
+   "It must be slow to be reporting on every aftershock",
+   "This demonstrates just how sensationalistic the media has become"
+  ],
+  "que_se_comparte": "Jokes about heavy semis driving by causing bigger shakes, and sarcastic comments about full newscasts for a tiny aftershock.",
+  "humor": "Pure sarcasm mocking California culture and media panic, joking that a 3.7 is barely enough to notice, comparing it to heavy traffic, or blaming Rosie O'Donnell."
+ }
 }

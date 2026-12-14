@@ -1,0 +1,137 @@
+{
+ "tema": "Injusticia en el sistema judicial y doble estándar en sentencias",
+ "es_politico": true,
+ "gancho": {
+  "texto": "This is the 'get out of jail free' card",
+  "visual": "Matt Walsh serio con gafas mirando a cámara, con un texto destacado en el centro",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Expone inmediatamente una situación escandalosa e indignante sobre impunidad judicial que activa la rabia de la audiencia."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Presenta el concepto de 'tarjeta de salida libre de la cárcel'."
+  },
+  {
+   "seg": 1,
+   "funcion": "contexto",
+   "que_pasa": "Relata los hechos del atropello y fuga de Lance Sotelo por parte de Q’Laundra Hood."
+  },
+  {
+   "seg": 23,
+   "funcion": "prueba",
+   "que_pasa": "Muestra cómo la fiscalía redujo los cargos y la decisión del juez Reggie McNight."
+  },
+  {
+   "seg": 46,
+   "funcion": "escalada",
+   "que_pasa": "Revela la condena irrisoria de 16 a 36 meses suspendidos, dejando solo 30 días de cárcel."
+  },
+  {
+   "seg": 110,
+   "funcion": "remate",
+   "que_pasa": "Contrasta la condena por matar a alguien en la calle con castigos por multas menores o infracciones de tráfico."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 107,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Voz grave, firme, sarcástica y analítica de Matt Walsh"
+ },
+ "recursos": [
+  "fotos de archivo",
+  "fotos policiales (mugshot)",
+  "fotografías de la víctima corriendo",
+  "zócalos con subtítulos dinámicos"
+ ],
+ "tono": "Indignado, implacable, sarcástico",
+ "remate": "This is just how it works when your skin pigmentation is dark enough to qualify as a get out of jail free card.",
+ "que_comentan": "Los usuarios expresan profunda indignación por la corrupción judicial, piden la destitución del juez y señalan un doble estándar evidente en el sistema de justicia.",
+ "formula": "Caso indignante de doble rasero judicial + exposición de datos absurdos + remate cínico sobre la justicia progre",
+ "por_que_funciono": "Combina un caso real de extrema injusticia con una narración directa que apunta a la corrupción sistémica y al doble estándar, tocando una fibra muy sensible en la audiencia conservadora.",
+ "chicanas": [
+  {
+   "texto": "because apparently misdemeanor death by vehicle is a charge that exists",
+   "autor": "Matt Walsh",
+   "blanco": "sistema judicial y fiscalía",
+   "minuto": "0:28",
+   "contexto": "Ironizando sobre la creación de cargos absurdos para reducir la pena a los criminales.",
+   "tipo": "ironia",
+   "por_que_funciona": "Usa el sarcasmo puro para exponer lo ridículo y corrupto de las decisiones de los fiscales."
+  },
+  {
+   "texto": "this woman will spend less time in jail for recklessly driving and killing someone than many people have received for recklessly driving and not killing someone",
+   "autor": "Matt Walsh",
+   "blanco": "sistema judicial",
+   "minuto": "1:30",
+   "contexto": "Comparando la pena ridícula por homicidio con condenas por infracciones de tránsito.",
+   "tipo": "comparacion",
+   "por_que_funciona": "Deja en evidencia la absoluta desproporción y el colapso total de la justicia."
+  },
+  {
+   "texto": "This is just how it works when your skin pigmentation is dark enough to qualify as a get out of jail free card",
+   "autor": "Matt Walsh",
+   "blanco": "el doble estándar de la justicia progresista",
+   "minuto": "1:40",
+   "contexto": "Cierre contundente del monólogo explicando el motivo real detrás de la sentencia.",
+   "tipo": "dato_letal",
+   "por_que_funciona": "Va directo al grano señalando la hipocresía racial institucionalizada que enfurece a su base."
+  }
+ ],
+ "transcripcion": "[0:00] So just before 6:00 PM, a 28-year-old Black woman in Charlotte named Q’Laundra Hood - yes, her name is Q’Laundra Hood - ran a red light and uh mowed down a white 25-year-old runner named Lance Sotelo. [0:14] Q’Laundra Hood then fled the scene, leaving Sotelo to die in the street, which he did. [0:19] After Hood was apprehended the next day, the DA reduced the more serious charges to felony hit and run and misdemeanor death by vehicle, because apparently misdemeanor death by vehicle is a charge that exists, and gave the sentencing judge discretion on how to proceed. [0:35] Now, the case went before Mecklenburg County Superior Court Judge Reggie McNight, who, as you already guessed, is black. [0:42] And hearing all the evidence and the pleas from the victim’s family and friends for a meaningful punishment, he sentenced Q’Laundra to a grand total of 16 to 36 months of jail time, with the entire sentence suspended except for 30 days. [0:57] Which means that realistically, she’s going to be out of jail after killing someone in 30 days. That’s how these suspended sentences always work, no matter what other crimes she might commit. [1:06] Oh, and she also has to pay a restitution of $765. [1:10] That’s it! For mowing down and killing a white guy in the middle of the street, this Black woman has been given a lighter sentence than what you might receive for shoplifting or trespassing. [1:22] In fact, in most states you can get six months in jail or more for reckless driving where you don’t kill anyone. [1:29] Which means that this woman will spend less time in jail for recklessly driving and killing someone than many people have received for recklessly driving and not killing someone. [1:39] Try to make sense of that. Well, it’s easy to make sense of: this is just how it works when your skin pigmentation is dark enough to qualify as a get out of jail free card.",
+ "publico": {
+  "que_dispara": "Una sentencia judicial extremadamente indulgente para un homicidio con fuga, mostrando un doble estándar escandaloso.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Audiencia conservadora e independiente",
+    "que_los_enoja": "La absoluta falta de justicia, jueces activistas corrompidos y el valor insignificante que le dan a la vida de la víctima.",
+    "nivel": 10
+   }
+  ],
+  "que_contestan_los_rivales": "No hay presencia de respuestas de rivales en el material provisto.",
+  "pelea": "Ciudadanos hartos de la corrupción judicial y la impunidad frente a un sistema de justicia progre e ineficiente.",
+  "palabras_del_publico": [
+   "Racism is alive and well",
+   "Activist judges",
+   "We have to start cleaning the judicial system",
+   "Social Justice is the opposite of Justice",
+   "Fatigue is close to lethal levels",
+   "That judge needs to go to prison"
+  ],
+  "que_se_comparten": "La absoluta indignación por la corrupción de los jueces y el desglose de lo absurdo que es el sistema judicial actual.",
+  "humor": "Ninguno, el tono general es de absoluta bronca y desesperanza con el sistema."
+ },
+ "miniatura": {
+  "texto": "This is the \"get out of jail free\" card",
+  "palabras": 8,
+  "cara": "Matt Walsh con expresión seria, gafas y barba, mirando fijamente a cámara.",
+  "encuadre": "Plano medio corto centrado en el presentador en su estudio con elementos al fondo.",
+  "colores": "Azul oscuro, blanco, negro.",
+  "recursos": [
+   "texto superpuesto en recuadro negro",
+   "comillas destacadas"
+  ],
+  "por_que_hace_tocar": "Genera curiosidad e indignación inmediata al sugerir que existe un beneficio escandaloso e injusto en el sistema penal."
+ },
+ "id": "nopLxwXJMT8",
+ "canal": "Matt Walsh",
+ "canal_id": "UCO01ytfzgXYy4glnPJm4PPQ",
+ "bando": "afin",
+ "titulo": "This is the \"get out of jail free\" card",
+ "fecha": "2026-09-24T22:14:08Z",
+ "vistas": 789209,
+ "likes": 67806,
+ "comentarios": 8869,
+ "dur": 108,
+ "formato": "corto",
+ "x": 12.13,
+ "x_debate": 2.25,
+ "tipo_medio": "creador",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=nopLxwXJMT8",
+ "analizado": "2026-12-14T03:40:05-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

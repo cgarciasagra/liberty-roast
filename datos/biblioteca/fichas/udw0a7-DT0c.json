@@ -1,0 +1,100 @@
+{
+ "tema": "El descontento de los votantes americanos con la desconexión de los políticos y la pérdida republicana",
+ "es_politico": true,
+ "gancho": {
+  "texto": "And I think the American people believe that the president is disconnected from their sort of everyday concerns",
+  "visual": "Ben Shapiro mirando a cámara con expresión seria en un estudio con paneles de madera",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Ataca directamente el sentimiento generalizado de que la clase política está en su propio mundo ignorando los problemas reales de la calle."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Ben Shapiro afirma que los americanos ven al presidente desconectado de sus preocupaciones diarias."
+  },
+  {
+   "seg": 4,
+   "funcion": "prueba",
+   "que_pasa": "Menciona los aranceles, la guerra de Irán y cuestiones de corrupción como distracciones."
+  },
+  {
+   "seg": 15,
+   "funcion": "remate",
+   "que_pasa": "Concluye que todo esto no va a terminar de alinear bien las cosas para los republicanos."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 20,
+  "cortes_por_10s": 0,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Voz firme, analítica y directa de Ben Shapiro"
+ },
+ "recursos": [
+  "Zócalo con el nombre del invitado y programa",
+  "Gráficos bursátiles y de elecciones de fondo en pantalla dividida",
+  "Subtítulos dinámicos resaltando palabras clave"
+ ],
+ "tono": "Analítico, crítico y realista",
+ "remate": "And none of that is going to line up particularly well for Republicans.",
+ "que_comentan": "Los usuarios debaten sobre si la culpa de los malos resultados es de los candidatos, del establishment republicano, o del propio rumbo económico que afecta el costo de vida.",
+ "formula": "Diagnóstico rápido de por qué la gente está harta + explicación sin rodeos de los errores políticos",
+ "por_que_funciono": "Porque aborda sin filtro el descontento real de las bases conservadoras e independientes ante un momento electoral difícil, usando un análisis sobrio y directo que resuena con la frustración cotidiana.",
+ "chicanas": [],
+ "transcripcion": "[0:00] And I think the American people believe that the president is disconnected from their sort of everyday concerns. [0:04] And whether that gets undermined by the tariffs or by the Iran war or by the reflecting pool, [0:09] if they feel like the president is not looking at the thing they're looking at and that he's distracted by a bunch of other things, [0:14] and then you add on top of that corruption issues and all the rest of it, [0:17] I mean, none of that is going to line up particularly well for Republicans.",
+ "publico": {
+  "que_dispara": "El análisis de por qué los republicanos sufrieron un revés y la desconexión de la política con la economía real.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Votantes cansados de la economía",
+    "que_los_enoja": "El alto costo de las primas de comestibles y la desconexión de los políticos",
+    "nivel": 8
+   },
+   {
+    "quien_se_enoja": "Independientes y conservadores críticos",
+    "que_los_enoja": "Que se prioricen agendas ajenas al bienestar básico de los ciudadanos",
+    "nivel": 7
+   }
+  ],
+  "que_contestan_los_rivales": "Señalan que esto es una llamada de atención necesaria y que la culpa es de la soberbia partidaria.",
+  "pelea": "Discusión entre culpar al liderazgo actual por ignorar a las bases versus la inevitabilidad histórica de las derrotas de mitad de mandato.",
+  "palabras_del_publico": [
+   "Groceries are insanely high",
+   "We cant even afford to eat anymore",
+   "This is a wake up call for our party",
+   "Americans don't like cruel people"
+  ],
+  "que_se_compartes": "La crítica abierta a la desconexión dirigencial y el análisis sobre el costo de vida.",
+  "humor": "Ironía sobre los políticos intentando desligarse tarde de sus propios fracasos electorales."
+ },
+ "miniatura": {
+  "texto": "AMERICANS ARE TIRED OF THIS",
+  "palabras": 5,
+  "cara": "Ben Shapiro con expresión seria y directa mirando a cámara",
+  "encuadre": "Plano medio corto centrado",
+  "colores": "Azul marino, blanco y fondo de madera cálida",
+  "recursos": [
+   "Caja de texto azul resaltada"
+  ],
+  "por_que_hace_tocar": "La combinación de una frase contundente sobre el hartazgo nacional y la mirada fija de una figura influyente genera curiosidad inmediata por saber qué se está criticando."
+ },
+ "id": "udw0a7-DT0c",
+ "canal": "Ben Shapiro",
+ "canal_id": "UCnQC_G5Xsjhp9fEJKuIcrSw",
+ "bando": "afin",
+ "titulo": "This has had a negative impact on Republicans",
+ "fecha": "2026-11-04T06:15:14Z",
+ "vistas": 154885,
+ "likes": 2882,
+ "comentarios": 585,
+ "dur": 21,
+ "formato": "corto",
+ "x": 2.74,
+ "x_debate": 2.02,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=udw0a7-DT0c",
+ "analizado": "2026-12-14T03:39:13-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

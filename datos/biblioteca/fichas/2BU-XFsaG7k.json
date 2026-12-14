@@ -1,0 +1,117 @@
+{
+ "tema": "Juicio falso/satírico a jurados absurdos",
+ "es_politico": false,
+ "gancho": {
+  "texto": "The one juror just could not get over the fact that Lindsay Clancy viciously murdered her children.",
+  "visual": "Mujer hablando frente a la cámara en el jardín con gráficos de noticias de última hora abajo",
+  "tipo": "indignacion",
+  "por_que_engancha": "Genera incredulidad inmediata al presentar a un jurado que se escandaliza por la cordura de otro que sí considera grave el asesinato de niños."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Jurado se queja de que a su colega le importe que mataron a los chicos."
+  },
+  {
+   "seg": 13,
+   "funcion": "contexto",
+   "que_pasa": "Jurados discuten sin entender por qué se juzga a la acusada."
+  },
+  {
+   "seg": 35,
+   "funcion": "prueba",
+   "que_pasa": "Acusan a uno de los jurados de ser 'muy judgmental' por querer condenar a una asesina de niños."
+  },
+  {
+   "seg": 105,
+   "funcion": "giro",
+   "que_pasa": "Se revela que la acusada confesó, generando confusión cómica en el panel."
+  },
+  {
+   "seg": 147,
+   "funcion": "remate",
+   "que_pasa": "El único jurado racional explica por qué votó condenar y sus compañeros lo miran con desprecio total."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 146,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Entrevistas satíricas estilo documental"
+ },
+ "recursos": [
+  "formato de entrevista documental falso",
+  "cartelas de noticias",
+  "marca de agua de BBN"
+ ],
+ "tono": "Sátira absurda, indignante y oscura",
+ "remate": "El único hombre con sentido común en el jurado acorralado por los demás.",
+ "que_comentan": "La sorpresa de que la sátira de The Babylon Bee sea casi idéntica a la realidad de la locura progre actual.",
+ "formula": "Tomar un comportamiento completamente delirante de la sociedad actual y exponerlo sin filtros bajo formato documental.",
+ "por_que_funciono": "Porque la realidad superó a la ficción: los espectadores no podían creer si era sátira o un caso real debido al nivel de demencia de los entrevistados.",
+ "chicanas": [
+  {
+   "texto": "She confessed. ....oooohhhhh....",
+   "autor": "Jurado varón",
+   "blanco": "Jurados progres",
+   "minuto": "1:06",
+   "contexto": "Cuando se enteran de que la acusada admitió el crimen.",
+   "tipo": "ironia",
+   "por_que_funciona": "Expone la estupidez supina de los jurados que ni siquiera sabían lo básico del caso."
+  }
+ ],
+ "transcripcion": "[0:00] The one juror just could not get over the fact that Lindsay Clancy viciously murdered her children. [0:13] I knew it was a murder trial, but I kept looking trying to figure out who was supposed to be the murderer. [0:27] Why would it be me? I was sitting right next to you in the jury box. [0:36] The one juror was so judgy. It's like everyone was a criminal to him. [1:00] I just couldn't convict her. How do we even know she was the one who killed those kids? She confessed. Oh. [1:47] So you were the juror who wanted to convict Lindsay Clancy of murder? Why was that? Well, she she murdered her three kids.",
+ "publico": {
+  "que_dispara": "La indignación absoluta ante la decadencia moral y la defensa de una asesina de niños bajo la lógica progre.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Espectadores conservadores",
+    "que_los_enoja": "Que los supuestos jurados traten a una asesina de niños como a una víctima incomprendida.",
+    "nivel": 10
+   }
+  ],
+  "que_contestan_los_rivales": "N/A",
+  "pelea": "El sentido común y la justicia tradicional contra el relativismo moral absurdo.",
+  "palabras_del_publico": [
+   "Where's the satire?",
+   "You know we're cooked when a Babylon Bee skit isn't a parody.",
+   "God protect this one righteous man.",
+   "In the year 2026, grown adults can't decide if killing children is bad.",
+   "It all started with, 'My body, my choice.'"
+  ],
+  "que_se_comparte": "La frase sobre que ya no se puede distinguir la sátira de la realidad actual.",
+  "humor": "Negro, cínico y basado en el asombro ante la estupidez colectiva."
+ },
+ "miniatura": {
+  "texto": "",
+  "palabras": 0,
+  "cara": "Dos mujeres con expresiones de fastidio y superioridad en un set de entrevista",
+  "encuadre": "Plano medio de dos mujeres sentadas en sillones de jardín al aire libre",
+  "colores": "Tonos pasteles, verde de árboles, blanco y marrón",
+  "recursos": [
+   "marcos de video de entrevista",
+   "micrófonos lavalier"
+  ],
+  "por_que_hace_tocar": "Genera curiosidad inmediata por ver qué estupidez van a decir con total seriedad."
+ },
+ "id": "2BU-XFsaG7k",
+ "canal": "The Babylon Bee",
+ "canal_id": "UCyl5V3-J_Bsy3x-EBCJwepg",
+ "bando": "afin",
+ "titulo": "Exclusive: Lindsay Clancy Jury Speaks Out",
+ "fecha": "2026-09-10T20:51:56Z",
+ "vistas": 486455,
+ "likes": 19993,
+ "comentarios": 2363,
+ "dur": 147,
+ "formato": "corto",
+ "x": 14.83,
+ "x_debate": 1.15,
+ "tipo_medio": "humor",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=2BU-XFsaG7k",
+ "analizado": "2026-12-14T03:39:56-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

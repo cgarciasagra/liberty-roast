@@ -1,0 +1,86 @@
+{
+ "tema": "El único jurado basado que bloqueó un veredicto de no culpabilidad en el caso de Lindsay",
+ "es_politico": false,
+ "gancho": {
+  "texto": "the one based juror leaving court knowing he single-handedly blocked a not guilty verdict for lindsay",
+  "visual": "Jake Gyllenhaal caminando con una sonrisa irónica y saludando con la mano en un estudio de televisión.",
+  "tipo": "humor",
+  "por_que_engancha": "Conecta una situación judicial escandalosa con un meme de cultura pop muy conocido, generando identificación inmediata y alivio cómico."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Muestra al actor Jake Gyllenhaal sonriendo y despidiéndose con música festiva de fondo mientras se lee el texto sobre el jurado."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 9,
+  "cortes_por_10s": 0,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "musica"
+ },
+ "recursos": [
+  "meme de video",
+  "texto superpuesto",
+  "musica de fondo"
+ ],
+ "tono": "Sarcástico, celebratorio, irónico",
+ "remate": "El héroe anónimo que mantuvo la cordura frente a una decisión absurda del jurado.",
+ "que_comentan": "Los usuarios celebran al jurado como a un héroe nacional, expresan incredulidad ante los otros 11 jurados y piden donaciones o bebidas para él.",
+ "formula": "Meme de cultura pop + situación indignante de actualidad = catarsis y humor.",
+ "por_que_funciono": "Porque canaliza la frustración colectiva con el sistema judicial a través de un formato de humor rápido y relatable.",
+ "chicanas": [],
+ "transcripcion": "[0:00] (Música de fondo sin voz hablada)",
+ "publico": {
+  "que_dispara": "La indignación de que 11 jurados estuvieran dispuestos a dejar libre a una asesina y la admiración por el único hombre que resistió.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Los espectadores conservadores e independientes",
+    "que_los_enoja": "Que el resto del jurado haya estado a punto de absolver a una asesina de niños.",
+    "nivel": 9
+   }
+  ],
+  "que_contestan_los_rivales": "No hay presencia de rivales en los comentarios, es una cámara de eco de apoyo absoluto al jurado.",
+  "pelea": "Ciudadanos cansados del sistema judicial progresista contra la estupidez colectiva de los 11 jurados restantes.",
+  "palabras_del_publico": [
+   "national hero",
+   "God protect him!",
+   "Hold the line",
+   "American hero",
+   "God bless based men"
+  ],
+  "que_se_compartes": "La sensación de alivio de que aún queda gente con sentido común y la necesidad de proteger al jurado anónimo.",
+  "humor": "Uso del meme de Jake Gyllenhaal sonriendo socarronamente para representar la actitud fría y basada del jurado al salir de la corte."
+ },
+ "miniatura": {
+  "texto": "the one based juror leaving court knowing he single-handedly blocked a not guilty verdict for lindsay",
+  "palabras": 17,
+  "cara": "Jake Gyllenhaal con expresión de satisfacción y saludo casual.",
+  "encuadre": "Plano medio corto en un pasillo o estudio con luces de fondo.",
+  "colores": "Tonos oscuros con iluminación cálida en la cara y luces azules de fondo.",
+  "recursos": [
+   "texto superior fijo"
+  ],
+  "por_que_hace_tocar": "Genera curiosidad sobre quién es el misterioso jurado y anticipa un momento de victoria contra la injusticia."
+ },
+ "id": "6q9_QI9_RmE",
+ "canal": "The Daily Wire",
+ "canal_id": "UCaeO5vkdj5xOQHp4UmIN6dw",
+ "bando": "afin",
+ "titulo": "Give him the Nobel peace prize",
+ "fecha": "2026-09-04T16:43:03Z",
+ "vistas": 387895,
+ "likes": 12263,
+ "comentarios": 464,
+ "dur": 10,
+ "formato": "corto",
+ "x": 9.77,
+ "x_debate": 0.76,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=6q9_QI9_RmE",
+ "analizado": "2026-12-14T03:39:18-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

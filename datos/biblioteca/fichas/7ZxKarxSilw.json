@@ -1,0 +1,156 @@
+{
+ "tema": "El viaje no anunciado de Kash Patel a Moscú y las reuniones con funcionarios rusos",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Okay, I promise I am not trying to stress you out by telling you this, but Kash Patel...",
+  "visual": "Mujer en set de MSNBC con las manos juntas, tono alarmista y titular en pantalla 'Kash Patel's mysterious trip to Moscow...'",
+  "tipo": "misterio",
+  "por_que_engancha": "Utiliza un tono de falsa confidencialidad y suspenso ('I promise I am not trying to stress you out') combinado con una supuesta primicia internacional escandalosa sobre Rusia."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "La presentadora introduce el viaje misterioso de Kash Patel a Moscú con tono de advertencia."
+  },
+  {
+   "seg": 11,
+   "funcion": "contexto",
+   "que_pasa": "Muestran la nota de Axios y explican los detalles del viaje relámpago y las reuniones con la inteligencia rusa."
+  },
+  {
+   "seg": 59,
+   "funcion": "prueba",
+   "que_pasa": "Emiten el clip del vocero justificando el viaje como coordinación en ciberseguridad y antiterrorismo."
+  },
+  {
+   "seg": 132,
+   "funcion": "remate",
+   "que_pasa": "La presentadora cierra con ironía sobre las negociaciones con Rusia y el peligro de la situación."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 105,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Dramática, acusatoria e irónica por parte de la conductora; formal y defensiva en el clip oficial."
+ },
+ "recursos": [
+  "capturas de notas de Axios",
+  "zócalos con citas textuales",
+  "fragmento de conferencia de prensa oficial"
+ ],
+ "tono": "Alarmista, conspiranoico e incrédulo frente a la administración",
+ "remate": "What could possibly go wrong here?",
+ "que_comentan": "Los usuarios reaccionan con furia absoluta, exigiendo juicios por traición, destituciones e investigaciones bajo juramento, comparándolo con Helsinki y hablando de corrupción en el gobierno.",
+ "formula": "Primicia escandalosa de medios progres + recorte de vocero oficial + cierre irónico cuestionando la lealtad nacional",
+ "por_que_funciono": "Toca el nervio geopolítico más sensible de la audiencia opositora (Rusia) usando una narrativa de misterio y secretos de Estado para generar máxima indignación.",
+ "chicanas": [
+  {
+   "texto": "What could possibly go wrong here?",
+   "autor": "Presentadora de MSNBC",
+   "blanco": "Kash Patel y la administración",
+   "minuto": "1:42",
+   "contexto": "Cierre del informe tras explicar que el director del FBI se reunió con servicios de seguridad rusos.",
+   "tipo": "ironia",
+   "por_que_funciona": "Deja resonando la idea de incompetencia y colusión a través del sarcasmo puro."
+  }
+ ],
+ "transcripcion": "[0:00] Okay, I promise I am not trying to stress you out by telling you this, but Kash Patel, yes, that guy, just took a mysterious trip to Moscow. That's right everyone. Today, Axios was first to report that Donald Trump's FBI director traveled to Russia on Sunday for an unannounced visit and he left yesterday. And the details of this trip and all around it are all incredibly murky. [0:25] I mean, sources told Axios that Patel met with his Russian counterpart, the director of their Federal Security Service. As Axios notes, the visit is striking, given that the FBI calls the Russian government and state-directed proxies 'a significant counterintelligence threat to the United States.' It also marks the first trip to Moscow by an FBI director since 2013. [0:45] An FBI spokesperson said in statement that Patel was there to quote 'Advance the mission of U.S. national security and defending the homeland' and declined to comment beyond that. But then, Donald Trump's Attorney General, Todd Blanche, decided to go right ahead and comment beyond that. [1:00] REPORTER: Can you explain why FBI Director Kash Patel made this visit to Russia? It's the first visit to Russia by an FBI Director since 2013. Any general explanation of what he was doing over there? Just coordination and work and discussions with his counterparts over there. This has to do with cybersecurity. [1:16] It has to do with anti-terrorism and other issues where we don't necessarily agree and in sometimes we're even at odds. But as Secretary Rubio talks about a lot, it would be foolish for us not to engage our counterparts. [1:32] Say, what now? So Kash Patel, is the U.S. representative negotiating, I guess? With Russia on cybersecurity? What could possibly go wrong here?",
+ "afirmaciones": [
+  {
+   "texto": "Kash Patel traveled to Russia on Sunday for an unannounced visit and he left yesterday.",
+   "quien": "MSNBC / Axios",
+   "minuto": "0:16",
+   "dato": "Viaje no anunciado a Moscú",
+   "se_puede_contrastar": true,
+   "con_que": "Registros de vuelo oficiales y comunicados del Departamento de Justicia"
+  },
+  {
+   "texto": "Patel met with his Russian counterpart, the director of their Federal Security Service.",
+   "quien": "MSNBC / Axios",
+   "minuto": "0:26",
+   "dato": "Reunión con director del FSB",
+   "se_puede_contrastar": true,
+   "con_que": "Agendas oficiales de seguridad nacional"
+  },
+  {
+   "texto": "This is the first trip to Moscow by an FBI director since Robert Mueller went in 2013.",
+   "quien": "MSNBC / Axios",
+   "minuto": "0:40",
+   "dato": "Año 2013",
+   "se_puede_contrastar": true,
+   "con_que": "Archivos históricos de visitas del FBI"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "El viaje de Kash Patel a Rusia representa una amenaza de contrainteligencia y una señal alarmante.",
+   "quien": "MSNBC",
+   "datos_citados": [
+    "El FBI considera a Rusia una amenaza significativa",
+    "Es el primer viaje de un director del FBI desde 2013"
+   ]
+  },
+  {
+   "tesis": "El viaje responde a necesidades operativas de coordinación en ciberseguridad y antiterrorismo a pesar de las diferencias.",
+   "quien": "Vocero / Administración",
+   "datos_citados": [
+    "Discusiones con contrapartes extranjeras",
+    "Seguridad nacional y defensa de la patria"
+   ]
+  }
+ ],
+ "publico": {
+  "que_dispara": "El fantasma de la colusión con Rusia y la supuesta traición a la seguridad nacional por parte de la nueva administración.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Espectadores opositores de MSNBC",
+    "que_los_enoja": "Que funcionarios de alto rango viajen en secreto a reunirse con la inteligencia rusa sin rendir cuentas claras.",
+    "nivel": 10
+   }
+  ],
+  "que_contestan_los_rivales": "Argumentan que es diplomacia necesaria y trabajo en ciberseguridad y antiterrorismo con potencias con las que hay desacuerdos.",
+  "pelea": "Institucionalidad y seguridad nacional vs. sospechas de colusión y corrupción con potencias extranjeras.",
+  "palabras_del_publico": [
+   "Treason in plain sight",
+   "Plotting against Democrocy???",
+   "Send them all to Siberia",
+   "What could possibly go wrong",
+   "Our Republic has Never been so Compromised"
+  ],
+  "que_se_comparten": "Las sospechas sobre acuerdos secretos con Putin y la exigencia de juicios políticos inmediatos.",
+  "humor": "Ácido y sarcástico respecto a las excusas oficiales ('He was only buying cheap vodka...surely')."
+ },
+ "miniatura": {
+  "texto": "Kash Patel's mysterious trip to Moscow...",
+  "palabras": 6,
+  "cara": "Presentadora de MSNBC con expresión seria y manos juntas en gesto fingido",
+  "encuadre": "Plano medio en set de televisión con gráficos y notas superpuestas",
+  "colores": "Verde oscuro, azul corporativo y blanco",
+  "recursos": [
+   "texto central en cuadro blanco",
+   "logotipo de MSNBC"
+  ],
+  "por_que_hace_tocar": "Apela al misterio y al escándalo político internacional con una estética de última hora ('Scoop')."
+ },
+ "id": "7ZxKarxSilw",
+ "canal": "MSNBC",
+ "canal_id": "UCaXkIU1QidjPwiAYu6GcHjg",
+ "bando": "opositor",
+ "titulo": "Kash Patel’s mysterious trip to Moscow",
+ "fecha": "2026-12-10T04:47:13Z",
+ "vistas": 418309,
+ "likes": 12851,
+ "comentarios": 1209,
+ "dur": 105,
+ "formato": "corto",
+ "x": 22.96,
+ "x_debate": 1.64,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=7ZxKarxSilw",
+ "analizado": "2026-12-14T03:39:34-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}
