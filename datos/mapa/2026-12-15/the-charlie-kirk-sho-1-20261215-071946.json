@@ -1,0 +1,86 @@
+{
+"id": "the-charlie-kirk-sho-1-20261215-071946",
+"fecha": "2026-12-15T07:19:46-03:00",
+"programa": "The Charlie Kirk Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 14, 2026",
+"resumen": "Charlie Kirk and Blake discuss the nationwide Asian community rallies against soft-on-crime policies following the murder of Jackie Liang, contrast it with left-wing violence, and react to a Georgetown law professor on NPR promoting jury nullification based on race.",
+"hablantes": [
+"Charlie Kirk (Host)",
+"Blake (Co-host)",
+"Savannah Hernandez (Front lines journalist)"
+],
+"argumentos": [
+{
+"tesis": "The Asian American community is politically waking up and rejecting soft-on-crime progressive policies.",
+"quien": "Charlie Kirk",
+"postura": "pro_trump",
+"datos_citados": [
+"18 months in juvenile detention"
+]
+},
+{
+"tesis": "Black jurors should engage in jury nullification to reduce the number of black men in prison.",
+"quien": "Paul Butler",
+"postura": "anti_trump",
+"datos_citados": [
+"35%"
+]
+}
+],
+"momentos": [
+{
+"inicio": "11:41",
+"fin": "12:40",
+"quien": "Paul Butler",
+"cita": "The message in the DC criminal court is that white people don't use drugs. They don't steal. They don't get into fights. They don't commit sexual assault. But black people and Latinx people, they do. If you understand, that's not how the world works. That's not an accurate portrait of who is committing crime in DC. Then you understand why black jurors nullify in cases in which they think it's appropriate because those jurors were right. There really are too many black men in prison.",
+"tipo": "outrage",
+"tema": "Georgetown professor promotes race-based jury nullification",
+"por_que_explota": "Outrages conservatives and independents by exposing how radical academia and NPR encourage criminals to walk free based purely on identity, putting law-abiding citizens at risk.",
+"respuesta_posible": "Your tax dollars at work: a Georgetown professor telling juries to ignore the law and let violent criminals walk. Defund them already.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 701.0,
+"fin_s": 760.0,
+"clip": "clip-the-charlie-kirk-sho-1-20261215-0719-0"
+},
+{
+"inicio": "00:00",
+"fin": "00:20",
+"quien": "Savannah Hernandez",
+"cita": "You're like legit the most respectful protest I've ever been around... the contrast between this stop Asian hate movement and it's solidarity with Jackie is like mind blowing when you're so used to the fiery but mostly peaceful terrorism of BLM.",
+"tipo": "jab",
+"tema": "Contrasting Asian community protests with BLM riots",
+"por_que_explota": "Drives engagement by mocking the media's favorite 'fiery but mostly peaceful' trope and highlighting actual peaceful, law-abiding protests demanding safety.",
+"respuesta_posible": "Notice how actual peaceful protests look when people want safe streets instead of brick-throwing and looting.",
+"nota": 9,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 0.0,
+"fin_s": 20.0,
+"clip": "clip-the-charlie-kirk-sho-1-20261215-0719-1"
+},
+{
+"inicio": "03:46",
+"fin": "04:06",
+"quien": "Savannah Hernandez",
+"cita": "Look, I've been in the United States for 30 plus years. But in China, this would have been handled already. And this would have been a capital offense. So it's a bit baffling to us as Chinese citizens who know how our own justice system would work that essentially this kid is looking at 18 months in juvenile detention in no prison time.",
+"tipo": "outrage",
+"tema": "Immigrants shocked by America's soft-on-crime laws",
+"por_que_explota": "Highlights the absurdity of American progressive justice when even immigrants from authoritarian countries are shocked by how weak our courts are on violent criminals.",
+"respuesta_posible": "When people fleeing actual oppression look at American progressive DAs and say 'even back home we had better law and order.'",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 226.0,
+"fin_s": 246.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
