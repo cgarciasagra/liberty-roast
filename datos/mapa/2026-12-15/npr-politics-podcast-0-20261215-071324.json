@@ -1,0 +1,43 @@
+{
+"id": "npr-politics-podcast-0-20261215-071324",
+"fecha": "2026-12-15T07:13:24-03:00",
+"programa": "NPR Politics Podcast",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 14, 2026",
+"resumen": "NPR Politics Podcast discusses Israel's new government under Eisenkot, the departure of Netanyahu, and what this means for US-Israel relations and the upcoming meeting with President Trump.",
+"hablantes": [
+"Daniela Kurtzleben",
+"Daniel Estrin",
+"Mara Liason"
+],
+"argumentos": [
+{
+"tesis": "Eisenkot's new government changes the dynamic of US-Israel relations and foreign policy compared to Netanyahu's era.",
+"quien": "Daniel Estrin",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "12:53",
+"fin": "13:49",
+"quien": "Daniel Estrin",
+"cita": "Este va a ser su primer encuentro. Y así, Eisencourt sabe que Trump estaba cerca de Bibi Netanyahu todos estos años. Quiere asegurarse de que Trump lo gusta también. Y cualquier líder israelí necesita un presidente de los Estados Unidos de su lado.",
+"tipo": "jab",
+"tema": "Eisenkot meeting Trump at Mar-a-Lago",
+"por_que_explota": "Reminds our audience that even new foreign leaders know they have to bend the knee to Trump to get anything done.",
+"respuesta_posible": "Even Israel's new guy knows who's really running the show. Rent free at Mar-a-Lago!",
+"nota": 8,
+"linea": 8,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 773.0,
+"fin_s": 829.0,
+"clip": "clip-npr-politics-podcast-0-20261215-0713-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
