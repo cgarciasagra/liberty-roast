@@ -111,5 +111,29 @@
  "x_debate": 1.62,
  "url": "https://www.youtube.com/watch?v=MMA1rqTJvu4",
  "analizado": "2026-12-10T20:50:32-03:00",
- "modelo": "gemini-3.5-flash-lite"
+ "modelo": "gemini-3.5-flash-lite",
+ "comentarios_leidos": 40,
+ "publico": {
+  "que_dispara": "El video de Jordan Klepper en The Daily Show donde los votantes conservadores en Texas rechazan la idea de que 'Dios es no-binario' dicha por James Talarico, terminando por describir exactamente lo mismo sin darse cuenta.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Los usuarios de internet y espectadores del video",
+    "que_los_enoja": "La ignorancia supina y la falta de razonamiento básico de los entrevistados, que se la pasan criticando términos modernos mientras repiten los mismos conceptos sin conectar los puntos.",
+    "nivel": 9
+   }
+  ],
+  "que_contestan_los_rivales": "Los votantes MAGA en el video defienden a ciegas su postura atacando a Talarico con insultos vacíos ('es weird') y negando la lógica cuando se las ponen en la cara, llegando a acusar al entrevistador de ser 'un tipo de Talarico'.",
+  "pelea": "El choque entre el formato clásico de 'gotcha' de la izquierda (The Daily Show) exponiendo contradicciones en bases conservadoras rurales, y la reacción cultural automática de la derecha ante palabras clave como 'non-binary'.",
+  "palabras_del_publico": [
+   "They're all as sharp as marbles",
+   "If only there was a term for when you can’t fit something into one category or another",
+   "People with 6 teeth defending people with 8 yachts",
+   "This is like watching brain cells 1 & 2 fight for 3rd place",
+   "Some of them walk THEMSELVES to the well, and still refuse to drink",
+   "Feels like you're a Talarico guy",
+   "All’s quiet on the frontal lobe"
+  ],
+  "que_se_comparte": "Las frases más irónicas e hilarantes del intercambio, especialmente el momento donde el entrevistado pide 'que debería haber un término para eso' sin entender la definición de no-binario, y cuando le dicen a Klepper 'feels like you're a Talarico guy'.",
+  "humor": "Ácido, burlón y condescendiente hacia la base trumpista, mofándose de su falta de vocabulario, sus contradicciones teológicas involuntarias y la ironía de criticar la apariencia ajena."
+ }
 }

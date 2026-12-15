@@ -1,0 +1,136 @@
+{
+ "tema": "Hipocresía política y falta de autopercepción en simpatizantes de MAGA",
+ "es_politico": true,
+ "gancho": {
+  "texto": "These extreme nations, they don't treat women with respect.",
+  "visual": "Un hombre con gorra roja de MAGA hablando frente a una cámara en la calle, con subtítulos grandes en pantalla",
+  "tipo": "conflicto",
+  "por_que_engancha": "Genera curiosidad inmediata al ver a un seguidor político hablar sobre respeto a las mujeres antes de contradecirse por completo."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El manifestante asegura que las naciones extremas no respetan a las mujeres."
+  },
+  {
+   "seg": 3,
+   "funcion": "contexto",
+   "que_pasa": "El entrevistador afirma que en Estados Unidos sí se respeta a las mujeres."
+  },
+  {
+   "seg": 7,
+   "funcion": "prueba",
+   "que_pasa": "Le piden al hombre que lea la frase ofensiva de su propia camiseta."
+  },
+  {
+   "seg": 25,
+   "funcion": "remate",
+   "que_pasa": "Muestran la parte trasera de la camiseta con un insulto grotesco y el entrevistador señala la ironía."
+  },
+  {
+   "seg": 28,
+   "funcion": "cierre",
+   "que_pasa": "Comentario irónico final del entrevistador sobre la falta de autopercepción."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 30,
+  "cortes_por_10s": 4,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Entrevista callejera con micrófono y tono de comedia ácida"
+ },
+ "recursos": [
+  "micrófono",
+  "gorra MAGA",
+  "camiseta con estampado político ofensivo",
+  "cámara en mano"
+ ],
+ "tono": "Sarcástico, humor negro, cínico",
+ "remate": "We don’t even see the irony in it. I love it, right?",
+ "que_comentan": "La gente señala la absoluta falta de conciencia del entrevistado, usando analogías sobre su inteligencia limitada y destacando la maestría del entrevistador.",
+ "formula": "Entrevistar a un militante, hacer que defienda un valor moral abstracto, y dejar que muestre en su propia ropa la contradicción exacta sin que se dé cuenta.",
+ "por_que_funciono": "Combina la vergüenza ajena con el humor punzante, exponiendo una contradicción flagrante de manera visual y directa sin necesidad de debatir.",
+ "chicanas": [
+  {
+   "texto": "\"Hillary sucks, but not like Monica.\"",
+   "autor": "El manifestante (leyendo su propia camiseta)",
+   "blanco": "Hillary Clinton y Monica Lewinsky",
+   "minuto": "0:11",
+   "contexto": "El entrevistador le pide que lea lo que dice su remera en voz alta.",
+   "tipo": "otra",
+   "por_que_funciona": "Expone la misoginia vulgar que el propio portador defiende segundos después de hablar de respeto."
+  },
+  {
+   "texto": "\"Trump that bitch.\"",
+   "autor": "El manifestante (leyendo el dorso de su remera)",
+   "blanco": "Hillary Clinton",
+   "minuto": "0:25",
+   "contexto": "Muestran la parte de atrás de la camiseta para rematar la entrevista.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Contrasta de forma brutal con su discurso inicial sobre el respeto a las mujeres."
+  },
+  {
+   "texto": "We don’t even see the irony in it.",
+   "autor": "Jordan Klepper",
+   "blanco": "El votante de MAGA",
+   "minuto": "0:28",
+   "contexto": "Cierre del notero riéndose de la ignorancia del entrevistado.",
+   "tipo": "ironia",
+   "por_que_funciona": "Resume con precisión quirúrgica el chiste central del segmento."
+  }
+ ],
+ "transcripcion": "[0:00] These extreme nations, they don't [0:02] treat women with respect. [0:03] We treat women with respect here. [0:04] Yes, we do. [0:05] That's an American ideal. [0:06] Yeah. [0:07] Tell me about your shirt. [0:08] What's it say? [0:09] It says, [0:10] Hillary sucks, [0:12] but not like Monica.\" [0:14] Hilarious. [0:15] So we were talking about [0:16] treating women with respect. [0:18] It's an American ideal that [0:19] we treat women with respect. [0:22] You gotta give me the back of that shirt one more time. [0:23] That's too much fun. [0:25] \"Trump that bitch.\" [0:27] We don't even see [0:28] the irony in it. [0:29] I love it, right?",
+ "publico": {
+  "que_dispara": "La absoluta desconexión entre el discurso de respeto y la agresividad misógina impresa en la ropa del simpatizante.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Espectadores liberales y moderados",
+    "que_los_enoja": "La hipocresía descarada y la normalización del agravio misógino en la política",
+    "nivel": 7
+   }
+  ],
+  "que_contestan_los_rivales": "Se burlan masivamente de la falta de inteligencia y de la incapacidad total para captar una ironía básica.",
+  "pelea": "El contraste entre los valores declarados de respeto nacional y la realidad zafia de la base militante.",
+  "palabras_del_publico": [
+   "Its a thin line between irony and ignorance",
+   "The wheel is spinning but the hamster is dead",
+   "That dude totally ate paint chips as a kid",
+   "He sharp as a bowling ball",
+   "When the cap is red, the brain is dead"
+  ],
+  "que_se_compartes": "El remate final donde se lee el texto trasero de la remera y la reacción del notero.",
+  "humor": "Burla directa basada en la ironía involuntaria del entrevistado."
+ },
+ "miniatura": {
+  "texto": "Tell me about your shirt.",
+  "palabras": 5,
+  "cara": "Hombre pelirrojo (entrevistador) con expresión seria y micrófono en mano",
+  "encuadre": "Plano medio corto al aire libre en atardecer",
+  "colores": "Blanco, rojo, azul claro y tonos cálidos del atardecer",
+  "recursos": [
+   "micrófono con espuma",
+   "camisa blanca con corbata a rayas"
+  ],
+  "por_que_hace_tocar": "Genera intriga sobre qué provocación o estupidez va a revelar la prenda del entrevistado."
+ },
+ "id": "bvQ2kR5-9YI",
+ "canal": "TheDailyShow",
+ "canal_id": "UCwWhs_6x42TyRM4Wstoq8HA",
+ "bando": "",
+ "titulo": "This Trumper is all about treating women with respect & he has the T-shirt to prove it #TDS30 #2016",
+ "fecha": "2026-11-24T19:00:17Z",
+ "vistas": 3910393,
+ "likes": 100385,
+ "comentarios": 2779,
+ "dur": 31,
+ "formato": "corto",
+ "x": 6.74,
+ "x_debate": 0.73,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=bvQ2kR5-9YI",
+ "analizado": "2026-12-15T00:16:46-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

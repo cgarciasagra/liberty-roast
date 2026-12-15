@@ -1,0 +1,110 @@
+{
+ "tema": "Renuncia del Director de Comunicaciones de la Casa Blanca, Steve Cheung",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Well the rats continue to flee the maga sinking ship with Steve Chung the White House Communications Director announcing his resignation",
+  "visual": "Conductor hablando a cámara con un recuadro superior mostrando a Steve Cheung caminando con un traje azul",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Usa una metáfora fuerte ('rats continue to flee') combinada con una noticia de última hora para capturar la atención inmediata del espectador."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Anuncio de la renuncia de Steve Cheung usando la metáfora de las ratas huyendo del barco."
+  },
+  {
+   "seg": 6,
+   "funcion": "contexto",
+   "que_pasa": "Muestra imágenes de archivo de Cheung caminando en los terrenos de la Casa Blanca mientras detalla que se va a principios de año al sector privado."
+  },
+  {
+   "seg": 14,
+   "funcion": "prueba",
+   "que_pasa": "Presenta captura del comunicado oficial en X (Twitter) de Steve Cheung."
+  },
+  {
+   "seg": 17,
+   "funcion": "escalada",
+   "que_pasa": "El conductor arremete contra su historial, calificándolo como uno de los personajes más agresivos del régimen de Trump."
+  },
+  {
+   "seg": 25,
+   "funcion": "cierre",
+   "que_pasa": "Llamado a seguir la cuenta y escuchar el podcast de MeidasTouch."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 32,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Dinámica, enérgica y con tono crítico de noticiero."
+ },
+ "recursos": [
+  "Recorte de video de archivo",
+  "Captura de tuit oficial",
+  "Zócalo de texto superior",
+  "Pantalla dividida con conductor al frente"
+ ],
+ "tono": "Burlón, crítico e indignado contra figuras de la administración Trump",
+ "remate": "We're going to keep following this story and much more so make sure you're following our account and listen to the MeidasTouch podcast.",
+ "que_comentan": "La audiencia se burla masivamente del aspecto físico de Steve Cheung, comparándolo con villanos de caricaturas, Jabba the Hut, Kingpin y personajes animados, además de exigir que rindan cuentas ante la justicia.",
+ "formula": "Metáfora fuerte + Noticia de última hora sobre figura política + Ataque directo al personaje + Llamado a la acción del medio",
+ "por_que_funciono": "Aprovechó una salida política de alto perfil combinándola con burlas visuales muy atractivas para el algoritmo, logrando que la audiencia participe masivamente en los comentarios riéndose del físico del funcionario.",
+ "chicanas": [],
+ "transcripcion": "[0:00] Well the rats continue to flee the maga sinking ship with Steve Chung the White House Communications Director announcing his resignation.\n[0:06] Chung captured by cameras right here says that he'll be leaving in the beginning of the new year in order to join the private sector.\n[0:14] And here is his full statement if you want to pause and read it.\n[0:17] Chung has been one of the most brash and offensive figures in the Trump regime constantly lashing out at people on social media and yelling at the press.\n[0:25] We're going to keep following this story and much more so make sure you're following our account and listen to the MeidasTouch podcast we've got new episodes out right now.",
+ "publico": {
+  "que_dispara": "La renuncia de un alto funcionario de la administración Trump y su aspecto físico en el video.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Seguidores de MeidasTouch",
+    "que_los_enoja": "Que funcionarios de la administración intenten escapar al sector privado para supuestamente evitar la rendición de cuentas y la justicia.",
+    "nivel": 8
+   }
+  ],
+  "que_contestan_los_rivales": "No hay presencia directa de rivales en los comentarios destacados, predomina la cámara de eco crítica.",
+  "pelea": "Usuarios burlándose del físico del funcionario frente a la gravedad de los cargos políticos y legales que podrían enfrentar.",
+  "palabras_del_publico": [
+   "Rats jumping ship",
+   "comic book villain",
+   "Jabba the Hut",
+   "Grimace",
+   "Kingpin",
+   "No safety in the private sector"
+  ],
+  "que_se_compartes": "El video y las capturas del funcionario caminando por su parecido con villanos de cómics.",
+  "humor": "Altamente sarcástico y enfocado en burlas sobre el peso y apariencia física de Steve Cheung comparándolo con Jabba the Hut, Kingpin, Grimace y Patrick Star."
+ },
+ "miniatura": {
+  "texto": "🚨 BREAKING: WH COMMS DIR STEVE CHEUNG ANNOUNCES RESIGNATION",
+  "palabras": 8,
+  "cara": "Rostro serio y directo del conductor a la derecha, y la silueta lejana de Steve Cheung caminando a la izquierda.",
+  "encuadre": "Pantalla dividida con texto superior institucional de alerta de última hora.",
+  "colores": "Negro, blanco, azul y verde pasto.",
+  "recursos": [
+   "Texto en caja blanca superior",
+   "Fotograma de video recortado",
+   "Selfie del conductor"
+  ],
+  "por_que_hace_tocar": "Genera urgencia informativa ('BREAKING') combinada con la curiosidad de ver la caída o salida de un funcionario polémico."
+ },
+ "id": "rh6PvhiVRl4",
+ "canal": "MeidasTouch",
+ "canal_id": "UC9r9HYFxEQOBXSopFS61ZWg",
+ "bando": "",
+ "titulo": "NEW RESIGNATION ROCKS TRUMP WHITE HOUSE",
+ "fecha": "2026-12-08T20:08:21Z",
+ "vistas": 222116,
+ "likes": 13218,
+ "comentarios": 1450,
+ "dur": 33,
+ "formato": "corto",
+ "x": 2.38,
+ "x_debate": 1.24,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=rh6PvhiVRl4",
+ "analizado": "2026-12-15T00:16:15-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

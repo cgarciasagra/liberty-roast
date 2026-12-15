@@ -84,5 +84,32 @@
  "x_debate": 0.99,
  "url": "https://www.youtube.com/watch?v=6xQvfRvWPp8",
  "analizado": "2026-12-11T03:14:53-03:00",
- "modelo": "gemini-3.5-flash-lite"
+ "modelo": "gemini-3.5-flash-lite",
+ "comentarios_leidos": 40,
+ "publico": {
+  "que_dispara": "The announcement of Chuck Schumer's retirement by 2028 and Jake Tapper pushing Michigan Senator Abdul El-Sayed on whether he will run for president or if AOC should take the Senate seat.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Viewers and Democrats",
+    "que_los_enoja": "Schumer staying in power for 30 years, holding onto leadership, and not retiring immediately or before the midterms/Senate leader vote.",
+    "nivel": 9
+   },
+   {
+    "quien_se_enoja": "Viewers",
+    "que_los_enoja": "Jake Tapper asking El-Sayed if he's running for president right after he just won his Senate seat.",
+    "nivel": 7
+   }
+  ],
+  "que_contestan_los_rivales": "El-Sayed deflects the presidential run question by praising Schumer, calling for productive leadership, and stating he is strictly focused on serving Michigan and learning from veteran senators like Warren and Sanders.",
+  "pelea": "Establishment career politicians holding onto power for decades versus the desperate need for term limits and fresh, young faces in the Senate.",
+  "palabras_del_publico": [
+   "30 years is way too long",
+   "They need term limits",
+   "Push that old goat now",
+   "He should have announced his retirement BEFORE the vote for Senate Leader",
+   "His job is not even started yet and asking him to run for prez?"
+  ],
+  "que_se_comparte": "Clips highlighting El-Sayed's smooth handling of Tapper's leading questions and widespread agreement that 30 years in the Senate is an absolute joke.",
+  "humor": "Mocking the corporate media's obsession with instantly pushing newly elected senators to run for president, alongside laughing at Schumer finally being forced out."
+ }
 }

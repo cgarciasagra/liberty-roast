@@ -1,0 +1,106 @@
+{
+ "tema": "Las declaraciones de Tucker Carlson sobre las intenciones de Hitler en la Segunda Guerra Mundial y la reacción de Ben Shapiro",
+ "es_politico": true,
+ "gancho": {
+  "texto": "not him defending Hitler 😳",
+  "visual": "Tucker Carlson hablando con expresión seria en un estudio, con subtítulos en pantalla que dicen 'not him defending Hitler 😳'",
+  "tipo": "conflicto",
+  "por_que_engancha": "Genera impacto inmediato al asociar a una figura pública conocida con la defensa de Hitler, explotando la curiosidad y la indignación."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Tucker Carlson discute sobre las intenciones de Hitler en la Segunda Guerra Mundial con un invitado británico."
+  },
+  {
+   "seg": 22,
+   "funcion": "giro",
+   "que_pasa": "Aparece Ben Shapiro reaccionando con incredulidad y calificando las declaraciones de demenciales."
+  },
+  {
+   "seg": 24,
+   "funcion": "remate",
+   "que_pasa": "Ben Shapiro concluye que Tucker odia al Occidente actual y busca destruirlo."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 38,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Narración directa y comentarios en video por parte de Ben Shapiro y fragmentos de entrevista."
+ },
+ "recursos": [
+  "Fragmento de entrevista en video",
+  "Reacción en pantalla dividida de Ben Shapiro",
+  "Subtitulos grandes enfatizando palabras clave",
+  "Zoom in en expresiones faciales"
+ ],
+ "tono": "Indignado, crítico, burlón y de confrontación",
+ "remate": "Y él está empeñado en destrozarlo.",
+ "que_comentan": "La audiencia expresa su absoluta decepción con Tucker Carlson, acusándolo de haber perdido la cabeza, de defender lo indefendible tomando las palabras de Hitler literalmente y comparándolo con otros absurdos geopolíticos.",
+ "formula": "Tomar un clip polémico de un referente conservador disidente + reacción en primer plano de un analista pesado del mismo bando destrozándolo con ironía.",
+ "por_que_funciono": "Porque toca un tema tabú (la Segunda Guerra Mundial y Hitler) dentro del propio movimiento conservador, generando debate masivo, indignación y comentarios divididos sobre el rumbo de figuras como Tucker Carlson.",
+ "chicanas": [
+  {
+   "texto": "What the hell is Tucker doing here aside from making a total and complete ass of himself?",
+   "autor": "Ben Shapiro",
+   "blanco": "Tucker Carlson",
+   "minuto": "0:25",
+   "contexto": "Analizando la postura que tomó Tucker en su entrevista sobre la Segunda Guerra Mundial.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Usa un insulto directo y coloquial que conecta con el hartazgo de la base conservadora hacia posturas extremas."
+  }
+ ],
+ "transcripcion": "[0:00] Tucker did not want to go to war with the UK. [0:02] He thought we wouldn't do anything about Poland as we've done nothing. [0:05] He repeatedly said I do not want to go to war with the UK. [0:12] We acknowledge that Hitler said repeatedly in public and through diplomacy, I do not want war with you. [0:16] You seem to be putting more trust in Hitler than I would. [0:17] I'm very surprised you're verging on defending Hitler. I think this is not really what you want to be doing. [0:22] Yeah, I guess I'm just a secret nazi. [0:24] Just insanity. [0:25] What the hell is Tucker doing here aside from making a total and complete ass of himself? [0:29] Now the answer is actually pretty simple. [0:31] Tucker hates the West as currently constituted. [0:34] He believes that at some point in the past the West fundamentally betrayed itself and he is intent on ripping it down.",
+ "publico": {
+  "que_dispara": "La indignación absoluta ante la ingenuidad o malicia de Tucker Carlson al creerle las intenciones pacíficas a Adolf Hitler.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "La base conservadora tradicional y partidarios de Ben Shapiro",
+    "que_los_enoja": "Que Tucker use los argumentos de Hitler como si fueran verdades confiables y actúe como un apologista involuntario o consciente.",
+    "nivel": 10
+   }
+  ],
+  "que_contestan_los_rivales": "Cuestionan cómo figuras derechistas populares caen en teorías conspirativas o defensas absurdas de tiranos históricos.",
+  "pelea": "Simpatizantes tradicionales de Tucker Carlson vs. Conservadores pro-establishment y pro-Israel (como seguidores de Shapiro).",
+  "palabras_del_publico": [
+   "Tucker is a complete joke",
+   "lost his marbles",
+   "Tucker Qatarson",
+   "gone off the deep end"
+  ],
+  "que_se_compartes": "La crítica directa a Tucker por parte de otro referente de peso dentro de los medios alternativos.",
+  "humor": "Ironía pesada sobre creerle la palabra a dictadores genocidas ('Well if Hitler said it that settles it')."
+ },
+ "miniatura": {
+  "texto": "not him defending Hitler 😳",
+  "palabras": 4,
+  "cara": "Tucker Carlson con expresión de incredulidad y desconcierto",
+  "encuadre": "Plano medio corto de Tucker Carlson en un estudio elegante con una biblioteca al fondo",
+  "colores": "Tonos oscuros de traje, camisa blanca y corbata azul con detalles",
+  "recursos": [
+   "Subtitulos centrados con emoji"
+  ],
+  "por_que_hace_tocar": "La combinación de una acusación tan grave como 'defender a Hitler' atribuida a una figura tan conocida genera curiosidad instantánea para verificar si realmente dijo semejante barbaridad."
+ },
+ "id": "uzyw_nv6Fw0",
+ "canal": "Ben Shapiro",
+ "canal_id": "UCnQC_G5Xsjhp9fEJKuIcrSw",
+ "bando": "afin",
+ "titulo": "WTF 💀",
+ "fecha": "2026-10-05T18:36:35Z",
+ "vistas": 141982,
+ "likes": 5174,
+ "comentarios": 728,
+ "dur": 39,
+ "formato": "corto",
+ "x": 2.51,
+ "x_debate": 2.74,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=uzyw_nv6Fw0",
+ "analizado": "2026-12-15T00:17:03-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

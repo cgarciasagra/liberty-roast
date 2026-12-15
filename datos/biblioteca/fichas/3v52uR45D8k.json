@@ -1,0 +1,99 @@
+{
+ "tema": "Aranceles de Trump y descontento de votantes",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Michigan Republican voter TEARS INTO Trump’s tariffs: “Who’s made rich? Him? Because I have not seen anything out of this.”",
+  "visual": "Splitscreen con Donald Trump hablando frente al atril y un votante republicano de Michigan siendo entrevistado en la calle.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Genera curiosidad inmediata al mostrar a un votante republicano criticando directamente a Donald Trump sobre una política económica clave."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Muestra el título con la frase fuerte del votante y pantalla dividida con Trump y la entrevista."
+  },
+  {
+   "seg": 1,
+   "funcion": "prueba",
+   "que_pasa": "Clip de archivo de Trump en su discurso de investidura defendiendo los aranceles a países extranjeros."
+  },
+  {
+   "seg": 11,
+   "funcion": "giro",
+   "que_pasa": "El votante de Michigan responde incrédulo cuestionando a quién han hecho ricos los aranceles y admitiendo que se arrepiente de haber votado por Trump."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 19,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Voz en off de los clips originales de archivo y entrevista en la calle"
+ },
+ "recursos": [
+  "Pantalla dividida",
+  "Zócalos de noticias de MSNBC",
+  "Texto superpuesto en la parte superior",
+  "Entrevista callejera"
+ ],
+ "tono": "Crítico, confrontativo y revelador",
+ "remate": "El votante confirma con un rotundo 'Oh yeah, yes' que se arrepiente de su voto.",
+ "que_comentan": "Los usuarios debaten fuertemente sobre cómo funcionan los aranceles, señalando que los consumidores estadounidenses son los que realmente pagan los impuestos y criticando la falta de entendimiento económico.",
+ "formula": "Promesa de campaña de un líder político enfrentada con la dura realidad y el arrepentimiento de un votante de su propia base.",
+ "por_que_funciono": "Combina una figura política de alto perfil con la autocrítica directa de un votante de su mismo partido, tocando un tema económico sensible como los impuestos y aranceles que afecta el bolsillo.",
+ "chicanas": [],
+ "transcripcion": "[0:00] I want to show you a video. Instead of taxing our citizens to enrich other countries, we will tariff and tax foreign countries to enrich our citizens.\n[0:11] Who'd make rich? Him? I mean, because I have not seen anything out of this.\n[0:16] Are you regretting voting for Trump right now?\n[0:17] Oh yeah, yes.",
+ "publico": {
+  "que_dispara": "La falsa promesa económica de los aranceles y el impacto directo en el bolsillo de los consumidores.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Votantes y espectadores independientes",
+    "que_los_enoja": "Que la gente crea que los aranceles los pagan los países extranjeros en lugar de los compradores estadounidenses.",
+    "nivel": 9
+   }
+  ],
+  "que_contestan_los_rivales": "Defienden que los aranceles protegen la economía nacional, aunque los datos demuestren lo contrario para el consumidor de a pie.",
+  "pelea": "Discusión técnica sobre quién paga realmente los aranceles (consumidores vs. países extranjeros) y el arrepentimiento tardío de los votantes.",
+  "palabras_del_publico": [
+   "Who pays the tariffs? It's not the seller but the buyer. That's US, the American consumers!",
+   "The people of USA PAY the TARRIFS!",
+   "Can't fix stupid",
+   "Trump knows he's hurting Americans",
+   "They only regret once it affects them!"
+  ],
+  "que_se_compartte": "El clip del votante republicano de Michigan arrepintiéndose de su voto frente al entrevistador.",
+  "humor": "Sarcasmo sobre la lentitud de algunos votantes para entender conceptos económicos básicos."
+ },
+ "miniatura": {
+  "texto": "Michigan Republican voter TEARS INTO Trump’s tariffs: “Who’s made rich? Him? Because I have not seen anything out of this.”",
+  "palabras": 22,
+  "cara": "Donald Trump serio en el atril y un votante con gorra de béisbol en la calle",
+  "encuadre": "Pantalla dividida con gráficos de noticias de MSNBC y texto destacado arriba",
+  "colores": "Rojo, blanco, negro y azul",
+  "recursos": [
+   "Pantalla dividida",
+   "Texto destacado en caja blanca",
+   "Zócalo de noticias"
+  ],
+  "por_que_hace_tocar": "Genera el gancho de un escándalo o conflicto político interno dentro del mismo partido republicano."
+ },
+ "id": "3v52uR45D8k",
+ "canal": "briantylercohen",
+ "canal_id": "UCQANb2YPwAtK-IQJrLaaUFw",
+ "bando": "",
+ "titulo": "Michigan Republican voter TEARS INTO Trump’s tariffs",
+ "fecha": "2026-10-26T20:00:14Z",
+ "vistas": 348878,
+ "likes": 9397,
+ "comentarios": 340,
+ "dur": 20,
+ "formato": "corto",
+ "x": 4.31,
+ "x_debate": 0.25,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=3v52uR45D8k",
+ "analizado": "2026-12-15T00:16:28-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

@@ -79,5 +79,28 @@
  "x_debate": 0.37,
  "url": "https://www.youtube.com/watch?v=8HrJXBCDLk8",
  "analizado": "2026-12-11T00:18:05-03:00",
- "modelo": "gemini-3.5-flash-lite"
+ "modelo": "gemini-3.5-flash-lite",
+ "comentarios_leidos": 40,
+ "publico": {
+  "que_dispara": "A debate clip shared by left-wing pundit Brian Tyler Cohen showing an Alaska GOP candidate questioning if his opponent got the questions in advance because she was actually prepared.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Viewers and critics in the comments",
+    "que_los_enoja": "The candidate's apparent lack of preparation, whining that his opponent is reading notes/knowledgeable, and defaulting to claims that it's 'unfair' or 'cheating' instead of knowing the issues.",
+    "nivel": 9
+   }
+  ],
+  "que_contestan_los_rivales": "Mocking the candidate for admitting on live TV that he didn't study, comparing him to a middle schooler who didn't do his homework, and joking that 'my opponent is prepared and that isn't fair' is the ultimate self-own.",
+  "pelea": "Viewers ridiculing the candidate's total lack of basic debate prep versus the assumption that basic competence or studying equals cheating.",
+  "palabras_del_publico": [
+   "My opponent seems to be prepared for this. That isn't fair.",
+   "My dog ate my debate prep lol",
+   "“Wait a second, we’re supposed to study for this? I thought this was politics. You know, you just make it up as you go.“",
+   "This isn't fair. My opponent can read.",
+   "Ref! Ref! Ref! She’s reading from her notes!!!! Not fair!!!",
+   "Brilliant and thorough self-own."
+  ],
+  "que_se_comparte": "Clips and quotes of a grown politician complaining live that his opponent actually brought notes and knows what she's talking about.",
+  "humor": "Sarcastic mockery comparing the candidate to a kid who forgot to bring a pencil to school, showed up to a test without studying, or expects to pass purely by complaining."
+ }
 }

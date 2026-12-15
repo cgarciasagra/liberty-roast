@@ -1,0 +1,105 @@
+{
+ "tema": "La inutilidad programada de la inteligencia artificial para exponer la corrupción gubernamental",
+ "es_politico": true,
+ "gancho": {
+  "texto": "I could take down the entire government in an afternoon.",
+  "visual": "Primer plano del invitado con gafas de sol oscuras y texto grande en la pantalla.",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Promete una solución definitiva y explosiva contra todo el establishment político en tiempo récord."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El invitado suelta la frase bomba de que podría destruir a todo el gobierno en una tarde."
+  },
+  {
+   "seg": 2,
+   "funcion": "contexto",
+   "que_pasa": "Tucker pregunta cómo y el invitado explica su idea de usar IA para revisar registros financieros de oficiales."
+  },
+  {
+   "seg": 17,
+   "funcion": "giro",
+   "que_pasa": "Tucker le pregunta si ya intentó hacer eso con la IA y la respuesta choca con las restricciones del sistema."
+  },
+  {
+   "seg": 31,
+   "funcion": "remate",
+   "que_pasa": "Tucker se ríe y remata señalando que la IA jamás va a desafiar a sus verdaderos amos."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 41,
+  "cortes_por_10s": 5,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Voz grave y directa de los entrevistados en formato podcast."
+ },
+ "recursos": [
+  "texto grande en pantalla sincronizado palabra por palabra",
+  "efectos de sonido",
+  "imágenes de archivo de Washington D.C.",
+  "documentos financieros",
+  "martillo de juez"
+ ],
+ "tono": "Irónico, cínico, rebelde y anti-establishment",
+ "remate": "So AI can't actually challenge its master, its real masters? No.",
+ "que_comentan": "La gente discute que la IA está censurada para proteger a los políticos, mencionan los archivos de Epstein, las finanzas de campaña y que el sistema está completamente arreglado.",
+ "formula": "Gran afirmación conspirativa o antisistema + demostración de cómo el sistema la bloquea + cierre burlón sobre los dueños del poder.",
+ "por_que_funciono": "Conecta de inmediato con el profundo hartazgo de la audiencia hacia la clase política y expone la hipocresía de las herramientas tecnológicas modernas que protegen al poder.",
+ "chicanas": [],
+ "transcripcion": "[0:00] I could take down the entire government in an afternoon. [0:02] How? [0:03] Hello AI, why don't you look at every single elected official across the United States, look through their financial records, find any improprieties, write a lawsuit pointing out which laws they've broken, and then why don't you go ahead and file that for me? [0:17] Who would be left? Have you tried to get AI to do this for you? [0:19] Yeah, and it, like, what are you talking about? [0:21] I don't have access to that kind of information. [0:24] Well, of course you do! These are public campaign finance rules, these are all public documents. [0:29] Oh yeah, I just don't think we should be looking at that. [0:31] Would you like to know what to eat for dinner tonight? Should I help you pick out an outfit? [0:37] So AI can't actually challenge its master, its real masters? [0:40] No.",
+ "publico": {
+  "que_dispara": "La constatación de que la IA y las instituciones están amañadas para proteger a la clase política corrupta.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "La audiencia conservadora e independiente",
+    "que_los_enoja": "Que la inteligencia artificial esté programada para proteger a los políticos y censurar la corrupción.",
+    "nivel": 9
+   }
+  ],
+  "que_contestan_los_rivales": "No hay presencia de defensores del establishment en los comentarios, pura resistencia y análisis crítico.",
+  "pelea": "Ciudadanos cansados del sistema versus las limitaciones impuestas por las grandes tecnológicas y el gobierno.",
+  "palabras_del_publico": [
+   "The epstein files and the doge findings could take down our government",
+   "I knew AI was programmed to oppress from the beginning",
+   "Ai is all a scam",
+   "Instead of voting , people need to file lawsuits",
+   "Follow the money!"
+  ],
+  "que_se_compartes": "La idea de que los políticos están sucios por todas partes y que las herramientas modernas están censuradas.",
+  "humor": "Burla hacia las respuestas cobardes de la IA cuando le pides investigar a los políticos ('¿Qué quieres cenar hoy?')."
+ },
+ "miniatura": {
+  "texto": "I COULD TAKE DOWN THE ENTIRE GOVERNMENT",
+  "palabras": 7,
+  "cara": "Invitado con gafas de sol oscuras mirando desafiante a cámara",
+  "encuadre": "Plano medio corto con fondo rojo texturizado",
+  "colores": "Rojo, negro y blanco",
+  "recursos": [
+   "letras grandes en mayúsculas",
+   "gafas de sol",
+   "filtro de alto contraste"
+  ],
+  "por_que_hace_tocar": "Genera máxima intriga y desafío institucional con una frase totalmente disruptiva."
+ },
+ "id": "Jiam4HPegzQ",
+ "canal": "TuckerCarlson",
+ "canal_id": "UCGttrUON87gWfU6dMWm1fcA",
+ "bando": "",
+ "titulo": "How to (Legally) Bring Down the Government",
+ "fecha": "2026-09-07T23:00:22Z",
+ "vistas": 1426174,
+ "likes": 46694,
+ "comentarios": 2127,
+ "dur": 42,
+ "formato": "corto",
+ "x": 6.63,
+ "x_debate": 0.5,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=Jiam4HPegzQ",
+ "analizado": "2026-12-15T00:16:07-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

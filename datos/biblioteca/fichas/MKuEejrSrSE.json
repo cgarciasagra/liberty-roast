@@ -1,0 +1,106 @@
+{
+ "tema": "Asesinato y paliza a un chef en el metro de Nueva York por menores con leyes juveniles indulgentes",
+ "es_politico": true,
+ "gancho": {
+  "texto": "An update in the murder of Jacky Liang",
+  "visual": "Presentadora en estudio de Fox News con primer plano y texto en pantalla",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Informa de inmediato sobre un caso brutal de homicidio y el absurdo de las leyes de menores en Nueva York."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Presentadora anuncia cargos actualizados por el asesinato del chef de Brooklyn Jacky Liang."
+  },
+  {
+   "seg": 17,
+   "funcion": "prueba",
+   "que_pasa": "Fiscal de distrito de Brooklyn da declaraciones sobre las penas máximas posibles."
+  },
+  {
+   "seg": 32,
+   "funcion": "escalada",
+   "que_pasa": "Detalles sobre el sospechoso de 13 años y las limitaciones de la ley de menores de Nueva York."
+  },
+  {
+   "seg": 113,
+   "funcion": "giro",
+   "que_pasa": "Arresto de la cómplice de 15 años y denegación de su libertad."
+  },
+  {
+   "seg": 128,
+   "funcion": "cierre",
+   "que_pasa": "Indignación generalizada de los neoyorquinos y declaraciones de liderazgo del metro exigiendo justicia."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 102,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Voz en off seria, firme y profesional de corresponsal de Fox News"
+ },
+ "recursos": [
+  "B-roll de cámaras de seguridad",
+  "declaraciones en conferencia de prensa",
+  "fotos del sospechoso y la víctima"
+ ],
+ "tono": "Indignado, serio, exigente de justicia y firme contra la impunidad",
+ "remate": "We're going to stick up for any subway rider who's subjected to a crime, let alone the heinous, sickening crime that Jacky Liang experienced last week.",
+ "que_comentan": "Los usuarios expresan ira absoluta contra las leyes de menores en Nueva York, exigen que los atacantes sean juzgados como adultos y reclaman castigos severos para los padres.",
+ "formula": "Presentar un crimen atroz cometido por menores, exponer la ridiculez de la condena máxima por la ley juvenil y desatar la furia de la audiencia.",
+ "por_que_funciono": "Conecta directamente con la creciente preocupación por la delincuencia juvenil descontrolada en las grandes ciudades gobernadas por progresistas y la total falta de consecuencias reales.",
+ "chicanas": [],
+ "transcripcion": "[0:00] An update in the murder of Jacky Liang. A Brooklyn grand jury voting today for the 17-year-old suspect to face multiple upgraded charges to include intentional and depraved murder and manslaughter. The Brooklyn district attorney says he's now fighting to keep the 17-year-olds case in adult court.\n[0:17] He's facing a maximum 25 to life imprisonment. That's a substantial punishment for anyone for a 17-year-old who's not even even reached 25 years of age. It must seem unimaginable, but there has to be accountability.\n[0:32] Charges against the youngest suspect who just turned 13 were upgraded today in family court to second-degree murder and first-degree manslaughter. But even if he's convicted on these higher charges, he still only faces an initial maximum sentence of 18 months under New York State's juvenile justice laws.\n[0:51] The Brooklyn district attorney explained how this 13-year-old was able to skirt a longer sentence.\n[0:56] Turned 13, he would be looking at nine years minimum up to life in jail, uh, but because of those few, uh, days that he was younger by a few days, you know, he's looking at a maximum of 18 months.\n[1:13] The 15-year-old girl was also arraigned today in family court on attempted assault charges. Her request to be released was denied.\n[1:20] Jacky Liang's death was ruled a homicide by the medical examiner over the week, and the family attorney tells me he was supposed to visit his mother in China this week.\n[1:28] New Yorkers, including leadership of the city subway system, are outraged.\n[1:33] We're going to stick up for any subway rider who's subjected to a crime, let alone the heinous, sickening crime that Jacky Liang experienced last week.",
+ "publico": {
+  "que_dispara": "La indignación ante una condena de solo 18 meses para un asesino menor de edad y la absoluta inoperancia del sistema de justicia de Nueva York.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Espectadores de Gutfeld! y votantes conservadores",
+    "que_los_enoja": "Que un asesino confeso de 13 años solo reciba 18 meses de condena por leyes progresistas blandas con el crimen.",
+    "nivel": 10
+   }
+  ],
+  "que_contestan_los_rivales": "Silencio total de los progresistas y defensores de políticas blandas sobre la realidad de la violencia en el metro.",
+  "pelea": "Ciudadanos cansados de la delincuencia y el colapso de la seguridad urbana frente al sistema judicial garantista de Nueva York.",
+  "palabras_del_publico": [
+   "Why isn't this a HATE CRIME?",
+   "All 3 need to be in prison as adults.",
+   "Adult crimes REQUIRE adult punishments!!",
+   "13 Months for taking a life is ABSOLUTELY repulsive!!!"
+  ],
+  "que_se_compartte": "El clip completo y los comentarios exigiendo que los padres también paguen con cárcel por negligencia.",
+  "humor": "Ninguno, el tono es de total repulsión y hartazgo."
+ },
+ "miniatura": {
+  "texto": "TURNED 13,",
+  "palabras": 2,
+  "cara": "Ninguna cara visible claramente, solo el menor pateando",
+  "encuadre": "Plano medio de cámara de seguridad capturando una agresión física en una escalera",
+  "colores": "Rojo oscuro, negro y blanco",
+  "recursos": [
+   "Texto en negrita grande",
+   "captura de cámara de seguridad"
+  ],
+  "por_que_hace_tocar": "Genera una rabia inmediata al ver la agresión en plena calle y la brutalidad impune del menor."
+ },
+ "id": "MKuEejrSrSE",
+ "canal": "Fox News",
+ "canal_id": "UCXIJgqnII2ZOINSWNOGFThA",
+ "bando": "afin",
+ "titulo": "Murder charges UPGRADED in deadly Brooklyn subway beating",
+ "fecha": "2026-12-08T12:15:37Z",
+ "vistas": 383390,
+ "likes": 11004,
+ "comentarios": 1821,
+ "dur": 104,
+ "formato": "corto",
+ "x": 6.99,
+ "x_debate": 1.26,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=MKuEejrSrSE",
+ "analizado": "2026-12-15T00:16:55-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}
