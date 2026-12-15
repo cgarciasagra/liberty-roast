@@ -1,0 +1,77 @@
+{
+"id": "the-don-lemon-show-2-20261215-183540",
+"fecha": "2026-12-15T18:35:40-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 15, 2026",
+"resumen": "Don Lemon discusses the tragic killing of Jackie Liang, the resulting public outrage, and racial tensions between communities, taking calls from listeners who share their perspectives on youth violence and mental health.",
+"hablantes": [
+"Don Lemon (the host)",
+"May Money (a caller)",
+"Dolly (a caller)",
+"Andrea (a caller)"
+],
+"argumentos": [
+{
+"tesis": "Public reaction to violent crimes is tainted by selective racial outrage and double standards.",
+"quien": "Don Lemon",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "09:09",
+"fin": "09:50",
+"quien": "the host",
+"cita": "The same thing with Charlie Kirk. When people said, Charlie Kirk should never have died that way. It is awful. I denounce it, I don't condone it. However, in his life, what did he do? He was against sensible gun legislation... He had racist opinions.",
+"tipo": "jab",
+"tema": "Justifying attacks through character assassination",
+"por_que_explota": "Brings up conservative figures to normalize the 'he had it coming' trope, outraging conservative audiences who see it as despicable victim-blaming.",
+"respuesta_posible": "Classic Don Lemon: 'I condemn violence, BUT let me spend the next three minutes justifying it.'",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 549.0,
+"fin_s": 590.0,
+"clip": "clip-the-don-lemon-show-2-20261215-1835-0"
+},
+{
+"inicio": "06:54",
+"fin": "07:31",
+"quien": "the host",
+"cita": "This performance, this selective outrage, I'm tired of it because any chance any community gets to be in this anti-blackness because it's a global phenomenon, I get it... If that 12-year-old was white, we would not be sitting here talking about, oh, he need to be tried as an adult.",
+"tipo": "outrage",
+"tema": "Selective outrage and racial double standards",
+"por_que_explota": "It dismisses the severity of a violent crime by immediately shifting the blame to systemic racism, infuriating viewers who expect impartial condemnation of crime.",
+"respuesta_posible": "When a tragedy happens, left-wing pundits can't go five minutes without turning it into a grievance seminar.",
+"nota": 9,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 414.0,
+"fin_s": 451.0,
+"clip": "clip-the-don-lemon-show-2-20261215-1835-1"
+},
+{
+"inicio": "18:45",
+"fin": "19:25",
+"quien": "a caller",
+"cita": "The only people that seem to be important in this country are white people. And I say that because when something happens to Asians, blacks, Hispanics, nobody cares. They talk about us, but they don't try to help us.",
+"tipo": "outrage",
+"tema": "America is systemically racist against everyone",
+"por_que_explota": "Pushes the tired narrative that only white people matter, completely ignoring the complex realities of crime and community breakdown.",
+"respuesta_posible": "Another caller reading directly from the progressive grievance playbook.",
+"nota": 7,
+"linea": 8,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1125.0,
+"fin_s": 1165.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

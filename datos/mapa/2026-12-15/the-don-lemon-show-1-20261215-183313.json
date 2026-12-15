@@ -1,0 +1,62 @@
+{
+"id": "the-don-lemon-show-1-20261215-183313",
+"fecha": "2026-12-15T18:33:13-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 15, 2026",
+"resumen": "Don Lemon discusses the tragic murder of Jackie Liang on the subway, analyzing public outrage, media narratives, juvenile crime, and racial tensions while deflecting responsibility and dragging Donald Trump into the discussion.",
+"hablantes": [
+"Don Lemon (Host)",
+"Desiree Townsend (Guest / Reporter)"
+],
+"argumentos": [
+{
+"tesis": "Public outrage over subway crimes and juvenile delinquency is being exploited for political and racial narratives.",
+"quien": "Don Lemon",
+"postura": "anti_trump",
+"datos_citados": [
+"Jackie Liang is dead",
+"12 year old child accused"
+]
+}
+],
+"momentos": [
+{
+"inicio": "20:05",
+"fin": "20:25",
+"quien": "Don Lemon",
+"cita": "Now I can say what I have wanted to say about black people. For this, I guess, do you know, that's what Donald Trump did. He let it all hang out and if people think they just come out in the open and say it.",
+"tipo": "jab",
+"tema": "Blaming Trump for national racial tensions",
+"por_que_explota": "Drives our audience crazy because Lemon somehow manages to blame Donald Trump for a violent crime and subsequent commentary on the New York subway.",
+"respuesta_posible": "Rent free. Donald Trump has been out of office for years and Don Lemon still finds a way to blame him for subway crime.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1205.0,
+"fin_s": 1225.0,
+"clip": "clip-the-don-lemon-show-1-20261215-1833-0"
+},
+{
+"inicio": "18:34",
+"fin": "19:02",
+"quien": "Don Lemon",
+"cita": "Al Sharpton didn't raise this young man. Neither did any black reporters or any person, black person who's commenting on it. They didn't raise this young man. Could I turn around and ask you, what happened? Can you please explain to me the shooter in the mosque situation?",
+"tipo": "jab",
+"tema": "Deflecting accountability and playing racial victimhood",
+"por_que_explota": "Outrages our audience because instead of addressing violent crime on subways, Lemon immediately pivots to playing identity politics and deflecting blame away from progressive failures.",
+"respuesta_posible": "Classic Don Lemon: whenever a horrific crime happens under Democrat-run cities, he changes the subject and lectures everyone about racism. Unreal.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1114.0,
+"fin_s": 1142.0,
+"clip": "clip-the-don-lemon-show-1-20261215-1833-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,81 @@
+{
+"id": "the-don-lemon-show-0-20261215-183058",
+"fecha": "2026-12-15T18:30:58-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 15, 2026",
+"resumen": "Don Lemon discusses the health and public absence of Senator Mitch McConnell, comparing the media and political reaction to it with the intense scrutiny previously directed at Joe Biden's health, and interviews reporter Desiree Townsend regarding her investigation into McConnell's medical situation and staff.",
+"hablantes": [
+"Don Lemon (the host)",
+"Desiree Townsend (reporter)"
+],
+"argumentos": [
+{
+"tesis": "There is a severe double standard in how politicians and the media treat the health and cognitive fitness of aging Democrats versus aging Republicans.",
+"quien": "Don Lemon",
+"postura": "neutral",
+"datos_citados": []
+},
+{
+"tesis": "Mitch McConnell's office lacked transparency regarding his medical emergency, and sources allege his medical power of attorney was assigned to a chief of staff rather than his spouse.",
+"quien": "Desiree Townsend",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "12:02",
+"fin": "12:15",
+"quien": "a guest",
+"cita": "So I have been extensively covering Mitch McConnell and what has been happening with his health and also the associated office of the attending position... Senator Mitch McConnell has a medical power of attorney or reportedly has a medical power of attorney assigned not to his wife, Elaine Chao, but instead to Terry Carmack.",
+"tipo": "stat",
+"tema": "Alleged medical power of attorney given to staff",
+"por_que_explota": "Alleges that a top senator handed over medical decision-making authority to an unelected chief of staff rather than family, raising massive questions about institutional power in Washington.",
+"respuesta_posible": "An unelected staffer controlling a US Senator's medical decisions? Swamp politics at its absolute finest.",
+"nota": 9,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 722.0,
+"fin_s": 735.0,
+"clip": "clip-the-don-lemon-show-0-20261215-1830-0"
+},
+{
+"inicio": "04:08",
+"fin": "04:59",
+"quien": "the host",
+"cita": "Joe Biden never got that treatment. He never got that grace, at least from Republicans, some Democrats as well. For years, Republicans said that Joe Biden was asleep at the wheel. That's what they said. Joe Biden is asleep at the will that his staff was running our country. That a machine was signing in his name. They subpoenaed his aides. They subpoenaed his doctor. They investigated the auto pen.",
+"tipo": "outrage",
+"tema": "Double standard on political health scrutiny",
+"por_que_explota": "It points out the glaring hypocrisy between how Democrats/media handled Biden's obvious decline versus how Republicans handled McConnell's health issues, triggering partisans on both sides.",
+"respuesta_posible": "At least Republicans didn't try to hide Biden behind closed doors for three months while an auto-pen ran the country!",
+"nota": 8,
+"linea": 7,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 248.0,
+"fin_s": 299.0,
+"clip": "clip-the-don-lemon-show-0-20261215-1831-1"
+},
+{
+"inicio": "06:21",
+"fin": "06:30",
+"quien": "the host",
+"cita": "And why did the same people who demanded extraordinary transparency about Joe Biden suddenly seem so uninterested in asking those questions about one of their own?",
+"tipo": "jab",
+"tema": "Hypocrisy of congressional accountability",
+"por_que_explota": "Directly calls out partisan blindness, forcing viewers to confront the double standards of politicians protecting their own party's incumbents.",
+"respuesta_posible": "Spot on, Don—DC politicians only care about transparency when it's the other team's guy falling apart.",
+"nota": 8,
+"linea": 8,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 381.0,
+"fin_s": 390.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
