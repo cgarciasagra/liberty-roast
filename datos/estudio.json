@@ -1,95 +1,125 @@
 {
- "fecha": "2026-12-14T19:51:28-03:00",
+ "fecha": "2026-12-15T19:51:12-03:00",
  "fuentes": {
   "Fox News": "pocos videos",
   "Ben Shapiro": "8 videos, 0 destacados",
-  "The Daily Wire": "14 videos, 0 destacados",
+  "The Daily Wire": "13 videos, 0 destacados",
   "Megyn Kelly": "pocos videos",
-  "Tucker Carlson": "13 videos, 0 destacados",
+  "Tucker Carlson": "15 videos, 0 destacados",
   "CNN": "pocos videos",
   "MSNBC": "pocos videos",
-  "MeidasTouch": "6 videos, 0 destacados",
-  "Brian Tyler Cohen": "7 videos, 0 destacados",
+  "MeidasTouch": "4 videos, 0 destacados",
+  "Brian Tyler Cohen": "8 videos, 0 destacados",
   "The Young Turks": "10 videos, 0 destacados",
-  "The Daily Show": "12 videos, 0 destacados",
-  "@foxnews": "12635001 seguidores, 1 destacados",
-  "@megynkelly": "1981560 seguidores, 0 destacados",
-  "@tuckercarlson": "6471070 seguidores, 0 destacados",
-  "@whitehouse": "12750313 seguidores, 0 destacados",
-  "@cnn": "24350443 seguidores, 0 destacados",
-  "@meidastouch": "1867886 seguidores, 0 destacados",
-  "@briantylercohen": "929966 seguidores, 0 destacados",
-  "@gavinnewsom": "4134958 seguidores, 0 destacados"
+  "The Daily Show": "14 videos, 0 destacados",
+  "@foxnews": "12640804 seguidores, 0 destacados",
+  "@megynkelly": "1982079 seguidores, 0 destacados",
+  "@tuckercarlson": "6471023 seguidores, 0 destacados",
+  "@whitehouse": "12754512 seguidores, 0 destacados",
+  "@cnn": "24361874 seguidores, 0 destacados",
+  "@meidastouch": "1871741 seguidores, 0 destacados",
+  "@briantylercohen": "930211 seguidores, 0 destacados",
+  "@gavinnewsom": "4134664 seguidores, 0 destacados"
  },
- "con_comentarios": false,
+ "con_comentarios": true,
  "destacados": [
   {
-   "red": "instagram",
-   "canal": "@foxnews",
-   "bando": "afines",
-   "titulo": "JUST IN: President Trump hosts world leaders at Trump National Doral Miami for a historic G20 Summit.\n\nU.S. Chief of Protocol Monica Crowley greeted heads of state on the red carpet during the traditional welcome ceremon",
-   "x_promedio": 5.1,
-   "x_debate": null,
-   "vistas": null,
-   "likes": 27443,
-   "comentarios": 2128,
-   "polemica": 0.078,
-   "url": "https://www.instagram.com/p/Dg75IWethgw/",
-   "visto": null
+   "red": "youtube",
+   "canal": "Brian Tyler Cohen",
+   "bando": "opositores",
+   "titulo": "WTF: Trump says he’ll likely VETO the entire defense bill over Iran war limits",
+   "x_promedio": 1.1,
+   "x_debate": 1.0,
+   "vistas": 53166,
+   "likes": 1999,
+   "comentarios": 628,
+   "polemica": 0.314,
+   "url": "https://youtu.be/jdipLU3lCMo",
+   "visto": {
+    "resumen": "Donald Trump critica a los demócratas por intentar imponer límites a las acciones militares contra Irán en la ley de presupuesto de defensa. Argumenta que restringir al ejército cuando se está al borde de ganar beneficia al enemigo y resulta incomprensible.",
+    "momentos": [
+     {
+      "minuto": "0:04",
+      "quien": "Donald Trump",
+      "frase": "Why would the Democrats want us to lose a war that it's like the possible to lose?",
+      "por_que_pega": "Cuestiona la lealtad y la lógica de la oposición al acusarla de sabotear una victoria militar casi asegurada."
+     },
+     {
+      "minuto": "0:12",
+      "quien": "Donald Trump",
+      "frase": "The only way we can lose the war is if the Democrats say 'We're not gonna let you finish it off'.",
+      "por_que_pega": "Responsabiliza directamente a los demócratas de ser el único obstáculo para el éxito geopolítico de EE. UU."
+     },
+     {
+      "minuto": "0:44",
+      "quien": "Donald Trump",
+      "frase": "They have no Air Force. They have no Navy. Bring your troops back home.",
+      "por_que_pega": "Expone lo absurdo de exigir la retirada de tropas justo cuando el adversario no tiene capacidad de defensa aérea ni naval."
+     },
+     {
+      "minuto": "0:51",
+      "quien": "Donald Trump",
+      "frase": "I tell you, honestly, the Iranians who I deal with think we're crazy.",
+      "por_que_pega": "Subraya cómo las divisiones políticas internas hacen que Estados Unidos se vea débil e irracional ante sus propios rivales internacionales."
+     }
+    ],
+    "tono": "Indignado, de confrontación y mordaz contra el liderazgo demócrata.",
+    "gancho": "Un texto superpuesto sensacionalista ('WTF: Trump says he'll likely VETO the entire defense bill over Iran war limits') diseñado para generar indignación inmediata en el público anti-Trump.",
+    "modelo": "gemini-3.5-flash"
+   }
   }
  ],
  "convergencias": [],
  "titulos": {
-  "n": 0,
+  "n": 1,
   "rasgos": []
  },
  "analisis": {
   "temas_que_funcionan": [
    {
-    "tema": "Trump como anfitrión de líderes mundiales en propiedades propias",
-    "bando": "afines",
-    "por_que": "Genera alto interés visual y debate sobre diplomacia, estatus internacional y el uso de sedes privadas para cumbres globales."
+    "tema": "Límites del poder ejecutivo y presupuesto de defensa en conflictos internacionales (Irán)",
+    "bando": "opositores",
+    "por_que": "La oposición progresista utiliza las declaraciones de Trump sobre vetar leyes de defensa para tildarlo de contradictorio y belicista."
    }
   ],
   "ganchos_que_funcionan": [
-   "JUST IN: President Trump hosts world leaders...",
-   "Uso de encabezados de última hora con locaciones emblemáticas y figuras diplomáticas reconocibles."
+   "WTF: [Líder político] amenaza con [medida extrema] por [motivo militar o legislativo]"
   ],
   "indignacion": [
    {
-    "tema": "Cumbres internacionales organizadas en propiedades comerciales de Trump",
-    "nivel": 7,
+    "tema": "Retórica sobre la guerra con Irán y vetos al presupuesto militar",
+    "nivel": 8,
     "quien_se_enoja": "opositores",
-    "que_los_enoja": "Críticas éticas y de conflicto de interés por el uso de sedes comerciales privadas para eventos oficiales de Estado.",
+    "que_los_enoja": "Perciben incoherencia entre el discurso de haber acabado con guerras y la amenaza de vetar el presupuesto de defensa si imponen límites a la acción en Irán.",
     "palabras_del_publico": [
-     "emoluments clause",
-     "taxpayer dollars",
-     "self-promotion"
+     "How can we lose the war we already won months ago?",
+     "So now he is saying it is a war???",
+     "pathological liar",
+     "RELEASE THE TRUMPSTEIN FILES"
     ]
    }
   ],
   "como_usarlo": [
-   "Publicar contrastes visuales entre reuniones formales de líderes extranjeros y declaraciones previas de críticos de medios.",
-   "Destacar datos verificables de asistencia diplomática y el despliegue protocolar oficial para detonar debate en los comentarios.",
-   "Plantear preguntas directas a la audiencia sobre diplomacia tradicional versus el estilo de eventos internacionales de alto perfil."
+   "Contrastar las declaraciones de los demócratas exigiendo límites militares contra Irán con sus votos a favor de enviar miles de millones de dólares a otros conflictos internacionales sin auditoría.",
+   "Mostrar fragmentos de portavoces progresistas criticando la política hacia Irán mientras ocultan que bajo su propia administración se descongelaron fondos a Teherán.",
+   "Reaccionar a clips de analistas de izquierda celebrando trabas legislativas a las Fuerzas Armadas estadounidenses frente a regímenes autoritarios."
   ],
   "evitar": [
-   "Afirmaciones no verificadas sobre acuerdos diplomáticos fuera de reportes oficiales.",
-   "Exageraciones sobre reacciones de líderes internacionales que no estén documentadas en video o comunicados."
+   "Caer en debates circulares sobre quién 'ganó' o 'perdió' la guerra sin mostrar datos concretos de bajas, ataques a bases o capacidades destruidas."
   ],
   "por_formato": {
-   "placa": {
+   "corto": {
     "ganchos": [
-     "JUST IN: titular directo con fotografía de alfombra roja y bienvenida oficial."
+     "Superposición de texto sensacionalista con groserías o frases de shock tipo 'WTF' al inicio del clip."
     ],
     "chicanas": [
-     "Contraste entre las advertencias de aislamiento diplomático y la presencia física de mandatarios mundiales."
+     "Cuestionar si la prioridad de los demócratas es limitar a EE. UU. o proteger la imagen de regímenes hostiles como el iraní."
     ],
     "que_genera_comentarios": [
-     "El uso de Trump National Doral como sede oficial y la cobertura de figuras clave de protocolo."
+     "La contradicción percibida entre decir que la victoria está cerca y amenazar con vetar todo el presupuesto de defensa."
     ]
    }
   }
  },
- "modelo": "gemini-3.7-flash"
+ "modelo": "gemini-3.5-flash"
 }
