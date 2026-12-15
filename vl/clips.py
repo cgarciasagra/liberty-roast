@@ -377,6 +377,40 @@ def transcribir(ruta, c):
     raise RuntimeError("no pude transcribir (%s)" % ultimo)
 
 
+class SinSubtitulos(Exception):
+    pass
+
+
+def _subtitulos_ia(url, meta, c, ventana=2400, tope_seg=4.5 * 3600):
+    """Gemini MIRA el video directo desde YouTube (no se baja nada y no cuenta para el freno de YouTube) y devuelve la
+    transcripción con el segundo de cada frase. 15/12: el programa ENTERO, en ventanas de 40 minutos (antes solo los
+    primeros 40: de un stream de 3 horas se perdía casi todo), con pocas imágenes por segundo (lo que importa es el audio)."""
+    from fx import ia
+    dur = float(meta.get("duration") or 0) or ventana
+    salida = []
+    ini = 0
+    while ini < min(dur, tope_seg):
+        fin = min(ini + ventana, dur)
+        pedido = ("Transcribí TEXTUALMENTE lo que se dice en este tramo del video, en castellano, frase por frase, con el "
+                  "segundo (contado desde el inicio del VIDEO COMPLETO) en que empieza cada frase. No resumas ni corrijas: "
+                  'palabra por palabra. Devolvé SOLO JSON: {"frases": [{"t": <segundo>, "texto": "<lo que se dice>"}]}')
+        try:
+            j, _ = ia.video_json(c, url, pedido, hasta_seg=fin, desde_seg=ini, fps=0.2)
+            frases = (j or {}).get("frases") if isinstance(j, dict) else j
+            for x in (frases or []):
+                if isinstance(x, dict) and str(x.get("texto") or "").strip():
+                    t = float(x.get("t") or 0)
+                    if t < ini - 5:          # por si contó desde el inicio del tramo y no del video
+                        t += ini
+                    salida.append((t, str(x.get("texto")).strip()))
+        except Exception as e:
+            log("Clips: tramo %d-%d min de %s sin transcribir (%s)" % (ini // 60, fin // 60, meta.get("id", ""), str(e)[:80]))
+            if not salida and ini == 0:
+                raise
+        ini = fin
+    return salida
+
+
 def _subtitulos(meta):
     """Subtítulos (automáticos o manuales) en español → [(segundo, texto)]."""
     pistas = {}
@@ -388,7 +422,12 @@ def _subtitulos(meta):
         url = next((f["url"] for f in pistas[lang] if f.get("ext") == "json3"), None)
         if not url:
             continue
-        j = requests.get(url, timeout=60).json()
+        r = requests.get(url, timeout=60)
+        if r.status_code != 200 or not r.text.strip():
+            # 14/12: desde el 12/12 YouTube devuelve los subtítulos VACÍOS a yt-dlp en casi todos los videos (antes se
+            # tomaba como "respondió vacío" y tras 3 intentos el video se perdía: 0 clips nuevos en 3 días).
+            raise SinSubtitulos("subtítulos %s: HTTP %s, %d bytes" % (lang, r.status_code, len(r.text)))
+        j = r.json()
         segs = []
         for ev in j.get("events", []):
             txt = "".join(s.get("utf8", "") for s in ev.get("segs", []) or []).replace("\n", " ").strip()
@@ -425,6 +464,30 @@ def _elegir_fragmento(meta, fuente, segs, c):
     return max(mejores, key=lambda r: float(r.get("nota") or 0))
 
 
+def _elegir_varios(meta, fuente, segs, c, minima=7, tope=3):
+    """15/12 (dueño: "en Neura debe haber material a patadas"): de un programa largo salen TODAS las ideas buenas (una por
+    parte de ~45 min, hasta 'tope'), no solo la mejor. Antes un stream de 3 horas dejaba como mucho 1 clip."""
+    partes, actual, total = [], [], 0
+    for s_, t in segs:
+        l = "[%d] %s" % (int(s_), t)
+        if total + len(l) > 40000 and actual:
+            partes.append(actual); actual, total = [], 0
+        actual.append(l); total += len(l)
+    if actual:
+        partes.append(actual)
+    buenas = []
+    for k, lineas in enumerate(partes[:6]):
+        try:
+            r = _elegir_en(meta, fuente, lineas, c, k + 1, len(partes))
+        except Exception as e:
+            log("Clips: la parte %d/%d de %s no se pudo leer (%s)" % (k + 1, len(partes), fuente["nombre"], str(e)[:80]))
+            continue
+        if isinstance(r, dict) and not r.get("nada") and r.get("inicio") is not None and float(r.get("nota") or 0) >= minima:
+            buenas.append(r)
+    buenas.sort(key=lambda r: -float(r.get("nota") or 0))
+    return buenas[:tope]
+
+
 def _elegir_en(meta, fuente, lineas, c, parte=1, partes=1):
     prompt = """Sos editor de VARA LIBERTARIA (página argentina de humor político a favor de Milei).
 Video: "%s" · canal: %s (%s). Parte %d de %d del programa.
@@ -447,7 +510,7 @@ Devolvé SOLO JSON: {"inicio": <segundo>, "fin": <segundo>, "nota": <1-10>, "tex
 "quien": "<nombre de quien habla SOLO si el título o la propia frase lo dejan clarísimo; si no, vacío>",
 "entrevistador": "<quien hace las preguntas, SOLO si queda clarísimo; si no, vacío>",
 "programa": "<nombre del programa SOLO si el título lo dice (ej. 'Odisea Argentina'); si no, vacío>",
-"tema": "<de qué habla, 3 a 8 palabras>", "tipo": "<domada | dato | contradiccion | chicana | anuncio | otro>", "por_que": "<por qué sirve, 1 línea>",
+"tema": "<de qué habla, 3 a 8 palabras>", "tipo": "<liquidada | domada | cruce_pelea | contradiccion | dato_shock | cita_disparatada | furcio_papelon | anuncio_drastico | logro_gestion | chicana | otro>", "por_que": "<por qué sirve, 1 línea>",
 {{LINEA}}}
 
 TRANSCRIPCIÓN:
@@ -670,6 +733,9 @@ def _dur_iso(x):
     return sum(int(v or 0) * k for v, k in zip(m.groups(), (86400, 3600, 60, 1))) if m else 0
 
 
+API_META = {}
+
+
 def _api_filtro(ids, f, C):
     """{id: 'ok' | 'esperar' | 'descartar'} para hasta 50 videos, con 1 consulta.
     esperar = al aire o programado (no se marca visto y NO se vuelve a abrir con yt-dlp hasta que termine)."""
@@ -678,6 +744,12 @@ def _api_filtro(ids, f, C):
         return out
     j = _api("videos", part="snippet,contentDetails,liveStreamingDetails", id=",".join(ids[:50]))
     for v in j.get("items", []):
+        sn0, ls0 = v.get("snippet") or {}, v.get("liveStreamingDetails") or {}
+        # 15/12: los datos del video salen de la API oficial; ya no hace falta abrirlo con yt-dlp (un pedido menos a YouTube)
+        API_META[v["id"]] = {"id": v["id"], "title": sn0.get("title", ""), "channel_id": sn0.get("channelId"),
+                             "timestamp": _ts(ls0.get("actualStartTime") or sn0.get("publishedAt")),
+                             "duration": _dur_iso((v.get("contentDetails") or {}).get("duration")),
+                             "live_status": "was_live" if ls0 else "not_live", "_api": True}
         sn, ls = v.get("snippet") or {}, v.get("liveStreamingDetails") or {}
         if sn.get("liveBroadcastContent") in ("live", "upcoming") or (ls and not ls.get("actualEndTime")):
             out[v["id"]] = "esperar"; continue
@@ -754,7 +826,7 @@ def buscar_nuevos(c=None, maximo=1, presupuesto_seg=300):
                 vistos.add(vid); continue     # viejo, fuera del horario de TV o demasiado largo: ya se sabe sin abrirlo
             url = "https://www.youtube.com/watch?v=" + vid
             try:
-                meta = json.loads(_ytdlp(["-J", "--skip-download", url], 90))
+                meta = API_META.get(vid) or json.loads(_ytdlp(["-J", "--skip-download", url], 90))
                 if meta.get("live_status") in ("is_live", "is_upcoming", "post_live"):
                     continue      # 12/12: al aire o procesándose: NO se da por visto, se revisa cuando el programa está completo
                 vistos.add(vid)
@@ -767,7 +839,17 @@ def buscar_nuevos(c=None, maximo=1, presupuesto_seg=300):
                     continue      # de la TV solo los programas políticos de 19 a 23 (salvo un programa puntual, ej. La Cornisa)
                 if (meta.get("duration") or 0) > 7 * 3600:
                     continue
-                segs = _subtitulos(meta)
+                try:
+                    if meta.get("_api"):    # 15/12: sin pedirle subtítulos a YouTube (eran 429 seguidos): Gemini lo mira
+                        raise SinSubtitulos("datos por la API oficial")
+                    segs = _subtitulos(meta)
+                except SinSubtitulos as e:
+                    log("Clips: %s sin subtítulos de YouTube (%s): los transcribe la IA mirando el video" % (vid, str(e)[:80]))
+                    try:
+                        segs = _subtitulos_ia(url, meta, c)
+                    except Exception as e2:
+                        log("Clips: %s la IA tampoco pudo transcribir (%s)" % (vid, str(e2)[:120]))
+                        segs = []
                 if len(segs) < 5:
                     continue
                 try:     # the full transcript stays 3 days: what the other side said about each topic
@@ -776,46 +858,55 @@ def buscar_nuevos(c=None, maximo=1, presupuesto_seg=300):
                                                   [(float(x[0]), float(x[1]) if len(x) > 2 else float(x[0]) + 4, str(x[-1])) for x in segs])
                 except Exception as e:
                     log("Transcripción no guardada: %s" % str(e)[:100])
-                elec = _elegir_fragmento(meta, f, segs, c)
-                if elec.get("nada") or float(elec.get("nota") or 0) < float(C.get("nota_minima_radio", 7)):
-                    continue      # mismo nivel de exigencia que la radio: solo material de 7 o más
-                a, b = float(elec["inicio"]), float(elec["fin"])
-                if not (5 <= b - a <= 65):     # 11/12 (dueño): la idea se deja terminar; el guion se arma según lo que dure
-                    continue
-                cid = "clip-" + slug(f["nombre"], 14) + "-" + vid[:8]
-                if cid in ind:
-                    continue                  # ya está en el catálogo (quizás ya usado): nunca se vuelve a cargar
-                os.makedirs(AUTO, exist_ok=True)
-                destino = os.path.join(AUTO, cid + ".%(ext)s")
-                rango = "*%.1f-%.1f" % (max(0, a - 0.3), b + 0.6)
-                mp3 = os.path.join(AUTO, cid + ".mp3")
-                video = bajar_video(url, rango, cid, f, C) if con_video(f, C) else None
-                if video:    # el audio sale del MISMO archivo: video, audio y subtítulos comparten la línea de tiempo
-                    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-vn", "-ac", "1", "-b:a", "128k", mp3],
-                                   check=True, stdin=subprocess.DEVNULL, timeout=120)
-                else:
-                    _ytdlp(["-f", "bestaudio", "--download-sections", rango, "-x", "--audio-format", "mp3", "-o", destino, url], 240)
-                if not os.path.exists(mp3):
-                    continue
-                caps = capturas(url, rango, cid) if (es_tv(f) and not video) else []
-                try:
-                    texto = transcribir(mp3, c) or elec.get("texto", "")
-                except Exception:
-                    texto = elec.get("texto", "")
-                ind[cid] = {"archivo": os.path.relpath(mp3, RAIZ), "quien": (elec.get("quien") or "").strip(),
-                            "entrevistador": (elec.get("entrevistador") or "").strip(),
-                            "canal": (("%s, %s" % (elec["programa"].strip(), f["nombre"])) if (elec.get("programa") or "").strip() else f["nombre"]),
-                            "fuente": f["nombre"], "tipo_fuente": f.get("tipo", ""), "capturas": caps, "yt_id": vid,
-                            "bando": f.get("bando", "afin"), "titulo": meta.get("title", ""),
-                            "url": url + "&t=%d" % int(a), "texto": texto, "tema": elec.get("tema", ""), "tipo": (elec.get("tipo") or "").strip().lower(), "nota": elec.get("nota"), "linea": elec.get("linea"), "cruce": elec.get("cruce"),
-                            "dur": round(duracion(mp3), 1), "fecha": iso(), "licencia": f.get("licencia", ""),
-                            "video": os.path.relpath(video, RAIZ) if video else "",
-                            "emitido": iso(datetime.datetime.fromtimestamp(fecha, ahora().tzinfo)) if fecha else iso()}
-                _guardar(ind)
-                nuevos += 1
-                log("Clip nuevo: %s · %s: \"%s\"" % (f["nombre"], ind[cid]["quien"] or "—", texto[:90]))
-                if time.time() - t0 > presupuesto_seg:
-                    break
+                elecs = _elegir_varios(meta, f, segs, c, float(C.get("nota_minima_radio", 7)), int(C.get("clips_por_video", 3)))
+                for k_el, elec in enumerate(elecs):
+                    a, b = float(elec["inicio"]), float(elec["fin"])
+                    if not (5 <= b - a <= 65):     # 11/12 (dueño): la idea se deja terminar; el guion se arma según lo que dure
+                        continue
+                    cid = "clip-" + slug(f["nombre"], 14) + "-" + vid[:8] + ("-%d" % k_el if k_el else "")
+                    if cid in ind:
+                        continue                  # ya está en el catálogo (quizás ya usado): nunca se vuelve a cargar
+                    os.makedirs(AUTO, exist_ok=True)
+                    destino = os.path.join(AUTO, cid + ".%(ext)s")
+                    rango = "*%.1f-%.1f" % (max(0, a - 0.3), b + 0.6)
+                    mp3 = os.path.join(AUTO, cid + ".mp3")
+                    video = bajar_video(url, rango, cid, f, C) if con_video(f, C) else None
+                    if con_video(f, C) and not video:
+                        # 14/12 (dueño): el formato nuevo es SIEMPRE audio y video (se ve a la persona diciéndolo). Si el video no
+                        # bajó, no se guarda solo el audio: se reintenta en las próximas pasadas (hasta 3) y después se descarta.
+                        reintentos[vid] = reintentos.get(vid, 0) + 1
+                        if reintentos[vid] < 3:
+                            vistos.discard(vid)
+                            log("Clips: %s sin video esta vez (intento %d de 3): no se guarda solo el audio, se reintenta" % (vid, reintentos[vid]))
+                        else:
+                            log("Clips: %s descartado: el video no bajó en 3 intentos (solo audio no sirve)" % vid)
+                        continue
+                    if video:    # el audio sale del MISMO archivo: video, audio y subtítulos comparten la línea de tiempo
+                        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-vn", "-ac", "1", "-b:a", "128k", mp3],
+                                       check=True, stdin=subprocess.DEVNULL, timeout=120)
+                    else:
+                        _ytdlp(["-f", "bestaudio", "--download-sections", rango, "-x", "--audio-format", "mp3", "-o", destino, url], 240)
+                    if not os.path.exists(mp3):
+                        continue
+                    caps = capturas(url, rango, cid) if (es_tv(f) and not video) else []
+                    try:
+                        texto = transcribir(mp3, c) or elec.get("texto", "")
+                    except Exception:
+                        texto = elec.get("texto", "")
+                    ind[cid] = {"archivo": os.path.relpath(mp3, RAIZ), "quien": (elec.get("quien") or "").strip(),
+                                "entrevistador": (elec.get("entrevistador") or "").strip(),
+                                "canal": (("%s, %s" % (elec["programa"].strip(), f["nombre"])) if (elec.get("programa") or "").strip() else f["nombre"]),
+                                "fuente": f["nombre"], "tipo_fuente": f.get("tipo", ""), "capturas": caps, "yt_id": vid,
+                                "bando": f.get("bando", "afin"), "titulo": meta.get("title", ""),
+                                "url": url + "&t=%d" % int(a), "texto": texto, "tema": elec.get("tema", ""), "tipo": (elec.get("tipo") or "").strip().lower(), "nota": elec.get("nota"), "linea": elec.get("linea"), "cruce": elec.get("cruce"),
+                                "dur": round(duracion(mp3), 1), "fecha": iso(), "licencia": f.get("licencia", ""),
+                                "video": os.path.relpath(video, RAIZ) if video else "",
+                                "emitido": iso(datetime.datetime.fromtimestamp(fecha, ahora().tzinfo)) if fecha else iso()}
+                    _guardar(ind)
+                    nuevos += 1
+                    log("Clip nuevo: %s · %s: \"%s\"" % (f["nombre"], ind[cid]["quien"] or "—", texto[:90]))
+                    if time.time() - t0 > presupuesto_seg:
+                        break
             except Bloqueado:
                 log("Clips: YouTube pide verificación 'no soy un robot' a este servidor; no se intenta esquivar. "
                     "Usá la carpeta clips/ para subir audios.")
@@ -936,6 +1027,15 @@ if __name__ == "__main__":
                     raise
                 log("Radio con video: falló la pasada (%s)" % str(e)[:200])
         print(propios(c), buscar_nuevos(c, maximo=2, presupuesto_seg=int(os.environ.get("VL_CLIPS_SEG") or 600)))
+        if os.environ.get("VL_VISTOS_LOCAL"):
+            # 14/12 (dueño): los memes aprobados se cortan (solo sus segundos, audio y video) y quedan listos para el episodio
+            try:
+                from fx import archivo
+                print("MEMES_ARCHIVOS=" + json.dumps(archivo.cortar_memes(c)))
+            except Exception as e:
+                if type(e).__name__ == "Bloqueado":
+                    raise
+                log("Memes: no pude cortar (%s)" % str(e)[:200])
     elif a == "rendimiento":
         print(rendimiento(c))
     elif a == "radio-video":

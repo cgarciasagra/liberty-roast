@@ -21,7 +21,7 @@ y el guionista hace otro formato. No se esquiva ningún control de YouTube ni se
 Uso (en la notebook):  python -m vl.radio_video
 """
 import os, re, sys, json, glob, time, datetime, subprocess
-from .comun import RAIZ, cfg, log, norm, iso, ahora, desde_iso, duracion
+from .comun import RAIZ, DATOS, cfg, log, norm, iso, ahora, desde_iso, duracion, leer_json
 from . import clips
 
 SR = 8000              # muestras por segundo para comparar audios (voz)
@@ -377,6 +377,9 @@ def buscar_video(cid, cl, c):
     hecho = por_grabacion(cid, cl, c, desde, hasta, dur, mp3)     # 12/12: primero, lo que grabó la PC en vivo
     if hecho:
         return hecho
+    if os.environ.get("VL_SOLO_GRABACION"):
+        # 15/12: con YouTube en descanso igual se cruza con la grabación de la PC (no toca YouTube); el resto espera
+        return "buscando", "no está en la grabación de la PC; YouTube en descanso, se busca después", {}
     cands, en_vivo = [], False
     for vid, ini, fin, m in directos(canal):
         if ini - 180 > hasta:
@@ -515,6 +518,11 @@ def pendientes(c=None):
         elegidos = {e.get("id") for e in para_el_episodio()}
     except Exception:
         elegidos = set()
+    # 14/12 (dueño): pedidos a mano (datos/prioridad.json → {"clips": [ids]}): se buscan primero y sin el corte de 48 h
+    try:
+        elegidos |= set(leer_json(os.path.join(DATOS, "prioridad.json"), {}).get("clips") or [])
+    except Exception:
+        pass
     # 14/12 (dueño): los que llevan más de 'radio_video_horas' (48 h) desde que salieron al aire y siguen sin video no se
     # buscan más: cada búsqueda inútil suma consultas a YouTube y ayuda a que frene la notebook. No se borran: el audio
     # y lo que se dijo quedan para el archivo. Los elegidos por la selección de la noche se buscan igual.

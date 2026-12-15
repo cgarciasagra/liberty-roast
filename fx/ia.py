@@ -111,12 +111,15 @@ def audio_json(c, ruta_audio, prompt, sistema=None, mime="audio/mp3"):
                   sistema=sistema, tipo="escucha", temperatura=0.4, timeout=600)
 
 
-def video_json(c, url_youtube, prompt, hasta_seg=None):
+def video_json(c, url_youtube, prompt, hasta_seg=None, desde_seg=0, fps=None):
     """La IA mira un video PÚBLICO de YouTube (Google lo lee directo de YouTube: no se baja nada).
-    Usa primero GEMINI_API_KEY_ESTUDIO si existe (clave paga con tope de gasto: estudio rápido y sin riesgo)."""
+    Usa primero GEMINI_API_KEY_ESTUDIO si existe. 14/12 (dueño): TODAS las claves son gratis (ninguna paga): la de
+    estudio es una gratis más, separada para que el estudio no le coma el cupo a la producción."""
     parte = {"fileData": {"fileUri": url_youtube}}
     if hasta_seg:
-        parte["videoMetadata"] = {"startOffset": "0s", "endOffset": "%ds" % int(hasta_seg)}
+        parte["videoMetadata"] = {"startOffset": "%ds" % int(desde_seg or 0), "endOffset": "%ds" % int(hasta_seg)}
+    if fps:   # 15/12: para transcribir alcanza con pocas imágenes (lo que importa es el audio): mucho menos cupo
+        parte.setdefault("videoMetadata", {})["fps"] = fps
     propias = claves_estudio()
     return llamar(c, [parte, {"text": prompt}], tipo="estudio", temperatura=0.3, timeout=600,
                   extra_gen={"mediaResolution": "MEDIA_RESOLUTION_LOW"}, solo=propias or None)
@@ -138,7 +141,7 @@ def claves_estudio():
     if pausado and propias:
         prod = [k for k in dict.fromkeys((os.environ.get(n) or "").strip() for n in
                                          ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3")) if k]
-        # 14/12 (dueño: "aprovechá todo desde ya"): en pausa van PRIMERO las de producción (gratis) y la paga del estudio
-        # queda de respaldo, así se estudia todo lo posible gastando lo mínimo.
+        # 14/12 (dueño: "aprovechá todo desde ya"): en pausa van PRIMERO las de producción y después las del estudio
+        # (todas gratis: ninguna es paga), así se estudia todo lo posible.
         return [k for k in prod if k not in propias] + propias
     return propias

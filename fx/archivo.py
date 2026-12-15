@@ -30,7 +30,9 @@ FALLAS = os.path.join(BASE, "fallas.json")
 
 DEFECTO = {"busquedas_por_tanda": 6, "videos_por_tanda": 8, "dur_min": 180, "dur_max": 7200, "minutos_max": 60,
            "anios": [2023, 2019, 2021, 2022, 2020, 2024, 2025, 2015, 2017, 2018, 2016, 2014, 2013, 2012, 2026],
-           "tipos_busqueda": ["entrevista", "discurso"], "personas": {}}
+           "tipos_busqueda": ["entrevista", "discurso"], "personas": {},
+           # 14/12 (dueño, con 4 furcios de Axel de ejemplo): búsquedas aparte para memes, que son videos CORTOS
+           "tipos_memes": ["furcio", "blooper", "se equivocó"], "meme_dur_min": 8, "meme_dur_max": 900}
 
 TIPOS = ("promesa", "prediccion", "acusacion", "dato", "definicion", "defensa", "furcio", "insulto", "chicana")
 
@@ -65,7 +67,20 @@ Devolvé SOLO JSON:
 En "memes" van los momentos de 2 a 8 segundos de esas personas que sirven SOLOS como reacción en otro video (como hace
 Bendita): una tentada, un furcio, un gesto, un silencio incómodo, un enojo, una frase absurda. Nunca algo de salud, del
 cuerpo o de una forma de hablar que sea una condición.
-Sé exhaustivo: todos los dichos útiles, no solo los primeros. Los segundos son del video.%(angulo)s"""
+Sé exhaustivo: todos los dichos útiles, no solo los primeros. Los segundos son del video.%(angulo)s%(ejemplos)s"""
+
+PEDIDO_SEMILLA = """El dueño del canal marcó este video como un MEME de %(nombre)s (%(nota)s): un momento corto que da gracia solo, o una frase
+comodín para responderle a un opositor con sus propias palabras o las de su líder,
+y que se puede usar como remate o reacción en un informe de humor político (estilo Bendita).
+Es un video completo: miralo ENTERO y encontrá cada momento así (si hay más de uno, todos), con el segundo exacto
+en que empieza y cuánto dura, para cortar SOLO ese pedacito (desde un instante antes de que arranque hasta que termina
+la reacción).
+Devolvé SOLO JSON:
+{"memes": [{"t": <segundo en que empieza>, "dur": <segundos, 2 a 12>,
+            "tipo": "<furcio | tentada | trabada | frase_absurda | gesto | silencio_incomodo | enojo | frase_comodin>",
+            "dice": "<lo que dice, TEXTUAL>", "que_pasa": "<qué se ve y qué se oye, 1 línea>",
+            "por_que_da_gracia": "<1 línea>"}],
+ "receta": "<en 1 o 2 líneas: qué tiene este momento que lo hace meme, para reconocer otros parecidos>"}"""
 
 
 def conf(c):
@@ -107,7 +122,9 @@ def buscar(c=None, n=None):
         for pid in sorted(ps, key=lambda k: cuenta.get(k, 0)):
             # cada persona puede tener sus propias palabras de búsqueda (ej. Canosa: "kirchnerismo", para su pasado anti-K)
             propias = ps[pid].get("busquedas") if isinstance(ps[pid], dict) else None
-            for tipo in (propias or o["tipos_busqueda"]):
+            # 15/12 (dueño): Milei está en el archivo por sus PROMESAS ("lo dijo y lo hizo"): a él no se le buscan memes
+            memes_tipos = [] if (isinstance(ps[pid], dict) and ps[pid].get("propio")) else list(o.get("tipos_memes") or [])
+            for tipo in list(propias or o["tipos_busqueda"]) + memes_tipos:
                 clave = "%s|%s|%s" % (pid, anio, tipo)
                 if clave not in hechas:
                     plan.append((pid, anio, tipo, clave))
@@ -132,11 +149,13 @@ def buscar(c=None, n=None):
                     # 13/12: en el TÍTULO (en la descripción entraban entrevistas a otros que solo la nombraban)
                     if apellido not in norm(titulo):
                         continue
-                    if not (int(o["dur_min"]) <= dur <= int(o["dur_max"])):
+                    es_meme = tipo in (o.get("tipos_memes") or [])
+                    lo, hi = (o["meme_dur_min"], o["meme_dur_max"]) if es_meme else (o["dur_min"], o["dur_max"])
+                    if not (int(lo) <= dur <= int(hi)):
                         continue
                     cola["videos"].append({"id": v["id"], "persona": pid, "titulo": titulo, "canal": sn.get("channelTitle", ""),
                                            "fecha": sn.get("publishedAt", "")[:10], "vistas": int(st.get("viewCount", 0) or 0),
-                                           "dur": dur, "busqueda": clave})
+                                           "dur": dur, "busqueda": clave, "meme": es_meme})
                     ya.add(v["id"]); nuevos += 1
             hechas.add(clave)
         except Exception as e:
@@ -177,6 +196,7 @@ def mirar(v, c):
                        "fecha": v.get("fecha", ""), "nombre": _nombre(ps.get(v["persona"], v["persona"])),
                        "otros": ", ".join(_nombre(p) for k, p in ps.items() if k != v["persona"]),
                        "ids": ", ".join(ps), "tipos": " | ".join(TIPOS),
+                       "ejemplos": ejemplos_memes(),
                        "angulo": ("\nPRESTÁ ESPECIAL ATENCIÓN A: " + ps[v["persona"]]["angulo"]) if isinstance(ps.get(v["persona"]), dict)
                        and ps[v["persona"]].get("angulo") else ""}
     hasta = min(int(v.get("dur") or 0), int(o["minutos_max"]) * 60) or None
@@ -193,6 +213,186 @@ def mirar(v, c):
 
 
 MEMES = os.path.join(BASE, "memes.json")
+SEMILLAS = os.path.join(BASE, "memes_semilla.json")
+FUERZA_MIN_MEME = 4      # 14/12: los automáticos de 3 para abajo (una sonrisa, una cara de aburrido) no son memes
+
+
+def ejemplos_memes(tope=6):
+    """Los memes que aprobó el dueño, como vara: los automáticos tienen que estar a esa altura."""
+    ok = [m for m in leer_json(MEMES, {"memes": []})["memes"] if m.get("aprobado") is True][-tope:]
+    if not ok:
+        return ""
+    lineas = ["- %s · %s: \"%s\" (%s)" % (m.get("quien", ""), m.get("tipo", ""), (m.get("dice") or m.get("que_pasa", ""))[:120],
+                                         m.get("por_que", "")) for m in ok]
+    recetas = [m["receta"] for m in ok if m.get("receta")][:3]
+    return ("\n\nASÍ ES UN MEME QUE VALE (elegidos por el dueño; solo anotá en \"memes\" momentos a esta altura, "
+            "y poné fuerza 4 o 5 solo si de verdad da risa sin explicarlo):\n" + "\n".join(lineas) +
+            ("\nQué los hace memes: " + " / ".join(recetas) if recetas else ""))
+
+
+PEDIDO_CORTO = """Este es un recorte (short/reel) de un momento de %(nombre)s. Miralo y decime de dónde sale, para buscar el
+video ORIGINAL completo en YouTube. Devolvé SOLO JSON:
+{"quien": "<quién habla>", "dice": "<lo que dice, TEXTUAL>", "donde": "<programa, acto, sesión o entrevista, si se nota>",
+ "cuando": "<año o fecha aproximada, si se nota>", "tipo": "<furcio | tentada | trabada | frase_absurda | gesto | enojo | frase_comodin>",
+ "por_que_da_gracia": "<1 línea>",
+ "busquedas": ["<3 búsquedas cortas para YouTube que encontrarían el video original: nombre + lugar/programa + tema>"]}"""
+
+PEDIDO_UBICAR = """Buscamos en este video el momento en que %(quien)s dice: "%(dice)s". ¿Está? Devolvé SOLO JSON:
+{"esta": <true/false>, "t": <segundo en que empieza, si está>, "dur": <segundos que dura el momento con la reacción, 2 a 12>}"""
+
+
+def _vid(url):
+    m = re.search(r"(?:v=|shorts/|youtu\.be/)([\w-]{11})", url or "")
+    return m.group(1) if m else ""
+
+
+def buscar_original(c, s_, nombre):
+    """14/12 (dueño): pasó un short ("este es el reel, buscá el video"). La IA mira el short, arma las búsquedas, se revisan
+    los candidatos con la YouTube Data API y la IA confirma en cuál está el momento. Devuelve (url, momento) o (None, info)."""
+    corto = "https://www.youtube.com/watch?v=" + _vid(s_["url"])
+    info, _ = ia.video_json(c, corto, PEDIDO_CORTO % {"nombre": nombre})
+    info = info if isinstance(info, dict) else {}
+    s_["corto_info"] = info
+    apellido = norm(nombre).split()[-1] if nombre else ""
+    cands = []
+    for q in (info.get("busquedas") or [])[:3]:
+        try:
+            j = _yt("search", part="snippet", q=q, type="video", maxResults=8, relevanceLanguage="es", regionCode="AR")
+            ids = [it["id"]["videoId"] for it in j.get("items", []) if it.get("id", {}).get("videoId")]
+            if not ids:
+                continue
+            d = _yt("videos", part="snippet,contentDetails", id=",".join(ids))
+            for v in d.get("items", []):
+                dur = _dur(v.get("contentDetails", {}).get("duration"))
+                if v["id"] == _vid(s_["url"]) or dur < 90 or any(x[0] == v["id"] for x in cands):
+                    continue      # el original es más largo que el recorte
+                tit = norm(v.get("snippet", {}).get("title", ""))
+                cands.append((v["id"], dur, 1 if apellido and apellido in tit else 0))
+        except Exception as e:
+            log("Archivo: búsqueda del original falló (%s)" % str(e)[:100])
+    cands.sort(key=lambda x: -x[2])
+    for vid, dur, _ in cands[:4]:
+        try:
+            r, _ = ia.video_json(c, "https://www.youtube.com/watch?v=" + vid,
+                                 PEDIDO_UBICAR % {"quien": info.get("quien") or nombre, "dice": (info.get("dice") or "")[:300]},
+                                 hasta_seg=min(dur, 3600))
+            if isinstance(r, dict) and r.get("esta") and r.get("t") is not None:
+                log("🔎 Original encontrado para %s: %s (segundo %s)" % (s_["url"], vid, r.get("t")))
+                return "https://www.youtube.com/watch?v=" + vid, r
+        except Exception as e:
+            log("Archivo: no pude revisar el candidato %s (%s)" % (vid, str(e)[:100]))
+    log("Archivo: no encontré el original de %s; se corta del recorte" % s_["url"])
+    return None, info
+
+
+def semillas(c=None):
+    """Los videos que marcó el dueño como meme: la IA encuentra el momento exacto y entran APROBADOS al banco."""
+    c = c or cfg()
+    ps = personas(c)
+    sem = leer_json(SEMILLAS, {"videos": []})
+    banco = leer_json(MEMES, {"memes": []})
+    hechos = {m.get("semilla") for m in banco["memes"] if m.get("semilla")}
+    n = 0
+    for s_ in sem.get("videos", []):
+        url = s_.get("url", "")
+        if not url or url in hechos or s_.get("falla", 0) >= 2:
+            continue
+        nombre = s_.get("quien") or _nombre(ps.get(s_.get("persona"), s_.get("persona", "")))
+        try:
+            if s_.get("buscar_original") and not s_.get("original_buscado"):
+                orig, r = buscar_original(c, s_, nombre)
+                s_["original_buscado"] = iso()
+                info = s_.get("corto_info") or {}
+                base = orig or ("https://www.youtube.com/watch?v=" + _vid(url))
+                t = int(float((r or {}).get("t") or 0)) if orig else None
+                if t is not None:     # sin original, el momento se ubica en el recorte mismo (sigue abajo)
+                    banco["memes"].append({"persona": s_.get("persona"), "quien": info.get("quien") or nombre,
+                                           "tipo": info.get("tipo", ""), "dice": info.get("dice", ""), "que_pasa": info.get("donde", ""),
+                                           "por_que": info.get("por_que_da_gracia", ""), "fuerza": 5, "t": t,
+                                           "dur": (r or {}).get("dur") or 6, "url": "%s&t=%ds" % (base, t), "fecha": info.get("cuando", ""),
+                                           "semilla": url, "recorte": url, "origen": "dueño", "aprobado": True, "uso": s_.get("uso", "")})
+                    n += 1
+                    log("😂 Meme del dueño (desde el original): %s · %s" % (nombre, base))
+                    continue
+            # 14/12 (dueño): son videos completos: la IA los mira ENTEROS y marca el segundo exacto de cada furcio
+            url_ver = "https://www.youtube.com/watch?v=" + _vid(url) if _vid(url) else url   # los shorts, en formato watch
+            f, _ = ia.video_json(c, url_ver, PEDIDO_SEMILLA % {"nombre": nombre, "nota": s_.get("nota", "")})
+            for m in (f or {}).get("memes") or []:
+                t = int(float(m.get("t") or 0))
+                banco["memes"].append({"persona": s_.get("persona"), "quien": nombre, "tipo": m.get("tipo", ""),
+                                       "dice": m.get("dice", ""), "que_pasa": m.get("que_pasa", ""),
+                                       "por_que": m.get("por_que_da_gracia", ""), "receta": (f or {}).get("receta", ""),
+                                       "fuerza": 5, "t": t, "dur": m.get("dur"), "url": "%s&t=%ds" % (url_ver, t),
+                                       "semilla": url, "origen": "dueño", "aprobado": True,
+                                       "uso": s_.get("uso", "")})   # 14/12: frases comodín (ej. Perón) dicen cuándo usarlas
+                n += 1
+            log("😂 Meme del dueño: %s · %s" % (nombre, url))
+        except Exception as e:
+            s_["falla"] = s_.get("falla", 0) + 1
+            log("Archivo: no pude mirar el meme %s (%s)" % (url, str(e)[:120]))
+    guardar_json(MEMES, banco)
+    guardar_json(SEMILLAS, sem)
+    return n
+
+
+MEMES_VIDEO = os.path.join(BASE, "memes_video")
+MEMES_VIDEO_IDX = os.path.join(MEMES_VIDEO, "indice.json")
+
+
+def _clave_meme(m):
+    return re.sub(r"[^A-Za-z0-9_-]+", "-", "%s-%s" % (m.get("persona", ""), m.get("url", "").split("v=")[-1]))[:80]
+
+
+def cortar_memes(c=None, tope=4):
+    """EN LA NOTEBOOK (YouTube no deja bajar desde GitHub): corta SOLO los segundos de cada meme aprobado, con audio y
+    video, y los deja listos en datos/archivo/memes_video/. El índice es propio de la notebook (no pisa memes.json).
+    Devuelve las rutas a subir."""
+    from vl import clips
+    import subprocess
+    c = c or cfg()
+    idx = leer_json(MEMES_VIDEO_IDX, {})
+    os.makedirs(MEMES_VIDEO, exist_ok=True)
+    archivos = []
+    for m in leer_json(MEMES, {"memes": []})["memes"]:
+        if len(archivos) >= tope * 1:
+            break
+        if m.get("aprobado") is not True or not m.get("url"):
+            continue
+        k = _clave_meme(m)
+        final = os.path.join(MEMES_VIDEO, k + ".mp4")
+        if k in idx and os.path.exists(final):
+            continue
+        if (idx.get(k) or {}).get("fallas", 0) >= 3:
+            continue
+        t, dur = float(m.get("t") or 0), float(m.get("dur") or 5)
+        rango = "*%.1f-%.1f" % (max(0, t - 1.0), t + dur + 1.5)      # un instante antes y la reacción completa
+        base = m["url"].split("&t=")[0]
+        crudo = os.path.join(MEMES_VIDEO, k + ".crudo.%(ext)s")
+        try:
+            clips._ytdlp(["-f", "bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[height<=720][ext=mp4]/b[height<=720]/b",
+                          "--download-sections", rango, "--merge-output-format", "mp4", "-o", crudo, base], 300)
+            hecho = next(iter(glob.glob(os.path.join(MEMES_VIDEO, k + ".crudo.*"))), None)
+            if not hecho:
+                raise RuntimeError("yt-dlp no dejó archivo")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", hecho, "-vf", "scale=-2:'min(720,ih)'", "-c:v", "libx264",
+                            "-preset", "veryfast", "-crf", "24", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", final],
+                           check=True, stdin=subprocess.DEVNULL, timeout=300)
+            idx[k] = {"video": os.path.relpath(final, os.path.dirname(DATOS)).replace("\\", "/"), "url": m["url"],
+                      "persona": m.get("persona"), "quien": m.get("quien"), "tipo": m.get("tipo"), "dice": m.get("dice", ""),
+                      "que_pasa": m.get("que_pasa", ""), "por_que": m.get("por_que", ""), "desde": max(0, t - 1.0),
+                      "cortado": iso()}
+            archivos.append(final)
+            log("✂️ Meme cortado: %s · %s (%s)" % (m.get("quien"), m.get("tipo"), rango))
+        except Exception as e:
+            if type(e).__name__ == "Bloqueado":
+                raise
+            idx[k] = {"fallas": (idx.get(k) or {}).get("fallas", 0) + 1, "error": str(e)[:150]}
+            log("Meme sin cortar %s: %s" % (k, str(e)[:120]))
+        finally:
+            for x in glob.glob(os.path.join(MEMES_VIDEO, k + ".crudo.*")):
+                os.remove(x)
+    guardar_json(MEMES_VIDEO_IDX, idx)
+    return archivos + [MEMES_VIDEO_IDX] if archivos else []
 
 
 def guardar_memes(f, ps):
@@ -204,12 +404,19 @@ def guardar_memes(f, ps):
     for m in f.get("memes") or []:
         if not isinstance(m, dict) or m.get("persona") not in ps:
             continue
+        if isinstance(ps[m["persona"]], dict) and ps[m["persona"]].get("propio"):
+            continue          # 15/12: nunca memes de nuestro lado
         try:
             t = int(float(m.get("t") or 0))
         except Exception:
             continue
         url = "%s&t=%ds" % (f["url"], t)
         if url in ya:
+            continue
+        try:
+            if float(m.get("fuerza") or 0) < FUERZA_MIN_MEME:
+                continue
+        except Exception:
             continue
         banco["memes"].append({"persona": m["persona"], "quien": _nombre(ps[m["persona"]]), "tipo": m.get("tipo", ""),
                                "que_pasa": m.get("que_pasa", ""), "por_que": m.get("por_que_da_gracia", ""), "fuerza": m.get("fuerza"),
@@ -269,6 +476,11 @@ def tanda(c=None, n=None):
 
 
 # ---------------------------------------------------------------- 4. consultar
+def promesas_cumplidas(tema, tope=4):
+    """15/12 (dueño): cuando la noticia es positiva, lo que Milei PROMETIÓ sobre ese tema (para "lo dijo y lo hizo")."""
+    return [d for d in contrastes("javier-milei", tema, tope * 2) if d.get("tipo") in ("promesa", "prediccion", "definicion")][:tope]
+
+
 def contrastes(persona, tema, tope=8):
     """Lo que dijo esa persona antes sobre ese tema, del más útil al menos útil (para el guion y la selección)."""
     p = leer_json(os.path.join(PERSONAS, persona + ".json"), {"dichos": []})
@@ -305,7 +517,10 @@ def main():
         tanda(c)
     elif arg[0] == "estado":
         estado(c)
+    elif arg[0] == "memes":
+        semillas(c)
     elif arg[0] == "auto":
+        semillas(c)          # 14/12: los memes que marcó el dueño van primero (son la vara de los automáticos)
         if len(pendientes()) < conf(c)["videos_por_tanda"] * 2:
             buscar(c)
         tanda(c)

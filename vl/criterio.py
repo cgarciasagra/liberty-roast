@@ -24,7 +24,7 @@ en dos lugares distintos (el puntaje y la imagen). Ahora vive acá y todo el sis
 
 Para cambiar el criterio, se cambia ACÁ (los textos de los pedidos a la IA salen de FIN_CANAL y LINEA_CAMPO).
 """
-import re
+import re, json, os
 from .comun import cfg, norm
 
 FIN_CANAL = ("CRITERIO CLAVE DEL CANAL: el fin de Vara Libertaria es DEFENDER Y APOYAR al gobierno de Milei y GENERAR "
@@ -42,9 +42,32 @@ LINEA_CAMPO_EN = ('"linea": <1-10: how much it serves the channel goal (9-10 = o
                   '"cruce": <true if two people answer, needle or fight each other on air; else false>')
 
 
+def que_viraliza(n=6):
+    """15/12 (dueño): qué TIPO de momento se viraliza más, medido en los videos de los referentes (tools/que_viraliza.py)."""
+    try:
+        from .comun import DATOS
+        d = json.load(open(os.path.join(DATOS, "biblioteca", "que_viraliza.json"), encoding="utf-8"))
+    except Exception:
+        return ""
+    filas = [s for s in d.get("ranking", []) if s["tipo"] != "otro"][:n]
+    if not filas:
+        return ""
+    L = ["\n\nLO QUE MÁS SE VIRALIZA (medido en %d videos políticos de los referentes; 'x' = veces que superó lo normal de su canal):" % d.get("videos", 0)]
+    for s in filas:
+        ej = (s.get("ejemplos") or [{}])[0]
+        L.append("- %s (%.0fx): %s. Ej.: \"%s\"" % (s["tipo"], s["x_mediana"], s["que_es"], (ej.get("titulo") or "")[:80]))
+    L.append("Si en el material hay uno de los primeros de esta lista, ese va primero y vale más nota. Marcá en \"tipo\" cuál es.")
+    return "\n".join(L)
+
+
 def en_pedido(prompt, en=False):
-    """Completa las marcas {{FIN_CANAL}} y {{LINEA}} de un pedido a la IA (así el texto sale siempre de acá)."""
-    return prompt.replace("{{FIN_CANAL}}", FIN_CANAL_EN if en else FIN_CANAL).replace("{{LINEA}}", LINEA_CAMPO_EN if en else LINEA_CAMPO)
+    """Completa las marcas {{FIN_CANAL}} y {{LINEA}} de un pedido a la IA (así el texto sale siempre de acá).
+    15/12: si el pedido trae transcripción para elegir fragmentos, se le suma lo que se viraliza (medido)."""
+    prompt = prompt.replace("{{FIN_CANAL}}", FIN_CANAL_EN if en else FIN_CANAL).replace("{{LINEA}}", LINEA_CAMPO_EN if en else LINEA_CAMPO)
+    if not en and "\n\nTRANSCRIP" in prompt:
+        k = prompt.rfind("\n\nTRANSCRIP")
+        prompt = prompt[:k] + que_viraliza() + prompt[k:]
+    return prompt
 
 
 # ---------------------------------------------------------------------------
