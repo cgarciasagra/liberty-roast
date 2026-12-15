@@ -1,0 +1,120 @@
+{
+"id": "the-clay-travis-and--1-20261215-184351",
+"fecha": "2026-12-15T18:43:51-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 15, 2026",
+"resumen": "Clay Travis and Buck Sexton discuss the massive waste in New York's Medicaid budget compared to Florida, and later interview Senator Dave McCormick on national security, China, and Senate gridlock.",
+"hablantes": [
+"Clay Travis (Host)",
+"Buck Sexton (Host)",
+"Dave McCormick (US Senator from Pennsylvania)"
+],
+"argumentos": [
+{
+"tesis": "New York's bloated government spending and Medicaid abuse represent fiscal insanity compared to well-managed states like Florida.",
+"quien": "Clay Travis",
+"postura": "pro_trump",
+"datos_citados": [
+"12 billion dollar deficit",
+"Medicaid budget for New York is bigger than the entire state of Florida budget",
+"12% of New York Medicaid expenditures are for the home healthcare aids"
+]
+},
+{
+"tesis": "The US must take a hard-line approach against China regarding advanced AI chips and national security vulnerabilities.",
+"quien": "Dave McCormick",
+"postura": "pro_trump",
+"datos_citados": [
+"Blackwell chips getting into the hands of the Chinese"
+]
+}
+],
+"momentos": [
+{
+"inicio": "01:06",
+"fin": "01:25",
+"quien": "Clay Travis",
+"cita": "the Medicaid budget for New York for sure is bigger than the entire state of Florida budget.",
+"tipo": "stat",
+"tema": "New York Medicaid budget dwarfs Florida state budget",
+"por_que_explota": "Outrages taxpayers by showing the sheer insanity of progressive welfare spending compared to well-run conservative states.",
+"respuesta_posible": "New York's budget is a giant slush fund while Florida runs circles around them.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 66.0,
+"fin_s": 85.0,
+"clip": "clip-the-clay-travis-and--1-20261215-1843-0"
+},
+{
+"inicio": "02:49",
+"fin": "03:08",
+"quien": "Clay Travis",
+"cita": "Why should the federal government be paying anyone to take care of their family members? Like we managed to do this for hundreds of years in this country where people took care of family members and the taxpayer... was not paying for it.",
+"tipo": "outrage",
+"tema": "Taxpayers funding home care for relatives",
+"por_que_explota": "Hits hard at government dependency and the erosion of personal family responsibility.",
+"respuesta_posible": "Since when did taking care of your own family become a six-figure government-funded job?",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 169.0,
+"fin_s": 188.0,
+"clip": "clip-the-clay-travis-and--1-20261215-1843-1"
+},
+{
+"inicio": "14:28",
+"fin": "14:55",
+"quien": "Dave McCormick",
+"cita": "an enormous number of advanced chips, including the most sophisticated black well chips, have gotten into the hands of the Chinese.",
+"tipo": "stat",
+"tema": "Advanced US microchips leaking to China",
+"por_que_explota": "Frightens and angers Americans about national security leaks and corporate compromise with our primary adversary.",
+"respuesta_posible": "We are handing our competitive edge right to the CCP.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 868.0,
+"fin_s": 895.0
+},
+{
+"inicio": "03:12",
+"fin": "03:22",
+"quien": "Clay Travis",
+"cita": "I think there are trillions of dollars in outright fraud that are embedded into our federal government's seven trillion dollar budget.",
+"tipo": "stat",
+"tema": "Trillions in federal budget fraud",
+"por_que_explota": "Validates every conservative frustration about Washington recklessly burning hard-earned taxpayer dollars.",
+"respuesta_posible": "Washington is running a multi-trillion dollar scam on the American taxpayer.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 192.0,
+"fin_s": 202.0
+},
+{
+"inicio": "17:31",
+"fin": "17:37",
+"quien": "Dave McCormick",
+"cita": "Regan had that great term with the Soviet Union, he said trust but verify. I think in the case of the Chinese, it's just verify. I don't think there's any reason to trust them.",
+"tipo": "jab",
+"tema": "US-China relations and lack of trust",
+"por_que_explota": "Appeals directly to conservative hawks who refuse to appease the Chinese Communist Party.",
+"respuesta_posible": "You don't trust a communist regime that wants to bury America.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1051.0,
+"fin_s": 1057.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

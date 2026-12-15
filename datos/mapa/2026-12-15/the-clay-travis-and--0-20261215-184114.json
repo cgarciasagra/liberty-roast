@@ -1,0 +1,79 @@
+{
+"id": "the-clay-travis-and--0-20261215-184114",
+"fecha": "2026-12-15T18:41:14-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 15, 2026",
+"resumen": "Clay Travis and Buck Sexton discuss the collapse of public safety and common-sense laws in New York City, highlighting a viral tone-deaf response from a local politician to a tragic murder and absurd media narratives.",
+"hablantes": [
+"Clay Travis (the host)",
+"Buck Sexton (the host)"
+],
+"argumentos": [
+{
+"tesis": "Soft-on-crime policies and failed progressive leadership are destroying New York City's safety and economy.",
+"quien": "Clay Travis",
+"postura": "pro_trump",
+"datos_citados": [
+"35 arrests",
+"8000 assaults on the subway in a given year",
+"New York's millionaire population dropped from 12.7% to 9%"
+]
+}
+],
+"momentos": [
+{
+"inicio": "14:41",
+"fin": "15:35",
+"quien": "Clay Travis",
+"cita": "Her name is Lynn Shulman. She is a New York City council member. Her response to Jackie Liang's murder was this... Yesterday there were rallies and today people were asked to patronize their local Asian business. I did my part and ordered takeout from Great Wall in Forest Hills.",
+"tipo": "humor",
+"tema": "Politician solves murder by ordering takeout",
+"por_que_explota": "It mocks progressive virtue signaling in the most ridiculous way possible, outraging conservatives and independents who see through elite hypocrisy.",
+"respuesta_posible": "Nothing says 'we take violent crime seriously' like ordering General Tso's in memory of a victim.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 881.0,
+"fin_s": 935.0,
+"clip": "clip-the-clay-travis-and--0-20261215-1841-0"
+},
+{
+"inicio": "16:54",
+"fin": "17:28",
+"quien": "a guest",
+"cita": "We all been mistreated except for the Caucasians. We all. Everybody's been mistreated except for the Caucasians. The white people, they get away with everything. Nobody ever does anything mean to them.",
+"tipo": "outrage",
+"tema": "Wildly absurd claims on Don Lemon show",
+"por_que_explota": "Drives massive engagement by exposing the unhinged, race-obsessed rhetoric pushed by left-wing media platforms.",
+"respuesta_posible": "Imagine living in this level of delusion while NYC subways look like Escape from New York.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1014.0,
+"fin_s": 1048.0,
+"clip": "clip-the-clay-travis-and--0-20261215-1841-1"
+},
+{
+"inicio": "04:30",
+"fin": "05:25",
+"quien": "Buck Sexton",
+"cita": "How many arrests does he have, Clay? I mean, you know, it's more than one. What do you think? This guy has been arrested 15 times before. Not bad, 35. 35 arrests, everybody.",
+"tipo": "stat",
+"tema": "Soft-on-crime repeat offender insanity",
+"por_que_explota": "Enrages everyday Americans who follow the rules while violent criminals with dozens of arrests are let loose on the streets.",
+"respuesta_posible": "35 arrests. Your justice system at work, folks.",
+"nota": 9,
+"linea": 10,
+"cruce": true,
+"se_entiende_solo": true,
+"inicio_s": 270.0,
+"fin_s": 325.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
