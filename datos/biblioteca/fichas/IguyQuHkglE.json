@@ -1,0 +1,122 @@
+{
+ "tema": "Apagones tecnológicos sistemáticos y posibles ataques en Estados Unidos",
+ "es_politico": true,
+ "gancho": {
+  "texto": "What in the world is going on right now?",
+  "visual": "Megyn Kelly sentada en su estudio con micrófono frente a fondo rojo en pantallas",
+  "tipo": "pregunta",
+  "por_que_engancha": "Abre con una pregunta directa sobre la paranoia colectiva y la incertidumbre que todos sienten ante tantas fallas tecnológicas seguidas."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Megyn plantea el desconcierto general por la cadena de fallas tecnológicas recientes."
+  },
+  {
+   "seg": 1,
+   "funcion": "contexto",
+   "que_pasa": "Enumera los incidentes: Microsoft Outlook, drones en base de la RAF, y la parada de tierra de la FAA."
+  },
+  {
+   "seg": 10,
+   "funcion": "prueba",
+   "que_pasa": "Suma los problemas en bancos principales (Chase, BofA, Wells Fargo), United Airlines y la caída del sistema del NSA."
+  },
+  {
+   "seg": 20,
+   "funcion": "escalada",
+   "que_pasa": "Introduce la narrativa de los grandes medios sobre amenazas extranjeras y ataques cibernéticos a 178 organizaciones."
+  },
+  {
+   "seg": 27,
+   "funcion": "giro",
+   "que_pasa": "Destapa la hipocresía de los reportes sobre Irán y cuestiona la lógica de que quieran atentar en Washington DC justo cuando la administración busca diplomacia."
+  },
+  {
+   "seg": 35,
+   "funcion": "remate",
+   "que_pasa": "Concluye que la narrativa oficial huele a la misma manipulación de siempre, comparándola con las mentiras que precedieron a la guerra de Irak."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 39,
+  "cortes_por_10s": 0,
+  "texto_en_pantalla": false,
+  "subtitulos": false,
+  "voz": "Firme, acelerada, inquisitiva y con tono de advertencia"
+ },
+ "recursos": [
+  "estudio profesional con branding de SiriusXM",
+  "micrófono de brazo",
+  "apuntes físicos en el escritorio",
+  "pantallas con gráficos rojos de fondo"
+ ],
+ "tono": "Alarmante, analítico, desafiante y escéptico ante la versión oficial",
+ "remate": "This is bullshit, it seems like obvious bullshit, and I think if you lived through the Iraq war and the nonsense that led us into it, you can recognize this as the bullshit it is.",
+ "que_comentan": "La audiencia coincide en que no son coincidencias, menciona la agenda del Foro Económico Mundial y de Bill Gates, denuncia la manipulación gubernamental y expresa miedo ante la posibilidad de futuros ataques a la red eléctrica.",
+ "formula": "Listar una cadena de crisis inconexas aparentes + exponer el absurdo de la narrativa oficial + conectar los puntos con operaciones psicológicas del pasado.",
+ "por_que_funciono": "Conecta múltiples eventos de la vida real que la gente ya notó en sus propias aplicaciones y bancos, dándoles una explicación directa sin filtros corporativos ni corrección política.",
+ "chicanas": [
+  {
+   "texto": "CNN, same cast of characters that's been reporting on Russia, Russia, Russia, would now like you to know that Iran is allegedly considering using a dirty bomb in Washington DC",
+   "autor": "Megyn Kelly",
+   "blanco": "CNN",
+   "minuto": "0:28",
+   "contexto": "Exponiendo cómo los medios reciclados intentan asustar a la gente con amenazas extranjeras absurdas.",
+   "tipo": "ironia",
+   "por_que_funciona": "Usa la repetición icónica de 'Russia, Russia, Russia' para desacreditar instantáneamente la credibilidad de la cadena."
+  }
+ ],
+ "transcripcion": "[0:00] What in the world is going on right now?\n[0:02] It has been one strange story after another, and they all have to do with technology and system disruptions and possible nefarious actors targeting the United States.\n[0:13] Here's a recap of just some of the recent outages that we know about.\n[0:18] Last Thursday, Microsoft's email app Outlook and other services went down.\n[0:24] On Friday, suspicious drones flew over a US air base in the UK.\n[0:30] And while that was happening, not much was flying in the US because the FAA issued a nationwide ground stop due to problems with telecommunications networks, it said.\n[0:41] Also Friday, as we told you about on AM Update, a bomb was found at an ethanol plant in Illinois, thank God it did not go off.\n[0:50] Then yesterday, there were major online banking disruptions reported at JP Morgan Chase, Bank of America, Wells Fargo, US Bank, and Capital One.\n[1:01] Also yesterday, United Airlines reported a widespread technology outage for nearly two hours, which brings us to today when there are reports from CNN that the NSA's internal communication system is down, and also a cyber attack hit 178 organizations, organizations you likely know and whose websites you likely go to, targeting credit cards and crypto payments.\n[1:33] And also, CNN, same cast of characters that's been reporting on Russia, Russia, Russia, would now like you to know that Iran is allegedly considering using a dirty bomb in Washington DC, which makes a ton of sense, doesn't it?\n[1:47] Because Iran, as it's hearing the President of the United States say he really doesn't want to escalate this thing and would like to give diplomacy a chance, wants to drop a dirty bomb here, so we will nuke them into Kingdom Come.\n[1:59] That makes perfect sense.\n[2:02] This is bullshit, it seems like obvious bullshit, and I think if you lived through the Iraq war and the nonsense that led us into it, you can recognize this as the bullshit it is by a certain collection of hawks and the Mossad, which just visited our Intel services, the CIA on Friday, before this report came out, that for years has wanted to jigger US action against Iran or Israel's enemies preemptively in a way that would be beneficial to Israel, but not to us.\n[2:43] What sense does it make that Iran would be dropping a dirty bomb in Washington DC right now?",
+ "publico": {
+  "que_dispara": "La acumulación simultánea de fallas tecnológicas, bancarias y en aerolíneas, sumada a los reportes alarmistas de los medios masivos.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Los espectadores",
+    "que_los_enoja": "Que intenten disfrazar ataques o pruebas sistémicas de apagones como simples fallas técnicas casuales o amenazas extranjeras inventadas",
+    "nivel": 9
+   }
+  ],
+  "que_contestan_los_rivales": "Atribuyen las caídas a fallas rutinarias de software o mantenimiento programado de la infraestructura.",
+  "pelea": "Ciudadanos cansados de la manipulación mediática versus medios corporativos y funcionarios que ocultan la fragilidad de la infraestructura crítica.",
+  "palabras_del_publico": [
+   "But voting machines are impenetrable",
+   "These outages all happening at the same time are not just a coincidence",
+   "False flags are done to push an already planned agenda",
+   "Our own government is doing everything against We the people",
+   "Psyop! Our Government wants us sick, afraid and spending money"
+  ],
+  "que_se_compartte": "La advertencia sobre cómo están probando las debilidades de las redes eléctricas y bancarias para la futura imposición de moneda digital o controles gubernamentales.",
+  "humor": "Ironía sobre la infalibilidad de las máquinas de votación y el timing conveniente de las noticias."
+ },
+ "miniatura": {
+  "texto": "",
+  "palabras": 0,
+  "cara": "Megyn Kelly con expresión seria y preocupada mirando al frente",
+  "encuadre": "Plano medio vertical centrado en la conductora con micrófono",
+  "colores": "Rojo oscuro, negro y blanco",
+  "recursos": [
+   "estudio con iluminación dramática"
+  ],
+  "por_que_hace_tocar": "La postura seria y directa de la conductora transmite urgencia y la promesa de revelar información que los medios tradicionales ocultan."
+ },
+ "id": "IguyQuHkglE",
+ "canal": "MegynKelly",
+ "canal_id": "UCzJXNzqz6VMHSNInQt_7q6w",
+ "bando": "",
+ "titulo": "Megyn Kelly on the ALARMING Ongoing System Disruptions and Outages Happening in America Right Now",
+ "fecha": "2026-11-17T19:26:00Z",
+ "vistas": 446076,
+ "likes": 15312,
+ "comentarios": 1221,
+ "dur": 171,
+ "formato": "corto",
+ "x": 7.95,
+ "x_debate": 0.96,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=IguyQuHkglE",
+ "analizado": "2026-12-15T06:41:38-03:00",
+ "modelo": "gemini-flash-lite-latest"
+}
