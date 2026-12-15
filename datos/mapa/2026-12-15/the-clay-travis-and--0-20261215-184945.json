@@ -1,0 +1,88 @@
+{
+"id": "the-clay-travis-and--0-20261215-184945",
+"fecha": "2026-12-15T18:49:45-03:00",
+"programa": "The Clay Travis and Buck Sexton Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 15, 2026",
+"resumen": "Clay Travis and Buck Sexton discuss the high-profile Jackie Leung murder in the New York City subway, comparing crime statistics, media coverage, and public safety policies between major cities like New York and Miami.",
+"hablantes": [
+"Clay Travis (the host)",
+"Buck Sexton (the host)"
+],
+"argumentos": [
+{
+"tesis": "The Jackie Leung murder and subway violence in New York City reflect a severe breakdown of law, order, and family structures under progressive leadership.",
+"quien": "Clay Travis",
+"postura": "pro_trump",
+"datos_citados": [
+"1.7 million people are black in New York City",
+"1.4 million are Asian"
+]
+},
+{
+"tesis": "Official NYPD shooting arrest data demonstrates massive statistical disparities in violent crime across demographics that progressive media ignores.",
+"quien": "Buck Sexton",
+"postura": "pro_trump",
+"datos_citados": [
+"2.63 million non-Hispanic white individuals in New York City",
+"4 white people arrested for shootings in New York in 2025",
+"407 black people arrested for shootings in New York in 2025"
+]
+}
+],
+"momentos": [
+{
+"inicio": "10:34",
+"fin": "11:12",
+"quien": "Buck Sexton",
+"cita": "How many arrested for shootings in 2025 out of substantially more than the black or Asian population, about a million more than the black population, how many white people arrested for shootings in 2025 according to the NYPD? 50. 4. Yeah. 4. That's crazy. 407 black people arrested for shootings in New York, a lot more white people, four white people arrested for shootings in New York.",
+"tipo": "stat",
+"tema": "NYPD shooting arrest statistics by race",
+"por_que_explota": "It forces listeners to confront official NYPD crime statistics that mainstream media refuses to highlight, driving sharp debate on urban crime rates.",
+"respuesta_posible": "Drop the NYPD receipts right on screen and watch the left scream 'racism' at their own math.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 634.0,
+"fin_s": 672.0,
+"clip": "clip-the-clay-travis-and--0-20261215-1849-0"
+},
+{
+"inicio": "09:23",
+"fin": "10:03",
+"quien": "Clay Travis",
+"cita": "And again, you got to have real conversations here. You can't just tiptoe up to why this happens. I bet if you looked at the percentage of dads in homes in Asian households, it's 90-something percent. And I bet if you look at the percentage of dads at home in black households in New York City, it's like 25 or 30 percent.",
+"tipo": "outrage",
+"tema": "Family structure and crime rates",
+"por_que_explota": "It addresses the root cultural and family breakdown causes of urban violence directly, completely bypassing progressive talking points.",
+"respuesta_posible": "Saying the quiet part out loud with raw data. No wonder legacy media hates this show.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 563.0,
+"fin_s": 603.0,
+"clip": "clip-the-clay-travis-and--0-20261215-1849-1"
+},
+{
+"inicio": "16:44",
+"fin": "17:19",
+"quien": "Buck Sexton",
+"cita": "In New York City, I know there's a basically a 99.9% chance that they are completely unarmed, completely unarmed, especially on the subway, totally unarmed. In Miami, you know, breaking into someone's home, probably a 40% chance they have a gun.",
+"tipo": "jab",
+"tema": "Gun control vs self-defense in New York and Miami",
+"por_que_explota": "It exposes how strict gun control in blue cities leaves law-abiding citizens completely defenseless against thugs.",
+"respuesta_posible": "Gun control doesn't disarm criminals; it just creates easy targets for subway thugs.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1004.0,
+"fin_s": 1039.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
