@@ -1,0 +1,109 @@
+{
+ "tema": "Tráiler de la película 'Run Hide Fight: Infidels' producida por The Daily Wire",
+ "es_politico": true,
+ "gancho": {
+  "texto": "We have a terror warning in Northern Virginia",
+  "visual": "Noticiero de Fox News con un hombre hablando y una bandera negra en un tejado",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Arranca directo con una alerta de terrorismo en suelo estadounidense, mezclando noticias reales con ficción alarmista para atrapar al espectador desde el segundo uno."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Noticiero anunciando amenazas de terrorismo yihadista e islam radical en Occidente."
+  },
+  {
+   "seg": 5,
+   "funcion": "contexto",
+   "que_pasa": "Imágenes de protestas universitarias y altercados callejeros combinados con iconografía extremista."
+  },
+  {
+   "seg": 14,
+   "funcion": "escalada",
+   "que_pasa": "Escenas de acción caóticas, disparos, violencia y tensión en una universidad ficticia."
+  },
+  {
+   "seg": 23,
+   "funcion": "giro",
+   "que_pasa": "Se revela la bandera negra ondeando sobre un campus universitario en Virginia."
+  },
+  {
+   "seg": 57,
+   "funcion": "remate",
+   "que_pasa": "Aparece el título de la película: RUN HIDE FIGHT: INFIDELS y el logo de Daily Wire+."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 77,
+  "cortes_por_10s": 5,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Voz en off cinematográfica y seria, propia de tráiler de Hollywood."
+ },
+ "recursos": [
+  "glitch effects",
+  "metraje de archivo de noticieros",
+  "efectos de sonido de disparos",
+  "música dramática e instrumental con cánticos"
+ ],
+ "tono": "Alarmista, hiperbólico, propagandístico y cinematográfico",
+ "remate": "DAILY WIRE+",
+ "que_comentan": "Los usuarios se burlan masivamente de la baja calidad del tráiler, comparándolo con sátiras de The Onion, criticando la pésima representación de las costumbres musulmanas y vinculando el proyecto con propaganda israelí o de Ben Shapiro.",
+ "formula": "Tomar un miedo real o fabricado de la audiencia, exagerarlo con estética de superproducción de acción y vincularlo a una provocación cultural contra el progresismo.",
+ "por_que_funciono": "Funcionó porque generó un enorme revuelo y debate polarizado, atrayendo tanto a su base defensora como a una marea de usuarios que entraron a burlarse y destrozar el tráiler en los comentarios.",
+ "chicanas": [],
+ "transcripcion": "[0:00] We have a terror warning in Northern Virginia. \n[0:02] Radical Islam has designs openly on the West. \n[0:05] The FBI thwarted a terror plot on New Year's Eve. \n[0:08] Violent attack over the Halloween weekend in Michigan. \n[0:11] Protests on college campuses showing no signs of stopping. \n[0:49] HARPER, VIRGINIA - PRESENT DAY \n[0:57] INFIDELS \n[1:01] RUN HIDE FIGHT: INFIDELS \n[1:07] COMING SOON \n[1:10] ...OR ALREADY HERE? \n[1:13] DAILY WIRE+",
+ "publico": {
+  "que_dispara": "El lanzamiento de un tráiler cinematográfico de tinte político y alarmista por parte de un medio conservador.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Usuarios críticos y detractores",
+    "que_los_enoja": "La representación ridícula y estereotipada de la cultura musulmana y los rezos, tildándola de propaganda burda.",
+    "nivel": 8
+   }
+  ],
+  "que_contestan_los_rivales": "Se burlan de Ben Shapiro comparándolo con creadores de contenido de bajo presupuesto y haciendo chistes sobre festivales de cine en Tel Aviv.",
+  "pelea": "Conservadores que defienden el contenido contra detractores y trolls que destrozan la calidad técnica y el guion de la película.",
+  "palabras_del_publico": [
+   "This movie was promised to Shapiro 3000 years ago",
+   "This will for sure win the Tel Aviv film festival",
+   "What if.... college students protesting... was actually ISIS?",
+   "Grok - Write a script that will make liberals cry",
+   "Lmao how is this not an Onion bit?"
+  ],
+  "que_se_comparte": "El tráiler como objeto de burla generalizada y memes sobre la desesperación de los productores por generar contenido polemizador.",
+  "humor": "Sátira pesada sobre los clichés de Hollywood, burlas hacia los creadores y comparaciones con sketches de comedia."
+ },
+ "miniatura": {
+  "texto": "RUN HIDE FIGHT infidels",
+  "palabras": 4,
+  "cara": "Ninguna cara completa, solo unas manos femeninas agachadas en el suelo",
+  "encuadre": "Plano cenital o picado con tipografía gigante en caracteres arábigos estilizados sobre fondo amarillo texturizado",
+  "colores": "Amarillo, rojo desgastado y verde oscuro",
+  "recursos": [
+   "tipografía mixta (inglés y estética árabe)",
+   "textura de papel ajado",
+   "sombra de una persona armada"
+  ],
+  "por_que_hace_tocar": "Mezcla códigos visuales de películas de acción de serie B con una estética de provocación geopolítica que despierta curiosidad inmediata o incredulidad."
+ },
+ "id": "KoLkuCo0PNc",
+ "canal": "The Daily Wire",
+ "canal_id": "UCaeO5vkdj5xOQHp4UmIN6dw",
+ "bando": "afin",
+ "titulo": "Run Hide Fight: Infidels | Official Teaser Trailer",
+ "fecha": "2026-06-25T13:46:32Z",
+ "vistas": 350069,
+ "likes": 4397,
+ "comentarios": 1994,
+ "dur": 78,
+ "formato": "corto",
+ "x": 8.82,
+ "x_debate": 3.63,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=KoLkuCo0PNc",
+ "analizado": "2026-12-15T03:19:15-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

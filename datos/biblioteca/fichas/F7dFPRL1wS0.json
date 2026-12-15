@@ -1,0 +1,147 @@
+{
+ "tema": "Arrest of a man who allegedly assaulted a one-year-old child in a Brooklyn mall",
+ "es_politico": false,
+ "gancho": {
+  "texto": "A 32-year-old man has been arrested for allegedly assaulting a one-year-old girl in a Brooklyn mall.",
+  "visual": "Security camera footage showing a man sitting on a sofa in a mall with CNN breaking news graphic overlaid.",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Generates immediate shock and outrage by presenting a violent crime against a defenseless infant caught on camera."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "CNN reports on the arrest of a 32-year-old man for hitting a 1-year-old in a Brooklyn mall."
+  },
+  {
+   "seg": 5,
+   "funcion": "prueba",
+   "que_pasa": "NYPD releases surveillance video showing the suspect striking the child, causing her to fall."
+  },
+  {
+   "seg": 16,
+   "funcion": "escalada",
+   "que_pasa": "Footage shows the suspect being led away by police in Midwood, Brooklyn."
+  },
+  {
+   "seg": 21,
+   "funcion": "giro",
+   "que_pasa": "The suspect, Mickernst Louissaint, denies hitting the toddler, claiming 'She ran... she ran into my fist'."
+  },
+  {
+   "seg": 40,
+   "funcion": "cierre",
+   "que_pasa": "NYPD charges Louissaint with five counts of assault and other charges."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 50,
+  "cortes_por_10s": 4,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Professional anchor voiceover by CNN reporter combined with raw suspect audio."
+ },
+ "recursos": [
+  "CCTV surveillance footage",
+  "NYPD Crime Stoppers graphics",
+  "On-screen breaking news captions",
+  "Eyewitness arrest footage"
+ ],
+ "tono": "Indignant, objective reporting highlighting shocking criminal behavior and absurd denial.",
+ "remate": "CNN has reached out to his attorney for comment.",
+ "que_comentan": "Users express utter disgust at the assault, mock the suspect's absurd excuse that the baby ran into him, and demand severe prison time.",
+ "formula": "Shocking crime caught on camera + blatant absurd denial by the suspect = viral outrage and engagement.",
+ "por_que_funciono": "Combines indisputable video evidence of a heinous act against a baby with the infuriating audacity of the perpetrator denying it on camera.",
+ "chicanas": [
+  {
+   "texto": "Hit what girl? I didn't hit nobody. The infant? I didn't hit anybody. She ran... she ran... she ran... I don't know what happened, but in that video, she ran to a person twice. I got up and left.",
+   "autor": "Mickernst Louissaint",
+   "blanco": "The victim / The public",
+   "minuto": "0:22",
+   "contexto": "Suspect speaking to reporters while being led into a police vehicle after his arrest.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Exposes the sheer absurdity and delusion of a criminal trying to gaslight the public when the entire attack was caught on tape."
+  }
+ ],
+ "transcripcion": "[0:00] A 32-year-old man has been arrested for allegedly assaulting a one-year-old girl in a Brooklyn mall. The NYPD, who released the photo and video of the suspect, said the child's lip and head were injured after he was seen appearing to strike the child, causing her to fall. It is unclear what happened before the encounter. As he was taken from the 63rd precinct in Midwood, Brooklyn, Mickernst Louissaint denied hitting the girl.\n[0:22] Hit what girl? I didn't hit nobody. The infant? I didn't hit anybody. She ran. She ran, took... she ran. I don't know what happened, but in that video, she ran to a person twice. I got up and left. So you never hit her? I did not hit her. A lie detector test can prove that.\n[0:40] NYPD says Louissaint has been charged with five counts of assault and other charges, including acting in a manner injurious to a child. CNN has reached out to his attorney for comment.",
+ "afirmaciones": [
+  {
+   "texto": "A 32-year-old man has been arrested for allegedly assaulting a one-year-old girl in a Brooklyn mall.",
+   "quien": "CNN / NYPD",
+   "minuto": "0:00",
+   "dato": "32-year-old man, 1-year-old girl",
+   "se_puede_contrastar": true,
+   "con_que": "NYPD arrest records and police blotter"
+  },
+  {
+   "texto": "Louissaint has been charged with five counts of assault and other charges, including acting in a manner injurious to a child.",
+   "quien": "NYPD / CNN",
+   "minuto": "0:40",
+   "dato": "Five counts of assault",
+   "se_puede_contrastar": true,
+   "con_que": "Kings County Court criminal complaint and charges sheet"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "The suspect physically assaulted an infant and is falsely denying it despite clear video evidence.",
+   "quien": "NYPD and public consensus",
+   "datos_citados": [
+    "Surveillance footage of the strike",
+    "Child's lip and head injuries",
+    "Suspect's contradictory statements during arrest"
+   ]
+  }
+ ],
+ "publico": {
+  "que_dispara": "A grown adult casually striking a one-year-old toddler and then shamelessly gaslighting the public with ridiculous excuses.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Viewers and commenters",
+    "que_los_enoja": "The cowardice of hitting a baby, the lack of remorse, and the absurd attempt to blame the 1-year-old victim.",
+    "nivel": 10
+   }
+  ],
+  "que_contestan_los_rivales": "N/A",
+  "pelea": "Viewers united in utter condemnation of the attacker and disbelief at his delusional defense.",
+  "palabras_del_publico": [
+   "What an asshole",
+   "She ran into my fist",
+   "What a psychopath",
+   "Throw the book at him",
+   "Cameras don't lie"
+  ],
+  "que_se_compartes": "The shocking surveillance clip and the infuriating interview clip of the suspect denying the assault.",
+  "humor": "Dark humor mocking the suspect's pathetic excuse that the one-year-old toddler 'ran into his fist'."
+ },
+ "miniatura": {
+  "texto": "Police arrest man who allegedly hit 1-year-old",
+  "palabras": 8,
+  "cara": "none",
+  "encuadre": "Overhead security camera view of a mall seating area showing a man sitting on a sofa next to a potted plant.",
+  "colores": "Grey, black, red CNN logo",
+  "recursos": [
+   "CNN breaking news overlay",
+   "Security camera footage"
+  ],
+  "por_que_hace_tocar": "Triggers instant moral outrage, curiosity, and disbelief over a crime involving a defenseless infant caught on camera."
+ },
+ "id": "F7dFPRL1wS0",
+ "canal": "CNN",
+ "canal_id": "UCupvZG-5ko_eiXAupbDfxWw",
+ "bando": "opositor",
+ "titulo": "Police arrest man who allegedly hit 1-year-old",
+ "fecha": "2026-12-08T20:05:45Z",
+ "vistas": 419047,
+ "likes": 5496,
+ "comentarios": 2644,
+ "dur": 51,
+ "formato": "corto",
+ "x": 8.49,
+ "x_debate": 2.34,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=F7dFPRL1wS0",
+ "analizado": "2026-12-15T03:19:46-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

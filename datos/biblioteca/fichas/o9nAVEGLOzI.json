@@ -1,0 +1,156 @@
+{
+ "tema": "La visita de JD Vance a la práctica de los Cincinnati Bengals y las burlas de Pod Save America",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Vice President Vance was here at practice today. Did you all get the chance to interact at all?",
+  "visual": "Joe Burrow hablando en conferencia de prensa con micrófono y logo de los Cincinnati Bengals",
+  "tipo": "cita_del_rival",
+  "por_que_engancha": "Usa una declaración de un deportista famoso (Joe Burrow) sobre una figura política de alto nivel para generar expectativa sobre una anécdota incómoda."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Pregunta de un periodista a Joe Burrow sobre JD Vance en la práctica."
+  },
+  {
+   "seg": 3,
+   "funcion": "prueba",
+   "que_pasa": "Burrow responde que no interactuaron y que se fue con 'swiftness and efficiency'."
+  },
+  {
+   "seg": 11,
+   "funcion": "contexto",
+   "que_pasa": "Los conductores de Pod Save America se ríen y celebran la respuesta."
+  },
+  {
+   "seg": 13,
+   "funcion": "escalada",
+   "que_pasa": "Dan Pfeiffer compara a Vance con un nerd de secundaria ignorado por el equipo de fútbol."
+  },
+  {
+   "seg": 44,
+   "funcion": "remate",
+   "que_pasa": "Jon Favreau bromea con que lo van a ver ponerse el 'human suit' en la campaña de 2028."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 60,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Conductor de podcast con tono burlón e irónico"
+ },
+ "recursos": [
+  "fragmento de conferencia de prensa",
+  "video en loop de la visita",
+  "tomas de estudio del podcast"
+ ],
+ "tono": "Burlón, despectivo, sarcástico",
+ "remate": "Y solo mira lo incómodo que es.",
+ "que_comentan": "Los usuarios celebran el sarcasmo, analizan el desprecio en las palabras de Burrow y comparan la situación con interacciones incómodas previas de Vance.",
+ "formula": "Tomar un clip viral de un deportista distanciándose de un político y usarlo para demoler su imagen con comentarios irónicos.",
+ "por_que_funciono": "Combina la figura de un mariscal de campo querido (Joe Burrow) con el placer culposo de la audiencia progresista de ver sufrir a un político conservador en su propio estado.",
+ "chicanas": [
+  {
+   "texto": "He came with everybody and left with swiftness and efficiency.",
+   "autor": "Joe Burrow",
+   "blanco": "JD Vance",
+   "minuto": "0:04",
+   "contexto": "Respondiendo si interactuó con JD Vance en la práctica.",
+   "tipo": "ironia",
+   "por_que_funciona": "Usa un lenguaje formal y distante para describir una huida rápida, dejando en claro que nadie lo registró."
+  },
+  {
+   "texto": "Just like he was never a cool kid, always a nerd. And the football team, best-case scenario, pretended like he didn't exist.",
+   "autor": "Dan Pfeiffer",
+   "blanco": "JD Vance",
+   "minuto": "0:25",
+   "contexto": "Analizando la visita de Vance al entrenamiento.",
+   "tipo": "comparacion",
+   "por_que_funciona": "Reduce a un vicepresidente a la categoría de estudiante marginado de secundaria."
+  },
+  {
+   "texto": "Put on the human suit and go out and do culturally expected things.",
+   "autor": "Jon Favreau",
+   "blanco": "JD Vance",
+   "minuto": "0:51",
+   "contexto": "Hablando de la campaña presidencial de 2028 de Vance.",
+   "tipo": "comparacion",
+   "por_que_funciona": "Implica de forma deshumanizante que el político es un alienígena o un robot intentando fingir normalidad."
+  }
+ ],
+ "transcripcion": "[0:00] Vice President Vance was here at practice today. Did you all get the chance to interact at all?\n[0:04] We did not, we did not. He came with everybody and left with swiftness and efficiency.\n[0:11] The video itself is really worth watching because there is something so delicious about the fact that I imagine that most of JD Vance's life was wanting acceptance, but being denied acceptance or acknowledgment by the football team.\n[0:25] Yeah. Just like he was never a cool kid, always a nerd. And the football team, best-case scenario, pretended like he didn't exist. That's best-case scenario.\n[0:32] Now he's vice president of the United States. He is one heartbeat away from being the leader of the proverbial free world. He goes to football practice in his home state, and they ignore him just like his high school team.\n[0:44] The only enjoyable thing about JD Vance's 2028 presidential campaign is going to be watching him put on the human suit and go out and do culturally expected things that a presidential candidate has to do, and just watch how awkward it is.",
+ "afirmaciones": [
+  {
+   "texto": "Vice President Vance was here at practice today.",
+   "quien": "Periodista",
+   "minuto": "0:00",
+   "dato": "Visita institucional de JD Vance a los Bengals",
+   "se_puede_contrastar": true,
+   "con_que": "Agenda oficial de la Casa Blanca / reportes de prensa local de Cincinnati"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "JD Vance es una figura intrínsecamente incómoda y poco querida incluso en su propio estado.",
+   "quien": "Dan Pfeiffer y Jon Favreau",
+   "datos_citados": [
+    "El comentario de Joe Burrow sobre su rápida retirada",
+    "La falta de interacción con los jugadores"
+   ]
+  }
+ ],
+ "publico": {
+  "que_dispara": "El rechazo o la incomodidad percibida de un deportista famoso hacia un político conservador.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Seguidores del podcast",
+    "que_los_enoja": "La presencia de JD Vance y su supuesta falta de autenticidad",
+    "nivel": 3
+   }
+  ],
+  "que_contestan_los_rivales": "Celebran la frialdad del jugador y hacen chistes sobre la falta de carisma de Vance.",
+  "pelea": "Simpatizantes demócratas riéndose de la incomodidad de un político republicano frente a deportistas locales.",
+  "palabras_del_publico": [
+   "swiftness and efficiency",
+   "human suit",
+   "awkward",
+   "contempt",
+   "donut shop"
+  ],
+  "que_se_compartes": "El fragmento donde Burrow dice 'swiftness and efficiency' como burla sutil.",
+  "humor": "Sarcasmo puro enfocado en la torpeza social atribuida a JD Vance."
+ },
+ "miniatura": {
+  "texto": "best-case scenario,",
+  "palabras": 3,
+  "cara": "Dan Pfeiffer gesticulando con la mano y expresión seria/analítica",
+  "encuadre": "Plano medio corto en estudio de podcast con micrófono",
+  "colores": "Tonos tierra, gris, negro y amarillo de fondo",
+  "recursos": [
+   "micrófono con logo",
+   "subtítulos fijos en pantalla",
+   "marca de agua del canal"
+  ],
+  "por_que_hace_tocar": "Genera intriga sobre qué escenario hipotético terrible o gracioso están a punto de revelar sobre un político."
+ },
+ "id": "o9nAVEGLOzI",
+ "canal": "Pod Save America",
+ "canal_id": "UCKRoXz3hHAu2XL_k3Ef4vJQ",
+ "bando": "opositor",
+ "titulo": "JD Vance Gets a Cold Welcome From His Hometown NFL Team",
+ "fecha": "2026-10-23T19:00:25Z",
+ "vistas": 402662,
+ "likes": 10789,
+ "comentarios": 291,
+ "dur": 61,
+ "formato": "corto",
+ "x": 8.82,
+ "x_debate": 0.5,
+ "tipo_medio": "podcast",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=o9nAVEGLOzI",
+ "analizado": "2026-12-15T03:22:02-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,205 @@
+{
+ "tema": "La construcción del salón de baile de Donald Trump en la Casa Blanca y su supuesto error de diseño sin baños",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Trump's $600M ballroom has one GLARING design flaw",
+  "visual": "Apresentador de MSNBC con anteojos y traje en estudio de televisión, con placas de texto superpuestas.",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Combina una cifra millonaria escandalosa con la promesa de revelar un fallo ridículo e inesperado en un proyecto del rival político."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El presentador introduce la supuesta falla de diseño en el salón de baile de Trump."
+  },
+  {
+   "seg": 4,
+   "funcion": "contexto",
+   "que_pasa": "Muestran imágenes aéreas de la construcción comparándola con la Casa Blanca."
+  },
+  {
+   "seg": 16,
+   "funcion": "prueba",
+   "que_pasa": "Citan un reporte de Mother Jones sobre el tamaño y la falta de baños en el edificio principal."
+  },
+  {
+   "seg": 55,
+   "funcion": "remate",
+   "que_pasa": "Muestran viejos planos y rematan diciendo que el público tendrá que correr 80 yardas o pensar dos veces antes de ir al bar."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 67,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Voz en off de presentador televisivo serio, burlón y con tono de indignación periodística."
+ },
+ "recursos": [
+  "imágenes aéreas de construcción",
+  "placas de texto en pantalla",
+  "planos arquitectónicos",
+  "fotografía de Donald Trump"
+ ],
+ "tono": "Crítico, burlón, periodístico y despectivo hacia el rival.",
+ "remate": "So maybe guess the White House will think twice before hitting the open bar.",
+ "que_comentan": "Los usuarios se burlan con chistes sobre pañales, piden que tiren abajo la construcción inmediatamente, acusan lavado de dinero y se indignan por los costos.",
+ "formula": "Tomar un proyecto del rival, exagerar sus defectos estéticos y funcionales con datos de medios afines, y cerrar con burla.",
+ "por_que_funciono": "Alimenta la narrativa de vanidad, exceso y excentricidad del rival político, dándole a la audiencia de oposición material para mofarse e indignarse.",
+ "chicanas": [
+  {
+   "texto": "Donald Trump's monstrosity of a ballroom is going up, and it's going up quickly.",
+   "autor": "Presentador",
+   "blanco": "Donald Trump",
+   "minuto": "0:00",
+   "contexto": "Introducción al reportaje sobre la construcción del salón de baile.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Usa un tono despectivo rotundo desde el primer segundo para enmarcar la obra como algo grotesco."
+  },
+  {
+   "texto": "It's almost like comically buffoonish, large, about 22,000 square feet.",
+   "autor": "Presentador",
+   "blanco": "Donald Trump",
+   "minuto": "0:11",
+   "contexto": "Describiendo el tamaño del salón de baile.",
+   "tipo": "comparacion",
+   "por_que_funciona": "Ridiculiza las dimensiones de la obra comparándola con un centro de convenciones o algo bufonesco."
+  },
+  {
+   "texto": "more like a convention center than a ballroom.",
+   "autor": "Presentador (citando a Mother Jones)",
+   "blanco": "Donald Trump",
+   "minuto": "0:18",
+   "contexto": "Cita al medio para criticar la desproporción de la construcción.",
+   "tipo": "comparacion",
+   "por_que_funciona": "Desprestigia la categoría estética de la construcción llamándola un galpón o centro de convenciones."
+  },
+  {
+   "texto": "that huge physical building that you see that is being built, the big rectangle, that part will not have any bathrooms.",
+   "autor": "Presentador",
+   "blanco": "Donald Trump",
+   "minuto": "0:34",
+   "contexto": "Explicando el supuesto fallo arquitectónico del salón.",
+   "tipo": "dato_letal",
+   "por_que_funciona": "Presenta un supuesto dato absurdo y logísticamente molesto para ridiculizar la planificación de la obra."
+  },
+  {
+   "texto": "guests will have to dash 80 yards to a separate part of the complex to reach the facilities. That is roughly the length of six full-sized school busses back to back.",
+   "autor": "Presentador",
+   "blanco": "Donald Trump",
+   "minuto": "0:43",
+   "contexto": "Explicando la distancia hasta los baños.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Usa una comparación muy gráfica y cotidiana (seis colectivos escolares) para hacer evidente la incomodidad."
+  },
+  {
+   "texto": "So maybe guess the White House will think twice before hitting the open bar.",
+   "autor": "Presentador",
+   "blanco": "Asistentes a eventos de Trump",
+   "minuto": "1:03",
+   "contexto": "Cierre del informe conectando la falta de baños con el consumo en el bar.",
+   "tipo": "ironia",
+   "por_que_funciona": "Remata con un chiste práctico sobre las consecuencias físicas de beber sin baños cerca."
+  }
+ ],
+ "transcripcion": "[0:00] Donald Trump's monstrosity of a ballroom is going up, and it's going up quickly. This aerial footage is how it looked in October. You can see how it just absolutely dwarfs the actual White House. It's almost like comically buffoonish, large, about 22,000 square feet. [0:16] This is how it looks now. As Mother Jones put it, more like a convention center than a ballroom. And thanks to some great new reporting from that outlet, we have learned that as nightmarish as the ballroom looks, it seems like the actual inside will be even worse. [0:30] Most notable is the fact that as far as we can tell, the ballroom itself, that huge physical building that you see that is being built, the big rectangle, that part will not have any bathrooms. [0:43] Instead, according to the reporting, guests will have to dash 80 yards to a separate part of the complex to reach the facilities. That is roughly the length of six full-sized school busses back to back. [0:55] We dug up some old blueprints which could be out of date. We think these are the planned bathrooms circled there, all the way over there. So maybe guess the White House will think twice before hitting the open bar.",
+ "afirmaciones": [
+  {
+   "texto": "Trump's $600M ballroom",
+   "quien": "Presentador (MSNBC)",
+   "minuto": "0:00",
+   "dato": "$600 million",
+   "se_puede_contrastar": true,
+   "con_que": "Registros de presupuestos oficiales de construcción y contratos de la Casa Blanca"
+  },
+  {
+   "texto": "about 22,000 square feet",
+   "quien": "Presentador (MSNBC)",
+   "minuto": "0:13",
+   "dato": "22,000 sq ft",
+   "se_puede_contrastar": true,
+   "con_que": "Planos arquitectónicos oficiales y permisos de obra"
+  },
+  {
+   "texto": "the ballroom itself... will not have any bathrooms",
+   "quien": "Presentador (MSNBC)",
+   "minuto": "0:39",
+   "dato": "0 bathrooms in the main structure",
+   "se_puede_contrastar": true,
+   "con_que": "Blueprints / planos de ingeniería aprobados"
+  },
+  {
+   "texto": "guests will have to dash 80 yards to a separate part of the complex to reach the facilities",
+   "quien": "Presentador (MSNBC)",
+   "minuto": "0:44",
+   "dato": "80 yards distance",
+   "se_puede_contrastar": true,
+   "con_que": "Mediciones oficiales sobre el plano de la Casa Blanca"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "El salón de baile de Trump es una construcción desproporcionada, grotesca y mal diseñada.",
+   "quien": "Presentador de MSNBC",
+   "datos_citados": [
+    "22,000 square feet",
+    "$600M cost",
+    "80 yards distance to bathrooms"
+   ]
+  }
+ ],
+ "publico": {
+  "que_dispara": "El costo exorbitante de la obra, el tamaño desmedido frente a la Casa Blanca y la supuesta incompetencia en el diseño.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Audiencia opositora en comentarios",
+    "que_los_enoja": "Que se gasten millones de dólares en proyectos de vanidad mientras hay otras prioridades y que la obra sea un mamotreto.",
+    "nivel": 9
+   }
+  ],
+  "que_contestan_los_rivales": "No hay fragmentos de respuesta del bando rival en el material provisto.",
+  "pelea": "Ciudadanos indignados y votantes demócratas/independientes contra la figura y los proyectos de Donald Trump.",
+  "palabras_del_publico": [
+   "He wears a diaper so he doesn't need a bathroom.",
+   "IT’S A MONEY LAUNDERING SCHEME!!",
+   "Can’t wait for this to be torn down in two years.",
+   "600 million dollars!!",
+   "Tear that crap down",
+   "What a waste !!! Tear it Down !!"
+  ],
+  "que_se_comparte": "La idea de demoler la construcción en el futuro y los chistes sobre la falta de baños y el uso de pañales.",
+  "humor": "Burla constante sobre la necesidad de usar pañales debido a la ausencia de baños y comparaciones con un fuerte o una locura infantil."
+ },
+ "miniatura": {
+  "texto": "Trump's $600M ballroom has one GLARING design flaw",
+  "palabras": 8,
+  "cara": "Presentador con expresión seria y desafiante + foto de Trump sonriendo junto a la bandera americana en la obra",
+  "encuadre": "Pantalla dividida con el presentador arriba y fotos de la construcción y Trump abajo",
+  "colores": "Azul de estudio de televisión, blanco, rojo y tonos marrones de construcción",
+  "recursos": [
+   "texto superpuesto grande",
+   "foto superpuesta de Trump",
+   "foto de la obra en construcción"
+  ],
+  "por_que_hace_tocar": "Genera curiosidad inmediata por saber cuál es ese grave fallo de diseño en una obra tan cara."
+ },
+ "id": "MId573luaBU",
+ "canal": "MSNBC",
+ "canal_id": "UCaXkIU1QidjPwiAYu6GcHjg",
+ "bando": "opositor",
+ "titulo": "Trump’s $600 million ballroom has one GLARING design flaw",
+ "fecha": "2026-12-10T02:35:35Z",
+ "vistas": 408144,
+ "likes": 4822,
+ "comentarios": 748,
+ "dur": 67,
+ "formato": "corto",
+ "x": 22.4,
+ "x_debate": 1.04,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=MId573luaBU",
+ "analizado": "2026-12-15T03:20:33-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}
