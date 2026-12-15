@@ -1,0 +1,61 @@
+{
+"id": "the-don-lemon-show-0-20261215-182804",
+"fecha": "2026-12-15T18:28:04-03:00",
+"programa": "The Don Lemon Show",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "Don Lemon",
+"cuando": "December 15, 2026",
+"resumen": "Don Lemon interviews former New York City Mayor Bill de Blasio about surging hate crimes, public safety, and community tensions in NYC, with de Blasio predictably deflecting blame toward Donald Trump and the MAGA movement.",
+"hablantes": [
+"Don Lemon (host)",
+"Bill de Blasio (guest, former mayor of New York City)"
+],
+"argumentos": [
+{
+"tesis": "The surge in hate crimes and social division in recent years is primarily driven by Donald Trump and the MAGA movement.",
+"quien": "Bill de Blasio",
+"postura": "anti_trump",
+"datos_citados": [
+"10 years in America framed by a permission structure where people are allowed to hate out loud"
+]
+}
+],
+"momentos": [
+{
+"inicio": "02:40",
+"fin": "03:04",
+"quien": "Bill de Blasio",
+"cita": "This is not partisan. Let's be clear, 10 years in America framed by a permission structure where people are allowed to hate out loud. And that largely came from Trump and the MAGA movement.",
+"tipo": "jab",
+"tema": "Blaming Trump for hate crimes",
+"por_que_explota": "Outrages conservatives and Trump supporters because failed Democrat politicians like de Blasio always default to blaming Trump for local urban decay and crime under their own watch.",
+"respuesta_posible": "Classic de Blasio—ruin New York City for eight years, then go on Lemon's show to blame MAGA for the mess you created.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 160.0,
+"fin_s": 184.0,
+"clip": "clip-the-don-lemon-show-0-20261215-1828-0"
+},
+{
+"inicio": "08:34",
+"fin": "09:13",
+"quien": "Bill de Blasio",
+"cita": "No, I respect the judge quite a bit, but he clearly sets up from a very conservative worldview. No, I don't believe that. You know, a lot of that was spun in recent years, but nothing fundamentally changed in the role of police and the powers the police have.",
+"tipo": "contradiction",
+"tema": "Dismissing police concerns about tied hands",
+"por_que_explota": "Triggers law enforcement supporters and everyday Americans who watch crime surge while left-wing politicians gaslight everyone into pretending anti-police policies had no effect.",
+"respuesta_posible": "De Blasio gaslighting the entire city about how police 'have all their powers' while crime ran rampant on his watch.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 514.0,
+"fin_s": 553.0,
+"clip": "clip-the-don-lemon-show-0-20261215-1828-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
