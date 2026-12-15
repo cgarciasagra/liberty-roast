@@ -1,0 +1,60 @@
+{
+"id": "npr-politics-podcast-0-20261215-125209",
+"fecha": "2026-12-15T12:52:09-03:00",
+"programa": "NPR Politics Podcast",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 14, 2026",
+"resumen": "NPR Politics Podcast discusses the new Israeli government led by Gadi Eisenkot, the shift away from Benjamin Netanyahu, and what this means for U.S.-Israel relations and the upcoming meeting with President Trump.",
+"hablantes": [
+"Danielle Kurtzleben",
+"Mara Eliasson",
+"Daniel Estrin"
+],
+"argumentos": [
+{
+"tesis": "The new Israeli government under Eisenkot will improve relations with the U.S. and align more closely with President Trump's approach.",
+"quien": "Daniel Estrin",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "13:04",
+"fin": "14:12",
+"quien": "Daniel Estrin",
+"cita": "Bueno, este va a ser su primer encuentro. Y así, Eisencourt sabe que Trump estaba cerca de Bibi Netanyahu todos estos años. Quiere asegurarse de que Trump lo gusta también. Y cualquier líder israelí necesita un presidente de los Estados Unidos de su lado.",
+"tipo": "announcement",
+"tema": "Eisenkot meeting Trump at Mar-a-Lago",
+"por_que_explota": "Highlights President Trump's central role as the ultimate kingmaker in international diplomacy, angering mainstream media who try to sideline him.",
+"respuesta_posible": "Even foreign leaders know who's really running the show—off to Mar-a-Lago they go!",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 784.0,
+"fin_s": 852.0,
+"clip": "clip-npr-politics-podcast-0-20261215-1252-0"
+},
+{
+"inicio": "05:20",
+"fin": "05:58",
+"quien": "Mara Eliasson",
+"cita": "El apoyo por Israel ha simplemente flotado entre los votantes americanos, particularmente entre los demócratas, particularmente entre los jóvenes demócratas, pero también hay un montón de sentimiento anti-israelí entre los republicanos. Netanyahu fue una figura muy, muy divisiva. Él se acercó abiertamente con los republicanos, se desnudó a los miembros democráticos del Congreso, a los presidentes democráticos, jugó un juego muy duro contra nosotros y se desvaneció mucho de la buena voluntad.",
+"tipo": "stat",
+"tema": "U.S. public support for Israel under Netanyahu",
+"por_que_explota": "Irritates conservatives who support strong ties with Israel and reject left-wing narratives about bipartisan alienation.",
+"respuesta_posible": "NPR blaming Netanyahu for the radical left's hatred of Israel is peak establishment spin.",
+"nota": 7,
+"linea": 8,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 320.0,
+"fin_s": 358.0,
+"clip": "clip-npr-politics-podcast-0-20261215-1252-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
