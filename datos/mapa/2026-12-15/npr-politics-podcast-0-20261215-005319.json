@@ -1,0 +1,45 @@
+{
+"id": "npr-politics-podcast-0-20261215-005319",
+"fecha": "2026-12-15T00:53:19-03:00",
+"programa": "NPR Politics Podcast",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 14, 2026",
+"resumen": "NPR podcast discusses the new Israeli government led by Gadi Eisenkot, the shift away from Benjamin Netanyahu, and the implications for US-Israel relations and upcoming meetings with President Trump.",
+"hablantes": [
+"Danielle Kurtzleben",
+"Mara Liason",
+"Daniel Estrin"
+],
+"argumentos": [
+{
+"tesis": "The new Israeli leadership under Eisenkot aims to reset international relations and work constructively with the US.",
+"quien": "Daniel Estrin",
+"postura": "neutral",
+"datos_citados": [
+"20%"
+]
+}
+],
+"momentos": [
+{
+"inicio": "11:20",
+"fin": "11:25",
+"quien": "Danielle Kurtzleben",
+"cita": "Well, let's look ahead, because Eisencote is supposed to go to Mar-a-Lago this week to meet with President Trump.",
+"tipo": "announcement",
+"tema": "Eisenkot meeting President Trump at Mar-a-Lago",
+"por_que_explota": "It connects foreign policy changes directly to President Trump's upcoming agenda, driving interest from America First supporters.",
+"respuesta_posible": "Even foreign leaders know where real power is: straight to Mar-a-Lago.",
+"nota": 7,
+"linea": 7,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 680.0,
+"fin_s": 685.0,
+"clip": "clip-npr-politics-podcast-0-20261215-0053-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
