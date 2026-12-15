@@ -1,0 +1,85 @@
+{
+"id": "the-charlie-kirk-sho-1-20261215-005648",
+"fecha": "2026-12-15T00:56:48-03:00",
+"programa": "The Charlie Kirk Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 14, 2026",
+"resumen": "Charlie Kirk and guests discuss the strong pushback from the Asian-American community against soft-on-crime policies, followed by an outrage over a Georgetown law professor promoting jury nullification based on race on NPR.",
+"hablantes": [
+"Charlie Kirk",
+"Blake",
+"Savannah Hernandez",
+"Brian Harrison"
+],
+"argumentos": [
+{
+"tesis": "The Asian-American community is waking up to soft-on-crime policies and demanding actual law and order.",
+"quien": "Savannah Hernandez",
+"postura": "pro_trump",
+"datos_citados": []
+},
+{
+"tesis": "Jury nullification based on race should be used by black jurors to counter high incarceration rates.",
+"quien": "a guest",
+"postura": "neutral",
+"datos_citados": [
+"35% of the population of the District of Columbia"
+]
+}
+],
+"momentos": [
+{
+"inicio": "11:41",
+"fin": "12:35",
+"quien": "a guest",
+"cita": "White people are about, I don't know, 35% of the population of the District of Columbia, but they are utterly absent from the criminal court... Then you understand why black jurors nullify in cases in which they think it's appropriate, because those jurors were right. There really are too many black men in prison.",
+"tipo": "outrage",
+"tema": "Georgetown law professor advocates racial jury nullification",
+"por_que_explota": "Outrages anyone who believes in the rule of law by exposing a top-tier law professor encouraging jurors to acquit violent criminals based purely on race.",
+"respuesta_posible": "A Georgetown law professor telling people to break their oath and let criminals walk just to fit his racial quota? Defund them.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 701.0,
+"fin_s": 755.0,
+"clip": "clip-the-charlie-kirk-sho-1-20261215-0056-0"
+},
+{
+"inicio": "00:00",
+"fin": "00:20",
+"quien": "Savannah Hernandez",
+"cita": "I was just like the contrast between this stop Asian hate movement and it's solidary with Jackie is like mind blowing when you're so used to the fiery but mostly peaceful terrorism of BLM.",
+"tipo": "jab",
+"tema": "Comparing respectful protests to BLM riots",
+"por_que_explota": "Drives the left crazy by hitting them with the exact phrase 'fiery but mostly peaceful' to contrast a real grassroots protest with BLM chaos.",
+"respuesta_posible": "Funny how a protest actually asking for law and order doesn't need to burn down local businesses to get noticed.",
+"nota": 9,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 0.0,
+"fin_s": 20.0,
+"clip": "clip-the-charlie-kirk-sho-1-20261215-0056-1"
+},
+{
+"inicio": "16:40",
+"fin": "17:21",
+"quien": "the host",
+"cita": "And what he wants is he cares most about the screen, the fake reality. He cares about how he feels about things that he feels very righteous... wants to actually kill black people so that he can say he's not racist against black people.",
+"tipo": "fight",
+"tema": "Exposing the fatal hypocrisy of liberal woke policies",
+"por_que_explota": "Hits the left right where it hurts by unmasking how progressive legal theories ultimately victimize the very minority communities they pretend to protect.",
+"respuesta_posible": "Liberal elites sacrificing public safety just to virtue signal on NPR. Pure insanity.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1000.0,
+"fin_s": 1041.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
