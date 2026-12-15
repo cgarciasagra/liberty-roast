@@ -1,0 +1,58 @@
+{
+"id": "the-charlie-kirk-sho-1-20261215-010444",
+"fecha": "2026-12-15T01:04:44-03:00",
+"programa": "The Charlie Kirk Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 13, 2026",
+"resumen": "Charlie Kirk discusses the role of Christians in the public square, arguing that faith should not be separated from politics and government, and that believers must engage rather than retreat.",
+"hablantes": [
+"Charlie Kirk (the host)"
+],
+"argumentos": [
+{
+"tesis": "Christians must engage in the political public square and bring biblical standards to government.",
+"quien": "Charlie Kirk",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "00:10",
+"fin": "00:23",
+"quien": "the host",
+"cita": "There'll be moments where people will tell you, no, no, no, no, no, stop being political, just be a Christian. You should say, you know what? I'm being biblical, not political, because I'm called to get into the tough fights to make that place more Christian, to make the government more glorifying God.",
+"tipo": "jab",
+"tema": "Christians engaging in the public square",
+"por_que_explota": "It fires up conservative Christian audiences who are tired of being told to stay silent in politics by the left and cultural critics.",
+"respuesta_posible": "Exactly. Being biblical means taking back the culture from the secular left.",
+"nota": 8,
+"linea": 8,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 10.0,
+"fin_s": 23.0,
+"clip": "clip-the-charlie-kirk-sho-1-20261215-0104-0"
+},
+{
+"inicio": "01:29",
+"fin": "01:41",
+"quien": "the host",
+"cita": "nobody believes, including Bill Maher to his credit, we have separation of morality in state. And therefore, it begs the question, by what standard do you say that is good? By what standard do you say that is evil?",
+"tipo": "stat",
+"tema": "Separation of morality and state",
+"por_que_explota": "Exposes the hypocrisy of progressives who claim morality while rejecting absolute standards, using even unexpected agreement from Bill Maher.",
+"respuesta_posible": "Even Bill Maher knows the left's moral panic has no foundation without scripture.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 89.0,
+"fin_s": 101.0,
+"clip": "clip-the-charlie-kirk-sho-1-20261215-0104-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
