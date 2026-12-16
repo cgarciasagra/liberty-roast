@@ -1,0 +1,91 @@
+{
+"id": "meidastouch-0-20261216-121311",
+"fecha": "2026-12-16T12:13:11-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 16, 2026",
+"resumen": "En este segmento de MeidasTouch, el conductor ataca la diplomacia de Donald Trump en el G20 y Mar-a-Lago, critica las declaraciones de Kevin McCarthy defendiendo al expresidente y arremete contra las encuestas y la propuesta de ley SAVE Act sobre el ID de votante.",
+"hablantes": [
+"Ben Meiselas (host, MeidasTouch)",
+"Donald Trump (audio clip)",
+"Kevin McCarthy (audio clip)"
+],
+"argumentos": [
+{
+"tesis": "La exigencia del SAVE Act con comprobante de ciudadanía y Voter ID es fundamental para el triunfo electoral y la integridad democrática.",
+"quien": "Donald Trump",
+"postura": "pro_trump",
+"datos_citados": [
+"95% de eso",
+"100% de eso"
+]
+},
+{
+"tesis": "Recibir a líderes internacionales en Mar-a-Lago refleja el poder diplomático personal de Donald Trump y desmiente la narrativa de la prensa.",
+"quien": "Kevin McCarthy",
+"postura": "pro_trump",
+"datos_citados": []
+},
+{
+"tesis": "Donald Trump proyecta debilidad en el escenario internacional y sus defensores mienten sistemáticamente.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "15:03",
+"fin": "15:32",
+"quien": "Donald Trump",
+"cita": "you know, I just got one of the best polls I've ever had on me. But they were angry with our Senate and they were angry with other things Republican because they didn't pass the Save America Act. I said, if you don't pass the Save America, it has nothing to do with me. If you don't pass the Save America Act, se perderían la elección. No pasaron a salvar a América. Es el ID del votante y la prueba de la ciudadanía. Esencialmente, es 95% de eso. Es 100% de eso.",
+"tipo": "stat",
+"tema": "Trump defends Voter ID and the SAVE America Act",
+"por_que_explota": "Exposes how left-wing podcasters hate common-sense election integrity rules like mandatory Voter ID and proof of citizenship.",
+"respuesta_posible": "Voter ID and proof of citizenship is 100% common sense—no wonder MeidasTouch is crying about it!",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 903.0,
+"fin_s": 932.0,
+"clip": "clip-meidastouch-0-20261216-1213-0"
+},
+{
+"inicio": "06:58",
+"fin": "07:22",
+"quien": "the host",
+"cita": "Quiero decir, aquí está la cosa con estos fascistas, con estos traidores. Esto es como siempre. Están como seres humanos psicóticos. No importa lo que suceda, simplemente mentirán. Y dirán con un rostro recto. Podríamos ver a Donald Trump dormido, comportándose como un lunático absoluto, mirando tan débil como puede ser, pero estos frikis de la espalda serán como, quiero decir, mira a McCarthy, mira su cara. Es como, oh, Donald Trump se ve tan fuerte.",
+"tipo": "outrage",
+"tema": "Leftist host calling conservatives psychotic fascists",
+"por_que_explota": "Shows the insane, unhinged name-calling from liberal podcasters when conservatives praise Trump's strength.",
+"respuesta_posible": "Average MeidasTouch breakdown: call millions of Americans 'psychotic fascists' because Trump looked commanding.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 418.0,
+"fin_s": 442.0,
+"clip": "clip-meidastouch-0-20261216-1213-1"
+},
+{
+"inicio": "08:22",
+"fin": "08:38",
+"quien": "Kevin McCarthy",
+"cita": "Esto es donde la prensa lo hace 100% mal. Presidente Trump llevándolo a Mar-a-Lago, poderoso. Le traes a alguien a tu casa personal. Todos lo han visto, todos quieren ir. Han ido al White House, pero quieren ir a Mar-a-Lago. Y mira el lenguaje de cuerpo. Mira al presidente Trump.",
+"tipo": "jab",
+"tema": "McCarthy exposes media bias on Trump's Mar-a-Lago diplomacy",
+"por_que_explota": "Highlights how world leaders prefer meeting Trump at Mar-a-Lago over legacy media narratives.",
+"respuesta_posible": "World leaders bypassed DC bureaucracy to meet Trump at Mar-a-Lago and legacy media can't stand it.",
+"nota": 8,
+"linea": 8,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 502.0,
+"fin_s": 518.0
+}
+],
+"modelo": "gemini-3.5-flash"
+}
