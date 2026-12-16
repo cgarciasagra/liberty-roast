@@ -1,0 +1,63 @@
+{
+"id": "npr-politics-podcast-0-20261216-060927",
+"fecha": "2026-12-16T06:09:27-03:00",
+"programa": "NPR Politics Podcast",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 15, 2026",
+"resumen": "NPR hosts and reporters discuss the deployment of the National Guard to Washington, D.C. and other cities under President Trump, wringing their hands over federal oversight, costs, and pushback from incoming Democratic governors.",
+"hablantes": [
+"Danielle Kurtzleben",
+"Tom Bowman",
+"Kat Lonsdorf"
+],
+"argumentos": [
+{
+"tesis": "National Guard deployments to D.C. and domestic cities are purely political and ineffective.",
+"quien": "Tom Bowman and Kat Lonsdorf",
+"postura": "anti_trump",
+"datos_citados": [
+"3,000 guard members deployed in D.C.",
+"1.6 billion dollars spent on deployments since last year"
+]
+}
+],
+"momentos": [
+{
+"inicio": "13:21",
+"fin": "13:36",
+"quien": "a guest",
+"cita": "Just last month, Defense Secretary Hanks put out a video where he said, quote, Why do Democrats and deep state radicals hate us? And he said, because we're going after their sacred cows. You would never, ever see that in the past.",
+"tipo": "outrage",
+"tema": "SecDef Hegseth calling out deep state",
+"por_que_explota": "Legacy media pearl-clutching because Pete Hegseth actually says out loud what everyone knows about deep state radicals.",
+"respuesta_posible": "Hegseth naming the deep state is the best thing on television. Stay mad, NPR.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 801.0,
+"fin_s": 816.0,
+"clip": "clip-npr-politics-podcast-0-20261216-0609-0"
+},
+{
+"inicio": "04:15",
+"fin": "04:26",
+"quien": "a guest",
+"cita": "If the state is saying, hey, we're good, we don't need it, and that was clear, this is all political. They're going to democratic cities, democratic states, this is all political and performative.",
+"tipo": "jab",
+"tema": "National Guard deployments called political",
+"por_que_explota": "NPR analysts whining about restoring public safety in blue cities as 'political and performative' while ignoring rising crime.",
+"respuesta_posible": "Cry more about blue cities actually having to face consequences for their crime policies.",
+"nota": 7,
+"linea": 8,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 255.0,
+"fin_s": 266.0,
+"clip": "clip-npr-politics-podcast-0-20261216-0609-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
