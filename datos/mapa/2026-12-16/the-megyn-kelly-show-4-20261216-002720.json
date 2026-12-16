@@ -1,0 +1,46 @@
+{
+"id": "the-megyn-kelly-show-4-20261216-002720",
+"fecha": "2026-12-16T00:27:20-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 15, 2026",
+"resumen": "Megyn Kelly discusses Justin Timberlake's recent backlash over the Britney Spears abortion controversy and then interviews Dr. Robert Waldinger about the Harvard Study of Adult Development on happiness and relationships.",
+"hablantes": [
+"Megyn Kelly (the host)",
+"Dr. Robert Waldinger (a guest)"
+],
+"argumentos": [
+{
+"tesis": "The quality of our relationships is the single biggest predictor of our health, happiness, and longevity as we age.",
+"quien": "Dr. Robert Waldinger",
+"postura": "neutral",
+"datos_citados": [
+"85 years",
+"30 million times",
+"1 in 4 people in the United States is lonely"
+]
+}
+],
+"momentos": [
+{
+"inicio": "01:39",
+"fin": "02:15",
+"quien": "a guest",
+"cita": "You never read the whole book, right? No. Well I, I mean it's, why are you whispering? Oh because you don't have to be on camera. There's a lot of shots taken. A lot of shots taken. I mean, but it's nothing I can't handle. I don't have any power to to make anybody believe or unbelieve anything. It feels like they're creating this like hero villain movie out of this. What was written in the book is just not the way it happened. I'm like, I'm not participating. I'd like to take this opportunity to apologize to absolutely f***ing nobody. You know? I didn't have to drop the F-bomb. I, I didn't have to do that.",
+"tipo": "fight",
+"tema": "Justin Timberlake reacts defensively in documentary interview",
+"por_que_explota": "Outrages pop culture fans and anyone who despises tone-deaf celebrity non-apologies regarding past mistreatment of women.",
+"respuesta_posible": "Bro really thought dropping the F-bomb would make everyone forget about the Britney book receipts.",
+"nota": 7,
+"linea": 4,
+"cruce": true,
+"se_entiende_solo": true,
+"inicio_s": 99.0,
+"fin_s": 135.0,
+"clip": "clip-the-megyn-kelly-show-4-20261216-0027-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

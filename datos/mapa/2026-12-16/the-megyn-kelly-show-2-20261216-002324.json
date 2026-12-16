@@ -1,0 +1,44 @@
+{
+"id": "the-megyn-kelly-show-2-20261216-002324",
+"fecha": "2026-12-16T00:23:24-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 15, 2026",
+"resumen": "Megyn Kelly breaks down the chaotic Hilton family history, contrasting their supposed high society manners with shocking tabloid and book reports about bad behavior, absentee parenting, and entitlement.",
+"hablantes": [
+"Megyn Kelly (Host)"
+],
+"argumentos": [
+{
+"tesis": "The Hilton family's public image of strict manners and high class is a total sham contradicted by decades of documented awful behavior.",
+"quien": "Megyn Kelly",
+"postura": "neutral",
+"datos_citados": [
+"54 dollar lobster salad",
+"House of Hilton book published in 2006"
+]
+}
+],
+"momentos": [
+{
+"inicio": "14:44",
+"fin": "15:37",
+"quien": "the host",
+"cita": "I got up to the suite the Hilton's were using and there's dog shit and dog piss all over the place. I mean everywhere. They didn't walk their dogs for the entire weekend. It was a real nightmare. We ended up having housekeeping do a detailed deep cleaning. After all that, I never heard a word from Rick or Kathy Hilton. Never got to thank you. Nothing. But that's where their mindset is they act like the Imperial Court.",
+"tipo": "outrage",
+"tema": "Hilton family hotel entitlement and disgusting behavior",
+"por_que_explota": "It exposes elite hypocrisy, showing how ultra-wealthy liberals and socialites treat working-class hotel staff like peasants while demanding royal treatment.",
+"respuesta_posible": "Rules for thee, but dog mess for the hotel maid. Classic elite behavior.",
+"nota": 7,
+"linea": 6,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 884.0,
+"fin_s": 937.0,
+"clip": "clip-the-megyn-kelly-show-2-20261216-0023-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

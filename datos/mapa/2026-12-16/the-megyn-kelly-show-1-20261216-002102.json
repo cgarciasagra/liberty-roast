@@ -1,0 +1,101 @@
+{
+"id": "the-megyn-kelly-show-1-20261216-002102",
+"fecha": "2026-12-16T00:21:02-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 15, 2026",
+"resumen": "Megyn Kelly calls out CBS News for deceptively editing a video to protect a suspect and villainize a bystander, rips New York City's crime wave under lenient progressive DAs, and roasts left-wing celebrities Rosie O'Donnell and Lena Dunham.",
+"hablantes": [
+"Megyn Kelly (Host)"
+],
+"argumentos": [
+{
+"tesis": "Corporate media deliberately hides context and edits footage to protect progressive narratives.",
+"quien": "Megyn Kelly",
+"postura": "pro_trump",
+"datos_citados": [
+"CBS News posted an update with an editor's note admitting an exchange occurred out of frame"
+]
+},
+{
+"tesis": "Soros-backed prosecutors and soft-on-crime policies have made major cities completely unlivable for families.",
+"quien": "Megyn Kelly",
+"postura": "pro_trump",
+"datos_citados": [
+"Alvin Bragg's non-prosecution office",
+"Kathy Hochul signed a law allowing sentences below mandatory minimums"
+]
+}
+],
+"momentos": [
+{
+"inicio": "00:05",
+"fin": "00:30",
+"quien": "Megyn Kelly",
+"cita": "CBS completely edited it. I'm gonna say they edited it out. I don't know, they're claiming that their shot didn't have it. Either way, it's all over the internet. Like, as a news organization, you see that. As a reporter, you see all the stuff that's coming in on the story that you are posting on. There's no doubt in my mind that they had seen it, but they apparently chose not to report it.",
+"tipo": "outrage",
+"tema": "CBS deceptively edits news video to push false narrative",
+"por_que_explotal": "Exposes legacy media bias and deliberate manipulation, driving massive outrage among conservatives who distrust corporate news.",
+"respuesta_posible": "Mainstream media doesn't report the news; they edit reality to fit their narrative.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 5.0,
+"fin_s": 30.0,
+"clip": "clip-the-megyn-kelly-show-1-20261216-0021-0"
+},
+{
+"inicio": "10:24",
+"fin": "11:03",
+"quien": "Megyn Kelly",
+"cita": "These liberals think that it's somehow kind to not prosecute crime. They don't think about the kindness to the 13-year-old girl on the subway... They don't think about kindness when they're dealing with innocent civilians. It's only the perps who they care about.",
+"tipo": "outrage",
+"tema": "Progressive soft-on-crime policies protect criminals over victims",
+"por_que_explota": "Hits the core frustration of American independents and conservatives regarding the absolute failure of blue-city progressive justice systems.",
+"respuesta_posible": "The left's entire criminal justice platform is prioritizing the feelings of violent thugs over the safety of children.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 624.0,
+"fin_s": 663.0,
+"clip": "clip-the-megyn-kelly-show-1-20261216-0021-1"
+},
+{
+"inicio": "01:49",
+"fin": "02:05",
+"quien": "Megyn Kelly",
+"cita": "That's a humiliation. And whoever posted that on their X account should be fired. They should be fired. That is an egregious, egregious failure in covering an already volatile news item.",
+"tipo": "jab",
+"tema": "Calling out CBS social media editors for sloppy fake news",
+"por_que_explota": "Direct, punchy call for accountability that resonates with the audience's disdain for incompetent corporate media hacks.",
+"respuesta_posible": "When caught lying, corporate media just slaps on a weak 'editor's note' and hopes no one notices.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 109.0,
+"fin_s": 125.0
+},
+{
+"inicio": "14:15",
+"fin": "14:40",
+"quien": "Megyn Kelly",
+"cita": "Here's why she's back. No one knew who the hell she was in Ireland and no one cared. And these celebrities cannot stand to not be recognized. It's their lifeblood.",
+"tipo": "humor",
+"tema": "Rosie O'Donnell crawls back to America after failing to stay relevant abroad",
+"por_que_explota": "Mocks TDS-afflicted celebrities who threw tantrums and claimed they'd flee the country after Trump won.",
+"respuesta_posible": "Leftist celebs promise to leave America if Trump wins, but crawl back the second they realize nobody abroad cares about them.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 855.0,
+"fin_s": 880.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

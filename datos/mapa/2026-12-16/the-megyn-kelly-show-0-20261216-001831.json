@@ -1,0 +1,81 @@
+{
+"id": "the-megyn-kelly-show-0-20261216-001831",
+"fecha": "2026-12-16T00:18:31-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 15, 2026",
+"resumen": "Megyn Kelly breaks down the horrific murder of Brooklyn chef Jackie Liang by three juvenile delinquents, exposing the left-wing media bias of outlets like CBS News for whitewashing the suspects' families and hiding the victim's reality.",
+"hablantes": [
+"Megyn Kelly (the host)",
+"Eric Gonzalez (Brooklyn DA)",
+"Humeau (Attorney for the Liang family)"
+],
+"argumentos": [
+{
+"tesis": "Juvenile violent offenders with extensive criminal records must be tried as adults and stopped before they murder innocent citizens.",
+"quien": "Megyn Kelly",
+"postura": "pro_trump",
+"datos_citados": [
+"17 year old Naziah Gaddis",
+"maximum sentence of 25 years to life",
+"12-year-old Christopher Rodriguez who held a plastic bag over a fellow 12-year-old's head",
+"beaten a 13-year-old girl two months after that"
+]
+}
+],
+"momentos": [
+{
+"inicio": "17:46",
+"fin": "18:05",
+"quien": "the host",
+"cita": "Well, many were quick to point out that CBS's video and X post conveniently forgot to mention that one of those family members of the suspects stopped to flip off the cameras. His response to the murder of the suspect was, well, the coverage of this, into which this person injected themselves, was to tell everyone, including that Asian woman who was standing right there, to fuck off.",
+"tipo": "outrage",
+"tema": "Legacy media bias protecting criminal families",
+"por_que_explota": "Exposes mainstream media dishonesty and deliberate omission of facts to protect a narrative.",
+"respuesta_posible": "CBS News cutting out the double-middle-finger is peak legacy media protection. Receipts are forever.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1066.0,
+"fin_s": 1085.0,
+"clip": "clip-the-megyn-kelly-show-0-20261216-0018-0"
+},
+{
+"inicio": "02:38",
+"fin": "02:46",
+"quien": "the host",
+"cita": "And now Kathy Hockles said she's going to crack down on fair jumping. Great. If you could just get some cops in the fucking subway so people could live too, that'd be great. Thank you.",
+"tipo": "jab",
+"tema": "Subway fare evasion and NYC safety",
+"por_que_explota": "It mocks incompetent Democratic leadership in New York and calls out the total lack of basic security for everyday commuters.",
+"respuesta_posible": "Kathy Hochul discovers crime exists in the subways only after it goes viral.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 158.0,
+"fin_s": 166.0,
+"clip": "clip-the-megyn-kelly-show-0-20261216-0018-1"
+},
+{
+"inicio": "03:22",
+"fin": "03:28",
+"quien": "the host",
+"cita": "Right, because they probably think it's white supremacy to require people to actually pay it.",
+"tipo": "jab",
+"tema": "Absurd progressive logic on fare evasion",
+"por_que_explota": "Mocks the woke framing that basic law enforcement and rule-following are somehow racist.",
+"respuesta_posible": "Paying for your train ticket is now far-right extremism.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 202.0,
+"fin_s": 208.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,41 @@
+{
+"id": "the-megyn-kelly-show-3-20261216-002524",
+"fecha": "2026-12-16T00:25:24-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 15, 2026",
+"resumen": "Megyn Kelly breaks down the bizarre celebrity media tours of the Hilton family and Justin Timberlake, reacting in real-time as Kiki Palmer injects absurd race politics into a discussion about Justin and Britney Spears.",
+"hablantes": [
+"Megyn Kelly (Host)"
+],
+"argumentos": [
+{
+"tesis": "Celebrity PR tours and interviewers are bringing progressive race narratives into pop culture retrospectives.",
+"quien": "Megyn Kelly",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "18:25",
+"fin": "18:43",
+"quien": "the host",
+"cita": "And also I say that to not say that that time was better, right? But that time was not holding definitely white men accountable in the same way that they are now. I agree. What? What is she doing injecting race into it?",
+"tipo": "outrage",
+"tema": "Kiki Palmer injecting race into Justin Timberlake interview",
+"por_que_explota": "It infuriates conservative audiences by highlighting how left-wing media figures shoehorn race and grievance politics into completely unrelated pop culture moments.",
+"respuesta_posible": "Leave it to the media to turn a 20-year-old pop breakup into a lecture on white privilege.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1105.0,
+"fin_s": 1123.0,
+"clip": "clip-the-megyn-kelly-show-3-20261216-0025-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
