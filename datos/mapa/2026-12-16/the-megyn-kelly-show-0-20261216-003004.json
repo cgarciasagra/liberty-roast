@@ -1,0 +1,93 @@
+{
+"id": "the-megyn-kelly-show-0-20261216-003004",
+"fecha": "2026-12-16T00:30:04-03:00",
+"programa": "The Megyn Kelly Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "Megyn Kelly",
+"cuando": "December 15, 2026",
+"resumen": "Tom Bevan presents RealClear Politics AM update discussing Trump's G20 summit in Miami, a holiday ceasefire in Ukraine, trade talks with China, speculation on the UN ambassador post, and a White House investigation clearing Richard Grenell of allegations made by Alina Habba.",
+"hablantes": [
+"Tom Bevan (Host)"
+],
+"argumentos": [
+{
+"tesis": "Trump is actively using diplomacy and economic leverage to secure holiday ceasefires and challenge unfair global trade practices.",
+"quien": "Tom Bevan",
+"postura": "pro_trump",
+"datos_citados": [
+"25 to 32,000 casualties a month in Ukraine",
+"G20 summit representing 85% of world economic output"
+]
+}
+],
+"momentos": [
+{
+"inicio": "04:40",
+"fin": "05:13",
+"quien": "the host",
+"cita": "This week we announced a holiday ceasefire from December 31st through January 2nd. I negotiated with President Putin a few days ago, and we got a number of ceasefires. We got a ceasefire from December 31st through January 2nd, and again from January 6th through January 8th. So they're going to have another ceasefire they've just added a few minutes ago of December 24th, 25th, and Twandel, where a complete ceasefire 24th, 25th, and 26th.",
+"tipo": "announcement",
+"tema": "Trump negotiates holiday ceasefires in Ukraine",
+"por_que_explota": "Shows Trump actively delivering on ending foreign wars while legacy media claims he can't do diplomacy. Drives massive engagement from conservatives comparing it to Biden's endless funding.",
+"respuesta_posible": "While the warmongers in Washington keep writing blank checks, Trump actually delivers ceasefires. Absolute masterclass in peace through strength.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 280.0,
+"fin_s": 313.0,
+"clip": "clip-the-megyn-kelly-show-0-20261216-0030-0"
+},
+{
+"inicio": "12:01",
+"fin": "12:29",
+"quien": "the host",
+"cita": "According to Axios, an angry Habba declaring in the Oval Office, quote, Rick stole the money. Grinnell vehemently denying the accusation, President Trump directing White House counsel Will Scharf to investigate. Scharf's review of financial records determining that the money came directly from the Congolese government, not Mildan, as payment for a legitimate business contract.",
+"tipo": "domada",
+"tema": "White House clears Grenell in pay-for-play dispute",
+"por_que_explota": "Involves high-profile MAGA figures going head-to-head in the Oval Office, only for a formal White House investigation to clear Grenell completely. Drama for the base.",
+"respuesta_posible": "When the receipts are checked, the smear falls apart. Another win for common sense transparency.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 721.0,
+"fin_s": 749.0,
+"clip": "clip-the-megyn-kelly-show-0-20261216-0030-1"
+},
+{
+"inicio": "06:14",
+"fin": "06:55",
+"quien": "a guest",
+"cita": "It's important to build an open and inclusive environment for global growth. Protectionism cannot protect or nurture new industries or new jobs, nor can it make any of us more competitive. Unfettered trade is critical to the metabolism of a healthy global economy.",
+"tipo": "jab",
+"tema": "Xi Jinping pushes back on tariffs",
+"por_que_explota": "Highlights the globalist pushback against America First tariffs, infuriating economic nationalists who want to protect American manufacturing.",
+"respuesta_posible": "Translation: 'Please let us keep ripping off American workers with zero consequences.'",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 374.0,
+"fin_s": 415.0
+},
+{
+"inicio": "05:40",
+"fin": "06:09",
+"quien": "a guest",
+"cita": "Very often we hear condemnation of allegedly illegal invasion of Russian troops into Ukraine. I would like to point out that it's not an invasion of Russian troops. This is about the need to observe the legitimate rights of those countries that have recourse to the right to self-determination, which has been enshrined in international law.",
+"tipo": "outrage",
+"tema": "Putin defends military actions at G20 report",
+"por_que_explota": "Hearing the Kremlin's talking points broadcast directly always triggers strong reactions and debate online about foreign policy narratives.",
+"respuesta_posible": "Just standard geopolitical positioning while Trump forces everyone to the negotiating table anyway.",
+"nota": 7,
+"linea": 7,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 340.0,
+"fin_s": 369.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
