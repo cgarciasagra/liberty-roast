@@ -1,0 +1,61 @@
+{
+"id": "meidastouch-1-20261215-235920",
+"fecha": "2026-12-15T23:59:20-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 15, 2026",
+"resumen": "Ben Mecelis on MeidasTouch loses his mind over the G20 summit, claiming Trump fell asleep next to Xi Jinping while international leadership shifts away from the US, before launching into a meltdown over a DOJ legal filing about a triumphal arch in Washington DC.",
+"hablantes": [
+"Ben Meiselas - Host"
+],
+"argumentos": [
+{
+"tesis": "Donald Trump has destroyed the post-World War II international architecture, leaving a void that China and middle powers are filling.",
+"quien": "Ben Meiselas",
+"postura": "anti_trump",
+"datos_citados": [
+"global temperature exceeded two degrees above pre-industrial levels",
+"Dow Jones has now gone negative for the entire year"
+]
+}
+],
+"momentos": [
+{
+"inicio": "01:11",
+"fin": "01:31",
+"quien": "the host",
+"cita": "As Xi Jinping is speaking, Trump couldn't even stay awake for President Xi's speech. If this was Joe Biden, Hannity and state regime Media Fox would run this footage for months and call it a national security issue because it is a national security issue.",
+"tipo": "outrage",
+"tema": "Trump sleeping at G20 compared to Biden",
+"por_que_explota": "Triggers conservatives because it equates standard partisan media bias complaints with a classic anti-Trump attack, opening the door to remind everyone of the endless footage of Biden actually wandering off and freezing.",
+"respuesta_posible": "Bro really typed this out with a straight face while forgetting Biden couldn't find his way off a stage with a GPS.",
+"nota": 8,
+"linea": 8,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 71.0,
+"fin_s": 91.0,
+"clip": "clip-meidastouch-1-20261215-2359-0"
+},
+{
+"inicio": "16:10",
+"fin": "16:40",
+"quien": "the host",
+"cita": "The filing by the DOJ regarding the arch that they filed the day or two ago where they it wasn't even coherent English in the filing... If an undergrad gave me a product that looked like that on the midterm, I would give the undergrad student probably a C minus like or or or a D objectively.",
+"tipo": "jab",
+"tema": "Mocking DOJ legal filings under Trump",
+"por_que_explota": "Drives engagement because the left-wing podcasters love acting like elite academics looking down on populist government appointees.",
+"respuesta_posible": "Says the guy reading Midwit transcripts for a living while pretending he's still a Harvard-tier professor.",
+"nota": 7,
+"linea": 7,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 970.0,
+"fin_s": 1000.0,
+"clip": "clip-meidastouch-1-20261215-2359-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

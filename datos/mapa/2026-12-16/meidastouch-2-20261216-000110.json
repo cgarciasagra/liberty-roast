@@ -1,0 +1,44 @@
+{
+"id": "meidastouch-2-20261216-000110",
+"fecha": "2026-12-16T00:01:10-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 15, 2026",
+"resumen": "Ben MeidasTouch claims Trump's G20 hosting and economic indicators show weakness, mocking administration officials and praising Biden-era policies.",
+"hablantes": [
+"Ben MeidasTouch (host)"
+],
+"argumentos": [
+{
+"tesis": "Trump's administration is weakening US global standing and economic stability.",
+"quien": "Ben MeidasTouch",
+"postura": "anti_trump",
+"datos_citados": [
+"dow is under 47 000",
+"lost at least 6 000 jobs last month"
+]
+}
+],
+"momentos": [
+{
+"inicio": "16:09",
+"fin": "17:05",
+"quien": "the host",
+"cita": "how do you assess the first day what was the big takeaway for you well two things struck me first is just the power of the united states presidency and how president trump was able to bring all of these world leaders to miami to display you know sort of american exceptionalism and to also i think to to show us a glimpse of what that looked like behind the scenes to see all the leaders talking freely and saying what's on their mind i think i think that's amazing",
+"tipo": "jab",
+"tema": "Trump hosting world leaders at G20",
+"por_que_explota": "Mocks the NATO ambassador's praise of Trump's diplomacy to frame the event as a failure and attack conservative foreign policy.",
+"respuesta_posible": "Leftists hate seeing America lead the world unless it's through endless foreign aid and weak apologies.",
+"nota": 7,
+"linea": 7,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 969.0,
+"fin_s": 1025.0,
+"clip": "clip-meidastouch-2-20261216-0001-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

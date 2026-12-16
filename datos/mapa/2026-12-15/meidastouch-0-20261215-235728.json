@@ -1,0 +1,74 @@
+{
+"id": "meidastouch-0-20261215-235728",
+"fecha": "2026-12-15T23:57:28-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 15, 2026",
+"resumen": "MeidasTouch host Ben Meiselas attacks President Trump over hosting the G20 summit at Doral and Mar-a-Lago, launching unhinged personal attacks, accusing him of medical issues, and complaining about foreign policy, Russia, and world leaders.",
+"hablantes": [
+"Ben Meiselas"
+],
+"argumentos": [
+{
+"tesis": "Trump is unfit to host the G20 and represents a global authoritarian threat.",
+"quien": "Ben Meiselas",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "01:03",
+"fin": "01:32",
+"quien": "Ben Meiselas",
+"cita": "We've seen Donald Trump look very sickly. I mean, the way he looks with the droopy faces. If you speak with doctors who have, who practice in this field, I mean, they'll tell you in their opinion, obviously they don't have the medical charts, but Trump looks like a stroke patient.",
+"tipo": "exaggeration",
+"tema": "Wild medical conspiracy theories about Trump's health",
+"por_que_explota": "Outrages conservatives because legacy media pundits constantly peddle absurd, amateur medical diagnoses about Trump to undermine him.",
+"respuesta_posible": "Left-wing pundits are back to playing armchair doctor because they can't handle real leadership.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 63.0,
+"fin_s": 92.0,
+"clip": "clip-meidastouch-0-20261215-2357-0"
+},
+{
+"inicio": "04:08",
+"fin": "04:35",
+"quien": "Ben Meiselas",
+"cita": "I mean, here you have Italy's Prime Minister, Giorgio Maloney giving a speech. And Trump, who previously talked about how he pops tic-tacs when he moves in to kiss women without their consent... He's popping a tic-tac while kind of sleeping during Giorgio Maloney's speech right over here.",
+"tipo": "outrage",
+"tema": "Attacking Trump during Italy PM speech",
+"por_que_explota": "Triggers conservatives with exaggerated, bad-faith framing of Trump's demeanor at international summits.",
+"respuesta_posible": "MeidasTouch reaching so hard for controversy they're analyzing breath mints.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 248.0,
+"fin_s": 275.0,
+"clip": "clip-meidastouch-0-20261215-2357-1"
+},
+{
+"inicio": "01:55",
+"fin": "02:26",
+"quien": "Ben Meiselas",
+"cita": "And then let's not forget that it's happening at Donald Trump's club. Like I never want to normalize the fact that Trump has put on this G20... He's not allowing reporters to have drinking water unless they buy Trump water. Every aspect of this is a grift.",
+"tipo": "jab",
+"tema": "Complaining about Trump hosting the G20 at his venue",
+"por_que_explota": "Annoys independent voters and conservatives with petty complaints about venue choices while America hosts world leaders.",
+"respuesta_posible": "Cry more that a successful businessman knows how to host an event at his own property.",
+"nota": 7,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 115.0,
+"fin_s": 146.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
