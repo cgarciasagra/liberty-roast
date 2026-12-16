@@ -1,0 +1,82 @@
+{
+"id": "the-charlie-kirk-sho-0-20261216-175618",
+"fecha": "2026-12-16T17:56:18-03:00",
+"programa": "The Charlie Kirk Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 15, 2026",
+"resumen": "Charlie Kirk and Blake dissect George W. Bush praising Nancy Pelosi, criticize Bush's record on the economy and foreign wars, and expose a radical USC professor advising Los Angeles on criminal justice.",
+"hablantes": [
+"Charlie Kirk",
+"Blake",
+"Bernie Moreno"
+],
+"argumentos": [
+{
+"tesis": "The old guard establishment GOP like George W. Bush has aligned with Democrats and abandoned the conservative base.",
+"quien": "Charlie Kirk",
+"postura": "pro_trump",
+"datos_citados": []
+},
+{
+"tesis": "Corporate outsourcing of American jobs to foreign workers is unacceptable and betrays working citizens.",
+"quien": "Bernie Moreno",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "06:40",
+"fin": "07:12",
+"quien": "Blake",
+"cita": "Well, Bush, you were the one who wrecked the economy. You were the one who decided I'm going to build a GOP majority by recklessly encouraging all of our banks to make incredibly dangerous loans all over the place and then it's all going to melt down.",
+"tipo": "contradiction",
+"tema": "George W. Bush economic failure",
+"por_que_explota": "Angers traditional conservatives by calling out the disastrous legacy of the Bush administration and the hypocrisy of praising establishment figures like Pelosi.",
+"respuesta_posible": "NEVER FORGET: The establishment GOP walked hand-in-hand with Democrats while destroying working-class America.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 400.0,
+"fin_s": 432.0,
+"clip": "clip-the-charlie-kirk-sho-0-20261216-1756-0"
+},
+{
+"inicio": "14:23",
+"fin": "15:10",
+"quien": "Charlie Kirk",
+"cita": "He wants to make n word with the hard R lover a term of art properly applicable applicable to anyone who empathizes and sympathetically identifies with a black criminal including those who are violent.",
+"tipo": "outrage",
+"tema": "Radical academics defending violent criminals",
+"por_que_explota": "Exrages the audience by exposing insane leftist academic theories that side with violent criminals over innocent victims.",
+"respuesta_posible": "Progressive law professors want you to sympathize with violent criminals. We stand with the victims.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 863.0,
+"fin_s": 910.0,
+"clip": "clip-the-charlie-kirk-sho-0-20261216-1756-1"
+},
+{
+"inicio": "19:07",
+"fin": "19:37",
+"quien": "Bernie Moreno",
+"cita": "What I absolutely will not stand for is a company that fires American citizens not for efficiency, but rather to transfer those jobs to foreign countries and employ foreign workers. There is no scenario in which I will sit by and allow that to happen",
+"tipo": "stat",
+"tema": "Outsourcing American jobs",
+"por_que_explota": "Rallies working-class Americans against corporate outsourcing and puts America First economically.",
+"respuesta_posible": "America First means putting American workers ahead of corporate globalism every single time.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1147.0,
+"fin_s": 1177.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

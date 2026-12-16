@@ -1,0 +1,77 @@
+{
+"id": "the-charlie-kirk-sho-1-20261216-175830",
+"fecha": "2026-12-16T17:58:30-03:00",
+"programa": "The Charlie Kirk Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 15, 2026",
+"resumen": "The host discusses the populist conservative pushback against corporate outsourcing, featuring clips from Senator Bernie Moreno and Paul Ryan on immigration and the economy.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "America's economy must serve American citizens first, and corporate offshoring or mass immigration to boost GDP is destroying the middle class.",
+"quien": "the host",
+"postura": "pro_trump",
+"datos_citados": [
+"3,000 corporate employees",
+"300 H1B visas"
+]
+}
+],
+"momentos": [
+{
+"inicio": "15:45",
+"fin": "16:13",
+"quien": "the host",
+"cita": "If we have good people, which America has been blessed with some of the best people, then we will succeed. But if you flood the nation with third worlders that don't understand what we are or what makes us America, that don't appreciate Christianity, that don't respect our values, that don't worship Jesus, then you will ruin it all.",
+"tipo": "outrage",
+"tema": "Cultural preservation and immigration consequences",
+"por_que_explota": "Strikes right at the core of nationalist and Christian conservative identity, driving heavy engagement and fierce debate.",
+"respuesta_posible": "A country is built on its people and culture, not just open borders and a high GDP.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 945.0,
+"fin_s": 973.0,
+"clip": "clip-the-charlie-kirk-sho-1-20261216-1758-0"
+},
+{
+"inicio": "10:04",
+"fin": "10:33",
+"quien": "the host",
+"cita": "What did we get by decades of off-shoring? You think about NAFTA. You think about letting China into the WTO or whatever, right? You basically got a bunch of hollowed out communities in states like Ohio and you've got a bunch of cheap foreign plastic from China that ended up in a dumpster somewhere.",
+"tipo": "outrage",
+"tema": "Decades of destructive corporate offshoring and NAFTA",
+"por_que_explota": "Angers working-class Americans who watched their towns get destroyed for cheap plastic and corporate profits.",
+"respuesta_posible": "They traded your town's future for a made-in-China plastic trinket and called it 'free trade.'",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 604.0,
+"fin_s": 633.0,
+"clip": "clip-the-charlie-kirk-sho-1-20261216-1758-1"
+},
+{
+"inicio": "13:42",
+"fin": "14:09",
+"quien": "the host",
+"cita": "I call these people GDP GOP. This is the GDP conservatives. They're not even conservatives. All they care about is GDP. They think of America as an economy with a country attached.",
+"tipo": "jab",
+"tema": "Criticism of old-school GDP-obsessed establishment Republicans",
+"por_que_explota": "Mocks legacy establishment Republicans who care more about spreadsheet metrics than actual American communities.",
+"respuesta_posible": "The GDP GOP wants an unlimited workforce spreadsheet while the country falls apart.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 822.0,
+"fin_s": 849.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
