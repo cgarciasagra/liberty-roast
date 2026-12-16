@@ -1,0 +1,116 @@
+{
+ "tema": "Comparación de figuras políticas de derecha como Marco Rubio y JD Vance ante los donantes y votantes conservadores",
+ "es_politico": true,
+ "gancho": {
+  "texto": "You said there's indications the money people aren't lining up behind JD. Are they lining up behind somebody else?",
+  "visual": "Hombre hablando con micrófono y texto superpuesto RUBIO > VANCE?",
+  "tipo": "pregunta",
+  "por_que_engancha": "Plantea una duda directa sobre internas de poder y dinero dentro del movimiento conservador generando curiosidad inmediata."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Se plantea la pregunta sobre el posicionamiento de los grandes donantes frente a JD Vance y Marco Rubio."
+  },
+  {
+   "seg": 11,
+   "funcion": "prueba",
+   "que_pasa": "El entrevistado analiza las virtudes de Marco Rubio comparándolo con Trump y Bush, destacando su experiencia."
+  },
+  {
+   "seg": 41,
+   "funcion": "escalada",
+   "que_pasa": "Se critica la postura de JD Vance considerándola extremista y generando nerviosismo en parte del electorado."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 69,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Locución clara, estilo entrevista de análisis político serio y directo."
+ },
+ "recursos": [
+  "Pantalla dividida con dos interlocutores",
+  "Imágenes superpuestas de Elon Musk y Marco Rubio",
+  "Subtítulos dinámicos de color amarillo y blanco"
+ ],
+ "tono": "Crítico, analítico y partidario dentro de la derecha conservadora",
+ "remate": "Y hay gente preocupada que no se vio mitigada por su ridículo, insubordinado posting en X o donde sea que lo puso, en su personal cuenta.",
+ "que_comentan": "Los usuarios debaten fuertemente sobre sus preferencias presidenciales, mostrando un apoyo masivo a Marco Rubio y un rechazo o desconfianza hacia JD Vance.",
+ "formula": "Pregunta picante sobre internas + evaluación de perfiles de candidatos + advertencia sobre el ala extrema",
+ "por_que_funciono": "Toca una interna sensible entre figuras pesadas de la derecha y expone contrastes que activan de inmediato a la base militante en los comentarios.",
+ "chicanas": [
+  {
+   "texto": "JD Vance is is leaning way to the right, like the extreme right, the anti-Israel right",
+   "autor": "Invitado",
+   "blanco": "JD Vance",
+   "minuto": "0:42",
+   "contexto": "Analizando la postura ideológica de JD Vance y cómo genera recelo en donantes y votantes.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Etiqueta al rival interno con una corriente radical para asustar al votante moderado de derecha."
+  },
+  {
+   "texto": "his ridiculous, insubordinate posting on X or wherever he put it on his personal account.",
+   "autor": "Invitado",
+   "blanco": "JD Vance",
+   "minuto": "1:02",
+   "contexto": "Cuestionando el comportamiento en redes sociales de JD Vance.",
+   "tipo": "ironia",
+   "por_que_funciona": "Usa descalificativos directos a la conducta digital de un aliado para restarle seriedad y autoridad."
+  }
+ ],
+ "transcripcion": "[0:00] You said there's indications the money people aren't lining up behind JD. Are they lining up behind somebody else? Uh what are you hearing about the big dollars guys? Like Elon Musk for instance, not necessarily a J.D. guy?\n[0:12] Well I I don't know Elon. I don't know Elon, but I will say that Rubio impresses everybody.\n[0:19] He's a mix of I get Trump and I get what the Bush years were like.\n[0:24] I get what I did wrong trying to to redo immigration without sealing the border.\n[0:29] Um I know what it was like to run against him. I know what it's like to be a successful senator. I know what it's like to have a successful Secretary of State and people just seem to like him.\n[0:36] They like him on the world stage, they like him on the domestic stage. They like his Hispanic background.\n[0:41] And so far, J.D. Vance is is leaning way to the right, uh like the extreme right, the anti-Israel right.\n[0:48] And I think it's getting a lot of people nervous because there's a lot of people in this country who, like me, they don't look at Israel as an enemy, look at it the ultimate ally, and aren't afraid to say it.\n[0:58] And I think that there's some concern and it was not alleviated by his ridiculous, insubordinate posting on X or wherever he put it on his personal account.",
+ "publico": {
+  "que_dispara": "El debate sobre quién debería liderar el movimiento conservador y las críticas hacia JD Vance.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Votantes conservadores",
+    "que_los_enoja": "La postura de JD Vance y la falta de lealtad o alineación con los valores principales",
+    "nivel": 8
+   }
+  ],
+  "que_contestan_los_rivales": "No hay comentarios de la izquierda; la pelea es pura y exclusivamente interna entre facciones de derecha.",
+  "pelea": "Rubio vs. JD Vance de cara al 2028 y las primarias.",
+  "palabras_del_publico": [
+   "Marco Rubio is amazing!!!",
+   "I will NEVER support JD Vance... Marco Rubio 2028!!!",
+   "Rubio's competence anchored from experience",
+   "Not big money here, but I love and respect Marco Rubio"
+  ],
+  "que_se_compartes": "Opiniones sobre la idoneidad presidencial y rechazo a candidatos extremos dentro del propio espacio.",
+  "humor": "Nulo, tono completamente serio y de debate político duro."
+ },
+ "miniatura": {
+  "texto": "SEALING THE BORDER",
+  "palabras": 3,
+  "cara": "Dos rostros serios: el entrevistado arriba y Marco Rubio abajo en un atril.",
+  "encuadre": "Pantalla dividida verticalmente con textos destacados en la parte inferior.",
+  "colores": "Azul marino, blanco y amarillo.",
+  "recursos": [
+   "Texto grande en pantalla",
+   "Split screen",
+   "Fotografía oficial"
+  ],
+  "por_que_hace_tocar": "Plantea un contraste visual fuerte entre analistas y líderes políticos en juego, generando curiosidad sobre la interna republicana."
+ },
+ "id": "J0gzur2iPH8",
+ "canal": "Clay & Buck",
+ "canal_id": "UCt6J-LE3g25VPn530Td8Ttw",
+ "bando": "afin",
+ "titulo": "Is #MarcoRubio Gaining Ground on #JDVance in the #2028 Presidential Race?",
+ "fecha": "2026-11-05T22:30:22Z",
+ "vistas": 42274,
+ "likes": 1180,
+ "comentarios": 126,
+ "dur": 71,
+ "formato": "corto",
+ "x": 25.89,
+ "x_debate": 1.12,
+ "tipo_medio": "radio",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=J0gzur2iPH8",
+ "analizado": "2026-12-16T05:32:51-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

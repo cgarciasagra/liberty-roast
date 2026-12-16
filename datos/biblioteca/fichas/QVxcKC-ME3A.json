@@ -1,0 +1,103 @@
+{
+ "tema": "El nuevo comercial navideño de Disney y si la compañía recuperó o no sus valores tradicionales",
+ "es_politico": false,
+ "gancho": {
+  "texto": "I can't believe I'm saying this, but Disney's got their magic back.",
+  "visual": "Benny Johnson con gafas frente a la cámara con expresión de sorpresa y un comercial navideño de Disney abajo.",
+  "tipo": "pregunta",
+  "por_que_engancha": "Genera una contradicción inmediata e intriga al ver a una figura conservadora reconociendo algo positivo en una corporación duramente criticada."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Benny Johnson anuncia con incredulidad que Disney recuperó su magia."
+  },
+  {
+   "seg": 2,
+   "funcion": "contexto",
+   "que_pasa": "Muestra un comercial navideño de Disney enfocado en la familia y valores tradicionales."
+  },
+  {
+   "seg": 10,
+   "funcion": "prueba",
+   "que_pasa": "Se proyectan imágenes del comercial con guiños a personajes clásicos y un tono nostálgico sin contenido woke."
+  },
+  {
+   "seg": 2,
+   "funcion": "cierre",
+   "que_pasa": "Benny pide la opinión de su audiencia sobre el cambio de Disney."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 172,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Narración enérgica, rápida y expresiva de Benny Johnson."
+ },
+ "recursos": [
+  "pantalla dividida",
+  "fragmento de comercial externo",
+  "música emotiva de fondo",
+  "primer plano del creador"
+ ],
+ "tono": "Asombrado, escéptico pero abierto a debatir",
+ "remate": "Once again, let me know what you think about this.",
+ "que_comentan": "La audiencia debate fuertemente si un solo comercial borra los años de contenido progre y la pérdida de confianza en la marca.",
+ "formula": "Reconocer un acierto inesperado del enemigo cultural para abrir debate y apelar a la nostalgia de la audiencia.",
+ "por_que_funciono": "Porque toca un tema de altísima polarización (la cultura woke vs la nostalgia tradicional) usando un recurso visual muy emotivo que genera opiniones divididas inmediatas.",
+ "chicanas": [],
+ "transcripcion": "[0:00] I can't believe I'm saying this, but Disney's got their magic back. They just released a beautiful Christmas advertisement that is America-centric, totally non-woke, and has got that Disney touch. [0:10] [Música ambiental navideña del comercial con referencias a juguetes y vaqueros]. [1:11] No, I-- I felt it. It was an invisible horse. [1:13] It was an invisible horse. [1:16] What? [1:18] That's ridiculous. [2:49] Once again, let me know what you think about this.",
+ "publico": {
+  "que_dispara": "El dilema entre perdonar a Disney por un comercial emotivo o mantener el boicot debido a su agenda previa.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Espectadores conservadores",
+    "que_los_enoja": "Que la gente olvide una década de adoctrinamiento y contenido progresista por un solo anuncio bonito.",
+    "nivel": 8
+   }
+  ],
+  "que_contestan_los_rivales": "No hay respuesta directa de rivales en los comentarios, es un debate interno de la derecha.",
+  "pelea": "Audiencia dividida entre los que aplauden el regreso temporal al contenido familiar y los que exigen no confiar nunca más en la empresa.",
+  "palabras_del_publico": [
+   "One commercial does not erase all the damage Disney has done!",
+   "The Disney we grew up with is LONG GONE.",
+   "Bait and switch",
+   "Even a broken clock is right twice a day."
+  ],
+  "que_se_comparte": "El debate sobre si las grandes corporaciones pueden recuperar la confianza del público tradicional.",
+  "humor": "Comparaciones sarcásticas como 'This is the white van that has free candy painted on it'."
+ },
+ "miniatura": {
+  "texto": "IS DISNEY BACK?!",
+  "palabras": 3,
+  "cara": "Benny Johnson con las manos en la cabeza y expresión de absoluta sorpresa.",
+  "encuadre": "Imagen dividida con Benny arriba y un vaquero montando un caballo blanco sobre un paisaje nevado abajo.",
+  "colores": "Azul oscuro, blanco y destellos de fuego.",
+  "recursos": [
+   "rostro expresivo",
+   "texto grande de impacto",
+   "bandera de estados unidos de fondo"
+  ],
+  "por_que_hace_tocar": "Plantea una pregunta escandalosa y directa sobre una marca muy odiada por la audiencia, generando curiosidad inmediata por saber si es verdad."
+ },
+ "id": "QVxcKC-ME3A",
+ "canal": "Benny Johnson",
+ "canal_id": "UCLdP3jmBYe9lAZQbY6OSYjw",
+ "bando": "afin",
+ "titulo": "Is Classic Disney Magic BACK?! 🎄",
+ "fecha": "2026-11-27T18:40:07Z",
+ "vistas": 1689376,
+ "likes": 91933,
+ "comentarios": 8756,
+ "dur": 172,
+ "formato": "corto",
+ "x": 4.51,
+ "x_debate": 0.89,
+ "tipo_medio": "creador",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=QVxcKC-ME3A",
+ "analizado": "2026-12-16T05:31:08-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

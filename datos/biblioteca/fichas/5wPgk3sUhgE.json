@@ -1,0 +1,159 @@
+{
+ "tema": "Detención por ICE de un influencer canadiense que hizo rafting ilegal en el río de Los Ángeles tras burlarse de los inmigrantes ilegales y pedir que los denuncien",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Oh sh*t. Oh my God.",
+  "visual": "Un hombre en un bote inflable rojo ('EXPLORER 200') en medio de un río embravecido y turbulento durante una tormenta, a punto de chocar contra un puente en Los Ángeles.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Muestra una situación extrema y peligrosa en los primeros segundos combinada con un giro de ironía política que atrapa de inmediato."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Un influencer navega en un bote inflable por el río de Los Ángeles desbordado durante una tormenta."
+  },
+  {
+   "seg": 6,
+   "funcion": "contexto",
+   "que_pasa": "Se revela que Jacob Hillhouse, un influencer canadiense, fue detenido por ICE."
+  },
+  {
+   "seg": 16,
+   "funcion": "prueba",
+   "que_pasa": "Muestran fragmentos de sus videos anteriores donde afirmaba que 'ama ICE' y que hay que llamar a ICE a todos."
+  },
+  {
+   "seg": 21,
+   "funcion": "giro",
+   "que_pasa": "El comunicado oficial del DHS confirma que ingresó legalmente pero violó su visa al quedarse ilegalmente."
+  },
+  {
+   "seg": 45,
+   "funcion": "remate",
+   "que_pasa": "Se muestran sus publicaciones en X quejándose de dormir en el piso de concreto de la detención mientras los usuarios celebran la ironía del destino."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 36,
+  "cortes_por_10s": 5,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Narración en off formal de noticias combinada con clips reales del protagonista"
+ },
+ "recursos": [
+  "clips de video de redes sociales",
+  "capturas de pantalla de comunicados oficiales de DHS",
+  "tweets del protagonista",
+  "interfaz de búsqueda de ICE"
+ ],
+ "tono": "Sarcástico, punzante, irónico y celebratorio del karma político",
+ "remate": "El influencer que pedía llamar a ICE sobre inmigrantes ilegales termina arrestado por ICE por sobreestadía de su visa tras llamar la atención nacional haciendo rafting kamikaze.",
+ "que_comentan": [
+  "I went from that sucks to who gives a fuck all in 7 seconds",
+  "“Call ICE on everybody” he said, and so they did.",
+  "Bro the guy loved ICE and got arrested I can’t even with this timeline we live in 😂",
+  "make him pay back the cost for the rescue before he gets deported.",
+  "When the leopards eat your face 😂"
+ ],
+ "formula": "Persona que defiende políticas duras de inmigración y desafía a la ley termina siendo víctima exactamente de la misma ley de forma ridícula.",
+ "por_que_funciono": "Combina la estupidez viral de un influencer poniendo en riesgo recursos públicos con una ironía poética perfecta: le aplicaron la medicina que él mismo recetaba.",
+ "chicanas": [
+  {
+   "texto": "And I love ICE. Call ICE on everybody.",
+   "autor": "Jacob Hillhouse",
+   "blanco": "Inmigrantes indocumentados",
+   "minuto": "1:02",
+   "contexto": "Declaraciones previas del influencer en sus streams burlándose y pidiendo que denuncien a cualquiera que parezca inmigrante.",
+   "tipo": "ironia",
+   "por_que_funciona": "Es la definición gráfica de 'el pez por la boca muere'; sus propias palabras se convirtieron en su sentencia."
+  },
+  {
+   "texto": "Being in detention is a choice. We encourage all illegal aliens to take control of their departure with the CBP Home App.",
+   "autor": "Vocero del Departamento de Seguridad Nacional (DHS)",
+   "blanco": "Jacob Hillhouse",
+   "minuto": "0:26",
+   "contexto": "Respuesta oficial del DHS tras el arresto del influencer canadiense.",
+   "tipo": "ironia",
+   "por_que_funciona": "Usa la retórica habitual de las agencias migratorias contra un infractor que se creía intocable."
+  }
+ ],
+ "transcripcion": "[0:00] Oh sh*t. Oh my God.\n[0:03] From falling into the LA River, into ICE custody. Jacob Hillhouse, the Canadian influencer who went viral after filming himself rafting in the LA River during a storm earlier this week, has been detained by ICE.\n[0:17] I'm in the LA River right now. I was just going like 20 miles an hour.\n[0:22] Hillhouse is now currently being held in an ICE facility in California. In a statement, a Department of Homeland Security spokesperson said, quote, 'In January 2026, Hillhouse lawfully entered the country with permission to stay for a period on a visa. He overstayed his visa in violation of our nation's laws,' and that he will quote 'remain in ICE custody pending removal proceedings.'\n[0:45] Hillhouse's X account posted, 'I slept on the concrete floor last night. I didn't get a cot until 5am. My hands and feet are handcuffed & shackled together for around 6 hours a day. My jumpsuit is blue. That means I'm here for no crimes I think.'\n[0:55] In February, Hillhouse reposted a video of himself saying people should call ICE on suspected illegal immigrants.\n[1:02] And I love ICE. Call ICE on everybody. Someone is pissing you off and they even look like they could be like an immigrant? Call ICE.\n[1:09] On Tuesday, during a massive storm in Los Angeles, Hillhouse entered the LA River in a raft and capsized. The LAFD said they launched a massive rescue operation involving 100 personnel and two helicopters. The LAPD said in a statement to CNN that they are quote 'actively investigating the incident.'\n[1:27] In a statement to CNN before his ICE detention, Hillhouse said, quote, 'I have the utmost respect for the LAFD and LAPD... I'm always open to a conversation with them.'",
+ "afirmaciones": [
+  {
+   "texto": "Jacob Hillhouse lawfully entered the country with permission to stay for a period on a visa. He overstayed his visa in violation of our nation's laws",
+   "quien": "Department of Homeland Security spokesperson",
+   "minuto": "0:27",
+   "dato": "Entrada en enero de 2026 y sobreestadía de visa",
+   "se_puede_contrastar": true,
+   "con_que": "Registros de inmigración de DHS y CBP"
+  },
+  {
+   "_Comentario": "El resto son declaraciones de redes sociales del propio influencer o reportes de agencias de emergencia locales (LAFD/LAPD)"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "El infractor debe enfrentar todo el peso de la ley y pagar por los recursos públicos despilfarrados en su rescate absurdo",
+   "quien": "Usuarios y autoridades",
+   "datos_citados": [
+    "100 miembros del personal de rescate",
+    "dos helicópteros movilizados por su estupidez"
+   ]
+  }
+ ],
+ "publico": {
+  "que_dispara": "La absoluta ironía de un influencer pro-ICE e ilegal que termina arrestado por la misma agencia tras hacer una payasada viral.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Audiencia conservadora e independiente",
+    "que_los_enoja": "Que un idiota ponga en riesgo la vida de rescatistas y gaste plata de los contribuyentes para conseguir vistas en redes",
+    "nivel": 9
+   }
+  ],
+  "que_contestan_los_rivales": "Silencio o intentos tibios de victimización por parte de sectores progresistas ante la aplicación estricta de la ley migratoria a un creador de contenido blanco.",
+  "pelea": "Justicia migratoria simétrica vs. privilegios de influencers que violan la ley por clics.",
+  "palabras_del_publico": [
+   "Call ICE on everybody",
+   "When the leopards eat your face",
+   "Make him pay for the rescue",
+   "Karma at its finest",
+   "The idiocy knows no bounds"
+  ],
+  "que_se_compartte": "El contraste hilarante entre sus videos pidiendo que deporten a todos y su arresto posterior por ICE.",
+  "humor": "Negro, burlón, celebrando el karma instantáneo ('leopards eating people's faces')."
+ },
+ "miniatura": {
+  "texto": "",
+  "palabras": 0,
+  "cara": "Ninguna cara clara, se ve el agua marrón y espumosa del río embravecido golpeando bajo un puente",
+  "encuadre": "Plano picado en movimiento dentro del agua revuelta de la tormenta",
+  "colores": [
+   "marrón turbio",
+   "gris tormenta",
+   "blanco de la espuma"
+  ],
+  "recursos": [
+   "fotograma real del video en el pico de la corriente del río"
+  ],
+  "por_que_hace_tocar": "Genera impacto visual inmediato por el peligro mortal del agua embravecida y la promesa de un final desopilante que se lee en el título."
+ },
+ "id": "5wPgk3sUhgE",
+ "canal": "CNN",
+ "canal_id": "UCupvZG-5ko_eiXAupbDfxWw",
+ "bando": "opositor",
+ "titulo": "Influencer who rafted down LA River during storm detained by ICE",
+ "fecha": "2026-12-05T03:05:15Z",
+ "vistas": 422623,
+ "likes": 10165,
+ "comentarios": 2301,
+ "dur": 98,
+ "formato": "corto",
+ "x": 8.57,
+ "x_debate": 2.02,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=5wPgk3sUhgE",
+ "analizado": "2026-12-16T05:29:55-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

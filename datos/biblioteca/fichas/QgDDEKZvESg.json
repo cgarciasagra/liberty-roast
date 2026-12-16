@@ -1,0 +1,101 @@
+{
+ "tema": "La desconexión de Trump con su base tras el manejo del caso Epstein",
+ "es_politico": true,
+ "gancho": {
+  "texto": "To me the giant red flag that something major had changed was with Epstein",
+  "visual": "Matt Walsh hablando en un estudio con iluminación nocturna de ciudad de fondo",
+  "tipo": "conflicto",
+  "por_que_engancha": "Abre directamente señalando una ruptura o traición percibida en una figura sagrada para la base, generando curiosidad inmediata."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Matt Walsh identifica el caso Epstein como el punto de quiebre."
+  },
+  {
+   "seg": 11,
+   "funcion": "contexto",
+   "que_pasa": "Coincidencia en que fue un desastre y un momento en que Trump estuvo totalmente fuera de sintonía con su propia base."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 34,
+  "cortes_por_10s": 0,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Seria, analítica, conversacional"
+ },
+ "recursos": [
+  "Subtitulos dinamicos estilo TikTok",
+  "Estudio con fondo de ciudad"
+ ],
+ "tono": "Crítico, reflexivo, desilusionado",
+ "remate": "Maybe a lot of it is truth social rather than twitter",
+ "que_comentan": "La audiencia discute ampliamente sobre el caso Epstein, la falta de transparencia de ambos partidos, la decepción con las promesas de campaña y el intento de interrupción de Ben Shapiro.",
+ "formula": "Analista conservador expone un punto de quiebre incómodo sobre un ícono político, generando debate masivo sobre la lealtad y el establecimiento.",
+ "por_que_funciono": "Toca un tema intocable y tabú para muchos en la derecha (Epstein y la desconexión del liderazgo), validando el sentimiento de frustración de las bases frente a la clase política.",
+ "chicanas": [
+  {
+   "texto": "Maybe a lot of it is truth social rather than twitter",
+   "autor": "Matt Walsh",
+   "blanco": "Donald Trump",
+   "minuto": "0:29",
+   "contexto": "Explicando cómo Trump terminó viviendo en una burbuja digital alejada de la realidad de sus votantes.",
+   "tipo": "ironia",
+   "por_que_funciona": "Ataca directamente la desconexión del líder con su base usando las cámaras de eco de las redes sociales."
+  }
+ ],
+ "transcripcion": "[0:00] To me the giant red flag that something major had changed was with Epstein because no matter how we feel about Epstein that was really important with the base. [0:10] I agree with you on that. [0:12] It was the first Epstein was a disaster. [0:15] It was the first time Epstein was the first time when Trump seemed to be totally wildly in a baffling way out of step with his own base. [0:25] And it seemed like he didn't even know it. [0:27] Yeah. [0:28] And so I don't know what that is exactly. [0:29] Maybe a lot of it is truth social rather than Twitter. [0:33] I mean I think that might be part of it.",
+ "publico": {
+  "que_dispara": "El encubrimiento sistemático y la falta de liberación de los documentos de Epstein por parte de la clase política.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "La base conservadora y votantes independientes",
+    "que_los_enoja": "Que Trump y los políticos de ambos partidos hayan retrocedido en la promesa de sacar a la luz la verdad sobre Epstein.",
+    "nivel": 9
+   }
+  ],
+  "que_contestan_los_rivales": "Ambos lados tienen demasiado que perder y las altas esferas protegen a los poderosos involucrados.",
+  "pelea": "El establishment político y los dos partidos protegiendo a las élites frente a las bases que exigen transparencia.",
+  "palabras_del_publico": [
+   "Epstein files",
+   "Truth Social rather than Twitter",
+   "compromised",
+   "system of government is simply theater",
+   "backtracked and ignored"
+  ],
+  "que_se_compartes": "La crítica abierta a la desconexión de los líderes y la sospecha de que el sistema está completamente amañado.",
+  "humor": "Ironía sobre cómo las altas esferas y figuras como Ben Shapiro intentan justificar o desviar la atención de los temas incómodos."
+ },
+ "miniatura": {
+  "texto": "The moment Trump lost touch",
+  "palabras": 5,
+  "cara": "Matt Walsh con expresión seria, gafas y manos abiertas gesticulando",
+  "encuadre": "Plano medio corto vertical, con texto superpuesto en el centro",
+  "colores": "Tonos marrones, azules y luces de ciudad difuminadas de fondo",
+  "recursos": [
+   "Texto grande en pantalla con fondo negro",
+   "Iluminación de estudio"
+  ],
+  "por_que_hace_tocar": "Plantea una provocación directa sobre una figura intocable ('el momento en que Trump perdió el contacto'), generando curiosidad inmediata en partidarios y detractores."
+ },
+ "id": "QgDDEKZvESg",
+ "canal": "Matt Walsh",
+ "canal_id": "UCO01ytfzgXYy4glnPJm4PPQ",
+ "bando": "afin",
+ "titulo": "The first red flag",
+ "fecha": "2026-11-04T05:54:19Z",
+ "vistas": 766339,
+ "likes": 11174,
+ "comentarios": 2280,
+ "dur": 35,
+ "formato": "corto",
+ "x": 11.78,
+ "x_debate": 0.6,
+ "tipo_medio": "creador",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=QgDDEKZvESg",
+ "analizado": "2026-12-16T05:32:33-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

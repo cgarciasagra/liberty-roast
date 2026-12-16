@@ -1,0 +1,142 @@
+{
+ "tema": "La gerontocracia y la falta de límites de mandato en el Senado de EE. UU.",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Breaking news tonight, Senator Mitch McConnell is dead. Or is he?",
+  "visual": "Presentador de noticias de estudio frente a una pantalla con gráfica de 'Breaking News'",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Usa una falsa noticia de muerte sobre un político muy conocido para exponer de forma absurda la realidad de la gerontocracia en Washington."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Anuncio impactante sobre la supuesta muerte de Mitch McConnell."
+  },
+  {
+   "seg": 4,
+   "funcion": "contexto",
+   "que_pasa": "El personal asegura que la muerte no es obstáculo para terminar su mandato."
+  },
+  {
+   "seg": 16,
+   "funcion": "prueba",
+   "que_pasa": "Detalles sobre su hospitalización y estado de salud."
+  },
+  {
+   "seg": 39,
+   "funcion": "escalada",
+   "que_pasa": "Un miembro del staff explica que nadie notaría la diferencia si estuviera vivo o muerto."
+  },
+  {
+   "seg": 102,
+   "funcion": "remate",
+   "que_pasa": "Otro senador republicano comenta que pensaba que estaba muerto desde 2022."
+  },
+  {
+   "seg": 120,
+   "funcion": "cierre",
+   "que_pasa": "Promesa de una foto reciente para comprobar que hablaron con él."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 133,
+  "cortes_por_10s": 3,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Voz grave y formal de presentador de noticias de televisión."
+ },
+ "recursos": [
+  "Grafismo de noticiero Breaking News",
+  "Imágenes de archivo de McConnell",
+  "Entrevistas falsas a miembros del staff",
+  "Foto parodia estilo fin de semana con Bernie"
+ ],
+ "tono": "Sátira política cínica y humor negro",
+ "remate": "Los legisladores republicanos afirman que hablaron con él esta mañana y muestran una foto absurda para probarlo.",
+ "que_comentan": "Los usuarios destacan la verosimilitud de la sátira con la realidad, el chiste sobre que lleva años inactivo en el Senado y la necesidad urgente de límites de mandato.",
+ "formula": "Fingir una noticia extrema para burlarse de la gerencia vitalicia de los políticos en Washington.",
+ "por_que_funciono": "Porque exagera hasta el absurdo un problema real y frustrante para los votantes: políticos ancianos aferrados al poder que parecen ausentes o 'zombis'.",
+ "chicanas": [
+  {
+   "texto": "Death is no obstacle to McConnell's term",
+   "autor": "Staff del senador",
+   "blanco": "Mitch McConnell",
+   "minuto": "0:04",
+   "contexto": "Zócalo del noticiero satírico sobre su continuidad en el cargo",
+   "tipo": "exageracion",
+   "por_que_funciona": "Burlarse de cómo los políticos se aferran al cargo más allá de sus capacidades físicas."
+  },
+  {
+   "texto": "Nobody would know the difference, whether he's alive or not",
+   "autor": "Miembro del staff",
+   "blanco": "Mitch McConnell",
+   "minuto": "0:39",
+   "contexto": "Entrevista fingida defendiendo su continuidad",
+   "tipo": "ironia",
+   "por_que_funciona": "Expone crudamente la inutilidad percibida del político."
+  },
+  {
+   "texto": "Honestly, I thought he'd been dead since 2022. Have you seen him?",
+   "autor": "Senador republicano",
+   "blanco": "Mitch McConnell",
+   "minuto": "1:08",
+   "contexto": "Declaraciones simuladas de un colega del partido",
+   "tipo": "ironia",
+   "por_que_funciona": "Usa el humor interno sobre las apariciones públicas congeladas del senador."
+  }
+ ],
+ "transcripcion": "[0:00] Breaking news tonight, Senator Mitch McConnell is dead. Or is he? As rumors continue to circulate regarding his current condition, McConnell's staff reassured the public that even if he were dead, that would not be enough to prevent him from finishing out his term. The longtime Kentucky senator was hospitalized after being found unresponsive in his DC home. Despite concerns over his wellbeing, his staff insists he remains more than fit to serve the remainder of his term, even if eventually confirmed dead. A tiny little doofus who plays Dungeons and Dragons, also known as a McConnell staffer, addressed the situation. [0:39] No one would even know the difference whether he's alive or not. The next several months would be just the same. We can assure the American people that even if Senator McConnell should be confirmed dead in the next coming weeks, they can expect the same level of focus and attention that he's always had and has exhibited for the last several years. [0:58] Republicans express similar confidence. [1:02] He's always steady and consistent. Alive, dead, it's all the same to us. Honestly, I thought he'd been dead since 2022. Have you seen him? [1:13] When asked for comment, McConnell's office responded with silence, consistent with his recent public appearances. [1:20] Coming up next, GOP senators reassured the public once again that they spoke with Mitch McConnell just this morning, and they released this photo to prove it.",
+ "publico": {
+  "que_dispara": "La indignación generalizada ante la gerontocracia y la falta de límites de mandato en el Congreso estadounidense.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Los votantes",
+    "que_los_enoja": "Que políticos ancianos se aferren al poder de por vida sin rendir cuentas",
+    "nivel": 9
+   }
+  ],
+  "que_contestan_los_rivales": "No hay comentarios de demócratas o defensores del establishment en la muestra, el consenso es transversal.",
+  "pelea": "Ciudadanos cansados de la corrupción y la clase política partidista vs. la permanencia de los políticos veteranos en el poder.",
+  "palabras_del_publico": [
+   "Being found unresponsive in his home should be no surprise",
+   "TERM LIMITS!",
+   "Senate of the Living Dead",
+   "McConnell identifies as 'Alive'",
+   "Weekend at McConnell's"
+  ],
+  "que_se_comparte": "La crítica abierta a los límites de mandato y la comparación de la clase política con zombis o 'The Walking Dead'.",
+  "humor": "Negro y ácido sobre la senilidad y la persistencia de figuras políticas incapaces de jubilarse."
+ },
+ "miniatura": {
+  "texto": "",
+  "palabras": 0,
+  "cara": "Mitch McConnell en silla de ruedas con los ojos en blanco y un asesor sonriente haciendo un pulgar arriba (thumbs up) detrás de él",
+  "encuadre": "Plano medio con pasillo del Capitolio de fondo y personal de seguridad caminando",
+  "colores": "Azul, gris y tonos neutros de oficina gubernamental",
+  "recursos": [
+   "Silla de ruedas",
+   "Trajes formales",
+   "Gestos exagerados"
+  ],
+  "por_que_hace_tocar": "Genera curiosidad e incredulidad absurda al mezclar una condición médica grave con una actitud cínicamente alegre del asistente."
+ },
+ "id": "a8gc294EfB4",
+ "canal": "The Babylon Bee",
+ "canal_id": "UCyl5V3-J_Bsy3x-EBCJwepg",
+ "bando": "afin",
+ "titulo": "Senator Mitch McConnell's Staff Say His Death Will Not Prevent Him From Finishing His Term",
+ "fecha": "2026-07-09T21:30:06Z",
+ "vistas": 402008,
+ "likes": 12531,
+ "comentarios": 2486,
+ "dur": 95,
+ "formato": "corto",
+ "x": 12.25,
+ "x_debate": 1.47,
+ "tipo_medio": "humor",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=a8gc294EfB4",
+ "analizado": "2026-12-16T05:32:15-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

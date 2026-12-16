@@ -1,0 +1,139 @@
+{
+ "tema": "Hillary Clinton prediciendo la reacción de Donald Trump tras las elecciones",
+ "es_politico": true,
+ "gancho": {
+  "texto": "If we are successful in winning both the House and the Senate, which I hope we will be, then I think he's going to get even more out of control",
+  "visual": "Primer plano de Hillary Clinton hablando en el set de The View con un collar turquesa grande y texto superpuesto con la predicción sobre Trump",
+  "tipo": "cita_del_rival",
+  "por_que_engancha": "Utiliza una figura de máxima polarización como Hillary Clinton haciendo una advertencia alarmista sobre el rival político, lo que activa inmediatamente a ambas audiencias en redes."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Hillary Clinton afirma que Trump se pondrá fuera de control si los republicanos pierden el Congreso."
+  },
+  {
+   "seg": 11,
+   "funcion": "desarrollo",
+   "que_pasa": "Explica que Trump se sentirá arrinconado, enojado y con ganas de arremeter."
+  },
+  {
+   "seg": 27,
+   "funcion": "remate",
+   "que_pasa": "Menciona los supuestos intentos de interferencia electoral y manipulación de resultados por parte del bando republicano."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 48,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Voz en off de Hillary Clinton en entrevista televisiva"
+ },
+ "recursos": [
+  "zocalos con texto destacado",
+  "toma amplia del panel de The View",
+  "primer plano de la entrevistada"
+ ],
+ "tono": "Alarmista y especulativo",
+ "remate": "We have a pretty good idea of all these tactics they might deploy.",
+ "que_comentan": "Los usuarios se dividen fuertemente: unos validan la advertencia de Hillary tildando a Trump de peligroso y narcisista, mientras que otros la acusan de hipocresía, corrupción y de proyectar sus propias acciones.",
+ "formula": "Figura política odiada por la audiencia conservadora hace una advertencia apocalíptica sobre el líder conservador, generando indignación masiva y debate polarizado en comentarios.",
+ "por_que_funciono": "El contenido apela directamente a la paranoia política de los espectadores de ambos bandos, usando a una de las figuras más polarizantes de la política estadounidense.",
+ "chicanas": [
+  {
+   "texto": "Trump will get 'even more out of control' if GOP loses midterms",
+   "autor": "Hillary Clinton",
+   "blanco": "Donald Trump",
+   "minuto": "0:00",
+   "contexto": "Entrevista en el programa The View analizando las elecciones de mitad de término",
+   "tipo": "exageracion",
+   "por_que_funciona": "Presenta al opositor como un inestable peligroso para presionar a las bases a movilizarse contra él."
+  }
+ ],
+ "transcripcion": "[0:00] If we are successful in winning both the House and the Senate, which I hope we will be, then I think he's going to get even more out of control because I think he's going to feel cornered, I think he's going to feel angry, I think he's going to be lashing out. But at least we will have some leverage to try to hold him to account through the Congress, which is what their job should be. [0:27] There is going to be an effort to try to convince certain states not to certify election results, to hold the votes. There may well be efforts by an outgoing Congress under Republican leadership to try to launch investigations into certain elections. We have a pretty good idea of all these tactics they might deploy.",
+ "afirmaciones": [
+  {
+   "texto": "Trump will get 'even more out of control' if GOP loses midterms",
+   "quien": "Hillary Clinton",
+   "minuto": "0:00",
+   "dato": "Ninguno, es una opinión subjetiva",
+   "se_puede_contrastar": false,
+   "con_que": "Opinión personal sin base fáctica medible"
+  },
+  {
+   "texto": "There is going to be an effort to try to convince certain states not to certify election results",
+   "quien": "Hillary Clinton",
+   "minuto": "0:27",
+   "dato": "Supuestos intentos de no certificación",
+   "se_puede_contrastar": true,
+   "con_que": "Registros de juntas electorales estatales y leyes de certificación electoral"
+  }
+ ],
+ "argumentos": [
+  {
+   "tesis": "La victoria demócrata en el Congreso provocará una reacción caótica y fuera de control de Trump debido a que se sentirá acorralado.",
+   "quien": "Hillary Clinton",
+   "datos_citados": [
+    "Tácticas legislativas del Congreso",
+    "Esfuerzos de certificación en los estados"
+   ]
+  }
+ ],
+ "publico": {
+  "que_dispara": "Las declaraciones de Hillary Clinton sobre Donald Trump en un programa de la televisión diurna.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Simpatizantes conservadores",
+    "que_los_enoja": "La hipocresía de Clinton al hablar de corrupción y falta de control, y sus ataques infundados contra Trump.",
+    "nivel": 8
+   },
+   {
+    "quien_se_enoja": "Simpatizantes demócratas",
+    "que_los_enoja": "La actitud y el supuesto peligro que representa Trump para las instituciones democráticas.",
+    "nivel": 8
+   }
+  ],
+  "que_contestan_los_rivales": "Señalan que Hillary Clinton no tiene autoridad moral para hablar de corrupción ni de mal comportamiento político, recordando episodios del pasado como Benghazi.",
+  "pelea": "Choque directo entre bases que consideran a Trump un peligro inminente para la nación versus quienes ven a Clinton como una corrupta cínica proyectando sus propias culpas.",
+  "palabras_del_publico": [
+   "She warned us before",
+   "She can read him like a book.",
+   "Always blaming the opposition of what you are actually guilty of!",
+   "What difference at this point does it make? Remember Bengazi !!"
+  ],
+  "que_se_compartir": "El fragmento donde la ex candidata presidencial emite su juicio sobre la salud mental y la reacción futura del expresidente.",
+  "humor": "Ironía sobre la cordura de los políticos y comparaciones burlonas sobre el comportamiento infantil."
+ },
+ "miniatura": {
+  "texto": "",
+  "palabras": 0,
+  "cara": "Hillary Clinton con expresión seria y reflexiva",
+  "encuadre": "Plano medio corto enfocado en Hillary Clinton en el estudio del programa",
+  "colores": "Tonos oscuros en la vestimenta, collar turquesa brillante, fondo difuminado de estudio de televisión",
+  "recursos": [
+   "Collar llamativo",
+   "Micrófono de solapa visible"
+  ],
+  "por_que_hace_tocar": "Muestra el rostro de una de las figuras más polarizantes de la política estadounidense en actitud de sentencia o revelación."
+ },
+ "id": "ykdazQ8p2G0",
+ "canal": "The View",
+ "canal_id": "UCeH6qE4V7n5tVwP7NkdrtJg",
+ "bando": "opositor",
+ "titulo": "Hillary Clinton: Trump Will Get 'Even More Out Of Control' If GOP Loses Midterms",
+ "fecha": "2026-11-02T19:50:21Z",
+ "vistas": 630640,
+ "likes": 12466,
+ "comentarios": 891,
+ "dur": 50,
+ "formato": "corto",
+ "x": 17.9,
+ "x_debate": 1.47,
+ "tipo_medio": "tv",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=ykdazQ8p2G0",
+ "analizado": "2026-12-16T05:34:10-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}
