@@ -1,0 +1,64 @@
+{
+"id": "npr-politics-podcast-0-20261216-175351",
+"fecha": "2026-12-16T17:53:51-03:00",
+"programa": "NPR Politics Podcast",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 15, 2026",
+"resumen": "NPR hosts and reporters discuss the Trump administration's deployment of the National Guard to Washington, D.C. and other cities to combat crime, complaining about federalization, costs, and political motivations.",
+"hablantes": [
+"Danielle Kurtzleben (Host)",
+"Tom Bowman (Pentagon reporter)",
+"Kat Lonsdorf (Reporter)"
+],
+"argumentos": [
+{
+"tesis": "The deployment of the National Guard to D.C. and cities like Memphis is an unprecedented and overly politicized use of the military by the Trump administration.",
+"quien": "Tom Bowman & Kat Lonsdorf",
+"postura": "anti_trump",
+"datos_citados": [
+"3,000 troops from more than a dozen states",
+"Cost estimated at around 2 million dollars per day",
+"Military support dropped 7 points down to 47%"
+]
+}
+],
+"momentos": [
+{
+"inicio": "12:02",
+"fin": "12:17",
+"quien": "Tom Bowman",
+"cita": "Just last month, Defense Secretary Hanks put out a video where he said, quote, Why do Democrats and deep state radicals hate us? And he said, because we're going after their sacred cows. You would never, ever see that in the past.",
+"tipo": "outrage",
+"tema": "Pete Hegseth video and military politicization",
+"por_que_explota": "Outrages legacy media and establishment pundits who clutch their pearls over direct talk from civilian leadership.",
+"respuesta_posible": "Cry more about a Defense Secretary actually fighting the deep state instead of protecting bureaucrats.",
+"nota": 9,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 722.0,
+"fin_s": 737.0,
+"clip": "clip-npr-politics-podcast-0-20261216-1753-0"
+},
+{
+"inicio": "07:07",
+"fin": "07:41",
+"quien": "Kat Lonsdorf",
+"cita": "Y hay tres estudios diferentes ahora que muestran que la presencia de la Guardia Nacional en D.C. no ha tenido efecto en el crimen violento. De hecho, el crimen violento comparado con el año pasado en la ciudad ha aumentado un poco",
+"tipo": "stat",
+"tema": "National Guard crime impact studies in D.C.",
+"por_que_explota": "It questions the direct results of the administration's security crackdown, giving critics data to push back.",
+"respuesta_posible": "NPR acts like local crime stats tell the whole story while ignoring progressive soft-on-crime policies.",
+"nota": 7,
+"linea": 5,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 427.0,
+"fin_s": 461.0,
+"clip": "clip-npr-politics-podcast-0-20261216-1753-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
