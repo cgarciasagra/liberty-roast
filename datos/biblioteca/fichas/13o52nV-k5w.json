@@ -1,0 +1,117 @@
+{
+ "tema": "Demografía religiosa y oposición a la guerra con Irán según encuestas y análisis de Tucker Carlson",
+ "es_politico": true,
+ "gancho": {
+  "texto": "What percentage of Jewish voters according to exit polling voted Republican yesterday? About 30%.",
+  "visual": "Primer plano de un entrevistador preguntando a Tucker Carlson, con texto en pantalla resaltando cada palabra.",
+  "tipo": "pregunta",
+  "por_que_engancha": "Plantea una pregunta directa sobre demografía electoral y sorpresas estadísticas que rompen la narrativa establecida."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Pregunta inicial sobre el porcentaje de votantes judíos que votaron republicano."
+  },
+  {
+   "seg": 4,
+   "funcion": "contexto",
+   "que_pasa": "Tucker Carlson responde comentando las cifras y un ejemplo electoral en Michigan con Abdul El-Sayed."
+  },
+  {
+   "seg": 10,
+   "funcion": "prueba",
+   "que_pasa": "Se discuten datos demográficos religiosos sobre la oposición a la guerra con Irán."
+  },
+  {
+   "seg": 23,
+   "funcion": "giro",
+   "que_pasa": "Tucker y su invitado analizan cómo los medios tradicionales intentan simplificar o distorsionar estas posturas."
+  },
+  {
+   "seg": 39,
+   "funcion": "remate",
+   "que_pasa": "Cierre reflexivo sobre cómo ciertos grupos rechazan la guerra más que cualquier otro sector demográfico."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 42,
+  "cortes_por_10s": 7,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Voz grave, conversacional, estilo podcast de entrevista en profundidad."
+ },
+ "recursos": [
+  "Pantalla dividida con Tucker Carlson y su invitado",
+  "Imágenes de archivo de mítines",
+  "Cortes rápidos de titulares y rostros de figuras políticas",
+  "Texto dinámico subtitulado palabra por palabra"
+ ],
+ "tono": "Crítico, revelador, cínico frente a los medios masivos",
+ "remate": "More than any group.",
+ "que_comentan": "Debaten sobre el peso real de los votantes, la influencia de lobbies, el rol de los medios y si la oposición a las guerras en Medio Oriente refleja a la gente común frente a las élites políticas.",
+ "formula": "Pregunta de datos electorales sorpresivos + revelación de encuestas ignoradas por los medios + conclusión cínica contra el establishment.",
+ "por_que_funciono": "Expone estadísticas inesperadas sobre demografía y política exterior, tocando un tema altamente divisivo pero apelando a la idea de que la gente común de todas las religiones rechaza las guerras de los políticos.",
+ "chicanas": [
+  {
+   "texto": "If you're against this war you hate Jews, but you're saying Jews dislike this war more than any group?",
+   "autor": "Invitado / Tucker Carlson",
+   "blanco": "Fox News y medios tradicionales",
+   "minuto": "0:34",
+   "contexto": "Critican la narrativa simplista de los grandes medios que tachan de antisemita a cualquiera que cuestione las guerras actuales.",
+   "tipo": "ironia",
+   "por_que_funciona": "Usa la contradicción absurda de la narrativa mediática para dejar en evidencia el doble rasero de los opinadores de televisión."
+  }
+ ],
+ "transcripcion": "[0:00] What percentage of Jewish voters according to exit polling voted Republican yesterday? [0:04] About 30%. [0:04] And they [0:05] Come on. No, I'm not kidding. [0:07] Abdul El-Sayed, he won 60% of the Jewish vote. [0:09] When it comes to religious demographics, no religious demo outside of American Jews oppose the Iran war more. [0:16] Not Catholics, not Protestants, mainline Protestants, Evangelical Protestants, none. [0:21] They were the most opposed to the Iran war. [0:23] They don't particularly like Benjamin Netanyahu. [0:26] Sorry, I'm just letting that I know I'm letting that penetrate. [0:28] Good for them for opposing it, because the war is wrong and it hurts the United States. [0:32] But that's amazing. You would not know that. [0:34] If you watch Fox News, which I don't, but I see the clips occasionally, [0:36] it's like if you're against this war, you hate Jews. [0:38] But you're saying Jews dislike this war more than any group? [0:41] More than any group.",
+ "publico": {
+  "que_dispara": "El debate sobre la relación entre demografía religiosa, política exterior y la hipocresía de los grandes medios.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Espectadores conservadores e independientes",
+    "que_los_enoja": "Que los medios principales simplifiquen complejos debates geopolíticos y tachen de radicales a quienes simplemente quieren paz",
+    "nivel": 7
+   }
+  ],
+  "que_contestan_los_rivales": "Apuntan que las élites políticas y los donantes de campañas siguen apoyando agendas intervencionistas sin importar lo que opine la población general.",
+  "pelea": "El relato oficial de los medios masivos versus la realidad de lo que vota y opina la gente de a pie.",
+  "palabras_del_publico": [
+   "I'm Jewish and I absolutely despise the thought of war",
+   "Two wings of the same bird",
+   "The extremists and radicals are the political elites",
+   "Media is only designed to divide"
+  ],
+  "que_se_compartes": "El cuestionamiento a la narrativa de los medios sobre quiénes apoyan o rechazan las guerras en Medio Oriente.",
+  "humor": "Ironía sobre cómo los analistas de televisión se quedan sin argumentos al mirar las encuestas reales."
+ },
+ "miniatura": {
+  "texto": "THEY VOTED FOR A MUSLIM?",
+  "palabras": 5,
+  "cara": "Primer plano de Abdul El-Sayed sonriendo al centro, flanqueado por Tucker Carlson con expresión seria y recortes en escala de grises.",
+  "encuadre": "Composición vertical dividida en tres paneles con fuerte contraste en rojo y blanco.",
+  "colores": "Rojo oscuro, negro, blanco y gris",
+  "recursos": [
+   "Texto grande en tipografía sans-serif blanca",
+   "Efecto de contraste fotográfico tipo póster político"
+  ],
+  "por_que_hace_tocar": "Genera curiosidad inmediata al contraponer un dato electoral polémico con rostros de figuras públicas conocidos."
+ },
+ "id": "13o52nV-k5w",
+ "canal": "TuckerCarlson",
+ "canal_id": "UCGttrUON87gWfU6dMWm1fcA",
+ "bando": "",
+ "titulo": "Tucker Shocked at Jewish Voting Numbers…",
+ "fecha": "2026-11-11T21:58:59Z",
+ "vistas": 1381220,
+ "likes": 27646,
+ "comentarios": 1565,
+ "dur": 43,
+ "formato": "corto",
+ "x": 6.42,
+ "x_debate": 0.38,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=13o52nV-k5w",
+ "analizado": "2026-12-16T02:16:52-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

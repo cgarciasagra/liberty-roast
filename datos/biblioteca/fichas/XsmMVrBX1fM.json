@@ -1,0 +1,119 @@
+{
+ "tema": "La pésima gestión financiera de deportistas millonarios y los gastos extravagantes de Paul Pierce",
+ "es_politico": false,
+ "gancho": {
+  "texto": "Ex-NBA star Paul Pierce is now drowning financially and struggling to pay his monthly bills.",
+  "visual": "Ben Shapiro con expresión seria frente a la cámara con graf de texto en pantalla y jugadas de baloncesto de fondo",
+  "tipo": "dato_shock",
+  "por_que_engancha": "Contrasta inmediatamente una cifra masiva de ingresos con la ruina financiera y gastos absurdos que generan incredulidad."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Presenta el caso de Paul Pierce y sus supuestos problemas financieros tras ganar 200 millones de dólares."
+  },
+  {
+   "seg": 5,
+   "funcion": "contexto",
+   "que_pasa": "Detalla sus activos actuales (300k en el banco, 3 millones en propiedades) y expone su presupuesto mensual de 48k."
+  },
+  {
+   "seg": 15,
+   "funcion": "prueba",
+   "que_pasa": "Desglosa los gastos mensuales específicos: childcare, groceries, dining out, clothes, entertainment."
+  },
+  {
+   "seg": 31,
+   "funcion": "giro",
+   "que_pasa": "Analiza la lógica matemática y concluye que no puedes pasar de 200 millones a 300 mil solo gastando 50k al mes."
+  },
+  {
+   "seg": 37,
+   "funcion": "remate",
+   "que_pasa": "Explica el verdadero motivo: inversiones fallidas o estafas donde perdió el resto del dinero."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 44,
+  "cortes_por_10s": 7,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Voz rápida, analítica, con tono sarcástico y directo característica de Ben Shapiro."
+ },
+ "recursos": [
+  "clips de baloncesto de fondo",
+  "pantalla dividida con avatar circular del presentador",
+  "grafs con montos de dinero resaltados",
+  "logo de PureTalk"
+ ],
+ "tono": "Sarcástico, crítico y analítico frente a la irresponsabilidad financiera.",
+ "remate": "That's how you lose $200 million.",
+ "que_comentan": "Los usuarios discuten sobre la enorme diferencia entre ganar millones y saber administrarlos, mencionan los impuestos, la ayuda familiar y comparan sus propios gastos con los del exjugador.",
+ "formula": "Tomar un personaje famoso con problemas absurdos + desglosar sus gastos ridículos + explicar la verdadera razón lógica detrás del fracaso con un remate seco.",
+ "por_que_funciono": "Combina la fascinación por las grandes fortunas con la indignación ante la falta de educación financiera y el gasto desmedido en cosas cotidianas.",
+ "chicanas": [
+  {
+   "texto": "If you can eat $12,000 worth of food a month and you still look fit, God bless your genetics.",
+   "autor": "Ben Shapiro",
+   "blanco": "Paul Pierce",
+   "minuto": "0:21",
+   "contexto": "Comentando el gasto mensual de 5 mil dólares en groceries y 7 mil en comer fuera.",
+   "tipo": "ironia",
+   "por_que_funciona": "Usa el humor y la falsa admiración física para burlarse de un presupuesto en comida completamente desproporcionado."
+  }
+ ],
+ "transcripcion": "[0:00] Ex-NBA star Paul Pierce is now drowning financially and struggling to pay his monthly bills. He reportedly earned $200 million during his NBA career. [0:09] Apparently he says he only has $300k in the bank and $3 million in property. [0:13] And people were making fun of his spending habits because he spends $48,000 a month in bills, including $8,000 in child care, 5 grand in groceries, 7,000 on eating out. [0:20] By the way, just going to point out, if you can eat $12,000 worth of food a month and you still look fit, God bless your genetics. [0:27] Spends a thousand bucks a month on clothes, $3,500 on entertainment, and various other expenses. [0:31] Just going to point out, you don't go from $200 million to $300 grand in the bank because you spend $50,000 a month. [0:37] That's not how math works. At some point, he put a lot of money into some sort of business venture and got scammed for all the money or lost all of it. [0:43] That's how you lose $200 million.",
+ "publico": {
+  "que_dispara": "El contraste indignante entre ganar una fortuna de 200 millones de dólares y llorar por problemas financieros causados por pura irresponsabilidad.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Audiencia general",
+    "que_los_enoja": "Que atletas millonarios actúen como si fueran víctimas cuando queman su dinero en lujos absurdos o malas decisiones.",
+    "nivel": 7
+   }
+  ],
+  "que_contestan_los_rivales": "No hay presencia notable de rivales políticos defendiendo el caso, todos coinciden en la falta de educación financiera.",
+  "pelea": "Debate entre si la culpa es enteramente de los impuestos y agentes o de sus gastos locos y malas inversiones personales.",
+  "palabras_del_publico": [
+   "Dude needs to go on Caleb Hammer's show",
+   "To a normal person $50k per month is the same as winning the lottery",
+   "This is what power in the hands of a child looks like",
+   "A thousand a month on clothes??",
+   "He didn't lose it..he spent it"
+  ],
+  "que_se_comparte": "El fragmento donde se analizan los 12 mil dólares mensuales en comida y los mil dólares en ropa comparándolo con los ingresos de una persona común.",
+  "humor": "Ironía sobre cómo alguien puede gastar 12k al mes en comida y seguir viéndose en forma, o gastar más en comida que en el cuidado de sus hijos."
+ },
+ "miniatura": {
+  "texto": "$12K A MONTH ON GROCERIES?",
+  "palabras": 5,
+  "cara": "Ben Shapiro con expresión de incredulidad y asombro mirando a la cámara",
+  "encuadre": "Plano medio corto de estudio con gráficos superpuestos y cancha de baloncesto de fondo",
+  "colores": "Gris, rojo oscuro, blanco",
+  "recursos": [
+   "texto grande destacado en rojo",
+   "captura de jugada de básquetbol",
+   "micrófono de estudio"
+  ],
+  "por_que_hace_tocar": "Genera curiosidad inmediata ante una cifra de gasto tan absurda en comida que obliga al espectador a comprobar si es real."
+ },
+ "id": "XsmMVrBX1fM",
+ "canal": "Ben Shapiro",
+ "canal_id": "UCnQC_G5Xsjhp9fEJKuIcrSw",
+ "bando": "afin",
+ "titulo": "$200M to 300K is quite the difference #puretalkpartner",
+ "fecha": "2026-10-28T22:15:26Z",
+ "vistas": 172236,
+ "likes": 2900,
+ "comentarios": 252,
+ "dur": 45,
+ "formato": "corto",
+ "x": 3.05,
+ "x_debate": 0.78,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=XsmMVrBX1fM",
+ "analizado": "2026-12-16T02:18:12-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

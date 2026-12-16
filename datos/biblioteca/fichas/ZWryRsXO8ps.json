@@ -1,0 +1,97 @@
+{
+ "tema": "protesta ciudadana contra un político tras crimen",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Where's Mamdani!",
+  "visual": "Multitud de manifestantes en la calle con carteles de protesta, superposición de texto de Fox News y subtítulos automáticos.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Genera impacto inmediato al mostrar una multitud enérgica exigiendo respuestas a un político local por un hecho de violencia real."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Manifestantes corean fuertemente 'Where's Mamdani!' en medio de una calle de Nueva York."
+  },
+  {
+   "seg": 3,
+   "funcion": "contexto",
+   "que_pasa": "Se aprecian carteles con consignas como 'Rest in Peace King' y 'Stop POC Race Wars, Find Solidarity'."
+  },
+  {
+   "seg": 8,
+   "funcion": "escalada",
+   "que_pasa": "La protesta continúa intensificándose con cánticos unísonos exigiendo la presencia y postura del alcalde."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 14,
+  "cortes_por_10s": 0,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "audio ambiente de manifestación con cánticos"
+ },
+ "recursos": [
+  "carteles de protesta",
+  "cámara en mano",
+  "zócalo de Fox News"
+ ],
+ "tono": "indignación",
+ "remate": "exigencia colectiva de explicaciones a la autoridad",
+ "que_comentan": "La audiencia señala que los votantes eligieron a este político y ahora sufren las consecuencias, criticando su gestión blanda con la criminalidad y su ausencia.",
+ "formula": "mostrar protesta callejera masiva exigiendo a un político ausente ante un crimen imperdonable",
+ "por_que_funciono": "Conecta directamente con la frustración ciudadana ante la inseguridad urbana y la desconexión de los políticos progresistas.",
+ "chicanas": [],
+ "transcripcion": "[0:00] Where's Mamdani! [0:01] Where's Mamdani! [0:02] Where's Mamdani! [0:03] Where's Mamdani! [0:05] Where is Mamdani! [0:06] Where is Mamdani! [0:07] Where is Mamdani! [0:08] Where's Mamdani! [0:09] Where's Mamdani! [0:10] We all wanna hear from Mamdani!",
+ "publico": {
+  "que_dispara": "La inacción y la políticas blandas de los gobernantes ante delitos graves en la ciudad.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "votantes y ciudadanos de Nueva York",
+    "que_los_enoja": "que el alcalde no dé la cara, cierre cárceles o priorice la agenda criminal sobre la seguridad de las familias",
+    "nivel": 10
+   }
+  ],
+  "que_contestan_los_rivales": "no hay voces de rivales defendiendo al político en estos extractos, solo reproches masivos",
+  "pelea": "ciudadanos hartos de la delincuencia versus un alcalde ausente y sus políticas progresistas",
+  "palabras_del_publico": [
+   "You voted for him, you got what you voted for",
+   "Mayor Mamdani doesn’t care !",
+   "Hiding in his mansion with police details",
+   "He’s busy closing the prisons.",
+   "PROTECT YOUR FAMILIES ! REMOVE HIM FROM OFFICE!"
+  ],
+  "que_se_comparte": "la frustración de las consecuencias de votar por políticos blandos con el crimen",
+  "humor": "ácido e irónico sobre la inutilidad de reclamarle a un político que se esconde"
+ },
+ "miniatura": {
+  "texto": "PROTESTERS SHOUT 'WHERE'S MAMDANI?' AFTER FATAL BEATING",
+  "palabras": 8,
+  "cara": "ninguna en específico, enfoque en manifestante sosteniendo un cartel conmemorativo",
+  "encuadre": "plano medio de la protesta callejera",
+  "colores": "tonos urbanos, grises de edificios, marrón de árboles",
+  "recursos": [
+   "carteles",
+   "multitud"
+  ],
+  "por_que_hace_tocar": "despierta curiosidad e indignación por un conflicto social grave y una exigencia directa a la autoridad"
+ },
+ "id": "ZWryRsXO8ps",
+ "canal": "Fox News",
+ "canal_id": "UCXIJgqnII2ZOINSWNOGFThA",
+ "bando": "afin",
+ "titulo": "'WHERE'S MAMDANI?': New Yorkers march after Brooklyn chef dies from beating",
+ "fecha": "2026-12-06T19:00:20Z",
+ "vistas": 271245,
+ "likes": 6451,
+ "comentarios": 1556,
+ "dur": 15,
+ "formato": "corto",
+ "x": 4.94,
+ "x_debate": 1.53,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=ZWryRsXO8ps",
+ "analizado": "2026-12-16T02:17:50-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,108 @@
+{
+ "tema": "Defensa de la economía de Trump y JD Vance comparada con el Titanic",
+ "es_politico": true,
+ "gancho": {
+  "texto": "So, this is how JD Vance is defending his and Trump's economy right now.",
+  "visual": "Presentador hablando directamente a la cámara con fondo azul oscuro texturizado",
+  "tipo": "cita_del_rival",
+  "por_que_engancha": "Ataca de entrada mostrando la ridiculez de un discurso oficial para burlarse inmediatamente en el segundo siguiente."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El presentador introduce el clip de JD Vance prometiendo mostrar su defensa económica."
+  },
+  {
+   "seg": 3,
+   "funcion": "prueba",
+   "que_pasa": "Fragmento de JD Vance hablando en un atril sobre la crisis de asequibilidad y la metáfora del Titanic."
+  },
+  {
+   "seg": 21,
+   "funcion": "remate",
+   "que_pasa": "El presentador regresa a cámara para burlarse sarcásticamente de la metáfora del Titanic."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 25,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": false,
+  "subtitulos": false,
+  "voz": "Dinámica, burlona y enérgica en primera persona"
+ },
+ "recursos": [
+  "clip de video político",
+  "cámara frontal tipo selfie",
+  "reacción en estudio"
+ ],
+ "tono": "Sarcástico, burlón, confrontativo",
+ "remate": "Ah yes, the Titanic, famously resilient.",
+ "que_comentan": "La audiencia se mofa de la pésima elección de metáfora de JD Vance al usar el Titanic (que se hundió) para hablar de la economía, y lo acusan de no asumir ninguna responsabilidad.",
+ "formula": "Mostrar clip absurdo del rival + pausar en una frase ridícula (el Titanic) + remate sarcástico con ironía pura.",
+ "por_que_funciono": "Porque expone de inmediato una contradicción o frase desafortunada del rival político y deja que la propia estupidez del argumento haga el trabajo de comedia.",
+ "chicanas": [
+  {
+   "texto": "You don't turn the Titanic around overnight. It takes time to fix what was broken.",
+   "autor": "JD Vance",
+   "blanco": "Joe Biden",
+   "minuto": "0:16",
+   "contexto": "Discurso oficial culpando a la administración anterior por la crisis de asequibilidad.",
+   "tipo": "comparacion",
+   "por_que_funciona": "Usa una metáfora náutica que los críticos inmediatamente voltean en su contra porque el Titanic se hundió."
+  }
+ ],
+ "transcripcion": "[0:00] So, this is how JD Vance is defending his and Trump's economy right now. [0:03] This is something I I want you to hear. The Democrats talk a lot about the affordability crisis in the United States of America. And yes, there is an affordability crisis, one created by Joe Biden's policies. You don't turn the Titanic around overnight. It takes time to fix what was broken. [0:21] Ah yes, the Titanic, famously resilient.",
+ "publico": {
+  "que_dispara": "La pésima elección de metáfora de JD Vance al comparar la economía con el Titanic y culpar a Biden.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Los votantes demócratas e independientes",
+    "que_los_enoja": "Que sigan culpando a la administración anterior y usen el Titanic como símbolo de algo que se puede 'arreglar'.",
+    "nivel": 9
+   }
+  ],
+  "que_contestan_los_rivales": "Se burlan de que el Titanic chocó contra un iceberg y se fue al fondo del océano.",
+  "pelea": "Votantes indignados por la falta de rendición de cuentas y la negativa de la administración a asumir culpas.",
+  "palabras_del_publico": [
+   "He's a liar",
+   "the Titanic sunk",
+   "Great analogy couch boy",
+   "Smells of desperation!",
+   "JD Vance is a LIAR",
+   "Always pointing the finger"
+  ],
+  "que_se_comparte": "El clip completo por lo ridículo de usar el Titanic como analogía de éxito o recuperación.",
+  "humor": "Sarcasmo puro sobre barcos que se hunden y chistes sobre el apodo del político."
+ },
+ "miniatura": {
+  "texto": "",
+  "palabras": 0,
+  "cara": "JD Vance con expresión seria y gesticulando en un atril oficial con chalecos reflectantes de fondo",
+  "encuadre": "Plano medio corto en ángulo frontal",
+  "colores": "Negro, rojo, amarillo de los chalecos",
+  "recursos": [
+   "sello presidencial en el atril",
+   "multitud con chalecos de seguridad atrás"
+  ],
+  "por_que_hace_tocar": "Genera curiosidad e indignación inmediata al ver a una figura política importante en plena declaración oficial."
+ },
+ "id": "M_rcIWO_lwI",
+ "canal": "briantylercohen",
+ "canal_id": "UCQANb2YPwAtK-IQJrLaaUFw",
+ "bando": "",
+ "titulo": "JD Vance makes HUGE MISTAKE at rally",
+ "fecha": "2026-10-25T00:00:08Z",
+ "vistas": 309662,
+ "likes": 11671,
+ "comentarios": 1375,
+ "dur": 26,
+ "formato": "corto",
+ "x": 3.83,
+ "x_debate": 1.16,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=M_rcIWO_lwI",
+ "analizado": "2026-12-16T02:17:13-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

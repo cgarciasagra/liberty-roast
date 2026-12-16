@@ -1,0 +1,108 @@
+{
+ "tema": "Japanese soccer fans experiencing Texas culture during the World Cup",
+ "es_politico": false,
+ "gancho": {
+  "texto": "I CAN NOT SPEAK ENGLISH BUT I AM EXCITED!",
+  "visual": "Un hincha japonés hablando a cámara con micrófono de Fox 4 frente a una carpa",
+  "tipo": "humor",
+  "por_que_engancha": "La energia desbordante y sincera del hincha japonés genera una simpatía instantánea y curiosidad por ver más."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "Hincha japonés declara su emoción en inglés básico frente al micrófono."
+  },
+  {
+   "seg": 5,
+   "funcion": "contexto",
+   "que_pasa": "Montaje rápido de hinchas japoneses festejando en bares, subidos a un toro mecánico y celebrando en las calles de Texas."
+  },
+  {
+   "seg": 9,
+   "funcion": "escalada",
+   "que_pasa": "Entrevistas a más fanáticos diciendo que Texas es increíble y recorriendo tiendas como Walmart."
+  },
+  {
+   "seg": 13,
+   "funcion": "giro",
+   "que_pasa": "Fanático resume su experiencia con total honestidad: 'Yeah, I did beer and barbecue, very delicious'."
+  },
+  {
+   "seg": 17,
+   "funcion": "cierre",
+   "que_pasa": "Grupo de hinchas sin remera con banderas de Japón pintadas en el pecho mandando saludos a la cámara."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 19,
+  "cortes_por_10s": 5,
+  "texto_en_pantalla": true,
+  "subtitulos": true,
+  "voz": "Entrevistas originales con música alegre de fondo"
+ },
+ "recursos": [
+  "Microfono de Fox 4",
+  "Toro mecanico",
+  "Cintas en la cabeza con la bandera de Japon",
+  "Carritos de compras en Walmart",
+  "Banderas japonesas en los pechos"
+ ],
+ "tono": "Wholesome, festivo, alegre y divertido",
+ "remate": "Yeah, I did beer and barbecue, very delicious",
+ "que_comentan": "La gente celebra la buena onda, el respeto y la gran compatibilidad cultural entre los japoneses y los tejanos, destacando lo wholesome que es el video.",
+ "formula": "Mostrar a extranjeros carismáticos enamorándose de la cultura local estadounidense con alta energía y sin filtros.",
+ "por_que_funciono": "Combina el choque cultural positivo, la autenticidad y alegría de los turistas, y el orgullo local de Texas de una manera genuinamente divertida.",
+ "chicanas": [],
+ "transcripcion": "[0:00] I can not speak English, but I am excited!\n[0:13] Yeah, I did beer and barbecue. Yeah, very delicious.",
+ "publico": {
+  "que_dispara": "El respeto, la alegria y el entusiasmo genuino de los hinchas japoneses al conocer Texas.",
+  "indignacion": [],
+  "que_contestan_los_rivales": "",
+  "pelea": "",
+  "palabras_del_publico": [
+   "The Japanese people in Dallas has been amazing",
+   "They're so respectful and happy",
+   "It's almost like certain cultures are more compatible with ours",
+   "I did beer is awesome",
+   "Food so good it make you speak English",
+   "Japanese are honorary Texans",
+   "God bless Japan",
+   "Wholesome and cute",
+   "Regular people getting along. Governments are the problem"
+  ],
+  "que_se_compartes": "La frase 'I did beer', la actitud de los hinchas japoneses y el momento del toro mecánico.",
+  "humor": "Las banderas japonesas pegadas en los pechos de los hinchas sin remera y la espontaneidad del primer entrevistado."
+ },
+ "miniatura": {
+  "texto": "best part of the world cup is the japanese fans discovering texas",
+  "palabras": 11,
+  "cara": "Hincha japonés con lentes de sol y cinta en la cabeza gritando eufórico",
+  "encuadre": "Plano medio en la calle rodeado de gente",
+  "colores": "Blanco, rojo, azul y amarillo brillante",
+  "recursos": [
+   "Texto superpuesto en pantalla",
+   "Cinta Hinomaru en la cabeza",
+   "Gafas de sol"
+  ],
+  "por_que_hace_tocar": "Genera intriga y simpatía ver a un hincha japonés con tanta energía en medio de Texas."
+ },
+ "id": "-EautFtbi_E",
+ "canal": "The Daily Wire",
+ "canal_id": "UCaeO5vkdj5xOQHp4UmIN6dw",
+ "bando": "afin",
+ "titulo": "Just wait until they hear Ella Langley 🤠",
+ "fecha": "2026-06-16T22:59:06Z",
+ "vistas": 321605,
+ "likes": 9652,
+ "comentarios": 229,
+ "dur": 21,
+ "formato": "corto",
+ "x": 8.1,
+ "x_debate": 0.45,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=-EautFtbi_E",
+ "analizado": "2026-12-16T02:18:28-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}

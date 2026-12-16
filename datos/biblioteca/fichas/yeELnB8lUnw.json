@@ -1,0 +1,135 @@
+{
+ "tema": "La caída de poder y la formación de un nuevo gobierno contra Benjamin Netanyahu en Israel",
+ "es_politico": true,
+ "gancho": {
+  "texto": "Israeli Prime Minister Bibi Netanyahu is absolutely crashing out right now because he may be just days away from losing power in Israel.",
+  "visual": "Primer plano del presentador frente a un muro de vegetación con un texto grande en la parte superior que dice 'BREAKING: \"ENEMIES OF THE STATE\"—BIBI NETANYAHU CRASHES OUT IN PUBLIC AFTER EISENKOT ANNOUNCES FORMATION OF NEW GOVERNMENT' y la fecha '12/6/26' abajo a la izquierda.",
+  "tipo": "conflicto",
+  "por_que_engancha": "Usa una palabra de jerga actual ('crashing out') aplicada a un líder político internacional de alto nivel, anunciando una crisis inminente y un posible colapso de poder que genera curiosidad inmediata."
+ },
+ "estructura": [
+  {
+   "seg": 0,
+   "funcion": "gancho",
+   "que_pasa": "El presentador anuncia con tono urgente y dramático la crisis política de Netanyahu y el anuncio de Gadi Eisenkot."
+  },
+  {
+   "seg": 10,
+   "funcion": "contexto",
+   "que_pasa": "Explica quién es Gadi Eisenkot, exjefe militar, y su notificación al presidente Isaac Herzog sobre la formación de un nuevo gobierno."
+  },
+  {
+   "seg": 18,
+   "funcion": "prueba",
+   "que_pasa": "Muestra el tuit de Gadi Eisenkot con el mensaje directo 'I did it' traducido del hebreo."
+  },
+  {
+   "seg": 21,
+   "funcion": "escalada",
+   "que_pasa": "Detalla el proceso pendiente del voto de confianza en el Knéset y el impacto definitivo que tendría sobre Netanyahu si se aprueba."
+  },
+  {
+   "seg": 34,
+   "funcion": "giro",
+   "que_pasa": "Muestra la furiosa respuesta en Twitter de Netanyahu acusando a Eisenkot de formar un gobierno controlado por 'enemigos del estado'."
+  },
+  {
+   "seg": 45,
+   "funcion": "remate",
+   "que_pasa": "El presentador compara el lenguaje victimista de Netanyahu con el de otros líderes políticos caídos y conecta el evento con la política estadounidense y Donald Trump."
+  }
+ ],
+ "ritmo": {
+  "duracion_seg": 67,
+  "cortes_por_10s": 2,
+  "texto_en_pantalla": true,
+  "subtitulos": false,
+  "voz": "Dinámica, con énfasis dramático, tono de breaking news y comentarios ácidos."
+ },
+ "recursos": [
+  "Capturas de pantalla de publicaciones de Twitter",
+  "Texto en pantalla con titulares de noticias",
+  "Primer plano constante del presentador con fondo natural"
+ ],
+ "tono": "Sarcástico, urgente, de crónica política y celebración progresista de la caída de un aliado conservador",
+ "remate": "Spread the word and listen to the MeidasTouch podcast for more updates.",
+ "que_comentan": "Los usuarios celebran masivamente la caída de Netanyahu, lo comparan con Donald Trump, piden que sea juzgado en La Haya por crímenes de guerra y lo vinculan con Jared Kushner y la política exterior de EE. UU.",
+ "formula": "Noticia de impacto internacional + tuit textual del protagonista en crisis + burla a su reacción victimista + conexión con la política doméstica de EE. UU.",
+ "por_que_funciono": "Aprovecha la narrativa de 'caída de un tirano' usando un tuit directo y explosivo ('I did it'), dándole al público demócrata y anti-Trump el espectáculo de un aliado conservador perdiendo el control en tiempo real.",
+ "chicanas": [
+  {
+   "texto": "I did it",
+   "autor": "Gadi Eisenkot",
+   "blanco": "Benjamin Netanyahu",
+   "minuto": "0:19",
+   "contexto": "Tuit publicado tras notificar la formación de un nuevo gobierno en Israel.",
+   "tipo": "dato_letal",
+   "por_que_funciona": "Es una frase ultra corta, triunfalista y directa que dinamita la postura oficial del primer ministro saliente."
+  },
+  {
+   "texto": "Eisenkot is deliberately choosing a minority government controlled by his terror-supporting partners, the enemies of the state. He never wanted unity.",
+   "autor": "Benjamin Netanyahu",
+   "blanco": "Gadi Eisenkot",
+   "minuto": "0:36",
+   "contexto": "Declaración oficial de Netanyahu en respuesta al anuncio de la nueva coalición.",
+   "tipo": "exageracion",
+   "por_que_funciona": "Muestra la desesperación y el tono hiperbólico de un líder acorralado que recurre a descalificar a sus oponentes como enemigos nacionales."
+  }
+ ],
+ "transcripcion": "[0:00] Israeli Prime Minister Bibi Netanyahu is absolutely crashing out right now because he may be just days away from losing power in Israel. [0:07] Earlier today, Gadi Eisenkot, the former head of the Israeli military, formally notified Israeli President Isaac Herzog that he has successfully formed a new government. [0:15] He went on social media and he posted this very simple message saying, quote, 'I did it'. [0:19] Now, there still needs to be a confidence vote in the Kneset, that's Israel's parliament, which is expected to take place this week. [0:26] But if and when that goes through, Netanyahu is done, finished. He is out and well, Netanyahu is not taking this well. [0:34] He put out a statement accusing Eisenkot of forming a government controlled by, quote, 'enemies of the state' and saying that anyone who helps bring this government into power will, quote, 'be remembered with infamy and judged by history'. [0:46] That kind of loser language sounds awfully familiar to me. [0:49] This is all happening following Israel's first election since the October 7th attacks, so we could be just days away from a massive political shake-up in Israel, with enormous implications for the Middle East and for Donald Trump, who is potentially about to lose one of his closest international allies in power. [1:04] Spread the word and listen to the MeidasTouch podcast for more updates.",
+ "publico": {
+  "que_dispara": "La caída de Benjamin Netanyahu y su reacción desesperada en redes sociales ante la formación de un nuevo gobierno en Israel.",
+  "indignacion": [
+   {
+    "quien_se_enoja": "Seguidores y votantes de la línea editorial del canal",
+    "que_los_enoja": "Las políticas de Netanyahu, los crímenes de guerra denunciados y su relación con Donald Trump y Jared Kushner",
+    "nivel": 9
+   }
+  ],
+  "que_contestan_los_rivales": "Acusaciones de antisemitismo o defensa de la soberanía de Israel frente a sus enemigos regionales.",
+  "pelea": "Progresistas estadounidenses y críticos de la política exterior de EE. UU. en Israel contra los aliados tradicionales de Israel y la administración Trump.",
+  "palabras_del_publico": [
+   "war criminal",
+   "The Hague",
+   "ICC",
+   "genocide",
+   "Trump",
+   "Kushner",
+   "prison",
+   "corrupt",
+   "lock him up"
+  ],
+  "que_se_comparte": "El tuit de Gadi Eisenkot ('I did it') y la predicción de que Netanyahu terminará en prisión o ante la Corte Penal Internacional.",
+  "humor": "Comparaciones sarcásticas sobre el futuro destino de Netanyahu en Florida junto a Trump ('maga lardo') y bromas sobre su desesperación."
+ },
+ "miniatura": {
+  "texto": "Tibi has succeeded. Eisenkot is deliberately choosing a minority government controlled by his terror-supporting partners, the enemies of the state...",
+  "palabras": 28,
+  "cara": "El presentador mirando a cámara con expresión de asombro y una sonrisa leve de complicidad.",
+  "encuadre": "Primer plano medio del presentador superpuesto con capturas superpuestas de los tuits de Netanyahu y el fondo de vegetación.",
+  "colores": "Negro, blanco, verde oscuro de la vegetación y tonos oscuros en la interfaz de Twitter.",
+  "recursos": [
+   "Capturas de tuits oficiales recortadas",
+   "Texto en miniatura de declaraciones políticas"
+  ],
+  "por_que_hace_tocar": "Muestra un tuit oficial real y explosivo de un líder mundial en plena crisis, generando la urgencia de enterarse de quién lo escribió y qué consecuencias tendrá."
+ },
+ "id": "yeELnB8lUnw",
+ "canal": "MeidasTouch",
+ "canal_id": "UC9r9HYFxEQOBXSopFS61ZWg",
+ "bando": "",
+ "titulo": "🚨 Netanyahu CRASHES OUT after finding out IT’S OVER…",
+ "fecha": "2026-12-06T21:19:30Z",
+ "vistas": 230660,
+ "likes": 21536,
+ "comentarios": 1120,
+ "dur": 68,
+ "formato": "corto",
+ "x": 2.47,
+ "x_debate": 0.92,
+ "tipo_medio": "",
+ "comentarios_leidos": 40,
+ "url": "https://www.youtube.com/watch?v=yeELnB8lUnw",
+ "analizado": "2026-12-16T02:17:04-03:00",
+ "modelo": "gemini-3.5-flash-lite"
+}
