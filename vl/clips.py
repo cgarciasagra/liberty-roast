@@ -764,6 +764,57 @@ def _api_filtro(ids, f, C):
     return out
 
 
+def limpiar_huerfanos():
+    """15/12 (dueño: el repo pasó 1 GB): videos de clips que quedaron sin catálogo (bajadas cortadas, clips descartados)
+    se borran; antes se acumulaban (había 68, 118 MB)."""
+    ind = catalogo()
+    usados = {os.path.normpath(os.path.join(RAIZ, v[k])) for v in ind.values() for k in ("video", "archivo") if v.get(k)}
+    n = 0
+    for f in os.listdir(AUTO):
+        p = os.path.normpath(os.path.join(AUTO, f))
+        if f.endswith((".mp4", ".mp3", ".m4a", ".webm", ".part")) and p not in usados:
+            try:
+                os.remove(p); n += 1
+            except OSError:
+                pass
+    if n:
+        log("Clips: %d videos sin catálogo borrados" % n)
+
+
+def limpiar_viejos(dias=4):
+    """15/12 (dueño: el repo pasó 1 GB): el audio y el video de los clips de más de 'dias' se borran (el texto, los tiempos
+    de cada palabra y los datos quedan en el catálogo). Se salvan los que están en datos/prioridad.json o en una escaleta
+    de la sala. Lo viejo que haga falta para el archivo se vuelve a bajar."""
+    import glob
+    ind = catalogo()
+    lim = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=dias)).isoformat()
+    try:
+        salvar = set(json.load(open(os.path.join(RAIZ, "datos", "prioridad.json"), encoding="utf-8")).get("clips", []))
+    except Exception:
+        salvar = set()
+    for f in glob.glob(os.path.join(RAIZ, "datos", "sala", "*.json")):
+        try:
+            salvar |= set(re.findall(r"clip-[a-z0-9\-]+", open(f, encoding="utf-8").read()))
+        except Exception:
+            pass
+    n, cambio = 0, False
+    for cid, v in ind.items():
+        if cid in salvar or (v.get("fecha") or "9") >= lim[:10]:
+            continue
+        for k in ("video", "archivo"):
+            if v.get(k) and os.path.exists(os.path.join(RAIZ, v[k])):
+                try:
+                    os.remove(os.path.join(RAIZ, v[k])); n += 1
+                except OSError:
+                    pass
+            if v.get(k):
+                v[k + "_borrado"] = v.pop(k); cambio = True
+    if cambio:
+        _guardar(ind)
+    if n:
+        log("Clips: %d archivos de clips de más de %d días borrados (el texto queda)" % (n, dias))
+
+
 def buscar_nuevos(c=None, maximo=1, presupuesto_seg=300):
     """Revisa los canales y deja listos hasta 'maximo' clips nuevos. Nunca rompe la producción si falla."""
     import time
@@ -1026,7 +1077,13 @@ if __name__ == "__main__":
                 if type(e).__name__ == "Bloqueado":   # (como __main__, la clase de vl.clips es otra: se compara el nombre)
                     raise
                 log("Radio con video: falló la pasada (%s)" % str(e)[:200])
-        print(propios(c), buscar_nuevos(c, maximo=2, presupuesto_seg=int(os.environ.get("VL_CLIPS_SEG") or 600)))
+        # 15/12: hasta 6 por pasada (cada programa largo ahora da varias ideas; con 2 se cortaba enseguida)
+        print(propios(c), buscar_nuevos(c, maximo=int(os.environ.get("VL_CLIPS_MAX_PASADA") or 6), presupuesto_seg=int(os.environ.get("VL_CLIPS_SEG") or 900)))
+        try:
+            limpiar_viejos()
+            limpiar_huerfanos()
+        except Exception as e:
+            log("Clips: no pude limpiar huérfanos (%s)" % str(e)[:120])
         if os.environ.get("VL_VISTOS_LOCAL"):
             # 14/12 (dueño): los memes aprobados se cortan (solo sus segundos, audio y video) y quedan listos para el episodio
             try:

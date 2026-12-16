@@ -66,6 +66,35 @@ def transcribir(ruta, idioma="es"):
     return segs or None
 
 
+def palabras_exactas(ruta, idioma="es"):
+    """15/12 (hoja de ruta v2: la frase clave entera, cortada justo): [(palabra, inicio, fin)] medidos por Whisper de Groq
+    sobre el audio real del clip. None si no hay cupo o clave (se usan los tiempos del catálogo)."""
+    key = os.environ.get("GROQ_API_KEY", "").strip()
+    if not key or _sin_cupo["groq_audio"]:
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        parte = os.path.join(tmp, "p.mp3")
+        try:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ruta, "-vn", "-ac", "1", "-ar", "16000", "-b:a", "48k", parte],
+                           check=True, timeout=300, stdin=subprocess.DEVNULL)
+            with open(parte, "rb") as f:
+                r = requests.post(GROQ + "/audio/transcriptions", headers={"Authorization": "Bearer " + key},
+                                  files={"file": ("p.mp3", f, "audio/mpeg")},
+                                  data=[("model", WHISPER), ("language", idioma), ("response_format", "verbose_json"),
+                                        ("temperature", "0"), ("timestamp_granularities[]", "word"),
+                                        ("timestamp_granularities[]", "segment")], timeout=300)
+            if r.status_code == 429:
+                _sin_cupo["groq_audio"] = True
+                return None
+            r.raise_for_status()
+            ws = r.json().get("words") or []
+            out = [(str(w.get("word") or "").strip(), float(w["start"]), float(w["end"])) for w in ws if str(w.get("word") or "").strip()]
+            return out or None
+        except Exception as e:
+            log("Whisper por palabra (Groq) no disponible (%s)" % str(e)[:120])
+            return None
+
+
 def texto(pedido, sistema="", max_tokens=1200):
     """Respuesta de texto de apoyo, o None. Orden (10/12): Groq (gratis, cupo propio) → Gemini liviano (pocos tokens) →
     Cloudflare al final. Antes Cloudflare iba primero con un modelo de 70B que gasta el MISMO cupo diario que las imágenes

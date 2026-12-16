@@ -349,6 +349,22 @@ def por_grabacion(cid, cl, c, desde, hasta, dur, mp3):
             return None
         log("  %s: encontrado en la grabación en vivo de la PC → segundo %.1f, coincidencia %.2f" % (cid, t, r))
         final = os.path.join(clips.AUTO, cid + ".mp4")
+        if len(partes) > 2:
+            # 15/12: saltar a un segundo dentro de muchos pedazos pegados falla en algunas grabaciones (los tiempos internos
+            # de cada pedazo no siguen); se vuelve a pegar SOLO el pedazo donde está la voz y el siguiente, y se ubica ahí.
+            acum, k = 0.0, 0
+            for i, (pz, _) in enumerate(partes):
+                dz = duracion(pz) or 600.0
+                if acum + dz > t:
+                    k = i
+                    break
+                acum += dz
+            chico = partes[max(0, k - (1 if t - acum < 5 else 0)):k + 2]
+            vivo.unir(chico, tmp)
+            t, r, ok = ubicar(mp3, tmp, 0.0)
+            if not ok:
+                log("  %s: al recortar la grabación la voz dejó de coincidir (%.2f)" % (cid, r))
+                return None
         _, corrido, rc = armar(tmp, t, mp3, final, C.get("video_crf", 28))
         log("  %s: audio y video cortados juntos de la grabación; control de sincronía %+.3f s (r=%.2f)" % (cid, corrido, rc))
         return "listo", "", {"video": os.path.relpath(final, RAIZ).replace("\\", "/"), "falta_video": False,
