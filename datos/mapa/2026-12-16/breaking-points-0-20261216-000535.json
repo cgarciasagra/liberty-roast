@@ -1,0 +1,42 @@
+{
+"id": "breaking-points-0-20261216-000535",
+"fecha": "2026-12-16T00:05:35-03:00",
+"programa": "Breaking Points",
+"medio": "podcast",
+"bando": "neutral",
+"conductor": "",
+"cuando": "December 15, 2026",
+"resumen": "Breaking Points hosts discuss the wide-open 2028 Democratic primary, analyzing why progressive figures like Ro Khanna are failing to break through while internet-furious figures like Abdul generate massive viral engagement through right-wing outrage.",
+"hablantes": [
+"Saagar Enjeti (host)",
+"Emily Jager (host)"
+],
+"argumentos": [
+{
+"tesis": "Voters gravitate toward candidates who trigger their political opponents rather than traditional policy-focused politicians.",
+"quien": "Saagar Enjeti",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "19:41",
+"fin": "20:05",
+"quien": "Saagar Enjeti",
+"cita": "on the right one of the main reasons that a lot of people love Trump is just because he's hated by the right people I mean that's probably I would say 95% of it it's like I love Trump but they hate his critics so they're like by supporting Trump I trigger Mika or somebody like that you know or my you know liberal onto I can't stand like that's a significant part of the I mean human psychology is the same writer left right",
+"tipo": "humor",
+"tema": "Why people actually support Donald Trump",
+"por_que_explota": "It directly mocks the left-wing psychological obsession with Trump and admits the pure tribalism behind why voters pick their candidates, hitting close to home for both sides.",
+"respuesta_posible": "Spot on. They hate the right people, and we love that they hate them.",
+"nota": 9,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1181.0,
+"fin_s": 1205.0,
+"clip": "clip-breaking-points-0-20261216-0005-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

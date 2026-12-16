@@ -1,0 +1,60 @@
+{
+"id": "breaking-points-3-20261216-001150",
+"fecha": "2026-12-16T00:11:50-03:00",
+"programa": "Breaking Points",
+"medio": "podcast",
+"bando": "neutral",
+"conductor": "",
+"cuando": "December 15, 2026",
+"resumen": "Breaking Points hosts discuss geopolitical developments from the G20, including Donald Trump's tariff stance, luxury gatherings in Miami, and Xi Jinping's massive political purge in Shanghai over AI oversight.",
+"hablantes": [
+"the hosts"
+],
+"argumentos": [
+{
+"tesis": "China's strict AI controls and political purges show the CCP prioritizes regime survival above technological dominance.",
+"quien": "the host",
+"postura": "neutral",
+"datos_citados": [
+"Shanghai's AI industry rapid growth was outpacing the Communist Party's ability to maintain oversight",
+"the head of Shanghai was placed under corruption investigation and ousted"
+]
+}
+],
+"momentos": [
+{
+"inicio": "04:24",
+"fin": "04:56",
+"quien": "the host",
+"cita": "Well, I do have a statement. All wars must end. I like that. But sometimes you have to go to war to end a war. As an example with Iran, they can't have a nuclear weapon.",
+"tipo": "jab",
+"tema": "Trump quote on ending wars",
+"por_que_explota": "Pits anti-interventionist views against Trump's tough talk on Iran, creating division among conservative populist audiences.",
+"respuesta_posible": "Peace through strength beats endless Biden-style weakness every single time.",
+"nota": 7,
+"linea": 7,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 264.0,
+"fin_s": 296.0,
+"clip": "clip-breaking-points-3-20261216-0011-0"
+},
+{
+"inicio": "03:26",
+"fin": "04:05",
+"quien": "the host",
+"cita": "Now the G20 is there and it's just like accepted. I mean, that's how much he has lowered the bar in terms of corruption, pressuring all these delegations to stay there, obviously to his own personal benefit, with his gold statue looming. It is really gross and I don't want to lose sight of that.",
+"tipo": "outrage",
+"tema": "G20 hosted at Trump properties",
+"por_que_explota": "Triggers legacy media talking points about Trump and corruption, angering Trump supporters who see it as standard political grandstanding.",
+"respuesta_posible": "Cry more about where world leaders stay while Trump delivers actual results.",
+"nota": 6,
+"linea": 5,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 206.0,
+"fin_s": 245.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,64 @@
+{
+"id": "breaking-points-2-20261216-001013",
+"fecha": "2026-12-16T00:10:13-03:00",
+"programa": "Breaking Points",
+"medio": "podcast",
+"bando": "neutral",
+"conductor": "",
+"cuando": "December 15, 2026",
+"resumen": "The Breaking Points hosts analyze the post-Trump 2028 landscape for the GOP, focusing on JD Vance and Marco Rubio, their baggage regarding the Iran war, and the dynamic of the Republican primary base.",
+"hablantes": [
+"Emily (host)",
+"Sagar (host)",
+"Ryan (host)",
+"Thomas Massey (guest)"
+],
+"argumentos": [
+{
+"tesis": "JD Vance and Marco Rubio both carry heavy baggage from the Trump administration heading into 2028.",
+"quien": "Emily",
+"postura": "neutral",
+"datos_citados": [
+"75%",
+"95%"
+]
+}
+],
+"momentos": [
+{
+"inicio": "14:15",
+"fin": "14:44",
+"quien": "Emily",
+"cita": "On the Republican side, it's entertainment. It's literal WWE, which is why Trump is the natural person to win the non-college educated vote in 2024 and to win households under 100,000 because it's basically all theater and it's vibe-spaced, etgetStatusCode cetera.",
+"tipo": "jab",
+"tema": "Vibe-based voting vs policy on the right",
+"por_que_explota": "Pokes fun at how the establishment views populist voters, which our audience loves to flip back on them as a badge of honor.",
+"respuesta_posible": "Call it WWE politics all you want, it's beating the DC swamp at its own game.",
+"nota": 9,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 855.0,
+"fin_s": 884.0,
+"clip": "clip-breaking-points-2-20261216-0010-0"
+},
+{
+"inicio": "05:38",
+"fin": "06:12",
+"quien": "Thomas Massey",
+"cita": "Donald Trump's approval rating among Republican primary voters is 75%. Now we took a shellacking because it used to be 95%. And 20% of the 20, 15 stayed home and five flew the middle finger and went and voted for Democrats because he busted up our coalition.",
+"tipo": "stat",
+"tema": "Trump approval rating and primary voter shift",
+"por_que_explota": "It gives hard primary numbers that will frustrate conservative purists while driving establishment media crazy.",
+"respuesta_posible": "Even when the numbers dip, the MAGA base remains the undisputed heart of the party.",
+"nota": 8,
+"linea": 8,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 338.0,
+"fin_s": 372.0,
+"clip": "clip-breaking-points-2-20261216-0010-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

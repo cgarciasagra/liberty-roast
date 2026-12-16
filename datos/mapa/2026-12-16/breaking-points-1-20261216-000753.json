@@ -1,0 +1,74 @@
+{
+"id": "breaking-points-1-20261216-000753",
+"fecha": "2026-12-16T00:07:53-03:00",
+"programa": "Breaking Points",
+"medio": "podcast",
+"bando": "neutral",
+"conductor": "",
+"cuando": "December 15, 2026",
+"resumen": "Breaking Points hosts discuss the 2026 political landscape, analyzing progressive favorites like Abdul and Talarico, potential unconventional presidential runs, and Republican contenders like Marco Rubio and JD Vance.",
+"hablantes": [
+"the host",
+"a guest",
+"Emily",
+"Ryan",
+"Saga"
+],
+"argumentos": [
+{
+"tesis": "The left and populist right need fresh, unconventional candidates like Abdul or Talarico to break stale political norms.",
+"quien": "a guest",
+"postura": "neutral",
+"datos_citados": []
+},
+{
+"tesis": "Marco Rubio can successfully transition the Trump legacy into a more traditional conservative primary run.",
+"quien": "the host",
+"postura": "neutral",
+"datos_citados": []
+},
+{
+"tesis": "JD Vance's populist economic message is essential to prevent corporate greed from handing the country over to socialism.",
+"quien": "JD Vance",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "18:50",
+"fin": "19:24",
+"quien": "JD Vance",
+"cita": "If you tell people that only a communist will lower their health insurance premiums, eventually they're gonna elect a communist to do the job. But I think the same truth applies to a number of other things, including wages... Either industry leaders, like all of you, will allow your countrymen to share in the prosperity they helped you create, or we're gonna get socialism.",
+"tipo": "stat",
+"tema": "JD Vance warns corporate elites about socialism",
+"por_que_explota": "Drives massive discussion by taking populist economics straight to the corporate elite at the Business Roundtable, forcing a wedge through the traditional GOP establishment.",
+"respuesta_posible": "JD is right here—either corporate America starts backing American workers or they're handing the keys over to the left.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1130.0,
+"fin_s": 1164.0,
+"clip": "clip-breaking-points-1-20261216-0007-0"
+},
+{
+"inicio": "14:22",
+"fin": "15:08",
+"quien": "Marco Rubio",
+"cita": "This is our country, our people. This is our home. It belongs to us and to our posterity. We carry a sacred duty to its past and to its future. The glory of America is not some distant history. It lives on in our people, in the land, in the character, and the ambition.",
+"tipo": "jab",
+"tema": "Marco Rubio releases patriotic presidential preview ad",
+"por_que_explota": "Puts the establishment GOP front and center, triggering debate among conservatives who want a true America First fighter versus the old neoconservative guard.",
+"respuesta_posible": "Here comes the 2016 playbook again. Are we really going back to polished neocon campaign ads?",
+"nota": 7,
+"linea": 7,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 862.0,
+"fin_s": 908.0,
+"clip": "clip-breaking-points-1-20261216-0007-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
