@@ -1,0 +1,67 @@
+{
+"id": "meidastouch-0-20261215-235421",
+"fecha": "2026-12-15T23:54:21-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 16, 2026",
+"resumen": "MeidasTouch hosts ranting against House Republicans and interviewing former Biden OMB Director Shalanda Young, attacking Trump administration officials like Russ Vought and pushing progressive talking points.",
+"hablantes": [
+"the host",
+"Shalanda Young"
+],
+"argumentos": [
+{
+"tesis": "Republican budget cuts and program reforms are harming regular Americans and children.",
+"quien": "the host",
+"postura": "anti_trump",
+"datos_citados": [
+"5 million people have lost SNAP since July 2025"
+]
+},
+{
+"tesis": "Federal programs under Biden were executed faithfully to help everyday working people.",
+"quien": "Shalanda Young",
+"postura": "anti_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "17:11",
+"fin": "17:31",
+"quien": "the host",
+"cita": "Hemos visto estos reuniones de la Cámara de Trump que, diría, parecían que eran de Corea del Norte, pero creo que he visto las reuniones del gabinete de Corea del Norte, son un poco más disciplinados de lo que vemos de Trump. Es raro, es distopía, realidad, idiocracia, no puedo describirlo",
+"tipo": "exaggeration",
+"tema": "Comparing Trump cabinet to North Korea",
+"por_que_explota": "Unhinged hyperbole comparing the Trump administration to North Korea will make conservative audiences laugh at their total meltdown.",
+"respuesta_posible": "Comparing Trump's team to North Korea? These guys are still having a four-year panic attack on camera.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1031.0,
+"fin_s": 1051.0,
+"clip": "clip-meidastouch-0-20261215-2354-0"
+},
+{
+"inicio": "04:53",
+"fin": "05:13",
+"quien": "the host",
+"cita": "It's Christmas time. Children are going hungry According to the Food Research Action Center 5 million people have lost SNAP since July 2025 What",
+"tipo": "outrage",
+"tema": "SNAP benefits and child hunger claims",
+"por_que_explota": "Uses emotional manipulation about hungry children around Christmas to smear Republican spending cuts, infuriating conservative viewers who know it's about eliminating waste and fraud.",
+"respuesta_posible": "Left-wing podcasts crying about food stamps while ignoring rampant waste and illegal immigrants milking the system. Classic MeidasTouch tears.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 293.0,
+"fin_s": 313.0,
+"clip": "clip-meidastouch-0-20261215-2354-1"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

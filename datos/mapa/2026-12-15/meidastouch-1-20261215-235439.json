@@ -1,0 +1,45 @@
+{
+"id": "meidastouch-1-20261215-235439",
+"fecha": "2026-12-15T23:54:39-03:00",
+"programa": "MeidasTouch",
+"medio": "podcast",
+"bando": "opositor",
+"conductor": "",
+"cuando": "December 16, 2026",
+"resumen": "Shalonda Young, exdirectora de la OMB de la administración Biden, aparece en MeidasTouch para defender el uso de la reconciliación por parte de los demócratas contra la agenda de Trump y hablar de decencia política.",
+"hablantes": [
+"Shalonda Young (exdirectora de OMB)",
+"the host (MeidasTouch)"
+],
+"argumentos": [
+{
+"tesis": "Los demócratas deben usar la reconciliación y todas las herramientas para forzar a Trump a vetar leyes.",
+"quien": "Shalonda Young",
+"postura": "anti_trump",
+"datos_citados": [
+"American Rescue Plan",
+"Inflation Reduction Act"
+]
+}
+],
+"momentos": [
+{
+"inicio": "03:07",
+"fin": "03:30",
+"quien": "Shalonda Young",
+"cita": "soy un gran creyente de que los demócratas deberían usar cada herramienta a su disposición, la reconciliación siendo una parte clave de eso, poner legislación en la mesa de Donald Trump. Si él quisiera vetoar la baja tasa de salario, si él quisiera vetoar, uh, sabes, políticas de salud para bajar los costos a los americanos, él puede explicar eso a los americanos.",
+"tipo": "jab",
+"tema": "Demócratas usando reconciliación contra Trump",
+"por_que_explota": "Muestra la desesperación de los demócratas que perdieron las elecciones buscando cómo bloquear la agenda de Trump en el Congreso.",
+"respuesta_posible": "Perdieron en las urnas y ahora quieren usar tecnicismos del Congreso para frenar al presidente elegido por los americanos. ¡Acepten el resultado!",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 187.0,
+"fin_s": 210.0,
+"clip": "clip-meidastouch-1-20261215-2354-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
