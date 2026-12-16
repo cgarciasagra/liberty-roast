@@ -1,0 +1,79 @@
+{
+"id": "breaking-points-2-20261216-122328",
+"fecha": "2026-12-16T12:23:28-03:00",
+"programa": "Breaking Points",
+"medio": "podcast",
+"bando": "neutral",
+"conductor": "",
+"cuando": "December 15, 2026",
+"resumen": "Breaking Points discusses the internal dynamics of the Republican party, the 2026/2028 landscape for JD Vance and Marco Rubio, voter loyalty to Trump, and the recent G20 summit held in North Korea.",
+"hablantes": [
+"Sagar Enjeti, host",
+"Emily Jorshing, host",
+"Ryan Grim, host",
+"Thomas Massey, guest / congressman"
+],
+"argumentos": [
+{
+"tesis": "Republican primary voters remain intensely loyal to Donald Trump's brand and personality over rigid policy orthodoxy.",
+"quien": "Sagar Enjeti",
+"postura": "neutral",
+"datos_citados": [
+"75%"
+]
+}
+],
+"momentos": [
+{
+"inicio": "06:40",
+"fin": "07:31",
+"quien": "Thomas Massey",
+"cita": "Donald Trump's approval rating among Republican primary voters is 75%. Now, we took a shellacking because it used to be 95%. And 20% of the 2015 stayed home and five flew the middle finger and went and voted for Democrats because he busted up our coalition.",
+"tipo": "stat",
+"tema": "Trump primary voter approval poll numbers",
+"por_que_explota": "Direct data and blunt honesty from a sitting Republican congressman about the realities of the MAGA base and primary dynamics.",
+"respuesta_posible": "Massey dropping the real numbers while the legacy media pretends the base is walking away.",
+"nota": 9,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 400.0,
+"fin_s": 451.0,
+"clip": "clip-breaking-points-2-20261216-1223-0"
+},
+{
+"inicio": "14:26",
+"fin": "15:18",
+"quien": "Sagar Enjeti",
+"cita": "On the Republican side, it's entertainment. It's literal WWE, which is why Trump is the natural person to win the non-college educated vote... because it's basically all theater and it's vibes-based.",
+"tipo": "outrage",
+"tema": "Voter behavior and education divide",
+"por_que_explota": "Dismisses the Republican base's motivations as 'WWE' and 'theater,' which directly triggers conservative viewers who hate being condescended to by podcasters.",
+"respuesta_posible": "Left-wing podcasters still think calling working-class voters 'WWE fans' is a clever insult. Keep underestimating us.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 866.0,
+"fin_s": 918.0,
+"clip": "clip-breaking-points-2-20261216-1223-1"
+},
+{
+"inicio": "04:04",
+"fin": "04:30",
+"quien": "Ryan Grim",
+"cita": "The right and the business world loves to kind of make fun of the left for being disconnected from reality... And JD Vance is like, hey, guys, why don't you all just voluntarily pay your workers more? Just because if you don't, you're going to get socialism.",
+"tipo": "jab",
+"tema": "JD Vance economic populism critique",
+"por_que_explota": "Pokes fun at the tension between populist economic ideas and corporate reality, appealing to viewers who like smart political critiques.",
+"respuesta_posible": "Even when they try to dismiss working-class populism, the media elite just don't get what everyday Americans want.",
+"nota": 7,
+"linea": 6,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 244.0,
+"fin_s": 270.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

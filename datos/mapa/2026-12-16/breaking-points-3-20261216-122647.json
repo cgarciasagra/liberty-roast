@@ -1,0 +1,58 @@
+{
+"id": "breaking-points-3-20261216-122647",
+"fecha": "2026-12-16T12:26:47-03:00",
+"programa": "Breaking Points",
+"medio": "podcast",
+"bando": "neutral",
+"conductor": "",
+"cuando": "December 15, 2026",
+"resumen": "Breaking Points covers the G20 summit, Donald Trump's tariffs and defense of them, China's economic leverage through rare earth minerals, and Xi Jinping's massive political purge related to AI control.",
+"hablantes": [
+"the host"
+],
+"argumentos": [
+{
+"tesis": "China holds unique economic leverage over the US via rare earth minerals and chip restrictions.",
+"quien": "a guest",
+"postura": "neutral",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "05:58",
+"fin": "06:19",
+"quien": "Donald Trump",
+"cita": "All wars must end. I like that. But sometimes you have to go to war to end the war. As an example with Iran, they can't have a nuclear weapon. We hit them very hard. They're not the same country. Sometimes you have to fight a war to end a war.",
+"tipo": "outrage",
+"tema": "Trump quote on Iran war",
+"por_que_explota": "Foreign policy debates always spark fierce division between America First populists and interventionists.",
+"respuesta_posible": "At least Trump is honest about stopping a nuclear Iran instead of funding them like the previous administration.",
+"nota": 8,
+"linea": 8,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 358.0,
+"fin_s": 379.0,
+"clip": "clip-breaking-points-3-20261216-1226-0"
+},
+{
+"inicio": "02:08",
+"fin": "02:45",
+"quien": "a guest",
+"cita": "Every other nation was coming to the United States as a supplicant... and they said that she was the only party who came to the G20 with leverage over Donald Trump. And specifically, this rare earth mineral shortage, which they're holding up, is in retaliation for a lot of the current discussion in Washington over the Nvidia chips.",
+"tipo": "stat",
+"tema": "China rare earth leverage against US tariffs",
+"por_que_explota": "Touches on US-China trade tensions and Trump's tariffs, highly relevant to economic nationalists and free-market commentators alike.",
+"respuesta_posible": "China playing hardball with rare earths just proves decoupling from Beijing is the only path forward.",
+"nota": 7,
+"linea": 7,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 128.0,
+"fin_s": 165.0,
+"clip": "clip-breaking-points-3-20261216-1226-1"
+}
+],
+"modelo": "gemini-flash-lite-latest"
+}
