@@ -1,0 +1,44 @@
+{
+"id": "breaking-points-0-20261216-001404",
+"fecha": "2026-12-16T00:14:04-03:00",
+"programa": "Breaking Points",
+"medio": "podcast",
+"bando": "neutral",
+"conductor": "",
+"cuando": "December 15, 2026",
+"resumen": "Breaking Points hosts discuss recent AI cyber attacks on US government agencies, warnings about potential grid outages, and a massive New York Times report exposing Jeffrey Epstein's network involving tech and media figures.",
+"hablantes": [
+"Ryan (host)",
+"Emily (host)"
+],
+"argumentos": [
+{
+"tesis": "Big tech companies and leaders create AI risks and then position themselves to profit from cybersecurity and safety solutions.",
+"quien": "Emily",
+"postura": "neutral",
+"datos_citados": [
+"US energy department, NASA, Oak Ridge National Nuclear and Supercomputer lab and other US government agencies hit by AI cyber attack through Microsoft"
+]
+}
+],
+"momentos": [
+{
+"inicio": "03:23",
+"fin": "03:55",
+"quien": "Emily",
+"cita": "And he's not wrong about any of that Ryan but one of the infuriating things about listening to guys like this talk is that you know Microsoft is involved also in trying to push forward the frontier of AI and so you are own half of open or whatever. Yes, so you are involved in creating the situation and then you also want to be the one to sell the tools to deal with the situation.",
+"tipo": "contradiction",
+"tema": "Microsoft hypes AI risks while selling AI",
+"por_que_explota": "Exposes corporate hypocrisy, infuriating viewers who hate tech monopolies creating crises to profit off the solution.",
+"respuesta_posible": "Big Tech breaks the dam and then tries to sell you the umbrella. Classic corporate scam.",
+"nota": 9,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 203.0,
+"fin_s": 235.0,
+"clip": "clip-breaking-points-0-20261216-0014-0"
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
