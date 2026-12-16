@@ -1,26 +1,26 @@
 {
- "actualizado": "2026-12-15T19:54:11-03:00",
+ "actualizado": "2026-12-16T09:21:00-03:00",
  "fuentes": {
   "Google: Trump": 100,
   "Google: White House": 100,
-  "Google: Democrats": 100,
-  "Google: Kamala Harris": 51,
-  "Google: Gavin Newsom": 100,
-  "Google: AOC Ocasio-Cortez": 50,
+  "Google: Democrats": 99,
+  "Google: Kamala Harris": 64,
+  "Google: Gavin Newsom": 99,
+  "Google: AOC Ocasio-Cortez": 40,
   "Google: Chuck Schumer": 64,
   "Google: JD Vance": 100,
   "Google: tariffs economy": 100,
   "Google: inflation CPI": 100,
-  "Google: gas prices": 99,
-  "Google: border immigration ICE": 34,
+  "Google: gas prices": 100,
+  "Google: border immigration ICE": 48,
   "Google: Mamdani New York": 100,
-  "Google: Pritzker Illinois": 67,
-  "Google: government shutdown": 61,
+  "Google: Pritzker Illinois": 98,
+  "Google: government shutdown": 54,
   "Google: Supreme Court ruling": 100,
-  "Google: site:cnn.com Trump": 99,
-  "Google: site:ms.now Trump": 83,
-  "Google: site:nytimes.com Trump": 99,
-  "Google: site:washingtonpost.com Trump": 97,
+  "Google: site:cnn.com Trump": 98,
+  "Google: site:ms.now Trump": 82,
+  "Google: site:nytimes.com Trump": 100,
+  "Google: site:washingtonpost.com Trump": 98,
   "Fox News": 25,
   "New York Post": 20,
   "Politico": 30,
@@ -28,1424 +28,1103 @@
   "NPR": 10,
   "The New York Times": 20,
   "Washington Examiner": 10,
-  "Breitbart": 48
+  "Breitbart": 50
  },
  "items": [
   {
-   "titulo": "Border Patrol agent charged with murder in shooting death of Alex Pretti",
-   "resumen": "",
-   "fuente": "5 EYEWITNESS NEWS",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQbUt1OXJiR01uemFyUWpzOEE0a0JjaVBBOWlaNFdCMTFXMTVKb1RXa2JocnFXQThpcGlfdkZqTk8wdUxWemdwX1VTMWlEYzE2LUFqTXVnR3V4Njl2VzVKcGgwbHRNRHgwSzQ4b1dHdnN2QkRPcUJhdEVuTldEZk0tOFdTR0xIWW95d2twcTVFdUNoMjd2SEhZYm9WLVRvTzd4QndjcQ?oc=5",
-   "fecha": "2026-12-15T19:41:15-03:00",
+   "titulo": "Will Trump slap Santa with tariffs?",
+   "resumen": "Christmas came early for America’s importers this year when the Supreme Court in February ruled 6-3 that the emergency-powers law President Donald Trump relied on for his first tariff barrage doesn’t authorize a president to tax imports. Unfortunately, the relief was short-lived. The administration replaced those tariffs with a temporary across-the-board tariff, “forced labor” tariffs […]",
+   "fuente": "Washington Examiner",
+   "link": "https://www.washingtonexaminer.com/op-eds/4835042/trump-tariffs-christmas-santa-unfair-trade/",
+   "fecha": "2026-12-16T09:00:00-03:00",
    "fuentes": [
-    "5 EYEWITNESS NEWS",
-    "kare11.com",
-    "The New Daily",
-    "Mother Jones",
-    "Free Malaysia Today",
-    "The Washington Post",
-    "Reuters",
-    "immigration-analytics.com",
-    "The Center Square",
-    "FOX 9 Minneapolis-St. Paul",
-    "Le Monde.fr",
-    "Yahoo News Singapore",
-    "NewsBreak: Local News & Alerts",
-    "The Post Millennial",
-    "The Texas Tribune",
-    "Law Commentary",
-    "Newsmax",
-    "WIRED",
-    "Townhall",
-    "Demokratis.co.id",
-    "Washington Times",
-    "sunny 99.1",
-    "MS NOW",
-    "CNN",
-    "CBS News",
-    "MPR News"
-   ],
-   "otros_titulos": [
-    "US border agent charged with murder over protester’s death",
-    "Border Patrol agent charged with murder in killing of Alex Pretti; parents release statement",
-    "Border Patrol Agent Charged With Murder of Alex Pretti",
-    "US Border Patrol agent charged in death of Minnesota protestor"
-   ],
-   "primera": "2026-12-15T16:30:00-03:00",
-   "medios_3h": 21,
-   "id": "bcfce80313",
-   "tema": "inmigracion",
-   "calor": 1.0,
-   "puntaje": 0.925
-  },
-  {
-   "titulo": "Why This G20 Summit Is Unprecedented",
-   "resumen": "The G20 summit is being held on President Trump’s private properties, in an untraditional arrangement. Our White House correspondent Katie Rogers describes the scene in Florida.",
-   "fuente": "The New York Times",
-   "link": "https://www.nytimes.com/video/us/politics/100000011339981/why-this-g20-summit-is-unprecedented.html",
-   "fecha": "2026-12-15T19:34:12-03:00",
-   "fuentes": [
-    "The New York Times",
-    "NPR",
-    "AP News",
-    "PBS",
-    "The Guardian",
-    "The Hill",
-    "صوت الإمارات",
-    "MS NOW",
-    "HuffPost",
-    "CBS News",
-    "Luxus Plus",
-    "RBC-Ukraine",
-    "Yahoo Finance"
-   ],
-   "otros_titulos": [
-    "Trump winds down the G20 summit with a press conference",
-    "Carney rules out a bad trade deal with Trump and warns of an AI crisis at G20 summit",
-    "WATCH LIVE: Trump holds news conference at G20 summit",
-    "Trump scrambles to get G20 summit back on track after Lavrov controversy"
-   ],
-   "primera": "2026-12-15T00:26:00-03:00",
-   "medios_3h": 5,
-   "id": "bde14de830",
-   "tema": "politica",
-   "calor": 1.0,
-   "puntaje": 0.9247
-  },
-  {
-   "titulo": "Chuck Schumer takes a swipe at Trump over Russian president's virtual G20 appearance, says others want to \"send Putin to jail\" while POTUS \"sends him a Zoom link\"",
-   "resumen": "",
-   "fuente": "primetimer.com",
-   "link": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOSHVzQVlkTWhmR0V4SjNfeDRsdWNzWUh0Y3RubjJIaDBfMWFLb0FBYlFpWWtIbm1Ic2dqUThMNEx1V2g1WU1qbTBjVjlYMHN3aU9wemoyV0dkSTE1eHp5bGVSWVZ5alNJTnhraGhRQ3AzSklnNzlFU3V4WGx1cWVCQWoybEJrcWplSExBVnBCWjgxR2ZJWlBLZFRqQXQtTDFWdjBWeDhmb0lyNU1KMUxFNVJCMk53ZTU1QUFCbWxsWk12aUtJU2cxZm9oUlBVSFNJV1BiWmY5bVFZdWwtVjB0b2llRFlZWmV4MkFuQTBEZWc3UzJZbk91cnk1WHMxZGNQbDl6UDc1Tm9vemRqZ25OSU01MVg5dzg?oc=5",
-   "fecha": "2026-12-15T15:26:00-03:00",
-   "fuentes": [
-    "primetimer.com",
-    "Dagens.com",
-    "Kyiv Post",
-    "uatv.ua",
-    "LIGA.net"
-   ],
-   "otros_titulos": [
-    "Schumer tears into Trump for sending Putin a Zoom link, when “most people want to send Putin to jail”",
-    "Schumer Blasts Trump for Giving Putin a G20 ‘Zoom Link’ Amid Russia’s Attacks on Ukraine",
-    "“Most People Want To Send Putin To Prison, But Trump Sends Him A Zoom Link” — US Senate Democratic Leader Chuck Schumer",
-    "Top Democrat on G20: Most want to send Putin to jail, while Trump throws him a Zoom link"
-   ],
-   "primera": "2026-12-15T05:10:00-03:00",
-   "medios_3h": 0,
-   "id": "ff92c4de04",
-   "tema": "democratas",
-   "calor": 1.0,
-   "puntaje": 0.8929
-  },
-  {
-   "titulo": "Trump touts trade deals with India, Vietnam",
-   "resumen": "Welcome to The Hill's Business & Economy newsletter {beacon} Business & Economy Business & Economy The Big Story Trump signs trade deals with Vietnam, India at G20 President Trump this week has agreed to a pair of trade deals with India and Vietnam, two of the country's top trading partners. © Julia Demaree Nikhinson, Associated...",
-   "fuente": "The Hill",
-   "link": "https://thehill.com/newsletters/business-economy/6283346-trump-touts-trade-deals-with-india-vietnam/",
-   "fecha": "2026-12-15T19:27:59-03:00",
-   "fuentes": [
-    "The Hill",
-    "The Washington Post",
-    "Breitbart",
-    "MS NOW",
-    "CNN",
-    "Fortune",
+    "Washington Examiner",
+    "Mena FN",
     "South China Morning Post",
-    "Time Magazine",
-    "The New York Times",
-    "NOTUS"
-   ],
-   "otros_titulos": [
-    "Tracking Trump: Trump envoys refuse to call Russian invasion illegal; new trade deals; judge orders Trump deposition; and more",
-    "Trump's India and Vietnam Deals Sour Xi Jinping's G20 Visit",
-    "Trump announces trade deal with Vietnam after Hanoi approves Trump Tower project",
-    "Trump touts trade route bearing his name | CNN Politics"
-   ],
-   "primera": "2026-12-14T23:57:57-03:00",
-   "medios_3h": 2,
-   "id": "14a03c8f37",
-   "tema": "economia",
-   "calor": 0.852,
-   "puntaje": 0.839
-  },
-  {
-   "titulo": "Rubio and Vance Photographed Chatting With Russia's Lavrov at G20 Dinner",
-   "resumen": "Russian officials circulated photos of Marco Rubio, JD Vance, Elon Musk and others partying with Sergey V. Lavrov at a Group of 20 dinner hosted by President Trump.",
-   "fuente": "Garowe Online",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNajAtTDhkZGZQVGZXc2RCSkMyM0VnWkR5VHk3OUdhUXYxYVQ5MDFmN090a3dhMzJRUlhUazc5N2VXRzlzWlpMMTNGaWRKc1owMFpHWlY2RWJ3aElGUEZ3OEc3M0l3RVM3aG9WX3hxcklwcjhySUhJaEdLWHNveElKblFOcmRVYlN5Y3pKNGlfMmFNX0xrM0NOWG1KSF9Na3dINGJXR1g3YnlwZWhFX3FHQ0pWdTA?oc=5",
-   "fecha": "2026-12-15T19:39:58-03:00",
-   "fuentes": [
-    "Garowe Online",
-    "New York Post",
-    "The New York Times",
-    "Bloomberg.com",
-    "The Hill",
-    "Arab News",
-    "Washington Examiner",
-    "Newsweek",
-    "Українська правда"
-   ],
-   "otros_titulos": [
-    "Russia gloats as JD Vance, Marco Rubio yuk it up with Sergey Lavrov at G20 summit",
-    "Rubio, Vance and Musk Party With Russia’s Lavrov at G20 Dinner Hosted by Trump",
-    "Vance, Rubio Mingle With Lavrov After G20 Mar-a-Lago Dinner",
-    "Russia shares photos of Lavrov chatting with Rubio, Vance at G20 dinner"
-   ],
-   "primera": "2026-12-15T06:25:00-03:00",
-   "medios_3h": 3,
-   "id": "ffdbc07b83",
-   "tema": "politica",
-   "calor": 1.0,
-   "puntaje": 0.8193
-  },
-  {
-   "titulo": "AOC Says Trump Won’t Sign Latest Epstein Bill Because He’s ‘All Over’ the Files",
-   "resumen": "",
-   "fuente": "People.com",
-   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNRFI2aTJvNmt5SFItRkVmZzFVY2kwcGdhbTIxTG1UbjRiYmRhLVpZVGxLZVhKZmZ4Q0ZUbmdVR3hERk9HeVlOdy1CdUdpTFM1OFoxbG85bEJWdm5WTFJ0QTJrZVVfZkhyaXdYTGJyODhzNUJ6Smh1QW5heHRpSVVibGtFcm1COW41bW9JUkc0Qk00eEFNM3kyMUFpWW0yRjgyTGhxQkh1RHM?oc=5",
-   "fecha": "2026-12-15T19:03:23-03:00",
-   "fuentes": [
-    "People.com",
-    "RadarOnline",
-    "Yahoo",
-    "International Business Times UK",
+    "FOX One",
+    "Nonstop Local News",
+    "The Conway Daily Sun",
     "NewsBreak: Local News & Alerts",
-    "The Hill"
-   ],
-   "otros_titulos": [
-    "AOC Claims Donald Trump Won't Sign Second Epstein Files Transparency Act Because He's 'All Over the Files'",
-    "AOC on Why President Donald Trump Hasn’t Signed the Epstein Bill: ‘This Guy’s All Over the Epstein Files’",
-    "AOC Questions Trump's Reluctance to Sign Transparency Bill: 'This Guy's All Over the Epstein Files'",
-    "‘All Over the Epstein Files’: AOC Takes Aim at Donald Trump As He Delays Bill"
-   ],
-   "primera": "2026-12-15T00:48:00-03:00",
-   "medios_3h": 2,
-   "id": "7b03f6e49c",
-   "tema": "democratas",
-   "calor": 0.519,
-   "puntaje": 0.7941
-  },
-  {
-   "titulo": "Majority of Democrats want Kamala Harris to sit out 2028, poll finds",
-   "resumen": "The Washington Post-Ipsos survey showed that 54% of Democratic-leaning registered voters gave a thumbs down to the prospect of Harris launching her third bid for the presidency",
-   "fuente": "USA Today",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPaDNLeGh1V3hiM3JrZGFsY25VZk15dlpRN0FPNDZJeWstWWJYUWRXM1puRC1Ed3hHWkg5QzBaMkV4ZDdNOXdBUTEzUWhZaDZSSDlQamprYm1UdzY2N2RfaHV1QkZGZ1JTbFhfenp6VUJrSVg0TWViX3J3ckNQbU5JOVdXUFl5YUVhbkk5Q2tPeDdibjBPTEhqcGlzQjdQMHR6WW5LZjBtTEFybTRDMEdNTDZzWlo?oc=5",
-   "fecha": "2026-12-15T17:59:00-03:00",
-   "fuentes": [
-    "USA Today",
-    "Detroit Free Press",
-    "Washington Times",
-    "Washington Examiner",
-    "Newser",
-    "The Times",
-    "NJ.com",
-    "Yahoo News New Zealand",
-    "WABC Radio",
-    "New York Post",
-    "700WLW",
-    "Newsmax",
-    "Daily Kos"
-   ],
-   "otros_titulos": [
-    "Majority of Democrats want Kamala Harris to sit out 2028, poll finds",
-    "Democrats sour on Kamala Harris in new presidential poll",
-    "Majority of Democrats don’t want Harris to make 2028 presidential bid: Poll",
-    "Democrats Really Don't Want Harris to Run in 2028"
-   ],
-   "primera": "2026-12-15T13:00:00-03:00",
-   "medios_3h": 2,
-   "id": "becf05ae81",
-   "tema": "democratas",
-   "calor": 0.185,
-   "puntaje": 0.7656
-  },
-  {
-   "titulo": "More than half of Democratic voters say Kamala Harris should not run for president in 2028",
-   "resumen": "",
-   "fuente": "We Got This Covered",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNRVRWUXBGTU8xdTAwTmtBOUxCeVRzdUJSM3F6RjBrUWUwUmlIUU5MbDZWUFg3OFJ1c0YxdExsdjNNcEJXamhHM0pDd1A4Q0hVbjctOVpha3BISkVnb04xQmF1dE1CY3RQT3ZtMGpoX000aDFVbVZpTjBEYmVLbDZyWXZTQ2tYX01nVW9Tb1JFVVo1c0tfTUhiOGJRQ0NxUGh3VWQxZ2p2cG1GRDFocTdhU0tWRHM2cVIyZE41LWZpemg2UWc?oc=5",
-   "fecha": "2026-12-15T19:00:00-03:00",
-   "fuentes": [
-    "We Got This Covered",
-    "The Daily Wire",
-    "The Washington Post",
-    "The Free Press",
-    "New York Daily News",
-    "AOL.com",
-    "News Radio 1200 WOAI",
-    "The Hill",
-    "Political Wire"
-   ],
-   "otros_titulos": [
-    "Kamala Gets A 2028 Reality Check From Democratic Voters",
-    "Most Democratic voters say Kamala Harris shouldn’t run in 2028, poll finds",
-    "AOC Should Have Run for President",
-    "Poll: 54% of Democratic voters don’t want Kamala Harris to run in 2028"
-   ],
-   "primera": "2026-12-15T10:03:20-03:00",
-   "medios_3h": 2,
-   "id": "5ba0a7c032",
-   "tema": "democratas",
-   "calor": 0.0,
-   "puntaje": 0.7428
-  },
-  {
-   "titulo": "What did AOC say after Trump refused to sign Epstein Files Transparency Act II?",
-   "resumen": "",
-   "fuente": "We Got This Covered",
-   "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxON096M3BxWFJVYWVwZTVMM2xoc3pZeTRqSUc2QUl3U3FZekJSemZsaXhwZVQwX2xVOE9iZmdNUXZRemVBZFlWUFRCa205aTFmUnNuYlRuTWZYRUZhRl9PVzJBcGtramFySndXRElLSnN6bDB1UExQMERjSVlzdXdycUEtZVpsRHBKSlJURzFTLWNVOGR2MTBqZGNqQVExTTRVeGswWjRlRlV2Q3hNbUpjMFVDejlFWGIyZ0tpVGRTaTZnbTZzQnlOZmFNbnNTQlBnc0RReUd2S21yQy02UUxNY015MXl5Z29xMVdtUExCek9pTEo3LXpHUUtJZw?oc=5",
-   "fecha": "2026-12-15T18:00:00-03:00",
-   "fuentes": [
-    "We Got This Covered",
-    "MS NOW",
-    "Axios"
-   ],
-   "otros_titulos": [
-    "As the clock ticks, Trump has a decision to make on Epstein Files Transparency Act II",
-    "What Democrats are planning next on the Epstein files"
-   ],
-   "primera": "2026-12-15T13:31:29-03:00",
-   "medios_3h": 1,
-   "id": "c69efaef63",
-   "tema": "democratas",
-   "calor": 0.667,
-   "puntaje": 0.7422
-  },
-  {
-   "titulo": "Trump White House Blocks FEMA Aid to Minnesota Amid Ongoing Feud With State",
-   "resumen": "",
-   "fuente": "Truthout",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPaWFEcHVvM0NFWlNrQnJzNmNUQklHOFljaXhpMWdmaWx0T0N6RFROM3VLV1ZYWVVpazFxeGZhdHJHTjkxVE5ndHZXWjM3NUJaUXJDNnFGajJGTlpiZU9iZ3Z0RlI0cGF6bGk0UnF0M1I0SjZOLUw5TjBESy1CY1d5Ym13TlFPTmVJSUYtb3E1UmI2TnFlX1VfZE1PcklDbWlqR0F2aDdDcENFUQ?oc=5",
-   "fecha": "2026-12-15T19:13:34-03:00",
-   "fuentes": [
-    "Truthout",
-    "MPR News",
-    "MS NOW",
-    "The New York Times"
-   ],
-   "otros_titulos": [
-    "Minnesota officials sharply criticize White House after reports that FEMA has halted disaster aid",
-    "White House cuts off FEMA aid to Minnesota, escalating an indefensible offensive",
-    "Trump Administration Halts Disaster Aid to Minnesota"
-   ],
-   "primera": "2026-12-14T23:55:10-03:00",
-   "medios_3h": 1,
-   "id": "4758131a85",
-   "tema": "politica",
-   "calor": 0.944,
-   "puntaje": 0.742
-  },
-  {
-   "titulo": "Alexandria Ocasio-Cortez read the polls right",
-   "resumen": "",
-   "fuente": "The Hill",
-   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQcEpiOW5PUDZudkc3WTJIdnlXdVh1MjJueS05b0VOVEcxYUhfTS0xOGZjUEhPamUxbWhhZC1qMU9SR29IZDJvWEtvN05UMFpxYzE2MUV1NzN5b29wZWZDSWZsWk4xeFphUllxLXh1ODl2MHYybHVKU1hDVks1Vm9IMUhiazjSAYoBQVVfeXFMTXlLVUZWMmhWN3MzM0huY3ZfYmVRSlJCYVVCd25mclIyM1ZiY1hpcWo4bm5GQnpDWER6dXdVb3dheC0xNlpLOTM5UFdHVFJtcTltZnFLOUI3YUNBMDNNczVGb0tKYnZER3Z2MjY0NE82VElqbzhWSFBKRmNJb1ZjdE4zZTV0UWZNLTZB?oc=5",
-   "fecha": "2026-12-15T17:02:00-03:00",
-   "fuentes": [
-    "The Hill",
-    "primetimer.com",
-    "Herald Bulletin",
-    "NewsBreak: Local News & Alerts"
-   ],
-   "otros_titulos": [
-    "\"I think we all kind of know why\": Alexandria Ocasio-Cortez weighs in on Trump's delay in signing new Epstein files legislation",
-    "John Krull column: Alexandria Ocasio-Cortez and the kindness of enemies",
-    "‘She would make a terrific senator, if that’s what she chooses to do,’ Elizabeth Warren says as Senate Democrats push Rep. Alexandria Ocasio-Cortez to consider running for Chuck Schumer’s seat after he retires"
-   ],
-   "primera": "2026-12-15T05:08:56-03:00",
-   "medios_3h": 1,
-   "id": "e851c57036",
-   "tema": "democratas",
-   "calor": 0.667,
-   "puntaje": 0.7353
-  },
-  {
-   "titulo": "California Supreme Court fails to approve Newsom's death row commutations",
-   "resumen": "",
-   "fuente": "KATV",
-   "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOSVRqUm5pblhpZzJiTm43S0NsbnRWNWN6UG9Xb0JNNmhoNU9ySGtacUp3dV9TUUlOSG1rek9VRjJZTXRuRURjR3o4TG1ObnFHcHlYUjY3WEZ6aEg4NkZQRUZCamZaZzF2OE1xTUhLSWNibWlBMUZiQ0U5bzNRNmRIY05KRkNZMVh2YzZpcVNENkJHMU5Pb19JdDRGUWlMYjVOOElacndXUkpMVEtyRGpaUjdYTGQ1eHg0NG9NdUY1bXlEdnhJelVYQ3cwVzd2XzZNaXotdUhPZjgwYkg5bndjWUNB?oc=5",
-   "fecha": "2026-12-15T19:34:20-03:00",
-   "fuentes": [
-    "KATV",
-    "Nacionale",
-    "The Desert Sun",
-    "Fox News",
-    "Yahoo",
-    "Noozhawk",
-    "myMotherLode.com",
-    "WBMA",
-    "KMVT",
-    "WPTV",
-    "WPEC",
-    "KPAX News",
-    "KMTR",
-    "KABB",
-    "Newser",
-    "Democracy Now!",
-    "CalMatters",
-    "The Independent",
-    "NPR",
-    "The San Joaquin Valley Sun",
-    "ABC7 Bay Area",
-    "ABC13 Houston",
-    "San Francisco Chronicle",
-    "California Globe",
-    "KCRA",
-    "KSBW",
-    "Law Dork | Chris Geidner",
-    "Los Angeles Times",
-    "The New York Times",
-    "KBAK"
-   ],
-   "otros_titulos": [
-    "Did the California Supreme Court block Newsom's death row commutations? Not yet: the vote is 3-2, one short",
-    "California Supreme Court poised to reject Newsom's commutations, reports say",
-    "Newsom yet to take action after Supreme Court blocks death row plan",
-    "California Supreme Court may block Newsom's death row commutations"
-   ],
-   "primera": "2026-12-14T23:55:58-03:00",
-   "medios_3h": 3,
-   "id": "43df72d4f4",
-   "tema": "democratas",
-   "calor": 0.426,
-   "puntaje": 0.7293
-  },
-  {
-   "titulo": "BBC lawyers to question Trump under oath next month in defamation case",
-   "resumen": "While he has testified in lawsuits numerous times, it will be the first time Trump has been deposed for any litigation while serving in office.",
-   "fuente": "NPR",
-   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbk9FMlNubVJUWEZVWGtNWjR3Qmszcl9nbnFJLXNuTnFHLUprZktIWlI0T1dLSDBsTWRhMWJHM1E5YXhDcVdTVERzNjhQUlNBQUZxaXZhal95LVJzdVZqTC1VNEdlRFkyM3ItXy15WjNsalA3TGQxQWR3TDVyVzcydGE3TW5rb2JfMlREeQ?oc=5",
-   "fecha": "2026-12-15T19:37:17-03:00",
-   "fuentes": [
-    "NPR",
-    "Axios",
-    "BBC",
-    "The Washington Post",
-    "MS NOW"
-   ],
-   "otros_titulos": [
-    "Trump to sit for deposition in BBC case next month",
-    "Trump agrees to answer questions under oath in BBC defamation lawsuit",
-    "Trump to sit for January deposition in BBC defamation case",
-    "Trump to sit for deposition in BBC defamation suit"
-   ],
-   "primera": "2026-12-15T14:40:28-03:00",
-   "medios_3h": 1,
-   "id": "b839277543",
-   "tema": "politica",
-   "calor": 0.519,
-   "puntaje": 0.7225
-  },
-  {
-   "titulo": "Canada Inflation Cools to 2.4% in November as Gas Prices Plunge",
-   "resumen": "",
-   "fuente": "Briefs Finance",
-   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcmVSck5LenNrdUk0dThvUTNHcWFYVkZDeGRQNVExOVgtbWVnUGNOOUVHZjc0M3V6V3c5NzJ3QmpxMTl1d1FwTk5XRm9DSWQ0eFJ6b2RvNGhJWEtPRVpwV1J0ekt4blo4cXRhUVRyRUNXcmN1cGNIdmh5WFQ3d1dMRU81dGh0b01qTVhScWwweXFEUQ?oc=5",
-   "fecha": "2026-12-15T19:01:00-03:00",
-   "fuentes": [
-    "Briefs Finance",
-    "CEO Magazyn",
-    "NewsBreak: Local News & Alerts",
-    "WSAW",
-    "news8000.com",
-    "Jacaranda FM",
-    "Breakingthenews.net"
-   ],
-   "otros_titulos": [
-    "US producer inflation falls to 5.7% in November",
-    "Inflation cools due to lower gas prices, costs still rising for businesses",
-    "Inflation cools due to lower gas prices, costs still rising for businesses",
-    "Gas Prices Help Lower November Consumer Prices"
-   ],
-   "primera": "2026-12-15T05:01:00-03:00",
-   "medios_3h": 1,
-   "id": "0525cad2e0",
-   "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.7156
-  },
-  {
-   "titulo": "Trump Defends Iran War Despite Rising Gas Prices",
-   "resumen": "",
-   "fuente": "Yahoo",
-   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPYmgtdUQ2aXh2U0NUNlpJTkl3eDZnQ3U3b3ZBd0JMX1M4M1dOazB3eGxfTXJRQ003bXRScjExdWs4ZWpBVzQxUGFXU09DLWFXRUhnSVB1YjFxT3Z6M19TaEotclB5amRmcXBtcl9KUzg0S0NWd1VNeS1qaTZUaVM0Mjh1MmRjZw?oc=5",
-   "fecha": "2026-12-15T17:34:22-03:00",
-   "fuentes": [
-    "Yahoo",
-    "CNN"
-   ],
-   "otros_titulos": [
-    "Trump says he’s ‘proud’ of Iran war, despite effect on oil prices"
-   ],
-   "primera": "2026-12-15T13:33:05-03:00",
-   "medios_3h": 1,
-   "id": "7e1ef254b7",
-   "tema": "economia",
-   "calor": 1.0,
-   "puntaje": 0.7154
-  },
-  {
-   "titulo": "Nigeria’s Headline Inflation Eases To 13.92% In November 2026",
-   "resumen": "",
-   "fuente": "Channels Television",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNeGFMN0dHRDczbUJjTzBKQVN1dW5Id0tNMzBKLWVSOUxfTVJlLTBvZEVQdUdQbVZoZ1BzcE10N3Zma3VHYXdOUFc4X3dqQ0dHX3ZHVlRQQmpwSTRrUUVGRTZtZWRGa2cya1k2ank5NVB6d3ZXNTQ5V2FmQVlISXJtdDY2ZEV3cVpXNkx0eEhWWEp5VzdFVEhYNmhKVmRUXzg?oc=5",
-   "fecha": "2026-12-15T18:58:54-03:00",
-   "fuentes": [
-    "Channels Television",
-    "Premium Times Nigeria",
-    "IndexBox",
-    "Arise News",
-    "Financial Nigeria",
-    "Catalan News",
-    "https://thefact.ng/",
-    "TVC News",
-    "Nairametrics",
-    "وكالة الأنباء السعودية",
-    "Fibre2Fashion",
-    "صحيفة مال"
-   ],
-   "otros_titulos": [
-    "Nigeria’s inflation falls to 13.92% in November – NBS",
-    "Argentina Inflation: Consumer Prices Rise 1.5% in November 2026 - News and Statistics",
-    "Nigeria’s Inflation Rate Maginally Drops From 14.06% To 13.92% In November Says NBS",
-    "Nigeria's inflation eases to 13.92% in November as monthly prices rise"
-   ],
-   "primera": "2026-12-15T04:54:01-03:00",
-   "medios_3h": 2,
-   "id": "54f5d3acf8",
-   "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.7151
-  },
-  {
-   "titulo": "U.S. Gas Prices Fall to March Lows",
-   "resumen": "",
-   "fuente": "Briefs Finance",
-   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQREo0RHJCVWVCc3pXVk45MkJqTF8wRzNYY0RoajlfbjlPM3AwUm5hUl9MY284TUhSYk04ZEhob0hsLVMzOUhLa05Db1ptVXJ1aE5OclpWYWxBSjdQNE5IQjcteHhmZGJwUmx1X05DWU1sUjh0SEFfejVXbWYxX1Y0WFp4T1VaT19VTElOUGpsWHZWdw?oc=5",
-   "fecha": "2026-12-15T18:36:00-03:00",
-   "fuentes": [
-    "Briefs Finance",
-    "Natural Gas Intelligence",
-    "Anadolu Ajansı",
-    "MyNewsLA.com",
-    "Marcellus Drilling News",
-    "CNBC",
-    "Yahoo",
-    "KFYR-TV",
-    "Valley News Live",
-    "WMBF",
-    "Nasdaq",
-    "Yahoo Finance UK"
-   ],
-   "otros_titulos": [
-    "Stalled Winter Puts Northeast, Appalachian Natural Gas Prices on Pace for Record December Lows",
-    "US gasoline prices fall to lowest since early March as crude oil slides 25% from late October",
-    "Riverside County Gas Prices at Lowest Levels Since March",
-    "M-U Gas Prices Bounce Off Decade Lows as Drillers Turn Down Valves"
-   ],
-   "primera": "2026-12-15T01:15:26-03:00",
-   "medios_3h": 2,
-   "id": "49835e4523",
-   "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.7098
-  },
-  {
-   "titulo": "India-US trade deal offers tariff certainty for generic drug exporters",
-   "resumen": "President Donald Trump's trade deal with India excludes India's top priority — a greater inflow of India's white-collar migrants into Americans' jobs. The post US-India Trade Deal Rejects India’s Demand for More Migration appeared first on Breitbart .",
-   "fuente": "The Economic Times",
-   "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNSS16bENXNHZpbU1RZ2NWZWZZaERWb1RjTlFWSDlQMHlfOG5LNVVOakNKQzBnYkItZ01DZUlDcFpCUGI0UjFxV0FFUWh4RE5iRVdhLUdRTnpDam1LOUtoak82UVpuSGtyanNpTV9fR1paY2NwOWpXbzhyeFYxZGZ4TF9jLVNNcFhkRjFxM2E2emJ6LVlTZkVJNFdpUkZEckt6UE16bTVSc19KNDVqbVNIWFNFWjRDMS1XVTdPSWVLYW1rWGZ6Ry1saHZPeTNkQnBGNUxoZ01IQWJHcDBfT1djdi1TZWtpZ9IB6wFBVV95cUxQYnBRNXRDZ2pSRjVvSmExOC1FcDNwMzdWM0RIZzZLNnJDQ1ZyYVA2R2hUdHU4MzNwakxQQkFlM1dRUjNhWVdoVU91M3NVTEVqRnFmalhOcHpNTmNRblRQZ1d6cnUwSmJKVnQ5QmYxUDlxMEdvRDdsR1dHMmJBMEoxSUgtTzlUTjJQWXlBeGFiU19PZWhfaXo2cmp4Yjd1TjRmZlVNcGo3aEN1MDFDRTVIUjJfSFAybTVMWkJVZVNPUnJ0Vm1qcEVMSFpoRTlYeVVkMjdTNmh6NjExc3NSb2lpam9faWI5RkQxRElZ?oc=5",
-   "fecha": "2026-12-15T15:15:21-03:00",
-   "fuentes": [
-    "The Economic Times",
-    "Breitbart",
-    "NDTV",
-    "WSJ"
-   ],
-   "otros_titulos": [
-    "US-India Trade Deal Rejects India's Demand for More Migration",
-    "Opinion | India-US Trade Pact: The Real Deal Is Certainty, Not Tariffs",
-    "U.S. and India Sign Trade Deal, With Tariff Details Still Unclear"
-   ],
-   "primera": "2026-12-15T03:44:57-03:00",
-   "medios_3h": 0,
-   "id": "ae48ceae8b",
-   "tema": "economia",
-   "calor": 0.519,
-   "puntaje": 0.7067
-  },
-  {
-   "titulo": "Trump attempted to rewrite Jan. 6. Democrats plan to take the narrative back",
-   "resumen": "",
-   "fuente": "KTVQ",
-   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNWl9uZTJmV0hWUkVISTcxYzF6V2luQmJFVTRQMHVyVnNUdk9laXFLTG5QT2dBaDlKclFRMFpUSVZqc2p3a09JZk5hSkxaaXlubjg1bmtZY0l5RDFWLVN4NVlrMFF2YkhXQ0ZxeWtnNVNrZUZVWHptSlc3TDhnend5TkpRSGhGWXZ3UnNGbmN6dl8xS0o1a1pXa3cwdXBSbkJ1QlJLcjM2bllYUVY3ckozdTZyS3NQNGRPSVlXbE5Uak8?oc=5",
-   "fecha": "2026-12-15T14:37:19-03:00",
-   "fuentes": [
-    "KTVQ",
-    "FOX 13 News Utah",
-    "KMVT",
-    "KVUE",
-    "CNN"
-   ],
-   "otros_titulos": [
-    "Trump attempted to rewrite Jan. 6. Democrats plan to take the narrative back",
-    "Trump attempted to rewrite Jan. 6. Democrats plan to take the narrative back",
-    "Democrats plan to revisit Jan. 6 in new Congress",
-    "Trump attempted to rewrite Jan. 6. Democrats plan to take the narrative back"
-   ],
-   "primera": "2026-12-15T08:00:20-03:00",
-   "medios_3h": 0,
-   "id": "10faf91eae",
-   "tema": "politica",
-   "calor": 0.519,
-   "puntaje": 0.7059
-  },
-  {
-   "titulo": "Trump hosted G20 world leaders for dinner at Mar-a-Lago. See inside his exclusive estate and 'winter White House.'",
-   "resumen": "",
-   "fuente": "Business Insider",
-   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNVlJTSWphMjVKUldXSk5JVmhwODhxSGN0UWh4dmo1blQzMjVnbnpqTW5hQ19MSlpBUXZBQ2pvcEs2b3dPTDViZlQxSllMdngzcHY3b01kQ1RQY01WNERzaDdJNV9ybmlvcGxUTVAzVDFpaDd5Nm4xUVNKV1c4b2ItNS1OOHJhMFc0UUE?oc=5",
-   "fecha": "2026-12-15T15:32:00-03:00",
-   "fuentes": [
-    "Business Insider",
-    "Bloomberg.com",
-    "CNN",
     "The Washington Post"
    ],
    "otros_titulos": [
-    "Watch White House Focuses on Trade Ahead of G20 Dinner Between Trump and XI",
-    "Trump's Mar-a-Lago Summit Draws World Leaders and Tech Titans",
-    "The Latest: Trump welcomes world leaders at Mar-a-Lago for surf and turf dinner"
+    "Trump Tariffs Driving Nations Together, Says Lula",
+    "Opinion | Trump tariffs merely rerouted US dependence on China",
+    "Watch Donald Trump discusses tariffs and the US economy at G20 summit - The Five",
+    "Trump seeks tariffs on Brazil’s jets, which could increase US airfares without boosting US aircraft sales"
    ],
-   "primera": "2026-12-15T03:15:00-03:00",
+   "primera": "2026-12-15T13:53:34-03:00",
+   "medios_3h": 1,
+   "id": "e774a0755f",
+   "tema": "economia",
+   "calor": 1.0,
+   "puntaje": 0.9231
+  },
+  {
+   "titulo": "“Trump’s days of authoritarianism are numbered”: Gavin Newsom reacts as federal agent who shot Alex Pretti charged with second-degree murder",
+   "resumen": "A Border Patrol agent was charged with second-degree murder on Tuesday regarding the fatal shooting of Alex Pretti in January. The post Border Patrol Agent Charged in Fatal Shooting of Alex Pretti appeared first on Breitbart .",
+   "fuente": "AOL.com",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPN1ZjNjlPRllzeDJKbGdCTDVwbkV2QXNvQUU5MjNKUFRaSWtKUnUtRDE4dGNjRFZQdUE2Q1l2MzNad2xnRVhHX3NnRFpnSW5aSVZvTF9kOHZQNHhMODZ1TWRYR2dhUzl6X1RUUTFwTUpZMENUY3dkY0gwYnI5NkVwc2VQZGJiYUlnYnlfNGtuQQ?oc=5",
+   "fecha": "2026-12-16T06:56:25-03:00",
+   "fuentes": [
+    "AOL.com",
+    "TimesLIVE",
+    "AP News",
+    "MS NOW",
+    "The Washington Post",
+    "The Independent",
+    "kare11.com",
+    "BBC",
+    "The Cut",
+    "The New Daily",
+    "Breitbart",
+    "Mother Jones",
+    "Al Jazeera",
+    "TheGrio",
+    "CNN",
+    "WBAY",
+    "Forbes",
+    "Law Commentary",
+    "WIRED",
+    "newsradio 1040 who",
+    "Yahoo",
+    "FOX 9 Minneapolis-St. Paul",
+    "MPR News"
+   ],
+   "otros_titulos": [
+    "US border patrol agent charged with murder in Alex Pretti killing",
+    "An immigration officer is charged with murder for shooting Alex Pretti in Minneapolis",
+    "‘Murder’: Border Patrol agent charged in death of Alex Pretti as state bypasses federal stonewalling",
+    "Border Patrol agent charged with murder in death of Alex Pretti in Minneapolis"
+   ],
+   "primera": "2026-12-15T16:30:00-03:00",
+   "medios_3h": 1,
+   "id": "a4711b4080",
+   "tema": "inmigracion",
+   "calor": 1.0,
+   "puntaje": 0.8943
+  },
+  {
+   "titulo": "Border Patrol agent charged with murder in Alex Pretti's Minneapolis shooting death earlier this year",
+   "resumen": "A federal immigration officer accused of killing Minneapolis nurse Alex Pretti in January was charged Tuesday with two counts of second-degree murder, Democrat Hennepin County Attorney Mary Moriarty announced. The post Democrat Prosecutor Charges Border Agent with Murder in Pretti Shooting appeared first on Breitbart .",
+   "fuente": "5 EYEWITNESS NEWS",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQbUt1OXJiR01uemFyUWpzOEE0a0JjaVBBOWlaNFdCMTFXMTVKb1RXa2JocnFXQThpcGlfdkZqTk8wdUxWemdwX1VTMWlEYzE2LUFqTXVnR3V4Njl2VzVKcGgwbHRNRHgwSzQ4b1dHdnN2QkRPcUJhdEVuTldEZk0tOFdTR0xIWW95d2twcTVFdUNoMjd2SEhZYm9WLVRvTzd4QndjcQ?oc=5",
+   "fecha": "2026-12-16T05:02:34-03:00",
+   "fuentes": [
+    "5 EYEWITNESS NEWS",
+    "Yahoo",
+    "The New York Times",
+    "FlipItMoney",
+    "CNN",
+    "Breitbart",
+    "AFP.com",
+    "BorderReport",
+    "Free Malaysia Today",
+    "immigration-analytics.com",
+    "The Center Square",
+    "The Post Millennial",
+    "The Texas Tribune",
+    "Newsmax",
+    "Washington Times"
+   ],
+   "otros_titulos": [
+    "Live Updates: Minnesota Charges Immigration Agent With Murder in Alex Pretti Shooting",
+    "Border agent charged with murder after shooting nurse at anti-ICE protest",
+    "Border Patrol agent charged with murder in killing of Alex Pretti; parents release statement",
+    "Read the court filing: Border patrol agent charged in the death of Minneapolis protester Alex Pretti"
+   ],
+   "primera": "2026-12-15T16:54:18-03:00",
    "medios_3h": 0,
-   "id": "c502f834b2",
+   "id": "81e017f70a",
+   "tema": "inmigracion",
+   "calor": 1.0,
+   "puntaje": 0.8677
+  },
+  {
+   "titulo": "Takeaways from G20 summit and student loan bills spike under new Trump rules: Morning Rundown",
+   "resumen": "President Trump held the Group of 20 gathering at his private golf club in Florida, where he insisted that America was the “undisputed leader of the world.”",
+   "fuente": "NBC News",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUmg4eHE4MGptSkVkY1lsTnd5MEtSQlBvcHQtdXpaV3A2Y3pfdWYzMUdFaWE0V2R2dnBiUlNtRTNpZjZ5TzBnNlMwcDQtR3JUbVpQSmhGMkJIVWswUml6NTRveW9CSTBieUtKd2RmcXNYZWlMUkhqZEFldEpkRHpOM1J4RmF3STdwRlZxei03NFhwWk5INGk3aDJHSHB6VDNfZnBfRXRwZkJZNTB4ZFE?oc=5",
+   "fecha": "2026-12-16T09:01:07-03:00",
+   "fuentes": [
+    "NBC News",
+    "The New York Times",
+    "BBC",
+    "Houston Public Media",
+    "NPR"
+   ],
+   "otros_titulos": [
+    "5 Takeaways From the G20 Summit",
+    "Divisions over Ukraine overshadow Trump's G20 summit",
+    "Takeaways from the Trump-hosted G20 summit",
+    "Takeaways from the Trump-hosted G20 summit"
+   ],
+   "primera": "2026-12-15T14:01:00-03:00",
+   "medios_3h": 1,
+   "id": "1af4e6eb04",
    "tema": "politica",
    "calor": 1.0,
-   "puntaje": 0.7015
+   "puntaje": 0.818
   },
   {
-   "titulo": "Trump White House plots to run out clock on Democratic investigations, sources say",
+   "titulo": "‘It’s a positive’: Trump defends relationship with Putin after G20 summit",
    "resumen": "",
-   "fuente": "Wisconsin State Journal",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNU1JJOFJiRTNrUlN2aW5TblJzUnhhZ0FURDduRXh0Y0YxaDh6NmlPd0FRdkM0ZHJNRWVOdmNKNTFJMlJDUG9FcFRjQnpuT19vUW4xQURDYlRkRElaUjFOQ2NCUDlTd040anBPejJteW9LNklCd0lULTYwWDFRX09jczhfQy16Ml91WHFyTm1kZXNQdmNpUnVhUGlNWkJTQVFKd0FYU1JFdHJIbG8?oc=5",
-   "fecha": "2026-12-15T11:36:12-03:00",
+   "fuente": "CNN",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZnI5ckRQazBvd0c3VFExc3ZFcm8wU0VfMnpJMm12NURhYUFxQ29rcEhLVkdCaVNEOHpTMlNBTG5Kb0U3MnE0TEhlbWg5T1NyanZGR2FkMTFJeklqR1gwczFxOEdhMFdxT1BSRDVSQUpmM3k3bjBBMDhJTDAxSnlRSlBsSnhDMzVRMVhURzk2SGRjdVVJUWlzZHRCbEs?oc=5",
+   "fecha": "2026-12-16T08:34:19-03:00",
    "fuentes": [
-    "Wisconsin State Journal",
-    "Channel 3000",
-    "Waco Tribune-Herald",
-    "KFXL",
-    "KMTR",
-    "KOKH",
-    "WPDE",
-    "KRXI2",
-    "WGXA"
-   ],
-   "otros_titulos": [
-    "Trump White House plots to run out clock on Democratic investigations, sources say",
-    "Trump White House plots to run out clock on Democratic investigations, sources say",
-    "White House reportedly plans to slow-walk Democratic investigations",
-    "White House reportedly plans to slow-walk Democratic investigations"
-   ],
-   "primera": "2026-12-15T00:46:45-03:00",
-   "medios_3h": 0,
-   "id": "604c28b725",
-   "tema": "politica",
-   "calor": 0.704,
-   "puntaje": 0.7006
-  },
-  {
-   "titulo": "Watch Sacramento DA calls Newsom's bid to commute all 548 death sentences a 'blanket commutation' - FNC",
-   "resumen": "",
-   "fuente": "FOX One",
-   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOV0hTRlo1VWFzLVhlZkpwTzNmQjJmYktkRkp1eWtTQkJCZHRhdGV1N1RuTk1BVy1xbmx5RV80clhWeUtVNXRzZWZZd3Y4cVN2YnFNdzNDQ3RuRGZOYlZJZS1hQ2dzYndrZGtvRUhxR2hlR0ZhckJoY0VoczAwcmhKVWNZOEo2c2lTYkVGMWxocWdIQ2ctMFpVVGZUemFRZHBHcXF5d3RLMDlYenJvNmtBWEtsQkRLRnFnNTNWN3NxLWhUeXllb3lxWE1VdUdHNzA?oc=5",
-   "fecha": "2026-12-15T18:30:22-03:00",
-   "fuentes": [
-    "FOX One",
-    "Yahoo",
-    "The Hill",
-    "ABC30 Fresno",
-    "KRCR"
-   ],
-   "otros_titulos": [
-    "Sacramento DA calls Newsom's bid to commute all 548 death sentences a 'blanket commutation'",
-    "Newsom 1 vote short in bid to commute death sentences, court says",
-    "CA Supreme Court initially rejects Newsom's bid to commute death sentences",
-    "CA Supreme Court presses lawyers on Newsom's bid to commute hundreds of death sentences"
-   ],
-   "primera": "2026-12-15T02:47:38-03:00",
-   "medios_3h": 1,
-   "id": "e90a72cc26",
-   "tema": "democratas",
-   "calor": 0.333,
-   "puntaje": 0.6958
-  },
-  {
-   "titulo": "core inflation 2.9 percent annual",
-   "resumen": "",
-   "fuente": "InvestmentNews",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPQ3UyWDU3UXM4VnJiYTZ2eVQ4YUdMUzBiYmJvUXNsaS0zNFZzaHcxNncxSl9ycWxtQWhKdVlzVUYzR2VKSlBZU25BMy1fMC1Db29IaXp0bFhpUTNWTmN2Y2NfRkZhdUhRWDRKMmUtckhlWnFzYTFseDRVVFA2RTBiQTVfU0FtYldjQUdOWEtGT0FuSjhOOW9DVUUtVjE3MWVTMzRiWC1uQUUwTzA?oc=5",
-   "fecha": "2026-12-15T14:58:50-03:00",
-   "fuentes": [
-    "InvestmentNews",
-    "Startup Fortune",
-    "BigGo Finance",
-    "Polymerupdate",
-    "TradingKey",
-    "Seeking Alpha",
-    "Saudi Gazette",
-    "The Sofia Globe",
-    "SeeNews",
-    "ING Think",
-    "EWN",
-    "Mena FN"
-   ],
-   "otros_titulos": [
-    "Core Producer Prices Run Hot at 0.4% as Gasoline Drop Masks Sticky Inflation",
-    "India’s CPI inflation rises to 6.2 percent in November as food prices intensify pressure",
-    "US November PPI Falls 0.1%, but Core Inflation Remains Stubborn",
-    "High Core Inflation Driven Solely By Energy And Tariffs"
-   ],
-   "primera": "2026-12-15T04:11:57-03:00",
-   "medios_3h": 0,
-   "id": "a10b25e403",
-   "tema": "economia",
-   "calor": 0.167,
-   "puntaje": 0.6925
-  },
-  {
-   "titulo": "Shorthanded California Court May Fell Newsom’s Commutation Plan",
-   "resumen": "",
-   "fuente": "Bloomberg Law News",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNSV92M3U3QUdiYUFBUnU3YTJYSWJRdjBPNUJfZW5SRVpieEd4UUVIcmxxTjRLTkhDQ2t3RHN5OFlNaktyMVlGSEcwejVDRUo4Vy1hbnVEQVRXMEhkZ015ZUt1TWpHWFBEQzYxYTVvLXNWY29vSWJYeUtqQzF2dE9JU2lFaWhFanhlYkd1T0pna1pfSkdDMm9PeWJLaW5JWXl3QlpNZV9QWDF0bl91anhfVXFVNFk?oc=5",
-   "fecha": "2026-12-15T18:55:00-03:00",
-   "fuentes": [
-    "Bloomberg Law News",
-    "NewsOne",
-    "La Voce di New York",
-    "The Washington Post",
-    "ABC10"
-   ],
-   "otros_titulos": [
-    "California Supreme Court Set To Block Gavin Newsom’s Mass Commutation",
-    "California Supreme Court Stalls Newsom’s Death Sentence Commutation Plan",
-    "California’s high court says it may reject Newsom’s death row mass commutation",
-    "California Supreme Court indicates rejection of Gov. Newsom’s plan to commute state death sentences"
-   ],
-   "primera": "2026-12-15T00:05:00-03:00",
-   "medios_3h": 1,
-   "id": "52cd5cd0c1",
-   "tema": "democratas",
-   "calor": 0.185,
-   "puntaje": 0.672
-  },
-  {
-   "titulo": "Olean gas prices dip below $4 as NY average falls 9 cents",
-   "resumen": "",
-   "fuente": "Olean Times Herald",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOeUUyaXVkaU5iTDV4QzZfTG9LMjlCOEVDVFc4YWtqSU9wMXBVRGozbDRkUFNHMVBOb0hXbG9ZeUtRZzRZXzcxRGFYV2wzX3BVUWRUZjAwRGh5dGxjeXV2ZTNoWlVzWDFmNUhFQ2NCSEtaZlJSQkhJb05rNmJDVXlVNzZmSHh5aU5mWHlUdTRZOWczVm50S0RR?oc=5",
-   "fecha": "2026-12-15T19:18:14-03:00",
-   "fuentes": [
-    "Olean Times Herald",
-    "Around Prague",
-    "Williamson Source",
-    "Cleveland.com",
-    "LehighValleyLive.com",
-    "The Bradford Era",
-    "The News-Gazette",
-    "Overton County News",
-    "Jefferson City News Tribune",
-    "The Progress"
-   ],
-   "otros_titulos": [
-    "Gas Prices Today: National Average Falls to $3.39 a Gallon, Down 7.1 Cents in a Week",
-    "AAA: TN Gas Prices Fall Seven Cents",
-    "Gas prices for 12/15/26: National average at $3.39 per gallon, down 43 cents in the last month",
-    "Gas prices for 12/15/26: National average at $3.39 per gallon, down 43 cents in the last month"
-   ],
-   "primera": "2026-12-15T07:00:00-03:00",
-   "medios_3h": 5,
-   "id": "7ac942a511",
-   "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.6663
-  },
-  {
-   "titulo": "Fox News's Kilmeade: Vance's post-midterm statement 'borderline treasonous'",
-   "resumen": "Fox News anchor Brian Kilmeade slammed Vice President Vance’s post-election statement blaming the Iran war for Republican losses as “borderline treasonous,” adding to the discourse about the vice president’s potential platform should he run for president in 2028. “He quickly wrote [what] I thought was one of the most borderline treasonous letters after the midterm...",
-   "fuente": "The Hill",
-   "link": "https://thehill.com/homenews/media/6283232-kilmeade-slams-vance-iran-comments/",
-   "fecha": "2026-12-15T19:06:51-03:00",
-   "fuentes": [
-    "The Hill",
-    "Media Matters for America"
-   ],
-   "otros_titulos": [
-    "Fox host Brian Kilmeade: JD Vance wrote \"one of the most borderline treasonous letters\" after the midterms"
-   ],
-   "primera": "2026-12-15T12:30:56-03:00",
-   "medios_3h": 1,
-   "id": "e4694c0298",
-   "tema": "inmigracion",
-   "calor": 0.639,
-   "puntaje": 0.6648
-  },
-  {
-   "titulo": "Shapiro opts in to Trump education tax credit despite Democratic skepticism",
-   "resumen": "Gov. Josh Shapiro (D-PA) chose to opt Pennsylvania in to the Trump administration’s education freedom tax credit in the face of wider Democratic criticism of the policy. The tax credit, established as part of President Donald Trump and Republicans’ 2025 mega tax bill, encourages families to donate money to scholarship-granting organizations, which help fund scholarships […]",
-   "fuente": "Washington Examiner",
-   "link": "https://www.washingtonexaminer.com/policy/education/4835135/josh-shapiro-trump-education-tax-credit/",
-   "fecha": "2026-12-15T18:37:07-03:00",
-   "fuentes": [
-    "Washington Examiner",
-    "NBC News"
-   ],
-   "otros_titulos": [
-    "Pennsylvania Gov. Josh Shapiro opts in to Trump-backed school tax credit program"
-   ],
-   "primera": "2026-12-15T17:47:54-03:00",
-   "medios_3h": 2,
-   "id": "a60bca9161",
-   "tema": "democratas",
-   "calor": 0.519,
-   "puntaje": 0.6613
-  },
-  {
-   "titulo": "Trump tells world leaders he doesn’t like or respect some of them",
-   "resumen": "President Trump bluntly informed his fellow world leaders during a group dinner Monday night that he neither likes nor respects some of them, while most are \"unbelievable people.\"",
-   "fuente": "The Washington Post",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNSENvX0Q0UHlndEwxM0dpUXhla3lscHpVQl96X1Q3T2JvVUhNTTNkMVFOVzY5OC1yakRxZ2xqaWZSdFU5cGRkQUxhcGxMSjRPWmZNeVJGemdKTXprbG94Mkc1MVhpLUY4WDFNMXBaeEk3a0lqem8tS3c0TmxwS3B2T3BqUXBpX2NvbmsySlNZZktXbGdaSG1nc2FxUEZZOS1lekJtY01tSENZc3p0dDAwdFpEbw?oc=5",
-   "fecha": "2026-12-15T19:01:14-03:00",
-   "fuentes": [
-    "The Washington Post",
-    "New York Post",
-    "The Hill"
-   ],
-   "otros_titulos": [
-    "Trump tells world leaders there are some at G20 ‘I don’t respect, even in the slightest’",
-    "Trump tells G20 leaders he doesn’t respect some of them ‘even in the slightest’"
-   ],
-   "primera": "2026-12-15T09:40:00-03:00",
-   "medios_3h": 1,
-   "id": "e9df702ece",
-   "tema": "politica",
-   "calor": 0.852,
-   "puntaje": 0.6607
-  },
-  {
-   "titulo": "Trump sidelines the Global South as he reshapes the G20",
-   "resumen": "The first lady said she was joining forces with Rafael Grossi, director of the U.N.’s nuclear watchdog agency, at a time when both public figures are raising their international profiles.",
-   "fuente": "DW.com",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSlQyVm9udmw3elpnanVWei1aNjhLdVlXcEZCd1hRRE9OV0dpZzZXZ2xsVDNSSmc0OVhOVW5IZFVncW13MUxHdnlaWkRmVm5yazJycjI1OUI2NlVZRmVpa29rT0VQTWtmczRQRC05cmctM3lWdnZNbEFDUVJHZzcwSzMydzZ3cG8tUTEyVGFBMF9FYnFELXZ3?oc=5",
-   "fecha": "2026-12-15T18:56:15-03:00",
-   "fuentes": [
-    "DW.com",
-    "Reuters",
+    "CNN",
+    "BBC",
+    "Instagram",
+    "WSJ",
+    "NBC News",
     "The New York Times"
    ],
    "otros_titulos": [
-    "Trump rejects global AI rules at G20 as Xi, Europeans urge cooperation",
-    "On G20 Sidelines, Melania Trump Adopts New Cause: Nuclear Technology Education"
+    "Trump closes G20 summit saying Putin wants a deal, but Zelensky does not",
+    "President Trump invited Vladimir Putin to the G20 summit this week, but not Ukrainian President Volodymyr Zelenskyy. Meanwhile, photos from a dinner following the summit’s first night showed Russian Foreign Minister Sergey Lavrov, Russia’s top diplomat fo",
+    "Trump Defends Putin Relationship as G-20 Summit Ends",
+    "Praise for Putin and MAGA goodie bags: Trump wraps hosting the G20 summit at his golf club"
    ],
-   "primera": "2026-12-15T00:10:54-03:00",
+   "primera": "2026-12-15T20:19:04-03:00",
    "medios_3h": 2,
-   "id": "48fb617b91",
+   "id": "8a9f201004",
    "tema": "politica",
-   "calor": 0.852,
-   "puntaje": 0.6595
+   "calor": 1.0,
+   "puntaje": 0.8118
   },
   {
-   "titulo": "Half of Democrats don't want Harris to run again, poll shows",
-   "resumen": "",
-   "fuente": "WJAR",
-   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPU0FpTXpaMW1LVDViRFM0cEZRMThtRUZva19IeV92bF9Ebmx3ekRjd3J5RFlSMGtGUl9yNU9NZFphdzA5Z3B5MGpuUzBXOTNuS3VHZ2hiWkZEbHo5THV5Rnh0OG5jRnlUazk3YzVKRkdJd0RpOVdseTBMc09lNE9vM1pPZkg3TFNXRW9USml6cjVqMkNkNGxKN2k2bmQyX2h4bFlEdlhYc3dqVmFBUEh3TnZ6a3FNV3lkNjltVlZoWjZkeTBEdy05SUwxZ2ExdExH?oc=5",
-   "fecha": "2026-12-15T16:41:15-03:00",
+   "titulo": "G20 leaders diverge from Trump before he dines with Xi",
+   "resumen": "At his closing G20 press conference, President Donald Trump touted the Doral Declaration as a move away from \"climate extremism and anti-growth agendas\" and toward pro-energy initiatives and policies that tackle burdensome regulation. The post Trump: G20 Leaders’ Doral Declaration Moves Away from ‘Anti-Growth Agendas’ appeared first on Breitbart .",
+   "fuente": "Reuters",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZGNEU0pmYTFPc3FTZWR4Z1JLbkE2dzVreHFucUY3SlRXSWw3UjdYbDZHUDVTa0hvbXNTcjBPRlFZTklsWTkzZ3pJS2Zhb21LQ0trQnpkVUdCUGNjOUFvNmNSd3BZelZnX2w5c3o4Zy1VZkllcEU5WmRRTS01dldhdGJveC1rWTNEUk1jN1NnV0Q5ajVOU2MxNThHZmZsT2RCeWw0aUZn?oc=5",
+   "fecha": "2026-12-16T07:28:41-03:00",
    "fuentes": [
-    "WJAR",
-    "KGAN",
-    "KTUL",
-    "KATU",
-    "KATV",
-    "WPDE",
-    "The National Desk"
+    "Reuters",
+    "AFP.com",
+    "DW.com",
+    "Breitbart",
+    "New York Post",
+    "Business Insider",
+    "PBS"
    ],
    "otros_titulos": [
-    "Half of Democrats don't want Harris to run again, poll shows",
+    "Trump hits out at Zelensky as Ukraine war divides G20 leaders",
+    "Trump on G20 leaders: 'A few of them I don't respect in the slightest'",
+    "Trump: G20 Leaders' Doral Declaration Moves Away from 'Anti-Growth Agendas'",
+    "President, G20 leaders debut new ‘Trump Route’ for ‘peace’ linking Asia and Europe in trade"
+   ],
+   "primera": "2026-12-15T13:39:33-03:00",
+   "medios_3h": 1,
+   "id": "f1a5956d72",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.7964
+  },
+  {
+   "titulo": "Poll shows Democratic voters sour on Kamala Harris 2028 bid",
+   "resumen": "The Washington Post-Ipsos survey showed that 54% of Democratic-leaning registered voters gave a thumbs down to the prospect of Harris launching her third bid for the presidency",
+   "fuente": "Fox News",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9kNUd4SmxuUGVpem0yLW5IdXdTd1dMMEhPWUpLTVE3UHBEOTJ1QmhCV0lmRHYxMUZHMkROT0JETUhfckRRanBkcDViRVpxX01aczBKWWZn?oc=5",
+   "fecha": "2026-12-16T09:00:30-03:00",
+   "fuentes": [
+    "Fox News",
+    "Jefferson City News Tribune",
+    "The Daily Wire",
+    "LA Focus",
+    "VINnews",
+    "We Got This Covered",
+    "Washington Times",
+    "The Washington Post",
+    "NJ.com",
+    "Yahoo News New Zealand",
+    "AOL.com",
+    "New York Post",
+    "The Telegraph"
+   ],
+   "otros_titulos": [
+    "Poll: 54 percent of Democratic voters don’t want Harris to run in 2028",
+    "Kamala Gets A 2028 Reality Check From Democratic Voters",
+    "POLL: Majority of Democratic-Leaning Voters Say Kamala Harris Should Not Run in 2028",
+    "Poll Finds Majority Of Democratic Voters Do Not Want Kamala Harris To Run In 2028"
+   ],
+   "primera": "2026-12-15T13:38:00-03:00",
+   "medios_3h": 2,
+   "id": "73aeea3504",
+   "tema": "democratas",
+   "calor": 0.146,
+   "puntaje": 0.7799
+  },
+  {
+   "titulo": "Poll reveals Democrats don’t want Kamala Harris to run for president again",
+   "resumen": "",
+   "fuente": "EL PAÍS English",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPSG94eUd5S2U1VU1lYzltVnVDQ2RsdXU5NFAtYngyOFpXV0ZGZ0JBbU1uODh6RG9jWFZnbklMdFNSTzZpOFZsUTgzYVBJdmxQTFNoUnJ2dkdTZlFTci1qRW11LXBOa0pOQlhqeUtKMDcxdnF2VXZsM2d2V0tfenYxS0lONl9XWDJHcUdXU1RpdkdPZUxMM3RhVHRhQ1RDMVp4ZW51Qml2eFVIOU5LSkNtX0ZiV21YZ3dHME5GYtIB0AFBVV95cUxOTzdjVWdBRGVLc0hLbnIwN055LWZQalcwX0hZWGFyYnY1V014cmZucGloZXdkd25LSnltbWhQQjRhTGJJUTlVS0gwZlNyS0xWTW1henJnWXE2S19iOEM5cWhab183RklZTC1EVFktTVlnZ0l6MGE2WThGd2pyeW45SDNWMjJEaDRHdFpLRVpjcl9XbnRIN3NxTFRGS2ZsU05LRlJjZ0FPdGlReGcyT01FdWNFR0FnSjRSYUxJbEduUGtFN191RWQ1RUZQdmZ2SGJB?oc=5",
+   "fecha": "2026-12-16T06:37:08-03:00",
+   "fuentes": [
+    "EL PAÍS English",
+    "ABC7 Bay Area",
+    "WSYX",
+    "WXLV",
+    "KSNV",
+    "KATV",
+    "Baltimore Sun",
+    "USA Today",
+    "WCTI",
+    "The Hill",
+    "Washington Examiner",
+    "Newser",
+    "The Times"
+   ],
+   "otros_titulos": [
+    "POLL: More than half of Democrats think former VP Kamala Harris should not run for president again",
     "Half of Democrats don't want Harris to run again, poll shows",
     "Half of Democrats don't want Harris to run again, poll shows",
     "Half of Democrats don't want Harris to run again, poll shows"
    ],
-   "primera": "2026-12-15T15:12:34-03:00",
-   "medios_3h": 0,
-   "id": "bcdb614d2f",
+   "primera": "2026-12-15T15:41:01-03:00",
+   "medios_3h": 1,
+   "id": "8d7c708feb",
    "tema": "democratas",
-   "calor": 0.0,
-   "puntaje": 0.6571
+   "calor": 0.293,
+   "puntaje": 0.7758
   },
   {
-   "titulo": "Falling gas prices ease inflation risks, but pressures remain: Macklem",
+   "titulo": "UK Inflation Holds at 3.6% as Petrol Prices Fall",
    "resumen": "",
-   "fuente": "Castanet",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQWTJpaGtYZmRSNmh3eTAzbktHU3BFVE9fakUyV2NIVGFXemdoWFdwcEZjTFktSlhLckhsdzNVaWZKNmRrNTIxS1Z4YmlIbHFyWXVSQlFGak9OU0tieFNyTWVqQlNCM2hpdkY0TFZPSk9SbzZqVTFnbDRkdVlkeF81UmMwZGlVRmJ3Tl9DeS0ySFF2Z29jbTE4dWhnT05YWG9taXlpSVR2ZEZzWUNZUXcxQmplZDA?oc=5",
-   "fecha": "2026-12-15T19:06:13-03:00",
+   "fuente": "Daily Voice Of Asia",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNZXI5UWdnbXBjZkZXN2lmSVhReGpmZ0Nuem5STURiSENPYkM4RnJuRG5hNHlTYjNJcEMwTDZuZGh6cmNfZ3VrcWtDZ05tMEdsbW54ZkhxMGZ6UVIwR0tTcTRtbDZqOFJFZHlNQUVfdVpNZF8zZEZzaWpCZjdYTGZHdmtYVEhFM0k?oc=5",
+   "fecha": "2026-12-16T09:02:21-03:00",
    "fuentes": [
-    "Castanet",
-    "Investment Executive",
-    "Toronto Star",
-    "Philomath News"
-   ],
-   "otros_titulos": [
-    "Falling gas prices ease inflation risks, but pressures remain: Macklem",
-    "Falling gas prices ease inflation risks, but pressures remain: Macklem",
-    "Gas prices are falling, but airfare keeps climbing"
-   ],
-   "primera": "2026-12-15T12:46:21-03:00",
-   "medios_3h": 3,
-   "id": "5e142d7302",
-   "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.6568
-  },
-  {
-   "titulo": "Low gas prices expected to fuel Ohio holiday travel",
-   "resumen": "",
-   "fuente": "WDTN.com",
-   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPRE0tRWJ6MTA1aXMtUllzbVZueVVYLUltUWlBRHVQa3czaDcxVDYydHVmRW1UUFY4YWhOTlRaMXFpRER6LXZIZzNzRGwzLUc3bkdtdk1QeTNZT0dLY0JIYmJyanVNdXhuV01zNWlwRldjZTlQZGw2dTBaZWM0VUhoYUpXa01uN1d6VVg3MG9IUVpRelnSAZgBQVVfeXFMTkJ6U0xUcVRSdEcxRFk0WVJISHNaSXVnUzBIZEY0dE9iUW11d3pMRmJHcllZR3JfWkFIcVVtdmFyWjdaMTRxenpCdzJrZjZPMDdIX2d2OGVBOHQtR21BQjNPSTFqeGZjLWo4YVNmZHhPNXhRZmZsSUxfZUN3aFNucUQycmNqYUtkOUIxZ0NHWmVyTC03X3Rtako?oc=5",
-   "fecha": "2026-12-15T18:29:07-03:00",
-   "fuentes": [
-    "WDTN.com",
-    "AOL.com",
-    "News12 | Long Island",
-    "News-Talk 1480 WHBC",
-    "News12 | New Jersey"
-   ],
-   "otros_titulos": [
-    "Gas Prices are Shockingly Low at This Gas Station in Colorado",
-    "Holiday Travel Gets Cheaper As Gas Prices Continue 12 Week Decline",
-    "AAA: Ohio Holiday Travel Up Slightly, Credit Lower Gas Prices",
-    "Holiday travel gets cheaper as gas prices continue 12-week decline"
-   ],
-   "primera": "2026-12-15T10:04:24-03:00",
-   "medios_3h": 2,
-   "id": "21cbe946fb",
-   "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.6548
-  },
-  {
-   "titulo": "Supreme Court leaves Texas Ten Commandments law in place",
-   "resumen": "",
-   "fuente": "Baptist Standard",
-   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPSGhYT1pSVzE1VkZscEVaWlFTLXVHOGttdHEwX0s4M0FmTFV2dlhsWG93djFta3R1T0hoLTdZU1hwYlc5QkcyRHhqNkVucHZmV0E3N256SEZLZFF6OVBDdmItaWU5R3IzM0VhaU5oV2JhaDNtVEJTWXRlQzhJbWk5T3RybGlQekk2Ym9NekJWR1FacHJKUWZObEhiMVM?oc=5",
-   "fecha": "2026-12-15T19:14:12-03:00",
-   "fuentes": [
-    "Baptist Standard",
-    "wildhunt.org",
-    "MyParisTexas",
-    "Standing for Freedom Center",
-    "The Leaven Catholic Newspaper",
-    "Premier Christian News",
-    "USA Today",
-    "CBN News",
-    "KLBJ-AM - Austin, TX",
-    "TheDailyNewsOnline.com",
-    "thejewishnews.com",
-    "KFDM",
-    "Oregon Public Broadcasting - OPB",
-    "Tuscaloosa Thread",
+    "Daily Voice Of Asia",
+    "NewsCord",
     "The Independent",
-    "University Herald",
-    "San Antonio Express-News",
-    "KXXV",
-    "Reason Magazine",
-    "Free Speech Center",
-    "SCOTUSblog",
-    "Queen City News",
-    "The Texan",
-    "La Voce di New York",
-    "NPR",
+    "AOL.co.uk",
+    "Hexham Courant",
+    "AOL.com",
+    "Kent Online",
+    "NBC Palm Springs"
+   ],
+   "otros_titulos": [
+    "UK inflation stayed at 3.6%. Why did prices fall in November?",
+    "UK inflation rate surprisingly unchanged at 3.6% as petrol prices ease",
+    "Inflation holds at 3.6% in November amid falling petrol prices, defying forecasts",
+    "Inflation unexpectedly holds at 3.6% after petrol prices ease"
+   ],
+   "primera": "2026-12-15T22:10:40-03:00",
+   "medios_3h": 3,
+   "id": "cb2760716d",
+   "tema": "economia",
+   "calor": 0.0,
+   "puntaje": 0.7236
+  },
+  {
+   "titulo": "Inflation falls sharply to 2.4% in November thanks to lower gas prices",
+   "resumen": "",
+   "fuente": "constructconnect.com",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNYlMtQmZPaGRjeG95TTItVzdHaHQtNkVwczBEcEc4OFdKcmpjaW16eUxrc3dxMS15WGxLNllSeUVZYlJGZ0hwSTdkWUVxY2l0bzUzekU4Z3ZPemd3ZElWS3lFWDg0YkdpSUQ3WEJWdWZCelVRN1dheHQ1cVBub0RmMmNFRDlkd1pFQWNDOFNYR0UzU1djYllqOF9kSG5qeS1kX3B3SGNHMVFqWGlIS2Z1enlSR0lQWXN4aW1jdFROZU53ZjJoZXAzem9xSQ?oc=5",
+   "fecha": "2026-12-16T08:38:15-03:00",
+   "fuentes": [
+    "constructconnect.com",
+    "Newser",
+    "News Radio 1190 KEX",
+    "Briefs Finance",
+    "WSAW",
+    "U.S. News & World Report"
+   ],
+   "otros_titulos": [
+    "Gas Prices Are Lower, but Still Unseasonably High",
+    "Gas Prices Plunge",
+    "Canada Inflation Cools to 2.4% in November as Gas Prices Plunge",
+    "Inflation cools due to lower gas prices, costs still rising for businesses"
+   ],
+   "primera": "2026-12-15T13:41:32-03:00",
+   "medios_3h": 1,
+   "id": "067238c551",
+   "tema": "economia",
+   "calor": 0.0,
+   "puntaje": 0.718
+  },
+  {
+   "titulo": "Democrats gear up for confrontation with Trump over pardons, corruption",
+   "resumen": "",
+   "fuente": "West Hawaii Today",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNbUNKSjhpRVRtOVdzRmtVSkc2aVdzM3hXYmx6Mk5hazEtcGtOSTVjYjRqVDZkQzQ2b2JiUEdLYmJjY0Zpc05uV1lSTUFLaVZLTWI5S1M4QlJwTmJ4NzVpTHBIV2pkaEpIUjdPVlpjenUyamNlUWRvdGZTSXdkWEhzczNuaGh4QlVveWctcUpXc0hHSzQtLTh5S21seXlfbm95SGp1YllLWGFudzNYLWE1U1VzcDRtZVVETHlaT1FIbDVTMTE2MTB5REJtblo?oc=5",
+   "fecha": "2026-12-16T07:05:00-03:00",
+   "fuentes": [
+    "West Hawaii Today",
+    "Red Lake Nation News",
     "Reuters"
    ],
    "otros_titulos": [
-    "Supreme Court Leaves Texas and Louisiana Ten Commandments Classroom Mandates in Place",
-    "Ten Commandments requirement for Texas schools allowed after U.S. Supreme Court declines to intervene",
-    "U.S. Supreme Court Lets Texas Ten Commandments Law Stand",
-    "Supreme Court leaves in place rulings on Ten Commandments displays in public schools"
+    "Democrats gear up for confrontation with Trump over pardons, corruption",
+    "Democrats gear up for confrontation with Trump over pardons, corruption"
    ],
-   "primera": "2026-12-15T01:52:20-03:00",
-   "medios_3h": 3,
-   "id": "564c4f34f5",
-   "tema": "politica",
-   "calor": 0.148,
-   "puntaje": 0.6429
+   "primera": "2026-12-16T02:22:58-03:00",
+   "medios_3h": 1,
+   "id": "f608bcb9ae",
+   "tema": "democratas",
+   "calor": 0.488,
+   "puntaje": 0.7013
   },
   {
-   "titulo": "What is TRIPP, the Asia-Europe trade corridor Trump expanded at the G20?",
-   "resumen": "The TRIPP Accords (Trump Route for International Peace and Prosperity) will expand a planned transit corridor through southern Armenia into a broader Central Asia–to–Europe trade link.",
-   "fuente": "Al Jazeera",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPOXUzWmM0WmlTV1RoLTd0d2RLV0RMUVQxWUJMYndnUlBzYVNhZzNLWGRyUWM0MkN1ZEl4alBwT28xRm1mSlVvMXdjU25pRUJXSGNVU0FvdElfREthLVNTdDNRaEJDQm14WExUTTNJWGRXZTM3Z0ZOMnpWcmoydFJ1Z095QkxxOHlUTzBCVkRPTlQtUVA5VHJkTTJ6NmpacWdfZjlSQ2xRMGFPekhSWGpPdkJ30gG3AUFVX3lxTE1jNlhHUE9lS19vVmtCamluNnhyRkg4ZnRPNkR2WmdPQ01FekNKLXZQZEloOXlLd0FNNndjZlZpWmV5T3doeGJFT1BZN2ZpUnBSVVpRdWVGODI2NFd1M1NaVk9aUk5VM0JmY2N1NkFvdmhkQmFNSHVrcnJjZFhFemxXcmhWRTVRNDIzLUd2SHVfS1hNZHZDNzZvYlVQU1BoNVdoRllnb3V3TklNbS13cW5scVdNMXZ5Zw?oc=5",
-   "fecha": "2026-12-15T19:41:15-03:00",
+   "titulo": "What you need to know about the new India-US trade deal - Economy - Business",
+   "resumen": "President Donald Trump's trade deal with India excludes India's top priority — a greater inflow of India's white-collar migrants into Americans' jobs. The post US-India Trade Deal Rejects India’s Demand for More Migration appeared first on Breitbart .",
+   "fuente": "Ahram Online",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNandoS1lyb29OR1ZycDh0eVJtcU1XU2RQek56b2xIRl93MTVHMnBlaXZmVzdJLVRKeFhxSl9pZ0ozM0diMjBiTEZwTGVQZUkwVlRkSnFhRy14VFRlaGd5V2JOcDRhWEFiMFVka05xLWZOakM1R1ZhcG9zSTJhWDlMcDV6Y3pYNFBnelBFcDJ5TmtzMzN2Y1RYanNhYWVRV2M0eDlfYU52Q2UzODJqVmhCNFV3bUEwUQ?oc=5",
+   "fecha": "2026-12-16T08:33:26-03:00",
    "fuentes": [
-    "Al Jazeera",
-    "New York Post"
+    "Ahram Online",
+    "Forbes India",
+    "Moneycontrol.com",
+    "Breitbart"
    ],
    "otros_titulos": [
-    "President, G20 leaders debut new ‘Trump Route’ for ‘peace’ linking Asia and Europe in trade"
+    "India-US trade deal: What does it mean for the economy?",
+    "India-US trade deal done - now Indian Industry must deliver | Political Economy",
+    "US-India Trade Deal Rejects India's Demand for More Migration"
    ],
-   "primera": "2026-12-15T18:49:11-03:00",
-   "medios_3h": 2,
-   "id": "6a07581dfe",
-   "tema": "politica",
-   "calor": 1.0,
-   "puntaje": 0.6396
+   "primera": "2026-12-15T14:41:46-03:00",
+   "medios_3h": 1,
+   "id": "66e42d4cdc",
+   "tema": "economia",
+   "calor": 0.488,
+   "puntaje": 0.7012
   },
   {
-   "titulo": "Live updates: Trump wraps G20 with press conference; House pulls FISA vote, advances college sports bill, tanks NDAA",
-   "resumen": "President Trump wrapped up the Group of 20 Summit's final group working session on Tuesday afternoon, announcing in closing remarks the creation of a \"Doral Declaration,\" named for the summit's location. Trump said the declaration “outlines some of the key issues we have discussed over the past few days: affirm the mutual role of the...",
+   "titulo": "Trump Announces $625 Billion in Deals Following G20, Including With India and Vietnam",
+   "resumen": "The biggest deliverables of the ongoing G20 summit in Miami, Florida, so far have been massive trade agreements that America has signed with India and Vietnam – far from the positive outcomes that the Communist Party of China has been hoping for all week. The post Trump’s India and Vietnam Deals Sour Xi Jinping’s G20 Visit appeared first on Breitbart .",
+   "fuente": "SFG Media",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5BVUNNRmc4Tl8zakNTaU9rVjY2emRSOHNsdHRSTExwTzFscDlxNWJLTEdaNVg4OVRlQkZUYWVBQ2hKZ212S21mN2ttbF81ZXBDTXdweWVGZE9EQ05ISDVRN1V3cEk4NEp3eWFtYmlJYU8zVjJVSnN5SklIRTRIdw?oc=5",
+   "fecha": "2026-12-16T08:53:27-03:00",
+   "fuentes": [
+    "SFG Media",
+    "The White House (.gov)",
+    "Breitbart"
+   ],
+   "otros_titulos": [
+    "President Trump Signs Trade Deals With Vietnam and India",
+    "Trump's India and Vietnam Deals Sour Xi Jinping's G20 Visit"
+   ],
+   "primera": "2026-12-15T16:38:20-03:00",
+   "medios_3h": 1,
+   "id": "cad9eb2a50",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.6962
+  },
+  {
+   "titulo": "Vance and Rubio Mingle Warmly With Russian Foreign Minister at G20",
+   "resumen": "",
+   "fuente": "조선일보",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOX0xfSGEzUUdrU19iTWV1S3pXMWNZQ0c2QWgtSHoteXRXdnQ3OG5TNDBFNWhpX1prVDhyRXptbG9sRHZlZTNwZ1VIdWRRczgxR2loblRJNm9WX0g0UG04WVk0ZDhfdzk3ejRFLThGd2ZVTHQ3Z1g0R2Rnb01oUFdfckNLZEs?oc=5",
+   "fecha": "2026-12-16T06:15:26-03:00",
+   "fuentes": [
+    "조선일보",
+    "The National",
+    "AOL.com",
+    "Bloomberg.com"
+   ],
+   "otros_titulos": [
+    "Rubio and Vance fuel backlash after laughing with Russian foreign minister",
+    "Piers Morgan reacts to photos of Vice President J.D. Vance and Secretary of State Marco Rubio socializing with Russian Foreign Minister Sergey Lavrov at Mar-a-Lago: ‘Imagine being President Zelensky and seeing this photo’",
+    "Vance, Rubio Mingle With Lavrov After G20 Mar-a-Lago Dinner"
+   ],
+   "primera": "2026-12-15T15:32:45-03:00",
+   "medios_3h": 0,
+   "id": "ed7790d129",
+   "tema": "politica",
+   "calor": 0.878,
+   "puntaje": 0.695
+  },
+  {
+   "titulo": "AOC says Trump hasn’t signed the new Epstein files bill because he is ‘all over’ them; Trump denies wrongdoing, as debate over the files continues",
+   "resumen": "President Trump is facing a rapidly approaching deadline on the Epstein Files Transparency Act II, with Democrats prepared to weaponize anything short of signing the bill into law. The legislation was passed by the House and the Senate earlier this month and has been awaiting the president’s signature since Dec. 2. If he doesn’t veto...",
+   "fuente": "AOL.com",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1YaHVqRkVhU0U4NHFzZWRqemtWQWVTdVVQRnZBNFRUY2ZjLU1CdVhuTGUxM0pPcm85Rk5ibEhYRy10Z0ZPamd0ZS1oMVhVdmlRa2N3ekVrOEhpNFVhdVRpUWM3T1dBYUZUMVpya1RPU2tXLVE?oc=5",
+   "fecha": "2026-12-16T08:00:23-03:00",
+   "fuentes": [
+    "AOL.com",
+    "The Hill",
+    "People.com"
+   ],
+   "otros_titulos": [
+    "Trump faces down veto deadline on Epstein files bill",
+    "AOC Says Trump Won’t Sign Latest Epstein Bill Because He’s ‘All Over’ the Files"
+   ],
+   "primera": "2026-12-15T19:03:23-03:00",
+   "medios_3h": 2,
+   "id": "50cffd92d0",
+   "tema": "politica",
+   "calor": 0.488,
+   "puntaje": 0.6881
+  },
+  {
+   "titulo": "'Listen to me!': Trump slams journalist at Florida press conference",
+   "resumen": "",
+   "fuente": "Daytona Beach News-Journal",
+   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOQW5mYm5BNGZmZGx2RmYxYXZQWEtkNE5fb0oxZko0Wmhvb1BfYThNOGpVcmxvTnJiUVBtOFJYdVZWQ0gycG01WEI1cGlLMGtkYWdtWUJ3WmJRbTVWNFQwajQyVzMtU0ZnbmkwY0lMVVFZZFhDWHRmdW1RR3dpeGNBaDA0RW01X2ttYUxiamNoLVhnVkNjYzFwRlVUZmx4T1RhOFo3SXprai16MzVINmhKZWgxeFZrQWxxWFpkNVhFYlpDdEg0SGtFTFVCUnpXYzZGUVdZcElVMDBJa1Nu?oc=5",
+   "fecha": "2026-12-16T07:31:32-03:00",
+   "fuentes": [
+    "Daytona Beach News-Journal",
+    "Treasure Coast News",
+    "Palm Beach Daily News",
+    "The White House (.gov)"
+   ],
+   "otros_titulos": [
+    "'Listen to me!': Trump slams journalist at Florida press conference",
+    "'Listen to me!': Trump slams journalist at Florida press conference",
+    "President Trump Hosts a Press Conference"
+   ],
+   "primera": "2026-12-15T20:06:16-03:00",
+   "medios_3h": 3,
+   "id": "37a9f5e55e",
+   "tema": "politica",
+   "calor": 0.488,
+   "puntaje": 0.688
+  },
+  {
+   "titulo": "Trump says his 'gut' tells him Zelenskyy doesn't want deal to end war but Putin does",
+   "resumen": "",
+   "fuente": "Euronews",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPalpEOXpiaGNhSW00NVNPS004S21uM2htVkZwczNERzE3LTI5bVdZYnJadXJkUU1LeHhuWVAzV1VKNjhlOXVsUlk0eWJlSWtyclFldzdyblpKY19MeXE0enV3dm9xaDZNYjFQU1k5VG9DVEFQSDQ4cTdJRlFhTC1HY1RtRkdBam5ueVpzTmVPZS1KUjdtZERRbm84ZDVfUjNWVEo2a1hWOHpramsyUWNQcWRRQXd0S3p1?oc=5",
+   "fecha": "2026-12-16T03:19:18-03:00",
+   "fuentes": [
+    "Euronews",
+    "CNBC",
+    "The Washington Post",
+    "ABC News - Breaking News, Latest News and Videos",
+    "CBS News"
+   ],
+   "otros_titulos": [
+    "‘Putin wants to make a deal,’ Trump says, but Zelenskyy likely does not",
+    "Trump says Putin wants to end Ukraine war and Zelensky doesn’t",
+    "Trump claims Putin wants to end Ukraine war but Zelenskyy doesn't - ABC News",
+    "Trump says he thinks Putin wants to make a deal and Zelenskyy does not"
+   ],
+   "primera": "2026-12-15T17:11:00-03:00",
+   "medios_3h": 0,
+   "id": "06747bc540",
+   "tema": "politica",
+   "calor": 0.683,
+   "puntaje": 0.6749
+  },
+  {
+   "titulo": "UK inflation unchanged at 3.6% in November despite drop in fuel prices",
+   "resumen": "",
+   "fuente": "Investment Week",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQSDVCZDFMOUpfM3BBSXR4WEUxMVRQNXhGR2lIMFRDNHJXZjRIUEpvWFlZaGRUQUNkTWVPa2J6bXhMaEw1eE84SjJrelhaS0NDUjk3N25MbUhGelJoZjhHOGdSb3A0ZlNqeDE5NWRXWFZGOHp3RmJPZDlmQk5hR0JNZm5PWmh1Z2I0WTFlaXE2S21va1VCRWhsQ2VVdTFvOGZHWlNRX2xiT20?oc=5",
+   "fecha": "2026-12-16T09:08:13-03:00",
+   "fuentes": [
+    "Investment Week",
+    "Accountancy Today",
+    "Breakingthenews.net",
+    "CEO Magazyn",
+    "Drapers",
+    "The Intermediary",
+    "thenational.co.za",
+    "AOL.co.uk",
+    "The Guardian",
+    "Independent Newspaper Nigeria",
+    "Briefs Finance"
+   ],
+   "otros_titulos": [
+    "UK inflation holds at 3.6 percent as fuel prices fall",
+    "Italian inflation down from 5.5% to 5.4% in November",
+    "UK inflation holds at 3.6% as fuel prices fall",
+    "UK inflation holds firm in November"
+   ],
+   "primera": "2026-12-15T16:44:41-03:00",
+   "medios_3h": 2,
+   "id": "c94d95d539",
+   "tema": "economia",
+   "calor": 0.0,
+   "puntaje": 0.6717
+  },
+  {
+   "titulo": "UK's CPI inflation holds steady at 3.6% in November 2026",
+   "resumen": "",
+   "fuente": "Fibre2Fashion",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNOTVScHUtUmhJYmd0Q0pJaWtwY1REcFZfNFEzcmEzSk4zdFRFbWJJOXpHbnkwTVJzWTA2eHNkZjlsWk9KdjZTTXJwQmtlRmQ5Z3ZKYmRpV2NCOEQ5aG5ST3pDSXB5UkZfMi1EMVNPWEJIVnh4SWpYWXJ2WmdqT1B5ZzFGZ3NVTEVfUndZajhVVXIyUDFWd0Jjd05NZ3RVT1ZKeGZ5a1pScl9LTkw5STVJUXJBeEV6X1Bwd3I0d0ttdW9zUjBnc2liSg?oc=5",
+   "fecha": "2026-12-16T08:48:45-03:00",
+   "fuentes": [
+    "Fibre2Fashion",
+    "The Independent",
+    "Kent Online",
+    "Furniture News",
+    "Anadolu Ajansı",
+    "IndexBox",
+    "https://www.businesstimes-bd.com/",
+    "www.tmgm.com",
+    "MLQ.ai",
+    "Forex Factory",
+    "FXStreet",
+    "Channels Television"
+   ],
+   "otros_titulos": [
+    "What factors helped to hold inflation steady in November?",
+    "What factors helped to hold inflation steady in November?",
+    "Inflation held steady in November, reports BRC",
+    "UK annual inflation holds steady at 3.6% in November"
+   ],
+   "primera": "2026-12-15T16:21:25-03:00",
+   "medios_3h": 4,
+   "id": "43be29ef23",
+   "tema": "economia",
+   "calor": 0.0,
+   "puntaje": 0.6671
+  },
+  {
+   "titulo": "Trump’s AI terminology makes it into the G20 declaration, which omits the Ukraine war and climate change",
+   "resumen": "",
+   "fuente": "CNBC",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPM3UzNURBQVhORFpuV2VpNlpRMmMzb3dNNmhHQTREMW9YOWZWRGFwZllqZzJSbVYtZnZ1WTBRSVZiYV9SclpyRHloVFBXeVFob0xOdkpMaFJzZ0ZBeE54QTZXTWZ5aTVmSzFpbjd1NHBMbVpOdmtqbWFLZzRCU1R5b0N4M0w2bEHSAYwBQVVfeXFMT05zZUUtaFZwak93al9HczJhZmlTYkhjTlZsc0RfdlZnZkM1TTVpZ2RNcVhvZXpNdEhZRGlSUVhFRnhDd1BOQkdDSEFwX2YxNlM1T1JMWENlU29IcVN6OE1MaG1uejBCdldpOE5SN3Zldk9YQlJEa0U3bnhyZXJxZEhqbnh6d2pXUkc5UjI?oc=5",
+   "fecha": "2026-12-16T07:08:15-03:00",
+   "fuentes": [
+    "CNBC",
+    "WION"
+   ],
+   "otros_titulos": [
+    "G20 Doral Declaration: Silent on AI regulation, Ukraine-Russia, Iran war, climate change; diluted on energy, trade and tariffs"
+   ],
+   "primera": "2026-12-16T06:13:00-03:00",
+   "medios_3h": 1,
+   "id": "6a5dd726e9",
+   "tema": "economia",
+   "calor": 1.0,
+   "puntaje": 0.6637
+  },
+  {
+   "titulo": "Trump is in the midst of a lengthy holiday stay in Florida. The White House says it’s no vacation",
+   "resumen": "",
+   "fuente": "The Seattle Times",
+   "link": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxOazc4eklpUHl0VkRJRG5IdHhlY2Z1ZTFPbzNzWm5ONnFGWVlJQUt5S2VsbmVKdEVSSEk5azl6bzV2N1Z3UFZZSnNOaFdhM3p0N2pudDhKZXZBRC1uV1lES2dDdF9IT1d0VXZUSUxZUThtRlRwNU9EaVZTTDhyM0NRZ0x2LUJsTDc5WVhvRjNzWDk4NTVubnVuTnVoUUV1blBZMlRvbmRHeVM2dmVfdDEyd2hOOFhGd05lMUFSdTBRNm1ZUmpkR0FVMHV4UWdZTXZUV0VTdGE4NzBLajdkRG9jVkNPRC1mbkNtdVBXMWdwVEJESDYxelpjZnViOVo1WnY2czBsX2JrTGNua2oweHdfZURpNFFWa01hZFp2eWlWVnJ2d3J4T2R6RA?oc=5",
+   "fecha": "2026-12-16T09:05:04-03:00",
+   "fuentes": [
+    "The Seattle Times",
+    "WKMG",
+    "Daily Independent",
+    "The Daily Gazette"
+   ],
+   "otros_titulos": [
+    "Trump is in the midst of a lengthy holiday stay in Florida. The White House says it's no vacation",
+    "Trump is in the midst of a lengthy holiday stay in Florida. The White House says it's no vacation",
+    "Trump is in the midst of a lengthy holiday stay in Florida. The White House says it's no vacation"
+   ],
+   "primera": "2026-12-16T09:04:49-03:00",
+   "medios_3h": 4,
+   "id": "b4b016174e",
+   "tema": "politica",
+   "calor": 0.488,
+   "puntaje": 0.6565
+  },
+  {
+   "titulo": "High gas prices linger in Jackson Hole",
+   "resumen": "",
+   "fuente": "Jackson Hole News&Guide",
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNYTI3SGVKTGN1azZKcnhKWFpXRmxsaExyR0R5MVZxRHR2RmRFckJQWm1yaXdVazlJemZqbV9hMG9wZEp4Zm1WM0JPakx4M1lpdWxGcFNpbndydWEwc2VqTnpBTGx3RmVHbzVDSm4ya3Fkc2ZTWnVsaGVSbFRBUTRYdXZ0ZzNvYnRZd0dsdEZhbmJkTzlQMDh0bkhzWEhkZUUwUXZ3NUVlSnNES3FuNF9VeE5Ncnp6SFphblV5UklneDI0TXNKNTV6NllVb25LZw?oc=5",
+   "fecha": "2026-12-16T08:30:00-03:00",
+   "fuentes": [
+    "Jackson Hole News&Guide",
+    "Reuters",
+    "KXLY.com",
+    "CNBC"
+   ],
+   "otros_titulos": [
+    "Canadian oil and gas M&A surges in 2026, boosted by high crude prices, policy shifts",
+    "Gas Prices Fall, But Food and Housing Costs Stay High",
+    "Gas prices fall to the lowest since early March but are stubbornly high for mid-December"
+   ],
+   "primera": "2026-12-15T13:35:01-03:00",
+   "medios_3h": 2,
+   "id": "c55c7f5abc",
+   "tema": "economia",
+   "calor": 0.0,
+   "puntaje": 0.6561
+  },
+  {
+   "titulo": "Wyoming’s average gas prices fall by more than 10 cents a gallon",
+   "resumen": "",
+   "fuente": "WyomingNews.com",
+   "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQWi1zZ3E5MC1JaXp5TlFlR1NCOHptdk00aWwtTHVqMUQzOTdUTGc0ajVjaDZkM0ZaQ2ZrZVNEQlBwVVFXVkgtVVFxTktGejNqS01wWDdfZkI0MzNiX01DYUpxUzdteGRKZFRFQTN6V3V1Uk84WEotNDNkUjM3emx1NzB4b2RXYkN6S085NVRGdC1wRlkyakdYWWVxTGFXT2J4OUplcnZpSGNycFBCOG1pZDMtX2taTmwyVDVrUk5IdzItVXZJNEY5RTRwRURpaGRlOGg1Zm9MTWZ6MlNabXZuNGJtQVN6V0NaeWFKZDQ2QQ?oc=5",
+   "fecha": "2026-12-16T08:00:00-03:00",
+   "fuentes": [
+    "WyomingNews.com",
+    "Olean Times Herald",
+    "Rutherford Source",
+    "Yahoo Finance",
+    "Cleveland.com",
+    "LehighValleyLive.com",
+    "The Quad-City Times"
+   ],
+   "otros_titulos": [
+    "Olean gas prices dip below $4 as NY average falls 9 cents",
+    "AAA: TN Gas Prices Fall Seven Cents",
+    "Gas prices for 12/15/26: National average at $3.39 per gallon, down 43 cents in the last month",
+    "Gas prices for 12/15/26: National average at $3.39 per gallon, down 43 cents in the last month"
+   ],
+   "primera": "2026-12-15T16:15:00-03:00",
+   "medios_3h": 1,
+   "id": "83c3108af3",
+   "tema": "economia",
+   "calor": 0.0,
+   "puntaje": 0.6558
+  },
+  {
+   "titulo": "Paul calls Vance a 'sad sack,' accuses him of being 'softer on socialism'",
+   "resumen": "Sen. Rand Paul (R-Ky.) went after Vice President Vance in a recent interview, referring to the Trump administration’s second-in-command a “sad sack” and continuing a history of tension between the two Republicans. “He thinks, I think, somehow that the way we win is being softer on socialism, being more accepting of the impulse of young...",
    "fuente": "The Hill",
-   "link": "https://thehill.com/homenews/administration/6280536-live-updates-trump-g20-house-senate/",
-   "fecha": "2026-12-15T19:22:12-03:00",
+   "link": "https://thehill.com/homenews/senate/6283869-rand-paul-vance-socialism-clash/",
+   "fecha": "2026-12-16T00:56:23-03:00",
    "fuentes": [
     "The Hill",
-    "WSJ"
+    "AOL.com",
+    "Washington Examiner"
    ],
    "otros_titulos": [
-    "Trump Holds Press Conference as G-20 Summit Wraps Up"
+    "Paul calls Vance a ‘sad sack,’ accuses him of being ‘softer on socialism’",
+    "Rand Paul calls Vance a 'sad sack' who is pessimistic about capitalism"
    ],
-   "primera": "2026-12-15T18:58:00-03:00",
-   "medios_3h": 2,
-   "id": "24fdc044a5",
+   "primera": "2026-12-15T20:23:08-03:00",
+   "medios_3h": 0,
+   "id": "4a2b63fd88",
+   "tema": "politica",
+   "calor": 0.732,
+   "puntaje": 0.638
+  },
+  {
+   "titulo": "Trump, Mamdani, and the stench of bipartisan corruption",
+   "resumen": "Government corruption emerging as the top midterm election issue was a surprise because voters said for years that inflation and affordability took the prize. But, in a way, it isn’t a shock because there’s so much corruption in high places, much of it plain to see. Take President Donald Trump’s enrichment by billions of dollars […]",
+   "fuente": "Washington Examiner",
+   "link": "https://www.washingtonexaminer.com/opinion/columnists/4835393/trump-mamdani-stench-bipartisan-corruption/",
+   "fecha": "2026-12-16T09:00:00-03:00",
+   "fuentes": [
+    "Washington Examiner"
+   ],
+   "otros_titulos": [],
+   "primera": "2026-12-16T09:00:00-03:00",
+   "medios_3h": 1,
+   "id": "dc73446742",
+   "tema": "politica",
+   "calor": 0.732,
+   "puntaje": 0.6308
+  },
+  {
+   "titulo": "Toilet leaks, muddy roads? California Governor Newsom mocks Trump over G20 venue",
+   "resumen": "",
+   "fuente": "شبكة تواصل الإخبارية",
+   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9ROUF1TEdVWEJMcGROV2xQUUt3LWEtUEZfNVVRaENtR1h2R1pHVkN2dHJMWUplZHBVa0thZGRSN25hU2NRVU9IUVVEZXJSQ09ESzBj?oc=5",
+   "fecha": "2026-12-16T07:40:52-03:00",
+   "fuentes": [
+    "شبكة تواصل الإخبارية"
+   ],
+   "otros_titulos": [],
+   "primera": "2026-12-16T07:40:52-03:00",
+   "medios_3h": 1,
+   "id": "3073787108",
    "tema": "politica",
    "calor": 1.0,
-   "puntaje": 0.6352
+   "puntaje": 0.6126
   },
   {
-   "titulo": "Newsom Falls One Vote Short on Death Row Inmate Relief Bill!",
+   "titulo": "BoE interest rate decision in spotlight as November inflation figures released",
    "resumen": "",
-   "fuente": "The Daily Signal",
-   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA3RTgxS19yMTJjZDNYbS1xVWpQNjBuX1NjOTVoSTY4bDExYW5uSjVtcVRRWm41dXp2djVMUDNSZm9iLVdJTURjdjU2VXhmM1V5LWh4c1hXQjNfekotWnVLdUd4eFZnb2J1OXZhSFItTG5IcTdBbFU3czBycw?oc=5",
-   "fecha": "2026-12-15T15:50:00-03:00",
+   "fuente": "Professional Pensions",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPQzJZTGJmam1RYXhWMzdhd2liOUZuSks2eFptMS1xUlhpWW9wa2JVQnNmbWp6QURQZkV2WkZKXzNsRWVJRjZqcVZqOWtDZ2NFOGV6dF83d0VPQTREVnpsZURRUmZjVXRCRmFvbU1GTzNnME5tYUpGOURfRGFYWDFVaFZtWEdOSm1LSWRZREpXUGdrN2VtQkJOTlZRRkc1UEtmQnRnQkx4Z2xxZjJDSWx5MFRqamlHSGlmRTZyd2FaQQ?oc=5",
+   "fecha": "2026-12-16T08:00:21-03:00",
    "fuentes": [
-    "The Daily Signal",
-    "LAmag",
-    "Davis Vanguard",
-    "kmph.com",
-    "KMPH Fox 26"
+    "Professional Pensions",
+    "Planning Geek",
+    "Daily Nigerian",
+    "Peoples Gazette Nigeria",
+    "Financial Reporter"
    ],
    "otros_titulos": [
-    "Gavin Newsom’s Bid to Abolish Death Row Falls One Vote Short, Court Says",
-    "Newsom’s Death Penalty Commutation Bid Falls One Vote Short, but Legal Options Remain",
-    "'Unprecedented': Valley DAs react as Newsom's death penalty plan falls one vote short",
-    "'Unprecedented': Valley DAs react as Newsom's death penalty plan falls one vote short"
+    "UK inflation holds at 3.6% before Bank Rate decision",
+    "Nigeria’s inflation rate drops to 13.92 % in November – NBS",
+    "Nigeria’s inflation rate dropped to 13.92 % in November: NBS",
+    "UK inflation holds at 3.6% ahead of rate decision"
    ],
-   "primera": "2026-12-15T02:11:32-03:00",
-   "medios_3h": 0,
-   "id": "6f72c6931b",
-   "tema": "democratas",
-   "calor": 0.185,
-   "puntaje": 0.6288
+   "primera": "2026-12-16T04:24:20-03:00",
+   "medios_3h": 2,
+   "id": "3fef4a209f",
+   "tema": "economia",
+   "calor": 0.0,
+   "puntaje": 0.6025
   },
   {
-   "titulo": "J.B. Pritzker Signs Stadium Bill Into Law As Bears Welcome \"Opportunity To Build A World-Class Stadium In Illinois\"",
+   "titulo": "Trump says US attitude to AI guardrails depends on China as he meets Xi at close of G20",
    "resumen": "",
-   "fuente": "NDTV Sports",
-   "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPNk9fODhjcnoweDdLMnlVU3hoU0pFekxrVTNhTGU5VWpSN1NXNGVCRElGMWZla014MENlNHJFWTNJTXNpS0RXbnRTNjF0RnRaV2NBcllTVElYMExxQk9NMl81SHV3MThRNTZzVkg0YWZpeWpULWpkek94aUZOX1VjTTI4X09GTmdqUFNkZWdab0hVcDlpRjJ1d2lfazNjWHlRWnpTRF9lU0xlQ09DblY3MDBueDhnZkYtWWpDRlZBVlhfZXRPWWZYdjkzcGo4UGc1VnpkUE82aW91YzQ5YWdpUGZ3S3Vkbnc?oc=5",
-   "fecha": "2026-12-15T19:46:58-03:00",
+   "fuente": "The Guardian",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOM2ZqcGhsVUF2UEF0aGIyX3FNSlhmZFg3ODVwOEo2ekJrWFN6ZVZYNEc4ZzZsU0ttdmtRbU13eVNEN3hab1Zud2NmQUlqMTc0V1ZFUFNhMEhvaGxOSnZXNHlPb1ZEWDhkTDF3Unh3ZTVYQU1KLVhtTDJjMTRFTHFOVEVBQjEtRjBaeWZOczd4ZWVUaWhiU2c?oc=5",
+   "fecha": "2026-12-16T02:08:00-03:00",
    "fuentes": [
-    "NDTV Sports",
-    "WFYI",
-    "WMTV 15 NEWS",
-    "Ottumwa Courier",
-    "Herald Bulletin",
-    "Channel 3000",
-    "Dallas Hoops Journal",
-    "NBC 5 Chicago",
+    "The Guardian",
+    "The Washington Post",
+    "PBS"
+   ],
+   "otros_titulos": [
+    "The Latest: Trump meets China's Xi over private dinner in his final scheduled event of the G20",
+    "WATCH: Trump says he’ll discuss AI ‘guardrails’ with Xi after G20"
+   ],
+   "primera": "2026-12-15T20:33:09-03:00",
+   "medios_3h": 0,
+   "id": "145cbc6b03",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.6016
+  },
+  {
+   "titulo": "Trump administration extends Obamacare enrollment period",
+   "resumen": "",
+   "fuente": "Reuters",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUXBvTTRUdWVBSVg2TzB2VHNOZXdZMzZyQTduMGxwQWxZaUE1Z3RGZ1ZaeTNXeDM0R2xHeXpxeGdRZm1nbHhtOFJKaEpiX3FmYXJubjVjTjRuSEpqX2lDQUlkcUZoNDVGclYzbEdZakxmQkNEZEp2c0gwdEExcWVuWWVJdnotTnNOdEY4NERPUWZFVWwtVXN3VXhsT0xpRHNrYmRBUXpEMzhZdGdrVmh4czlkMnRMejA?oc=5",
+   "fecha": "2026-12-16T07:28:18-03:00",
+   "fuentes": [
+    "Reuters",
+    "WSJ",
+    "Politico"
+   ],
+   "otros_titulos": [
+    "Trump Administration Extends ACA Enrollment Period",
+    "Trump administration extends Obamacare enrollment deadline"
+   ],
+   "primera": "2026-12-15T18:49:00-03:00",
+   "medios_3h": 1,
+   "id": "89c69c15d7",
+   "tema": "democratas",
+   "calor": 0.488,
+   "puntaje": 0.6001
+  },
+  {
+   "titulo": "California high court poised to block Newsom’s death row commutations",
+   "resumen": "",
+   "fuente": "San Juan Daily Star",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQS2JnTnpfdUZzc3pjOE4taXBENE9mZzNGMWkxNTAwaHVCLVR4SnczRVlIbXZEclRNZ3VndXhGS1VxSEdCa2hPR0dqd1FTaXdESmtBRjlkY0djaVFzZzZvdkJHc3ZHVUZiUVJ2S0ZRbW4zQUx0SjE1Tmt5OHh5YWhNU0VuTGVTRHh5YmNuX1pEd2xjU0JPX2lGVWVtNU1ldnQzbldPTnBtVmlDdTA?oc=5",
+   "fecha": "2026-12-16T05:50:33-03:00",
+   "fuentes": [
+    "San Juan Daily Star",
+    "Facebook",
+    "WSTM",
+    "Yahoo",
+    "Gold Mountain California News",
+    "Daily Kos",
+    "Sacramento Bee",
+    "fox56.com",
+    "TAG24 NEWS USA INC",
+    "The Center Square",
+    "Nacionale",
+    "NBC 7 San Diego",
+    "KFXL",
+    "FOX One",
+    "GV Wire",
+    "Howl.Link",
+    "fox23.com",
+    "myMotherLode.com"
+   ],
+   "otros_titulos": [
+    "The California Supreme Court heard 95 minutes of arguments Monday on whether Gov. Gavin Newsom can commute the death sentences of everyone on the state's death row, and it needs at least four justices to approve 382 of the commutations. The court said afterward in a letter that three justices supported Newsom and two opposed, with five of its seven seats participating. Full details in the comments.",
+    "California Supreme Court fails to approve Newsom's death row commutations",
+    "Steve Hilton rips Newsom’s ‘outrageous’ death row commutations",
+    "California Supreme Court votes 3-2 on Newsom's death row commutations, leaving him 1 vote short"
+   ],
+   "primera": "2026-12-15T13:55:00-03:00",
+   "medios_3h": 0,
+   "id": "2012ec4bf4",
+   "tema": "democratas",
+   "calor": 0.0,
+   "puntaje": 0.5997
+  },
+  {
+   "titulo": "Trump bristles at corruption question and offers a big pro-Putin talking point: Takeaways from his G20 news conference",
+   "resumen": "",
+   "fuente": "CNN",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPTkZPVEMxZVdWQ1lVUG5nY0t5RFVwZW9UOXBEUHNqZ2pxc2VITmhabFRaUWVocXJzbmxydlYycTY2dkxFQXdwZksxaUtHb3FCV1pvWGU4dFI4bFdJMFVySEpmdmhTS3VwRFlubW9NVTh6dnl2bG96cjVUdl9RdW4xTQ?oc=5",
+   "fecha": "2026-12-15T22:02:00-03:00",
+   "fuentes": [
+    "CNN",
+    "The Economist",
+    "PBS"
+   ],
+   "otros_titulos": [
+    "The big mouths of Donald Trump and Vladimir Putin",
+    "WATCH: Trump holds news conference at G20 summit"
+   ],
+   "primera": "2026-12-15T17:52:37-03:00",
+   "medios_3h": 0,
+   "id": "aa7d504caa",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.5976
+  },
+  {
+   "titulo": "Gov. JB Pritzker signs Local Stadium Authority Act, which provides framework to keep Bears in Illinois",
+   "resumen": "",
+   "fuente": "WGN-TV",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOdU93eTRydmZVc2V0YkRFUGM5T3dkeDZIdUJ6U2RzT3VZV3g1amxkQXdaWlB2cE9YbUZLOURmWEs2MVpaa0hLdnA0cFVETlM4VDRrUUktSzNYTzFITG5CbzlreGw4b2lCTmFubUM2Z1c2ODlOM3gzb0wwOExMLWxoSWZpNWJCWU9UWS10RkRXSzM0ZEdZRmItV0QxMzM0Tkg0S09ZV1hoWVRiLWtBNG80eFdjZ1JpNTVBX0dMc3JYZFR4NGtOQWFLTkMyOTBaQkk?oc=5",
+   "fecha": "2026-12-16T09:11:30-03:00",
+   "fuentes": [
+    "WGN-TV",
+    "WFIW",
+    "Wirepoints",
+    "Windy City Gridiron",
     "RG.org",
+    "NFL.com",
+    "CBS News",
+    "Illinois Policy",
+    "Eagle-Tribune",
+    "IPM Newsroom",
+    "NewsBreak: Local News & Alerts",
+    "Ottumwa Courier",
+    "WMTV 15 NEWS",
+    "Decatur Radio",
+    "The News-Gazette",
+    "The Spec",
+    "Washington Times",
+    "RiverBender.com",
     "Hoodline",
     "Crain's Chicago Business",
-    "The Quad-City Times",
+    "Herald-Review.com",
     "Yardbarker",
     "Bleacher Nation",
     "Audacy",
     "Capitol City Now",
     "Capitol News Illinois",
-    "93.3 The Drive",
-    "NewsBreak: Local News & Alerts",
-    "NPR Illinois",
-    "CBS News",
-    "ABC7 Chicago",
+    "1470 & 100.3 WMBD",
+    "WGN Radio 720",
+    "Yahoo",
+    "AOL.com",
     "FOX 32 Chicago",
     "B100",
     "Q98.5",
     "Shaw Local",
-    "Patch",
-    "Yahoo",
-    "WTTW News",
-    "WAND",
-    "Inside INdiana Business"
+    "NBC 5 Chicago",
+    "MyStateline"
    ],
    "otros_titulos": [
-    "Indiana moves forward with stadium, even as Illinois governor signs Bears bill",
-    "Gov. Pritzker signs bill that could lead to a new Chicago Bears stadium in Illinois",
-    "Gov. Pritzker signs bill that could lead to a new Chicago Bears stadium in Illinois",
-    "Gov. Pritzker signs bill that could lead to a new Chicago Bears stadium in Illinois"
+    "PRITZKER SIGNS STADIUM LEGISLATION AIMED AT KEEPING CHICAGO BEARS IN ILLINOIS",
+    "Pritzker signs stadium authority bill clearing path for Bears to build in Illinois – Capitol News IL",
+    "Illinois Gov. JB Pritzker signed the Bears stadium bill",
+    "Pritzker Signs Stadium Act to Keep Bears in Illinois"
    ],
-   "primera": "2026-12-15T12:16:00-03:00",
-   "medios_3h": 8,
-   "id": "65f090f9fb",
+   "primera": "2026-12-15T13:23:16-03:00",
+   "medios_3h": 2,
+   "id": "7e738bb1c3",
    "tema": "democratas",
-   "calor": 0.148,
-   "puntaje": 0.6234
+   "calor": 0.0,
+   "puntaje": 0.5932
   },
   {
-   "titulo": "Trump administration will extend Affordable Care Act enrollment period, WSJ reports",
+   "titulo": "Trump on Nvidia and Jensen Huang: 'I don't want to preside over a depression'",
    "resumen": "",
-   "fuente": "Reuters",
-   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUXBvTTRUdWVBSVg2TzB2VHNOZXdZMzZyQTduMGxwQWxZaUE1Z3RGZ1ZaeTNXeDM0R2xHeXpxeGdRZm1nbHhtOFJKaEpiX3FmYXJubjVjTjRuSEpqX2lDQUlkcUZoNDVGclYzbEdZakxmQkNEZEp2c0gwdEExcWVuWWVJdnotTnNOdEY4NERPUWZFVWwtVXN3VXhsT0xpRHNrYmRBUXpEMzhZdGdrVmh4czlkMnRMejA?oc=5",
-   "fecha": "2026-12-15T19:05:14-03:00",
+   "fuente": "Yahoo Finance",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdkgzMDYwMTRQOHIwS2hMdzRkeVFSRVhpeGZJMVN6dWFTakZNU0RLckc0dlRHV05kMF9YVXB3eFJ4dmpqVVlqNF95Y3QyUE45S3lLOWw4TnNjOFRTd1JXajgwbTJETnNYU05FNzZtTzlkOEJfQVRYRXBndDNJV21QRmpfM2VuMDJSR0pvaWxXa3J3ZzVpaEROYTA4anFTNzBOZWFyeTgxbXpyTnFpN2JPbUJWOWU0ZC16eThzcEhGNTNYNERqVDg4NUtn?oc=5",
+   "fecha": "2026-12-16T08:50:24-03:00",
    "fuentes": [
+    "Yahoo Finance",
     "Reuters",
-    "Politico",
-    "WSJ"
+    "CNBC"
    ],
    "otros_titulos": [
-    "Trump administration extends Obamacare enrollment deadline",
-    "Exclusive | Trump Administration Extends ACA Enrollment Period"
+    "Trump says he spoke to China's Xi about Nvidia's Huang",
+    "Trump says he spoke to Xi about allegations against Nvidia CEO Jensen Huang"
    ],
-   "primera": "2026-12-15T18:41:00-03:00",
-   "medios_3h": 3,
-   "id": "62e5ab376d",
-   "tema": "democratas",
-   "calor": 0.519,
-   "puntaje": 0.6212
-  },
-  {
-   "titulo": "Democratic front-runner, GOP tie emerge in new 2028 primary poll",
-   "resumen": "",
-   "fuente": "lenconnect.com",
-   "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNWi1pZ01JVHhFUUFyZTk4cHhBWDlDMVNCbTJfT2lMWDIyZWp4em9ZTjRqU3NrNWFBUllIcmtZdHYyLW4zQWZhYlZNdlhmSGFvSjZJNHJYcDN5dmV6UjhEeUpnZmw5NEZHME9mdWJTV01FaFhocHBhMkxkS0Uwdjk4UE96b1ZwQ0lySVNPTnp4UGZkTVRSX1hxdTYtZ210Y1NzS0wwU3FqaE93dlYtbkFHUnVzcy1FNnpydkNuVHpkUGVNWlFEQWhncGdHdzZndHRHQy1XOHgzZldVWFBFb3FsLQ?oc=5",
-   "fecha": "2026-12-15T17:16:53-03:00",
-   "fuentes": [
-    "lenconnect.com",
-    "The Asheville Citizen Times",
-    "USA Today",
-    "Green Bay Press-Gazette",
-    "Milwaukee Journal Sentinel",
-    "Cincinnati Enquirer",
-    "MetroWest Daily News",
-    "Naples Daily News",
-    "The Patriot Ledger",
-    "azcentral.com and The Arizona Republic",
-    "Greenville Online",
-    "South Bend Tribune"
-   ],
-   "otros_titulos": [
-    "Democratic front-runner, GOP tie emerge in new 2028 primary poll",
-    "Democratic front-runner, GOP tie emerge in new 2028 primary poll",
-    "Democratic front-runner, GOP tie emerge in new 2028 primary poll",
-    "Democratic front-runner, GOP tie emerge in new 2028 primary poll"
-   ],
-   "primera": "2026-12-15T10:10:15-03:00",
+   "primera": "2026-12-15T22:14:00-03:00",
    "medios_3h": 1,
-   "id": "5b45bba2e9",
-   "tema": "democratas",
-   "calor": 0.0,
-   "puntaje": 0.6121
-  },
-  {
-   "titulo": "Supreme Court blocks Newsom’s plan to commute death row sentences",
-   "resumen": "",
-   "fuente": "Cal Coast News",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOZFR2dER1Zk92cUsxLXQ3Nl9fbG1VcHpOLWtJTTdmeGloZUEyLUZfQTlNSzd6aFJ0a21tazFjdmN3VkU5eG5HUWFpa2Z4clI2bDBHcE9OTVNfV25ZVTNlbTd4SDNrMGt2a1NDOFcwMW1wQjdaV2ZRWFNrTEV6Zy1zNkRpbEtPbGF1TjExeWpHdGVQbVZRNGViN29qNmZxR3c?oc=5",
-   "fecha": "2026-12-15T16:24:20-03:00",
-   "fuentes": [
-    "Cal Coast News",
-    "KHOU",
-    "The Independent",
-    "CBS News",
-    "ABC News - Breaking News, Latest News and Videos",
-    "capradio.org"
-   ],
-   "otros_titulos": [
-    "California Supreme Court indicates governor is 1 vote short in bid to commute death sentences",
-    "Gavin Newsom’s plan to commute hundreds of death sentences is one vote short, court says",
-    "Newsom’s plan to commute death sentences short 1 vote in CA Supreme Court",
-    "California Supreme Court indicates governor is 1 vote short in bid to commute death sentences - ABC News"
-   ],
-   "primera": "2026-12-15T02:35:58-03:00",
-   "medios_3h": 0,
-   "id": "18ccbf321b",
+   "id": "14ec1b3cb8",
    "tema": "politica",
-   "calor": 0.185,
-   "puntaje": 0.6107
+   "calor": 0.488,
+   "puntaje": 0.5931
   },
   {
-   "titulo": "Dems Accuse Trump White House, GOP of Epstein ‘Cover-Up’ and Vow to Target Prez, Other Pals",
-   "resumen": "",
-   "fuente": "Yahoo",
-   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNOS0xUGk2aUNkQjRFa1gtMFJ0dlZ6d3locnBIMmRYYm9QNGhfNXQ4MThkblo2WjFJZjNTODdabGp5Z0hxZ1ozSkhMOVRocnIwWFFHM2ZHcE9wQjhlclZWNm90NFN6c2pWUE5GQ1RfaUJ1YVg4NFhfNHFyVVR3MkVMZXNhQlNnWDF1OGoyY0dzVjV2Rk0?oc=5",
-   "fecha": "2026-12-15T15:55:16-03:00",
-   "fuentes": [
-    "Yahoo",
-    "Mediaite",
-    "NOTUS"
-   ],
-   "otros_titulos": [
-    "Dems Accuse Trump White House, GOP of Epstein ‘Cover-Up’ and Vow to Target Prez, Other Pals",
-    "House Democrats to Target Trump, Vance and Blanche in Their Epstein Probe"
-   ],
-   "primera": "2026-12-15T10:04:40-03:00",
-   "medios_3h": 0,
-   "id": "ea6724474e",
-   "tema": "politica",
-   "calor": 0.519,
-   "puntaje": 0.604
-  },
-  {
-   "titulo": "'It's uncomfortable': AOC opposes Trump deploying National Guard after Subway murder | RISING",
-   "resumen": "",
-   "fuente": "The Hill",
-   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQMXp2NGNNNWM2VUhDbG1RaGtZX0dzNXlLb0hZNzdRTzNuQWxTaHROT3dqNUJ6S2IzSXRkMEtPbUV5RVJFZXhha1hUZDdBWWZMMWFZajNUSXg0RzBCQnpyZWpBN1ExdUxrMTV5NC1fMGtPQ3lYR0l4RldSWlZJVlo1dUFsRUpzYjVPR0RBaXRJVzdoUjBJMkp1Z2pkbW4wemt5dGtldmRDT3RyRzJDSlhyX3pzRDhvX1h1aFlFM2d1X0M?oc=5",
-   "fecha": "2026-12-15T12:12:00-03:00",
-   "fuentes": [
-    "The Hill",
-    "2paragraphs.com"
-   ],
-   "otros_titulos": [
-    "Duffy Wants National Guard at Every NYC Subway Station — AOC: “It’s Uncomfortable, for Them Too”"
-   ],
-   "primera": "2026-12-15T11:22:49-03:00",
-   "medios_3h": 0,
-   "id": "1eb5be29c4",
-   "tema": "democratas",
-   "calor": 0.944,
-   "puntaje": 0.6031
-  },
-  {
-   "titulo": "Before Judge Dismissed Charges, a Grand Jury Also Rejected Efforts to Indict Comey",
-   "resumen": "It was part of a broader pattern of failure by the department, which under President Trump has struggled in its efforts to obtain indictments involving his priorities.",
-   "fuente": "The New York Times",
-   "link": "https://www.nytimes.com/2026/12/15/us/politics/doj-grand-jury-comey-indictment.html",
-   "fecha": "2026-12-15T19:39:43-03:00",
-   "fuentes": [
-    "The New York Times"
-   ],
-   "otros_titulos": [],
-   "primera": "2026-12-15T19:39:43-03:00",
-   "medios_3h": 1,
-   "id": "2637fd92bc",
-   "tema": "politica",
-   "calor": 0.852,
-   "puntaje": 0.603
-  },
-  {
-   "titulo": "Trump Ally Tries to Advance Lincoln Memorial Promenade Before Democrats Take Power",
-   "resumen": "President Trump is racing to get some of his favored projects through bureaucratic hoops before the new year, when Democrats will take over the House and Senate.",
-   "fuente": "The New York Times",
-   "link": "https://www.nytimes.com/2026/12/15/us/politics/trump-ally-lincoln-memorial-promenade-vote.html",
-   "fecha": "2026-12-15T19:49:07-03:00",
-   "fuentes": [
-    "The New York Times",
-    "The Nation"
-   ],
-   "otros_titulos": [
-    "Democrats Have a Mandate"
-   ],
-   "primera": "2026-12-15T10:32:35-03:00",
-   "medios_3h": 1,
-   "id": "6f3b248abe",
-   "tema": "politica",
-   "calor": 0.519,
-   "puntaje": 0.5986
-  },
-  {
-   "titulo": "Why 2028 Democrats are grappling with how to approach Trump: From the Politics Desk",
-   "resumen": "",
-   "fuente": "NBC News",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQeDZxQnE3NzRWRjhSekhLNU9ZdG9HZEFFRXFXVmJ2MVFpcVNqQWJONzhjX1lYWm8zNkxqeV8zV3RNU0lGOERZMTh5c0llNUk3LVZ3aU1Vc3hvbEUxWmtlTHlpVEI2OVBkbUNHU3pMbVNuWktMblRNRW8tSFZyVlhjOU5OVFQ4bzdsLTlIYml6NExvZ3BJb0NNVEQzMWNVQ015a2lOOVBBYXFUZ0hOYmVTUnNIUGJsQQ?oc=5",
-   "fecha": "2026-12-15T19:35:11-03:00",
-   "fuentes": [
-    "NBC News"
-   ],
-   "otros_titulos": [],
-   "primera": "2026-12-15T19:35:11-03:00",
-   "medios_3h": 1,
-   "id": "67156eadbe",
-   "tema": "democratas",
-   "calor": 0.685,
-   "puntaje": 0.5947
-  },
-  {
-   "titulo": "GOP Senate margin narrows as first incoming Democrat joins chamber",
-   "resumen": "",
-   "fuente": "The Washington Post",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNbkkwWHJweEFfd0pobEo0cnBFM3hnZXhwYWs1d2s1OWlVZzlCbnBGMTNpUGZYVkJWVUZrVkdwbS1tbFBuT0xoRTQ0VXZoNDdpOGUxQ0JXUVUyQUJqR2FsTWthRVdPdnMxamZiYUk4eXp3bGJ0WGdEeWJCSk1yRFVraHV6WDkzWDlwUjRucHRGZUlYUkM0cENBQXRZRC03LXVSTk9zeVpVck1FTGtaVTVpbGEwRkRDUQ?oc=5",
-   "fecha": "2026-12-15T19:52:20-03:00",
-   "fuentes": [
-    "The Washington Post",
-    "Goshen News",
-    "WV News",
-    "Times Argus"
-   ],
-   "otros_titulos": [
-    "Senate Democrats",
-    "Senate Democrats",
-    "Senate Democrats"
-   ],
-   "primera": "2026-12-14T23:58:18-03:00",
-   "medios_3h": 3,
-   "id": "d12c84272b",
-   "tema": "democratas",
-   "calor": 0.0,
-   "puntaje": 0.5883
-  },
-  {
-   "titulo": "Top Trump Officials Schmoozing With Lavrov Is the G-20’s Viral Moment",
-   "resumen": "",
-   "fuente": "WSJ",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdVkxN05DM2RXWklzY3NDNm0xQ1N3SExJdExxVVRYbXREYWxPTlNFREo1MGhhT21FOXhWbUpBMkR2aGRCOUJsZGNHMzd1RVlZNjZqUGxLb1daczk0UEczc3FDa2JiZ05iNlhUMUR2SV9OM3lxclpEcHVhNExaLUNiVVFLYXV3bGtzMnJHT2lQbnBRQzRRUER4WnV5N3czdGwwUUM0VGR5bV9wMXZrZEtkYTc5bw?oc=5",
-   "fecha": "2026-12-15T15:55:00-03:00",
-   "fuentes": [
-    "WSJ",
-    "Latin Times"
-   ],
-   "otros_titulos": [
-    "Moscow Releases Photos of Lavrov With Top US Officials at Trump's G20 Dinner—While Zelensky Was Left Out"
-   ],
-   "primera": "2026-12-15T12:15:26-03:00",
-   "medios_3h": 0,
-   "id": "9f98b78003",
-   "tema": "politica",
-   "calor": 1.0,
-   "puntaje": 0.5868
-  },
-  {
-   "titulo": "Core producer prices rise 4.9%, spurred by tariffs, AI supply shocks",
-   "resumen": "",
-   "fuente": "CFO Dive",
-   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOVGt5ZTFZWnREa0d0dTFDdW1VOUpzNXRtYzFXYjk2LUhVVm1CcWhyNUJGZEFvVHBJY0dwbFNpMGZxZ28tWXF5Y2F3TGNZM1dtWjBPNTZIQW53TE42U0hEbnhHY2t5eUMtNWhBM3VmdUJjOXVrQ25QX19PQXBiMGQ3Ty1oRU5YWGR4VkJ5aVpTUEE3U21TNS1tMERadmVHU2YzQnVoUURzcEo4MWFuQ0Y1UmFWUlBkUC1VQVE?oc=5",
-   "fecha": "2026-12-15T18:16:05-03:00",
-   "fuentes": [
-    "CFO Dive",
-    "Peradaban.id",
-    "Limapagi"
-   ],
-   "otros_titulos": [
-    "US Core Producer Prices Rise Above Monthly Forecasts",
-    "US Producer Prices Fall 0.1% as Core Inflation Rises"
-   ],
-   "primera": "2026-12-15T11:14:21-03:00",
-   "medios_3h": 1,
-   "id": "3fc2050359",
-   "tema": "economia",
-   "calor": 0.0,
-   "puntaje": 0.5851
-  },
-  {
-   "titulo": "Trump agrees to give deposition in $10bn BBC lawsuit starting 19 January",
-   "resumen": "",
-   "fuente": "The Guardian",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNTmJYQ0lwbkM3RG1PUzAwRWpnUkQ2R20wQkVBSmZrYVA3d0VKZkwyR09GMGthaEJnbUQ3R21FTEdjRkNzSGYxOTZQTE5jeUFib2VrYTI2REprcktKVklKQlFySkExcHdrQ0phSW1HcG04ZEotUGRWb0NWcHZZLXVKM1N4cmFZX0g3ZzlR?oc=5",
-   "fecha": "2026-12-15T18:19:00-03:00",
-   "fuentes": [
-    "The Guardian",
-    "AP News",
-    "Al Jazeera"
-   ],
-   "otros_titulos": [
-    "Trump will sit for deposition starting Jan. 19 in $10B defamation lawsuit against BBC",
-    "Trump to sit for deposition in BBC defamation lawsuit starting January 19"
-   ],
-   "primera": "2026-12-15T16:12:09-03:00",
-   "medios_3h": 1,
-   "id": "ea2105f014",
-   "tema": "politica",
-   "calor": 0.519,
-   "puntaje": 0.5842
-  },
-  {
-   "titulo": "Trump administration blocks aid to flood-stricken Minnesota : Here & Now Anytime",
-   "resumen": "",
-   "fuente": "NPR",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPOTBYbW8wVzZnZnlHeGlDMElXSHlaeDA1dHJMVVNub1pOb180d1lsOTVGekJRZ2lmN1VObFAyMy1ldDlRQjRsdjQ3YXlqT254TVFYcVRFYnJRajlRLTNmSFY0clJqdmU5eTVNMGcxZU1wNFNvWVdvcVBlaHhTSktRN0NvM3cxMDBZM1BMSW01a1oxNHRfSTRrQmxqeVZRMm1jOHRVVjViQQ?oc=5",
-   "fecha": "2026-12-15T17:03:45-03:00",
-   "fuentes": [
-    "NPR",
-    "The Hill"
-   ],
-   "otros_titulos": [
-    "Trump administration cut off disaster aid to Minnesota, Walz says"
-   ],
-   "primera": "2026-12-15T12:23:00-03:00",
-   "medios_3h": 1,
-   "id": "d42d5846f5",
-   "tema": "democratas",
-   "calor": 0.759,
-   "puntaje": 0.5808
-  },
-  {
-   "titulo": "Trump says Erdogan’s Turkiye to finally get F-35s. What changed at G20?",
-   "resumen": "",
-   "fuente": "Al Jazeera",
-   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPYkJldzFfSHk0ZlFYWDFUc3NRSWFVXzh1RTdsQXRvdEpQSE1NTlA2c0RnRTVXaDVranUtNXp4ZlVQMGRndExtdnVwRWl0dkdmd2NNMWlMaWw2Zk1Ob184X01MRnVKWlJPQ29nSlpRc1hNXy1JSUpVTHBkNm9iR0x0eWlkeDl5TFBLVzhWdlVnUG1nZlRBbXE0Y21tWS1FNlFZNkhYRDQta0NlakJ6TmIw0gG0AUFVX3lxTFB0Um1ySlNKNEpVRXdsdzRUS21PaWMwWVF1aF8tQVFIdDI5a1dXTkZ0MEJLd0RvUWNQa3doZmVOZ2RIaWMyRmxmNWQtbjB3NGtsNmtsbEstZC0zWXUyLWQ0aFpFSXlzbzdrYXI2STUzV0w1QmlDT1hnZVZUeVB6M0xxOW9OQ3JmSGEwbkZpMTBVMDlhWjhZRkxQZlRTWWJ4UzJZS0piNEJOZ1poQ3N4dmN6RTU5Ug?oc=5",
-   "fecha": "2026-12-15T19:30:00-03:00",
-   "fuentes": [
-    "Al Jazeera"
-   ],
-   "otros_titulos": [],
-   "primera": "2026-12-15T19:30:00-03:00",
-   "medios_3h": 1,
-   "id": "c6c2fd3730",
-   "tema": "politica",
-   "calor": 1.0,
-   "puntaje": 0.577
-  },
-  {
-   "titulo": "U.K. investigates leaked memo saying Trump’s ‘friendship’ with Putin is blocking Ukraine peace",
-   "resumen": "",
-   "fuente": "NBC News",
-   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQOU55ZGNpMzVrZVRhd1VnbVZSeE9XQ1hSUnNpUmw5NHpsUEtjeExvZGxXYzg5ZUNNNV9SNnJETkc4aHFjczlyaGZjRS1fNzBhTENzRUl5WndsanpOSzBnd1VlWGVzS1pSR1dqVzdfaGhaYzBYSTB5bV90V2FHS2JpWURLZzVnVGhseldwZ3BZS3VLbEZwSnhmRXBQbERCUHJJM1ZuMmgzSEtESDl5OF9ZeTRKeVQxM3hnYXdYTzZzM3d1RGRl?oc=5",
-   "fecha": "2026-12-15T18:35:20-03:00",
-   "fuentes": [
-    "NBC News",
-    "The Guardian",
-    "The Times"
-   ],
-   "otros_titulos": [
-    "Trump’s ‘friendship’ with Putin blocking Ukraine progress, UK ambassador told Burnham",
-    "UK ambassador: Trump’s ‘friendship’ with Putin is blocking peace in Ukraine"
-   ],
-   "primera": "2026-12-15T10:25:15-03:00",
-   "medios_3h": 1,
-   "id": "96e8d1370d",
-   "tema": "politica",
-   "calor": 0.463,
-   "puntaje": 0.5769
-  },
-  {
-   "titulo": "Russia breaks down how Trump could end Ukraine war after Biden, Europe fell short: ‘Much more realistic’",
-   "resumen": "Kirill Dmitriev says Trump's team is driving a \"much more realistic\" peace plan, as a Christmas ceasefire and a prisoner exchange of 3,400 take shape.",
+   "titulo": "Trump’s G20 victory lap mixes ambitious promises with blunt warnings for allies and adversaries",
+   "resumen": "President Donald Trump touted $625 billion in new G20 trade deals at the Miami summit, linking U.S. market access to tariffs, AI and Ukraine.",
    "fuente": "Fox News",
-   "link": "https://www.foxnews.com/politics/russia-breaks-down-how-trump-could-end-ukraine-war-after-biden-europe-fell-short-much-more-realistic",
-   "fecha": "2026-12-15T13:47:58-03:00",
+   "link": "https://www.foxnews.com/politics/trumps-g20-victory-lap-mixes-ambitious-promises-blunt-warnings-allies-adversaries",
+   "fecha": "2026-12-16T06:00:23-03:00",
    "fuentes": [
     "Fox News"
    ],
    "otros_titulos": [],
-   "primera": "2026-12-15T13:47:58-03:00",
+   "primera": "2026-12-16T06:00:23-03:00",
    "medios_3h": 0,
-   "id": "b124a13073",
-   "tema": "democratas",
+   "id": "1fa2394cb7",
+   "tema": "economia",
    "calor": 1.0,
-   "puntaje": 0.5767
+   "puntaje": 0.5879
   },
   {
-   "titulo": "No 10 launches inquiry after leak of UK ambassador's Trump memo",
+   "titulo": "Trump’s Envoys, Witkoff and Kushner, Observe Russia-Ukraine Prisoner Swap",
+   "resumen": "The two American envoys are seeking to show results in peace talks after criticism that they have been too soft on Russia.",
+   "fuente": "The New York Times",
+   "link": "https://www.nytimes.com/2026/12/16/world/europe/russia-ukraine-prisoner-swap-witkoff-kushner-belarus.html",
+   "fecha": "2026-12-16T09:04:02-03:00",
+   "fuentes": [
+    "The New York Times",
+    "NBC News"
+   ],
+   "otros_titulos": [
+    "Trump envoys oversee major prisoner swap even as U.S. warmth with Russia dismays Ukraine"
+   ],
+   "primera": "2026-12-16T08:30:41-03:00",
+   "medios_3h": 2,
+   "id": "d045788540",
+   "tema": "politica",
+   "calor": 0.732,
+   "puntaje": 0.5851
+  },
+  {
+   "titulo": "Trump Offers To Export More U.S. Chips To China During Meeting With Xi Jinping, Beijing Says",
+   "resumen": "",
+   "fuente": "Forbes",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPNExSTDA4U2lYRS1TMllmcFdCVGdRZ1A1Y3ZDZ0szNnAyckUxc0YwTzN2SGl4ZmhxbWpFYjNrejNLZVFQS24zOXVUOWFBd3hHVmtFeHBrODE0Y2NHbkRPS2xCb1NDdV9TOEppdDRKcDhuelN1Q1B3T1ZCZWJYQUNVSnlyM20zLURCRzVRY3hTZnRTWEdzNzhyalI0czBwcGc1WnJWZ3NsaWJ3djlOSWRHcmZlaURNTVVpVG1QNlVLbE9kdW8?oc=5",
+   "fecha": "2026-12-16T08:15:29-03:00",
+   "fuentes": [
+    "Forbes",
+    "Bloomberg.com",
+    "CNBC"
+   ],
+   "otros_titulos": [
+    "China Says Trump Vowed to ‘Cooperate’ on Chips At Xi Dinner",
+    "Trump tells Xi U.S. is willing to export more chips to China, Xinhua says"
+   ],
+   "primera": "2026-12-16T04:01:26-03:00",
+   "medios_3h": 2,
+   "id": "48f8a16a77",
+   "tema": "politica",
+   "calor": 0.488,
+   "puntaje": 0.585
+  },
+  {
+   "titulo": "Meloni comes face to face with Trump months after his brutal ‘restraining order’ jab",
+   "resumen": "Italian Prime Minister Giorgia Meloni went viral at G20 summit in Miami for staring down Mark Carney while her daughter's drawing charmed Lee Jae-myung.",
+   "fuente": "Fox News",
+   "link": "https://www.foxnews.com/politics/meloni-face-to-face-trump-months-after-brutal-restraining-order-jab",
+   "fecha": "2026-12-16T09:09:47-03:00",
+   "fuentes": [
+    "Fox News"
+   ],
+   "otros_titulos": [],
+   "primera": "2026-12-16T09:09:47-03:00",
+   "medios_3h": 1,
+   "id": "65164a1472",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.58
+  },
+  {
+   "titulo": "Under Trump, child migrants are ordered deported at record speed and scale",
+   "resumen": "",
+   "fuente": "The Washington Post",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPcmdFNlNtaFFBdjZkYnBxTGE4WDdEek1qeUxvdTdfSmVuZVNhMTNJdnZEbzItUG9LN2NrZVNUWlFIRURVOXFxTGF6Zkt1WVNGTjJBMXBBb1dDSEdEYnFWVWo5RDBLMV81WldXNUc3RklZMGZ5ck53LVVCN2dncmZ2SXZZVTQ0TWRXWnVDbUhpdHVoT0pCOWhYS0hZYW4xdU8yc042djQtbFZfRnBCZEhiTlVIaVd1V0tl?oc=5",
+   "fecha": "2026-12-16T08:32:51-03:00",
+   "fuentes": [
+    "The Washington Post"
+   ],
+   "otros_titulos": [],
+   "primera": "2026-12-16T08:32:51-03:00",
+   "medios_3h": 1,
+   "id": "5bc8427895",
+   "tema": "inmigracion",
+   "calor": 0.488,
+   "puntaje": 0.5744
+  },
+  {
+   "titulo": "Trump to sit for January deposition in BBC defamation case",
+   "resumen": "While he has testified in lawsuits numerous times, it will be the first time Trump has been deposed for any litigation while serving in office.",
+   "fuente": "The Washington Post",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSW92RlhXWnRRbUMxdW1ZVVhyNXA3d3B5anJVNVFPVHJ6RHQ4VTlfdmNDQjBWT0JYWm94RGgzY19mN21jWF82Ny1ZTGR4emRlWDlBRGhvUDJDZ0hneWxxQVRiWDdmODl2bzhFckVQeDdwMVg3NG1Ial8tUjlIdlJYTm1XR0xmSl8xMHJNZi1iYlVHNUt1djlKSWJvTmlyNlNxQ2c?oc=5",
+   "fecha": "2026-12-15T22:39:56-03:00",
+   "fuentes": [
+    "The Washington Post",
+    "The New York Times",
+    "NPR",
+    "Axios",
+    "Al Jazeera",
+    "New York Post",
+    "MS NOW"
+   ],
+   "otros_titulos": [
+    "Trump to Be Deposed in BBC Case in January",
+    "BBC lawyers to question Trump under oath next month in defamation case",
+    "Trump to sit for deposition in BBC case next month",
+    "Trump to sit for deposition in BBC defamation lawsuit starting January 19"
+   ],
+   "primera": "2026-12-15T14:07:30-03:00",
+   "medios_3h": 0,
+   "id": "56094d8196",
+   "tema": "politica",
+   "calor": 0.488,
+   "puntaje": 0.5707
+  },
+  {
+   "titulo": "Trump Brings the G20 Into His World, on His Terms, and With His Brand",
+   "resumen": "President Trump brushed off questions about whether he was profiting from the summit, saying his properties were earning “peanuts a day.”",
+   "fuente": "The New York Times",
+   "link": "https://www.nytimes.com/2026/12/15/us/politics/trump-g20-host-properties.html",
+   "fecha": "2026-12-15T23:47:48-03:00",
+   "fuentes": [
+    "The New York Times",
+    "Breitbart",
+    "Fox News"
+   ],
+   "otros_titulos": [
+    "President Trump Closes G20 at Press Conference in Doral: ‘America Once Again Stands as the Undisputed Leader of the World’",
+    "President Trump declares America 'undisputed leader of the world' as G20 summit concludes"
+   ],
+   "primera": "2026-12-15T21:35:55-03:00",
+   "medios_3h": 0,
+   "id": "54e31f4530",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.5689
+  },
+  {
+   "titulo": "Why Virginia Republicans may start breaking from Trump",
+   "resumen": "",
+   "fuente": "Virginia Mercury",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOcXJjTUhzU0s5SGF3ZERfYS1xSE1CUGNDWmQ2NENZb2xfOXY4OUh1ajJkNEpReDdaMkZqY0lHODYwZ3B4bzR1V29qdlgyMmgzM3ZWRGotZ2dXUnNLZEFWVFo1bWRxTG1UZUhkUnlHMHc1RXhvT0FOMWhqVnR3SGZZbTRubnV4Zmp5V1dERk93X1lweXltc214R2ZR?oc=5",
+   "fecha": "2026-12-16T07:32:55-03:00",
+   "fuentes": [
+    "Virginia Mercury",
+    "News From The States"
+   ],
+   "otros_titulos": [
+    "Why Virginia Republicans may start breaking from Trump"
+   ],
+   "primera": "2026-12-16T07:26:51-03:00",
+   "medios_3h": 2,
+   "id": "79f1881062",
+   "tema": "politica",
+   "calor": 0.488,
+   "puntaje": 0.5684
+  },
+  {
+   "titulo": "White House announces Vietnam's C-130 acquisition",
+   "resumen": "",
+   "fuente": "Janes Defence Intelligence",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQRmtUSXRRMTVlMXlWYzJDWUM1bExaLU9JWGQ0bnM2ZmQ3TW8xNjlJVkN1eUhXUlh4VDJfQVdoTGdiNjN3YkM5bkpYOTJKZ1JuYTZseUE4ODVldDdDa3BWRmllOVdtbC1jR2EtcE5iUk00azhZcXFFQXFUTWpzTlBaTUZMT3RnT082VGRtTHhLN0NZVHowWGJLV19SUmFUUm00LWpianIzUFh0aVZJc1VvRDY3TTczelJibXpVeFZn?oc=5",
+   "fecha": "2026-12-16T07:40:21-03:00",
+   "fuentes": [
+    "Janes Defence Intelligence",
+    "South Asian Herald"
+   ],
+   "otros_titulos": [
+    "G20 Summit Ends With India, Vietnam Trade Deals, Doral Declaration: White House"
+   ],
+   "primera": "2026-12-16T03:06:00-03:00",
+   "medios_3h": 1,
+   "id": "27579685d9",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.5658
+  },
+  {
+   "titulo": "Leak of ambassador's Trump memo could lead to criminal sanctions, says Burnham",
    "resumen": "The memo from Christian Turner, the ambassador to the U.S., described President Trump’s “friendship” with President Vladimir V. Putin as a “blocker” to peace.",
    "fuente": "BBC",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBkTnF4SE4tdWRNa3hWZW5fM2tpMGxNeHdzZ2dRRTV6SDdRUUdlelpGeFhNNUNRS3JEWnhaQ2x5bHVUdkQ2ck42MmpXUHlKTmt1dzU4LTl1anRuQzQ?oc=5",
-   "fecha": "2026-12-15T19:17:57-03:00",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1xaURlSG51MnJrYm5UVUdWUGlWenpmQVhCQ1A5c25VREgyWWVXLUVxSDRfLW03bzlRM1BiYkJrWVJ2N0ZmOTRlUDlRak1lM00tSEZoU2xWdDJvQzQ?oc=5",
+   "fecha": "2026-12-16T07:38:52-03:00",
    "fuentes": [
     "BBC",
     "The New York Times"
@@ -1455,535 +1134,758 @@
    ],
    "primera": "2026-12-15T15:47:01-03:00",
    "medios_3h": 1,
-   "id": "813e9a5d3d",
+   "id": "497d1d097e",
    "tema": "politica",
-   "calor": 0.704,
-   "puntaje": 0.575
+   "calor": 0.732,
+   "puntaje": 0.5652
   },
   {
-   "titulo": "Rubio and Witkoff Appear Split on Russia’s Intentions for Ukraine",
-   "resumen": "The president’s son-in-law, Jared Kushner, and a top diplomat, Steve Witkoff, insist Russia wants peace, setting them apart from some in the Trump administration.",
+   "titulo": "Opinion | The G20 showed Trump is increasingly on an island",
+   "resumen": "",
+   "fuente": "MS NOW",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1qV1ltT09TM3I0NWNOWjByOHRFN242alNvMmJrMkxsekdUZkw1eGJnS2d0UTU3Qm5ORnNCTWU2U0JTbjZ2LXVpRzF4VFN3OGZPT2d6YnRyeXVZYzNDajBhQ0hqTk44MEhZa1E?oc=5",
+   "fecha": "2026-12-16T08:00:00-03:00",
+   "fuentes": [
+    "MS NOW"
+   ],
+   "otros_titulos": [],
+   "primera": "2026-12-16T08:00:00-03:00",
+   "medios_3h": 1,
+   "id": "54927d1964",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.5638
+  },
+  {
+   "titulo": "US Senate poised to pass spending bill to avert government shutdown",
+   "resumen": "",
+   "fuente": "The Business Standard",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOYklvZzNQWXBLSVFZQ3F3clRNZTNfV1QyV2wzd3ZZN0NORzVZR0pueGEyQVFmOV9QdWpEVDJrSnc2cW5Lc1pVZUFJYVZQVnYzcWs3Zk5uSF9tUU0wSVp2cFIwRFVLdHQtbEZXMXRMTWdDTWhzMHFUU25KTW1BandZM1A4WjR5UE96YUk4TFpNRXZ2ZVRacG5RX3pFVlhEcmJm?oc=5",
+   "fecha": "2026-12-16T02:25:47-03:00",
+   "fuentes": [
+    "The Business Standard",
+    "Boston 25 News",
+    "Duncan Banner"
+   ],
+   "otros_titulos": [
+    "Government shutdown: Short-term spending bill vote expected today",
+    "Oklahoma Voice: Trump signs stopgap bill to avert government shutdown"
+   ],
+   "primera": "2026-12-15T16:00:00-03:00",
+   "medios_3h": 0,
+   "id": "f688a6416c",
+   "tema": "politica",
+   "calor": 0.488,
+   "puntaje": 0.5567
+  },
+  {
+   "titulo": "G20 summit 2026: Trump and Xi reshape global trade",
+   "resumen": "",
+   "fuente": "Equiti Global",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPQUd5SFJrLWRZX2lHZ0FrZHR5VzBCa1hGd3pkRFg5dlUxR0psZHNOcTJEUjMxZ19haDhFWTBVZ3lfT0dyM2xWcUk3c3BQcFgxSUZzenV4Unh6T3czSGctMzhBcF94NmlwRzJtZnU3am15eWlXLVBfRm9xLTh6Vm5FMWdtUXFGbVljdHdKMXBwUzR1Zw?oc=5",
+   "fecha": "2026-12-16T07:25:13-03:00",
+   "fuentes": [
+    "Equiti Global"
+   ],
+   "otros_titulos": [],
+   "primera": "2026-12-16T07:25:13-03:00",
+   "medios_3h": 1,
+   "id": "ae7a18774f",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.5556
+  },
+  {
+   "titulo": "DSA After AOC 2028",
+   "resumen": "",
+   "fuente": "Democratic Left",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1aMGhFYXlvbWZ0R1N3NEtiWnVRVF9XTnlIZ0s2OUx0QTRtQUlZY2RMR1lURlJkbDA4M21jZlhJbHNTbk80UVpaMFhLOW9HNW9ibWpVV1dJbzRwVmVTQXhHUTdhelFoYVI5Sk1xQXo0WWFNdw?oc=5",
+   "fecha": "2026-12-16T00:48:40-03:00",
+   "fuentes": [
+    "Democratic Left",
+    "DeFi Rate",
+    "The Times of India",
+    "Fox News"
+   ],
+   "otros_titulos": [
+    "Ossoff Leads 2028 Democratic Markets After AOC Senate Bid",
+    "Mamdani As U.S. President? NYC Mayor's Big 2028 Presidential Run Remark After AOC Senate Move",
+    "Mamdani accused of double standard as AOC pushes for 2028 Democratic shift"
+   ],
+   "primera": "2026-12-15T14:19:35-03:00",
+   "medios_3h": 0,
+   "id": "93be313dab",
+   "tema": "democratas",
+   "calor": 0.146,
+   "puntaje": 0.5518
+  },
+  {
+   "titulo": "Breaking Supreme Court Win! TX 10 Commandments Law Victory!!",
+   "resumen": "",
+   "fuente": "Texas Values",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNOW1ULTFiWkZHbmpxS05RVXo4N21tc2dadkNaTkEyZ2o0WkFNLVZMbk03Z2MwTUROT0NqbGRLZVJVVVd4X1VaR1pyZXhTVnJwWVpSTmlQaDNWU0hMT3dRYWpwS0NPd0ZLMzBYMlZGY0J0NG9EdHM4TUtneWtRbDluY1lQY2V2Zw?oc=5",
+   "fecha": "2026-12-16T05:03:45-03:00",
+   "fuentes": [
+    "Texas Values",
+    "WFAA",
+    "KTXS",
+    "KBTV Fox 4 Beaumont",
+    "ABC13 Houston",
+    "Standing for Freedom Center"
+   ],
+   "otros_titulos": [
+    "North Texas pastor vows to keep fighting Texas' Ten Commandments law after Supreme Court declines case",
+    "Texas Ten Commandments classroom display law stands after Supreme Court declines review",
+    "Supreme Court won't hear challenge to Texas law requiring Ten Commandments in classrooms",
+    "Texas Ten Commandments school law remains in effect after U.S. Supreme Court declines to hear arguments"
+   ],
+   "primera": "2026-12-15T16:43:47-03:00",
+   "medios_3h": 0,
+   "id": "b3f44d64a2",
+   "tema": "politica",
+   "calor": 0.179,
+   "puntaje": 0.5451
+  },
+  {
+   "titulo": "White House releases Doral Declaration following G20 summit without direct mention of war in Ukraine",
+   "resumen": "",
+   "fuente": "UkrMedia News",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAtUUI0dHNrcXlWdU5MTUxxOWRtRnl0T0NZckxLOTFkZ0J2anBISE1yTUM2Tl8ydzQwU1VfX3dHMFJJR0ZQSHpHeS10VVZsNWNOZFFtV3JqY01oOURKcFgwVTEyeUtweERaaXdQc0JGVE5TUXFPS1E?oc=5",
+   "fecha": "2026-12-16T02:11:15-03:00",
+   "fuentes": [
+    "UkrMedia News",
+    "The New York Times"
+   ],
+   "otros_titulos": [
+    "As G20 Summit Ends, Trump Blames Zelensky for Ukraine War"
+   ],
+   "primera": "2026-12-15T23:12:45-03:00",
+   "medios_3h": 0,
+   "id": "9abf42cff0",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.5424
+  },
+  {
+   "titulo": "US President Trump’s worldview collides with G20 leaders over tariffs, AI and Ukraine at Miami summit",
+   "resumen": "",
+   "fuente": "Phnom Penh Post",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQMG9YWHpPcFVZV1BoYVRQbTd5TEdCeGdweGptcDVOWXU0cGtaNGdtZnZnZ2ZXQ2cyc2c0Z2FNLVdFWEdiRUNxQUpSNzJMZkZ1eC1pbGxHUXNSVkpGWWRsVDZsdHVPYng4Nk5nV2tVekdXRlp4NC1GMjBxNG1IUWpHOWktVDdKRmJtTVNuUXdNVnI2anBwZFk3WExqdXNmckRWZzZTSWR5cDIzU19BSjFqb3hkNk8xd1k1dEFRdEVJMUZ3N1BZZEVybTVIZE1YemFBa3hiWWdSMA?oc=5",
+   "fecha": "2026-12-15T22:28:15-03:00",
+   "fuentes": [
+    "Phnom Penh Post",
+    "PressReader"
+   ],
+   "otros_titulos": [
+    "Trump’s world view collides with G20 leaders’ over tariffs, AI and Ukraine"
+   ],
+   "primera": "2026-12-15T21:08:39-03:00",
+   "medios_3h": 0,
+   "id": "135a63c928",
+   "tema": "economia",
+   "calor": 1.0,
+   "puntaje": 0.5424
+  },
+  {
+   "titulo": "AOC Claims Donald Trump Won't Sign Second Epstein Files Transparency Act Because He's 'All Over the Files'",
+   "resumen": "",
+   "fuente": "RadarOnline",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdWFsY1pTaDhPZ0Q3WFdWUUZsVzBIS2hMcURFTUcwT2ZMYmk2eVR2dnROWG9uMVlBbDVpNVRKWnUwMW84Z1E0VkpZSkhmT0xqaWwzOXZHaDM2TmZqZm9ZdjNtS1dibzlyejlMNEdEcm9XTHRGMEJGLW41Q3VCcF9YTENJcW1ZbFpmVDhUdFMtUzR0a2I0bEN1VmJzTVJLQ1hIQmhfZWo2a0pxQQ?oc=5",
+   "fecha": "2026-12-15T18:01:30-03:00",
+   "fuentes": [
+    "RadarOnline",
+    "We Got This Covered",
+    "MS NOW"
+   ],
+   "otros_titulos": [
+    "What did AOC say after Trump refused to sign Epstein Files Transparency Act II?",
+    "As the clock ticks, Trump has a decision to make on Epstein Files Transparency Act II"
+   ],
+   "primera": "2026-12-15T14:29:57-03:00",
+   "medios_3h": 0,
+   "id": "a4b8fc91b6",
+   "tema": "democratas",
+   "calor": 0.862,
+   "puntaje": 0.54
+  },
+  {
+   "titulo": "Sen. Sherrod Brown sworn into office, cutting the GOP's Senate majority in final days",
+   "resumen": "",
+   "fuente": "10TV",
+   "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOeFZRLUNXdXd0UFBJMDNBQ0t1UVNZWDM3Szg3bXVrS1pjT2tkdkh5Q0xhNmRUQ19zUHUwVUR3Q3A0UldkSWwzMHAtemxCaFZiWWZmRUoxWmVIeFhHZHgweVV3c0tLLXdFQTJ6WjM2QVQxQUhKZ29vX1lVTzV0SHYyUDVRU3prRUVveUZHWlBtdkJUNkpFRkVMR18tOVRjV1dWbFBrNzZMSmJsOXgtSWpEMHhOV1ZycmNYZ0lZeGh2QmlCajRhLS0xbzlndzgyRnBOMl9jRUhUQmZBRGEybngtOTMzc3JSSVZhc1NIaFBPYTZyMEE?oc=5",
+   "fecha": "2026-12-15T21:26:00-03:00",
+   "fuentes": [
+    "10TV",
+    "Herald Bulletin",
+    "Ironton Tribune",
+    "hngnews.com",
+    "Corsicana Daily Sun",
+    "KPAX News",
+    "WLIO"
+   ],
+   "otros_titulos": [
+    "Ohio Democrat Sherrod Brown sworn into office, cutting the GOP's Senate majority in final days",
+    "A senator again: Brown sworn into office",
+    "Ohio Democrat Sherrod Brown sworn into office, cutting the GOP's Senate majority in final days",
+    "Ohio Democrat Sherrod Brown sworn into office, cutting the GOP's Senate majority in final days"
+   ],
+   "primera": "2026-12-15T14:42:00-03:00",
+   "medios_3h": 0,
+   "id": "3840fa1fc0",
+   "tema": "democratas",
+   "calor": 0.0,
+   "puntaje": 0.5353
+  },
+  {
+   "titulo": "Democrats Cave on War Funding",
+   "resumen": "",
+   "fuente": "CounterPunch.org",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE8xdDM5S0twRE1kQmwwM1hMQ2ROeXhYS1dKMjUtaG40bmNOOUljRkRyTGFnNF9hbnFSZ2FUVHZpaS16amM0Tlk2UlRkUzNTN1JiZnBodDhxdVhuT1lzM0FtdkRKQzh4Rlk1ZWRXRGkwWDNjWkhHSGFzMVRn?oc=5",
+   "fecha": "2026-12-16T03:46:51-03:00",
+   "fuentes": [
+    "CounterPunch.org",
+    "NOTUS",
+    "Jacobin",
+    "Newsweek"
+   ],
+   "otros_titulos": [
+    "Democrats Fight Internal War Over Regulating Artificial Intelligence",
+    "How Democrats Killed Their Own Anti–Iran War Push",
+    "Democrats Tout Iran War Opposition After Extending Pentagon Funding"
+   ],
+   "primera": "2026-12-15T14:51:00-03:00",
+   "medios_3h": 0,
+   "id": "4a970410c9",
+   "tema": "democratas",
+   "calor": 0.12,
+   "puntaje": 0.5348
+  },
+  {
+   "titulo": "On Trump’s G20 Stage, Europe Remained in the Wings",
+   "resumen": "",
    "fuente": "The New York Times",
-   "link": "https://www.nytimes.com/2026/12/15/us/politics/trump-advisers-split-ukraine.html",
-   "fecha": "2026-12-15T19:11:20-03:00",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPUTJONTZ4RGx6WWRiS2I2aXpBMVR4NDRsd3VIZDYyd2d4QXVQbzMyU01UTDdrYmtuUkdqejBLZXZONkJfTEtzZnVQSlAzLS1YTl9JdHR0enRJajRCQWJ6UTNsZGtzbl9Ea0dLWGFMUVpHUWxoNmZUd0tJSVZpWFpwOEF1NkdSQQ?oc=5",
+   "fecha": "2026-12-16T07:11:10-03:00",
    "fuentes": [
     "The New York Times"
    ],
    "otros_titulos": [],
-   "primera": "2026-12-15T19:11:20-03:00",
+   "primera": "2026-12-16T07:11:10-03:00",
    "medios_3h": 1,
-   "id": "afdac808de",
+   "id": "067f760659",
    "tema": "politica",
-   "calor": 1.0,
-   "puntaje": 0.5727
+   "calor": 0.911,
+   "puntaje": 0.5346
   },
   {
-   "titulo": "Trump admin cuts off federal aid to Minnesota amid 'rampant' fraud",
-   "resumen": "Gov. Tim Walz demanded answers after FEMA froze all disaster aid to Minnesota, leaving roughly $40 million in annual reimbursements in limbo.",
-   "fuente": "Fox News",
-   "link": "https://www.foxnews.com/politics/trump-admin-cuts-federal-aid-minnesota-amid-rampant-fraud",
-   "fecha": "2026-12-15T10:07:24-03:00",
-   "fuentes": [
-    "Fox News",
-    "CNN"
-   ],
-   "otros_titulos": [
-    "‘Not the way to go after this’ Trump Admin cuts off disaster aid to Minnesota"
-   ],
-   "primera": "2026-12-15T00:39:52-03:00",
-   "medios_3h": 0,
-   "id": "048f2584bc",
-   "tema": "democratas",
-   "calor": 0.926,
-   "puntaje": 0.5704
-  },
-  {
-   "titulo": "Trump administration cites national security in asking an appeals court to lift blocks on arch",
+   "titulo": "Alex Pretti shooting case could end up at Supreme Court, legal expert says",
    "resumen": "",
-   "fuente": "AP News",
-   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQa0F5b3dzeDZHd3BZUGZrM0R5a3VuT3VJMDBsZ1ljRE5IOE5CQzh1NnZNendzdUM1OE1MQVRCSllTcGNPcWRJQ21CNDlCLVFTR2RrNVRHUk02Z0ZoSkczT1V6dXhIOTNuMG5Benlua2dzX25FYVpVS1cxVjY4Uks0d0dIbVR5UDFQQUJ0aU1WaDktLVMyRWJzTl93?oc=5",
-   "fecha": "2026-12-15T17:13:00-03:00",
+   "fuente": "NewsNation",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQamxVN3ZQY2ZxMTVIVElETEVrWllSZVNHSkZlUnJ1WW5KekdqeHNRQXVQaTVpNXpPclM0NUlrTEhjZlFpcU9BbEdUZy1NTTJVRTFZbnpSSUJYcFI2dTVpVzRRa1Uzejh0QkNNRTljY1VZYTc2VnpLakt2bzROR1JYVV8zTkppN2MtRHgwMWdVUkxUd1dW0gGaAUFVX3lxTFBfZDR1QWFITFljd1dLQUZBRXhlZDBoV0U1Z09HcUtscE5XUy1uLWkwRjR4c2pVUXBfWEluNkNjeFdnRGdqcnVkLUd3MmFtVnROQUtzRWlYNndVaG1NVkxjdWEtcW5ISXpvOC1nZl9VY203MlloTXFWSkozSU0yWDFpMmRQTXJKV09NSk9BSHVuZUdnYjg0SGhBWnc?oc=5",
+   "fecha": "2026-12-16T07:28:08-03:00",
    "fuentes": [
-    "AP News",
-    "Marin Independent Journal",
-    "Los Angeles Times"
+    "NewsNation",
+    "BloodHorse",
+    "FOX 9 Minneapolis-St. Paul"
    ],
    "otros_titulos": [
-    "Trump administration cites national security in asking an appeals court to lift blocks on arch",
-    "Trump administration cites national security in asking an appeals court to lift blocks on arch"
+    "U.S. Supreme Court Agrees to Hear HISA Case",
+    "Alex Pretti shooting: Public reacts to charges"
    ],
-   "primera": "2026-12-15T14:16:38-03:00",
+   "primera": "2026-12-16T00:54:54-03:00",
    "medios_3h": 1,
-   "id": "4c40870b33",
-   "tema": "politica",
-   "calor": 0.519,
-   "puntaje": 0.5688
+   "id": "9fb32c6663",
+   "tema": "seguridad",
+   "calor": 0.504,
+   "puntaje": 0.5345
   },
   {
-   "titulo": "Incoming US House majority largest for Democrats in more than 3 decades",
+   "titulo": "California Governor takes dig at POTUS after journalist flags leaking toilet at Trump National Doral during G20 meet",
    "resumen": "",
-   "fuente": "Now Georgia",
-   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZ3AzdlJhWnYxUy1LUHVWMy1paW5BaUVBRWZJazRHNmNldFFJSGZNbEw3NkRsd3hQNUl5bFVpV0FhaWxibUUtLTltWXZRUFdTT2hTUUJoT2NOaW85Zjhta2dXTWwyd0VYcEYzVjUtcVZTTjYtYkcwbXpLQTRPUi1CVTV3Uzhyc1FLUVhhOHNlcHBkaGdFWUhEN3Fhbw?oc=5",
-   "fecha": "2026-12-15T18:30:13-03:00",
+   "fuente": "Hindustan Times",
+   "link": "https://news.google.com/rss/articles/CBMirwJBVV95cUxOaldRN0M0V1R3YnVNYlh4dDkwb2lxQjZoOHdCVWl0UWN6TkJQTGotQ2tDUDdfbm5WeFJVcjZ2UEZtOFFlaTM2Zl9MNTJEWUFhY2NPYTU4aEZTMnVSZUZhZXZ5SjhNMUxBN2xlQzZndEktWjhHbjVYVURmQV9EcFJsTFNTVVlaZ2p0Q2pfMl9wRHpfSF8wZElpdXFPeWxuMjc1elk1Z2xQOGFweUpsaTBSX1UwVTZSSjRTTmZYX3JnWmYzVjdGaHpGTzhvZFplcm1IbTRjN1lHcnoxN3FSOVFONVpTQnlxcmJuZzd6LVY4dW9LekY0ejRhT0NnYXZ0Nl9senpSWmpnUXY1eHM0eWRPUndXSUZlaG4zczg0SjB2bzAxNFhOWWxiNGdENGh4eUE?oc=5",
+   "fecha": "2026-12-16T05:45:20-03:00",
    "fuentes": [
-    "Now Georgia",
-    "The Hill"
-   ],
-   "otros_titulos": [
-    "Watch live: House Democrats map out priorities ahead of taking majority"
-   ],
-   "primera": "2026-12-15T11:45:00-03:00",
-   "medios_3h": 1,
-   "id": "be4e8ffd89",
-   "tema": "democratas",
-   "calor": 0.593,
-   "puntaje": 0.5678
-  },
-  {
-   "titulo": "Supreme Court Weighs Trump's Third-Country Deportation Policy",
-   "resumen": "",
-   "fuente": "Legis1",
-   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9vMUhxbWFVd2lmZUdEV3RSSzRMbnFqa0ZsSkhudTNDcEJ6NXdadzBDT2NhUGhNS3RNM213eEZwSnpuMG55a2FiX0stUzloMnl2cWl1dnVPNVc4Z00yMmswWnlveUNsWkhQS2RZMWluTkprLUFnWWc0SDlR?oc=5",
-   "fecha": "2026-12-15T17:34:04-03:00",
-   "fuentes": [
-    "Legis1",
-    "The Hill"
-   ],
-   "otros_titulos": [
-    "The Supreme Court might bless Trump’s third-country removals"
-   ],
-   "primera": "2026-12-15T10:30:00-03:00",
-   "medios_3h": 1,
-   "id": "0e5ead0b7c",
-   "tema": "politica",
-   "calor": 0.519,
-   "puntaje": 0.5671
-  },
-  {
-   "titulo": "Iran War Sets Up Trump-Congress Clashes for New Year",
-   "resumen": "",
-   "fuente": "Bloomberg.com",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNaGlNWnlidXlMLU0tTkI3Nm5FUjh4dmtVVWR6QUJaWXVyUHFjU09DWjZBVVhLMkZYTF9yWURjeXlnbmRDd0QzR1AySVdWR1d1QTRKc0pFRDdlVU5vQjB2cldwTUFxdF9BOXVsdlNHeUtSQW13Y1c1MUVHSE9wR2JHOW1rSG03OGJIbDVOc3JfZ0U4aWtEc3dzU3BqMG16Q3lsTS0wYk9kZHJEZw?oc=5",
-   "fecha": "2026-12-15T18:22:55-03:00",
-   "fuentes": [
-    "Bloomberg.com"
+    "Hindustan Times"
    ],
    "otros_titulos": [],
-   "primera": "2026-12-15T18:22:55-03:00",
+   "primera": "2026-12-16T05:45:20-03:00",
+   "medios_3h": 0,
+   "id": "66151ac669",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.5323
+  },
+  {
+   "titulo": "The G-20 Summit Was the Trump Show—but Some World Leaders Tuned Out",
+   "resumen": "",
+   "fuente": "WSJ",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNREtva0c2cExQM1N1aXF5MF9yTmRhYVNFY1h6MmJtTGtudThtbTJ6WUZVa1J6dnNxTWwyeFAyUlNYajNVQkVva1ZZdHJGX2FNSG1ZSjZ6THBoX21OUm5qSGNFQWVzRmhFeVJqak9JbTZ0YTV4Z2ZvdmJpWmptWE45bHZzd0pFeGV1QmJ0ZExKaGpLMjhQYnVkWTRVUnp1d2J1d1ZF?oc=5",
+   "fecha": "2026-12-15T23:50:00-03:00",
+   "fuentes": [
+    "WSJ",
+    "The Washington Post",
+    "CNN"
+   ],
+   "otros_titulos": [
+    "Trump tells world leaders he doesn’t like or respect some of them",
+    "Trump's Mar-a-Lago Summit Draws World Leaders and Tech Titans"
+   ],
+   "primera": "2026-12-15T13:44:20-03:00",
+   "medios_3h": 0,
+   "id": "8f396bbf06",
+   "tema": "politica",
+   "calor": 0.813,
+   "puntaje": 0.532
+  },
+  {
+   "titulo": "Rand Paul has no ‘yearning love’ to run for president. He’s considering it anyway",
+   "resumen": "EXCLUSIVE — The Iran war and two years of tariff turmoil have Sen. Rand Paul (R-KY) wondering whether the 2028 presidential race might be the year his libertarian message breaks through with the public. The third-term senator is a free-trader and against foreign wars, putting public sentiment on his side with respect to tariffs and […]",
+   "fuente": "Washington Examiner",
+   "link": "https://www.washingtonexaminer.com/news/4835291/rand-paul-considering-presidential-run/",
+   "fecha": "2026-12-16T08:00:00-03:00",
+   "fuentes": [
+    "Washington Examiner",
+    "The Free Press"
+   ],
+   "otros_titulos": [
+    "AOC Should Have Run for President"
+   ],
+   "primera": "2026-12-15T15:24:53-03:00",
    "medios_3h": 1,
-   "id": "5a4c9477f0",
-   "tema": "politica",
-   "calor": 1.0,
-   "puntaje": 0.5614
+   "id": "f109c8bbf7",
+   "tema": "economia",
+   "calor": 0.266,
+   "puntaje": 0.529
   },
   {
-   "titulo": "Trump puts himself at the center of G20 in Miami",
-   "resumen": "Trump, who is hosting the summit, is expected to hold a press conference and meet with Chinese leader Xi Jinping one-on-one.",
-   "fuente": "NPR",
-   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE44ZHBPV3hXR044Y0NjMTZhS09fT3NKMlJCZ0JNRzh4R3lxb0JvVmI5bmZkWlFYR211TzdmYjRIY2VBbWptOTlybXZvTEMybHV6RzVQNHc2bEJJaFppeVBheXpzUGJPVGtwa3JuMzJjcXZRd2dGMElhcEd3?oc=5",
-   "fecha": "2026-12-15T14:01:00-03:00",
-   "fuentes": [
-    "NPR",
-    "WUNC News"
-   ],
-   "otros_titulos": [
-    "Trump puts himself at the center of G20 in Miami"
-   ],
-   "primera": "2026-12-15T14:01:00-03:00",
-   "medios_3h": 0,
-   "id": "0df32846a1",
-   "tema": "politica",
-   "calor": 1.0,
-   "puntaje": 0.5602
-  },
-  {
-   "titulo": "CA Supreme Court poised to reject Newsom death sentence clemency (Video)",
+   "titulo": "Newsom appoints 6 acting governors for disaster succession",
    "resumen": "",
-   "fuente": "Sacramento Bee",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPMnB1TWR5bnJSMmRHUE5aNDQwR2hJclR3OU5IeGpUcjRSbWNxbjk4T2U2Rlp2T2NPVmgwYjlBY1R5SkdYdkZydWVWOXlLWk1udVZzWTVtUWpOMTdaM3I2NFhOX0lFLTVvV3U1MXI1czhPSXZDZVpmZ0VPb05ldG5kNUFmYnprZENnV21V?oc=5",
-   "fecha": "2026-12-15T19:24:31-03:00",
+   "fuente": "KCRA",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOYm9YVk9fYUtwYmRkbnBVMHJ6RGcyNkNkdFZtWEhUUlBsTWpzSE5WTFFPY1c3Z3dOczhBdFpJU3U3dERiRUxUWmFKYkZCVExZb1lDR0J0VVF5SWJuMDgxdi1yeWk3eHo5ZEs0QjBRYVFNeDQwbnFUb0EwRk9aRkJjX0VNNms0LUtSY3cw?oc=5",
+   "fecha": "2026-12-16T02:02:00-03:00",
    "fuentes": [
+    "KCRA",
+    "IMDb",
     "Sacramento Bee",
-    "Canyon News",
-    "CBS News"
+    "AOL.com"
    ],
    "otros_titulos": [
-    "Supreme Court Votes On Newsom’s Clemency Plan",
-    "CA Supreme Court appears poised to reject Newsom’s death sentence commutations"
+    "In An Event Of A Disaster Your Acting Governor Of California Could Be A NFL Agent, Team EVP & Gavin Newsom Podcast Co-Host",
+    "Gov. Gavin Newsom appoints 6 ‘acting disaster governors,’ extends line of succession",
+    "Newsom expands California’s line of succession with 6 ‘disaster’ governors"
    ],
-   "primera": "2026-12-15T00:54:00-03:00",
-   "medios_3h": 2,
-   "id": "7169a801c7",
-   "tema": "democratas",
-   "calor": 0.185,
-   "puntaje": 0.5589
-  },
-  {
-   "titulo": "Trump at G20 Banquet Says There Are a Few Leaders Here 'I Don't Respect Even in the Slightest'",
-   "resumen": "President Donald Trump told world leaders at the G20 banquet Monday that while he holds most of them in high regard, there are some he does not \"respect even in the slightest.\" The post Trump at G20 Banquet Says There Are a Few Leaders Here ‘I Don’t Respect Even in the Slightest’ appeared first on Breitbart .",
-   "fuente": "Breitbart",
-   "link": "https://www.breitbart.com/politics/2026/12/15/trump-at-g20-banquet-says-there-are-a-few-leaders-here-i-dont-respect-even-in-the-slightest/",
-   "fecha": "2026-12-15T13:51:13-03:00",
-   "fuentes": [
-    "Breitbart",
-    "CNN"
-   ],
-   "otros_titulos": [
-    "A few I don’t respect ‘in the slightest’: Trump on G20 leaders"
-   ],
-   "primera": "2026-12-15T02:21:00-03:00",
+   "primera": "2026-12-15T18:12:30-03:00",
    "medios_3h": 0,
-   "id": "60855c8a89",
-   "tema": "politica",
-   "calor": 1.0,
-   "puntaje": 0.558
-  },
-  {
-   "titulo": "Governor Newsom announces appointments",
-   "resumen": "",
-   "fuente": "Culver City Observer",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeTFRSWdXTkM2bzJnNjB3Zlk1b2FEbkdHNV9acXQ0UFNFazgzQ2RCMEhxS0tUdjlCRmtrQjBOTGtuaGF1dGxBTDMtX0hTR0ZnUm0zcWdEdUJUR2JVV1J0VXJ1NkdIcENuNzFRR05WbDl3ZHlId0FDaTBmLUxnWjhpVW1qTlpmV2ZiS2xaQTFOLWhPb0dWNXFOMXlJeU5wb05adklHMWdfSmpwZw?oc=5",
-   "fecha": "2026-12-15T19:14:45-03:00",
-   "fuentes": [
-    "Culver City Observer",
-    "Forth.News",
-    "CNN"
-   ],
-   "otros_titulos": [
-    "Leader Schumer Announces Key Senate Institutional Appointments",
-    "NY governor announces $350 million in funding for subway safety after Jacky Liang’s death"
-   ],
-   "primera": "2026-12-15T10:51:04-03:00",
-   "medios_3h": 2,
-   "id": "7578d7594b",
+   "id": "dd5d710694",
    "tema": "democratas",
-   "calor": 0.185,
-   "puntaje": 0.5566
+   "calor": 0.211,
+   "puntaje": 0.5285
   },
   {
-   "titulo": "Trump calls out Zelenskyy, breaks with allies who urged Putin to end Ukraine war",
+   "titulo": "Democrats have a new ‘traffic cop’ for Trump investigations",
    "resumen": "",
    "fuente": "MS NOW",
-   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPVEVqMldveUJjX3hzWlc5OGNHMEdEQXpqZzdQaG11bUloZWF1aENXTFdtR0Q1S2dNZ2gxQnZpT3lhUzFiaVE1TlBxNlpXUENXVzVZSnZ2S2FlN2o3UFRNX0dqV3Bqb2FXYmhoaTZ6V29lNVRVcWN1R3dJblN3QkJUUVNNWGY2T3dPTDI1ZkxvR3pheEN2Sm1Xam5zSFNXNXFuel9mVm9GbFlqX3J2dG1STDFrcUZZcUY1LWgzX3RLWWphU1lzY1dVbnY5QTM?oc=5",
-   "fecha": "2026-12-15T13:42:42-03:00",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBmVUIzUzdyaFdNLUp1T1lla3hsN0gzM3Uyakw2NFg4OVJrVkxBeEVvcmVzT2lITDVCNkVxYnkyLUNXclA5YmtkcGFVSGZROVBBd3J4TDloMFY5NVNMNjcwMGgtQ2FITWJRNTBzeHdzV2tHcHdVb3duRGp3?oc=5",
+   "fecha": "2026-12-16T07:00:00-03:00",
    "fuentes": [
-    "MS NOW",
-    "BBC"
-   ],
-   "otros_titulos": [
-    "Trump says 'it takes two to tango' to end war in Ukraine after Putin addresses G20"
-   ],
-   "primera": "2026-12-15T07:24:52-03:00",
-   "medios_3h": 0,
-   "id": "753c4f6576",
-   "tema": "politica",
-   "calor": 1.0,
-   "puntaje": 0.556
-  },
-  {
-   "titulo": "DOJ argues if Trump’s arch isn’t built, the public is at risk of ‘harm and death’",
-   "resumen": "",
-   "fuente": "NBC News",
-   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSE1mTWM3NEhXQ05kTWtTM0ZyMWlYcWtIQmd6XzRLcnIwaldORHYtRjlxY0g3WWd5MHpUSFBtNU5QOGp1MnFVLTBjaDBJOHRZVFVUckpqeWdkSnU5bW5sUFh6MG5qNmpDRFd2VkJ6eTE2VzMwRUdOY01QbHJGRlRKclI0al9ENWd2RmtwMFRpclh2Tkc5UE44N1FYeVkwb3I2LVJGMmFmc0k4Q0hWcmE2eHNwZUc1azdiRFpJ?oc=5",
-   "fecha": "2026-12-15T13:35:50-03:00",
-   "fuentes": [
-    "NBC News",
-    "Deadline",
-    "CNN"
-   ],
-   "otros_titulos": [
-    "Trump DOJ Says Triumphal Arch Needs To Be Built Or There Will Be “Dramatic Risks Of Harm And Death”",
-    "DOJ argues Trump’s arch necessary to defend DC from terror attacks, prevent ‘harm and death’"
-   ],
-   "primera": "2026-12-15T10:43:02-03:00",
-   "medios_3h": 0,
-   "id": "cf66c98c02",
-   "tema": "politica",
-   "calor": 0.704,
-   "puntaje": 0.5552
-  },
-  {
-   "titulo": "ICE Barbie’s Fed Finally Charged With Murdering Alex Pretti",
-   "resumen": "",
-   "fuente": "The Daily Beast",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNbnFkYm1tU19HQ0E5Qjlha2Q1RDRGNFd5dUIycFZTZkZPYVFyWFJPeGNDTjFSMTl0bUp2SElBSW5UcEJ6QzFFeV90ejJuT2lvTGFzZlZXWkE1dDZyeTJoR2VtMU5YOGY3QXJUOThmS2gwamlYaTVGNFhnbldaVXVGdEMtRDUzcEVoZjhJWVB6QnlZTnRhbEhVdFBuZktJbGJGWHc0VEVkWQ?oc=5",
-   "fecha": "2026-12-15T17:48:09-03:00",
-   "fuentes": [
-    "The Daily Beast"
+    "MS NOW"
    ],
    "otros_titulos": [],
-   "primera": "2026-12-15T17:48:09-03:00",
+   "primera": "2026-12-16T07:00:00-03:00",
    "medios_3h": 1,
-   "id": "52bcf3d998",
-   "tema": "economia",
-   "calor": 1.0,
-   "puntaje": 0.5519
+   "id": "a9764c93c3",
+   "tema": "democratas",
+   "calor": 0.488,
+   "puntaje": 0.5268
   },
   {
-   "titulo": "Trump's G20 Exposes Deep Divisions Over Russia",
+   "titulo": "Mexico’s Sheinbaum responds to Trump’s ballet dancer remarks at G20",
    "resumen": "",
    "fuente": "CNN",
-   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQeWQ1eFoyX2t2ak5ldWtELWctakdpX0MtbFlIN3Y1aFZ0dThmcEF5elpzd3RJY3E5UGk2TnBlODhuV3hJVW1BaFFnUUFjUEJGNzVVYnJ1eURxNjlzV3p4QXhvUG1LRjhCSlJqd192SU0yNXlJdmd3ZkFodGNpaEpRdmZQSzR2RFlkdVJhOFRYSzZLWlE?oc=5",
-   "fecha": "2026-12-15T17:40:19-03:00",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPV3F5UDQwem5XZ0RTN1JnVEp3UFhJY0lYclF4VUJKa0E5QU5makl2TnloSEFDbVZQRmtvRjJNRkNSc1JmNTA2Q0c2ZGFYLXR2NUwzRWx5T3pGejFhTjJWMkdfaUhQcFFZTVVqeXNPbUFUMDZ2SjNEcnlLdHVRNUdJaVhVZTFPZHVCdm1FNHJvaFNLaDhMa0kyeW1n?oc=5",
+   "fecha": "2026-12-16T06:38:00-03:00",
    "fuentes": [
     "CNN"
    ],
    "otros_titulos": [],
-   "primera": "2026-12-15T17:40:19-03:00",
+   "primera": "2026-12-16T06:38:00-03:00",
    "medios_3h": 1,
-   "id": "f1f15682cf",
+   "id": "6256094c14",
    "tema": "politica",
-   "calor": 1.0,
-   "puntaje": 0.5514
+   "calor": 0.911,
+   "puntaje": 0.5268
   },
   {
-   "titulo": "Trump will sit for deposition in $10B defamation suit against BBC",
-   "resumen": "President Trump will be deposed in January as part of his $10 billion defamation lawsuit against the BBC, court papers show.",
-   "fuente": "New York Post",
-   "link": "https://nypost.com/2026/12/15/us-news/trump-will-sit-for-deposition-in-10b-defamation-suit-against-bbc/",
-   "fecha": "2026-12-15T15:57:13-03:00",
-   "fuentes": [
-    "New York Post",
-    "Yahoo",
-    "Politico"
-   ],
-   "otros_titulos": [
-    "Trump will sit for a deposition in his $10 billion defamation suit against the BBC",
-    "Trump set for deposition in his libel suit against BBC"
-   ],
-   "primera": "2026-12-15T15:17:00-03:00",
-   "medios_3h": 0,
-   "id": "591d6bf101",
-   "tema": "politica",
-   "calor": 0.519,
-   "puntaje": 0.5512
-  },
-  {
-   "titulo": "Chuck Schumer Will Be The New Senate Majority Leader. What Does It Mean For The Blue Wave?",
+   "titulo": "EU household gas bills could hit a record in 2027, think tank warns",
    "resumen": "",
-   "fuente": "Her Campus",
-   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNa3pDRE5PcWNNZXAzRllHTjBzR0tZTHk4a1RERm1pNXF1MkNHZDFRUS1RZUx1TVc1QTUtWEZrTnJ3djA4eXVCcTVYWUJrYzBMdkE4OF9TZ1dkRVNWaFNBTUVqRXhod1dldjRfRGVWUVJqMDVnTEUxQ1pxZGFDU3J1NTB2MEY1dy1kUVN3UnJLbGVyR1F0RVZ1SHBycUROTWJZSHAxZW03SWZWNXQtOFN4c0ctLU52NTVhdW1sOHh1dzZxUVRQWVV1MA?oc=5",
-   "fecha": "2026-12-15T19:22:05-03:00",
+   "fuente": "Euronews",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQVEpiWmwxbnNRNXNHUUpZZ0EtLVFSUzBOamdYVlZfS2VsWjlXS0FlQjctakRPTFhKRElWRnJTRjB5YzJ2LXcyWFdNVVNvb0EwXzhZQTJGd3VNUWRmYWI4LWpSVG5udHpNNTc5UXQ4U1lVZG5vYTlwQVBZdmdfV25jVkFTWlItM1ZyVXA1SklCTklhc3EzQUNmT1VFdUdOd1A4dG1RbFJxbVo3Z0FrSTJ2YXFaQ2UtUQ?oc=5",
+   "fecha": "2026-12-16T07:48:46-03:00",
    "fuentes": [
-    "Her Campus",
-    "The Daily Review",
-    "Detroit Free Press"
+    "Euronews",
+    "Institute for Energy Economics and Financial Analysis (IEEFA)"
    ],
    "otros_titulos": [
-    "The cowardly legacy of Chuck Schumer",
-    "Democrats keep Chuck Schumer as Senate leader"
+    "EU household gas prices could rise further in 2027"
    ],
-   "primera": "2026-12-15T04:34:21-03:00",
+   "primera": "2026-12-16T02:00:05-03:00",
    "medios_3h": 1,
-   "id": "da712e0ca1",
-   "tema": "democratas",
-   "calor": 0.148,
-   "puntaje": 0.5509
-  },
-  {
-   "titulo": "Brown sworn in to replace Husted in US Senate",
-   "resumen": "",
-   "fuente": "WLIO",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOeW40SDRiQjFGYkV1MkNnOEdCaDRJWGx2UDZ5b0RmS2ZjNFZnVUhiYm5HMHdlbVdTeldacWtTY0kwYmNxcXZ3ejRwYzJLUkJ0djdqZDJ1aGUyS0JTODU1SjBIdEc2anFEZklfSE5TTUYteGt5WFBTQlZfQnJBazBoN3hvS2tyeEEw0gGcAUFVX3lxTE5pbWhnU21JT3pnVy1WVENzVi1KSnctOEpzN2RfV2VoY1hla01sQUtnQnl0R1FKTkZjSDJTUG5ndk1JOEticl9LWHY0NFFRM0E4b1BWTEdQTms5QlAzcEJlUTJXcnkwa250TFVlVFl1YW9UWlBwVUNpTndjbkRkU0xaenpnbXBVRlN0ZGdwV3IzUFJGTWFrTUx5NUE0Ng?oc=5",
-   "fecha": "2026-12-15T14:42:00-03:00",
-   "fuentes": [
-    "WLIO",
-    "10TV",
-    "WJTV",
-    "Herald Bulletin",
-    "The Hill",
-    "The Press Democrat",
-    "KSAT"
-   ],
-   "otros_titulos": [
-    "Sen. Sherrod Brown sworn into office, cutting the GOP's Senate majority in final days",
-    "Ohio Democrat Sherrod Brown sworn into office, cutting the GOP’s Senate majority in final days",
-    "Ohio Democrat Sherrod Brown sworn into office, cutting the GOP's Senate majority in final days",
-    "Brown sworn in for remainder of Vance’s Senate term"
-   ],
-   "primera": "2026-12-15T10:13:44-03:00",
-   "medios_3h": 0,
-   "id": "49c661e816",
-   "tema": "politica",
-   "calor": 0.0,
-   "puntaje": 0.5498
-  },
-  {
-   "titulo": "Cold Threat Jolts New England Natural Gas Prices",
-   "resumen": "",
-   "fuente": "Natural Gas Intelligence",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNYVV1N1d5TkM0V1d0eEdYUTRLX2NxU1BDVG04Vkl3RGx2UUNvVjEwWjRwdjNxWnhvZ2hwUFJ6V0ZVM0NhRlJaVGFIRWRldFFqVXl3cnhCeXRCOGU0RFcybVd2SU1VdXBGRnVkamRkcldvYm80eGVsaDRTOHdVWTRETjEtdkQyVWFtU0JVX18tRQ?oc=5",
-   "fecha": "2026-12-15T19:24:49-03:00",
-   "fuentes": [
-    "Natural Gas Intelligence",
-    "CraigDailyPress.com",
-    "Lehigh Valley Business"
-   ],
-   "otros_titulos": [
-    "Weekly gas prices",
-    "Gas prices still dropping"
-   ],
-   "primera": "2026-12-15T13:02:35-03:00",
-   "medios_3h": 1,
-   "id": "899f593ae5",
+   "id": "5fc11eeeef",
    "tema": "economia",
    "calor": 0.0,
-   "puntaje": 0.5478
+   "puntaje": 0.5265
   },
   {
-   "titulo": "Illinois governor signs legislation aimed at keeping Bears from Indiana move",
+   "titulo": "‘Fastest way to his heart is through his wallet’: Trump called out for G20 ‘corruption’",
    "resumen": "",
-   "fuente": "The Lufkin Daily News",
-   "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPSzNHNjlQUnpWcDZnMmtVOVhsVGpMeno4WFRzQWpoWF9GenBvaVNCWFFLdGp6cGU3d0lFWGF1UjFMNGlWd19QUjFlUHhYWjJ1a1I5WXlvaV8wUHBEdXY1VHp3eWo2RkRzYlZmM1pEaFdLNnRmczJRdkdtUHdYQmVTYVBaSEEwWVVoTVpPNXNnaFFiVEY1UVJnSTFpWW1VcUJMVG1jbUJHbndiLUpFZF95amxIa2dyQ2VRMllPY2tUTGxEcWlSaUduRWNJbzJzTlN4Smw2Z205eTBlM19qTTJaOVkyWXJMQUtEZHdBcVo0ckk2b1ByMzZWWjdCRkVOa0FSZUtCVA?oc=5",
-   "fecha": "2026-12-15T18:17:02-03:00",
+   "fuente": "MS NOW",
+   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQYkFCMFRzeE9rUjJWdTAxREF1b245T0tjWm5VT0dRVGJNXzhzWGJhaVVoSkdPb0RRTXU5Q0tKclI0Ui1XSkVYU2xScjAwRjMzVkhhcy1XOHl1V3Vkd0tLaHZ1eG5jZE1raURRczJEZkVsclY5LUN1d2xtYzZpRHIwTFdSZjQxa2RFM2dnWm5QcXE2bE9DSFlDbmRxZjJscHVCUFJlX2RfeTNIT2xXZlBvNWhzWFVzVnd5ZlRRTDlsandHMWVUaXdKYVZZa2JEaTBB?oc=5",
+   "fecha": "2026-12-16T01:27:31-03:00",
    "fuentes": [
-    "The Lufkin Daily News",
-    "Fresno Bee",
-    "wowo.com",
-    "ESPN La Crosse 105.5",
-    "WNDU",
-    "ESPN"
-   ],
-   "otros_titulos": [
-    "Illinois governor signs legislation aimed at keeping Bears from Indiana move",
-    "Illinois governor signs stadium legislation as Bears weigh Indiana move",
-    "Illinois governor signs legislation aimed to keep Bears in state",
-    "Illinois governor signs bill aimed at keeping Chicago Bears in the state"
-   ],
-   "primera": "2026-12-15T14:39:00-03:00",
-   "medios_3h": 3,
-   "id": "b5f9655ede",
-   "tema": "politica",
-   "calor": 0.0,
-   "puntaje": 0.5467
-  },
-  {
-   "titulo": "Trump joins national outcry for justice as 2 boys charged with murder in fatal NYC subway beating - ABC News",
-   "resumen": "",
-   "fuente": "ABC News - Breaking News, Latest News and Videos",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPQ1ZiUUVfOEJRUEJnLTdtdjMtLVJOMXV0VGI5MzZPdXN6b3A0aU5MRS1OeC1xblF5c1UwU29FRllvaWhONEp1WE1TOTRFdWFoNW5YbGV3VGJXM0oycmhOX2VRd19hYl8waEsxWXcyM2lteXduWDVaMXpTQXNNVUU0d19GSU9NWm5WeEVOMGNkOURSaHF3QTR30gGcAUFVX3lxTE9GLUF0QnVJT0c5Wld0SWxyVU54TTlLN1E3RHY5Q0xfTFp5RG9CdFZCa0Q3UDk5TDkyWExOWDZ6em11ZFdLMVlyQXUwUDJPNjlpY241a2lWc0Z5Wm9zZGUxa08zLXRkcGdqcGpYMlRZSXRsaE5rVFg1S3JxY0VsU0tpS2ZmZG01aUNBSkRRZGtNTXBTVVBTOUdKWmgxMw?oc=5",
-   "fecha": "2026-12-15T13:37:08-03:00",
-   "fuentes": [
-    "ABC News - Breaking News, Latest News and Videos"
+    "MS NOW"
    ],
    "otros_titulos": [],
-   "primera": "2026-12-15T13:37:08-03:00",
+   "primera": "2026-12-16T01:27:31-03:00",
    "medios_3h": 0,
-   "id": "3bef474b7a",
-   "tema": "inmigracion",
+   "id": "02459121a0",
+   "tema": "politica",
    "calor": 1.0,
-   "puntaje": 0.5467
+   "puntaje": 0.5255
   },
   {
-   "titulo": "World leaders chart own course, expose rifts with Trump at G20",
+   "titulo": "Democrats’ bill calls for ban on electric shock gloves by ICE, other federal officers",
+   "resumen": "",
+   "fuente": "NBC News",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxON2U0UjF1UG4xTmlkMTJfcUFtVFRaQ1ZoRV9MeGl1TFNyeGtMbHhnbzVjNG9VWnZRMGs0elVlNE1uUnFrWXB3TTViZElUS1RMVmxnQVRXUWNzVUlJR3VaNWNtUjZONW5tR2YxSi1nNVJxVDlGZkpuNGpXNEo2c1VHOWdwaHVtOUp2allMVG9mY25YcTU0VnViaUFuZGxoa254OUZZNzc1OWNTeFFvR3I4VTc5d05ZZw?oc=5",
+   "fecha": "2026-12-16T09:05:00-03:00",
+   "fuentes": [
+    "NBC News",
+    "Rutland Herald",
+    "WV News"
+   ],
+   "otros_titulos": [
+    "Senate Democrats",
+    "Senate Democrats"
+   ],
+   "primera": "2026-12-15T19:05:40-03:00",
+   "medios_3h": 1,
+   "id": "97be7c2b8c",
+   "tema": "democratas",
+   "calor": 0.0,
+   "puntaje": 0.525
+  },
+  {
+   "titulo": "Governor Newsom, First Partner host the 95th annual Capitol Tree lighting ceremony",
+   "resumen": "",
+   "fuente": "California State Portal | CA.gov",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQelEtb0dxQnhMVGNzRGxjRXQ1M2NyTk9OR3psc1k4MTRNT3I1SHVaVmhSSEJYZUk4UXc0Nm1Dc2hEM0hMaFNvbmkzcmV0ZEFMaVA0Ry10YzBuNW80X3Q3cWY0MG5ScHNNRzhVcUhlWUwxU0RDLWxYenNFSkZYQWU0YmRTcGJxNW1CNDYyRTJaVk1PX2c3ZkZRZWlwOGlsalFZbkFqekhhRlVoNTYwNXFRNFd1ZU5mSDQ?oc=5",
+   "fecha": "2026-12-16T08:55:45-03:00",
+   "fuentes": [
+    "California State Portal | CA.gov",
+    "Culver City Observer",
+    "KCRA"
+   ],
+   "otros_titulos": [
+    "Governor Newsom announces appointments",
+    "California State Capitol tree lit in ceremony hosted by Gov. Newsom and First Partner"
+   ],
+   "primera": "2026-12-16T04:16:00-03:00",
+   "medios_3h": 2,
+   "id": "4bf4e70c33",
+   "tema": "democratas",
+   "calor": 0.0,
+   "puntaje": 0.5229
+  },
+  {
+   "titulo": "Trump made a fortune in crypto. Now billions in family wealth are evaporating",
+   "resumen": "",
+   "fuente": "CNBC",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPR3lrd1JnQ21iRHdDYkoxa256Z2VnMEdOR2Npa2ZRbzhPblM5MlUzWjFmaXRZWDJTYmU0MFV3eVFhRmRGcHZNeG9LZnozWHBWQ3F1Ty1zVnBGajl3NEpNY1V2UC1FZnBCMWlBNnpQRmZmRVFKYXZiZGEyMmIxVWc5cm5ZZFFuT2fSAYwBQVVfeXFMT0NGMHZMbG4xX09lVGFPNU9IUUVOdGp4QVM5ZmdKOW5IZjF4QTQ4VWtWa1RHRDJKX1dGMVZhNFVveHVBZ1dNY3k1NDNWZV85eDlUeDNEYVJCR2xqdmE2YkMzOGdjV0ptT2RjTGRXcURscWhWR2tCSDBuSVJFdzE1NTdoYjAtbmFzeHp5Mlg?oc=5",
+   "fecha": "2026-12-16T08:00:02-03:00",
+   "fuentes": [
+    "CNBC",
+    "CNN"
+   ],
+   "otros_titulos": [
+    "Trump: 'We have Greenland now, forever'"
+   ],
+   "primera": "2026-12-15T20:59:00-03:00",
+   "medios_3h": 1,
+   "id": "22a7fb59b7",
+   "tema": "politica",
+   "calor": 0.488,
+   "puntaje": 0.5214
+  },
+  {
+   "titulo": "White House Roasted With Sleepy Trump, 80, After G20 Brag",
+   "resumen": "",
+   "fuente": "The Daily Beast",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPSlQxUTllOXZ2d205RHBSdk9wdkdtYlRsQXR5UTVzVEtkLUFnY3RnS1lPTGxSUEFCS2ZaU3VDZVpzV3RrVk5lMTVhbW9qLXZGS2hBZGlGYm5DdE44MFFSR2M0Yi1PVHRZVV9YZzdBd3JpeEFMa213ZEVKZER5VDZBY2pTUU9JZ0xUZ3Q0Z0Zn?oc=5",
+   "fecha": "2026-12-16T00:36:00-03:00",
+   "fuentes": [
+    "The Daily Beast",
+    "Bloomberg"
+   ],
+   "otros_titulos": [
+    "Watch White House Focuses on Trade Ahead of G20 Dinner Between Trump and XI"
+   ],
+   "primera": "2026-12-15T14:52:54-03:00",
+   "medios_3h": 0,
+   "id": "b720c92256",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.5202
+  },
+  {
+   "titulo": "What does Trump's new power over the Copyright Office mean for AI?",
    "resumen": "",
    "fuente": "Reuters",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZGNEU0pmYTFPc3FTZWR4Z1JLbkE2dzVreHFucUY3SlRXSWw3UjdYbDZHUDVTa0hvbXNTcjBPRlFZTklsWTkzZ3pJS2Zhb21LQ0trQnpkVUdCUGNjOUFvNmNSd3BZelZnX2w5c3o4Zy1VZkllcEU5WmRRTS01dldhdGJveC1rWTNEUk1jN1NnV0Q5ajVOU2MxNThHZmZsT2RCeWw0aUZn?oc=5",
-   "fecha": "2026-12-15T18:52:27-03:00",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNM3JqbVBCZWlxLUlVcm9iMjZqaV82dXZ3ZlRKRUVzZzdueHpnQnpTWldsanltWklKRGVLNktTQ1pkTVl0UHQzN3lLVGVSc214emc2UzhTNlR0Q1BlTGxKQUFhbjg1RjhyWVVJU3lkWGwzcXJxb2dtc212SmlUa0xTRlF2TFFUOGg1TW9TcUd3UHBWLTRGakt4bVByZFh0NFNrMVBFdnN5NW5jVUhQbWc?oc=5",
+   "fecha": "2026-12-16T08:20:35-03:00",
    "fuentes": [
     "Reuters"
    ],
    "otros_titulos": [],
-   "primera": "2026-12-15T18:52:27-03:00",
+   "primera": "2026-12-16T08:20:35-03:00",
    "medios_3h": 1,
-   "id": "8ad600aba4",
-   "tema": "politica",
-   "calor": 0.852,
-   "puntaje": 0.5387
+   "id": "0e643a4e28",
+   "tema": "inmigracion",
+   "calor": 0.488,
+   "puntaje": 0.5182
   },
   {
-   "titulo": "DOJ argues DC 'vulnerable to attack' without Trump's 250-foot arch",
+   "titulo": "The Latest: AOC’s Senate run creates void in 2028 presidential race",
    "resumen": "",
-   "fuente": "USA Today",
-   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOa3N3WEpFc2FIeVBKeFAxb1FaVjdxcGRhT3RScVNsZ1VZbWJnZHB0SERFWVNaYTU1VTJjQWdhRzZMUHpuVXM0WW9LT2JISHNnWFJ5Z2V1cHFHZ0J1aVltSEdGaG9HNF9NNnAtSmlEVjZ3Yzl0bzVUUXBrTUFPU0E0NmJqQW1xVXQ1RjFjSE5FS3RUTWg0cnI2NzNnVC1IVmd2MXVJLVdRenRtQTFCU3pmS3BGREdYeUZmeHNV?oc=5",
-   "fecha": "2026-12-15T19:12:00-03:00",
+   "fuente": "New Castle News",
+   "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQdGxJOVJCUmJrRlhES3lNZVNJYUhPRXVOOF9QSTdGUmJVWk9Sd3lLME5rTk1ieWpObkZKUWp2Tkt6Z1lseVA4TXIwdHE5S0xKbnJjdnZydTFYSFdIdFFGNHJ6c1BuQ1VQRzlxU3QwX1pqc1pkTWg0aUd3NVVZamFxZ09HS1RIRFFOUzBZT0NlWTJtS0J2UFFYN0FTclhUZldJNnVRN3diVlViTXptSWEyNGJDdmRxWTVIam5mWWpPM2U3QWJFcE05Q1ZZSEJLZV9sYnRJR0VSVzU5RWJSbXJ6ZjNVM1U4QzFSa04wRUxfRE0?oc=5",
+   "fecha": "2026-12-16T06:57:53-03:00",
    "fuentes": [
-    "USA Today",
+    "New Castle News",
+    "The New York Times"
+   ],
+   "otros_titulos": [
+    "2028 Democratic Presidential Primary: Latest Polls"
+   ],
+   "primera": "2026-12-15T18:33:30-03:00",
+   "medios_3h": 1,
+   "id": "57f128be43",
+   "tema": "democratas",
+   "calor": 0.146,
+   "puntaje": 0.5179
+  },
+  {
+   "titulo": "Trump addresses personal financial gains from G20",
+   "resumen": "",
+   "fuente": "CNN",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxObmRGYmtjWksxcjBzY25QX0t4Q3FIWnhTSWR3S2ZWU0xKTk9QeEM5MFZBSHFPTWhiU1dEeG9CaU5MUmc1S2NPeWNBY1hqTllnclB4R0I2cEFpSUJxanZZbXVkbVNvWHJPNTZSc2hJLWxpSmxwRXRPVkhvR2NzeWV5VG5Uc2RYNkxQU2owdVlXZXEtTTNEVzFGWHhR?oc=5",
+   "fecha": "2026-12-16T04:41:00-03:00",
+   "fuentes": [
+    "CNN"
+   ],
+   "otros_titulos": [],
+   "primera": "2026-12-16T04:41:00-03:00",
+   "medios_3h": 0,
+   "id": "56a1203a4a",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.5173
+  },
+  {
+   "titulo": "Current price of oil as of Dec. 16, 2026",
+   "resumen": "",
+   "fuente": "Fortune",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9xVFRGbEZiZEs5akdsMng0UzVSVDJvaWgtZ3ByNkRDNWgwczZrOThkOFZTeERIRE80WG1jbXl1ME4xNF80MFlXMC1fVXUwQURUeHBTNndRMWkzWW1BMWpiVG93?oc=5",
+   "fecha": "2026-12-16T09:02:06-03:00",
+   "fuentes": [
+    "Fortune",
+    "KOLN | Nebraska Local News, Weather, Sports | Lincoln, NE"
+   ],
+   "otros_titulos": [
+    "WATCH: Gas Price Patrol with Leighton Leatherman Dec. 15, 2026"
+   ],
+   "primera": "2026-12-15T23:46:00-03:00",
+   "medios_3h": 1,
+   "id": "df0eb0afd0",
+   "tema": "economia",
+   "calor": 0.13,
+   "puntaje": 0.5163
+  },
+  {
+   "titulo": "Congress let a hemp ban take effect. Now businesses are paying the price",
+   "resumen": "A federal ban on the majority of hemp products took effect on Friday, threatening an established industry worth billions. The industry has had more than a year to prepare for the ban, after lawmakers passed it in November 2025. After lawmakers on both sides of the aisle, along with President Trump, failed in convincing Congress...",
+   "fuente": "The Hill",
+   "link": "https://thehill.com/business/6282318-hemp-industry-faces-billions-loss/",
+   "fecha": "2026-12-16T08:00:00-03:00",
+   "fuentes": [
+    "The Hill"
+   ],
+   "otros_titulos": [],
+   "primera": "2026-12-16T08:00:00-03:00",
+   "medios_3h": 1,
+   "id": "27658312dc",
+   "tema": "politica",
+   "calor": 0.488,
+   "puntaje": 0.5147
+  },
+  {
+   "titulo": "Why are Vance and Rubio being criticized over Lavrov? The Mar-a-Lago G20 dinner photos, explained",
+   "resumen": "Russian officials circulated photos of Marco Rubio, JD Vance, Elon Musk and others partying with Sergey V. Lavrov at a Group of 20 dinner hosted by President Trump.",
+   "fuente": "Nacionale",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOdzJfMWk1MVBUWGNTc0c1eUMtdG9DbWVEMkx1NXNrcEU2SERlcHRnYkdCNXBoZGNZeTRlWXFyeDVzSkU0SklpZHdYVUZlbHNWY1h5dGNPX2hjMEtnNkN2WE1DbWJuc2YtYnk1QVV4ZEJHSHZiQlh1MWlGWnVOYWNEY1J4ZDQyUkxsemVreEJETEdtdDFhemdTMkRMbXd2UC02bjZXV01tVVh3Uy1UMGlYbzNsQQ?oc=5",
+   "fecha": "2026-12-15T19:52:54-03:00",
+   "fuentes": [
+    "Nacionale",
+    "Garowe Online",
+    "The New York Times"
+   ],
+   "otros_titulos": [
+    "Rubio and Vance Photographed Chatting With Russia's Lavrov at G20 Dinner",
+    "Rubio, Vance and Musk Party With Russia’s Lavrov at G20 Dinner Hosted by Trump"
+   ],
+   "primera": "2026-12-15T16:56:31-03:00",
+   "medios_3h": 0,
+   "id": "eb4ef6660d",
+   "tema": "politica",
+   "calor": 1.0,
+   "puntaje": 0.5141
+  },
+  {
+   "titulo": "The Nvidia Scandal and A.I. Are Disrupting Trump’s Détente With China",
+   "resumen": "For President Trump, the goal of his four meetings with Xi Jinping was to make China a partner. But export controls on chips and differences on A.I. are fueling anxieties.",
+   "fuente": "The New York Times",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQnpPUzZVMzRXWnRVUU9fdVdQazhkVVdRNmNFSm9zQm4wN3h4QXlMQ3g0SjNTVVk5M0lTQnlFTzJpUU5CaExxa1I0c0d2ZF9xNFFuR1ItV2NQOWVhNzF5X190SmhzS1g0bGJ5cXkyR25wdVFzU2tRdWlzQTNNcGQzYVllZVZWNkM5NnNBbFJ4cUNjUUlPRjFleDRkbWpKQ3c?oc=5",
+   "fecha": "2026-12-16T00:09:35-03:00",
+   "fuentes": [
+    "The New York Times",
+    "Fox News"
+   ],
+   "otros_titulos": [
+    "Conservative group urges House leaders to reauthorize select committee on China in wake of Nvidia scandal"
+   ],
+   "primera": "2026-12-15T23:58:42-03:00",
+   "medios_3h": 0,
+   "id": "0c8faf524e",
+   "tema": "politica",
+   "calor": 0.732,
+   "puntaje": 0.5137
+  },
+  {
+   "titulo": "The Memo: Trump’s legal fights misfire, from James Comey to a golf course",
+   "resumen": "President Trump has suffered several legal misfires in recent days — a series of setbacks that calls his ability to impose his will on key issues into question. The topics are disparate, but, together, they create the impression of a president whose power is hitting its limits across the board, from the courts to a...",
+   "fuente": "The Hill",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNWVlnYjBpYWhqNW1oODl5eUFSeG16X2hUX3NTNnY3NHM5VnZKcTdZQmdOSjBxN2VBNnNlZWk2ZTNqS1NoaVo4eVp4N01EdVN5V0RGdWx4ZVhSQVVlUU5mOTBKTS1uUWlqQXR4cnJZMG9VdnB0N3RIbnYyVzJRUTBlUHB30gGHAUFVX3lxTE1XNVBlQ2o2c1VaOTZ4elY4RU1nV04teW1tRllXaWZYSHVXZVlBSkZ3YTBveElQdVdkOTJMekhITTZ2em9FQ0xja2JyRmFqMG1KMnN0TV9Nb0xHSnVxSHBLSzY1QlpRbkVfYlBrVk5kcXVaRU1Ebk8wUkxvenl4N0VvS1BkT2Z1bw?oc=5",
+   "fecha": "2026-12-16T08:00:00-03:00",
+   "fuentes": [
+    "The Hill"
+   ],
+   "otros_titulos": [],
+   "primera": "2026-12-16T08:00:00-03:00",
+   "medios_3h": 1,
+   "id": "2b51324665",
+   "tema": "politica",
+   "calor": 0.732,
+   "puntaje": 0.5102
+  },
+  {
+   "titulo": "Trump Admin. Officials Speak to White House Reporters",
+   "resumen": "",
+   "fuente": "C-SPAN",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZnpYdVlYNFlfMzA3eEZqS2pOb2JYb2lYY2RZaVc5bHVyNHJPVWloS2tSNVRTX3NUWDN4bFdvOWdoNDlVdURVRVhjaXdCNGIzdjNzTHlmeVVqUkctWnh0ejJta3RzdmRpZEhsbHZYaGlnR0JMNlFVRDhjSXFEOE9KUjY4ZlRtQ1RMU3dHVVpYTFhPcVo1VGJORHBNVE8yRWFzMWhTQ2ozZWFzdw?oc=5",
+   "fecha": "2026-12-16T07:10:31-03:00",
+   "fuentes": [
+    "C-SPAN",
+    "Yahoo"
+   ],
+   "otros_titulos": [
+    "Trump Administration Pulls Disaster Aid From Minnesota After White House Official’s Grim Warning"
+   ],
+   "primera": "2026-12-15T15:18:17-03:00",
+   "medios_3h": 1,
+   "id": "f19e5a8adc",
+   "tema": "politica",
+   "calor": 0.488,
+   "puntaje": 0.5098
+  },
+  {
+   "titulo": "Minnesota Charges Immigration Agent With Murder",
+   "resumen": "",
+   "fuente": "The New York Times",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOQ2s4M2ZxWE5adlJyQzRYS0RSS1JiUDVqMHNBbDlYcUhMMmFjakpJNVFiSmo4dlZQM0c5YnpvVFZMS1ZVNURxWTBpck9OOW1FVC13VGtsMnBSOXFpYTFYX2FlNzFzSU5ETFZ3YUFMNTdJREF2Ujh6Z0FpRWV6UG9hTjB2bXhBMnhCeEVqMw?oc=5",
+   "fecha": "2026-12-15T20:01:41-03:00",
+   "fuentes": [
+    "The New York Times",
+    "Washington Examiner"
+   ],
+   "otros_titulos": [
+    "Minnesota prosecutor charges Border Patrol agent Jesus Ochoa in killing of Alex Pretti"
+   ],
+   "primera": "2026-12-15T17:27:09-03:00",
+   "medios_3h": 0,
+   "id": "149f44ae35",
+   "tema": "inmigracion",
+   "calor": 1.0,
+   "puntaje": 0.5082
+  },
+  {
+   "titulo": "Trump calls Crimea the ‘heart of Ukraine,’ while pillorying Zelenskyy",
+   "resumen": "",
+   "fuente": "Politico",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQU0hmNDYyYW5QREFDdWVVTC1uMGVPX0JHMzY1WmloelgtcHZ2emJ1TndxR3F3dnpSYWxYTjhiNUF0VHNkSk1xWERZY0VheWlURjJvV2otX3h4LVM4aFA5ZFhtanhvSXdEeFZudVFuQWcyaUNiaWF6WHhrUFR5X0FJd1NoN2dfaUhz?oc=5",
+   "fecha": "2026-12-15T20:47:00-03:00",
+   "fuentes": [
+    "Politico",
     "MS NOW"
    ],
    "otros_titulos": [
-    "Trump DOJ’s filing says DC is ‘totally vulnerable’ without his arch"
+    "Trump calls out Zelenskyy, breaks with allies who urged Putin to end Ukraine war"
    ],
-   "primera": "2026-12-15T14:51:23-03:00",
-   "medios_3h": 1,
-   "id": "0563c9659f",
-   "tema": "politica",
-   "calor": 0.519,
-   "puntaje": 0.5366
-  },
-  {
-   "titulo": "Trump says he’s open to AI guardrail talks but rejects establishing broad global regulation",
-   "resumen": "",
-   "fuente": "AP News",
-   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPa2ttQ1Q5RUNQOWI0cXRXcXh6RURzY19zSTlNLVpBVmdRUV9wSmZleW5Sc1BsR1ZMQUphZmVYMVd6RWFpOEFRRHMzNnBGczZhTlFxWHdaVFZuaWctZUpEMjJKaWpXYjRjeFFwbm9Jejl5Rm44OFhQOUl0LUh2ZERKMS1pMTg1c2RJSk1pM2ZyaHNvNFl4?oc=5",
-   "fecha": "2026-12-15T19:08:00-03:00",
-   "fuentes": [
-    "AP News",
-    "Politico"
-   ],
-   "otros_titulos": [
-    "Trump says he’s open to ‘some regulation’ on AI"
-   ],
-   "primera": "2026-12-15T18:59:00-03:00",
-   "medios_3h": 2,
-   "id": "818f1adb71",
-   "tema": "politica",
-   "calor": 0.519,
-   "puntaje": 0.5357
-  },
-  {
-   "titulo": "Trump administration claims lives would be put at risk without DC arch",
-   "resumen": "",
-   "fuente": "The Guardian",
-   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9fRzlQdHZ5V2dxN2NoaTE5Ry1RQzgtYUxpNUhYbnQ5b0gtdk81dW14SmpnT0xqcVplSG9pelpfZklsaXZqM0M2c1h3OEJHQWtjM3c3MmxlbUk5OEM3ZThlZWZLRzYzZ2lZcXNBYnh0eEstLUg3MEdUU0d0UGNnTlk?oc=5",
-   "fecha": "2026-12-15T19:07:00-03:00",
-   "fuentes": [
-    "The Guardian",
-    "Mother Jones"
-   ],
-   "otros_titulos": [
-    "The Trump Administration Says His Arch Will Stop Terrorists"
-   ],
-   "primera": "2026-12-15T15:57:27-03:00",
-   "medios_3h": 1,
-   "id": "d5ca8bd0ca",
-   "tema": "politica",
-   "calor": 0.519,
-   "puntaje": 0.5354
-  },
-  {
-   "titulo": "What advice did Mamdani give DC mayor-elect Lewis George about Trump?",
-   "resumen": "",
-   "fuente": "Yahoo News Canada",
-   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1ianZmUmwxZ19tbDBsWUg2RjJGMGE2WDlSb2pUVVVLaEt3UVNYbFN6X1o2dEVDTTFIc1V3V0hVREpDWUxUbTBBMjB1ZWhhTFY5VlhKZTNCNkJYUWlRMXlwQ0ViV2tXdUZ2NjlVaDBMRzN1ZjlUenZF?oc=5",
-   "fecha": "2026-12-15T15:29:34-03:00",
-   "fuentes": [
-    "Yahoo News Canada"
-   ],
-   "otros_titulos": [],
-   "primera": "2026-12-15T15:29:34-03:00",
+   "primera": "2026-12-15T13:42:42-03:00",
    "medios_3h": 0,
-   "id": "fb17c15694",
-   "tema": "democratas",
-   "calor": 0.667,
-   "puntaje": 0.5338
+   "id": "b3d620e255",
+   "tema": "seguridad",
+   "calor": 0.878,
+   "puntaje": 0.5063
   },
   {
-   "titulo": "Alex Pretti shooting: Charges filed against federal agent [FULL]",
+   "titulo": "Trump’s Peace Negotiating Team Won’t Say Russia Invaded Ukraine",
    "resumen": "",
-   "fuente": "FOX 9 Minneapolis-St. Paul",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9TekZ2QVdKMkVfRVl6X3E5UFVSMEROdW9ramlIV0x0VUxHRlo3dkxNa3dxZXhtdHBBQ2U0X3VSbjd4NGEzYXA0aW10TXBveGc1WWpNeWFCbUpING_SAWBBVV95cUxOTFJONlFoUDRDNnhEaThLaXZNOXVlc0hUNWV6YllCNzBBTExPSF80VFl6WV9sbUY5N2trVUxZT05mOUNrZnByNm9SZFk4aVRhVDJwamRYYjltemJVYnBna1A?oc=5",
-   "fecha": "2026-12-15T19:16:37-03:00",
+   "fuente": "MS NOW",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOUDZYMld2OG9JTTRFdjNvTDVya2t0YWtia2NGZWNvT1czamhzbGRaRUlGWGs0YVZWNUU3SzNIVDltc3NaVU9kWk1PalVBQkU4QS1ZMmpjZXNsZ240Wml2Y1BwaXJIRGhndHZ5YU51anRVcmhPNzVJWkwtODFmY0xONTFtWXE2b1BhcGlXUE9Pd08yRS00SE03bDNJS1VURXVuOXhIRlhYMEJhSnlaRHZZMU5R?oc=5",
+   "fecha": "2026-12-16T02:59:20-03:00",
    "fuentes": [
-    "FOX 9 Minneapolis-St. Paul"
+    "MS NOW",
+    "CNN"
    ],
-   "otros_titulos": [],
-   "primera": "2026-12-15T19:16:37-03:00",
+   "otros_titulos": [
+    "Trump Sides with Putin; Top Officials Won’t Say Russia Invaded Ukraine"
+   ],
+   "primera": "2026-12-15T22:18:12-03:00",
+   "medios_3h": 0,
+   "id": "407d8cd0af",
+   "tema": "politica",
+   "calor": 0.732,
+   "puntaje": 0.5
+  },
+  {
+   "titulo": "Trump White House Blocks FEMA Aid to Minnesota Amid Ongoing Feud With State",
+   "resumen": "",
+   "fuente": "Truthout",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPaWFEcHVvM0NFWlNrQnJzNmNUQklHOFljaXhpMWdmaWx0T0N6RFROM3VLV1ZYWVVpazFxeGZhdHJHTjkxVE5ndHZXWjM3NUJaUXJDNnFGajJGTlpiZU9iZ3Z0RlI0cGF6bGk0UnF0M1I0SjZOLUw5TjBESy1CY1d5Ym13TlFPTmVJSUYtb3E1UmI2TnFlX1VfZE1PcklDbWlqR0F2aDdDcENFUQ?oc=5",
+   "fecha": "2026-12-16T06:28:03-03:00",
+   "fuentes": [
+    "Truthout",
+    "MPR News"
+   ],
+   "otros_titulos": [
+    "Minnesota officials sharply criticize White House after reports that FEMA has halted disaster aid"
+   ],
+   "primera": "2026-12-15T13:30:00-03:00",
    "medios_3h": 1,
-   "id": "c7a6153bd3",
-   "tema": "seguridad",
-   "calor": 1.0,
-   "puntaje": 0.5312
+   "id": "4758131a85",
+   "tema": "politica",
+   "calor": 0.488,
+   "puntaje": 0.4999
   }
  ]
 }
