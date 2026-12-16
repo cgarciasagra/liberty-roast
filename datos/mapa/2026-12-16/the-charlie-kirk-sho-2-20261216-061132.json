@@ -1,0 +1,78 @@
+{
+"id": "the-charlie-kirk-sho-2-20261216-061132",
+"fecha": "2026-12-16T06:11:32-03:00",
+"programa": "The Charlie Kirk Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 15, 2026",
+"resumen": "Charlie Kirk y Matthew Peterson discuten el auge de la inteligencia artificial, los centros de datos, la reacción de las comunidades locales y la utilización de terrenos federales, conectándolo con las inquietudes del movimiento conservador actual.",
+"hablantes": [
+"Charlie Kirk",
+"Matthew Peterson",
+"Kyle Mernan"
+],
+"argumentos": [
+{
+"tesis": "El rechazo a los centros de datos y la inteligencia artificial en Estados Unidos está siendo impulsado y aprovechado por adversarios extranjeros como China y por la izquierda radical para frenar el crecimiento económico del país.",
+"quien": "Charlie Kirk",
+"postura": "pro_trump",
+"datos_citados": [
+"4.000 miembros"
+]
+}
+],
+"momentos": [
+{
+"inicio": "01:32",
+"fin": "02:02",
+"quien": "Charlie Kirk",
+"cita": "El Atlántico, que ha realizado muchos artículos anti-data center, recientemente había este artículo. El pro-comunista chinés guiando la revolución del data center. Una organización marxista-leninista con solo 4.000 miembros y directos atascos a la República de China de la People, ha jugado un papel central en promover las narrativas que guían a la mayoría de las personas diciendo que se baneen los data centers",
+"tipo": "outrage",
+"tema": "China y la izquierda usando activistas contra la IA",
+"por_que_explota": "Indigna a la derecha al exponer cómo los medios de izquierda y agentes financiados desde el exterior manipulan a los ciudadanos locales para frenar el desarrollo tecnológico de Estados Unidos.",
+"respuesta_posible": "Los agitadores de izquierda y los lobbystas chinos hacen equipo para mantener a Estados Unidos en la Edad de Piedra.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 92.0,
+"fin_s": 122.0,
+"clip": "clip-the-charlie-kirk-sho-2-20261216-0611-0"
+},
+{
+"inicio": "11:59",
+"fin": "12:38",
+"quien": "Matthew Peterson",
+"cita": "Creo que ese es el argumento más fuerte, es que los lugares con más centros de datos en los Estados Unidos son literalmente los lugares más ricos en los Estados Unidos. Es San José, Silicon Valley y es Virginia del Norte. Y para mí eso debería encender el argumento de que son algo que probablemente quieres construir si quieres convertirte en más prospero.",
+"tipo": "stat",
+"tema": "Centros de datos y prosperidad económica",
+"por_que_explota": "Ofrece un dato económico contundente que desarma la narrativa de que la tecnología arruina las comunidades locales.",
+"respuesta_posible": "Si quieres prosperidad, deja de escuchar a los profetas del declive y construye el futuro.",
+"nota": 8,
+"linea": 9,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 719.0,
+"fin_s": 758.0,
+"clip": "clip-the-charlie-kirk-sho-2-20261216-0611-1"
+},
+{
+"inicio": "09:16",
+"fin": "09:35",
+"quien": "Charlie Kirk",
+"cita": "Esos son mis estados de casa. Solo porque no miras a los horizones y ves cosas hermosas, lo hago yo. Me encanta la belleza del desierto. Me encanta el desierto.",
+"tipo": "fight",
+"tema": "Discusión sobre el uso de tierras federales",
+"por_que_explota": "Muestra un choque en vivo entre el invitado y el conductor sobre la protección de los paisajes occidentales frente a las propuestas de infraestructura.",
+"respuesta_posible": "Cuando el pragmatismo tecnológico choca con el amor por el paisaje americano.",
+"nota": 7,
+"linea": 7,
+"cruce": true,
+"se_entiende_solo": true,
+"inicio_s": 556.0,
+"fin_s": 575.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}

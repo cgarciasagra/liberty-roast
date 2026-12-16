@@ -1,0 +1,98 @@
+{
+"id": "the-charlie-kirk-sho-0-20261216-061032",
+"fecha": "2026-12-16T06:10:32-03:00",
+"programa": "The Charlie Kirk Show",
+"medio": "podcast",
+"bando": "afin",
+"conductor": "",
+"cuando": "December 15, 2026",
+"resumen": "Charlie Kirk y Blake analizan cómo George W. Bush elogió a Nancy Pelosi en su retiro, destacando la profunda hipocresía del establishment neoconservador. Además, exponen las extremas teorías académicas defendidas por figuras como Jody David Armour sobre la justicia penal, y conversan con el senador Bernie Moreno sobre la protección de los empleos estadounidenses frente a corporaciones como Kroger.",
+"hablantes": [
+"Charlie Kirk",
+"Blake",
+"Bernie Moreno"
+],
+"argumentos": [
+{
+"tesis": "El establishment del partido republicano tradicional y los neoconservadores se han alineado con la izquierda y traicionado al movimiento conservador.",
+"quien": "Charlie Kirk",
+"postura": "pro_trump",
+"datos_citados": []
+},
+{
+"tesis": "Las corporaciones estadounidenses no deben despedir a ciudadanos para subcontratar empleos en el extranjero.",
+"quien": "Bernie Moreno",
+"postura": "pro_trump",
+"datos_citados": []
+}
+],
+"momentos": [
+{
+"inicio": "03:32",
+"fin": "04:32",
+"quien": "a guest",
+"cita": "Estoy contento de celebrar la vida de Nancy Pelosi en el servicio público. Durante su tiempo en el Congreso, fue guiada por tres cosas. Su patriotismo, su fe y su compasión por otros.",
+"tipo": "outrage",
+"tema": "George W. Bush praises Nancy Pelosi",
+"por_que_explota": "Outrages conservative voters who despise the uniparty establishment and see Bush praising a radical leftist like Pelosi as the ultimate betrayal.",
+"respuesta_posible": "The uniparty is real: neocons and radical Democrats always stick together against everyday Americans.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 212.0,
+"fin_s": 272.0,
+"clip": "clip-the-charlie-kirk-sho-0-20261216-0610-0"
+},
+{
+"inicio": "11:02",
+"fin": "11:35",
+"quien": "the host",
+"cita": "And he's a best known as a proponent of critical nigga theory. That's right. una marca de teoría de la racismo crítica que llama por la solidaridad política con los criminales negros violentos.",
+"tipo": "outrage",
+"tema": "Radical academic theory supporting violent criminals",
+"por_que_explota": "Exposes the insane woke ideology infiltrating universities and elite advisory boards, enraging anyone who cares about public safety.",
+"respuesta_posible": "While normal people want safe streets, the left's academic elite demands solidarity with violent felons.",
+"nota": 10,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 662.0,
+"fin_s": 695.0,
+"clip": "clip-the-charlie-kirk-sho-0-20261216-0610-1"
+},
+{
+"inicio": "07:08",
+"fin": "08:18",
+"quien": "Blake",
+"cita": "Tú eras el que decidió que iba a construir una mayoría de GOP by recklessly encouraging all of our banks to make incredibly dangerous loans all over the place and then it's all going to melt down.",
+"tipo": "jab",
+"tema": "George W. Bush economic failure and foreign wars",
+"por_que_explota": "Reminds the audience of the catastrophic failures of the Bush administration that destroyed the country before Trump arrived.",
+"respuesta_posible": "They ruined the economy and started endless wars, then lecture us about unity.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 428.0,
+"fin_s": 498.0
+},
+{
+"inicio": "19:08",
+"fin": "19:37",
+"quien": "a guest",
+"cita": "What I absolutely will not stand for is a company that fires American citizens, not for efficiency, but rather to transfer those jobs to foreign countries and employ foreign workers.",
+"tipo": "stat",
+"tema": "Senator Bernie Moreno on defending American jobs",
+"por_que_explota": "Directly resonates with working-class Americans tired of corporate America outsourcing jobs overseas for cheap labor.",
+"respuesta_posible": "America First means putting American workers ahead of corporate boardrooms every single time.",
+"nota": 9,
+"linea": 10,
+"cruce": false,
+"se_entiende_solo": true,
+"inicio_s": 1148.0,
+"fin_s": 1177.0
+}
+],
+"modelo": "gemini-3.5-flash-lite"
+}
